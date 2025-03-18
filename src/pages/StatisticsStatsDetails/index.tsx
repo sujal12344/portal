@@ -16,11 +16,13 @@ import useStatsDetails from './hook/useStatsDetails';
 
 interface Props {
     lapid: string;
+    id?: string;
+    [key: string]: string | undefined;
 }
 
 const StatisticsStatsDetails: FC = () => {
-    const { lapid } = useParams<Props>();
-    const data = useStatsDetails(lapid);
+    const { lapid } = useParams<{ lapid: string }>();
+    const data = useStatsDetails(lapid || '');
     const { data: lapDetails } = data;
     const farmsStats = lapDetails ? lapDetails.farmsStats : null;
     const formatFarmStats = (farmsStats: Record<string, LapItem> | null | undefined): ObjLapItem[] => {
@@ -41,8 +43,8 @@ const StatisticsStatsDetails: FC = () => {
                     Overview
                 </Link>
             </Button>
-            <TotalItemsDesktop lapid={lapid} lapDetails={lapDetails} className={st.totalItemDesktop} />
-            <TotalItemsMobile lapid={lapid} lapDetails={lapDetails} className={st.totalItemMobile} />
+            <TotalItemsDesktop lapid={lapid || ''} lapDetails={lapDetails} className={st.totalItemDesktop} />
+            <TotalItemsMobile lapid={lapid || ''} lapDetails={lapDetails} className={st.totalItemMobile} />
             <div className={st.statsTable}>
                 {data.status === 'loading' ? (
                     <Spinner color="dark">Loading...</Spinner>

@@ -1,6 +1,6 @@
 import cn from 'classnames';
 import { FC } from 'react';
-import { useHistory } from 'react-router-dom';
+import { useNavigate, useNavigationType } from 'react-router-dom';
 
 import st from './BackLink.module.scss';
 
@@ -9,14 +9,15 @@ interface IProps {
 }
 
 const BackLink: FC<IProps> = ({ className }) => {
-    const { length, goBack } = useHistory();
+    const navigate = useNavigate();
+    const navigationType = useNavigationType();
 
-    if (length <= 1) {
+    if (navigationType === 'POP') {
         return null;
     }
 
     return (
-        <button type="button" className={cn(st.backLink, className)} onClick={goBack}>
+        <button type="button" className={cn(st.backLink, className)} onClick={() => navigate(-1)}>
             ←
         </button>
     );

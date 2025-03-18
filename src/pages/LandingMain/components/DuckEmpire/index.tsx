@@ -56,7 +56,9 @@ const DuckEmpire = ({ id, className }: Props, ref: ForwardedRef<HTMLDivElement>)
                 size="big"
                 className={cn(commonSt.button, st.button)}
                 href={
-                    userAddress ? generatePath(ROUTES.NEW_FARM, { address: userAddress, tab: 'all' }) : ROUTES.WELCOME
+                    userAddress
+                        ? generatePath(ROUTES.NEW_FARM, { address: userAddress, tab: 'all', page: null })
+                        : ROUTES.WELCOME
                 }
             >
                 {t('landing_main.duck_empire.button')}

@@ -13,7 +13,7 @@ const UnstakeNftButton = (): JSX.Element => {
     const { handleUnstakeNFT } = usePetesHandler();
     const { data: claimValue } = usePeteClaimNFTAvailable(userAddress);
     const peteUnstakeNft = () => {
-        handleUnstakeNFT(nftId);
+        handleUnstakeNFT(nftId || '');
     };
     const hasValueToClaim = () => claimValue && claimValue > 0;
     return (

@@ -17,7 +17,7 @@ import st from './listSands.module.scss';
 
 const ListSands: FC = () => {
     const { nftId } = useParams<{ nftId: string }>();
-    const { data: turtleDetails } = useTurtleDetailsV2(nftId);
+    const { data: turtleDetails } = useTurtleDetailsV2(nftId || '');
     const { t } = useTranslation();
     const {
         userHasSands,

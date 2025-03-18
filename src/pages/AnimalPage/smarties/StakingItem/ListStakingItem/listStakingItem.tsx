@@ -27,7 +27,7 @@ type ListStakingItemsProps = {
 
 const ListStakingItems: FC<ListStakingItemsProps> = ({ animalType }: ListStakingItemsProps) => {
     const { nftId } = useParams<{ nftId: string }>();
-    const { data: animalDetails } = useAnimalDetailsV2(nftId, animalType);
+    const { data: animalDetails } = useAnimalDetailsV2(nftId || '', animalType);
     const { t } = useTranslation();
     const stakingItemTranslation = singularize(
         ANIMAL_PROPERTIES.find((animal) => animal.animalType === animalType)?.stakingItem ?? '',

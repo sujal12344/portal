@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Redirect } from 'react-router-dom';
+import { Navigate } from 'react-router-dom';
 
 import WelcomeView from '$/components/WelcomeView';
 import { ROUTES } from '$/constants';
@@ -10,7 +10,7 @@ const WelcomePage = (): JSX.Element => {
     const { t } = useTranslation();
 
     if (userAddress) {
-        return <Redirect to={ROUTES.LOGIN} />;
+        return <Navigate to={ROUTES.LOGIN} />;
     }
 
     return <WelcomeView title={t('welcome.title')} />;

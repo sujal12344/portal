@@ -87,6 +87,7 @@ const ROUTES = {
     MUTANT_SEND_TAB: '/mutant/:nftId/send',
     MUTANT_TRADE_TAB: '/mutant/:nftId/trade',
     MUTANT_MAKE_A_BID_TAB: '/mutant/:nftId/make-a-bid',
+
     CANINE_NO_TAB: '/canine/:nftId',
     CANINE_MAIN_TAB: '/canine/:nftId/main',
     CANINE_FARMING_TAB: '/canine/:nftId/farming',

@@ -1,7 +1,7 @@
 import { FC, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { generatePath } from 'react-router';
-import { Redirect, useParams } from 'react-router-dom';
+import { Navigate, useParams } from 'react-router-dom';
 
 import { convertMarketplaceFee } from '$shared/domain/marketplace';
 import { AnimalType } from '$shared/types/animals';
@@ -35,7 +35,7 @@ const TabTrade: FC<TabTradeProps> = ({ animal }: TabTradeProps) => {
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress(animal);
 
     if (!isOwnedByCurrentAddress) {
-        return <Redirect to={generatePath(ROUTES[animal], { nftId, tab: ETurtleTabs.MAIN })} />;
+        return <Navigate to={generatePath(ROUTES[animal], { nftId: nftId ?? '', tab: ETurtleTabs.MAIN })} />;
     }
 
     return (

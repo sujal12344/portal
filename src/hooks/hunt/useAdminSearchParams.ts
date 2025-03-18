@@ -1,6 +1,6 @@
 import dayjs from 'dayjs';
 import { useEffect, useState } from 'react';
-import { useHistory, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 
 import { isAddress } from '$shared/domain/guards';
 
@@ -16,7 +16,7 @@ const useAdminSearchParams = (): {
 } => {
     const [addressId, setAddressId] = useState<string>();
     const [deviceId, setDeviceId] = useState<string>();
-    const history = useHistory();
+    const navigate = useNavigate();
     const { search, pathname } = useLocation();
 
     const [date, setDate] = useState(() => {
@@ -60,7 +60,7 @@ const useAdminSearchParams = (): {
             //            setDeviceId(val);
         }
 
-        history.push(`${pathname}?${searchParams.toString()}`);
+        navigate(`${pathname}?${searchParams.toString()}`);
     });
 
     return {

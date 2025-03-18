@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { generatePath } from 'react-router';
-import { useHistory, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { useRecoilState, useSetRecoilState } from 'recoil';
 
 import { ONE_DAY } from '$shared/constants';
@@ -30,14 +30,14 @@ const useDuckRentHandlers = (): {
 } => {
     const [lockTime, setLockTime] = useRecoilState(rentDurationAtom);
     const [ratio, setRatio] = useRecoilState(rentRatioAtom);
-    const history = useHistory();
+    const navigate = useNavigate();
     const { data: glassesPrice } = useDappStatic(duckHuntService, 'accessItemPrice');
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
     const setTs = useSetRecoilState(duckPageRefetchAtom);
     const [loading, setLoading] = useState(false);
 
-    const { data: { assetId, name } = { assetId: '' } } = useDuckDetailsV2(nftId);
+    const { data: { assetId, name } = { assetId: '' } } = useDuckDetailsV2(nftId ?? '');
 
     const authType = useSelector(authTypeSelector);
 
@@ -56,7 +56,7 @@ const useDuckRentHandlers = (): {
 
             setTs(Date.now());
 
-            history.replace(generatePath(ROUTES.DUCK, { nftId, tab: EDuckTabs.MAIN }));
+            navigate(generatePath(ROUTES.DUCK, { nftId: nftId ?? null, tab: EDuckTabs.MAIN }), { replace: true });
             showSuccessMessage(t, 'duckpage.rent_tab.sent_to_rental', { duckName: name });
         } catch (err) {
             showError(err, t);
@@ -84,7 +84,7 @@ const useDuckRentHandlers = (): {
 
             await waitForTransaction();
             setTs(Date.now());
-            history.replace(generatePath(ROUTES.DUCK, { nftId, tab: EDuckTabs.MAIN }));
+            navigate(generatePath(ROUTES.DUCK, { nftId: nftId ?? null, tab: EDuckTabs.MAIN }), { replace: true });
 
             showSuccessMessage(t, 'duckpage.rent_tab.sent_to_rental');
         } catch (err) {

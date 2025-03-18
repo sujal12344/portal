@@ -1,8 +1,8 @@
 import cn from 'classnames';
-import { ReactElement, useEffect, useRef, useState } from 'react';
+import { ReactElement, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { shallowEqual, useDispatch, useSelector } from 'react-redux';
-import { Link, Redirect } from 'react-router-dom';
+import { Link, useNavigate, Navigate } from 'react-router-dom';
 
 import HeaderDropdownMenu from '$/components/layout/HeaderDropdownMenu';
 import { ROUTES } from '$/constants';
@@ -27,7 +27,7 @@ const Header = (props: IProps): ReactElement => {
     const prevAddress = usePrevious(auth?.address);
     const { t } = useTranslation();
 
-    const [redirectToPortfolio, setRedirectToPortfolio] = useState<boolean>(false);
+    const navigate = useNavigate();
 
     const metricsAttemptsCount = useRef(0);
     const metricsIntervalHandler = useRef<number>();
@@ -37,7 +37,9 @@ const Header = (props: IProps): ReactElement => {
     });
 
     const onRedirectToPortfolio = useEffectiveCallback(() => {
-        setRedirectToPortfolio(true);
+        if (auth && auth.address) {
+            navigate(`/portfolio/${auth.address}`);
+        }
     });
 
     const sendMetrics = useEffectiveCallback(() => {
@@ -101,7 +103,7 @@ const Header = (props: IProps): ReactElement => {
 
     return (
         <header className={st.header}>
-            {redirectToPortfolio && auth && auth.address && <Redirect to={`/portfolio/${auth.address}`} />}
+            {auth && auth.address && <Navigate to={`/portfolio/${auth.address}`} />}
 
             <div className={st.headerContent}>
                 <CloseButton className={st.closeButton} isMobile={isMobile} onClick={onRedirectToPortfolio} />

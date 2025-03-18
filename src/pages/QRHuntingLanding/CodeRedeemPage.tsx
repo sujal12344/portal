@@ -33,7 +33,7 @@ const CodeRedeemPage = (): JSX.Element => {
 
         setLoading(true);
         service
-            ?.redeemCode(code, userAddress)
+            ?.redeemCode(code || '', userAddress)
             .then(({ redeemedAmount, error }) => {
                 if (error) {
                     const { code } = error;

@@ -1,6 +1,6 @@
 import { Trans } from 'react-i18next';
 import { generatePath } from 'react-router';
-import { useHistory } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 import type { IArtefactV2 } from '$shared/types';
 
@@ -17,10 +17,8 @@ interface Props {
 
 const UseItemOnAccountButton = ({ artefact }: Props): JSX.Element => {
     const { userAddress } = useAuth();
-    const history = useHistory();
-    const onUse = useEffectiveCallback(() =>
-        history.replace(generatePath(ROUTES.NEW_FARM_ITEMS, { address: userAddress })),
-    );
+    const navigate = useNavigate();
+    const onUse = useEffectiveCallback(() => navigate(generatePath(ROUTES.NEW_FARM_ITEMS, { address: userAddress })));
     const use = useUsableItemHandler(artefact, { onUse });
 
     return (

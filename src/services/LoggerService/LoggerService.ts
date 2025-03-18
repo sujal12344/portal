@@ -1,4 +1,6 @@
+import React from 'react';
 import * as Sentry from '@sentry/react';
+import { useLocation, useNavigationType, createRoutesFromChildren, matchRoutes } from 'react-router-dom';
 
 import { isDevEnv } from '$shared/utils';
 
@@ -25,7 +27,13 @@ const loggerService = {
         Sentry.init({
             dsn: 'https://b91d3b7d0f6b71fa65739fcdc41dfa1a@sentry.blackturtle.eu/2',
             integrations: [
-                Sentry.browserTracingIntegration(),
+                Sentry.reactRouterV6BrowserTracingIntegration({
+                    useEffect: React.useEffect,
+                    useLocation,
+                    useNavigationType,
+                    createRoutesFromChildren,
+                    matchRoutes,
+                }),
                 Sentry.browserProfilingIntegration(),
                 Sentry.captureConsoleIntegration({ levels: ['error'] }),
                 Sentry.replayIntegration({

@@ -44,8 +44,8 @@ const usePageData = (): PageData => {
 
     const { data: wavesPrice = DEFAULTS.PRICE, isLoading: wavesPriceIsLoading } = useWavesPrice();
     const { data: eggPrice = DEFAULTS.PRICE, isLoading: eggPriceIsLoading } = useEggPrice();
-    const { data: pete, isLoading: artefactIsLoading, refetch: refetchArtefact } = usePete(nftId);
-    const { data: bids = DEFAULTS.BIDS, isLoading: bidsIsLoading, refetch: refetchBids } = useBidsForAsset(nftId);
+    const { data: pete, isLoading: artefactIsLoading, refetch: refetchArtefact } = usePete(nftId || '');
+    const { data: bids = DEFAULTS.BIDS, isLoading: bidsIsLoading, refetch: refetchBids } = useBidsForAsset(nftId || '');
     const {
         data: eggBalance = DEFAULTS.BALANCE,
         isLoading: eggBalanceIsLoading,

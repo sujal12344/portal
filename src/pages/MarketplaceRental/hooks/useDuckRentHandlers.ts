@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
-import { useHistory } from 'react-router';
+import { useNavigate } from 'react-router-dom';
 
 import { ICachedMarketplaceDuck } from '$shared/types';
 import { ICachedMarketplaceDuckV2 } from '$shared/types/marketplaces';
@@ -36,7 +36,7 @@ const useDuckRentHandlers = (): {
 } => {
     const { t } = useTranslation();
     const { isAuth } = useAuth();
-    const history = useHistory();
+    const navigate = useNavigate();
 
     const [rentedDuck, setRentedDuck] = useState<ICachedMarketplaceDuck | null>(null);
     const [guaranteeModalOpened, setGuaranteeModalOpened] = useState<boolean>(false);
@@ -54,7 +54,7 @@ const useDuckRentHandlers = (): {
                 return;
             }
             if (!isAuth) {
-                history.push(ROUTES.LOGIN);
+                navigate(ROUTES.LOGIN);
                 return;
             }
             const { assetId, generation = 'G' } = rentedDuck;

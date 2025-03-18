@@ -27,9 +27,9 @@ interface IProps {
 const InRental: FC<IProps> = () => {
     const { t } = useTranslation();
     const { nftId } = useParams<{ nftId: duckId }>();
-    const { data } = useDuckDetailsV2(nftId);
+    const { data } = useDuckDetailsV2(nftId || '');
     const { userAddress } = useAuth();
-    const invalidateQueryCache = useInvalidateQueryCache(duckDetailsQueryKey(nftId));
+    const invalidateQueryCache = useInvalidateQueryCache(duckDetailsQueryKey(nftId || ''));
     const {
         hunt: { dailyLimit = 0, totalCapacity = 0, laidEggs = 0, maxRadius = 0 } = {},
         rental: {
@@ -49,14 +49,14 @@ const InRental: FC<IProps> = () => {
 
     const handleOnClaimBack = useEffectiveCallback(async () => {
         setLoading(true);
-        await handleClaimBack(nftId);
+        await handleClaimBack(nftId || '');
         invalidateQueryCache();
         setLoading(false);
     });
 
     const handleOnSendBack = useEffectiveCallback(async () => {
         setLoading(true);
-        await handleSendBack(nftId);
+        await handleSendBack(nftId || '');
         invalidateQueryCache();
         setLoading(false);
     });

@@ -17,7 +17,7 @@ import st from './listMutariums.module.scss';
 
 const ListMutariums: FC = () => {
     const { nftId } = useParams<{ nftId: string }>();
-    const { data } = useMutantDetails(nftId);
+    const { data } = useMutantDetails(nftId || '');
     const { t } = useTranslation();
     const {
         userHasMutariums,

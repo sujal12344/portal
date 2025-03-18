@@ -8,13 +8,13 @@ import useTurtleMarketPrice from './useTurtleMarketPrice';
 const useMarketPrice = (): number => {
     const { nftId } = useParams<{ nftId: string }>();
 
-    const { data: { basePower = 0, canBreed = false, name = '' } = {} } = useTurtleDetailsV2(nftId);
+    const { data: { basePower = 0, canBreed = false, name = '' } = {} } = useTurtleDetailsV2(nftId || '');
 
     const { data = { marketPrice: 0 } } = useTurtleMarketPrice({
         canBreed,
         genes: getGenes(name),
         hasAchievements: false,
-        nftId,
+        nftId: nftId || '',
         rarity: basePower,
     });
 

@@ -1,6 +1,6 @@
 import { useQuery } from 'react-query';
 import { generatePath } from 'react-router';
-import { Redirect } from 'react-router-dom';
+import { Navigate } from 'react-router-dom';
 
 import PageLoader from '$/components/common/PageLoader';
 import { ROUTES } from '$/constants';
@@ -18,9 +18,9 @@ const DuckHuntLandingRedirect = (): JSX.Element => {
     }
 
     if (['US', 'UK', 'ES', 'DE', 'JP', 'RU', 'PH', 'KR'].includes(countryCode)) {
-        return <Redirect to={generatePath(ROUTES.HUNT_LANDING, { lang: countryCode.toLowerCase() })} />;
+        return <Navigate to={generatePath(ROUTES.HUNT_LANDING, { lang: countryCode.toLowerCase() })} />;
     }
-    return <Redirect to={ROUTES.HUNT_LANDING_US} />;
+    return <Navigate to={ROUTES.HUNT_LANDING_US} />;
 };
 
 export default DuckHuntLandingRedirect;

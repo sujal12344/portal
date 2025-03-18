@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 
 import Button from '$/components/common/Button';
 import Title from '$/components/common/Title';
-import { ROUTES } from '$/constants';
 import { useRouteParams } from '$/hooks/react-router';
 import { useTurtleDetailsV2 } from '$/hooks/turtle';
 
@@ -15,7 +14,7 @@ import { getStatistics } from './config';
 import useUnstakeHandler from './hooks/useUnstakeHandler';
 
 const OnFarming: FC = () => {
-    const { nftId } = useRouteParams(ROUTES.TURTLE);
+    const { nftId } = useRouteParams();
     const { t } = useTranslation();
 
     const { data } = useTurtleDetailsV2(nftId);

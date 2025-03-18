@@ -1,5 +1,4 @@
 import StatsBar from '$/components/common/StatsBar';
-import { ROUTES } from '$/constants';
 import { useRouteParams } from '$/hooks/react-router';
 import useFetchAccountBoosters from '$/hooks/users/useFetchAccountBoosters';
 import { getBoosters } from '$/pages/PortfolioPage/utils/functions';
@@ -20,7 +19,7 @@ type Props = {
 };
 
 const UserNftData = ({ userAddress }: Props): JSX.Element | null => {
-    const { tab } = useRouteParams(ROUTES.NEW_FARM);
+    const { tab } = useRouteParams();
     const location = useLocation();
     const nftType = singularize(location.pathname.split('/')[3]).toUpperCase();
     const { data: accountBoosters } = useFetchAccountBoosters(userAddress || '');

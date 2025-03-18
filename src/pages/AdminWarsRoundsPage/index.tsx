@@ -1,7 +1,6 @@
 import cn from 'classnames';
 import { useEffect, useState } from 'react';
-import { useHistory } from 'react-router';
-import { useLocation } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 
 import HuntCaughtEggsSearch from '$/components/admin/HuntCaughtEggsSearch';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
@@ -26,7 +25,7 @@ const AdminWarsMatchesPage = (): JSX.Element => {
     const { mutateAsync: fetchRoundsInfo, data } = useRoundWinnerInfo();
 
     const [winner, setWinner] = useState('');
-    const history = useHistory();
+    const navigate = useNavigate();
     const { search } = useLocation();
     useEffect(() => {
         const searchParams = new URLSearchParams(search);
@@ -39,7 +38,7 @@ const AdminWarsMatchesPage = (): JSX.Element => {
     }, [search, fetchRoundsInfo]);
 
     const handleSearch = useEffectiveCallback((searchValue: string) => {
-        history.push(`${ROUTES.ADMIN_WARS_ROUNDS}?winner=${searchValue}`);
+        navigate(`${ROUTES.ADMIN_WARS_ROUNDS}?winner=${searchValue}`);
     });
 
     const resultData = data?.data;

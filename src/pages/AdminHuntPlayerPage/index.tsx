@@ -1,7 +1,7 @@
 import cn from 'classnames';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useHistory } from 'react-router';
+import { useNavigate } from 'react-router-dom';
 import { Link, useLocation } from 'react-router-dom';
 import { Label } from 'reactstrap';
 
@@ -25,7 +25,7 @@ const AdminHuntPlayerPage = (): JSX.Element => {
 
     const [address, setAddress] = useState('');
 
-    const history = useHistory();
+    const navigate = useNavigate();
     const { search } = useLocation();
     const { t } = useTranslation();
 
@@ -40,7 +40,7 @@ const AdminHuntPlayerPage = (): JSX.Element => {
     }, [search, fetchPlayerInfo]);
 
     const handleSearch = useEffectiveCallback((searchValue: string) => {
-        history.push(`${ROUTES.ADMIN_HUNT_PLAYER}?address=${searchValue}`);
+        navigate(`${ROUTES.ADMIN_HUNT_PLAYER}?address=${searchValue}`);
     });
 
     const onUnblock = useEffectiveCallback(() => {

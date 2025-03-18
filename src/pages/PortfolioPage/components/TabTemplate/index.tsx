@@ -1,11 +1,10 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import { useHistory, useLocation } from 'react-router';
+import { useNavigate, useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { useEffect, useState } from 'react';
 import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
 import { useQueryClient } from 'react-query';
 
-import { ROUTES } from '$/constants';
 import { useRouteParams } from '$/hooks/react-router';
 import Preloader from '$/components/common/Preloader';
 import { PAGE_SIZE } from '$/pages/PortfolioPage/utils/constants';
@@ -48,9 +47,9 @@ const TabTemplate = ({ userAddress, nftType, authType }: Props): JSX.Element => 
         claimedPreviousIds,
     });
     const nftTypeToRender = isPreviousData && previousNftType ? previousNftType : nftType;
-    const { address, tab, page } = useRouteParams(ROUTES.NEW_FARM);
-    const history = useHistory();
+    const { address, tab, page } = useRouteParams();
     const location = useLocation();
+    const navigate = useNavigate();
     const { t } = useTranslation();
     const searchParams = new URLSearchParams(location.search);
     const setNfts = useSetRecoilState(nftsAtom);
@@ -69,7 +68,7 @@ const TabTemplate = ({ userAddress, nftType, authType }: Props): JSX.Element => 
     const handlePageChange = (newPage: number) => {
         const newUrl = `/portfolio/${address}/${itemType}/${tab}/${newPage}${location.search}`;
 
-        history.push(newUrl);
+        navigate(newUrl);
     };
 
     const onClick = async (animal) => {

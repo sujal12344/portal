@@ -1,6 +1,6 @@
 import { FC, useContext, useEffect } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
-import { Redirect, useParams } from 'react-router';
+import { Navigate, useParams } from 'react-router-dom';
 
 import { toEggs } from '$shared/domain/amounts';
 
@@ -32,11 +32,13 @@ const TabVeggFarming: FC<DuckTabsProps> = ({ data: duckDetails }: DuckTabsProps)
     const { data: vPerchPrice } = useOracleStaticValue('veggPerchFee');
     const { handleSend, handleBuyAndSend } = useVeggFarmingHandlers();
     useEffect(() => {
-        changeNftId(nftId);
+        if (nftId) {
+            changeNftId(nftId);
+        }
     }, [changeNftId, nftId]);
     const duckRarityCheck = (duckDetails?.rarity || 0) < 65;
     if (duckRarityCheck) {
-        return <Redirect to={getUrl(ROUTES.DUCK_MAIN_TAB, { nftId })} />;
+        return <Navigate to={getUrl(ROUTES.DUCK_MAIN_TAB, { nftId })} />;
     }
 
     return (

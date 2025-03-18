@@ -2,7 +2,7 @@ import { FC, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useQueryClient } from 'react-query';
 import { useSelector } from 'react-redux';
-import { Redirect, useHistory, useParams } from 'react-router-dom';
+import { Navigate, useNavigate, useParams } from 'react-router-dom';
 
 import { isAddress } from '$shared/domain/guards';
 import { AnimalType } from '$shared/types/animals';
@@ -31,9 +31,9 @@ interface PropsTabSend {
 }
 
 const TabSend: FC<PropsTabSend> = ({ animal }) => {
-    const history = useHistory();
+    const navigate = useNavigate();
     const queryClient = useQueryClient();
-    const { nftId } = useParams<{ nftId: string }>();
+    const { nftId = '' } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
 
     const [recipient, setRecipient] = useState('');
@@ -58,7 +58,7 @@ const TabSend: FC<PropsTabSend> = ({ animal }) => {
                 await waitForTransaction();
                 await queryClient.invalidateQueries([`${animal}-details`, nftId]);
 
-                history.push(getUrl(ROUTES[animal], { nftId, tab: ETurtleTabs.MAIN }));
+                navigate(getUrl(ROUTES[animal], { nftId, tab: ETurtleTabs.MAIN }));
 
                 showSuccessMessage(t, 'duckpage.token_sent');
             } catch (err) {
@@ -70,7 +70,7 @@ const TabSend: FC<PropsTabSend> = ({ animal }) => {
     });
 
     if (!isOwnedByCurrentAddress) {
-        return <Redirect to={getUrl(ROUTES[animal], { nftId, tab: ETurtleTabs.MAIN })} />;
+        return <Navigate to={getUrl(ROUTES[animal], { nftId, tab: ETurtleTabs.MAIN })} />;
     }
 
     return (

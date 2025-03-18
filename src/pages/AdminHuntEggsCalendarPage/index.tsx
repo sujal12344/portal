@@ -1,6 +1,6 @@
 import dayjs from 'dayjs';
 import { useEffect } from 'react';
-import { useHistory } from 'react-router';
+import { useNavigate } from 'react-router-dom';
 
 import Calendar from '$/components/admin/Calendar';
 import SpiceBalance from '$/components/admin/SpiceBalance';
@@ -16,7 +16,7 @@ const AdminHuntEggsCalendarPage = (): JSX.Element => {
     const { mutateAsync: fetchCaughtEggs, data = [] } = useCaughtEggsByMonth();
     const { mutateAsync: fetchEggReward, data: rewards = [] } = useHuntEggRewardMonthly();
 
-    const history = useHistory();
+    const navigate = useNavigate();
     const { date, setDate } = useAdminSearchParams();
 
     const getEggs = useEffectiveCallback((date) => {
@@ -42,7 +42,7 @@ const AdminHuntEggsCalendarPage = (): JSX.Element => {
     }, [getEggReward, date]);
 
     const onDayClick = useEffectiveCallback((day) => {
-        history.push(`/admin/hunt/dashboard?date=${day}`);
+        navigate(`/admin/hunt/dashboard?date=${day}`);
     });
 
     return (

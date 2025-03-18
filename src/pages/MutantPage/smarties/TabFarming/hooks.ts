@@ -2,7 +2,7 @@ import { useContext } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useQueryClient } from 'react-query';
 import { useSelector } from 'react-redux';
-import { useHistory, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 
 import { ROUTES } from '$/constants';
 import { MutariumContext, useMutariumPrice } from '$/hooks/items/useMutariums';
@@ -20,13 +20,13 @@ import showError from '$/utils/showError';
 import { useImageCacheReset } from '../../hooks';
 
 const useFarmingHandlers = (): { handleSend: () => void; handleBuyAndSend: () => void } => {
-    const history = useHistory();
+    const navigate = useNavigate();
     const queryClient = useQueryClient();
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
     const imageCacheReset = useImageCacheReset();
 
-    const { data } = useMutantDetails(nftId);
+    const { data } = useMutantDetails(nftId || '');
     const { data: mutariumPrice } = useMutariumPrice();
     const { mutariumColorLetter } = useContext(MutariumContext);
 
@@ -51,7 +51,7 @@ const useFarmingHandlers = (): { handleSend: () => void; handleBuyAndSend: () =>
             imageCacheReset();
             await queryClient.invalidateQueries(['mutant-details', nftId]);
 
-            history.push(getUrl(ROUTES.MUTANT, { nftId, tab: EMutantTabs.MAIN }));
+            navigate(getUrl(ROUTES.MUTANT, { nftId, tab: EMutantTabs.MAIN }));
 
             showSuccessMessage(t, 'portfolio.sent_to_farming', { mutantName: data.name });
         } catch (err) {

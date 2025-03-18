@@ -18,7 +18,7 @@ export const usePageData = (): Array<{ title: string; icon?: string; value: stri
 
     useEffect(() => {
         referralService
-            .getReferrerReward(address)
+            .getReferrerReward(address || '')
             .then((res) => {
                 setState((oldState) => ({
                     ...oldState,
@@ -30,7 +30,7 @@ export const usePageData = (): Array<{ title: string; icon?: string; value: stri
             });
 
         referralService
-            .getReferralsCount(address)
+            .getReferralsCount(address || '')
             .then((res) => {
                 setState((oldState) => ({
                     ...oldState,

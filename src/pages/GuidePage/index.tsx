@@ -1,6 +1,6 @@
 import { FC, SyntheticEvent, useMemo } from 'react';
-import { WithTranslation } from 'react-i18next';
-import { useHistory, useParams } from 'react-router-dom';
+import { withTranslation, WithTranslation } from 'react-i18next';
+import { useNavigate, useParams } from 'react-router-dom';
 
 import AccordionContainer from '$/components/common/AccordionContainer';
 import { ROUTES } from '$/constants';
@@ -40,11 +40,11 @@ const getItems = ({ activeId, handleClick }) => [
 ];
 
 const Guide: FC<WithTranslation> = () => {
+    const navigate = useNavigate();
     const { tab = GuideEnum.ANIMALS } = useParams<{ tab: GuideEnum }>();
-    const history = useHistory();
 
     const handleClick = useEffectiveCallback(({ currentTarget: { id } }: SyntheticEvent<HTMLButtonElement>) => {
-        history.replace(`${getUrl(ROUTES.GUIDE, { tab: id })}pageTitle=Guide ${id}`);
+        navigate(`${getUrl(ROUTES.GUIDE, { tab: id })}pageTitle=Guide ${id}`);
     });
 
     const summaries = useMemo(() => getItems({ activeId: tab, handleClick }), [tab, handleClick]);
@@ -52,4 +52,4 @@ const Guide: FC<WithTranslation> = () => {
     return <AccordionContainer activeId={tab} details={content} summaries={summaries} />;
 };
 
-export default Guide;
+export default withTranslation()(Guide);

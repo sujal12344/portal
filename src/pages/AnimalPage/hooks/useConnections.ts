@@ -1,5 +1,4 @@
-import { ROUTES } from '$/constants';
-import { useRouteParams } from '$/hooks/react-router';
+import { useParams } from 'react-router-dom';
 import { toLower } from '$/utils/functional';
 import { getWearableItemGroups } from '$shared/domain/items';
 import { AssetDetails } from '$shared/types';
@@ -14,7 +13,8 @@ const useConnections = (
     userCosmetics: Partial<Record<AnimalsConnectionType, AssetDetails[]>>,
     allowedItems: DuckConnectionType[] | string[],
 ) => {
-    const nftId = useRouteParams(ROUTES[animalType]).nftId;
+    const { nftId } = useParams();
+
     return useMemo(() => {
         const headCosmetics = ['HEAD', 'HELMET', 'MASK'];
         const wearableItemGroups = getWearableItemGroups();
@@ -24,11 +24,11 @@ const useConnections = (
 
         const headWear = headItems
             .map((part) => {
-                const connection = animalConnection.find(({ type }) => type === part);
+                const connection = animalConnection.find(({ type }) => type === part) || '';
                 if (connection) {
                     return connection;
                 }
-                return undefined;
+                return;
             })
             .find((item) => item);
 
@@ -41,7 +41,7 @@ const useConnections = (
                         .split('_')
                         .filter((item) => item !== nftId)
                         .join('_');
-                    return itemType == groupName;
+                    return itemType === groupName;
                 });
 
                 let availableItems = userCosmetics[groupName] ?? [];
@@ -68,4 +68,5 @@ const useConnections = (
         return groups;
     }, [animalConnection, userCosmetics, allowedItems, nftId]);
 };
+
 export default useConnections;

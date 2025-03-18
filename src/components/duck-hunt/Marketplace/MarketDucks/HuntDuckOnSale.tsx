@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { generatePath, useHistory } from 'react-router';
+import { generatePath, useNavigate } from 'react-router-dom';
 
 import { roundAmount } from '$shared/domain/amounts';
 import DECIMALS from '$shared/domain/decimals';
@@ -24,7 +24,7 @@ interface Props {
 }
 
 const HuntDuckOnSale = ({ duck, disabled, className }: Props): JSX.Element => {
-    const history = useHistory();
+    const navigate = useNavigate();
     const { t } = useTranslation();
     const { data: eggBalance = 0 } = useEggBalance();
     const { data: eggPrice = 0 } = useEggPrice();
@@ -57,7 +57,7 @@ const HuntDuckOnSale = ({ duck, disabled, className }: Props): JSX.Element => {
             await waitForTransaction();
             showSuccessMessage(t, 'duckpage.auction.bought_instantly');
 
-            history.push(ROUTES.HUNT_NEED_DUCK_MY_DUCKS);
+            navigate(ROUTES.HUNT_NEED_DUCK_MY_DUCKS);
         } catch (e) {
             const error = e as Error;
             showErrorMessage(t, error.message, e);
@@ -66,8 +66,10 @@ const HuntDuckOnSale = ({ duck, disabled, className }: Props): JSX.Element => {
 
     const handleClick = useEffectiveCallback(async () => {
         if (instantPrice > eggBalance) {
-            history.push(ROUTES.HUNT_GET_EGG, {
-                missingEggs: roundAmount((instantPrice - eggBalance) / DECIMALS.EGG, 'EGG'),
+            navigate(ROUTES.HUNT_GET_EGG, {
+                state: {
+                    missingEggs: roundAmount((instantPrice - eggBalance) / DECIMALS.EGG, 'EGG'),
+                },
             });
         } else {
             await handleBuy();

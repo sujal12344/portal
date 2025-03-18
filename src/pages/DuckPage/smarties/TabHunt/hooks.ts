@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { useQueryClient } from 'react-query';
 import { useSelector } from 'react-redux';
 import { generatePath } from 'react-router';
-import { useHistory, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 
 import { ROUTES } from '$/constants';
 import useDappStatic from '$/hooks/dapp/useDappStatic';
@@ -20,13 +20,13 @@ import { useSetRecoilState } from 'recoil';
 import { duckPageRefetchAtom } from '../../config';
 
 const useHuntHandlers = (): { handleSend: () => void; handleBuyAndSend: () => void } => {
-    const history = useHistory();
+    const navigate = useNavigate();
     const { data: glassesPrice } = useDappStatic(duckHuntService, 'accessItemPrice');
     const queryClient = useQueryClient();
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
     const setTs = useSetRecoilState(duckPageRefetchAtom);
-    const { data: { assetId, name } = { assetId: '' } } = useDuckDetailsV2(nftId);
+    const { data: { assetId, name } = { assetId: '' } } = useDuckDetailsV2(nftId || '');
 
     const authType = useSelector(authTypeSelector);
     const { data: extraFee } = useOracleStaticValue('extraFee');
@@ -42,7 +42,7 @@ const useHuntHandlers = (): { handleSend: () => void; handleBuyAndSend: () => vo
 
             await waitForTransaction();
             setTs(Date.now());
-            history.replace(generatePath(ROUTES.DUCK, { nftId, tab: EDuckTabs.MAIN }));
+            navigate(generatePath(ROUTES.DUCK, { nftId: nftId ?? null, tab: EDuckTabs.MAIN }), { replace: true });
 
             showSuccessMessage(t, 'portfolio.sent_to_duck_hunt', { duckName: name });
         } catch (err) {
@@ -67,7 +67,7 @@ const useHuntHandlers = (): { handleSend: () => void; handleBuyAndSend: () => vo
             await waitForTransaction();
             setTs(Date.now());
             await queryClient.invalidateQueries(['duck-details', nftId]);
-            history.replace(generatePath(ROUTES.DUCK, { nftId, tab: EDuckTabs.MAIN }));
+            navigate(generatePath(ROUTES.DUCK, { nftId: nftId ?? null, tab: EDuckTabs.MAIN }), { replace: true });
 
             showSuccessMessage(t, 'portfolio.you_bought_glasses');
         } catch (err) {

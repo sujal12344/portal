@@ -1,4 +1,5 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 
 import arrowLeftIcon from '$/assets/sprite/full-arrow-left.svg';
 import Overlay from '$/components/Overlay';
@@ -10,7 +11,6 @@ import useLevelInfo from '$/hooks/hunt/useLevelInfo';
 import useSkillResetPrice from '$/hooks/hunt/useSkillResetPrice';
 import useUserSkills from '$/hooks/hunt/useUserSkills';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import history from '$/services/history';
 import { getPrice } from '$/utils/ducks';
 
 import st from './DuckHuntProfileSkills.module.scss';
@@ -19,6 +19,7 @@ import SkillTree from './smarties/SkillTree/SkillTree';
 
 const DuckHuntProfileSkills: React.FC = () => {
     const levelInfo = useLevelInfo();
+    const navigate = useNavigate();
     const { data: skills } = useUserSkills();
     const { data: price = 0 } = useSkillResetPrice({
         currentLevel: levelInfo.currentLevel,
@@ -26,12 +27,12 @@ const DuckHuntProfileSkills: React.FC = () => {
     });
 
     const handleClose = useEffectiveCallback(() => {
-        const hasHistory = history.length > 1;
+        const hasHistory = window.history.length > 1;
 
         if (hasHistory) {
-            history.goBack();
+            navigate(-1);
         } else {
-            history.replace(ROUTES.HUNT_PROFILE);
+            navigate(ROUTES.HUNT_PROFILE, { replace: true });
         }
     });
 

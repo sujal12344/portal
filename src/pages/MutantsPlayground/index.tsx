@@ -1,6 +1,6 @@
 import { FC, useEffect, useState } from 'react';
 import { getMutant } from './utils/getPlaygroundImages';
-import { useHistory } from 'react-router';
+import { useNavigate } from 'react-router-dom';
 import GeneControls from './components/GeneControls';
 import st from './MutantPlayground.module.css';
 import getRandomGenes from './utils/getRandomGenes';
@@ -10,16 +10,16 @@ const MutantPlayground: FC = () => {
         const params = new URLSearchParams(window.location.search);
         return params.get('gene') || getRandomGenes();
     });
-    const history = useHistory();
+    const navigate = useNavigate();
     const [selectedCosmetics, setSelectedCosmetics] = useState<string[]>([]);
     const mutantImage = getMutant(gene, selectedCosmetics);
     const hasMutantImage = mutantImage !== undefined;
 
     useEffect(() => {
         if (gene) {
-            history.push(`?gene=${gene}`);
+            navigate(`?gene=${gene}`);
         }
-    }, [gene, history]);
+    }, [gene, navigate]);
 
     return (
         <div className={st.container}>

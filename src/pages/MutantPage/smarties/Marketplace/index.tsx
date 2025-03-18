@@ -2,7 +2,7 @@ import { FC, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useQueryClient } from 'react-query';
 import { generatePath, useLocation } from 'react-router';
-import { useHistory, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 
 import Button from '$/components/common/Button';
 import Input from '$/components/common/Input';
@@ -14,7 +14,7 @@ import useInitAuction from './hooks';
 import st from './Marketplace.module.scss';
 
 const Marketplace: FC = () => {
-    const history = useHistory();
+    const navigate = useNavigate();
     const queryClient = useQueryClient();
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
@@ -41,7 +41,7 @@ const Marketplace: FC = () => {
         onTradeSendStart: () => setDisabled(true),
         onTradeSendSuccess: async () => {
             await queryClient.invalidateQueries(['mutant-details', nftId]);
-            history.push(generatePath(ROUTES.MUTANT, { nftId, tab: EMutantTabs.MAIN }));
+            navigate(generatePath(ROUTES.MUTANT, { nftId: nftId ?? '', tab: EMutantTabs.MAIN }));
         },
         onTradeSendEnd: () => setDisabled(false),
         setInitialPriceInvalidState: setInitialPriceInvalid,

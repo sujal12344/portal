@@ -1,6 +1,6 @@
 import dayjs from 'dayjs';
 import { useState } from 'react';
-import { useHistory } from 'react-router';
+import { useNavigate } from 'react-router-dom';
 
 import { DATE } from '$/constants';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
@@ -22,14 +22,14 @@ interface Props {
 
 const Calendar = ({ initialMonth, caughtEggs, onDayClick, onMonthChange, rewards }: Props): JSX.Element => {
     const [currentMonth, setCurrentMonth] = useState(() => new Date(initialMonth));
-    const history = useHistory();
+    const navigate = useNavigate();
 
     const nextMonth = useEffectiveCallback(() => {
         const nextMonth = dayjs(currentMonth).add(1, 'month');
         setCurrentMonth(nextMonth.toDate());
         const formattedDate = nextMonth.format(DATE);
         onMonthChange(formattedDate);
-        history.push(`/admin/hunt/calendar?date=${formattedDate}`);
+        navigate(`/admin/hunt/calendar?date=${formattedDate}`);
     });
 
     const prevMonth = useEffectiveCallback(() => {
@@ -37,7 +37,7 @@ const Calendar = ({ initialMonth, caughtEggs, onDayClick, onMonthChange, rewards
         setCurrentMonth(prevMonth.toDate());
         const formattedDate = prevMonth.format(DATE);
         onMonthChange(formattedDate);
-        history.push(`/admin/hunt/calendar?date=${formattedDate}`);
+        navigate(`/admin/hunt/calendar?date=${formattedDate}`);
     });
 
     return (

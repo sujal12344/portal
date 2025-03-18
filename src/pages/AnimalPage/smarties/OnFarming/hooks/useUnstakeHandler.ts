@@ -2,7 +2,6 @@ import { useTranslation } from 'react-i18next';
 
 import { AnimalType } from '$shared/types/animals';
 
-import { ROUTES } from '$/constants';
 import useAnimalDetailsV2, { animalDetailsQueryKey } from '$/hooks/animals/useAnimalDetailsV2';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import { useRouteParams } from '$/hooks/react-router';
@@ -39,7 +38,7 @@ const useInvokeUnstake = (animalId: animalId, animalType: AnimalType) => {
 };
 
 const useOnFarmingHandlers = (animalType: AnimalType): (() => Promise<void>) => {
-    const { nftId } = useRouteParams(ROUTES[animalType]);
+    const { nftId } = useRouteParams();
     const { t } = useTranslation();
     const invokeUnstake = useInvokeUnstake(nftId, animalType);
 

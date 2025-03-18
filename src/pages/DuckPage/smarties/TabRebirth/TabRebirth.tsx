@@ -1,7 +1,7 @@
 import { FC, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { generatePath } from 'react-router';
-import { useHistory } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 import Swal from 'sweetalert2';
 
@@ -26,7 +26,7 @@ import RebirthOutcomes from '../RebirthOutcomes';
 import st from './TabRebirth.module.scss';
 
 const TabRebirth: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
-    const history = useHistory();
+    const navigate = useNavigate();
     const { t } = useTranslation();
     const { authType } = useAuth();
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress(data.owner);
@@ -72,7 +72,7 @@ const TabRebirth: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
 
             await waitForTransaction();
             Swal.close();
-            history.replace(generatePath(ROUTES.REBIRTH, { nftId: assetId }));
+            navigate(generatePath(ROUTES.REBIRTH, { nftId: assetId }));
         } catch (e) {
             Swal.close();
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));

@@ -91,7 +91,7 @@ const getTags = (params: IGetTags): TGetTags[] => {
             content: (
                 <>
                     {t('duck.huntPower')}
-                    <strong>{huntPower.toFixed(0)}</strong>
+                    <strong>{huntPower}</strong>
                 </>
             ),
             id: `power_${assetId}`,

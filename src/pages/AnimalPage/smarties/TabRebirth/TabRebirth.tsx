@@ -1,7 +1,7 @@
 import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 import { generatePath } from 'react-router';
-import { useHistory, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 
 import { AnimalType } from '$shared/types/animals';
 
@@ -27,13 +27,13 @@ type TabRebirthProps = {
 };
 
 const TabRebirth: FC<TabRebirthProps> = ({ animal }: { animal: AnimalType }) => {
-    const history = useHistory();
+    const navigate = useNavigate();
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
     const { authType } = useAuth();
     const animalName = animal.toLowerCase();
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress(animal);
-    const { data: { assetId } = {} } = useAnimalDetailsV2(nftId, animal);
+    const { data: { assetId } = {} } = useAnimalDetailsV2(nftId || '', animal);
 
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const firstRebirthAssetPrice = animal === AnimalType.FELINES ? 'Pete' : 'Waves';
@@ -85,7 +85,7 @@ const TabRebirth: FC<TabRebirthProps> = ({ animal }: { animal: AnimalType }) => 
 
             await waitForTransaction();
             Swal.close();
-            history.replace(generatePath(ROUTES[`REBIRTH_${animal}`], { nftId: assetId }));
+            navigate(generatePath(ROUTES[`REBIRTH_${animal}`], { nftId: assetId }));
         } catch (e) {
             Swal.close();
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));

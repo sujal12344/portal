@@ -2,7 +2,7 @@ import { useContext } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useQueryClient } from 'react-query';
 import { useSelector } from 'react-redux';
-import { useHistory, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 
 import { ROUTES } from '$/constants';
 import { SandContext, useSandPrice } from '$/hooks/items/UseSand';
@@ -20,13 +20,13 @@ import showError from '$/utils/showError';
 import { useImageCacheReset } from '../../hooks';
 
 const useFarmingHandlers = (): { handleSend: () => void; handleBuyAndSend: () => void } => {
-    const history = useHistory();
+    const navigate = useNavigate();
     const queryClient = useQueryClient();
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
     const imageCacheReset = useImageCacheReset();
 
-    const { data, data: { assetId, name } = {} } = useTurtleDetailsV2(nftId);
+    const { data, data: { assetId, name } = {} } = useTurtleDetailsV2(nftId || '');
     const { data: sandPrice } = useSandPrice();
     const { sandColorLetter } = useContext(SandContext);
     const authType = useSelector(authTypeSelector);
@@ -50,7 +50,7 @@ const useFarmingHandlers = (): { handleSend: () => void; handleBuyAndSend: () =>
             imageCacheReset();
             await queryClient.invalidateQueries(['turtle-details', nftId]);
 
-            history.push(getUrl(ROUTES.TURTLE, { nftId, tab: ETurtleTabs.MAIN }));
+            navigate(getUrl(ROUTES.TURTLE, { nftId, tab: ETurtleTabs.MAIN }));
 
             showSuccessMessage(t, 'portfolio.sent_to_farming', { turtleName: name });
         } catch (err) {

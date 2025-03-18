@@ -2,7 +2,7 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react';
 import { Trans } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
-import { Redirect } from 'react-router-dom';
+import { Navigate } from 'react-router-dom';
 
 import { GameplayEvents, WarsStage } from '$shared/enums';
 import type { GameplayTurnState, WarsState } from '$shared/types';
@@ -128,7 +128,7 @@ const Gameplay: FC = () => {
         let pageContent: ReactElement;
 
         if (!wars.farm || !wars.duck) {
-            pageContent = <Redirect to="/promo/fight" />;
+            pageContent = <Navigate to="/promo/fight" />;
         } else if (wars.outcome && !turnState.time) {
             pageContent = <Result auth={auth} wars={wars} />;
         } else {

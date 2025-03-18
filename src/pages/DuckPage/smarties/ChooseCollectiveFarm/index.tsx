@@ -32,7 +32,7 @@ const ChooseCollectiveFarm: FC<IProps> = ({ darkTheme, className, currentFarm, s
     const { isOpen, setOpen } = useToggleOpen();
 
     const { isLoading, farmsWithStats } = useCollectiveFarmsWithStats();
-    const { data: duck } = useDuckDetailsV2(nftId);
+    const { data: duck } = useDuckDetailsV2(nftId || '');
     const { data: warsDetails } = useDuckAtWarsDetails(duck?.assetId || '');
 
     const { farmContract = '' } = warsDetails || {};

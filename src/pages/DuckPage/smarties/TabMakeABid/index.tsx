@@ -29,9 +29,9 @@ const TabMakeABid: FC<PropsTabMakeABid> = ({ animal }) => {
 
     const { highestBidValue } = useBids();
 
-    const { data: duckDetails } = useDuckDetailsV2(animal === AnimalType.DUCKS ? nftId : '');
-    const { data: turtleDetails } = useTurtleDetailsV2(animal === AnimalType.TURTLES ? nftId : '');
-    const { data: animalDetails } = useAnimalDetailsV2(animal ? nftId : '', animal as AnimalType);
+    const { data: duckDetails } = useDuckDetailsV2(animal === AnimalType.DUCKS ? (nftId ?? '') : '');
+    const { data: turtleDetails } = useTurtleDetailsV2(animal === AnimalType.TURTLES ? (nftId ?? '') : '');
+    const { data: animalDetails } = useAnimalDetailsV2(animal ? (nftId ?? '') : '', animal as AnimalType);
 
     const data = duckDetails || turtleDetails || animalDetails;
 

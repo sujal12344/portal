@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import cn from 'classnames';
-import { useHistory, useLocation } from 'react-router';
+import { useNavigate, useLocation } from 'react-router-dom';
 import st from '../DynamicFilters.module.scss';
 import ClassLockedFilter from './ClassLockedFilter';
 import SortByProps from './SortByProps';
@@ -14,7 +14,7 @@ import TypeFilters from '../TypeFilters';
 
 const PropsFilters = ({ isDesktop }: { isDesktop: boolean }): JSX.Element | null => {
     const [toggleFilters, setToggleFilters] = useState(false);
-    const history = useHistory();
+    const navigate = useNavigate();
     const { pathname } = useLocation();
     const itemType = pathname.split('/')[3];
     const { t } = useTranslation();
@@ -22,7 +22,7 @@ const PropsFilters = ({ isDesktop }: { isDesktop: boolean }): JSX.Element | null
 
     const updateUrl = (params) => {
         const newUrl = `${pathname}?${params.toString()}`;
-        history.push(newUrl);
+        navigate(newUrl);
     };
 
     if (itemType === 'items' || !Array.isArray(nfts)) return null;

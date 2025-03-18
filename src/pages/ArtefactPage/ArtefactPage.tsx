@@ -1,5 +1,5 @@
 import { useEffect, useMemo } from 'react';
-import { Redirect, generatePath } from 'react-router';
+import { Navigate, generatePath } from 'react-router-dom';
 
 import { DUCK_COLORS } from '$shared/constants';
 
@@ -45,7 +45,7 @@ const ArtefactPage = (): JSX.Element => {
     const peteIssuer = artefact?.issuer || '';
     if (peteService.isPete(peteIssuer)) {
         return (
-            <Redirect
+            <Navigate
                 to={generatePath(ROUTES.PETE, {
                     nftId: peteId,
                 })}

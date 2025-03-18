@@ -1,12 +1,11 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useHistory } from 'react-router';
+import { useNavigate } from 'react-router-dom';
 import { useRecoilState } from 'recoil';
 
 import { IArtefactV2 } from '$shared/types';
 
 import SelectArtefactForArtefactModal from '$/components/old-pages/Portfolio/components/Modals/ArtefactModal/SelectArtefactForArtefactModal';
-import { ROUTES } from '$/constants';
 import { artefactQueryKey } from '$/hooks/items/useArtefact';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import { useRouteParams } from '$/hooks/react-router';
@@ -24,8 +23,8 @@ import useArtefactUserV2 from '$/hooks/items/useArtefactUserV2';
 
 const SelectArtefactToCopyModal = (): JSX.Element => {
     const { artefact } = usePageData();
-    const { nftId: artefactId } = useRouteParams(ROUTES.ITEM);
-    const history = useHistory();
+    const { nftId: artefactId } = useRouteParams();
+    const navigate = useNavigate();
     const { t } = useTranslation();
     const { userAddress, authType } = useAuth();
     const { data: userArtefacts } = useArtefactUserV2(userAddress);
@@ -65,7 +64,7 @@ const SelectArtefactToCopyModal = (): JSX.Element => {
             await invalidateQueryCache();
             showSuccessMessage(t, 'Item Duplicated!');
             setCurrentModelType(ARTEFACT_LIST_MODAL_TYPE.NONE);
-            history.push(`/portfolio/${userAddress}/items`);
+            navigate(`/portfolio/${userAddress}/items`);
         } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(message, e));
         }

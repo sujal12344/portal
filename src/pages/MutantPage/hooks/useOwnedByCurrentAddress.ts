@@ -7,7 +7,7 @@ import { authAddressSelector } from '$/store/selectors';
 const useOwnedByCurrentAddress = (): boolean => {
     const { nftId } = useParams<{ nftId: string }>();
 
-    const { data } = useMutantDetails(nftId);
+    const { data } = useMutantDetails(nftId || '');
 
     const authAddress = useSelector(authAddressSelector);
 

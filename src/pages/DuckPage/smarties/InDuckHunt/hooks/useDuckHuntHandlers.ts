@@ -23,7 +23,7 @@ const useDuckHuntHandlers = (): { handleUnlock: () => void; handleRequestUnlock:
     const { userAddress, requireSignature, publicKey } = useAuth();
     const [loading, setLoading] = useState(false);
     const setTs = useSetRecoilState(duckPageRefetchAtom);
-    const { data: { assetId, inHunt } = {}, refetch } = useDuckDetailsV2(nftId);
+    const { data: { assetId, inHunt } = {}, refetch } = useDuckDetailsV2(nftId || '');
     const { data: extraFee } = useOracleStaticValue('extraFee');
 
     const authType = useSelector(authTypeSelector);

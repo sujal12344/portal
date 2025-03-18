@@ -2,7 +2,7 @@ import { FC, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useQueryClient } from 'react-query';
 import { useSelector } from 'react-redux';
-import { Redirect, useHistory, useParams } from 'react-router-dom';
+import { Navigate, useNavigate, useParams } from 'react-router-dom';
 
 import { isAddress } from '$shared/domain/guards';
 
@@ -26,14 +26,14 @@ import { useOwnedByCurrentAddress } from '../../hooks';
 import st from './TabSend.module.scss';
 
 const TabSend: FC = () => {
-    const history = useHistory();
+    const navigate = useNavigate();
     const queryClient = useQueryClient();
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
 
     const [recipient, setRecipient] = useState('');
 
-    const { data } = useMutantDetails(nftId);
+    const { data } = useMutantDetails(nftId || '');
 
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress();
     const authType = useSelector(authTypeSelector);
@@ -53,7 +53,7 @@ const TabSend: FC = () => {
                 await waitForTransaction();
                 await queryClient.invalidateQueries(['mutant-details', nftId]);
 
-                history.push(getUrl(ROUTES.MUTANT, { nftId, tab: EMutantTabs.MAIN }));
+                navigate(getUrl(ROUTES.MUTANT, { nftId, tab: EMutantTabs.MAIN }));
 
                 showSuccessMessage(t, 'duckpage.token_sent');
             } catch (err) {
@@ -65,7 +65,7 @@ const TabSend: FC = () => {
     });
 
     if (!isOwnedByCurrentAddress) {
-        return <Redirect to={getUrl(ROUTES.MUTANT, { nftId, tab: EMutantTabs.MAIN })} />;
+        return <Navigate to={getUrl(ROUTES.MUTANT, { nftId, tab: EMutantTabs.MAIN })} />;
     }
 
     return (

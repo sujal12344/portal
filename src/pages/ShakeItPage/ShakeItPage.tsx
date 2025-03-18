@@ -48,7 +48,7 @@ const ShakeItPage: FC = () => {
         claimedResult: false,
     });
     const { authType, userAddress } = useAuth();
-    const { nftId } = useRouteParams(ROUTES.SHAKEIT);
+    const { nftId } = useRouteParams();
     const shakeableItemImg = artefactService.getItemImage(state.item?.name);
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const { t } = useTranslation();

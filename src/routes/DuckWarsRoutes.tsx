@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { Route, Switch } from 'react-router-dom';
+import { Route, Routes } from 'react-router-dom';
 
 import PageLoader from '$/components/common/PageLoader';
 import DuckWarsBase from '$/components/layout/DuckWarsBase';
@@ -11,10 +11,10 @@ const ChooseCollectiveFarmPage = lazy(
 const DuckWarsRoutes = (): JSX.Element => (
     <DuckWarsBase>
         <Suspense fallback={<PageLoader />}>
-            <Switch>
-                <Route path="/w2/promo/fight/farms" component={ChooseCollectiveFarmPage} />
-                <Route path="/w2/choose-collective-farm" component={ChooseCollectiveFarmPage} />
-            </Switch>
+            <Routes>
+                <Route path="/w2/promo/fight/farms" element={<ChooseCollectiveFarmPage />} />
+                <Route path="/w2/choose-collective-farm" element={<ChooseCollectiveFarmPage />} />
+            </Routes>
         </Suspense>
     </DuckWarsBase>
 );

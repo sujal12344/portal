@@ -31,7 +31,7 @@ const TabFarming: FC = () => {
     const { userHasSands, changeNftId, farmPower } = useContext(SandContext);
 
     useEffect(() => {
-        changeNftId(nftId);
+        changeNftId(nftId || '');
     }, [changeNftId, nftId]);
     const { data: perchPrice } = useSandPrice();
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress();

@@ -26,9 +26,9 @@ interface IProps {
 
 const InDuckHunt: FC<IProps> = ({ onlyInHunt }) => {
     const { t } = useTranslation();
-    const { nftId } = useParams<{ nftId: duckId }>();
+    const { nftId = '' } = useParams<{ nftId: string }>();
     const { isDesktop } = useWindowSize();
-    const { data } = useDuckHuntDetailsV2(nftId);
+    const { data } = useDuckHuntDetailsV2(nftId!);
     const {
         hunt: {
             dailyLimit = 0,

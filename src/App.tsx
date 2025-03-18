@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Router } from 'react-router-dom';
+import { BrowserRouter as Router } from 'react-router-dom';
 import { ToastContainer } from 'react-toastify';
 
 import 'react-toastify/dist/ReactToastify.css';
@@ -12,11 +12,10 @@ import NewsModal from '$/components/modals/NewsModal';
 import useAppConfig from '$/hooks/useAppConfig';
 import useDynamicVh from '$/hooks/useDynamicVh';
 import UnderConstructionPage from '$/pages/UnderConstructionPage';
-import history from '$/services/history';
 
 import '$/styles/global.css';
 import useEventStyles from './hooks/features/useEventStyles';
-import Routes from './Routes';
+import BrowserRoutes from './Routes';
 import './Vendor';
 import CustomAnimations from './customAnimations';
 
@@ -35,9 +34,9 @@ const App = (): JSX.Element => {
     }
 
     return (
-        <Router history={history}>
+        <Router>
             <CustomAnimations />
-            <Routes />
+            <BrowserRoutes />
             <NewsModal />
             <ToastContainer position="top-right" />
         </Router>

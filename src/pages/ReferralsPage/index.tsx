@@ -16,8 +16,8 @@ import st from './Referrals.module.scss';
 const ReferralsPage: FC<WithTranslation> = ({ t }) => {
     const { address } = useParams<Record<string, string>>();
     const items = usePageData();
-    const referrals = useReferrerData(address);
-    const ranking = useReferrerRanking(address);
+    const referrals = useReferrerData(address || '');
+    const ranking = useReferrerRanking(address || '');
 
     const copyReferralLink = (e) => {
         e.preventDefault();

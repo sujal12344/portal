@@ -1,10 +1,10 @@
-import { VFC } from 'react';
+import { FC } from 'react';
 
 import SimpleCardsList from '../../components/SimpleCardsList';
 import StepDescription from '../../components/StepDescription';
 import st from './SecondStep.module.scss';
 
-const SecondStep: VFC = () => (
+const SecondStep: FC = () => (
     <div className={st.container}>
         <StepDescription
             className={st.description}
@@ -12,7 +12,6 @@ const SecondStep: VFC = () => (
             title="duck_hunt_landing.second_step.title"
             text="duck_hunt_landing.second_step.description"
         />
-
         <SimpleCardsList />
     </div>
 );

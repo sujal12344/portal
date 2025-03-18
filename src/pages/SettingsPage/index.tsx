@@ -49,15 +49,17 @@ const SettingsPage: FC = ({ i18n }: Ti18n) => {
 
     return (
         <>
-            {getSettingsItems({ address, selectedLanguage, handleChangeLanguage }).map(({ i18nKey, component }) => (
-                <div className={st.row} key={i18nKey}>
-                    <span className={st.label}>
-                        <Trans i18nKey={i18nKey} />
-                    </span>
+            {getSettingsItems({ address: address || '', selectedLanguage, handleChangeLanguage }).map(
+                ({ i18nKey, component }) => (
+                    <div className={st.row} key={i18nKey}>
+                        <span className={st.label}>
+                            <Trans i18nKey={i18nKey} />
+                        </span>
 
-                    {component}
-                </div>
-            ))}
+                        {component}
+                    </div>
+                ),
+            )}
         </>
     );
 };

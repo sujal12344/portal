@@ -1,6 +1,6 @@
 import { Trans } from 'react-i18next';
 import { generatePath } from 'react-router';
-import { Redirect } from 'react-router-dom';
+import { Navigate } from 'react-router-dom';
 
 import Preloader from '$/components/common/Preloader';
 import Tag from '$/components/common/Tag';
@@ -22,7 +22,7 @@ import TurnIntoDuck from './smarties/TurnIntoDuck';
 import './GenesisDucklingPage.scss';
 
 const GenesisDucklingPage = (): JSX.Element => {
-    const { nftId } = useRouteParams(ROUTES.DUCKLING);
+    const { nftId } = useRouteParams();
     const { userAddress } = useAuth();
 
     const maxToFeed = useFeedLimit();
@@ -43,11 +43,11 @@ const GenesisDucklingPage = (): JSX.Element => {
     }
 
     if (grown && !grownInto) {
-        return <Redirect to={ROUTES.HATCH_DUCK} />;
+        return <Navigate to={ROUTES.HATCH_DUCK} />;
     }
 
     if (grown && grownInto) {
-        return <Redirect to={generatePath(ROUTES.DUCK, { nftId: grownInto })} />;
+        return <Navigate to={generatePath(ROUTES.DUCK, { nftId: grownInto, tab: '' })} />;
     }
 
     return (

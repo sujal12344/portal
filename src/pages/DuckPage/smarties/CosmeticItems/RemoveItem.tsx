@@ -1,7 +1,6 @@
 import { useTranslation } from 'react-i18next';
 
 import Button from '$/components/common/Button';
-import { ROUTES } from '$/constants';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import { useRouteParams } from '$/hooks/react-router';
 import useAuth from '$/hooks/useAuth';
@@ -22,7 +21,7 @@ interface Props {
 }
 const RemoveItem = ({ roboDuckId, nameItem, userChoice, closeButton }: Props): JSX.Element => {
     const { authType } = useAuth();
-    const { nftId: duckId } = useRouteParams(ROUTES.DUCK);
+    const { nftId: duckId } = useRouteParams();
     const setTs = useSetRecoilState(duckPageRefetchAtom);
     const { t } = useTranslation();
     const { data: extraFee } = useOracleStaticValue('extraFee');

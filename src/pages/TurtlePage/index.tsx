@@ -1,6 +1,6 @@
 import cn from 'classnames';
 import { FC, useMemo, useState } from 'react';
-import { Redirect, Route, Switch, generatePath } from 'react-router-dom';
+import { Navigate, generatePath, useMatch } from 'react-router-dom';
 
 import { TURTLE_COLORS } from '$shared/constants';
 import { AnimalType } from '$shared/types/animals';
@@ -34,11 +34,17 @@ interface Props {
 
 const TurtlePage: FC<Props> = ({ withoutHeader }) => {
     const [cacheTs, setCacheTs] = useState(0);
-    const { nftId } = useRouteParams(ROUTES.TURTLE);
+    const { nftId } = useRouteParams();
     const { isLoading, data, data: { achievements } = {} } = useTurtleDetailsV2(nftId);
     const parameters = useTurtleParams(data, { cacheTs });
     const { color = '', animalDetails, animalDetails: { name: title = '' } = {}, genoType } = parameters || {};
     const contextValue = useMemo(() => ({ resetImageCache: () => setCacheTs(Date.now()) }), [setCacheTs]);
+    const isMainTab = useMatch(ROUTES.TURTLE_MAIN_TAB);
+    const isSendTab = useMatch(ROUTES.TURTLE_SEND_TAB);
+    const isMakeABidTab = useMatch(ROUTES.TURTLE_MAKE_A_BID_TAB);
+    const isFarmingTab = useMatch(ROUTES.TURTLE_FARMING_TAB);
+    const isTradeTab = useMatch(ROUTES.TURTLE_TRADE_TAB);
+    const isRebirthTab = useMatch(ROUTES.TURTLE_REBIRTH_TAB);
 
     if (!isAssetId(nftId)) {
         return (
@@ -55,9 +61,10 @@ const TurtlePage: FC<Props> = ({ withoutHeader }) => {
     if (!data || !parameters) {
         return null;
     }
+
     if (data?.name.includes('DUCK')) {
         return (
-            <Redirect
+            <Navigate
                 to={generatePath(ROUTES.DUCK_MAIN_TAB, {
                     nftId,
                 })}
@@ -104,15 +111,18 @@ const TurtlePage: FC<Props> = ({ withoutHeader }) => {
                     </div>
 
                     <div className={st.content}>
-                        <Switch>
-                            <Route path={ROUTES.TURTLE_MAIN_TAB} component={TabMain} />
-                            <Route path={ROUTES.TURTLE_SEND_TAB} component={TabSend} />
-                            <Route path={ROUTES.TURTLE_MAKE_A_BID_TAB} component={TabMakeABid} />
-                            <Route path={ROUTES.TURTLE_FARMING_TAB} component={TabFarming} />
-                            <Route path={ROUTES.TURTLE_TRADE_TAB} component={TabTrade} />
-                            <Route path={ROUTES.TURTLE_REBIRTH_TAB} component={TabRebirth} />
-                            <Redirect from={ROUTES.TURTLE_NO_TAB} to={ROUTES.TURTLE_MAIN_TAB} />
-                        </Switch>
+                        {isMainTab && <TabMain />}
+                        {isSendTab && <TabSend />}
+                        {isFarmingTab && <TabFarming />}
+                        {isTradeTab && <TabTrade />}
+                        {isRebirthTab && <TabRebirth />}
+                        {isMakeABidTab && <TabMakeABid />}
+                        {!isMainTab &&
+                            !isSendTab &&
+                            !isFarmingTab &&
+                            !isTradeTab &&
+                            !isRebirthTab &&
+                            !isMakeABidTab && <TabMain />}
                     </div>
                 </div>
             </SandProvider>

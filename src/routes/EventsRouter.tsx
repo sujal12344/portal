@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { Route, Switch } from 'react-router-dom';
+import { Route, Routes } from 'react-router-dom';
 
 import { QR_HUNT_EVENT } from '$shared/enums';
 
@@ -14,7 +14,7 @@ const CodeRedeemPage = lazy(async () => import('../pages/QRHuntingLanding/CodeRe
 
 const EventsRouter = (): JSX.Element => (
     <Suspense fallback={<PageLoader />}>
-        <Switch>
+        <Routes>
             <Route path={ROUTES.PERMISSIONLESS_PROMO}>
                 <QrHuntContextProvider value={CONFIG[QR_HUNT_EVENT.PERMISSIONLESS]}>
                     <CodeRedeemPage />
@@ -40,9 +40,9 @@ const EventsRouter = (): JSX.Element => (
                     <CodeRedeemPage />
                 </QrHuntContextProvider>
             </Route>
-            <Route path={ROUTES.NFT_NYC} component={DuckHuntLanding} />
-            <Route path={ROUTES.METAVERSE_DAY} component={DuckHuntLanding} />
-        </Switch>
+            <Route path={ROUTES.NFT_NYC} element={<DuckHuntLanding />} />
+            <Route path={ROUTES.METAVERSE_DAY} element={<DuckHuntLanding />} />
+        </Routes>
     </Suspense>
 );
 

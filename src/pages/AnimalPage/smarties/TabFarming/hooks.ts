@@ -2,7 +2,7 @@ import { useContext } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useQueryClient } from 'react-query';
 import { useSelector } from 'react-redux';
-import { useHistory, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 
 import { AnimalCalls, AnimalType } from '$shared/types/animals';
 
@@ -22,12 +22,12 @@ import showError from '$/utils/showError';
 import { OracleData } from '$shared/services/oracle';
 
 const useFarmingHandlers = (animalType: AnimalType): { handleSend: () => void; handleBuyAndSend: () => void } => {
-    const history = useHistory();
+    const navigate = useNavigate();
     const queryClient = useQueryClient();
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
     const animalName = animalType.toLowerCase();
-    const { data, data: { assetId, name } = {} } = useAnimalDetailsV2(nftId, animalType);
+    const { data, data: { assetId, name } = {} } = useAnimalDetailsV2(nftId || '', animalType);
     const { data: price } = useOracleStaticValue(`${animalName}PerchFee` as keyof OracleData);
     const { data: stakingItemPrice } = useStakingItemPrice(Number(price));
     const { stakingItemColorLetter } = useContext(StakingItemContext);
@@ -54,7 +54,7 @@ const useFarmingHandlers = (animalType: AnimalType): { handleSend: () => void; h
             await waitForTransaction();
             await queryClient.invalidateQueries([`${animalType.toLowerCase()}-details`, nftId]);
 
-            history.push(getUrl(ROUTES[animalType], { nftId, tab: ETurtleTabs.MAIN }));
+            navigate(getUrl(ROUTES[animalType], { nftId, tab: ETurtleTabs.MAIN }));
 
             showSuccessMessage(t, 'portfolio.sent_to_farming', { turtleName: name });
         } catch (err) {

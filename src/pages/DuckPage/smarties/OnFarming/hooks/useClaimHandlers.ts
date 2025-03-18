@@ -22,9 +22,9 @@ const useOnFarmingHandlers = (): (() => void) => {
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
 
-    const { data: { assetId, locks = [] } = {} } = useDuckDetailsV2(nftId);
+    const { data: { assetId, locks = [] } = {} } = useDuckDetailsV2(nftId || '');
     const house = ducksService.getDuckHouseByLock(locks);
-    const invalidateCache = useInvalidateQueryCache(duckDetailsQueryKey(nftId));
+    const invalidateCache = useInvalidateQueryCache(duckDetailsQueryKey(nftId || ''));
 
     const authType = useSelector(authTypeSelector);
 

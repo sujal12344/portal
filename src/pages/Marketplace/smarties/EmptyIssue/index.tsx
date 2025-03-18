@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { useHistory, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { useSetRecoilState } from 'recoil';
 
 import Button from '$/components/common/Button';
@@ -10,14 +10,14 @@ import filtersAtom, { DEFAULT_FILTERS } from '../../state/filters';
 import st from './EmptyIssue.module.scss';
 
 const EmptyIssue = ({ animalType }: { animalType: string }): JSX.Element => {
-    const history = useHistory();
+    const navigate = useNavigate();
     const { pathname } = useLocation();
     const { t } = useTranslation();
 
     const setFilters = useSetRecoilState(filtersAtom);
 
     const handleResetFilters = useEffectiveCallback(() => {
-        history.replace(pathname);
+        navigate(pathname, { replace: true });
         setFilters(DEFAULT_FILTERS);
     });
 

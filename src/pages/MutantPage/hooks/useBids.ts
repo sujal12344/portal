@@ -40,8 +40,8 @@ type TUseBids = {
 const useBids = (): TUseBids => {
     const { nftId } = useParams<{ nftId: string }>();
 
-    const { data: auctionDetails } = useAuctionData(nftId);
-    const { data: newBids = [] } = useBidsForAsset(nftId);
+    const { data: auctionDetails } = useAuctionData(nftId || '');
+    const { data: newBids = [] } = useBidsForAsset(nftId || '');
 
     const auctionId = auctionDetails?.auctionId;
     const eggSell = auctionDetails?.currency !== 'WAVES';

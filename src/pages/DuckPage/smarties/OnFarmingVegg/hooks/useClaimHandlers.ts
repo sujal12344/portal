@@ -21,11 +21,13 @@ const useOnFarmingVeggHandlers = (): (() => void) => {
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
 
-    const { data: { assetId } = {} } = useDuckDetailsV2(nftId);
-    const invalidateCache = useInvalidateQueryCache(duckDetailsQueryKey(nftId));
+    // Ensure 'data' is always destructurable
+    const { data = {} } = nftId ? useDuckDetailsV2(nftId) : {};
+    const { assetId } = data as Partial<Record<string, string>>;
+
+    const invalidateCache = useInvalidateQueryCache(duckDetailsQueryKey(nftId || ''));
 
     const authType = useSelector(authTypeSelector);
-
     const { data: extraFee } = useOracleStaticValue('extraFee');
 
     return useEffectiveCallback(async () => {

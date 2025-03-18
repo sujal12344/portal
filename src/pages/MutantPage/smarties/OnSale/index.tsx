@@ -20,8 +20,8 @@ const OnSale: FC = () => {
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
 
-    const { data: mutantData } = useMutantDetails(nftId);
-    const { data: auctionDetails } = useAuctionData(nftId);
+    const { data: mutantData } = useMutantDetails(nftId || '');
+    const { data: auctionDetails } = useAuctionData(nftId || '');
     const { isBids, bidsCount, highestBidValue } = useBids();
     const { handleRemove, handleAcceptHighestBid, handleInstantBuy } = useOnSaleHandlers();
 

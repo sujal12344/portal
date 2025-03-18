@@ -33,14 +33,14 @@ const OnSale: FC = () => {
     const { pathname } = useLocation();
     const animalType = pathname.split('/')[1].toUpperCase() as AnimalType;
 
-    const { data: duckData } = useDuckDetailsV2(animalType === AnimalType.DUCKS ? nftId : '');
-    const { data: turtleData } = useTurtleDetailsV2(animalType === AnimalType.TURTLES ? nftId : '');
+    const { data: duckData } = useDuckDetailsV2(animalType === AnimalType.DUCKS ? (nftId ?? '') : '');
+    const { data: turtleData } = useTurtleDetailsV2(animalType === AnimalType.TURTLES ? (nftId ?? '') : '');
     const { data: animalData } = useAnimalDetailsV2(
-        animalType !== AnimalType.DUCKS && animalType !== AnimalType.TURTLES ? nftId : '',
+        animalType === AnimalType.CANINES || animalType === AnimalType.FELINES ? (nftId ?? '') : '',
         animalType,
     );
     const onSale = duckData?.onSale || turtleData?.onSale || animalData?.onSale;
-    const { data: rentalData } = useFetchAnimalOnRental(onSale ? nftId : '');
+    const { data: rentalData } = useFetchAnimalOnRental(onSale && nftId ? nftId : '');
 
     let data;
     let description;

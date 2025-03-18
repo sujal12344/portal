@@ -4,7 +4,6 @@ import { useSetRecoilState } from 'recoil';
 import { roundAmount, unitAmount } from '$shared/domain/amounts';
 import { limit } from '$shared/utils';
 
-import { ROUTES } from '$/constants';
 import useBabyDuckDetails, { babyDuckQueryKey } from '$/hooks/baby-ducks/useBabyDuckDetails';
 import { useSpiceBalance } from '$/hooks/balances';
 import { dappStaticQueryKey } from '$/hooks/dapp/useDappStatic';
@@ -25,7 +24,7 @@ import { isFeedingAtom } from '../../../state';
 const Feed = (): JSX.Element => {
     const { t } = useTranslation();
     const { authType } = useAuth();
-    const { nftId } = useRouteParams(ROUTES.DUCKLING);
+    const { nftId } = useRouteParams();
     const { data: duckling } = useBabyDuckDetails(nftId);
     const { data: balance } = useSpiceBalance();
     const setFeeding = useSetRecoilState(isFeedingAtom);

@@ -1,5 +1,5 @@
 import { Trans, useTranslation } from 'react-i18next';
-import { generatePath, useHistory } from 'react-router-dom';
+import { generatePath, useNavigate } from 'react-router-dom';
 
 import useAuth from '$/hooks/useAuth';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
@@ -19,7 +19,7 @@ const StartShakeButton = ({ transKey, artefactId }: Props): JSX.Element => {
     const { authType } = useAuth();
     const extraFee = useOracleStaticValue('extraFee');
     const { t } = useTranslation();
-    const history = useHistory();
+    const navigate = useNavigate();
 
     const startShake = async () => {
         try {
@@ -31,7 +31,7 @@ const StartShakeButton = ({ transKey, artefactId }: Props): JSX.Element => {
             );
             showSuccessMessage(t, 'common.loading');
             await waitForTransaction();
-            history.push(generatePath(ROUTES.SHAKEIT, { nftId: artefactId }));
+            navigate(generatePath(ROUTES.SHAKEIT, { nftId: artefactId }));
         } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
         }

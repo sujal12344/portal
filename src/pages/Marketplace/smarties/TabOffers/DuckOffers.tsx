@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { useHistory, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 
 import { ICachedMarketplaceDuckV2 } from '$shared/types/marketplaces';
 import { AnimalType } from '$shared/types/animals';
@@ -25,7 +25,7 @@ import { useTranslation } from 'react-i18next';
 
 const DuckOffers = (): JSX.Element => {
     const { userAddress } = useAuth();
-    const history = useHistory();
+    const navigate = useNavigate();
     const { t } = useTranslation();
 
     const location = useLocation();
@@ -68,7 +68,7 @@ const DuckOffers = (): JSX.Element => {
             animalType?: AnimalType;
         }) => {
             if (!userAddress) {
-                history.push(ROUTES.LOGIN);
+                navigate(ROUTES.LOGIN);
                 return;
             }
 
@@ -93,7 +93,7 @@ const DuckOffers = (): JSX.Element => {
             address: userAddress,
             dealType,
             eggPrice,
-            history,
+            history: location.state?.history || [],
             strategy,
             wavesPrice,
             animalType: AnimalType.DUCKS,

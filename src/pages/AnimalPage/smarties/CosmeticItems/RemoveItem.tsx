@@ -6,7 +6,6 @@ import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import transactionService from '$/services/api/transaction';
 import { showErrorMessage, showSuccessMessage } from '$/services/utils';
-import { ROUTES } from '$/constants';
 import { authService } from '$/services/authentication';
 import Button from '$/components/common/Button';
 
@@ -22,7 +21,7 @@ interface Props {
 }
 const RemoveItem = ({ roboDuckId, nameItem, userChoice, closeButton }: Props): JSX.Element => {
     const { authType } = useAuth();
-    const { nftId: animalId } = useRouteParams(ROUTES.DUCK);
+    const { nftId: animalId } = useRouteParams();
     const { t } = useTranslation();
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const { data: extraFeeRemove } = useOracleStaticValue('extraFeeRemove');

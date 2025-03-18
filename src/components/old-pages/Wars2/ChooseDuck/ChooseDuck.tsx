@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Trans } from 'react-i18next';
 import { shallowEqual, useDispatch, useSelector } from 'react-redux';
-import { Redirect } from 'react-router';
+import { Navigate } from 'react-router-dom';
 import './ChooseDuck.scss';
 
 import { DUCK_COLORS } from '$shared/constants';
@@ -145,7 +145,7 @@ const ChooseDuck = (): JSX.Element => {
 
     if (wars.stage === WarsStage.Loading) return <Preloader />;
 
-    if (!wars.farm) return <Redirect to="/promo/fight/farms" />;
+    if (!wars.farm) return <Navigate to="/promo/fight/farms" />;
 
     const estReward = Math.trunc((wars.playersStats.winsFactor / wars.poolWinsFactor) * (wars.budget * 12) * 1e8) / 1e8;
 

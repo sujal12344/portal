@@ -28,7 +28,7 @@ const useMakeBid = (): TUseMakeBid => {
     const [bid, setBid] = useState('');
     const [invalid, setInvalid] = useState(false);
 
-    const { data: { startPrice = 0 } = {} } = useAuctionData(nftId);
+    const { data: { startPrice = 0 } = {} } = useAuctionData(nftId!);
 
     const handleChange = useEffectiveCallback(({ currentTarget: { value } }) => {
         const isInvalid = !validate(startPrice, value);

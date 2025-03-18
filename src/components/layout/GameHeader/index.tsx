@@ -1,7 +1,7 @@
 import { FC, useCallback, useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { generatePath, useLocation } from 'react-router';
-import { useHistory } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 import Wrap from '$/components/common/Wrap';
 import { ROUTES } from '$/constants';
@@ -13,7 +13,7 @@ import HeaderDropdownMenu from '../HeaderDropdownMenu';
 import st from './GameHeader.module.scss';
 
 const GameHeader: FC = () => {
-    const history = useHistory();
+    const navigate = useNavigate();
     const location = useLocation();
     const address = useSelector(authAddressSelector);
     const isGameplay = location.pathname.includes('gameplay');
@@ -31,9 +31,9 @@ const GameHeader: FC = () => {
 
     async function onClick() {
         if (isGameplay) {
-            history.goBack();
+            navigate(-1);
         } else {
-            history.push(generatePath(ROUTES.PLAY_AND_EARN_MODAL));
+            navigate(generatePath(ROUTES.PLAY_AND_EARN_MODAL));
         }
     }
 

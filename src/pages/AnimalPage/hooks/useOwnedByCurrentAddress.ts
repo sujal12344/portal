@@ -9,7 +9,7 @@ import { authAddressSelector } from '$/store/selectors';
 const useOwnedByCurrentAddress = (animalType: AnimalType): boolean => {
     const { nftId } = useParams<{ nftId: string }>();
 
-    const { data: { owner } = {} } = useAnimalDetailsV2(nftId, animalType);
+    const { data: { owner } = {} } = useAnimalDetailsV2(nftId || '', animalType);
 
     const authAddress = useSelector(authAddressSelector);
 

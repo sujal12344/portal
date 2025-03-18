@@ -1,6 +1,6 @@
 import cn from 'classnames';
 import { FC, useMemo, useState } from 'react';
-import { Redirect, Route, Switch, generatePath } from 'react-router-dom';
+import { Navigate, generatePath, useMatch } from 'react-router-dom';
 
 import { MUTANT_COLORS } from '$shared/constants/mutants';
 import { AnimalType } from '$shared/types/animals';
@@ -31,11 +31,16 @@ interface Props {
 
 const MutantPage: FC<Props> = ({ withoutHeader }) => {
     const [cacheTs, setCacheTs] = useState(0);
-    const { nftId } = useRouteParams(ROUTES.MUTANT);
+    const { nftId, tab } = useRouteParams();
     const { isLoading, data } = useMutantDetailsV2(nftId);
     const mutantData = useMutantParams(data, { cacheTs });
     const { color = '', mutantInfo, genoType } = mutantData || {};
     const contextValue = useMemo(() => ({ resetImageCache: () => setCacheTs(Date.now()) }), [setCacheTs]);
+    const isMainTab = useMatch(ROUTES.MUTANT_MAIN_TAB);
+    const isSendTab = useMatch(ROUTES.MUTANT_SEND_TAB);
+    const isFarmingTab = useMatch(ROUTES.MUTANT_FARMING_TAB);
+    const isTradeTab = useMatch(ROUTES.MUTANT_TRADE_TAB);
+
     if (!isAssetId(nftId)) {
         return (
             <Title size="h2" className={st.title}>
@@ -72,18 +77,20 @@ const MutantPage: FC<Props> = ({ withoutHeader }) => {
 
     if (data?.name.includes('DUCK')) {
         return (
-            <Redirect
-                to={generatePath(ROUTES.DUCK_MAIN_TAB, {
+            <Navigate
+                to={generatePath(ROUTES.DUCK, {
                     nftId,
+                    tab: 'main',
                 })}
             />
         );
     }
     if (data?.name.includes('TRTL')) {
         return (
-            <Redirect
-                to={generatePath(ROUTES.TURTLE_MAIN_TAB, {
+            <Navigate
+                to={generatePath(ROUTES.TURTLE, {
                     nftId,
+                    tab: 'main',
                 })}
             />
         );
@@ -115,13 +122,11 @@ const MutantPage: FC<Props> = ({ withoutHeader }) => {
                     </div>
 
                     <div className={st.content}>
-                        <Switch>
-                            <Route path={ROUTES.MUTANT_MAIN_TAB} component={TabMain} />
-                            <Route path={ROUTES.MUTANT_SEND_TAB} component={TabSend} />
-                            <Route path={ROUTES.MUTANT_FARMING_TAB} component={TabFarming} />
-                            <Route path={ROUTES.MUTANT_TRADE_TAB} component={TabTrade} />
-                            <Redirect from={ROUTES.MUTANT_NO_TAB} to={ROUTES.MUTANT_MAIN_TAB} />
-                        </Switch>
+                        {isMainTab && <TabMain />}
+                        {isSendTab && <TabSend />}
+                        {isFarmingTab && <TabFarming />}
+                        {isTradeTab && <TabTrade />}
+                        {!isMainTab && !isSendTab && !isFarmingTab && !isTradeTab && <TabMain />}
                     </div>
                 </div>
             </MutariumProvider>

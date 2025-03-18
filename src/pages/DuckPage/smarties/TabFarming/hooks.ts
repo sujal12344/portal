@@ -1,7 +1,7 @@
 import { useContext } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
-import { useHistory, useLocation, useParams } from 'react-router-dom';
+import { useNavigate, useLocation, useParams } from 'react-router-dom';
 
 import { ROUTES } from '$/constants';
 import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
@@ -20,11 +20,12 @@ import { useSetRecoilState } from 'recoil';
 import { duckPageRefetchAtom } from '../../config';
 
 const useFarmingHandlers = (): { handleSend: () => void; handleBuyAndSend: () => void } => {
-    const history = useHistory();
+    const navigate = useNavigate();
+    // const queryClient = useQueryClient();
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
     const setTs = useSetRecoilState(duckPageRefetchAtom);
-    const { data, data: { assetId, name } = {} } = useDuckDetailsV2(nftId);
+    const { data, data: { assetId, name } = {} } = useDuckDetailsV2(nftId || '');
     const { data: perchPriceInfo } = usePerchPrice();
 
     const { pathname } = useLocation();
@@ -55,9 +56,9 @@ const useFarmingHandlers = (): { handleSend: () => void; handleBuyAndSend: () =>
             setTs(Date.now());
 
             if (isDuck) {
-                history.push(getUrl(ROUTES.DUCK, { nftId, tab: EDuckTabs.MAIN }));
+                navigate(getUrl(ROUTES.DUCK, { nftId, tab: EDuckTabs.MAIN }));
             } else {
-                history.push(getUrl(ROUTES.TURTLE, { nftId, tab: ETurtleTabs.MAIN }));
+                navigate(getUrl(ROUTES.TURTLE, { nftId, tab: ETurtleTabs.MAIN }));
             }
             showSuccessMessage(t, 'portfolio.sent_to_farming', { duckName: name });
         } catch (err) {

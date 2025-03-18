@@ -3,7 +3,7 @@ import { useParams } from 'react-router-dom';
 import { useSearchParams } from '$/hooks/react-router';
 
 type PageParams = {
-    nftId: assetId;
+    nftId?: string;
 };
 type SearchParams = {
     placeBid: 'true';

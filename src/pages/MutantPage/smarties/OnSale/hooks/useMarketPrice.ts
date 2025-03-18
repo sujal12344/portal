@@ -7,13 +7,13 @@ import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
 const useMarketPrice = (): number => {
     const { nftId } = useParams<{ nftId: string }>();
 
-    const { data: { achievements = [], rarity = 0, canBreed = false, name = '' } = {} } = useDuckDetailsV2(nftId);
+    const { data: { achievements = [], rarity = 0, canBreed = false, name = '' } = {} } = useDuckDetailsV2(nftId || '');
 
     const { data = { marketPrice: 0 } } = useDuckMarketPrice({
         canBreed,
         genes: getGenes(name),
         hasAchievements: achievements.length > 0,
-        nftId,
+        nftId: nftId ?? '',
         rarity,
     });
 

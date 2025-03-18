@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next';
 
-import { ROUTES } from '$/constants';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import { useRouteParams } from '$/hooks/react-router';
 import { useTurtleDetailsV2 } from '$/hooks/turtle';
@@ -39,7 +38,7 @@ const useInvokeUnstake = (turtleId: turtleId) => {
 };
 
 const useOnFarmingHandlers = (): (() => Promise<void>) => {
-    const { nftId } = useRouteParams(ROUTES.TURTLE);
+    const { nftId } = useRouteParams();
     const { t } = useTranslation();
     const invokeUnstake = useInvokeUnstake(nftId);
     const imageCacheReset = useImageCacheReset();

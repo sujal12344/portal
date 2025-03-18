@@ -39,7 +39,9 @@ const TabFarming: FC<TabFarmingProps> = ({ animal, data }: TabFarmingProps) => {
     const animalName = animal.toLowerCase();
     const { userHasStakingItems, changeNftId } = useContext(StakingItemContext);
     useEffect(() => {
-        changeNftId(nftId);
+        if (nftId) {
+            changeNftId(nftId);
+        }
     }, [changeNftId, nftId]);
     const { data: price } = useOracleStaticValue(`${animalName}PerchFee` as keyof OracleData);
     const { data: stakingItemPrice } = useStakingItemPrice(Number(price));

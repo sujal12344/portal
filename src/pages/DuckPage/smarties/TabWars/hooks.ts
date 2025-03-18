@@ -1,7 +1,7 @@
 import { Dispatch, SetStateAction } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
-import { useHistory, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 
 import { CollectiveFarmBalance } from '$shared/services/prices-and-balance';
 
@@ -33,11 +33,11 @@ type TUseWars = {
 };
 
 const useWars = (): TUseWars => {
-    const history = useHistory();
+    const navigate = useNavigate();
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
 
-    const { data: { assetId = '', name } = {} } = useDuckDetailsV2(nftId);
+    const { data: { assetId = '', name } = {} } = useDuckDetailsV2(nftId || '');
 
     const authType = useSelector(authTypeSelector);
     const setTs = useSetRecoilState(duckPageRefetchAtom);
@@ -65,7 +65,7 @@ const useWars = (): TUseWars => {
             setTs(Date.now());
             handleChangeFarm();
 
-            history.push(getUrl(ROUTES.DUCK, { nftId, tab: EDuckTabs.MAIN }));
+            navigate(getUrl(ROUTES.DUCK, { nftId, tab: EDuckTabs.MAIN }));
 
             showSuccessMessage(t, 'portfolio.sent_to_wars', { duckName: name });
         } catch (err) {

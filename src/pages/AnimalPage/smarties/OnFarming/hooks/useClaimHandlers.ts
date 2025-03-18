@@ -23,9 +23,9 @@ const useOnFarmingHandlers = (refetch?: () => void): (() => void) => {
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
     const animalType = useLocation().pathname.split('/')[1].toUpperCase() as AnimalType;
-    const { data } = useAnimalDetailsV2(nftId, animalType as AnimalType);
+    const { data } = useAnimalDetailsV2(nftId || '', animalType as AnimalType);
 
-    const invalidateCache = useInvalidateQueryCache(duckDetailsQueryKey(nftId));
+    const invalidateCache = useInvalidateQueryCache(duckDetailsQueryKey(nftId || ''));
 
     const authType = useSelector(authTypeSelector);
 

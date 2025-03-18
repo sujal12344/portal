@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useHistory, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { SetterOrUpdater } from 'recoil';
 
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
@@ -21,7 +21,7 @@ function useQueryParam(
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
 ): TUseQueryParams<any> & { handleChangeParams: (params: { [key: string]: string }) => void } {
     const { pathname, search } = useLocation();
-    const history = useHistory();
+    const navigate = useNavigate();
 
     const currentParam = filters[paramName];
 
@@ -51,7 +51,7 @@ function useQueryParam(
         updateUrl(url, value, paramName);
 
         setFilters((oldFilters) => ({ ...oldFilters, [paramName]: value }));
-        history.replace(`${pathname}?${url.toString()}`);
+        navigate(`${pathname}?${url.toString()}`, { replace: true });
     });
 
     const handleChangeParams = useEffectiveCallback((params: { [key: string]: string }) => {
@@ -62,7 +62,7 @@ function useQueryParam(
         });
 
         setFilters((oldFilters) => ({ ...oldFilters, ...params }));
-        history.replace(`${pathname}?${url.toString()}`);
+        navigate(`${pathname}?${url.toString()}`, { replace: true });
     });
 
     const initializeState = useEffectiveCallback(() => {

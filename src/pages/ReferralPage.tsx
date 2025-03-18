@@ -15,7 +15,7 @@ const ReferralPage = (): JSX.Element => {
         if (isAddress(referral)) {
             setReferrerAddress(referral);
         } else {
-            referralService.getAddressFromRefKey(referral).then((referrerAddress) => {
+            referralService.getAddressFromRefKey(referral || '').then((referrerAddress) => {
                 if (referrerAddress == null) {
                     return;
                 }

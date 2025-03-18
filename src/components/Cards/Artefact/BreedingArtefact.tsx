@@ -16,7 +16,7 @@ interface Props {
 
 const BreedingArtefact = ({ artefact, num }: Props): JSX.Element => {
     const { t } = useTranslation();
-    const { address } = useRouteParams(ROUTES.NEW_FARM);
+    const { address } = useRouteParams();
     const linkToBreeding = useEffectiveCallback(() => {
         const pathToRedirect = generatePath(ROUTES.DUCKLINGS, { address });
         window.location.replace(pathToRedirect);

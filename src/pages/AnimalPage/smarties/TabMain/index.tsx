@@ -2,12 +2,11 @@ import { FC, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 // import cn from 'classnames';
 
-import { AnimalType } from '$shared/types/animals';
+import { AnimalType, IAnimalsParamsFromGenotype } from '$shared/types/animals';
 
 import Button from '$/components/common/Button';
 import Text from '$/components/common/Text';
 import Title from '$/components/common/Title';
-import { ROUTES } from '$/constants';
 import { useAnimalParams } from '$/hooks/animals';
 import useAnimalDetailsV2 from '$/hooks/animals/useAnimalDetailsV2';
 import { useRouteParams } from '$/hooks/react-router';
@@ -19,14 +18,15 @@ import { useOwnedByCurrentAddress } from '../../hooks';
 import OnFarming from '../OnFarming';
 import st from './TabMain.module.scss';
 import { getActions, getStatistics } from './config';
+import { QueryObserverResult } from 'react-query';
 
 interface PropsTabMain {
     animal: AnimalType;
-    refetchParameters: () => Promise<void>;
+    refetchParameters: () => Promise<QueryObserverResult<IAnimalsParamsFromGenotype, unknown>>;
 }
 
 const TabMain: FC<PropsTabMain> = ({ animal, refetchParameters }) => {
-    const { nftId } = useRouteParams(ROUTES[animal]);
+    const { nftId } = useRouteParams();
     const { t, i18n } = useTranslation();
     const { data, data: { onFarming, onSale } = {}, refetch } = useAnimalDetailsV2(nftId, animal);
     const parameters = useAnimalParams(data, animal);

@@ -1,6 +1,6 @@
 import { FormEventHandler, SyntheticEvent, useState } from 'react';
 import { Return } from 'react-cool-onclickoutside';
-import { useHistory } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 
 import { isAddress } from '$shared/domain/guards';
@@ -20,7 +20,7 @@ type TUseSearch = {
 };
 
 const useSearch = (): TUseSearch => {
-    const history = useHistory();
+    const navigate = useNavigate();
 
     const [search, setSearch] = useState('');
 
@@ -29,7 +29,7 @@ const useSearch = (): TUseSearch => {
     const handleSearchSubmit = useEffectiveCallback((event) => {
         if (isAddress(search)) {
             setOpen(false);
-            history.push(getUrl(ROUTES.NEW_FARM, { address: search, tab: 'all' }));
+            navigate(getUrl(ROUTES.NEW_FARM, { address: search, tab: 'all' }));
         } else {
             toast('Please paste a valid user address, which starts with 3P...', {
                 type: 'error',

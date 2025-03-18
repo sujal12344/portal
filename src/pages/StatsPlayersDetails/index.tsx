@@ -13,12 +13,14 @@ import usePlayersDetails from './hook/usePlayersDetails';
 
 interface Props {
     lapid: string;
+    id?: string;
+    [key: string]: string | undefined;
 }
 
 const StatsPlayerDetails: FC = () => {
     const { t } = useTranslation();
     const { lapid } = useParams<Props>();
-    const data = usePlayersDetails(lapid);
+    const data = usePlayersDetails(lapid || '');
     const { data: playersDetails = [] } = data;
     return (
         <div className={st.tableContainer}>

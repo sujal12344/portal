@@ -2,7 +2,7 @@ import { FC, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useQueryClient } from 'react-query';
 import { generatePath, useLocation } from 'react-router';
-import { useHistory, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 
 import Button from '$/components/common/Button';
 import Input from '$/components/common/Input';
@@ -17,9 +17,9 @@ import { singularize } from '$shared/utils';
 import { AnimalType } from '$shared/types/animals';
 
 const Marketplace: FC = () => {
-    const history = useHistory();
+    const navigate = useNavigate();
     const queryClient = useQueryClient();
-    const { nftId } = useParams<{ nftId: string }>();
+    const { nftId = '' } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
     const { pathname } = useLocation();
 
@@ -44,7 +44,7 @@ const Marketplace: FC = () => {
         onTradeSendStart: () => setDisabled(true),
         onTradeSendSuccess: async () => {
             await queryClient.invalidateQueries([`${animalType}-details`, nftId]);
-            history.push(
+            navigate(
                 animalType === 'duck'
                     ? generatePath(ROUTES.DUCK, { nftId, tab: EDuckTabs.MAIN })
                     : generatePath(ROUTES[animalType.toUpperCase()], { nftId, tab: EAnimalTabs.MAIN }),

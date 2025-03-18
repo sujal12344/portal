@@ -1,7 +1,7 @@
 import React, { FC, useEffect, useState } from 'react';
 import { shallowEqual, useDispatch, useSelector } from 'react-redux';
-import { RouteComponentProps } from 'react-router';
-import { Redirect, Route, Switch } from 'react-router-dom';
+import { RouteProps } from 'react-router';
+import { Navigate } from 'react-router-dom';
 import './Wars.sass';
 
 import { WarsStage } from '$shared/enums';
@@ -11,13 +11,8 @@ import { AuthDataSignService } from '$/services/authentication';
 import { loadGameData } from '$/store/actions/wars.actions';
 
 import PageLoader from '../../common/PageLoader';
-import ChooseCollectiveFarm from '../Wars2/ChooseCollectiveFarm/ChooseCollectiveFarm';
 import ChooseDuck from '../Wars2/ChooseDuck/ChooseDuck';
 import Error from './Error';
-import Gameplay from './Gameplay';
-import Leaderboard from './Leaderboard';
-import PersonalLeaderboard from './PersonalLeaderboard';
-import Rules from './Rules';
 
 type AuthType = {
     auth: {
@@ -27,8 +22,8 @@ type AuthType = {
     };
 };
 
-type WarsProps = RouteComponentProps;
-const Wars: FC<WarsProps> = ({ match }) => {
+type WarsProps = RouteProps;
+const Wars: FC<WarsProps> = () => {
     const [isAuthDataSigned, setIsAuthDataSigned] = useState(AuthDataSignService.isAuthDataSigned());
     const auth = useSelector((state) => (state as AuthType).auth, shallowEqual);
     const wars = useSelector((state) => (state as { wars: unknown }).wars, shallowEqual) as WarsState;
@@ -46,7 +41,7 @@ const Wars: FC<WarsProps> = ({ match }) => {
     }, [isAuthDataSigned, wars]);
 
     if (!auth?.type || !auth?.address) {
-        return <Redirect to="/login?returnUrl=/promo/fight" />;
+        return <Navigate to="/login?returnUrl=/promo/fight" />;
     }
 
     return (
@@ -60,14 +55,7 @@ const Wars: FC<WarsProps> = ({ match }) => {
             ) : wars.stage === WarsStage.Error ? (
                 <Error wars={wars} />
             ) : (
-                <Switch>
-                    <Route exact path={match.url} component={ChooseDuck} />
-                    <Route exact path={`${match.url}/farms`} component={ChooseCollectiveFarm} />
-                    <Route path={`${match.url}/gameplay/:gameId?`} component={Gameplay} />
-                    <Route path={`${match.url}/rules`} component={Rules} />
-                    <Route path={`${match.url}/farms/leaderboard`} component={Leaderboard} />
-                    <Route path={`${match.url}/leaderboard`} component={PersonalLeaderboard} />
-                </Switch>
+                <ChooseDuck />
             )}
         </div>
     );

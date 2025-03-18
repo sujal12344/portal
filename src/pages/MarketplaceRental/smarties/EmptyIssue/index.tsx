@@ -1,6 +1,6 @@
 import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useHistory, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { useSetRecoilState } from 'recoil';
 
 import Button from '$/components/common/Button';
@@ -12,7 +12,7 @@ import { DEFAULT_FILTERS, filtersAtom } from '../../state/filters';
 import st from './EmptyIssue.module.scss';
 
 const EmptyIssue: FC = () => {
-    const history = useHistory();
+    const navigate = useNavigate();
     const { pathname } = useLocation();
     const { t } = useTranslation();
 
@@ -20,7 +20,7 @@ const EmptyIssue: FC = () => {
     const { minRewardPercentage, maxRewardPercentage } = useRentalStaticKeys();
 
     const handleResetFilters = useEffectiveCallback(() => {
-        history.replace(pathname);
+        navigate(pathname, { replace: true });
         setFilters({ ...DEFAULT_FILTERS, rewardFrom: minRewardPercentage, rewardTo: maxRewardPercentage });
     });
 

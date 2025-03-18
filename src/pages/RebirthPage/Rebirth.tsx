@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
-import { Redirect, useLocation, useParams } from 'react-router-dom';
+import { Navigate, useLocation, useParams } from 'react-router-dom';
 
 import Swal from 'sweetalert2';
 import withReactContent from 'sweetalert2-react-content';
@@ -59,7 +59,7 @@ const RebirthPage = (): JSX.Element => {
     const [hasItem, setHasItem] = useState({ double: false, hwerase: false, hwescue: false });
     const [lastBlock, setLastBlock] = useState<ILastBlockHeader | null>(null);
     const [animalType, setAnimalType] = useState<AnimalType | null>(null);
-    const { nftId }: { nftId: string } = useParams();
+    const { nftId } = useParams<{ nftId: string }>();
     const [openHweraseModal, setOpenHweraseModal] = useState(false);
     const { data: extraFee } = useOracleStaticValue('extraFee');
 
@@ -104,16 +104,16 @@ const RebirthPage = (): JSX.Element => {
             let rebirthData: RebirthProps | undefined;
             switch (basePath) {
                 case 'rebirth-duck':
-                    rebirthData = await rebirthService.getRebirthByAssetOnAddress(userAddress, nftId);
+                    rebirthData = await rebirthService.getRebirthByAssetOnAddress(userAddress, nftId || '');
                     break;
                 case 'rebirth-turtle':
-                    rebirthData = await rebirthTurtleService.getRebirthByAssetOnAddress(userAddress, nftId);
+                    rebirthData = await rebirthTurtleService.getRebirthByAssetOnAddress(userAddress, nftId || '');
                     break;
                 case 'rebirth-canine':
-                    rebirthData = await rebirthCanineService.getRebirthByAssetOnAddress(userAddress, nftId);
+                    rebirthData = await rebirthCanineService.getRebirthByAssetOnAddress(userAddress, nftId || '');
                     break;
                 case 'rebirth-feline':
-                    rebirthData = await rebirthFelineService.getRebirthByAssetOnAddress(userAddress, nftId);
+                    rebirthData = await rebirthFelineService.getRebirthByAssetOnAddress(userAddress, nftId || '');
                     break;
             }
 
@@ -146,23 +146,23 @@ const RebirthPage = (): JSX.Element => {
         switch (basePath) {
             case 'rebirth-duck':
                 setAnimalType(AnimalType.DUCKS);
-                animalData = (await ducksService.getOneDuckDetailsV2(nftId)) as IDuckDetailsV2;
-                rebirthData = await rebirthService.getRebirthByAssetOnAddress(userAddress, nftId);
+                animalData = (await ducksService.getOneDuckDetailsV2(nftId || '')) as IDuckDetailsV2;
+                rebirthData = await rebirthService.getRebirthByAssetOnAddress(userAddress, nftId || '');
                 break;
             case 'rebirth-turtle':
                 setAnimalType(AnimalType.TURTLES);
-                animalData = await turtlesService.getOneAnimalDetailsV2(nftId);
-                rebirthData = await rebirthTurtleService.getRebirthByAssetOnAddress(userAddress, nftId);
+                animalData = await turtlesService.getOneAnimalDetailsV2(nftId || '');
+                rebirthData = await rebirthTurtleService.getRebirthByAssetOnAddress(userAddress, nftId || '');
                 break;
             case 'rebirth-canine':
                 setAnimalType(AnimalType.CANINES);
-                animalData = await caninesService.getOneAnimalDetailsV2(nftId);
-                rebirthData = await rebirthCanineService.getRebirthByAssetOnAddress(userAddress, nftId);
+                animalData = await caninesService.getOneAnimalDetailsV2(nftId || '');
+                rebirthData = await rebirthCanineService.getRebirthByAssetOnAddress(userAddress, nftId || '');
                 break;
             case 'rebirth-feline':
                 setAnimalType(AnimalType.FELINES);
-                animalData = await felinesService.getOneAnimalDetailsV2(nftId);
-                rebirthData = await rebirthFelineService.getRebirthByAssetOnAddress(userAddress, nftId);
+                animalData = await felinesService.getOneAnimalDetailsV2(nftId || '');
+                rebirthData = await rebirthFelineService.getRebirthByAssetOnAddress(userAddress, nftId || '');
                 break;
         }
         setAnimal(animalData);
@@ -248,7 +248,7 @@ const RebirthPage = (): JSX.Element => {
     }, [canBeClaimed, lastBlock]);
 
     if (redirectToDuck) {
-        return <Redirect to={getUrl(ROUTES.DUCK, { nftId, tab: EDuckTabs.MAIN })} />;
+        return <Navigate to={getUrl(ROUTES.DUCK, { nftId, tab: EDuckTabs.MAIN })} />;
     }
 
     if (!loaded || !animal) {

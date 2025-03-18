@@ -1,7 +1,7 @@
 import { FC, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { generatePath } from 'react-router';
-import { useHistory, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 
 import Swal from 'sweetalert2';
 
@@ -27,7 +27,7 @@ import { useOwnedByCurrentAddress } from '../../hooks';
 import st from './TabRebirth.module.scss';
 
 const TabRebirth: FC = () => {
-    const history = useHistory();
+    const navigate = useNavigate();
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
     const { authType } = useAuth();
@@ -36,7 +36,7 @@ const TabRebirth: FC = () => {
     const rebirthSpentCoupunsInt = useTurtleRebirthSpentCoupons();
     const rebirthPrice = useMemo(() => toEggs(rebirthPriceInt), [rebirthPriceInt]);
     const rebirthSpentCoupuns = useMemo(() => toEggs(rebirthSpentCoupunsInt), [rebirthSpentCoupunsInt]);
-    const { data: { assetId } = {} } = useTurtleDetailsV2(nftId);
+    const { data: { assetId } = {} } = useTurtleDetailsV2(nftId || '');
     const { data: spicePrice } = useOracleStaticValue('turtleSpiceRebirthPrice');
     const { data: wavesPrice } = useOracleStaticValue('turtleWavesRebirthPrice');
     const showWavesPrice = (wavesPrice || 0) / 100000000;
@@ -87,7 +87,7 @@ const TabRebirth: FC = () => {
 
             await waitForTransaction();
             Swal.close();
-            history.replace(generatePath(ROUTES.REBIRTH_TURTLE, { nftId: assetId }));
+            navigate(generatePath(ROUTES.REBIRTH_TURTLE, { nftId: assetId }));
         } catch (e) {
             Swal.close();
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));

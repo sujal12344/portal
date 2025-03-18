@@ -1,5 +1,5 @@
 import { Trans, useTranslation } from 'react-i18next';
-import { useHistory } from 'react-router';
+import { useNavigate } from 'react-router-dom';
 import { Alert, Modal, ModalBody, ModalHeader } from 'reactstrap';
 import { useRecoilState } from 'recoil';
 
@@ -9,7 +9,6 @@ import { IDuckDetailsLocked, IDuckDetailsV2 } from '$shared/types/ducks';
 
 import { CardsContainer } from '$/components/Cards';
 import DuckV2 from '$/components/Cards/DuckV2';
-import { ROUTES } from '$/constants';
 import { duckConnectionsQueryKey } from '$/hooks/duck/useDuckСonnections';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import { useRouteParams } from '$/hooks/react-router';
@@ -30,10 +29,10 @@ const DuckCard = ({ duck, artefact }: { duck: IDuckDetailsV2; artefact: IArtefac
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const { data: potionFee } = useOracleStaticValue('potionFee');
     const { userAddress, authType } = useAuth();
-    const { nftId: duckId } = useRouteParams(ROUTES.DUCK);
+    const { nftId: duckId } = useRouteParams();
     const invalidateQueryCache = useInvalidateQueryCache(duckConnectionsQueryKey(duckId));
     const [currentModelType, setCurrentModelType] = useRecoilState(duckListModalTypeAtom);
-    const history = useHistory();
+    const navigate = useNavigate();
     const { t } = useTranslation();
 
     const selectItem = useEffectiveCallback(async (duck: IDuckDetailsV2) => {
@@ -78,7 +77,7 @@ const DuckCard = ({ duck, artefact }: { duck: IDuckDetailsV2; artefact: IArtefac
             await invalidateQueryCache();
             showSuccessMessage(t, successMessage);
             setCurrentModelType(DUCK_LIST_MODAL_TYPE.NONE);
-            history.push(`/portfolio/${userAddress}/items`);
+            navigate(`/portfolio/${userAddress}/items`);
         } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(message, e));
         }

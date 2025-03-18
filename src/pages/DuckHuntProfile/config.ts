@@ -35,7 +35,7 @@ const getLinks = (address: addressId, logOut: () => void): Block[] => [
         list: [
             {
                 external: false,
-                href: generatePath(ROUTES.NEW_FARM_DUCKS, { address, tab: 'all' }),
+                href: generatePath(ROUTES.NEW_FARM_DUCKS, { address, tab: 'all', page: null }),
                 title: 'Farm',
             },
             {

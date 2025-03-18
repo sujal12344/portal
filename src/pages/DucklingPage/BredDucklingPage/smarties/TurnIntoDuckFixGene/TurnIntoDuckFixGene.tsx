@@ -6,7 +6,6 @@ import { AnimalType } from '$shared/types/animals';
 
 import Button from '$/components/common/Button';
 import Spinner from '$/components/common/Spinner';
-import { ROUTES } from '$/constants';
 import useActiveBreedingList from '$/hooks/baby-ducks/useActiveBreedingList';
 import useBabyDuckDetails from '$/hooks/baby-ducks/useBabyDuckDetails';
 import useTurningIntoAnimalTimer from '$/hooks/baby-ducks/useTurningIntoDuckTimer';
@@ -18,7 +17,7 @@ import { IArtefactV2 } from '$shared/types/items';
 
 const TurnIntoDuckFixGene = ({ fixGeneItem }: { fixGeneItem: IArtefactV2 | undefined }): JSX.Element | null => {
     const [openModal, setOpenModal] = useState(false);
-    const { nftId } = useRouteParams(ROUTES.DUCKLING);
+    const { nftId } = useRouteParams();
     const { data: duckling } = useBabyDuckDetails(nftId);
     const { data: activeBreedingList } = useActiveBreedingList();
     const { assetId: ducklingId = '', blacklisted } = duckling ?? {};

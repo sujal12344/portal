@@ -1,9 +1,8 @@
 import { useTranslation } from 'react-i18next';
-import { useHistory, useLocation } from 'react-router';
+import { useNavigate, useLocation } from 'react-router-dom';
 import cn from 'classnames';
 
 import st from '../DynamicFilters.module.scss';
-import { ROUTES } from '$/constants';
 import { useRouteParams } from '$/hooks/react-router';
 import { useSetRecoilState } from 'recoil';
 import { previousNftTypeAtom } from '$/pages/PortfolioPage/utils/atoms';
@@ -15,9 +14,9 @@ import useUserHasAnimals from '$/pages/PortfolioPage/hooks/useUserHasAnimals';
 const TypeFilters = ({ isDesktop }: { isDesktop?: boolean }): JSX.Element => {
     const { t } = useTranslation();
     const location = useLocation();
-    const history = useHistory();
-    const { address } = useRouteParams(ROUTES.NEW_FARM);
-    const { data } = useUserHasAnimals(address);
+    const navigate = useNavigate();
+    const { address } = useRouteParams();
+    const { data, error } = useUserHasAnimals(address);
     const setPreviousNftType = useSetRecoilState(previousNftTypeAtom);
     const pathname = location.pathname.split('/');
     const classRoutes = Object.values(PortfolioClassRoutesNames).filter((route) => {
@@ -31,11 +30,11 @@ const TypeFilters = ({ isDesktop }: { isDesktop?: boolean }): JSX.Element => {
     const updateTypePath = (type: string) => {
         setPreviousNftType(singularize(pathname[3]).toUpperCase() as PortfolioType);
         if (type === 'items') {
-            history.push(`/portfolio/${address}/${type}`);
+            navigate(`/portfolio/${address}/${type}`);
         } else if (type === 'shake-it') {
-            history.push(`/portfolio/${address}/${type}/1`);
+            navigate(`/portfolio/${address}/${type}/1`);
         } else {
-            history.push(`/portfolio/${address}/${type}/all/1`);
+            navigate(`/portfolio/${address}/${type}/all/1`);
         }
     };
 

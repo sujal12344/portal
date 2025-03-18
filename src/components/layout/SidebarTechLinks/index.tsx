@@ -30,7 +30,11 @@ const SidebarTechLinks: FC<IProps> = ({ className }) => {
                     position="right"
                     theme="silver"
                     target={
-                        <NavLink to={to} className={cn(st.link)} activeClassName={st.active} onClick={onClick}>
+                        <NavLink
+                            to={to}
+                            className={({ isActive }) => cn(st.link, { [st.active]: isActive })}
+                            onClick={onClick}
+                        >
                             <img src={icon} alt={t(i18nKey)} className={st.imageButton} />
                         </NavLink>
                     }

@@ -24,7 +24,11 @@ const TabButton = <S extends Primitive>({ isCurrent, className, title, slug, to,
 
     if (to) {
         return (
-            <NavLink to={to} activeClassName={st.active} className={classNames} onClick={handleChangeTab}>
+            <NavLink
+                to={to}
+                className={({ isActive }) => cn(classNames, { [st.active]: isActive })}
+                onClick={handleChangeTab}
+            >
                 {title}
             </NavLink>
         );

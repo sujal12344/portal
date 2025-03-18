@@ -1,7 +1,7 @@
 import cn from 'classnames';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useHistory } from 'react-router';
+import { useNavigate } from 'react-router-dom';
 import { useLocation } from 'react-router-dom';
 
 import HuntCaughtEggsSearch from '$/components/admin/HuntCaughtEggsSearch';
@@ -34,7 +34,7 @@ const AdminWarsMatchesPage = (): JSX.Element => {
     const { data: wars } = useWars();
 
     const [address, setAddress] = useState('');
-    const history = useHistory();
+    const navigate = useNavigate();
     const { search } = useLocation();
     useEffect(() => {
         const searchParams = new URLSearchParams(search);
@@ -47,7 +47,7 @@ const AdminWarsMatchesPage = (): JSX.Element => {
     }, [search, fetchLapsInfo]);
 
     const handleSearch = useEffectiveCallback((searchValue: string) => {
-        history.push(`${ROUTES.ADMIN_WARS_MATCHES}?address=${searchValue}`);
+        navigate(`${ROUTES.ADMIN_WARS_MATCHES}?address=${searchValue}`);
     });
     const onBan = useEffectiveCallback((userAddress: string, warsId: string | undefined) => {
         if (warsId) {

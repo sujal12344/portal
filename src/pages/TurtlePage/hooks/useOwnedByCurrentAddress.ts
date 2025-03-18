@@ -7,7 +7,7 @@ import { authAddressSelector } from '$/store/selectors';
 const useOwnedByCurrentAddress = (): boolean => {
     const { nftId } = useParams<{ nftId: string }>();
 
-    const { data: { owner } = {} } = useTurtleDetailsV2(nftId);
+    const { data: { owner } = {} } = useTurtleDetailsV2(nftId || '');
 
     const authAddress = useSelector(authAddressSelector);
 

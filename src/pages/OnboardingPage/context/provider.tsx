@@ -1,5 +1,5 @@
 import { FC, useCallback, useMemo, useState } from 'react';
-import { useHistory } from 'react-router';
+import { useNavigate, useLocation } from 'react-router-dom';
 
 import { ONBOARDING } from '$/browser/localStorage';
 import { ROUTES } from '$/constants';
@@ -10,7 +10,8 @@ import getUrl from '$/utils/getUrl';
 import useAuth from '$/hooks/useAuth';
 
 const OnboardingProvider: FC = ({ children }) => {
-    const history = useHistory();
+    const location = useLocation();
+    const navigate = useNavigate();
     const { userAddress } = useAuth();
     const [, setOnboardingWasCompleted] = useLocalStorage(ONBOARDING);
     const [isShowMobileNav, setShowMobileNav] = useState(false);
@@ -25,10 +26,10 @@ const OnboardingProvider: FC = ({ children }) => {
 
     const handleClose = useCallback(() => {
         setOnboardingWasCompleted('true');
-        if (history.location.pathname === ROUTES.ONBOARDING) {
-            history.push(getUrl(ROUTES.NEW_FARM, { address: userAddress, tab: 'all' }));
+        if (location.pathname === ROUTES.ONBOARDING) {
+            navigate(getUrl(ROUTES.NEW_FARM, { address: userAddress, tab: 'all' }));
         }
-    }, [history, setOnboardingWasCompleted, userAddress]);
+    }, [location.pathname, navigate, setOnboardingWasCompleted, userAddress]);
 
     const value = useMemo<Context>(
         () => ({

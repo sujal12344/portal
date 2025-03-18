@@ -18,7 +18,6 @@ import ThirdStep from './sections/ThirdStep';
 const DuckHuntLanding: VFC = () => (
     <Container className={st.container}>
         <Intro />
-
         <Description />
 
         <JoinContainer>

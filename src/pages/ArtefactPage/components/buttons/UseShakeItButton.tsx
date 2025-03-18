@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { generatePath } from 'react-router';
-import { useHistory } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 import { ROUTES } from '$/constants';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
@@ -34,8 +34,8 @@ const state = {
 
 const ShakeItButton = (): JSX.Element => {
     const { t } = useTranslation();
-    const history = useHistory();
-    const { nftId } = useRouteParams(ROUTES.ITEM);
+    const navigate = useNavigate();
+    const { nftId } = useRouteParams();
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const { authType } = useAuth();
 
@@ -49,7 +49,7 @@ const ShakeItButton = (): JSX.Element => {
             );
             showSuccessMessage(t, 'common.loading');
             await waitForTransaction();
-            history.replace(generatePath(ROUTES.SHAKEIT, { nftId }));
+            navigate(generatePath(ROUTES.SHAKEIT, { nftId }), { replace: true });
         } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
         }

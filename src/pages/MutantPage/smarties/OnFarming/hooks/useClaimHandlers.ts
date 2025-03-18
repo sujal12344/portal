@@ -21,8 +21,8 @@ const useClaimHandlers = (): (() => void) => {
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
 
-    const { data } = useMutantDetails(nftId);
-    const invalidateCache = useInvalidateQueryCache(duckDetailsQueryKey(nftId));
+    const { data } = useMutantDetails(nftId || '');
+    const invalidateCache = useInvalidateQueryCache(duckDetailsQueryKey(nftId || ''));
 
     const authType = useSelector(authTypeSelector);
 

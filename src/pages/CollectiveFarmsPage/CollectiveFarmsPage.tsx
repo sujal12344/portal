@@ -1,7 +1,7 @@
 import React, { ComponentType } from 'react';
 import { Trans, withTranslation } from 'react-i18next';
 import { connect } from 'react-redux';
-import { Redirect } from 'react-router-dom';
+import { Navigate } from 'react-router-dom';
 import { Alert, CardColumns } from 'reactstrap';
 import { bindActionCreators } from 'redux';
 import Swal from 'sweetalert2';
@@ -249,7 +249,7 @@ class CollectiveFarmsPage extends React.Component<ICollectiveFarmsPageProps, ICo
         // const confirmHatchingModalOptions = this.getConfirmHatchingModalOptions()
         return (
             <ContentWrapper>
-                {this.state.returnUrlPath && <Redirect to={this.state.returnUrlPath} />}
+                {this.state.returnUrlPath && <Navigate to={this.state.returnUrlPath} />}
                 <div className="collective-farms">
                     <div className="content-heading row collective-farms__header">
                         <div className="col-12 text-right">

@@ -1,6 +1,6 @@
 import dayjs from 'dayjs';
 import { useEffect, useState } from 'react';
-import { Link, useHistory } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useRecoilValue } from 'recoil';
 
 import { urlString } from '$shared/utils';
@@ -20,7 +20,7 @@ import st from './AdminHuntCaughtEggsPage.module.css';
 
 const AdminHuntCaughtEggsPage = (): JSX.Element => {
     const { publicKey, requireSignature } = useAuth();
-    const history = useHistory();
+    const navigate = useNavigate();
     const userSignature = useRecoilValue(state.auth.userSignatureAtom);
     const userSignatureTimestamp = useRecoilValue(state.auth.userSignatureTimestampAtom);
     const { date, addressId } = useAdminSearchParams();
@@ -53,8 +53,8 @@ const AdminHuntCaughtEggsPage = (): JSX.Element => {
     }, [requireSignature, userAddressOrDeviceId]);
 
     useEffect(() => {
-        history.push(urlString(ROUTES.ADMIN_HUNT_CAUGHT_EGGS, { addressId, date: dDate.format(DATE) }));
-    }, [history, addressId, dDate]);
+        navigate(urlString(ROUTES.ADMIN_HUNT_CAUGHT_EGGS, { addressId, date: dDate.format(DATE) }));
+    }, [navigate, addressId, dDate]);
 
     useEffect(() => {
         if (addressId) {

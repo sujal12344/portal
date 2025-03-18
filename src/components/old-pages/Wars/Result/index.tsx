@@ -53,9 +53,9 @@ const Result: FC<ResultProps> = ({ auth, wars }) => {
             {wars.outcome.isWin ? (
                 <Victory closeGame={closeGame} />
             ) : wars.outcome.winner === 'NOBODY' ? (
-                <NoWinners closeGame={closeGame} />
+                <NoWinners />
             ) : (
-                <Lost closeGame={closeGame} />
+                <Lost />
             )}
         </div>
     );

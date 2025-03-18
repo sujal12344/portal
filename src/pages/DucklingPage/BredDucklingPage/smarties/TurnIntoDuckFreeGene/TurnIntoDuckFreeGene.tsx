@@ -26,7 +26,7 @@ interface Props {
 }
 const TurnIntoDuckFreeGene = ({ item }: Props): JSX.Element | null => {
     const { t } = useTranslation();
-    const { nftId } = useRouteParams(ROUTES.DUCKLING);
+    const { nftId } = useRouteParams();
     const { data: duckling } = useBabyDuckDetails(nftId);
     const { data: activeBreedingList } = useActiveBreedingList();
     const { assetId: ducklingId = '', blacklisted } = duckling ?? {};

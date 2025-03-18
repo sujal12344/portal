@@ -1,6 +1,6 @@
 import { useContext } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
-import { Link, Redirect, useLocation } from 'react-router-dom';
+import { Link, Navigate, useLocation } from 'react-router-dom';
 import { Modal, ModalBody } from 'reactstrap';
 
 import { AnimalType } from '$shared/types/animals';
@@ -48,7 +48,7 @@ const LeftTabContent = ({ url, isClassEnabled }: LeftTabContentProps): JSX.Eleme
     );
 
     if (!isClassEnabled && url.includes('eagles')) {
-        return <Redirect to={ROUTES.DUCK_BREEDING} />;
+        return <Navigate to={ROUTES.DUCK_BREEDING} replace />;
     }
 
     return (
@@ -78,7 +78,7 @@ const LeftTabContent = ({ url, isClassEnabled }: LeftTabContentProps): JSX.Eleme
                         if (!isClassEnabled && animal === AnimalType.EAGLES) return null;
 
                         return (
-                            <Link key={animal} className={st.breedingLinks} to={`${url}/${animalName}`}>
+                            <Link key={animal} className={st.breedingLinks} to={`/breeding/${animalName}`}>
                                 {`${t('breeding.breeding')} ${t(`animals.${animalName}`).toLowerCase()}`}
                             </Link>
                         );

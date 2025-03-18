@@ -15,7 +15,7 @@ import { useSetRecoilState } from 'recoil';
 const useWarsTabHandlers = (): { handleUnstake: () => void } => {
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
-    const { data: { assetId } = {}, refetch } = useDuckDetailsV2(nftId);
+    const { data: { assetId } = {}, refetch } = useDuckDetailsV2(nftId || '');
     const setTs = useSetRecoilState(duckPageRefetchAtom);
     const authType = useSelector(authTypeSelector);
     const { data: extraFee } = useOracleStaticValue('extraFee');

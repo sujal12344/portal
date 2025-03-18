@@ -8,7 +8,7 @@ import { cardsData } from './config';
 import babyEagle from '$/assets/svg/eagle-hatching.svg';
 import usePageData from './hooks/usePageData';
 import useFeatureFlag from '$/hooks/features/useFeatureFlag';
-import { Redirect } from 'react-router';
+import { Navigate } from 'react-router-dom';
 import { ROUTES } from '$/constants';
 
 const HatchEaglePage = (): JSX.Element => {
@@ -17,7 +17,7 @@ const HatchEaglePage = (): JSX.Element => {
     const eagleHatchPrice = useEagleHatchPrice();
     const isEagleEnabled = useFeatureFlag('EAGLE_ENABLED');
     if (!isEagleEnabled) {
-        return <Redirect to={ROUTES.HATCH_DUCK} />;
+        return <Navigate to={ROUTES.HATCH_DUCK} />;
     }
 
     const buyEagleButton = (): JSX.Element => (

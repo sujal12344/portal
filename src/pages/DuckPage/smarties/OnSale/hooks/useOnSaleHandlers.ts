@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { useQueryClient } from 'react-query';
 import { useSelector } from 'react-redux';
-import { useHistory, useLocation, useParams } from 'react-router-dom';
+import { useNavigate, useLocation, useParams } from 'react-router-dom';
 
 import Swal from 'sweetalert2';
 import withReactContent from 'sweetalert2-react-content';
@@ -30,14 +30,14 @@ type TUseOnSaleHandlers = {
 };
 
 const useOnSaleHandlers = (): TUseOnSaleHandlers => {
-    const history = useHistory();
+    const navigate = useNavigate();
     const queryClient = useQueryClient();
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
     const { pathname } = useLocation();
 
     const isDuck = pathname.includes('duck');
-    const { data: auctionData } = useAuctionData(nftId);
+    const { data: auctionData } = useAuctionData(nftId!);
     const { auctionId, instantPrice, currency } = auctionData ?? {};
     const { highestBid: { auctionId: bidAuctionId, bidId } = {} } = useBids();
     const authType = useSelector(authTypeSelector);
@@ -80,7 +80,7 @@ const useOnSaleHandlers = (): TUseOnSaleHandlers => {
                 authService.acceptBid,
                 authType,
                 bidAuctionId,
-                nftId,
+                nftId!,
                 bidId,
             );
 
@@ -102,7 +102,7 @@ const useOnSaleHandlers = (): TUseOnSaleHandlers => {
                 authService.instantBuy,
                 authType,
                 auctionId,
-                nftId,
+                nftId!,
                 instantPrice,
                 currency !== 'WAVES',
                 AnimalType.DUCKS,
@@ -114,7 +114,7 @@ const useOnSaleHandlers = (): TUseOnSaleHandlers => {
                 ? getUrl(ROUTES.DUCK, { nftId, tab: EDuckTabs.MAIN })
                 : getUrl(ROUTES.TURTLE, { nftId, tab: ETurtleTabs.MAIN });
 
-            history.push(route);
+            navigate(route);
 
             showSuccessMessage(t, 'duckpage.auction.bought_instantly');
         } catch (err) {

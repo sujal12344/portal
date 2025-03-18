@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import axios from 'axios';
 import * as dayjs from 'dayjs';
+import * as Sentry from '@sentry/react';
 
 import duration from 'dayjs/plugin/duration';
 import LocalizedFormat from 'dayjs/plugin/localizedFormat';
@@ -14,6 +15,8 @@ import { store } from '$/store';
 import App from './App';
 import './i18n';
 import AppProvider from './providers';
+
+const SentryApp = Sentry.withProfiler(App);
 
 loggerService.init();
 
@@ -37,6 +40,6 @@ const root = createRoot(document.getElementById('app'));
 
 root.render(
     <AppProvider reduxStore={store} queryClient={queryClient}>
-        <App />
+        <SentryApp />
     </AppProvider>,
 );

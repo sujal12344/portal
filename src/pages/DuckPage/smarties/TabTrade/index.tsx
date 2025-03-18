@@ -1,7 +1,7 @@
 import { FC, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { generatePath, useLocation } from 'react-router';
-import { Redirect, useParams } from 'react-router-dom';
+import { Navigate, useParams } from 'react-router-dom';
 
 import { convertMarketplaceFee } from '$shared/domain/marketplace';
 
@@ -35,11 +35,11 @@ const TabTrade: FC<{ owner: string }> = ({ owner }) => {
 
     if (!isOwnedByCurrentAddress) {
         return (
-            <Redirect
+            <Navigate
                 to={
                     isDuck
-                        ? generatePath(ROUTES.DUCK, { nftId, tab: EDuckTabs.MAIN })
-                        : generatePath(ROUTES.TURTLE, { nftId, tab: ETurtleTabs.MAIN })
+                        ? generatePath(ROUTES.DUCK, { nftId: nftId ?? '', tab: EDuckTabs.MAIN })
+                        : generatePath(ROUTES.TURTLE, { nftId: nftId ?? '', tab: ETurtleTabs.MAIN })
                 }
             />
         );

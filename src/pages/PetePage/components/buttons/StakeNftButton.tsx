@@ -9,7 +9,7 @@ const StakeNftButton = (): JSX.Element => {
     const { nftId } = usePageParams();
     const { handleStakeNFT } = usePetesHandler();
     const peteStakeNft = () => {
-        handleStakeNFT(nftId);
+        handleStakeNFT(nftId || '');
     };
     return (
         <ActionButton onClick={peteStakeNft}>

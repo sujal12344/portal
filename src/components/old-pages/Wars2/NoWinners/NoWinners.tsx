@@ -2,10 +2,22 @@ import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 import './NoWinners.scss';
 
-interface NoWinnersProps {
-    closeGame: () => void;
-}
-const NoWinners: FC<NoWinnersProps> = ({ closeGame }) => {
+import { useNavigate } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
+
+import ROUTES from '$/constants/routes';
+import GameplayService from '$/services/Wars/GameplayService';
+import { cleanupGameplay } from '$/store/actions/wars.actions';
+
+const NoWinners: FC = () => {
+    const navigate = useNavigate();
+    const dispatch = useDispatch();
+    const closeGame = () => {
+        navigate(ROUTES.FIGHT);
+        GameplayService.leaveGame();
+        dispatch(cleanupGameplay());
+    };
+
     const { t } = useTranslation();
     return (
         <div className="no-winners">

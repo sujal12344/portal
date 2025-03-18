@@ -5,7 +5,6 @@ import { MutantAssetsFarmingParams } from '$shared/types/cache-api';
 
 import Button from '$/components/common/Button';
 import Title from '$/components/common/Title';
-import { ROUTES } from '$/constants';
 import useMutantDetailsV2 from '$/hooks/mutant/useMutantDetailsV2';
 import { useRouteParams } from '$/hooks/react-router';
 
@@ -29,7 +28,7 @@ const farmingData = (typeReward: string, claimed: number, toClaim: number) => {
 };
 
 const OnFarming: FC = () => {
-    const { nftId } = useRouteParams(ROUTES.MUTANT);
+    const { nftId } = useRouteParams();
     const { t } = useTranslation();
     const { data } = useMutantDetailsV2(nftId);
     const handleUnstake = useUnstakeHandler();

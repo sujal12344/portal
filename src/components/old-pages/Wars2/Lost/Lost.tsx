@@ -1,11 +1,22 @@
 import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 import './Lost.scss';
+import { useNavigate } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
 
-interface LostProps {
-    closeGame: () => void;
-}
-const Lost: FC<LostProps> = ({ closeGame }) => {
+import ROUTES from '$/constants/routes';
+import GameplayService from '$/services/Wars/GameplayService';
+import { cleanupGameplay } from '$/store/actions/wars.actions';
+
+const Lost: FC = ({}) => {
+    const navigate = useNavigate();
+    const dispatch = useDispatch();
+    const closeGame = () => {
+        navigate(ROUTES.FIGHT);
+        GameplayService.leaveGame();
+        dispatch(cleanupGameplay());
+    };
+
     const { t } = useTranslation();
     return (
         <div className="lost">

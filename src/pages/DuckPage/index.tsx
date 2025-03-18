@@ -1,6 +1,6 @@
 import cn from 'classnames';
 import { FC } from 'react';
-import { Redirect, Route, Switch } from 'react-router-dom';
+import { useMatch } from 'react-router-dom';
 
 import { DUCK_COLORS } from '$shared/constants';
 import { AnimalType } from '$shared/types/animals';
@@ -39,13 +39,23 @@ interface Props {
 }
 
 const DuckPage: FC<Props> = ({ withoutHeader }) => {
-    const { nftId } = useRouteParams(ROUTES.DUCK);
+    const { nftId } = useRouteParams();
     const ts = useRecoilValue(duckPageRefetchAtom);
     const { isLoading, data } = useDuckDetailsV2(nftId, ts);
     const { data: parameters } = useAnimalParamsV2(data as IUseAnimalParams, AnimalType.DUCKS, undefined, {
         cacheTs: ts,
     });
     const { color = '', animalDetails, animalDetails: { name: title = '' } = {}, genoType } = parameters || {};
+    const isMainTab = useMatch(ROUTES.DUCK_MAIN_TAB);
+    const isHuntTab = useMatch(ROUTES.DUCK_HUNT_TAB);
+    const isWarsTab = useMatch(ROUTES.DUCK_WARS_TAB);
+    const isSendTab = useMatch(ROUTES.DUCK_SEND_TAB);
+    const isFarmingTab = useMatch(ROUTES.DUCK_FARMING_TAB);
+    const isVeggFarmingTab = useMatch(ROUTES.DUCK_VEGG_FARMING_TAB);
+    const isTradeTab = useMatch(ROUTES.DUCK_TRADE_TAB);
+    const isRebirthTab = useMatch(ROUTES.DUCK_REBIRTH_TAB);
+    const isMakeABidTab = useMatch(ROUTES.DUCK_MAKE_A_BID_TAB);
+    const isRentTab = useMatch(ROUTES.DUCK_RENT_TAB);
 
     if (!isAssetId(nftId)) {
         return (
@@ -115,24 +125,26 @@ const DuckPage: FC<Props> = ({ withoutHeader }) => {
                     </div>
 
                     <div className={st.content}>
-                        <Switch>
-                            <Route path={ROUTES.DUCK_MAIN_TAB} render={() => <TabMain data={data} />} />
-                            <Route path={ROUTES.DUCK_HUNT_TAB} render={() => <TabHunt data={data} />} />
-                            <Route path={ROUTES.DUCK_WARS_TAB} render={() => <TabWars owner={data.owner} />} />
-                            <Route path={ROUTES.DUCK_SEND_TAB} render={() => <TabSend data={data} />} />
-                            <Route path={ROUTES.DUCK_FARMING_TAB} render={() => <TabFarming owner={data.owner} />} />
-                            {!!availableVeggFarming && (
-                                <Route
-                                    path={ROUTES.DUCK_VEGG_FARMING_TAB}
-                                    render={() => <TabVeggFarming data={data} />}
-                                />
-                            )}
-                            <Route path={ROUTES.DUCK_TRADE_TAB} render={() => <TabTrade owner={data.owner} />} />
-                            <Route path={ROUTES.DUCK_REBIRTH_TAB} render={() => <TabRebirth data={data} />} />
-                            <Route path={ROUTES.DUCK_MAKE_A_BID_TAB} render={() => <TabMakeABid />} />
-                            <Route path={ROUTES.DUCK_RENT_TAB} render={() => <TabDuckRent owner={data.owner} />} />
-                            <Redirect from={ROUTES.DUCK_NO_TAB} to={ROUTES.DUCK_MAIN_TAB} />
-                        </Switch>
+                        {isMainTab && <TabMain data={data} />}
+                        {isHuntTab && <TabHunt data={data} />}
+                        {isWarsTab && <TabWars owner={data.owner} />}
+                        {isSendTab && <TabSend data={data} />}
+                        {isFarmingTab && <TabFarming owner={data.owner} />}
+                        {!!availableVeggFarming && isVeggFarmingTab && <TabVeggFarming data={data} />}
+                        {isTradeTab && <TabTrade owner={data.owner} />}
+                        {isRebirthTab && <TabRebirth data={data} />}
+                        {isMakeABidTab && <TabMakeABid />}
+                        {isRentTab && <TabDuckRent owner={data.owner} />}
+                        {!isMainTab &&
+                            !isHuntTab &&
+                            !isWarsTab &&
+                            !isSendTab &&
+                            !isFarmingTab &&
+                            !isVeggFarmingTab &&
+                            !isTradeTab &&
+                            !isRebirthTab &&
+                            !isMakeABidTab &&
+                            !isRentTab && <TabMain data={data} />}
                     </div>
                 </div>
             </VPerchProvider>

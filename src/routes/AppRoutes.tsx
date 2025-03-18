@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { Route, Switch } from 'react-router-dom';
+import { Route, Routes } from 'react-router-dom';
 
 import { AnimalType } from '$shared/types/animals';
 
@@ -14,7 +14,6 @@ import StatsPlayerDetails from '$/pages/StatsPlayersDetails';
 const Guide = lazy(async () => import('../pages/GuidePage'));
 const Onboarding = lazy(async () => import('../pages/OnboardingPage'));
 const PlayAndEarnModal = lazy(async () => import('../pages/PlayAndEarnPage'));
-// const Portfolio = lazy(() => import('../components/old-pages/Portfolio/Portfolio'));
 const PortfolioV2 = lazy(async () => import('../pages/PortfolioPage'));
 const DuckPage = lazy(async () => import('../pages/DuckPage'));
 const TurtlePage = lazy(async () => import('../pages/TurtlePage'));
@@ -65,8 +64,6 @@ const MarketplaceStatistics = lazy(async () => import('../pages/Statistics/compo
 const MutantPage = lazy(async () => import('../pages/MutantPage'));
 const MutantsPlayground = lazy(async () => import('$/pages/MutantsPlayground'));
 
-export const withProps = (Component, props) => (routeProps) => <Component {...routeProps} {...props} />;
-
 const AppRoutes = (): JSX.Element => {
     const [onboardingWasCompleted] = useLocalStorage(ONBOARDING, Boolean);
 
@@ -81,66 +78,65 @@ const AppRoutes = (): JSX.Element => {
     return (
         <Base>
             <Suspense fallback={<PageLoader />}>
-                <Switch>
-                    <Route path={ROUTES.FIGHT} component={WarsPage} />
-                    <Route path={ROUTES.CHOOSE_COLLECTIVE_FARM} component={ChooseCollectiveFarmPage} />
-                    <Route path={ROUTES.CHOOSE_DUCK} component={ChooseDuckPage} />
-                    <Route path={ROUTES.LOST} component={LostPage} />
-                    <Route path={ROUTES.NO_WINNER} component={NoWinnersPage} />
-                    <Route path={ROUTES.NEW_FARM} component={PortfolioV2} />
-                    <Route path={ROUTES.DUCKLING} component={DucklingPage} />
-                    <Route path={ROUTES.REBIRTH} component={Rebirth} />
-                    <Route path={ROUTES.REBIRTH_TURTLE} component={Rebirth} />
-                    <Route path={ROUTES.REBIRTH_CANINE} component={Rebirth} />
-                    <Route path={ROUTES.REBIRTH_FELINE} component={Rebirth} />
-                    <Route path={ROUTES.SHAKEIT} component={ShakeIt} />
-                    <Route path={ROUTES.ITEM} component={ArtefactPage} />
-                    <Route path={ROUTES.PETE} component={PetePage} />
-                    <Route path={ROUTES.BREEDING} component={BreedingPage} />
-                    <Route path={ROUTES.MARKETPLACE_OFFERS} component={Marketplace} />
-                    <Route path={ROUTES.MARKETPLACE_BIDS} component={MyBidsPage} />
-                    <Route path={ROUTES.MARKETPLACE_RENT} component={MarketplaceRental} />
-                    <Route path={ROUTES.POOL} component={Pool} />
-                    <Route path={ROUTES.STATISTICS} component={Statistics} />
-                    <Route path={ROUTES.WARS_STATS_DETAILS} component={StatisticsStatsDetails} />
-                    <Route path={ROUTES.WARS_STATS_PLAYERS_DETAILS} component={StatsPlayerDetails} />
-                    <Route path={ROUTES.BREEDING_CALCULATOR} component={Calculator} />
-                    <Route path={ROUTES.MUTANTS_PLAYGROUND} component={MutantsPlayground} />
-                    <Route path={ROUTES.MARKETPLACE_STATISTICS} component={MarketplaceStatistics} />
-                    <Route path={ROUTES.COLLECTIVE_FARMS} component={CollectiveFarms} />
-                    <Route path={ROUTES.DUCK} component={DuckPage} />
-                    <Route path={ROUTES.TURTLE} component={TurtlePage} />
-                    <Route path={ROUTES.MUTANT} component={MutantPage} />
-                    <Route path={ROUTES.CANINE} component={withProps(AnimalPage, { animal: AnimalType.CANINES })} />
-                    <Route path={ROUTES.FELINE} component={withProps(AnimalPage, { animal: AnimalType.FELINES })} />
-                    <Route path={ROUTES.EAGLE} component={withProps(AnimalPage, { animal: AnimalType.EAGLES })} />
-                    <Route path={ROUTES.ITEM_CRAFTING} component={ItemMergingPage} />
-                    <Route path={ROUTES.GUIDE} component={Guide} />
-                    <Route path={ROUTES.ONBOARDING} component={Onboarding} />
-                    <Route path={ROUTES.HATCH_DUCK} component={HatchDuck} />
-                    <Route path={ROUTES.HATCH_TURTLE} component={HatchTurtle} />
-                    <Route path={ROUTES.HATCH_CANINE} component={HatchCanine} />
-                    <Route path={ROUTES.HATCH_FELINE} component={HatchFeline} />
-                    <Route path={ROUTES.HATCH_EAGLE} component={HatchEagle} />
-                    <Route path={ROUTES.SETTINGS} component={Settings} />
-                    <Route path={ROUTES.REFERRALS} component={Referrals} />
-                    <Route path={ROUTES.BALANCE} component={Balance} />
-                    <Route path={ROUTES.HISTORY} component={History} />
-                    <Route path={ROUTES.PLAY_AND_EARN_MODAL} component={PlayAndEarnModal} />
-                    <Route path={ROUTES.WELCOME} component={WelcomePage} />
-                    <Route path={ROUTES.BUY_EGG_EXCHANGES} component={BuyEgg} />
-                    <Route path={ROUTES.BUY_EGG} component={BuyEgg} />
-                    <Route path={ROUTES.ADMIN_DUCKLING} component={AdminBabyDuckCleanPage} />
-                    <Route path={ROUTES.ADMIN_WARS} component={AdminWarsBanPage} />
-                    <Route path={ROUTES.ADMIN_WARS_MATCHES} component={AdminWarsMatchesPage} />
-                    <Route path={ROUTES.ADMIN_WARS_ROUNDS} component={AdminWarsRoundsPage} />
-                    <Route path={ROUTES.ADMIN_HUNT_CAUGHT_EGGS} component={AdminHuntCaughtEggsPage} />
-                    <Route path={ROUTES.ADMIN_HUNT_DELETED_EGGS} component={AdminHuntDeletedEggsPage} />
-                    <Route path={ROUTES.ADMIN_HUNT_DASHBOARD} component={AdminHuntDashboardPage} />
-                    <Route path={ROUTES.ADMIN_HUNT_NOT_PAID_USERS} component={AdminHuntNotPaidUsersPage} />
-                    <Route path={ROUTES.ADMIN_HUNT_CALENDAR} component={AdminHuntEggsCalendarPage} />
-                    <Route path={ROUTES.ADMIN_HUNT_PLAYER} component={AdminHuntPlayerPage} />
-                </Switch>
+                <Routes>
+                    <Route path={ROUTES.FIGHT} element={<WarsPage />} />
+                    <Route path={ROUTES.CHOOSE_COLLECTIVE_FARM} element={<ChooseCollectiveFarmPage />} />
+                    <Route path={ROUTES.CHOOSE_DUCK} element={<ChooseDuckPage />} />
+                    <Route path={ROUTES.LOST} element={<LostPage />} />
+                    <Route path={ROUTES.NO_WINNER} element={<NoWinnersPage />} />
+                    {/* <Route path={ROUTES.NEW_FARM} element={<PortfolioV2 />} /> */}
+                    <Route path={ROUTES.DUCKLING} element={<DucklingPage />} />
+                    <Route path={ROUTES.REBIRTH} element={<Rebirth />} />
+                    <Route path={ROUTES.REBIRTH_TURTLE} element={<Rebirth />} />
+                    <Route path={ROUTES.REBIRTH_CANINE} element={<Rebirth />} />
+                    <Route path={ROUTES.REBIRTH_FELINE} element={<Rebirth />} />
+                    <Route path={ROUTES.SHAKEIT} element={<ShakeIt />} />
+                    <Route path={ROUTES.ITEM} element={<ArtefactPage />} />
+                    <Route path={ROUTES.PETE} element={<PetePage />} />
+                    <Route path={ROUTES.BREEDING} element={<BreedingPage />} />
+                    <Route path={ROUTES.MARKETPLACE_OFFERS} element={<Marketplace />} />z
+                    <Route path={ROUTES.MARKETPLACE_BIDS} element={<MyBidsPage />} />
+                    <Route path={ROUTES.MARKETPLACE_RENT} element={<MarketplaceRental />} />
+                    <Route path={ROUTES.POOL} element={<Pool />} />
+                    <Route path={ROUTES.STATISTICS} element={<Statistics />} />
+                    <Route path={ROUTES.WARS_STATS_DETAILS} element={<StatisticsStatsDetails />} />
+                    <Route path={ROUTES.WARS_STATS_PLAYERS_DETAILS} element={<StatsPlayerDetails />} />
+                    <Route path={ROUTES.BREEDING_CALCULATOR} element={<Calculator />} />
+                    <Route path={ROUTES.MARKETPLACE_STATISTICS} element={<MarketplaceStatistics />} />
+                    <Route path={ROUTES.COLLECTIVE_FARMS} element={<CollectiveFarms />} />
+                    <Route path={ROUTES.DUCK} element={<DuckPage withoutHeader />} />
+                    <Route path={ROUTES.TURTLE} element={<TurtlePage withoutHeader />} />
+                    <Route path={ROUTES.MUTANT} element={<MutantPage withoutHeader />} />
+                    <Route path={ROUTES.CANINE} element={<AnimalPage withoutHeader animal={AnimalType.CANINES} />} />
+                    <Route path={ROUTES.FELINE} element={<AnimalPage withoutHeader animal={AnimalType.FELINES} />} />
+                    <Route path={ROUTES.ITEM_CRAFTING} element={<ItemMergingPage />} />
+                    <Route path={ROUTES.GUIDE} element={<Guide />} />
+                    <Route path={ROUTES.ONBOARDING} element={<Onboarding />} />
+                    <Route path={ROUTES.MUTANTS_PLAYGROUND} element={MutantsPlayground} />
+                    <Route path={ROUTES.HATCH_DUCK} element={<HatchDuck />} />
+                    <Route path={ROUTES.HATCH_TURTLE} element={<HatchTurtle />} />
+                    <Route path={ROUTES.HATCH_CANINE} element={<HatchCanine />} />
+                    <Route path={ROUTES.HATCH_FELINE} element={<HatchFeline />} />
+                    <Route path={ROUTES.HATCH_EAGLE} element={HatchEagle} />
+                    <Route path={ROUTES.SETTINGS} element={<Settings />} />
+                    <Route path={ROUTES.REFERRALS} element={<Referrals />} />
+                    <Route path={ROUTES.BALANCE} element={<Balance />} />
+                    <Route path={ROUTES.HISTORY} element={<History />} />
+                    <Route path={ROUTES.PLAY_AND_EARN_MODAL} element={<PlayAndEarnModal />} />
+                    <Route path={ROUTES.WELCOME} element={<WelcomePage />} />
+                    <Route path={ROUTES.BUY_EGG_EXCHANGES} element={<BuyEgg />} />
+                    <Route path={ROUTES.BUY_EGG} element={<BuyEgg />} />
+                    <Route path={ROUTES.ADMIN_DUCKLING} element={<AdminBabyDuckCleanPage />} />
+                    <Route path={ROUTES.ADMIN_WARS} element={<AdminWarsBanPage />} />
+                    <Route path={ROUTES.ADMIN_WARS_MATCHES} element={<AdminWarsMatchesPage />} />
+                    <Route path={ROUTES.ADMIN_WARS_ROUNDS} element={<AdminWarsRoundsPage />} />
+                    <Route path={ROUTES.ADMIN_HUNT_CAUGHT_EGGS} element={<AdminHuntCaughtEggsPage />} />
+                    <Route path={ROUTES.ADMIN_HUNT_DELETED_EGGS} element={<AdminHuntDeletedEggsPage />} />
+                    <Route path={ROUTES.ADMIN_HUNT_DASHBOARD} element={<AdminHuntDashboardPage />} />
+                    <Route path={ROUTES.ADMIN_HUNT_NOT_PAID_USERS} element={<AdminHuntNotPaidUsersPage />} />
+                    <Route path={ROUTES.ADMIN_HUNT_CALENDAR} element={<AdminHuntEggsCalendarPage />} />
+                    <Route path={ROUTES.ADMIN_HUNT_PLAYER} element={<AdminHuntPlayerPage />} />
+                </Routes>
             </Suspense>
         </Base>
     );

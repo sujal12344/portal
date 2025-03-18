@@ -5,7 +5,6 @@ import { DECIMAL } from '$shared/constants';
 import { unitAmount } from '$shared/domain/amounts';
 import { int, limit } from '$shared/utils';
 
-import { ROUTES } from '$/constants';
 import useBabyDuckDetails, { babyDuckQueryKey } from '$/hooks/baby-ducks/useBabyDuckDetails';
 import useMaxToFeedWithSignature, {
     maxToFeedWithSignatureQueryKey,
@@ -29,7 +28,7 @@ import { isFeedingAtom } from '../../../state';
 const Feed = (): JSX.Element => {
     const { t } = useTranslation();
     const { userAddress, authType } = useAuth();
-    const { nftId } = useRouteParams(ROUTES.DUCKLING);
+    const { nftId } = useRouteParams();
     const { data: duckling } = useBabyDuckDetails(nftId);
     const { data: balance } = useSpiceBalance();
     const { data: serverSignature } = useMaxToFeedWithSignature(userAddress);

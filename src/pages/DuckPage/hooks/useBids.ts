@@ -42,7 +42,7 @@ type TUseBids = {
 };
 
 const useBids = (): TUseBids => {
-    const { nftId } = useParams<{ nftId: string }>();
+    const { nftId = '' } = useParams<{ nftId: string }>();
     const { pathname } = useLocation();
     const animalName = pathname.split('/')[1].toUpperCase() as AnimalType;
 

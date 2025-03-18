@@ -6,7 +6,6 @@ import { AllAnimalProps, AnimalType } from '$shared/types/animals';
 import { singularize } from '$shared/utils';
 
 import { useRouteParams } from '$/hooks/react-router';
-import { ROUTES } from '$/constants';
 import { nftsAtom } from '$/pages/PortfolioPage/utils/atoms';
 
 import { lockedInItems } from '../utils';
@@ -16,7 +15,7 @@ import { useTranslation } from 'react-i18next';
 const ClassLockedFilter = ({ itemType }: { itemType: string }): JSX.Element | null => {
     const nfts = useRecoilValue(nftsAtom) as AllAnimalProps[];
     const { t } = useTranslation();
-    const { address, tab } = useRouteParams(ROUTES.NEW_FARM);
+    const { address, tab } = useRouteParams();
     const animal = singularize(itemType).toUpperCase() as AnimalType;
 
     const handlePageChange = (newTab: string) => {
@@ -46,7 +45,7 @@ const ClassLockedFilter = ({ itemType }: { itemType: string }): JSX.Element | nu
 
                 return (
                     <Link
-                        to={() => handlePageChange(urlText)}
+                        to={handlePageChange(urlText)}
                         key={key}
                         className={cn({ [st.selectedFilter]: urlText === tab })}
                     >

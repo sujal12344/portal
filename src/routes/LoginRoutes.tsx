@@ -1,17 +1,23 @@
 import { lazy, Suspense } from 'react';
-import { Route, Switch } from 'react-router-dom';
+import { Route, Routes } from 'react-router-dom';
 
 import PageLoader from '$/components/common/PageLoader';
 import { ROUTES } from '$/constants';
 
-const LoginPage = lazy(async () => import('../pages/LoginPage'));
+const lazyLoad = (importFunc) => {
+    return lazy(() => {
+        return importFunc();
+    });
+};
+
+const LoginPage = lazyLoad(async () => import('../pages/LoginPage/LoginPage'));
 
 const LoginRoutes = (): JSX.Element => (
     <Suspense fallback={<PageLoader />}>
-        <Switch>
-            <Route path={ROUTES.LOGIN_SEED} component={LoginPage} />
-            <Route path={ROUTES.LOGIN} component={LoginPage} />
-        </Switch>
+        <Routes>
+            <Route path={ROUTES.LOGIN_SEED} element={<LoginPage />} />
+            <Route path={ROUTES.LOGIN} element={<LoginPage />} />
+        </Routes>
     </Suspense>
 );
 

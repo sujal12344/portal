@@ -1,6 +1,6 @@
 import { FC, MouseEventHandler, useEffect, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
-import { useRouteMatch } from 'react-router';
+import { useMatch } from 'react-router-dom';
 import { Link } from 'react-router-dom';
 
 import { EventEmitter } from 'colyseus.js/lib/core/signal';
@@ -46,7 +46,7 @@ interface TournamentAsideProps {
 }
 
 const TournamentAside: FC<TournamentAsideProps> = ({ wars, playerState }) => {
-    const match = useRouteMatch();
+    const match = useMatch('/promo/fight/*');
     const [now, setNow] = useState(Date.now());
     const [isBusy, setIsBusy] = useState(false);
     const { t } = useTranslation('translations');
@@ -142,10 +142,10 @@ const TournamentAside: FC<TournamentAsideProps> = ({ wars, playerState }) => {
             </div>
             <div className={classes.actions}>
                 <div className={classes.actionsRow}>
-                    <Link to={`${match.url}/rules`} className={`${classes.action} btn btn-dark btn-lg`}>
+                    <Link to={`${match?.pathname}/rules`} className={`${classes.action} btn btn-dark btn-lg`}>
                         <Trans i18nKey="fight.check_rules" />
                     </Link>
-                    <Link to={`${match.url}/leaderboard`} className={`${classes.action} btn btn-dark btn-lg`}>
+                    <Link to={`${match?.pathname}/leaderboard`} className={`${classes.action} btn btn-dark btn-lg`}>
                         <Trans i18nKey="fight.leaderboard" />
                     </Link>
                 </div>

@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { generatePath } from 'react-router';
-import { useHistory } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 import { DECIMAL } from '$shared/constants';
 import type { AssetDetails, WithHuntParams } from '$shared/types';
@@ -26,7 +26,7 @@ interface Props {
 
 const HuntDuckUserDuck = ({ duck }: Props): JSX.Element => {
     const { authType } = useAuth();
-    const history = useHistory();
+    const navigate = useNavigate();
     const { t } = useTranslation();
     const { data: glassesPrice } = useDappStatic(duckHuntService, 'accessItemPrice');
 
@@ -53,7 +53,7 @@ const HuntDuckUserDuck = ({ duck }: Props): JSX.Element => {
             );
 
             await waitForTransaction();
-            history.push(ROUTES.HUNT_MAP);
+            navigate(ROUTES.HUNT_MAP);
         } catch (e) {
             const error = e as Error;
             showErrorMessage(t, error.message, e);

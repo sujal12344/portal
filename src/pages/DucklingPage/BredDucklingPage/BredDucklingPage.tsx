@@ -1,5 +1,5 @@
 import { generatePath } from 'react-router';
-import { Redirect } from 'react-router-dom';
+import { useNavigate, Navigate } from 'react-router-dom';
 
 import { ANIMAL_GENERATION_NAMES } from '$shared/constants';
 
@@ -23,7 +23,8 @@ import { IArtefactV2 } from '$shared/types/items';
 import useArtefactUserV2 from '$/hooks/items/useArtefactUserV2';
 
 const BredDucklingPage = (): JSX.Element => {
-    const { nftId } = useRouteParams(ROUTES.DUCKLING);
+    const navigate = useNavigate();
+    const { nftId } = useRouteParams();
     const { userAddress } = useAuth();
     const { data: duckling, isLoading } = useBabyDuckDetails(nftId);
     const {
@@ -45,8 +46,9 @@ const BredDucklingPage = (): JSX.Element => {
         return <Preloader />;
     }
 
-    if (grown && grownInto) {
-        return <Redirect to={generatePath(ROUTES.DUCK, { nftId: grownInto })} />;
+    if (grown) {
+        navigate(generatePath(ROUTES.DUCK, { nftId: grownInto ?? null, tab: null }));
+        return <Navigate to={generatePath(ROUTES.DUCK, { nftId: grownInto ?? null, tab: null })} />;
     }
 
     return (

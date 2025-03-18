@@ -51,7 +51,9 @@ const TabFarming: FC<{ owner: string }> = ({ owner }) => {
     }, [perchPriceInfo, userHasPerches]);
 
     useEffect(() => {
-        changeNftId(nftId);
+        if (nftId) {
+            changeNftId(nftId);
+        }
     }, [changeNftId, nftId]);
     if (!perchPriceInfo || perchPriceInfo['price'] === undefined) {
         return null;

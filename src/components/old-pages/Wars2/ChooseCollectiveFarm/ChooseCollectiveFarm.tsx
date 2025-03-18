@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Trans } from 'react-i18next';
 import { shallowEqual, useDispatch, useSelector } from 'react-redux';
-import { Redirect } from 'react-router';
+import { Navigate } from 'react-router-dom';
 import './ChooseCollectiveFarm.scss';
 
 import { WarsStage } from '$shared/enums';
@@ -62,7 +62,7 @@ const ChooseCollectiveFarm = (): JSX.Element => {
         if (!wars.farms) dispatch(loadFarms());
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [dispatch]);
-    if (wars.farm) return <Redirect to="/promo/fight" />;
+    if (wars.farm) return <Navigate to="/promo/fight" />;
     if (wars.farms === null) return <PageLoader />;
 
     return (

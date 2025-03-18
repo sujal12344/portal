@@ -5,7 +5,6 @@ import { useTranslation } from 'react-i18next';
 import Button from '$/components/common/Button';
 import Text from '$/components/common/Text';
 import Title from '$/components/common/Title';
-import { ROUTES } from '$/constants';
 import { useRouteParams } from '$/hooks/react-router';
 import { useTurtleParams } from '$/hooks/turtle';
 import useTurtleDetailsV2 from '$/hooks/turtle/useTurtleDetailsV2';
@@ -20,7 +19,7 @@ import st from './TabMain.module.scss';
 import { getActions, getStatistics } from './config';
 
 const TabMain: FC = () => {
-    const { nftId } = useRouteParams(ROUTES.TURTLE);
+    const { nftId } = useRouteParams();
     const { t, i18n } = useTranslation();
 
     const { data, data: { onFarming, onSale } = {} } = useTurtleDetailsV2(nftId);

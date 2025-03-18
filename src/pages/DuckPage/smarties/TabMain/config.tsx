@@ -191,7 +191,10 @@ export const getStatistics = ({ data, t, i18n: { language } }: IGetStatistics): 
         statistics.unshift({
             title: t('duckpage.main_tab.stats.owner'),
             value: (
-                <ExternalLink className={st.link} href={generatePath(ROUTES.NEW_FARM, { address: owner, tab: 'all' })}>
+                <ExternalLink
+                    className={st.link}
+                    href={generatePath(ROUTES.NEW_FARM, { address: owner, tab: 'all', page: null })}
+                >
                     {owner}
                 </ExternalLink>
             ),

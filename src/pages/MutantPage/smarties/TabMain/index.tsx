@@ -5,7 +5,6 @@ import { useTranslation } from 'react-i18next';
 import Button from '$/components/common/Button';
 import Text from '$/components/common/Text';
 import Title from '$/components/common/Title';
-import { ROUTES } from '$/constants';
 import useMutantDetailsV2 from '$/hooks/mutant/useMutantDetailsV2';
 import useMutantParams from '$/hooks/mutant/useMutantParams';
 import { useRouteParams } from '$/hooks/react-router';
@@ -21,7 +20,7 @@ import st from './TabMain.module.scss';
 import { getActions, getStatistics } from './config';
 
 const TabMain: FC = () => {
-    const { nftId } = useRouteParams(ROUTES.MUTANT);
+    const { nftId } = useRouteParams();
     const { t, i18n } = useTranslation();
 
     const { data } = useMutantDetailsV2(nftId);

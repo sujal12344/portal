@@ -17,11 +17,13 @@ import CraftStatistics from './components/CraftStatistics';
 import WalletsStatistics from './components/WalletsStatistics';
 import DappsList from './components/DappsList';
 import RankingStatistics from './components/Ranking';
-import { useHistory } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import StakedStatistics from './components/StakedStatistics';
 
 interface IParams {
     option: string;
+    id?: string;
+    [key: string]: string | undefined;
 }
 
 const statisticsTabs = [
@@ -41,7 +43,7 @@ const statisticsTabs = [
 const Pool: FC = () => {
     const { t } = useTranslation();
     const { option } = useParams<IParams>();
-    const history = useHistory();
+    const navigate = useNavigate();
     const { data: eggsData } = useEggsData();
     const [activeTab, setActiveTab] = useState(option || 'nft');
 
@@ -53,7 +55,7 @@ const Pool: FC = () => {
 
     const handleTabChange = (key: string) => {
         setActiveTab(key);
-        history.push(`/statistics/${key}`);
+        navigate(`/statistics/${key}`);
     };
 
     return (

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
-import { useHistory } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 import Button from '$/components/common/Button';
 import Spinner from '$/components/common/Spinner';
@@ -24,7 +24,7 @@ import classes from './TurnIntoDuck.module.css';
 
 const TurnIntoDuck = (): JSX.Element => {
     const [isLoading, setIsLoading] = useState(false);
-    const { nftId } = useRouteParams(ROUTES.DUCKLING);
+    const { nftId } = useRouteParams();
     const { t } = useTranslation();
     const { authType, userAddress } = useAuth();
     const { data: duckling } = useBabyDuckDetails(nftId);
@@ -35,7 +35,7 @@ const TurnIntoDuck = (): JSX.Element => {
         ducksForBreedingQueryKey(userAddress),
         dappStaticQueryKey(genesisDucklingService, 'globalIssuedTimestamp'),
     );
-    const history = useHistory();
+    const navigate = useNavigate();
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const { assetId: ducklingId = '', blacklisted } = duckling ?? {};
 
@@ -54,7 +54,7 @@ const TurnIntoDuck = (): JSX.Element => {
             await waitForTransaction();
             await invalidateQueryCache();
             showSuccessMessage(t, 'ducklings.turn_into_duck_started');
-            return history.push(ROUTES.HATCH_DUCK);
+            return navigate(ROUTES.HATCH_DUCK);
         } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
         }

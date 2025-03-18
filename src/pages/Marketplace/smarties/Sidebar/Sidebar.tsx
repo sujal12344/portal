@@ -1,7 +1,7 @@
 import cn from 'classnames';
 import { FC, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, Route } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 
 import { getItemGroups } from '$shared/domain/items';
 
@@ -160,11 +160,7 @@ const Sidebar: FC<IProps> = ({ className }) => {
                     <>
                         {currentParam !== EItemTypes.STORE && <Budget className={st.section} />}
 
-                        {currentParam === EItemTypes.DUCKS && (
-                            <Route path={ROUTES.MARKETPLACE_OFFERS}>
-                                <Strategies className={st.section} />
-                            </Route>
-                        )}
+                        {currentParam === EItemTypes.DUCKS && <Strategies className={st.section} />}
                     </>
                 )}
 

@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useMemo, useRef } from 'react';
-import { generatePath, type ExtractRouteParams } from 'react-router';
-import { useHistory, useLocation, useParams } from 'react-router-dom';
+import { generatePath } from 'react-router';
+import { useNavigate, useLocation, useParams, PathParam } from 'react-router-dom';
 
 import type { ROUTES } from '$/constants';
 
@@ -34,29 +34,32 @@ export const useSearchParams = <T extends Record<string, string>>(): { [K in key
 
 export const useSearchParam = (name: string): string | null => useSearchParams()[name];
 
-export const useRouteParams = <Route extends Routes>(..._routes: Route[]): Stringify<ExtractRouteParams<Route>> =>
-    useParams();
+export const useRouteParams = <T extends Record<string, string>>(): Stringify<T> => {
+    return useParams<T>() as unknown as Stringify<T>;
+};
 
 export function useGoTo<Route extends Routes>(
     route: Route,
-): (params: ExtractRouteParams<Route>, options?: { replace: true }) => void;
+): (params: Record<string, string>, options?: { replace: true }) => void;
 export function useGoTo<Route extends Routes>(
     route: Route,
-    params: ExtractRouteParams<Route>,
+    params: Record<string, string>,
 ): (options?: { replace: true }) => void;
 export function useGoTo<Route extends Routes>(
     route: Route,
-    params?: any,
-): (paramsOrOptions?: any, options?: { replace: true }) => void {
-    const history = useHistory();
+    params?: Record<string, string>,
+): (paramsOrOptions?: Record<string, string> | { replace: true }, options?: { replace: true }) => void {
+    const navigate = useNavigate();
 
     return useEffectiveCallback((paramsOrOptions, options) => {
-        const finalParams = params ?? paramsOrOptions;
+        const finalParams =
+            (params as { [key in PathParam<Route>]: string | null }) ??
+            (paramsOrOptions as { [key in PathParam<Route>]: string | null });
         const finalOptions = params ? paramsOrOptions : options;
 
         if (finalOptions?.replace) {
-            return history.replace(generatePath(route, finalParams));
+            return navigate(generatePath(route, finalParams), { replace: true });
         }
-        return history.push(generatePath(route, finalParams));
+        return navigate(generatePath(route, finalParams));
     });
 }

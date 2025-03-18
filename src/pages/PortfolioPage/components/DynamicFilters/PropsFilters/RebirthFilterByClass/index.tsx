@@ -8,12 +8,11 @@ import { AllAnimalProps, AnimalType } from '$shared/types/animals';
 import { useRecoilValue } from 'recoil';
 import { nftsAtom } from '$/pages/PortfolioPage/utils/atoms';
 import { useRouteParams } from '$/hooks/react-router';
-import { ROUTES } from '$/constants';
 
 const RebirthFilterByClass = ({ itemType }: { itemType: string }) => {
     const { t } = useTranslation();
     const location = useLocation();
-    const { tab } = useRouteParams(ROUTES.NEW_FARM_REBIRTH);
+    const { tab } = useRouteParams();
     const allTypes = Object.values(AnimalType).filter((type) => type !== AnimalType.MUTANTS);
     const nfts = useRecoilValue(nftsAtom) as AllAnimalProps[][];
     const mappedNfts = allTypes.reduce((acc, type, ind) => {

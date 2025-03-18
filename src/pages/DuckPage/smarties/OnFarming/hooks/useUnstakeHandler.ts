@@ -2,7 +2,6 @@ import { useTranslation } from 'react-i18next';
 
 import { IDuckDetailsLocked } from '$shared/types/ducks';
 
-import { ROUTES } from '$/constants';
 import { duckDetailsQueryKey } from '$/hooks/duck';
 import { ducksForDuckhouseQueryKey } from '$/hooks/duck/useDucksForDuckhouse';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
@@ -55,7 +54,7 @@ const useInvokeUnstake = (duckId: duckId) => {
 };
 
 const useOnFarmingHandlers = (): (() => Promise<void>) => {
-    const { nftId } = useRouteParams(ROUTES.DUCK);
+    const { nftId } = useRouteParams();
     const { t } = useTranslation();
     const invokeUnstake = useInvokeUnstake(nftId);
     const setTs = useSetRecoilState(duckPageRefetchAtom);

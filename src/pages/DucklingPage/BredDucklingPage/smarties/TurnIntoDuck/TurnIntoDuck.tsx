@@ -3,7 +3,6 @@ import { Trans, useTranslation } from 'react-i18next';
 
 import Button from '$/components/common/Button';
 import Spinner from '$/components/common/Spinner';
-import { ROUTES } from '$/constants';
 import useActiveBreedingList from '$/hooks/baby-ducks/useActiveBreedingList';
 import useBabyDuckDetails, { babyDucksQueryKey } from '$/hooks/baby-ducks/useBabyDuckDetails';
 import useTurningIntoAnimalTimer from '$/hooks/baby-ducks/useTurningIntoDuckTimer';
@@ -24,7 +23,7 @@ import classes from './TurnIntoDuck.module.css';
 
 const TurnIntoDuck = (): JSX.Element => {
     const [isLoading, setIsLoading] = useState(false);
-    const { nftId } = useRouteParams(ROUTES.DUCKLING);
+    const { nftId } = useRouteParams();
     const { t } = useTranslation();
     const { authType, userAddress } = useAuth();
     const { data: duckling } = useBabyDuckDetails(nftId);

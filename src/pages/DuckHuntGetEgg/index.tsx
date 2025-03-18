@@ -11,7 +11,7 @@ import PageHeader from './components/PageHeader';
 const DuckHuntGetEgg: VFC = () => {
     const {
         state: { missingEggs },
-    } = useLocation<{ missingEggs: number }>();
+    } = useLocation();
 
     const setInitialValue = useSetRecoilState(cryptoTabInitialValueAtom);
 

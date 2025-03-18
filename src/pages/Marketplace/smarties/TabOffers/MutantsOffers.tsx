@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { useHistory, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 
 import { IMutantDetailsV2 } from '$shared/types/mutants';
 import { AnimalType } from '$shared/types/animals';
@@ -24,7 +24,7 @@ import { useTranslation } from 'react-i18next';
 
 const MutantsOffers = (): JSX.Element => {
     const { userAddress } = useAuth();
-    const history = useHistory();
+    const navigate = useNavigate();
     const location = useLocation();
     const { t } = useTranslation();
     const { currentParam: dealType } = useFilters('dealType');
@@ -63,7 +63,7 @@ const MutantsOffers = (): JSX.Element => {
             animalType?: AnimalType;
         }) => {
             if (!userAddress) {
-                history.push(ROUTES.LOGIN);
+                navigate(ROUTES.LOGIN);
                 return;
             }
             instantBuy({ ...data });
@@ -92,7 +92,7 @@ const MutantsOffers = (): JSX.Element => {
                         address: userAddress,
                         dealType,
                         eggPrice,
-                        history,
+                        history: location.state?.history || [],
                         strategy,
                         wavesPrice,
                         animalType: AnimalType.MUTANTS,

@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { useQueryClient } from 'react-query';
 import { useSelector } from 'react-redux';
-import { useHistory, useLocation, useParams } from 'react-router-dom';
+import { useNavigate, useLocation, useParams } from 'react-router-dom';
 
 import { WAVES_DECIMALS } from '$shared/constants';
 import { AnimalType } from '$shared/types/animals';
@@ -19,14 +19,14 @@ import showError from '$/utils/showError';
 import useAuctionData from '$/hooks/animals/useAuctionData';
 
 const useMakeABidHandlers = ({ bid }: { bid: string }): { handleMakeBid: () => void } => {
-    const history = useHistory();
+    const navigate = useNavigate();
     const queryClient = useQueryClient();
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
 
     const { pathname } = useLocation();
     const isDuck = pathname.includes('duck');
-    const { data } = useAuctionData(nftId);
+    const { data } = useAuctionData(nftId!);
 
     const authType = useSelector(authTypeSelector);
 
@@ -35,6 +35,9 @@ const useMakeABidHandlers = ({ bid }: { bid: string }): { handleMakeBid: () => v
             return;
         }
         try {
+            if (!nftId) {
+                throw new Error('NFT ID is required');
+            }
             const { waitForTransaction } = await transactionService.invokeAuthService(
                 authService.placeBid,
                 authType,
@@ -50,9 +53,9 @@ const useMakeABidHandlers = ({ bid }: { bid: string }): { handleMakeBid: () => v
             await queryClient.invalidateQueries(['duck-details', nftId]);
 
             if (isDuck) {
-                history.push(getUrl(ROUTES.DUCK, { nftId, tab: EDuckTabs.MAIN }));
+                navigate(getUrl(ROUTES.DUCK, { nftId, tab: EDuckTabs.MAIN }));
             } else {
-                history.push(getUrl(ROUTES.TURTLE, { nftId, tab: ETurtleTabs.MAIN }));
+                navigate(getUrl(ROUTES.TURTLE, { nftId, tab: ETurtleTabs.MAIN }));
             }
 
             showSuccessMessage(t, 'duckpage.auction.bid_placed');

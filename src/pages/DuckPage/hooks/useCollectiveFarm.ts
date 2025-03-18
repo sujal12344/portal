@@ -29,7 +29,7 @@ const useCollectiveFarm = ({ afterChangeCollectiveFarm }: IUseCollectiveFarm = {
 
     const [currentFarm, setCurrentFarm] = useState<CollectiveFarmBalance>();
 
-    const { data, refetch } = useDuckDetailsV2(nftId);
+    const { data, refetch } = useDuckDetailsV2(nftId!);
     const { assetId } = data as IDuckDetailsLocked;
 
     const authType = useSelector(authTypeSelector);

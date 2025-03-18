@@ -1,12 +1,19 @@
 import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
-import { Redirect } from 'react-router-dom';
+import { Navigate } from 'react-router-dom';
 import { isMobile } from 'react-device-detect';
-import { ComponentType, useEffect, useState } from 'react';
+import { ComponentType, useEffect, useState, useCallback } from 'react';
 import { useTranslation, withTranslation } from 'react-i18next';
 
 import { getReferrerAddressAndStore } from '$/browser/localStorage';
-import * as actions from '$/store/actions/actions';
+import {
+    startWxEmailLogin,
+    startWxWebLogin,
+    startMobileKeeperLogin,
+    startKeeperLogin,
+    startMMLogin,
+    startTelegramLogin,
+} from '$/store/actions/actions';
 import keeperImg from './static/keeper.svg';
 import telegramImg from './static/telegram.svg';
 import metaMaskImg from './static/metamask.svg';
@@ -26,42 +33,42 @@ function LoginPage(props: {
         publicKey: string;
         type: string;
     };
-    match: {
-        path: string;
-    };
 }) {
-    const { actions, auth, match } = props;
+    const { actions, auth } = props;
     const qs = new URLSearchParams(window.location.search);
     const [redirectToPortfolio, setRedirectToPortfolio] = useState(false);
     const returnUrl = qs.get('returnUrl');
+
     const startWXEmailLogin = () => {
         actions.startWxEmailLogin();
     };
 
-    const startWXWebLogin = (e = null) => {
-        if (!isSafariBrowser() && e) {
-            // @ts-expect-error auto-switched from ts-ignore
-            e.preventDefault();
-        }
-        actions.startWxWebLogin();
-    };
+    const startWXWebLogin = useCallback(
+        (e: React.MouseEvent<HTMLAnchorElement> | null = null) => {
+            if (!isSafariBrowser() && e) {
+                e.preventDefault();
+            }
+            actions.startWxWebLogin();
+        },
+        [actions],
+    );
 
-    const startMobileKeeperLogin = (e) => {
+    const startMobileKeeperLogin = (e: React.MouseEvent<HTMLButtonElement>) => {
         e.preventDefault();
         actions.startMobileKeeperLogin();
     };
 
-    const startKeeperLogin = (e) => {
+    const startKeeperLogin = (e: React.MouseEvent<HTMLButtonElement>) => {
         e.preventDefault();
         actions.startKeeperLogin();
     };
 
-    const startMMLogin = (e) => {
+    const startMMLogin = (e: React.MouseEvent<HTMLButtonElement>) => {
         e.preventDefault();
         actions.startMMLogin();
     };
 
-    const startTelegramLogin = (e) => {
+    const startTelegramLogin = (e: React.MouseEvent<HTMLButtonElement>) => {
         e.preventDefault();
         actions.startTelegramLogin();
     };
@@ -69,7 +76,7 @@ function LoginPage(props: {
     const isSafariBrowser = () => {
         if (
             navigator.userAgent.indexOf('Chrome') !== -1 ||
-            navigator.userAgent.indexOf('Firefox') !== -1 ||
+            navigator.userAgent.indexOf('Firefox ') !== -1 ||
             navigator.userAgent.indexOf('MSIE') !== -1 ||
             navigator.userAgent.indexOf('Opera') !== -1 ||
             navigator.userAgent.indexOf('OPR') !== -1
@@ -79,11 +86,11 @@ function LoginPage(props: {
         return navigator.userAgent.indexOf('Safari') !== -1;
     };
 
-    const doLogin = () => {
+    const doLogin = useCallback(() => {
         if (!isSafariBrowser()) {
             startWXWebLogin();
         }
-    };
+    }, [startWXWebLogin]);
 
     const TEXT = 'login.when_register';
     const LOGIN_ROUTE = '/login';
@@ -97,15 +104,15 @@ function LoginPage(props: {
             setRedirectToPortfolio(true);
             return;
         }
-        if (match.path === '/login/seed') {
+        if (window.location.pathname === '/login/seed') {
             doLogin();
         }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, []);
+    }, [auth, doLogin]);
 
     if (redirectToPortfolio) {
-        return <Redirect to={returnUrl || `/portfolio/${auth.address}/ducks/1`} />;
+        return <Navigate to={`/portfolio/${auth.address}/ducks/1`} replace />;
     }
+
     return (
         <div className="login-wrapper">
             <div
@@ -183,8 +190,17 @@ function LoginPage(props: {
 }
 
 const mapDispatchToProps = (dispatch) => ({
-    // @ts-expect-error auto-switched from ts-ignore
-    actions: bindActionCreators(actions, dispatch),
+    actions: bindActionCreators(
+        {
+            startWxEmailLogin,
+            startWxWebLogin,
+            startMobileKeeperLogin,
+            startKeeperLogin,
+            startMMLogin,
+            startTelegramLogin,
+        },
+        dispatch,
+    ),
 });
 
 const mapStateToProps = (state) => ({

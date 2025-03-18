@@ -5,7 +5,6 @@ import { AnimalType } from '$shared/types/animals';
 
 import Button from '$/components/common/Button';
 import Title from '$/components/common/Title';
-import { ROUTES } from '$/constants';
 import useAnimalDetailsV2 from '$/hooks/animals/useAnimalDetailsV2';
 import { useRouteParams } from '$/hooks/react-router';
 import { checkTooLittleToClaim, getToClaim } from '$/utils/ducks';
@@ -25,7 +24,7 @@ interface PropsOnFarming {
 }
 const OnFarming: FC<PropsOnFarming> = ({ animal, toClaim, refetch }) => {
     const animalName = animal.toLowerCase();
-    const { nftId } = useRouteParams(ROUTES.TURTLE);
+    const { nftId } = useRouteParams();
     const { t } = useTranslation();
 
     const { data } = useAnimalDetailsV2(nftId, animal);

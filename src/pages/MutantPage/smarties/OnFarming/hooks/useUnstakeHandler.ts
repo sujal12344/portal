@@ -1,6 +1,4 @@
 import { useTranslation } from 'react-i18next';
-
-import { ROUTES } from '$/constants';
 import useMutantDetails, { mutantDetailsV2QueryKey } from '$/hooks/mutant/useMutantDetailsV2';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import { useRouteParams } from '$/hooks/react-router';
@@ -38,7 +36,7 @@ const useInvokeUnstake = (mutantId: string) => {
 };
 
 const useOnFarmingHandlers = (): (() => Promise<void>) => {
-    const { nftId } = useRouteParams(ROUTES.MUTANT);
+    const { nftId } = useRouteParams();
     const { t } = useTranslation();
     const invokeUnstake = useInvokeUnstake(nftId);
     const imageCacheReset = useImageCacheReset();

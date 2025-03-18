@@ -1,6 +1,6 @@
 /* eslint-disable react/no-array-index-key */
 import { useCallback, VFC } from 'react';
-import { generatePath, useHistory } from 'react-router';
+import { generatePath, useNavigate } from 'react-router-dom';
 import { Link } from 'react-router-dom';
 
 import HuntDuck from '$/components/Cards/HuntDuck';
@@ -23,20 +23,14 @@ import st from './Profile.module.scss';
 import SkillsBlock from './smarties/SkillsBlock';
 
 const DuckHuntProfile: VFC = () => {
-    const history = useHistory();
+    const navigate = useNavigate();
     const { userAddress: address } = useAuth();
     const logOut = useLogout();
     const { data: ducks = [] } = useLockedDucks();
 
     const handleClose = useCallback(() => {
-        const hasHistory = history.length > 1;
-
-        if (hasHistory) {
-            history.goBack();
-        } else {
-            history.replace(ROUTES.HUNT);
-        }
-    }, [history]);
+        navigate(-1);
+    }, [navigate]);
 
     return (
         <Overlay

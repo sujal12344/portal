@@ -1,4 +1,4 @@
-import { Redirect, Route, Switch } from 'react-router-dom';
+import { Route, Routes } from 'react-router-dom';
 
 import PageLoader from '$/components/common/PageLoader';
 import ROUTES from '$/constants/routes';
@@ -21,17 +21,16 @@ import DuckPage from '$/pages/DuckPage';
 import UnderConstructionPage from '$/pages/UnderConstructionPage';
 
 const DuckHuntLandingRoutes = () => (
-    <Switch>
-        <Route path={ROUTES.HUNT_LANDING_US} component={DuckHuntLanding} />
-        <Route path={ROUTES.HUNT_LANDING_UK} component={DuckHuntLanding} />
-        <Route path={ROUTES.HUNT_LANDING_ES} component={DuckHuntLanding} />
-        <Route path={ROUTES.HUNT_LANDING_DE} component={DuckHuntLanding} />
-        <Route path={ROUTES.HUNT_LANDING_JP} component={DuckHuntLanding} />
-        <Route path={ROUTES.HUNT_LANDING_RU} component={DuckHuntLanding} />
-        <Route path={ROUTES.HUNT_LANDING_PH} component={DuckHuntLanding} />
-        <Route path={ROUTES.HUNT_LANDING_KR} component={DuckHuntLanding} />
-        <Redirect to={ROUTES.HUNT_LANDING_US} />
-    </Switch>
+    <Routes>
+        <Route path={ROUTES.HUNT_LANDING_US} element={<DuckHuntLanding />} />
+        <Route path={ROUTES.HUNT_LANDING_UK} element={<DuckHuntLanding />} />
+        <Route path={ROUTES.HUNT_LANDING_ES} element={<DuckHuntLanding />} />
+        <Route path={ROUTES.HUNT_LANDING_DE} element={<DuckHuntLanding />} />
+        <Route path={ROUTES.HUNT_LANDING_JP} element={<DuckHuntLanding />} />
+        <Route path={ROUTES.HUNT_LANDING_RU} element={<DuckHuntLanding />} />
+        <Route path={ROUTES.HUNT_LANDING_PH} element={<DuckHuntLanding />} />
+        <Route path={ROUTES.HUNT_LANDING_KR} element={<DuckHuntLanding />} />
+    </Routes>
 );
 
 const DuckHuntRoutes = (): JSX.Element | null => {
@@ -46,35 +45,35 @@ const DuckHuntRoutes = (): JSX.Element | null => {
 
     if (isHuntDisabled) {
         return (
-            <Switch>
-                <Route path={ROUTES.LANDING_HUNT_LAUNCH} component={DuckHuntLaunchLanding} />
-                <Route path={ROUTES.HUNT_LANDING} component={DuckHuntLandingRoutes} />
-                <Route path={ROUTES.HUNT} exact component={DuckHuntLandingRedirect} />
-                <Route component={UnderConstructionPage} />
-            </Switch>
+            <Routes>
+                <Route path={ROUTES.LANDING_HUNT_LAUNCH} element={<DuckHuntLaunchLanding />} />
+                <Route path={ROUTES.HUNT_LANDING} element={<DuckHuntLandingRoutes />} />
+                <Route path={ROUTES.HUNT} element={<DuckHuntLandingRedirect />} />
+                <Route element={<UnderConstructionPage />} />
+            </Routes>
         );
     }
 
     return (
-        <Switch>
-            <Route path={ROUTES.LANDING_HUNT_LAUNCH} component={DuckHuntLaunchLanding} />
-            <Route path={ROUTES.HUNT_LANDING} component={DuckHuntLandingRoutes} />
-            <Route path={ROUTES.HUNT_MARKETPLACE} component={DuckHuntMarketplace} />
-            <Route path={ROUTES.HUNT_REWARDS} component={DuckHuntRewards} />
-            <Route path={ROUTES.HUNT_GET_EGG} component={DuckHuntGetEgg} />
-            {isSkillTreeEnabled && <Route path={ROUTES.HUNT_PROFILE_SKILL_TREE} component={DuckHuntProfileSkills} />}
-            <Route path={ROUTES.HUNT_PROFILE_PETS} component={DuckHuntProfilePets} />
-            <Route path={ROUTES.HUNT_PROFILE} component={DuckHuntProfile} />
-            <Route path={ROUTES.HUNT_NEED_DUCK_MARKETPLACE} component={MarketDucksPage} />
-            <Route path={ROUTES.HUNT_NEED_DUCK_MY_DUCKS} component={MyDucksPage} />
-            <Route path={ROUTES.HUNT_NEED_DUCK} component={MarketDucksPage} />
+        <Routes>
+            <Route path={ROUTES.LANDING_HUNT_LAUNCH} element={<DuckHuntLaunchLanding />} />
+            <Route path={ROUTES.HUNT_LANDING} element={<DuckHuntLandingRoutes />} />
+            <Route path={ROUTES.HUNT_MARKETPLACE} element={<DuckHuntMarketplace />} />
+            <Route path={ROUTES.HUNT_REWARDS} element={<DuckHuntRewards />} />
+            <Route path={ROUTES.HUNT_GET_EGG} element={<DuckHuntGetEgg />} />
+            {isSkillTreeEnabled && <Route path={ROUTES.HUNT_PROFILE_SKILL_TREE} element={<DuckHuntProfileSkills />} />}
+            <Route path={ROUTES.HUNT_PROFILE_PETS} element={<DuckHuntProfilePets />} />
+            <Route path={ROUTES.HUNT_PROFILE} element={<DuckHuntProfile />} />
+            <Route path={ROUTES.HUNT_NEED_DUCK_MARKETPLACE} element={<MarketDucksPage />} />
+            <Route path={ROUTES.HUNT_NEED_DUCK_MY_DUCKS} element={<MyDucksPage />} />
+            <Route path={ROUTES.HUNT_NEED_DUCK} element={<MarketDucksPage />} />
             <Route path={ROUTES.HUNT_DUCK}>
                 <DuckPage withoutHeader />
             </Route>
-            {isLeaderboardEnabled && <Route path={ROUTES.HUNT_LEADERBOARD} component={DuckHuntLeaderboardPage} />}
-            <Route path={ROUTES.HUNT_MAP} component={DuckHuntMapPage} />
-            <Route path={ROUTES.HUNT} component={DuckHuntLandingRedirect} />
-        </Switch>
+            {isLeaderboardEnabled && <Route path={ROUTES.HUNT_LEADERBOARD} element={<DuckHuntLeaderboardPage />} />}
+            <Route path={ROUTES.HUNT_MAP} element={<DuckHuntMapPage />} />
+            <Route path={ROUTES.HUNT} element={<DuckHuntLandingRedirect />} />
+        </Routes>
     );
 };
 

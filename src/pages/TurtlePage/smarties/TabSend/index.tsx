@@ -2,7 +2,7 @@ import { FC, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useQueryClient } from 'react-query';
 import { useSelector } from 'react-redux';
-import { Redirect, useHistory, useParams } from 'react-router-dom';
+import { Navigate, useNavigate, useParams } from 'react-router-dom';
 
 import { isAddress } from '$shared/domain/guards';
 
@@ -26,14 +26,14 @@ import { useOwnedByCurrentAddress } from '../../hooks';
 import st from './TabSend.module.scss';
 
 const TabSend: FC = () => {
-    const history = useHistory();
+    const navigate = useNavigate();
     const queryClient = useQueryClient();
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
 
     const [recipient, setRecipient] = useState('');
 
-    const { data: { assetId } = {} } = useTurtleDetailsV2(nftId);
+    const { data: { assetId } = {} } = useTurtleDetailsV2(nftId || '');
 
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress();
     const authType = useSelector(authTypeSelector);
@@ -53,7 +53,7 @@ const TabSend: FC = () => {
                 await waitForTransaction();
                 await queryClient.invalidateQueries(['turtle-details', nftId]);
 
-                history.push(getUrl(ROUTES.TURTLE, { nftId, tab: ETurtleTabs.MAIN }));
+                navigate(getUrl(ROUTES.TURTLE, { nftId, tab: ETurtleTabs.MAIN }));
 
                 showSuccessMessage(t, 'duckpage.token_sent');
             } catch (err) {
@@ -65,7 +65,7 @@ const TabSend: FC = () => {
     });
 
     if (!isOwnedByCurrentAddress) {
-        return <Redirect to={getUrl(ROUTES.TURTLE, { nftId, tab: ETurtleTabs.MAIN })} />;
+        return <Navigate to={getUrl(ROUTES.TURTLE, { nftId, tab: ETurtleTabs.MAIN })} />;
     }
 
     return (

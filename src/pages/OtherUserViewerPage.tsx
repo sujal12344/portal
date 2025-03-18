@@ -1,14 +1,14 @@
 import { useEffect } from 'react';
 import { useDispatch } from 'react-redux';
 import { generatePath } from 'react-router';
-import { Redirect } from 'react-router-dom';
+import { Navigate } from 'react-router-dom';
 
 import { ROUTES } from '$/constants';
 import { useRouteParams } from '$/hooks/react-router';
 import { changeUserAddress, changeUserPublicKey } from '$/store/actions/auth.actions';
 
 const OtherUserViewerPage = (): JSX.Element => {
-    const { address, publicKey } = useRouteParams(ROUTES.AS);
+    const { address, publicKey } = useRouteParams();
     const dispatch = useDispatch();
 
     useEffect(() => {
@@ -21,7 +21,7 @@ const OtherUserViewerPage = (): JSX.Element => {
         }
     }, [dispatch, publicKey]);
 
-    return <Redirect to={generatePath(ROUTES.NEW_FARM, { address, tab: 'all' })} />;
+    return <Navigate to={generatePath(ROUTES.NEW_FARM, { address, tab: 'all', page: null })} />;
 };
 
 export default OtherUserViewerPage;

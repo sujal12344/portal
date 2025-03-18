@@ -43,7 +43,7 @@ const useUnlockData = (
     lockedTillDate: string;
 } => {
     const { nftId } = useParams<{ nftId: string }>();
-    const { data: duckDetails } = useDuckDetailsV2(nftId);
+    const { data: duckDetails } = useDuckDetailsV2(nftId || '');
     const lockedTillDateTimestamp = duckDetails?.locks.find((lock) => lock.dApp === getAddress('HUNT_DAPP'))
         ?.lockedTill as number;
     const lockedTillDate = getUnlockTimerText(lockedTillDateTimestamp - Date.now());

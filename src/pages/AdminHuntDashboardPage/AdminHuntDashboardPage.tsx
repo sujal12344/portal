@@ -2,7 +2,7 @@ import cn from 'classnames';
 import dayjs from 'dayjs';
 import { useEffect, useMemo, useState } from 'react';
 import { Trans } from 'react-i18next';
-import { useHistory } from 'react-router';
+import { useNavigate } from 'react-router-dom';
 import { Link } from 'react-router-dom';
 import { FormGroup, Input, Label } from 'reactstrap';
 
@@ -57,7 +57,7 @@ const AdminHuntDashboardPage = (): JSX.Element => {
     const [isOpen, setIsOpen] = useState(false);
     const [isSubmitModalOpen, setIsSubmitModalOpen] = useState(false);
     const [isPayModalOpen, setIsPayModalOpen] = useState(false);
-    const history = useHistory();
+    const navigate = useNavigate();
 
     useEffect(() => {
         requireSignature();
@@ -66,7 +66,7 @@ const AdminHuntDashboardPage = (): JSX.Element => {
     const onDateChange = useEffectiveCallback((e) => {
         const newDate = e.target.value;
         setDate(newDate);
-        history.push({
+        navigate({
             pathname: ROUTES.ADMIN_HUNT_DASHBOARD,
             search: `?date=${newDate}`,
         });

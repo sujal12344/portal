@@ -1,5 +1,5 @@
 import { VFC } from 'react';
-import { Redirect } from 'react-router-dom';
+import { Navigate } from 'react-router-dom';
 
 import Layout from '$/components/duck-hunt/Layout';
 import { ROUTES } from '$/constants';
@@ -12,7 +12,7 @@ const MyDucksPage: VFC = () => {
     const { isAuth } = useAuth();
 
     if (!isAuth) {
-        return <Redirect to={ROUTES.HUNT_MAP} />;
+        return <Navigate to={ROUTES.HUNT_MAP} />;
     }
 
     return (

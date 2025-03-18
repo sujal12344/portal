@@ -1,5 +1,5 @@
 import { Trans } from 'react-i18next';
-import { useHistory } from 'react-router';
+import { useNavigate } from 'react-router-dom';
 
 import Button from '$/components/common/Button';
 import Text from '$/components/common/Text';
@@ -10,7 +10,7 @@ import duckImg from './assets/duck.svg';
 import st from './DuckHuntSuccessPage.module.scss';
 
 const DuckHuntSuccessPage = (): JSX.Element => {
-    const history = useHistory();
+    const navigate = useNavigate();
     const { exchangeData } = useBuyWithCrypto();
     const { eggsCount } = exchangeData;
 
@@ -31,7 +31,7 @@ const DuckHuntSuccessPage = (): JSX.Element => {
                 type="icon-rounded"
                 color="pink"
                 startIcon={<img src={duckImg} alt="" className={st.icon} />}
-                onClick={history.goBack}
+                onClick={() => navigate(-1)}
             >
                 Buy a duck
             </Button>

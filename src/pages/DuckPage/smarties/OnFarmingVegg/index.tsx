@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 
 import Button from '$/components/common/Button';
 import Title from '$/components/common/Title';
-import { ROUTES } from '$/constants';
 import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
 import { useRouteParams } from '$/hooks/react-router';
 import { checkTooLittleToClaim, getToClaim } from '$/utils/ducks';
@@ -16,7 +15,8 @@ import { getStatistics } from './config';
 import useClaimHandler from './hooks/useClaimHandlers';
 
 const OnFarmingVegg: FC<{ owner: string }> = ({ owner }) => {
-    const { nftId } = useRouteParams(ROUTES.DUCK);
+    console.log('OnFarmingVegg triggered ');
+    const { nftId } = useRouteParams();
     const { t } = useTranslation();
 
     const { data, data: { veggFarmingParams } = {} } = useDuckDetailsV2(nftId);

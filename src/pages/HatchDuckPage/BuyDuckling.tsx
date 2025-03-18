@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { generatePath } from 'react-router';
-import { useHistory } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 import { toEggs } from '$shared/domain/amounts';
 
@@ -24,7 +24,7 @@ const BuyDuckling = (): JSX.Element => {
     const { data: ducklingInitialPrice } = useOracleStaticValue('ducklingPrice');
     const { discountedPrice: ducklingPrice, spentCoupons } = useDiscountedPrice(ducklingInitialPrice);
     const ducklingSpentCoupons = toEggs(spentCoupons as integer);
-    const history = useHistory();
+    const navigate = useNavigate();
     const { data: extraFee } = useOracleStaticValue('extraFee');
 
     const buyDuckling = useEffectiveCallback(async () => {
@@ -42,7 +42,7 @@ const BuyDuckling = (): JSX.Element => {
             );
             await waitForTransaction();
             showSuccessMessage(t, 'ducklings.hatch_success');
-            history.push(generatePath(ROUTES.DUCKLINGS, { address: userAddress }));
+            navigate(generatePath(ROUTES.DUCKLINGS, { address: userAddress }));
         } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
         }
@@ -74,7 +74,7 @@ const BuyDuckling = (): JSX.Element => {
             <Button
                 className={st.ducklingOverview}
                 color="darkGray"
-                onClick={() => history.push(`portfolio/${userAddress}/genesis-baby-duck`)}
+                onClick={() => navigate(`portfolio/${userAddress}/genesis-baby-duck`)}
             >
                 {t('hatch_duckling.duckling_overview')}
             </Button>

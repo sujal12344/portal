@@ -26,7 +26,7 @@ interface ListPerchesProps {
 
 const ListPerches: FC<ListPerchesProps> = ({ perchesList, perchContext, isVeggFarming }) => {
     const { nftId } = useParams<{ nftId: string }>();
-    const { data: duckDetails } = useDuckDetailsV2(nftId);
+    const { data: duckDetails } = nftId ? useDuckDetailsV2(nftId) : { data: undefined };
     const { t } = useTranslation();
     const { userHasPerches, perchColor: backgroundColor, changePerchColorLetter } = useContext(perchContext);
     const { data: perches } = perchesList();

@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { useQueryClient } from 'react-query';
 import { useSelector } from 'react-redux';
-import { useHistory, useLocation, useParams } from 'react-router-dom';
+import { useNavigate, useLocation, useParams } from 'react-router-dom';
 
 import Swal from 'sweetalert2';
 import withReactContent from 'sweetalert2-react-content';
@@ -39,7 +39,7 @@ const selectRoute = (nftId, isDuck, isTurtle) => {
     return getUrl(ROUTES.MUTANT, { nftId, tab: EMutantTabs.MAIN });
 };
 const useOnSaleHandlers = (): TUseOnSaleHandlers => {
-    const history = useHistory();
+    const navigate = useNavigate();
     const queryClient = useQueryClient();
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
@@ -47,7 +47,7 @@ const useOnSaleHandlers = (): TUseOnSaleHandlers => {
 
     const isDuck = pathname.includes('duck');
     const isTurtle = pathname.includes('turtle');
-    const { data: auctionData } = useAuctionData(nftId);
+    const { data: auctionData } = useAuctionData(nftId || '');
     const { auctionId, instantPrice, currency } = auctionData ?? {};
     const { highestBid: { auctionId: bidAuctionId, bidId } = {} } = useBids();
 
@@ -91,7 +91,7 @@ const useOnSaleHandlers = (): TUseOnSaleHandlers => {
                 authService.acceptBid,
                 authType,
                 bidAuctionId,
-                nftId,
+                nftId!,
                 bidId,
             );
 
@@ -113,7 +113,7 @@ const useOnSaleHandlers = (): TUseOnSaleHandlers => {
                 authService.instantBuy,
                 authType,
                 auctionId,
-                nftId,
+                nftId!,
                 instantPrice,
                 currency !== 'WAVES',
                 AnimalType.MUTANTS,
@@ -122,7 +122,7 @@ const useOnSaleHandlers = (): TUseOnSaleHandlers => {
             await waitForTransaction();
             await queryClient.invalidateQueries(['duck-details', nftId]);
             const route = selectRoute(nftId, isDuck, isTurtle);
-            history.push(route);
+            navigate(route);
 
             showSuccessMessage(t, 'duckpage.auction.bought_instantly');
         } catch (err) {

@@ -2,7 +2,7 @@ import { FC, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useQueryClient } from 'react-query';
 import { useSelector } from 'react-redux';
-import { Redirect, useHistory, useLocation, useParams } from 'react-router-dom';
+import { Navigate, useNavigate, useLocation, useParams } from 'react-router-dom';
 
 import { isAddress } from '$shared/domain/guards';
 
@@ -27,7 +27,7 @@ import { useOwnedByCurrentAddress } from '../../hooks';
 import st from './TabSend.module.scss';
 
 const TabSend: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
-    const history = useHistory();
+    const navigate = useNavigate();
     const queryClient = useQueryClient();
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
@@ -58,9 +58,9 @@ const TabSend: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
                 await queryClient.invalidateQueries(['duck-details', nftId]);
 
                 if (isDuck) {
-                    history.push(getUrl(ROUTES.DUCK, { nftId, tab: EDuckTabs.MAIN }));
+                    navigate(getUrl(ROUTES.DUCK, { nftId, tab: EDuckTabs.MAIN }));
                 } else {
-                    history.push(getUrl(ROUTES.TURTLE, { nftId, tab: ETurtleTabs.MAIN }));
+                    navigate(getUrl(ROUTES.TURTLE, { nftId, tab: ETurtleTabs.MAIN }));
                 }
 
                 showSuccessMessage(t, 'duckpage.token_sent');
@@ -73,7 +73,7 @@ const TabSend: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
     });
 
     if (!isOwnedByCurrentAddress) {
-        return <Redirect to={getUrl(ROUTES.DUCK, { nftId, tab: EDuckTabs.MAIN })} />;
+        return <Navigate to={getUrl(ROUTES.DUCK, { nftId, tab: EDuckTabs.MAIN })} />;
     }
 
     return (

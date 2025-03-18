@@ -30,7 +30,7 @@ const InWars: FC = () => {
     const [isShownUpgradeMantle, setShowUpgradeMantle] = useState(false);
 
     const { data: farms = [] } = useCollectiveFarmsBalance();
-    const { data: { assetId = '' } = {} } = useDuckDetailsV2(nftId);
+    const { data: { assetId = '' } = {} } = useDuckDetailsV2(nftId || '');
     const { data } = useDuckAtWarsStats(assetId);
     const { data: warsDetails } = useDuckAtWarsDetails(assetId);
     const { handleUnstake } = useWarsTabHandlers();

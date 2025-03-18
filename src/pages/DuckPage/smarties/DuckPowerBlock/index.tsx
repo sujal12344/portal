@@ -12,7 +12,10 @@ import DuckPowerItem from './DuckPowerItem';
 const DuckPowerBlock: FC = () => {
     const { t } = useTranslation();
     const { nftId } = useParams<{ nftId: duckId }>();
-    const { data } = useDuckDetailsV2(nftId);
+    const {
+        data,
+    }: { data?: { hunt?: { dailyLimit?: number; totalCapacity?: number; laidEggs?: number; maxRadius?: number } } } =
+        nftId ? useDuckDetailsV2(nftId) : { data: { hunt: {} } };
     const { hunt: { dailyLimit = 0, totalCapacity = 0, laidEggs = 0, maxRadius = 0 } = {} } = data ?? {};
 
     return (

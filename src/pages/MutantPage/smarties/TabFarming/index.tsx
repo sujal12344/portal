@@ -27,7 +27,7 @@ import pricesAndBalanceService from '$/services/api/prices-and-balance';
 const TabFarming: FC = () => {
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
-    const { data } = useMutantDetails(nftId);
+    const { data } = useMutantDetails(nftId || '');
     const { userHasMutariums, changeNftId, mutariumColorLetter } = useContext(MutariumContext);
     const rebirthMutariums = ['D', 'G'];
     const { data: mutariumPrice } = useMutariumPrice();
@@ -49,7 +49,7 @@ const TabFarming: FC = () => {
     }, [mutariumPrice, userAddress, userHasMutariums]);
 
     useEffect(() => {
-        changeNftId(nftId);
+        changeNftId(nftId || '');
     }, [changeNftId, nftId]);
 
     return (

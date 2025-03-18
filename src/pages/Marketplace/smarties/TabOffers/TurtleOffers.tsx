@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { useHistory, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 
 import { ITurtleDetailsV2 } from '$shared/types/turtles';
 import { AnimalType } from '$shared/types/animals';
@@ -24,7 +24,7 @@ import { useTranslation } from 'react-i18next';
 
 const TurtleOffers = (): JSX.Element => {
     const { userAddress } = useAuth();
-    const history = useHistory();
+    const navigate = useNavigate();
     const location = useLocation();
     const { t } = useTranslation();
     const searchParams = new URLSearchParams(location.search);
@@ -63,7 +63,7 @@ const TurtleOffers = (): JSX.Element => {
             animalType?: AnimalType;
         }) => {
             if (!userAddress) {
-                history.push(ROUTES.LOGIN);
+                navigate(ROUTES.LOGIN);
                 return;
             }
             instantBuy({ ...data });
@@ -92,7 +92,7 @@ const TurtleOffers = (): JSX.Element => {
                         address: userAddress,
                         dealType,
                         eggPrice,
-                        history,
+                        history: location.state?.history || [],
                         strategy,
                         wavesPrice,
                         animalType: AnimalType.TURTLES,

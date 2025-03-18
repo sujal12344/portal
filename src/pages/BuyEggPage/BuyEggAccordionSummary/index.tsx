@@ -52,8 +52,9 @@ const BuyEggAccordionSummary: FC<Props> = ({
                         id={id}
                         onClick={onClick}
                         to={href}
-                        className={cn(titleClassName, st.title, 'accordion-summary-egg-title-event')}
-                        activeClassName={st.isOpen}
+                        className={({ isActive }) =>
+                            cn(titleClassName, st.title, 'accordion-summary-egg-title-event', { [st.isOpen]: isActive })
+                        }
                     >
                         {title}
                     </NavLink>
