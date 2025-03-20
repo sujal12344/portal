@@ -312,9 +312,12 @@ abstract class AnimalsAchievementsProcessor {
             this.isRarityDestroyer(animal),
             this.satisfiesMultiGen(animal),
             this.isGuardAnimal(animal),
-        ].filter((achievement): achievement is string => Boolean(achievement)); // TypeScript agora sabe que só há strings
+        ].filter((achievement): achievement is string => Boolean(achievement));
 
-        await achievementsUpdater.add(this.lastIsOneStep(animal).assetId, 'onestep');
+        const lastAssetId = this.lastIsOneStep(animal)?.assetId;
+        if (lastAssetId) {
+            await achievementsUpdater.add(lastAssetId, 'onestep');
+        }
 
         await achievementsUpdater.addMany(animal.assetId, achievements);
         await achievementsUpdater.insert();
