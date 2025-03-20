@@ -31,29 +31,43 @@ const StakedStatistics: FC = () => {
         await response.waitForTransaction();
     };
 
+    const handlePuzzleClaim = async () => {
+        const response = await transactionService.invokeAuthService(authService.claimRewardPuzzle, authType);
+        await response.waitForTransaction();
+    };
+
     return (
         <div className={st.containerCent}>
             <div className={st.container}>
                 <p className={st.title}>{t('animals.felines')}</p>
+
                 <TotalItem title={t('statistics.staked.feline.locked')} value={String(stats.feline.global)} />
                 <TotalItem title={t('statistics.staked.feline.locked_fp')} value={String(stats.feline.globalFp)} />
-                <Button color="darkGray" onClick={async () => handlePeteClaim()}>
+
+                <Button color="darkGray" onClick={handlePeteClaim}>
                     {t('statistics.staked.buttons.claim_pete')}
                 </Button>
             </div>
             <div className={st.container}>
+                <p className={st.title}>{t('animals.eagles')}</p>
+                <TotalItem title={t('statistics.staked.eagle.locked')} value={String(stats.eagle.global)} />
+                <TotalItem title={t('statistics.staked.eagle.locked_fp')} value={String(stats.eagle.globalFp)} />
+
+                <Button color="darkGray" onClick={handlePuzzleClaim}>
+                    {t('statistics.staked.buttons.claim_puzzle')}
+                </Button>
+            </div>
+            <div className={st.container}>
                 <p className={st.title}>{t('animals.canines')}</p>
+
                 <TotalItem title={t('statistics.staked.canine.locked')} value={String(stats.canine.global)} />
                 <TotalItem title={t('statistics.staked.canine.locked_fp')} value={String(stats.canine.globalFp)} />
+
                 <div className={st.canineButtons}>
-                    <Button
-                        color="darkGray"
-                        onClick={async () => handleClaimAndLiquidate()}
-                        disabled={stats.wavesBalance < 1500000}
-                    >
+                    <Button color="darkGray" onClick={handleClaimAndLiquidate} disabled={stats.wavesBalance < 1500000}>
                         {t('statistics.staked.buttons.claim_and_liquidate')}
                     </Button>
-                    <Button color="darkGray" onClick={async () => handleTransferRewards()}>
+                    <Button color="darkGray" onClick={handleTransferRewards}>
                         {t('statistics.staked.buttons.transfer')}
                     </Button>
                 </div>

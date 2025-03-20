@@ -1903,17 +1903,22 @@
         },
         "staked": {
             "canine": {
-                "locked": "Locked WAVES",
-                "locked_fp": "WAVES / FP"
+                "locked": "WAVES Locked in Treasury",
+                "locked_fp": "WAVES / 1000 FP"
             },
             "feline": {
-                "locked": "Locked PETE",
-                "locked_fp": "PETE / FP"
+                "locked": "PETE Locked in Treasury",
+                "locked_fp": "PETE / 1000 FP"
+            },
+            "eagle": {
+                "locked": "PUZZLE Locked in Treasury",
+                "locked_fp": "PUZZLE / 1000 FP"
             },
             "buttons": {
-                "transfer": "Transfer Rewards",
-                "claim_pete": "Claim PETE",
-                "claim_and_liquidate": "Claim and Liquidate"
+                "transfer": "Move Waves Reward to Staking SC",
+                "claim_pete": "Move Pete to Staking SC",
+                "claim_and_liquidate": "Sell Non-Waves Reward and Move to Staking SC",
+                "claim_puzzle": "Claim Puzzle"
             }
         }
     },

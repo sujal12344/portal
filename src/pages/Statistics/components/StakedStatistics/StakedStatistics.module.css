@@ -8,13 +8,14 @@
 
 .containerCent {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     gap: 20px;
+    width: 100%;
 }
 
 button {
     margin-top: 10px;
-    max-width: 100%;
+    width: 100%;
 }
 
 .container {
@@ -23,11 +24,21 @@ button {
     gap: 5px;
     display: flex;
     flex-direction: column;
+    width: 50%;
 }
 
 .canineButtons {
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
     width: 100%;
     gap: 10px;
+}
+
+@media (max-width: 768px) {
+    .containerCent {
+        flex-direction: column;
+    }
+    .container {
+        width: 100%;
+    }
 }

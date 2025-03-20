@@ -1730,6 +1730,19 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
+    claimRewardPuzzle = async (authType) => {
+        const txOptions = {
+            dApp: EAGLES_FARMING_DAPP_ADDRESS,
+            call: {
+                function: 'claimRewardPuzzle',
+                args: [],
+            },
+            payment: [],
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
     animalFarmingClaim = async (
         authType,
         extraFee,

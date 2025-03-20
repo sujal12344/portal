@@ -1,6 +1,4 @@
 import { NODE_URL } from '$/constants';
-import { PETE_DECIMALS } from '$shared/constants';
-import { WAVES_DECIMALS } from '$shared/constants';
 import { getAddress } from '$shared/domain/constants';
 import { useEffect, useState } from 'react';
 
@@ -9,6 +7,7 @@ type DataItem = string | number | boolean;
 const FARMING_DAPPS = {
     canine: getAddress('CANINES_FARMING_DAPP'),
     feline: getAddress('FELINES_FARMING_DAPP'),
+    eagle: getAddress('EAGLES_FARMING_DAPP'),
 };
 const URL = NODE_URL;
 const CANINE_NODE_DAPP = getAddress('CANINE_NODE_DAPP');
@@ -17,6 +16,7 @@ const useStakedStats = () => {
     const [stats, setStats] = useState({
         canine: { global: 0, globalFp: 0 },
         feline: { global: 0, globalFp: 0 },
+        eagle: { global: 0, globalFp: 0 },
         wavesBalance: 0,
     });
 
@@ -24,7 +24,7 @@ const useStakedStats = () => {
         const calculateValues = (data: Map<string, DataItem>, token: string) => {
             let farmingPower = 0;
             const globalToken = Number(data.get(`global_${token}_balance`));
-            const decimals = token === 'PETE' ? PETE_DECIMALS : WAVES_DECIMALS;
+            const decimals = 1e8 as integer;
             data.forEach((value, key) => {
                 if (key.includes('farmingPower')) farmingPower += Number(value);
             });
@@ -45,12 +45,13 @@ const useStakedStats = () => {
 
         const fetchData = async () => {
             try {
-                const [canineResponse, felineResponse] = await Promise.all([
+                const [canineResponse, felineResponse, eagleResponse] = await Promise.all([
                     fetch(`${URL}/addresses/data/${FARMING_DAPPS.canine}`),
                     fetch(`${URL}/addresses/data/${FARMING_DAPPS.feline}`),
+                    fetch(`${URL}/addresses/data/${FARMING_DAPPS.eagle}`),
                 ]);
 
-                if (!canineResponse.ok || !felineResponse.ok) {
+                if (!canineResponse.ok || !felineResponse.ok || !eagleResponse.ok) {
                     throw new Error('HTTP error while fetching data');
                 }
 
@@ -70,9 +71,12 @@ const useStakedStats = () => {
                 const feline = convertData(felineData);
                 const canineData = await canineResponse.json();
                 const canine = convertData(canineData);
+                const eagleData = await eagleResponse.json();
+                const eagle = convertData(eagleData);
                 setStats({
                     canine: calculateValues(canine, 'WAVES'),
                     feline: calculateValues(feline, 'PETE'),
+                    eagle: calculateValues(eagle, 'PZL'),
                     wavesBalance: wavesBalance,
                 });
             } catch (err) {
