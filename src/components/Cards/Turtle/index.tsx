@@ -69,7 +69,7 @@ const Turtle: FC<IProps> = (props) => {
     const [cacheTs, setCacheTs] = useState(0);
     const { t } = useTranslation();
 
-    const { data } = useAnimalParamsV2(params, AnimalType.TURTLES, undefined, { cacheTs }) || {};
+    const { data } = useAnimalParamsV2(params, AnimalType.TURTLES, { cacheTs }) || {};
     const href = to || getUrl(ROUTES.TURTLE, { nftId: assetId, tab: ETurtleTabs.MAIN });
     const { name: title, image } = data?.animalDetails || {};
     const woredItemsBoost = params.connections?.reduce((acc, item) => acc + item.boostValue, 0) || 0;

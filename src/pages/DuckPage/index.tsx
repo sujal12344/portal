@@ -42,7 +42,7 @@ const DuckPage: FC<Props> = ({ withoutHeader }) => {
     const { nftId } = useRouteParams();
     const ts = useRecoilValue(duckPageRefetchAtom);
     const { isLoading, data } = useDuckDetailsV2(nftId, ts);
-    const { data: parameters } = useAnimalParamsV2(data as IUseAnimalParams, AnimalType.DUCKS, undefined, {
+    const { data: parameters } = useAnimalParamsV2(data as IUseAnimalParams, AnimalType.DUCKS, {
         cacheTs: ts,
     });
     const { color = '', animalDetails, animalDetails: { name: title = '' } = {}, genoType } = parameters || {};

@@ -81,7 +81,7 @@ const Mutant: FC<IProps> = (props) => {
     const [cacheTs, setCacheTs] = useState(0);
     const { t } = useTranslation();
 
-    const { data } = useAnimalParamsV2(params, AnimalType.MUTANTS, undefined, { cacheTs }) || {};
+    const { data } = useAnimalParamsV2(params, AnimalType.MUTANTS, { cacheTs }) || {};
     const href = to || getUrl(ROUTES.MUTANT, { nftId: assetId, tab: EMutantTabs.MAIN });
     const { name: title, image } = data?.animalDetails || {};
     const farmData = farmingParams?.estimatedFarmingPower;

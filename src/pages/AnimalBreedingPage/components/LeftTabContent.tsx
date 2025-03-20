@@ -43,7 +43,7 @@ const LeftTabContent = ({ url, isClassEnabled }: LeftTabContentProps): JSX.Eleme
     );
     const mutantsDescription = (
         <p>
-            <Trans i18nKey="breeding.description_mutant" />
+            <Trans i18nKey="breeding.description_mutant" components={{ span: <span style={{ color: '#FF4444' }} /> }} />
         </p>
     );
 

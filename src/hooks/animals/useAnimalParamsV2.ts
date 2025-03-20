@@ -31,22 +31,13 @@ const animalParamsQueryKey = (assetId = '', connections: string, locks: string, 
 const useAnimalParams = (
     details: IUseAnimalParams,
     animalsType?: AnimalType,
-    shelf?: number | undefined,
     options: { cacheTs?: number } = {},
 ): UseQueryResult<IAnimalsParamsFromGenotype> => {
     const { assetId, name, connections = [], locks = [] } = details ?? {};
     const { cacheTs } = options;
-    let animalTypeWithMtnt;
     let animalService;
 
-    if (animalsType === AnimalType.MUTANTS && shelf) {
-        if (shelf === 1) animalTypeWithMtnt = AnimalType.DUCKS;
-        else if (shelf === 2) animalTypeWithMtnt = AnimalType.TURTLES;
-    } else {
-        animalTypeWithMtnt = animalsType;
-    }
-
-    switch (animalTypeWithMtnt) {
+    switch (animalsType) {
         case AnimalType.DUCKS:
             animalService = ducksService;
             break;

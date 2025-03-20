@@ -98,7 +98,7 @@ const DuckV2: FC<IProps> = (props) => {
     const [cacheTs, setCacheTs] = useState(0);
     const { t } = useTranslation();
 
-    const { data } = useAnimalParamsV2(params, AnimalType.DUCKS, undefined, { cacheTs }) || {};
+    const { data } = useAnimalParamsV2(params, AnimalType.DUCKS, { cacheTs }) || {};
 
     const href = to || getUrl(ROUTES.DUCK, { nftId: assetId, tab: EDuckTabs.MAIN });
     const { name: title, image } = data?.animalDetails || {};

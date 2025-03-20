@@ -42,7 +42,7 @@ const AnimalPage: FC<Props> = ({ withoutHeader, animal }) => {
     const location = useLocation(); // Get the current location
     const ts = useRecoilValue(animalPageRefetchAtom);
     const { isLoading, data, data: { achievements } = {} } = useAnimalDetailsV2(nftId, animal, ts);
-    const { data: parameters, refetch } = useAnimalParamsV2(data as IUseAnimalParams, animal, undefined, {
+    const { data: parameters, refetch } = useAnimalParamsV2(data as IUseAnimalParams, animal, {
         cacheTs: ts,
     });
     const { color = '', animalDetails, animalDetails: { name: title = '' } = {}, genoType } = parameters || {};

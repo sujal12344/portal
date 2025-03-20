@@ -2,7 +2,6 @@ import { Dispatch, SetStateAction, useCallback, useContext, useEffect } from 're
 import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
 
-import { AnimalType } from '$shared/types/animals';
 import { singularize } from '$shared/utils';
 
 import turtleShadow from '$/assets/svg/turtles/turtle-shadow.svg';
@@ -60,14 +59,7 @@ const AnimalBreedingCard = ({
             break;
         case 'mutants':
             cardTemplateImage = shelf === 1 ? '/ducks/hatched.svg' : turtleShadow;
-            buttonText =
-                shelf === 1
-                    ? t('breeding.select_animal_modal.card_button.title', {
-                          animalType: singularize(AnimalType.DUCKS).toLowerCase(),
-                      })
-                    : t('breeding.select_animal_modal.card_button.title', {
-                          animalType: singularize(AnimalType.TURTLES).toLowerCase(),
-                      });
+            buttonText = t('breeding.select_animal_modal.card_button.mutant_title');
             break;
         default:
             cardTemplateImage = questionMark;
@@ -87,13 +79,7 @@ const AnimalBreedingCard = ({
     return (
         <>
             {selectedAnimal ? (
-                <AnimalCard
-                    animal={selectedAnimal}
-                    path={path}
-                    selectAnimal={onSelectAnimal}
-                    text={buttonText}
-                    shelf={shelf}
-                />
+                <AnimalCard animal={selectedAnimal} selectAnimal={onSelectAnimal} text={buttonText} />
             ) : (
                 <CardTemplate
                     isAuth

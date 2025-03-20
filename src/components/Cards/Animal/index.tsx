@@ -92,7 +92,7 @@ const Animal: FC<IProps> = (props) => {
     const [cacheTs, setCacheTs] = useState(0);
     const { t } = useTranslation();
 
-    const { data } = useAnimalParamsV2(params as IUseAnimalParams, animalType, undefined, { cacheTs }) || {};
+    const { data } = useAnimalParamsV2(params as IUseAnimalParams, animalType, { cacheTs }) || {};
 
     const animalProps = ANIMAL_PROPERTIES.find(({ animalType: type }) => type === animalType) as AnimalColorsProps;
     const href = to || getUrl(ROUTES[animalType], { nftId: assetId, tab: EAnimalTabs.MAIN });

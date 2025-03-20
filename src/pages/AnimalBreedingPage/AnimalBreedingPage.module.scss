@@ -61,7 +61,16 @@
             }
 
             &:nth-child(3) {
-                background: linear-gradient(60deg, var(--color-yellow), var(--dark-green));
+                background: linear-gradient(
+                    120deg,
+                    var(--color-yellow),
+                    var(--dark-green),
+                    var(--color-orange),
+                    var(--color-gray),
+                    #eae3b4
+                );
+                background-size: 400% 400%;
+                animation: rotateColors 6s linear infinite alternate-reverse;
             }
 
             &:nth-child(4) {
@@ -71,9 +80,32 @@
             &:nth-child(5) {
                 background: var(--color-gray);
             }
+
             &:nth-child(6) {
                 background: #eae3b4;
             }
+        }
+    }
+
+    @keyframes rotateColors {
+        0% {
+            background-position: 0% 50%;
+        }
+
+        25% {
+            background-position: 50% 100%;
+        }
+
+        50% {
+            background-position: 100% 50%;
+        }
+
+        75% {
+            background-position: 50% 0%;
+        }
+
+        100% {
+            background-position: 0% 50%;
         }
     }
 
@@ -161,6 +193,7 @@
             filter: invert(0.2);
         }
     }
+
     .eagleCard {
         img {
             filter: contrast(0.8) invert(0.2);

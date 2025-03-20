@@ -139,7 +139,7 @@ class FrontendDucksService extends CommonDucksService {
         const { data } = await this.helperService.http.get<any>(urlString(`${API_URL}/v2/addresses/${address}/ducks`), {
             params: {
                 size: 200_000,
-                details: false,
+                details: true, // needed because estimated farming power.
             },
         });
 

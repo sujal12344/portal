@@ -893,9 +893,11 @@
         "breeding": "Breeding",
         "modal_empty_animal": "You don't have an animal to breed",
         "select_animal_modal": {
-            "title": "Select duck for breeding",
+            "mutant_title": "Select a Obstinate Arkimal for breeding",
+            "title": "Select a {{animalType}} for breeding",
             "card_button": {
-                "title": "Select a {{animalType}}"
+                "title": "Select a {{animalType}}",
+                "mutant_title": "Select an Arkimal"
             }
         },
         "born_duckling_modal": {
@@ -907,7 +909,7 @@
             "three_payments": "Breed! for {{firstPayment}} {{assetType}} and {{secondPayment}} {{secondAssetType}} and {{thirdPayment}} {{thirdAssetType}}"
         },
         "description": "Select 2 {{animalType}} to breed and get a new unique one. <br/> As a result of breeding, parent {{animalType}} will become sterile and won't be able to breed anymore.",
-        "description_mutant": "Select 1 duck and 1 turtle obstinate to breed and get a Mutant. <br/>As a result of breeding, parent will become sterile and won't be able to breed anymore. If the mutant takes 8 genes from only one parent, it will die.<br/>Also, while breeding, each parent has a 10% chance of dying.",
+        "description_mutant": "Select one animal obstinate of each type to breed and get a Mutant. <br/>As a result of breeding, parent will become sterile and won't be able to breed anymore. If the mutant takes 8 genes from only one parent, it will die.<br/><span>Also, while breeding, each parent has a 10% chance of dying.</span>",
         "about_animal_description": "Want know more about {{animalType}}? Check:",
         "no_ducks_start": "You need at least 2 ducks to breed them. Earn more EGG tokens and ",
         "go_to_hatching": "hatch ducks.",

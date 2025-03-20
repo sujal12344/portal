@@ -1,6 +1,5 @@
-import { ANIMAL_PROPERTIES, DUCK_COLORS, TURTLE_COLORS } from '$shared/constants';
-import { AnimalColorsProps, AnimalType } from '$shared/types/animals';
-import { singularize } from '$shared/utils';
+import { ANIMAL_PROPERTIES, ANIMAL_TYPE_BY_PREFIX } from '$shared/constants';
+import { AnimalColorsProps, AnimalType, IAnimalDetailsV2 } from '$shared/types/animals';
 
 import { Card } from '$/components/Cards/Card';
 import AnimalTags from '$/components/animal/AnimalTags';
@@ -9,31 +8,27 @@ import { getFPColor, getRarityColor } from '$/components/old-pages/Portfolio/mis
 import st from '../AnimalBreedingPage.module.scss';
 import useAnimalParamsV2 from '$/hooks/animals/useAnimalParamsV2';
 import { hasFarmingPower } from '$/components/Cards/Animal/typeGuards';
-import { ITurtleDetailsLocked } from '$shared/types/turtles';
+import { ITurtleDetailsLocked, ITurtleDetailsV2 } from '$shared/types/turtles';
 import { ANIMAL_PREFIXES } from '$shared/enums';
+import { IDuckDetailsV2 } from '$shared/types/ducks';
+
+type AnimalWithFarmingParams = IDuckDetailsV2 | IAnimalDetailsV2;
 
 type AnimalCardProps = {
-    animal;
-    path: string;
+    animal: IAnimalDetailsV2 | IDuckDetailsV2 | ITurtleDetailsV2;
     selectAnimal: (animal) => void | (() => void);
     text?: string;
-    shelf?: number;
 };
 
-const mutantsCardsColors = (shelf: number | undefined) =>
-    shelf === 1 ? { colors: DUCK_COLORS } : { colors: TURTLE_COLORS };
-
-const AnimalCard = ({ animal, path, selectAnimal, text, shelf }: AnimalCardProps): JSX.Element => {
-    const animalProps =
-        (ANIMAL_PROPERTIES.find(
-            ({ animalType: type }) => singularize(path).toUpperCase() === type,
-        ) as AnimalColorsProps) ?? mutantsCardsColors(shelf);
+const AnimalCard = ({ animal, selectAnimal, text }: AnimalCardProps): JSX.Element => {
+    const animalProps = ANIMAL_PROPERTIES.find(
+        ({ animalType: type }) => ANIMAL_TYPE_BY_PREFIX[animal.type] === type,
+    ) as AnimalColorsProps;
 
     const { data } =
         useAnimalParamsV2(
             { assetId: animal.assetId, name: animal.name, connections: animal.connections, locks: animal.locks },
-            animalProps.animalType ?? AnimalType.MUTANTS,
-            shelf,
+            animalProps?.animalType ?? AnimalType.MUTANTS,
         ) || {};
 
     let farmingPower = 0;
@@ -43,10 +38,21 @@ const AnimalCard = ({ animal, path, selectAnimal, text, shelf }: AnimalCardProps
         if (hasFarmingPower(fpParams)) {
             farmingPower = fpParams?.farmingPower;
         } else {
-            farmingPower = fpParams.farmingParams?.estimatedFarmingPower || 0;
+            farmingPower = (fpParams as AnimalWithFarmingParams).farmingParams?.estimatedFarmingPower || 0;
         }
     } else {
         farmingPower = (animal as ITurtleDetailsLocked).basePower; // turtle always have basePower stored.
+    }
+
+    let rarity;
+    let rarityColor;
+    let farmingColor = getFPColor();
+
+    if (animal.type !== ANIMAL_PREFIXES.TURTLE) {
+        const animalProps = animal as AnimalWithFarmingParams;
+        rarity = animalProps.rarity;
+        rarityColor = getRarityColor(animalProps.rarity);
+        farmingColor = getFPColor(animalProps?.farmingPower);
     }
 
     const tagsParams = {
@@ -56,17 +62,15 @@ const AnimalCard = ({ animal, path, selectAnimal, text, shelf }: AnimalCardProps
         generationName: data?.generationName,
         generationNumber: data?.generationNumber,
         name: animal.name,
-        rarity: animal.rarity,
-        rarityColor: getRarityColor(animal.rarity),
+        rarity,
+        rarityColor,
         farmingPower,
-        farmingColor: getFPColor(animal?.farmingPower),
+        farmingColor,
         canBreed: animal?.canBreed,
         stakedBefore: Boolean(animal?.basePower),
     };
 
-    const bg = data?.color
-        ? `#${path === 'mutants' ? mutantsCardsColors(shelf).colors[data.color] : animalProps.colors[data.color]}`
-        : '';
+    const bg = data?.color ? `#${animalProps.colors[data.color]}` : '';
 
     const buttonText = { text: text ?? 'Select' };
 

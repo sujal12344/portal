@@ -762,9 +762,11 @@
         "breeding": "Cría",
         "modal_empty_animal": "No tienes un animal para criar",
         "select_animal_modal": {
-            "title": "Selecciona un pato para criar",
+            "mutant_title": "Selecciona un Arkimal Obstinado para criar",
+            "title": "Selecciona un {{animalType}} para criar",
             "card_button": {
-                "title": "Seleccione un {{animalType}}"
+                "title": "Seleccione un {{animalType}}",
+                "mutant_title": "Selecciona un Arkimal"
             }
         },
         "born_duckling_modal": {
@@ -776,6 +778,7 @@
             "three_payments": "¡Reproducción! por {{firstPayment}} {{assetType}} y {{secondPayment}} {{secondAssetType}} y {{thirdPayment}} {{thirdAssetType}}"
         },
         "description": "Selecciona 2 {{animalType}} para criar y obtén uno nuevo y único. <br/>Como resultado de la reproducción, los {{animalType}} padres se volverán estériles y no podrán reproducirse más.",
+        "description_mutant": "Selecciona un animal obstinado de cada tipo para criar y obtener un Mutante. <br/>Como resultado de la cría, los padres se volverán estériles y no podrán reproducirse más. Si el mutante hereda 8 genes de un solo progenitor, morirá.<br/><span>Además, durante la cría, cada progenitor tiene un 10% de probabilidad de morir.</span>",
         "no_ducks_start": "Necesitas al menos 2 patos para criarlos. Gana más tokens EGG y ",
         "about_animal_description": "¿Quieres saber más sobre los {{animalType}}? Consulta:",
         "go_to_hatching": "Ducks para incubar",

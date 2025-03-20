@@ -32,9 +32,15 @@ const SelectAnimalModal = ({ path }: { path: string }): JSX.Element => {
         refetch: fetchAnimalsCanBreed,
     } = useFetchAnimalsToBreeding(animalName, userAddress, selectedShelf);
 
-    const selectableAnimal = animalsToBreeding?.filter(({ assetId }) =>
-        selectedShelf === 1 ? selectedSecondAnimal?.assetId !== assetId : selectedFirstAnimal?.assetId !== assetId,
-    );
+    const selectableAnimal = animalsToBreeding?.filter(({ assetId, type }) => {
+        if (animalName === AnimalType.MUTANTS) {
+            return selectedShelf === 1 ? selectedSecondAnimal?.type !== type : selectedFirstAnimal?.type !== type;
+        }
+
+        return selectedShelf === 1
+            ? selectedSecondAnimal?.assetId !== assetId
+            : selectedFirstAnimal?.assetId !== assetId;
+    });
 
     const onCloseModal = () => {
         setOpenAnimalModal(false);
@@ -61,13 +67,12 @@ const SelectAnimalModal = ({ path }: { path: string }): JSX.Element => {
     let headerTitle;
     switch (path) {
         case 'mutants':
-            headerTitle =
-                selectedShelf === 1
-                    ? t(`animals.${AnimalType.DUCKS.toLowerCase()}s`)
-                    : t(`animals.${AnimalType.TURTLES.toLowerCase()}s`);
+            headerTitle = t(`breeding.select_animal_modal.mutant_title`);
             break;
         default:
-            headerTitle = t(`animals.${path}`);
+            headerTitle = t(`breeding.select_animal_modal.title`, {
+                animalType: singularize(t(`animals.${path}`)).toLocaleLowerCase(),
+            });
             break;
     }
 
@@ -84,12 +89,7 @@ const SelectAnimalModal = ({ path }: { path: string }): JSX.Element => {
             <ModalBody>
                 <CardsContainer>
                     {!loading ? (
-                        <AnimalModalBody
-                            selectableAnimal={selectableAnimal}
-                            path={path}
-                            selectAnimal={selectAnimal}
-                            selectedShelf={selectedShelf}
-                        />
+                        <AnimalModalBody selectableAnimal={selectableAnimal} selectAnimal={selectAnimal} />
                     ) : (
                         <h3>
                             <Spinner /> {t('common.loading')}...
