@@ -45,17 +45,13 @@ const RebirthOutcomes = (): JSX.Element => {
     return (
         <div className={classes.items}>
             <RebirthOutcomeWrapper>
-                <RebirthOutcome
-                    title={t('duckpage.rebirth_tab.chances.phoenix')}
-                    img={imgPhoenix}
-                    chance={rarityBasedChance}
-                />
+                <RebirthOutcome title={t('duckpage.rebirth_tab.chances.phoenix')} img={imgPhoenix} chance="0.1%" />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>
                 <RebirthOutcome
                     title={t('duckpage.rebirth_tab.chances.gene_artefact')}
                     img={imgGeneArtefact}
-                    chance="1%"
+                    chance="0.9%"
                 />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>
@@ -130,7 +126,7 @@ const RebirthOutcomes = (): JSX.Element => {
                 <RebirthOutcome
                     title={t('duckpage.rebirth_tab.chances.art_katana')}
                     img={katanaArtefactImg}
-                    chance="11%"
+                    chance="9%"
                 />
             </RebirthOutcomeWrapper>
             {rarity < 50 && (
@@ -170,7 +166,7 @@ const RebirthOutcomes = (): JSX.Element => {
                 <RebirthOutcome
                     title={t('duckpage.rebirth_tab.chances.duckling', { level: 40 })}
                     img="ducks/ducklings/duckling-3.svg"
-                    chance="2%"
+                    chance="4%"
                 />
             </RebirthOutcomeWrapper>
         </div>
