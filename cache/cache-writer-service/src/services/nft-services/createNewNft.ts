@@ -37,6 +37,7 @@ import { updateParentsAnimals } from './setOffsprigRelations';
 import setTurtlesParentingRelations from './setTurtlesParentingRelations';
 import { AnimalPrefixes } from '../../../../cache-common/types';
 import { DuckProps } from '../../../../cache-common/models';
+import getMutantParents from './getMutantParents';
 
 const DUCK_INCUBATOR_DAPP_ADDRESS = configService.getValue('DUCK_INCUBATOR_DAPP_ADDRESS');
 const TURTLES_INCUBATOR_DAPP_ADDRESS = configService.getValue('TURTLES_INCUBATOR_DAPP_ADDRESS');
@@ -135,8 +136,6 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
             canBreed,
         };
 
-        console.log('NEW DUCK PROPS CREATED:', duckProps);
-
         await ducksRepository.upsertDuckProps(duckProps);
         await setDucksParentingRelations(parents, assetId);
 
@@ -190,16 +189,6 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
 
         const basePower = calculateTurtleBasePower(genotype);
 
-        console.log('NEW TURTLE PROPS CREATED:', {
-            assetId,
-            color,
-            genotype,
-            generation,
-            genesTemplate,
-            issueNumber,
-            canBreed,
-        });
-
         await turtlesRepository.upsertTurtleProps({
             assetId,
             color,
@@ -246,9 +235,8 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
         const issueNumber = (await mutantsRepository.getLastIssuedNumber()) + 1;
         const finishMutantHatching = ifInvokedBy(MUTANT_BREEDING_DAPP_ADDRESS).methods('finishMutantHatching').get();
         const startHatchingTxId = finishMutantHatching?.args[0]?.toString();
-        const parents = startHatchingTxId
-            ? await getAnimalsParents(transaction, startHatchingTxId, TURTLES_BREEDER_DAPP_ADDRESS, AnimalPrefixes.MTNT)
-            : [];
+
+        const parents = startHatchingTxId ? await getMutantParents(transaction, startHatchingTxId) : [];
 
         await mutantsRepository.upsertMutantProps({
             assetId,
@@ -320,16 +308,6 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
             !Number(
                 transaction.stateUpdates.dataEntries.find((data) => data.key.endsWith(`${assetId}_children`))?.value,
             );
-
-        console.log('NEW ANIMAL PROPS CREATED:', {
-            assetId,
-            color,
-            genotype,
-            generation,
-            genesTemplate,
-            issueNumber,
-            canBreed,
-        });
 
         if ('upsertProps' in repository) {
             await repository.upsertProps({

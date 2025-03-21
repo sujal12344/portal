@@ -16,7 +16,7 @@ export default [
     'dist',
   ]},
   {rules: {
-    'no-console': 'warn',
+    'no-console': ['warn', { allow: ['info', 'warn', 'error'] }], // in a separated branch change it to error
     'no-debugger': 'warn',
     '@typescript-eslint/no-explicit-any': 'warn',
   }},

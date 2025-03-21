@@ -110,12 +110,12 @@ export async function proccessAnimal(
 
         await repository.upsertCanBreed(animal.assetId, canBreed);
     } catch (e) {
-        console.log(e, animal.assetId);
+        console.error(e, animal.assetId);
     }
 }
 
 export async function parentsToDuckProcessor() {
-    console.log('=== Parents To Ducks Processor ===');
+    console.info('=== Parents To Ducks Processor ===');
     try {
         const [ducks, parentData, ducklingData, childrenData, mutantChildrenData] = await Promise.all([
             ducksRepository.getAllDuckProps(),
@@ -133,14 +133,14 @@ export async function parentsToDuckProcessor() {
                 };
             }),
         );
-        console.log('=== All Ducks data updated ===');
+        console.info('=== All Ducks data updated ===');
     } catch (error) {
         console.error('ERROR Ducks data updated', error);
     }
 }
 
 export async function parentsToTurtleProcessor() {
-    console.log('=== Parents To Turtle Processor ===');
+    console.info('=== Parents To Turtle Processor ===');
     try {
         const [turtles, parentData, childrenData, mutantChildrenData] = await Promise.all([
             turtlesRepository.getAllTurtlesProps(),
@@ -154,7 +154,7 @@ export async function parentsToTurtleProcessor() {
                 return proccessAnimal(turtle, parentData, childrenData, turtlesRepository, mutantChildrenData);
             }),
         ).then(() => {
-            console.log('=== All Turtles data updated ===');
+            console.info('=== All Turtles data updated ===');
         });
     } catch (error) {
         console.error('ERROR Turtles data updated', error);
@@ -162,19 +162,20 @@ export async function parentsToTurtleProcessor() {
 }
 
 export async function parentsToCanineProcessor() {
-    console.log('=== Parents To Canines Processor ===');
+    console.info('=== Parents To Canines Processor ===');
     try {
-        const [canines, parentData, childrenData] = await Promise.all([
+        const [canines, parentData, childrenData, mutantChildrenData] = await Promise.all([
             caninesRepository.getAllCaninesProps(),
             fetchParentData(CANINES_BREEDER_DAPP_ADDRESS),
             fetchChildrenData(CANINES_BREEDER_DAPP_ADDRESS),
+            fetchMutantChildrenData(),
         ]);
         await Promise.all(
             canines.map((canine) => {
-                return proccessAnimal(canine, parentData, childrenData, caninesRepository);
+                return proccessAnimal(canine, parentData, childrenData, caninesRepository, mutantChildrenData);
             }),
         ).then(() => {
-            console.log('=== All Canines data updated ===');
+            console.info('=== All Canines data updated ===');
         });
     } catch (error) {
         console.error('ERROR Canines data updated', error);
@@ -182,20 +183,21 @@ export async function parentsToCanineProcessor() {
 }
 
 export async function parentsToFelineProcessor() {
-    console.log('=== Parents To Felines Processor ===');
+    console.info('=== Parents To Felines Processor ===');
     try {
-        const [felines, parentData, childrenData] = await Promise.all([
+        const [felines, parentData, childrenData, mutantChildrenData] = await Promise.all([
             felinesRepository.getAllFelinesProps(),
             fetchParentData(FELINES_BREEDER_DAPP_ADDRESS),
             fetchChildrenData(FELINES_BREEDER_DAPP_ADDRESS),
+            fetchMutantChildrenData(),
         ]);
 
         await Promise.all(
             felines.map((feline) => {
-                return proccessAnimal(feline, parentData, childrenData, felinesRepository);
+                return proccessAnimal(feline, parentData, childrenData, felinesRepository, mutantChildrenData);
             }),
         ).then(() => {
-            console.log('=== All Felines data updated ===');
+            console.info('=== All Felines data updated ===');
         });
     } catch (error) {
         console.error('ERROR Felines data updated', error);
@@ -203,35 +205,79 @@ export async function parentsToFelineProcessor() {
 }
 
 export async function parentsToEagleProcessor() {
-    console.log('=== Parents To Eagles Processor ===');
+    console.info('=== Parents To Eagles Processor ===');
     try {
-        const [eagles, parentData, childrenData] = await Promise.all([
+        const [eagles, parentData, childrenData, mutantChildrenData] = await Promise.all([
             eaglesRepository.getAllEaglesProps(),
             fetchParentData(EAGLES_BREEDER_DAPP_ADDRESS),
             fetchChildrenData(EAGLES_BREEDER_DAPP_ADDRESS),
+            fetchMutantChildrenData(),
         ]);
 
         await Promise.all(
             eagles.map((eagle) => {
-                return proccessAnimal(eagle, parentData, childrenData, eaglesRepository);
+                return proccessAnimal(eagle, parentData, childrenData, eaglesRepository, mutantChildrenData);
             }),
         ).then(() => {
-            console.log('=== All Eagles data updated ===');
+            console.info('=== All Eagles data updated ===');
         });
     } catch (error) {
         console.error('ERROR Eagles data updated', error);
     }
 }
 
+export async function parentsToMutantsProcessor() {
+    console.info('=== Parents To Mutants Processor ===');
+    try {
+        const [mutants, parentData] = await Promise.all([
+            mutantsRepository.getAllMutantsProps(),
+            fetchParentData(MUTANTS_BREEDER_DAPP_ADDRESS),
+        ]);
+
+        await Promise.all(
+            mutants.map(async (mutant) => {
+                try {
+                    const parent = parentData.find(
+                        (item) => item?.value === mutant.assetId && item.key.endsWith('_di'),
+                    ); // used to get the tx;
+                    const tx = parent?.key?.split('_')[1];
+
+                    if (tx) {
+                        const parent1 = parentData.find((item) => item.key.endsWith(`${tx}_parent1`));
+                        const parent2 = parentData.find((item) => item.key.endsWith(`${tx}_parent2`));
+
+                        if (!parent1 || !parent2) {
+                            console.error(`Error: Parent data not found for transaction ${JSON.stringify(tx)}`);
+                            return;
+                        }
+                        const parents: string[] = [parent1.value, parent2.value];
+
+                        for (const parent of parents) {
+                            await mutantsRepository.setParentingRelations(parent, mutant.assetId);
+                        }
+                    }
+                } catch (error) {
+                    console.error('ERROR Mutants data updated', error);
+                }
+            }),
+        ).then(() => {
+            console.info('=== All Mutants data updated ===');
+        });
+    } catch (error) {
+        console.error('ERROR Mutants data updated', error);
+    }
+}
+
 async function parentsProcessor() {
-    console.log('=== Parents Processor ===');
+    console.info('=== Parents Processor ===');
     try {
         await parentsToDuckProcessor();
         await parentsToTurtleProcessor();
         await parentsToCanineProcessor();
         await parentsToFelineProcessor();
         await parentsToEagleProcessor();
-        console.log('=== All species data updated ===');
+        await parentsToMutantsProcessor();
+        console.info('=== All species data updated ===');
     } catch (error) {
         console.error('ERROR updating all species offspring', error);
     }

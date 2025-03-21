@@ -1,12 +1,9 @@
 import { Nft } from '../../../../cache-common/models';
-import ducksRepository from '../../repositories/ducks';
+import { AnimalPrefixes } from '../../../../cache-common/types';
+import mutantsRepository from '../../repositories/mutants';
 import nftsRepository from '../../repositories/nfts';
-import turtlesRepository from '../../repositories/turtles';
-
-export const typeHandle = {
-    DUCK: ducksRepository.updateMutantOffspring,
-    TRTL: turtlesRepository.updateMutantOffspring,
-};
+import { AnimalsRepository } from '../../types';
+import { adaptAnimalRepository } from '../../utils/adaptAnimalRepository';
 
 export const updateParentsAnimals = async (offspring: string, parents: string[]) => {
     const parentsDetails = await Promise.all<Nft>(parents.map((parent) => nftsRepository.getNftByAssetId(parent)));
@@ -17,6 +14,14 @@ export const updateParentsAnimals = async (offspring: string, parents: string[])
             type: parent.type,
         };
     });
+    parentsWithType.map(async (parent) => {
+        const repository = adaptAnimalRepository(parent.type as AnimalPrefixes);
 
-    await Promise.all<Nft>(parentsWithType.map((item) => typeHandle[item.type](offspring, item.assetId)));
+        await Promise.all([
+            (repository.repository as Exclude<AnimalsRepository, typeof mutantsRepository>).updateMutantOffspring(
+                offspring,
+                parent.assetId,
+            ),
+        ]);
+    });
 };

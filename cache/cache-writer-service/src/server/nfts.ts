@@ -9,7 +9,7 @@ const nftsRouter = express.Router();
 
 nftsRouter.patch('/clear-nfts', async (req, res) => {
     try {
-        console.log('START - Clearing NFTs');
+        console.info('START - Clearing NFTs');
         await processNftClear();
 
         return res.status(200).json({ message: 'NFTs cleared' });
@@ -20,7 +20,7 @@ nftsRouter.patch('/clear-nfts', async (req, res) => {
 
 nftsRouter.patch('/excluded', async (req, res) => {
     try {
-        console.log('START - Excluding NFTs');
+        console.info('START - Excluding NFTs');
         await excludedProcessor();
         return res.status(200).json({ message: 'NFTs excluded' });
     } catch (err) {
@@ -32,7 +32,7 @@ nftsRouter.patch('/distribution', async (req, res) => {
     const { fetchAll, type, names } = req.body;
 
     try {
-        console.log('START - Processing NFT locks');
+        console.info('START - Processing NFT locks');
         await nftsDistributionProcessor(fetchAll, type, names);
         return res.status(200).json({ message: 'NFT distribution processed' });
     } catch (err) {
@@ -42,7 +42,7 @@ nftsRouter.patch('/distribution', async (req, res) => {
 
 nftsRouter.patch('/connections', async (req, res) => {
     try {
-        console.log('START - Processing NFT Connections');
+        console.info('START - Processing NFT Connections');
         await patchNftsConnections();
         return res.status(200).json({ message: 'NFT connections processed' });
     } catch (err) {
@@ -52,7 +52,7 @@ nftsRouter.patch('/connections', async (req, res) => {
 
 nftsRouter.patch('/issue-number', async (req, res) => {
     try {
-        console.log('START - Processing NFT numbers');
+        console.info('START - Processing NFT numbers');
         await issueNumberProcessor();
         return res.status(200).json({ message: 'NFT numbers processed' });
     } catch (err) {

@@ -198,6 +198,13 @@ const caninesRepository = {
         await CaninePropsModel.updateOne({ assetId: offspring }, { $set: { parents } }).exec();
     },
 
+    updateMutantOffspring: async (offspring: string, parent: string): Promise<void> => {
+        await CaninePropsModel.updateOne(
+            { assetId: parent },
+            { $set: { offspring: offspring, canBreed: false } },
+        ).exec();
+    },
+
     getNoParents: async (): Promise<AnimalProps[]> => {
         const canines = await CaninePropsModel.find({
             $or: [

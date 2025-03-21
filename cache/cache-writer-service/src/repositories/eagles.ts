@@ -194,6 +194,13 @@ const eaglesRepository = {
         await EaglePropsModel.updateOne({ assetId: offspring }, { $set: { parents } }).exec();
     },
 
+    updateMutantOffspring: async (offspring: string, parent: string): Promise<void> => {
+        await EaglePropsModel.updateOne(
+            { assetId: parent },
+            { $set: { offspring: offspring, canBreed: false } },
+        ).exec();
+    },
+
     getNoParents: async (): Promise<AnimalProps[]> => {
         const eagles = await EaglePropsModel.find({
             $or: [

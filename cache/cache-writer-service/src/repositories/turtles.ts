@@ -172,7 +172,10 @@ const turtlesRepository = {
     },
 
     updateMutantOffspring: async (offspring: string, parent: string): Promise<void> => {
-        await TurtlePropsModel.updateOne({ assetId: parent }, { $set: { offspring: offspring } }).exec();
+        await TurtlePropsModel.updateOne(
+            { assetId: parent },
+            { $set: { offspring: offspring, canBreed: false } },
+        ).exec();
     },
 
     updateProductivity: async (data: Array<{ genotype: string; productivity: number }> = []) => {

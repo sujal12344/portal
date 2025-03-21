@@ -4,6 +4,7 @@ import parentsProcessor, {
     parentsToDuckProcessor,
     parentsToEagleProcessor,
     parentsToFelineProcessor,
+    parentsToMutantsProcessor,
     parentsToTurtleProcessor,
 } from '../sync/processors/cron-processors/parents-processor';
 
@@ -11,7 +12,7 @@ const parentsRouter = express.Router();
 
 parentsRouter.patch('/parents-to-ducks', async (req, res) => {
     try {
-        console.log('START - PARENTS TO DUCKS PROCESSOR');
+        console.info('START - PARENTS TO DUCKS PROCESSOR');
 
         await parentsToDuckProcessor();
 
@@ -23,7 +24,7 @@ parentsRouter.patch('/parents-to-ducks', async (req, res) => {
 
 parentsRouter.patch('/parents-to-turtles', async (req, res) => {
     try {
-        console.log('START - PARENTS TO TURTLES PROCESSOR');
+        console.info('START - PARENTS TO TURTLES PROCESSOR');
 
         await parentsToTurtleProcessor();
 
@@ -35,7 +36,7 @@ parentsRouter.patch('/parents-to-turtles', async (req, res) => {
 
 parentsRouter.patch('/parents-to-canines', async (req, res) => {
     try {
-        console.log('START - PARENTS TO CANINES PROCESSOR');
+        console.info('START - PARENTS TO CANINES PROCESSOR');
 
         await parentsToCanineProcessor();
 
@@ -47,7 +48,7 @@ parentsRouter.patch('/parents-to-canines', async (req, res) => {
 
 parentsRouter.patch('/parents-to-felines', async (req, res) => {
     try {
-        console.log('START - PARENTS TO FELINES PROCESSOR');
+        console.info('START - PARENTS TO FELINES PROCESSOR');
 
         await parentsToFelineProcessor();
 
@@ -59,7 +60,7 @@ parentsRouter.patch('/parents-to-felines', async (req, res) => {
 
 parentsRouter.patch('/parents-to-eagles', async (req, res) => {
     try {
-        console.log('START - PARENTS TO EAGLES PROCESSOR');
+        console.info('START - PARENTS TO EAGLES PROCESSOR');
 
         await parentsToEagleProcessor();
 
@@ -69,9 +70,21 @@ parentsRouter.patch('/parents-to-eagles', async (req, res) => {
     }
 });
 
+parentsRouter.patch('/parents-to-mutants', async (req, res) => {
+    try {
+        console.info('START - PARENTS TO MUTANTS PROCESSOR');
+
+        await parentsToMutantsProcessor();
+
+        return res.status(200).json({ message: 'Parents to mutants processor finished successfully!' });
+    } catch (err) {
+        res.status(500).json(err);
+    }
+});
+
 parentsRouter.patch('/all-parents', async (req, res) => {
     try {
-        console.log('START - PARENTS PROCESSOR');
+        console.info('START - PARENTS PROCESSOR');
 
         await parentsProcessor();
 

@@ -198,6 +198,13 @@ const felinesRepository = {
         await FelinePropsModel.updateOne({ assetId: offspring }, { $set: { parents } }).exec();
     },
 
+    updateMutantOffspring: async (offspring: string, parent: string): Promise<void> => {
+        await FelinePropsModel.updateOne(
+            { assetId: parent },
+            { $set: { offspring: offspring, canBreed: false } },
+        ).exec();
+    },
+
     getNoParents: async (): Promise<AnimalProps[]> => {
         const felines = await FelinePropsModel.find({
             $or: [

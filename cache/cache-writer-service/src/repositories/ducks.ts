@@ -276,7 +276,7 @@ const ducksRepository = {
     },
 
     updateMutantOffspring: async (offspring: string, parent: string): Promise<void> => {
-        await DuckPropsModel.updateOne({ assetId: parent }, { $set: { offspring: offspring } }).exec();
+        await DuckPropsModel.updateOne({ assetId: parent }, { $set: { offspring: offspring, canBreed: false } }).exec();
     },
 
     updateExcluded: async (assetId: string) => {
