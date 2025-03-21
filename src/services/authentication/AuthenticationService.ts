@@ -3355,32 +3355,6 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
-    wearManyItemsToDuck = async (authType, duckId: duckId, artefacts: string[], extraFee) => {
-        const txOptions = {
-            dApp: WEARABLES_DAPP_ADDRESS,
-            call: {
-                function: 'wearXItemsToDuck',
-                args: [],
-            },
-            payment: payment([
-                {
-                    assetId: WAVES_ASSET_ID,
-                    amount: extraFee,
-                },
-                {
-                    assetId: duckId,
-                    amount: 1,
-                },
-                ...artefacts.map((artefactId) => ({
-                    assetId: artefactId,
-                    amount: 1,
-                })),
-            ]),
-        };
-
-        return this.doSign(authType, txOptions);
-    };
-
     buyArGlasses = async (authType, extraFee) => {
         const txOptions = {
             dApp: HUNT_ADDRESS,

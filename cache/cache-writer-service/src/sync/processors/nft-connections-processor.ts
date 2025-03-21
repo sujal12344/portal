@@ -76,26 +76,6 @@ const processNftConnections = async (transactions: ParsedTransaction[]) => {
                 });
 
             await ifInvokedBy(WEARABLES_DAPP_ADDRESS)
-                .methods('wearXItemsToDuck')
-                .then(async ({ payments }) => {
-                    const [{ assetId: animalId }, ...items] = payments;
-                    for (const { assetId } of items) {
-                        const { key } = findDataEntriesByValue(assetId, transaction.stateUpdates.dataEntries);
-                        const [, , artefactName] = key.match(REGEXP.ITEM.WORN);
-                        const type = (await nftsRepository.getNftByAssetId(animalId)).type;
-                        const { repository } = adaptAnimalRepository(type as AnimalPrefixes);
-                        const { value: boostValue } = await itemsRepository.getItemBoosterByName(artefactName);
-                        await repository.upsertConnection({
-                            assetId,
-                            animalId,
-                            type: getConnectionTypeByName(artefactName),
-                            boostValue,
-                            connectedAt: transaction.timestamp,
-                        });
-                    }
-                });
-
-            await ifInvokedBy(WEARABLES_DAPP_ADDRESS)
                 .methods('removeItemFromDuck')
                 .then(async ({ args, payments }) => {
                     const [, artefactName] = args;

@@ -248,7 +248,7 @@ const processNftsLocks = async (transactions: ParsedTransaction[]) => {
                 }
             }
 
-            if (hasInvocationOf(WEARABLES_DAPP_ADDRESS).methods('wearItemToDuck', 'wearXItemsToDuck')) {
+            if (hasInvocationOf(WEARABLES_DAPP_ADDRESS).methods('wearItemToDuck')) {
                 for (const assetId of nftsTransfers.toAddress(WEARABLES_DAPP_ADDRESS)) {
                     await lockNft({ intoDApp: WEARABLES_DAPP_ADDRESS, assetId });
                 }
