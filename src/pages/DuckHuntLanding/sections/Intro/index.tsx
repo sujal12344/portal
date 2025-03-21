@@ -27,6 +27,16 @@ const Intro: VFC = () => {
             <IntroView>
                 <div className={st.footer}>
                     {isTimerFinished ? (
+                        <div className={st.timerBlock}>
+                            <Text size="small" uppercase>
+                                <Trans i18nKey="duck_hunt_landing.intro.timer_caption" />
+                            </Text>
+
+                            <HuntText as="p" size="h5" color="black">
+                                <Timer onFinished={finishTimer} deadline={deadline} format={TimeFormatsEnum.HH_MM_SS} />
+                            </HuntText>
+                        </div>
+                    ) : (
                         <>
                             <Button fluid size="medium" className={st.button} href={ROUTES.HUNT_MAP}>
                                 <Trans i18nKey="duck_hunt_landing.join" />
@@ -43,16 +53,6 @@ const Intro: VFC = () => {
                                 </Button>
                             )}
                         </>
-                    ) : (
-                        <div className={st.timerBlock}>
-                            <Text size="small" uppercase>
-                                <Trans i18nKey="duck_hunt_landing.intro.timer_caption" />
-                            </Text>
-
-                            <HuntText as="p" size="h5" color="black">
-                                <Timer onFinished={finishTimer} deadline={deadline} format={TimeFormatsEnum.HH_MM_SS} />
-                            </HuntText>
-                        </div>
                     )}
                 </div>
             </IntroView>
