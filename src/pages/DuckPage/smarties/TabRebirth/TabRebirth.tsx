@@ -72,7 +72,7 @@ const TabRebirth: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
 
             await waitForTransaction();
             Swal.close();
-            navigate(generatePath(ROUTES.REBIRTH, { nftId: assetId }));
+            navigate(generatePath(ROUTES.REBIRTH_DUCK, { nftId: assetId }));
         } catch (e) {
             Swal.close();
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));

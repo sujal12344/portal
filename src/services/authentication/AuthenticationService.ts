@@ -71,6 +71,7 @@ const DUCK_REBIRTH_DAPP_ADDRESS = getAddress('DUCK_REBIRTH_DAPP');
 const TURTLE_REBIRTH_DAPP_ADDRESS = getAddress('TURTLE_REBIRTH_DAPP');
 const CANINE_REBIRTH_DAPP_ADDRESS = getAddress('CANINE_REBIRTH_DAPP');
 const FELINE_REBIRTH_DAPP_ADDRESS = getAddress('FELINE_REBIRTH_DAPP');
+const EAGLE_REBIRTH_DAPP_ADDRESS = getAddress('EAGLE_REBIRTH_DAPP');
 const SWAP_DAPP_ADDRESS = getAddress('SWAP_DAPP');
 const ROPE_EGG_ADDRESS = getAddress('ROPE_EGG_DAPP');
 const RECHARGE_TOTAL_CAPACITY_ADDRESS = getAddress('DUCK_CAPACITY_DAPP');
@@ -185,8 +186,8 @@ class AuthenticationService {
             asset: PETE_ASSET_ID,
         },
         [AnimalType.EAGLES]: {
-            dapp: 'EAGLE_REBIRTH_DAPP_ADDRESS',
-            asset: PETE_ASSET_ID,
+            dapp: EAGLE_REBIRTH_DAPP_ADDRESS,
+            asset: PUZZLE_ASSET_ID,
         },
     };
     collectiveFarms = {};
@@ -2128,7 +2129,7 @@ class AuthenticationService {
             },
         ];
 
-        if (extraFee && animalType !== AnimalType.CANINES && animalType !== AnimalType.FELINES) {
+        if ((extraFee && animalType === AnimalType.TURTLES) || animalType === AnimalType.DUCKS) {
             payments.push({
                 assetId: WAVES_ASSET_ID,
                 amount: extraFee,
@@ -2146,7 +2147,7 @@ class AuthenticationService {
                 amount: secondRebirthPrice,
             });
         }
-        if (extraFee && animalType === AnimalType.FELINES) {
+        if ((extraFee && animalType === AnimalType.FELINES) || animalType === AnimalType.EAGLES) {
             payments.push({
                 assetId: WAVES_ASSET_ID,
                 amount: extraFee,

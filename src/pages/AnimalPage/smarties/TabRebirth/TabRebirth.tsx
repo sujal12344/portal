@@ -21,6 +21,7 @@ import { useOwnedByCurrentAddress } from '../../hooks';
 import RebirthOutcomes from '../RebirthOutcomes/RebirthOutcomes';
 import st from './TabRebirth.module.scss';
 import Swal from 'sweetalert2';
+import { OracleData } from '$shared/services/oracle';
 
 type TabRebirthProps = {
     animal: AnimalType;
@@ -36,19 +37,21 @@ const TabRebirth: FC<TabRebirthProps> = ({ animal }: { animal: AnimalType }) => 
     const { data: { assetId } = {} } = useAnimalDetailsV2(nftId || '', animal);
 
     const { data: extraFee } = useOracleStaticValue('extraFee');
-    const firstRebirthAssetPrice = animal === AnimalType.FELINES ? 'Pete' : 'Waves';
+    const firstRebirthAssetPrice = (() => {
+        if (animal === AnimalType.FELINES) return 'Pete';
+        if (animal === AnimalType.EAGLES) return '';
+        return 'Waves';
+    })();
+
     const secondRebirthAssetPrice = animal === AnimalType.TURTLES ? 'Spice' : 'undefined';
     const { data: firstRebirthPrice } = useOracleStaticValue(
-        `${animalName}${firstRebirthAssetPrice}RebirthPrice` as
-            | 'canineWavesRebirthPrice'
-            | 'turtleWavesRebirthPrice'
-            | 'felinePeteRebirthPrice',
+        `${animalName}${firstRebirthAssetPrice}RebirthPrice` as keyof OracleData,
     );
     const { data: secondRebirthPrice } = useOracleStaticValue(
         `${animalName}${secondRebirthAssetPrice}RebirthPrice` as 'turtleSpiceRebirthPrice',
     );
 
-    const showWavesPrice = (firstRebirthPrice || 0) / 1e8;
+    const showWavesPrice = ((firstRebirthPrice as integer) || 0) / 1e8;
 
     const handleReborn = useEffectiveCallback(async () => {
         if (!assetId) {
@@ -77,7 +80,7 @@ const TabRebirth: FC<TabRebirthProps> = ({ animal }: { animal: AnimalType }) => 
                 authService.initRebirth,
                 authType,
                 assetId,
-                firstRebirthPrice,
+                firstRebirthPrice as integer,
                 secondRebirthPrice ?? (0 as integer),
                 extraFee as integer,
                 animal,

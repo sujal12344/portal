@@ -9,6 +9,7 @@ const DUCK_REBIRTH_DAPP_ADDRESS = configService.getValue('DUCK_REBIRTH_DAPP_ADDR
 const TURTLE_REBIRTH_DAPP_ADDRESS = configService.getValue('TURTLE_REBIRTH_DAPP_ADDRESS');
 const CANINE_REBIRTH_DAPP_ADDRESS = configService.getValue('CANINE_REBIRTH_DAPP_ADDRESS');
 const FELINE_REBIRTH_DAPP_ADDRESS = configService.getValue('FELINE_REBIRTH_DAPP_ADDRESS');
+const EAGLE_REBIRTH_DAPP_ADDRESS = configService.getValue('EAGLE_REBIRTH_DAPP_ADDRESS');
 const ANIMAL_REBIRTH_METHOD_NAME = 'initRebirth';
 
 const processRebirths = async (transactions: ParsedTransaction[]) => {
@@ -75,6 +76,23 @@ const processRebirths = async (transactions: ParsedTransaction[]) => {
             await saveRebirths({
                 assetId: payments[0].assetId,
                 assetType: AnimalPrefixes.FELI,
+                issueHeight,
+                timestamp,
+                transactionId,
+            });
+        }
+
+        const eaglRebirthTransaction = ifInvokedBy(EAGLE_REBIRTH_DAPP_ADDRESS)
+            .methods(ANIMAL_REBIRTH_METHOD_NAME)
+            .get();
+
+        if (eaglRebirthTransaction) {
+            const { payments } = eaglRebirthTransaction;
+            const { id: transactionId, height: issueHeight, timestamp } = transaction;
+
+            await saveRebirths({
+                assetId: payments[0].assetId,
+                assetType: AnimalPrefixes.EAGL,
                 issueHeight,
                 timestamp,
                 transactionId,

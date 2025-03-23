@@ -26,6 +26,7 @@ import caninesFarmingService from '$/services/api/canines-farming/instance';
 import felinesFarmingService from '$/services/api/felines-farming/instance';
 import mutantsFarmingService from '$/services/api/mutants-farming';
 import eaglesService from '$/services/api/eagles';
+import rebirthEagleService from '$/services/api/rebirth-eagle';
 
 export const nftsUserPageQueryKey = (
     nftType: PortfolioType | 'ALL-CLASSES',
@@ -60,40 +61,26 @@ const useUserPageNfts = (
             case PortfolioTabs.DUCKLING:
                 return babyDuckService.fetchBabyDucksForAddress(userAddress);
             case PortfolioTabs.REBIRTH:
-                return Promise.all([
-                    rebirthService.getRebirths(userAddress).then((rebirths) =>
-                        rebirths
-                            .filter(({ status }) => status === 'open')
-                            .map((rebirth) => ({
-                                ...rebirth,
-                                animalType: AnimalType.DUCKS,
-                            })),
+                const rebirthServices = [
+                    { service: rebirthService, animalType: AnimalType.DUCKS },
+                    { service: rebirthTurtleService, animalType: AnimalType.TURTLES },
+                    { service: rebirthCanineService, animalType: AnimalType.CANINES },
+                    { service: rebirthFelineService, animalType: AnimalType.FELINES },
+                    { service: rebirthEagleService, animalType: AnimalType.EAGLES },
+                ];
+
+                return Promise.all(
+                    rebirthServices.map(async ({ service, animalType }) =>
+                        service.getRebirths(userAddress).then((rebirths) =>
+                            rebirths
+                                .filter(({ status }) => status === 'open')
+                                .map((rebirth) => ({
+                                    ...rebirth,
+                                    animalType,
+                                })),
+                        ),
                     ),
-                    rebirthTurtleService.getRebirths(userAddress).then((rebirths) =>
-                        rebirths
-                            .filter(({ status }) => status === 'open')
-                            .map((rebirth) => ({
-                                ...rebirth,
-                                animalType: AnimalType.TURTLES,
-                            })),
-                    ),
-                    rebirthCanineService.getRebirths(userAddress).then((rebirths) =>
-                        rebirths
-                            .filter(({ status }) => status === 'open')
-                            .map((rebirth) => ({
-                                ...rebirth,
-                                animalType: AnimalType.CANINES,
-                            })),
-                    ),
-                    rebirthFelineService.getRebirths(userAddress).then((rebirths) =>
-                        rebirths
-                            .filter(({ status }) => status === 'open')
-                            .map((rebirth) => ({
-                                ...rebirth,
-                                animalType: AnimalType.FELINES,
-                            })),
-                    ),
-                ]).then((data) => data.flat());
+                ).then((data) => data.flat());
             case PortfolioTabs.SHAKEIT:
                 return shakeItService
                     .getShakes(userAddress)

@@ -1,7 +1,7 @@
 import { MongoMemoryServer } from 'mongodb-memory-server';
 import mongoose from 'mongoose';
 
-let mongoServer: MongoMemoryServer = undefined;
+let mongoServer: MongoMemoryServer | undefined = undefined;
 
 export async function connect() {
     mongoServer = await MongoMemoryServer.create();

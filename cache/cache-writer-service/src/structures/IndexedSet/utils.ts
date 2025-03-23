@@ -24,7 +24,10 @@ export function getEntries<T extends FlatObject, IRecord extends IndexedRecord<T
         return [];
     }
 
-    const set = entries.reduce((rec, [key, value]): IndexedRecord<T> => rec?.keys?.get(key)?.get(value), record)?.value;
+    const set = entries.reduce<IndexedRecord<T> | undefined>(
+        (rec, [key, value]): IndexedRecord<T> => rec?.keys?.get(key)?.get(value),
+        record,
+    )?.value;
 
     return [...(set?.values() ?? [])].map((hash) => pile.get(hash));
 }

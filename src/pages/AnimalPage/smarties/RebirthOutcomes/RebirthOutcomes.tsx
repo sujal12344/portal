@@ -23,6 +23,7 @@ const RebirthOutcomes = ({ animal }: { animal: AnimalType }): JSX.Element => {
                         img={item.img}
                         chance={item.chance}
                         newChance={item.newChance}
+                        size={item.size}
                     />
                 </RebirthOutcomeWrapper>
             ))}

@@ -164,7 +164,7 @@ const BrowserRoutes = () => {
                     }
                 />
                 <Route
-                    path={ROUTES.REBIRTH}
+                    path={ROUTES.REBIRTH_DUCK}
                     element={
                         <Base>
                             <Rebirth />
@@ -189,6 +189,14 @@ const BrowserRoutes = () => {
                 />
                 <Route
                     path={ROUTES.REBIRTH_FELINE}
+                    element={
+                        <Base>
+                            <Rebirth />
+                        </Base>
+                    }
+                />
+                <Route
+                    path={ROUTES.REBIRTH_EAGLE}
                     element={
                         <Base>
                             <Rebirth />

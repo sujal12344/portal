@@ -9,7 +9,7 @@ jest.mock('../../models/mongo');
 const date = new Date(2022, 10, 30);
 
 describe('UserAnnouncementsService', () => {
-    let announcement: Announcement = null;
+    let announcement: Announcement | null = null;
 
     beforeAll(async () => {
         await connect();

@@ -7,15 +7,16 @@ interface Props {
     img: string;
     chance: string;
     newChance?: string;
+    size?: 'big' | 'bigger';
 }
 
 const RebirthOutcome = (props: Props): JSX.Element => {
-    const { title, img, chance, newChance } = props;
+    const { title, img, chance, newChance, size } = props;
 
     return (
         <div className={classes.item}>
             <div className={classes.img}>
-                <img src={img} alt={title} />
+                <img src={img} alt={title} className={size ? classes[size] : ''} />
             </div>
 
             <span>{title}</span>

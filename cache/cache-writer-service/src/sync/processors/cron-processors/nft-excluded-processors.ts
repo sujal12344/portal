@@ -4,12 +4,14 @@ import caninesRepository from '../../../repositories/canine';
 import ducksRepository from '../../../repositories/ducks';
 import felinesRepository from '../../../repositories/feline';
 import turtlesRepository from '../../../repositories/turtles';
+import eaglesRepository from '../../../repositories/eagles';
 
 const NODE_URL = configService.getValue('NODE_URL');
 const DUCK_REBIRTH_DAPP_ADDRESS = configService.getValue('DUCK_REBIRTH_DAPP_ADDRESS');
 const TURTLE_REBIRTH_DAPP_ADDRESS = configService.getValue('TURTLE_REBIRTH_DAPP_ADDRESS');
 const CANINE_REBIRTH_DAPP_ADDRESS = configService.getValue('CANINE_REBIRTH_DAPP_ADDRESS');
 const FELINE_REBIRTH_DAPP_ADDRESS = configService.getValue('FELINE_REBIRTH_DAPP_ADDRESS');
+const EAGLE_REBIRTH_DAPP_ADDRESS = configService.getValue('EAGLE_REBIRTH_DAPP_ADDRESS');
 
 const fetchData = async (nftId: string) => {
     const distributionUrl = `${NODE_URL}/assets/${nftId}/distribution`;
@@ -29,11 +31,12 @@ const validateRebirth = async (nftId: string, rebirthDappAddress: string, reposi
 const excludedProcessor = async () => {
     console.log('=== Starting Animals excluded prop processor ===');
     try {
-        const [ducks, turtles, canines, felines] = await Promise.all([
+        const [ducks, turtles, canines, felines, eagles] = await Promise.all([
             ducksRepository.getAllDuckProps({ excluded: false }),
             turtlesRepository.getAllTurtlesProps({ excluded: false }),
             caninesRepository.getAllCaninesProps({ excluded: false }),
             felinesRepository.getAllFelinesProps({ excluded: false }),
+            eaglesRepository.getAllEaglesProps({ excluded: false }),
         ]);
 
         await Promise.all([
@@ -41,6 +44,7 @@ const excludedProcessor = async () => {
             turtles.map((turtle) => validateRebirth(turtle.assetId, TURTLE_REBIRTH_DAPP_ADDRESS, turtlesRepository)),
             canines.map((canine) => validateRebirth(canine.assetId, CANINE_REBIRTH_DAPP_ADDRESS, caninesRepository)),
             felines.map((feline) => validateRebirth(feline.assetId, FELINE_REBIRTH_DAPP_ADDRESS, felinesRepository)),
+            eagles.map((eagle) => validateRebirth(eagle.assetId, EAGLE_REBIRTH_DAPP_ADDRESS, eaglesRepository)),
         ]).then(() => {
             console.log('=== All animals excluded prop are fixed ===');
         });

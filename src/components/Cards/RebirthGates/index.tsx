@@ -19,21 +19,7 @@ interface IProps {
 const RebirthGates: FC<IProps> = ({ assetId, animalType }) => {
     const { t } = useTranslation();
     const animalTranslation = `${animalType.toLocaleLowerCase()}s`;
-    let path;
-    switch (true) {
-        case animalType === AnimalType.DUCKS:
-            path = ROUTES.REBIRTH;
-            break;
-        case animalType === AnimalType.TURTLES:
-            path = ROUTES.REBIRTH_TURTLE;
-            break;
-        case animalType === AnimalType.CANINES:
-            path = ROUTES.REBIRTH_CANINE;
-            break;
-        case animalType === AnimalType.FELINES:
-            path = ROUTES.REBIRTH_FELINE;
-            break;
-    }
+    const path = ROUTES[`REBIRTH_${animalType}`];
 
     return (
         <Card

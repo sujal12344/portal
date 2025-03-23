@@ -6,6 +6,7 @@ import ducksService from '$/services/api/ducks';
 import felinesService from '$/services/api/felines';
 import mutantsService from '$/services/api/mutants';
 import turtlesService from '$/services/api/turtles';
+import eaglesService from '$/services/api/eagles';
 
 export enum EAnimalTabs {
     MAIN = 'main',
@@ -46,4 +47,5 @@ export type AllAnimalServices =
     | typeof turtlesService
     | typeof caninesService
     | typeof felinesService
-    | typeof mutantsService;
+    | typeof mutantsService
+    | typeof eaglesService;

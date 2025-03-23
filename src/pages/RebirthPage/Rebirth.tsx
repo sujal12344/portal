@@ -8,7 +8,6 @@ import withReactContent from 'sweetalert2-react-content';
 import { DUCK_COLORS } from '$shared/constants';
 import { ILastBlockHeader, RebirthProps } from '$shared/types';
 import { AnimalType } from '$shared/types/animals';
-import { IDuckDetailsV2 } from '$shared/types/ducks';
 import { singularize } from '$shared/utils';
 
 import Preloader from '$/components/common/Preloader';
@@ -40,8 +39,12 @@ import HweraseModal from './HweraseModal/HweraseModal';
 import { IArtefactV2 } from '$shared/types/items';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import Button from '$/components/common/Button';
+import eaglesService from '$/services/api/eagles';
+import { AllAnimalServices } from '$/types/animal';
+import mutantsService from '$/services/api/mutants';
+import rebirthEagleService from '$/services/api/rebirth-eagle';
 
-type RebirthPaths = 'rebirth-duck' | 'rebirth-turtle' | 'rebirth-canine' | 'rebirth-feline' | 'rebirth-mutant';
+type RebirthPaths = 'rebirth-duck' | 'rebirth-turtle' | 'rebirth-canine' | 'rebirth-feline' | 'rebirth-eagle';
 
 const RebirthPage = (): JSX.Element => {
     const [loaded, setLoaded] = useState(false);
@@ -58,7 +61,6 @@ const RebirthPage = (): JSX.Element => {
     const [claimedResult, setClaimedResult] = useState(false);
     const [hasItem, setHasItem] = useState({ double: false, hwerase: false, hwescue: false });
     const [lastBlock, setLastBlock] = useState<ILastBlockHeader | null>(null);
-    const [animalType, setAnimalType] = useState<AnimalType | null>(null);
     const { nftId } = useParams<{ nftId: string }>();
     const [openHweraseModal, setOpenHweraseModal] = useState(false);
     const { data: extraFee } = useOracleStaticValue('extraFee');
@@ -66,9 +68,18 @@ const RebirthPage = (): JSX.Element => {
     const location = useLocation();
     const path = location.pathname;
     const basePath = path.split('/')[1] as RebirthPaths;
+    const animalType = basePath.split('-')[1].toUpperCase() as AnimalType;
 
     const { t } = useTranslation();
     const { userAddress, authType } = useAuth();
+
+    const animalRebirthService = {
+        [AnimalType.DUCKS]: rebirthService,
+        [AnimalType.TURTLES]: rebirthTurtleService,
+        [AnimalType.CANINES]: rebirthCanineService,
+        [AnimalType.FELINES]: rebirthFelineService,
+        [AnimalType.EAGLES]: rebirthEagleService,
+    };
 
     const onCloseHweraseModal = () => {
         setOpenHweraseModal(false);
@@ -101,21 +112,7 @@ const RebirthPage = (): JSX.Element => {
             showSuccessMessage(t, 'common.loading');
             await waitForTransaction();
 
-            let rebirthData: RebirthProps | undefined;
-            switch (basePath) {
-                case 'rebirth-duck':
-                    rebirthData = await rebirthService.getRebirthByAssetOnAddress(userAddress, nftId || '');
-                    break;
-                case 'rebirth-turtle':
-                    rebirthData = await rebirthTurtleService.getRebirthByAssetOnAddress(userAddress, nftId || '');
-                    break;
-                case 'rebirth-canine':
-                    rebirthData = await rebirthCanineService.getRebirthByAssetOnAddress(userAddress, nftId || '');
-                    break;
-                case 'rebirth-feline':
-                    rebirthData = await rebirthFelineService.getRebirthByAssetOnAddress(userAddress, nftId || '');
-                    break;
-            }
+            const rebirthData = await animalRebirthService[animalType].getRebirthByAssetOnAddress(userAddress, nftId);
 
             if (rebirthData?.win) {
                 const swal = withReactContent(Swal);
@@ -127,7 +124,11 @@ const RebirthPage = (): JSX.Element => {
                     confirmButtonText: 'Close',
                 })?.then((value) => {
                     if (value?.isConfirmed) {
-                        const pathToRedirect = getUrl(ROUTES.NEW_FARM_REBIRTH, { address: userAddress });
+                        const pathToRedirect = getUrl(ROUTES.NEW_FARM_REBIRTH, {
+                            address: userAddress,
+                            tab: 'all',
+                            page: 1,
+                        });
                         window.location.replace(pathToRedirect);
                     } else {
                         swal.fire('Congratulations');
@@ -140,31 +141,18 @@ const RebirthPage = (): JSX.Element => {
     };
 
     const fetchAnimalInitialData = async () => {
-        let animalData;
-        let rebirthData: RebirthProps | undefined;
+        const serviceMap = {
+            [AnimalType.DUCKS]: ducksService,
+            [AnimalType.TURTLES]: turtlesService,
+            [AnimalType.CANINES]: caninesService,
+            [AnimalType.FELINES]: felinesService,
+            [AnimalType.EAGLES]: eaglesService,
+        };
+        const rebirthData = await animalRebirthService[animalType].getRebirthByAssetOnAddress(userAddress, nftId);
+        const animalData = await (
+            serviceMap[animalType] as Exclude<AllAnimalServices, typeof mutantsService>
+        ).getOneAnimalDetailsV2(nftId as string);
 
-        switch (basePath) {
-            case 'rebirth-duck':
-                setAnimalType(AnimalType.DUCKS);
-                animalData = (await ducksService.getOneDuckDetailsV2(nftId || '')) as IDuckDetailsV2;
-                rebirthData = await rebirthService.getRebirthByAssetOnAddress(userAddress, nftId || '');
-                break;
-            case 'rebirth-turtle':
-                setAnimalType(AnimalType.TURTLES);
-                animalData = await turtlesService.getOneAnimalDetailsV2(nftId || '');
-                rebirthData = await rebirthTurtleService.getRebirthByAssetOnAddress(userAddress, nftId || '');
-                break;
-            case 'rebirth-canine':
-                setAnimalType(AnimalType.CANINES);
-                animalData = await caninesService.getOneAnimalDetailsV2(nftId || '');
-                rebirthData = await rebirthCanineService.getRebirthByAssetOnAddress(userAddress, nftId || '');
-                break;
-            case 'rebirth-feline':
-                setAnimalType(AnimalType.FELINES);
-                animalData = await felinesService.getOneAnimalDetailsV2(nftId || '');
-                rebirthData = await rebirthFelineService.getRebirthByAssetOnAddress(userAddress, nftId || '');
-                break;
-        }
         setAnimal(animalData);
         setRebirth(rebirthData);
     };
@@ -225,11 +213,12 @@ const RebirthPage = (): JSX.Element => {
 
     useEffect(() => {
         if (canBeClaimed) return;
-
         const checkClaimTime = setInterval(async () => {
+            const currentLastBlock = await helperService.getBlockchainLastBlockHeader();
             if (!rebirth || !rebirth.finishBlock) {
-                const currentLastBlock = await helperService.getBlockchainLastBlockHeader();
                 setLastBlock(currentLastBlock);
+                setCanBeClaimed(rebirth?.finishBlock ? currentLastBlock.height >= rebirth.finishBlock : false);
+            } else {
                 setCanBeClaimed(rebirth?.finishBlock ? currentLastBlock.height >= rebirth.finishBlock : false);
             }
         }, 5000);
@@ -260,7 +249,7 @@ const RebirthPage = (): JSX.Element => {
     return (
         <div className="rebirth-page-main-container night-theme">
             <ContentWrapper noRightMargin>
-                <div className="duck-page__row">
+                <div className="rebirth-page__row">
                     <div
                         className="duck-page__image-wrapper"
                         style={{ alignItems: 'center', justifyContent: 'center', display: 'flex' }}
@@ -275,7 +264,7 @@ const RebirthPage = (): JSX.Element => {
                         />
                         {!canBeClaimed && (
                             <img
-                                className="duck-page__image"
+                                className="rebirth-rebirth-gate"
                                 style={{ backgroundColor: '#363B46', padding: '30px' }}
                                 src="/static/img/rebirth/gate.svg"
                                 alt={`${animal.name} duck`}
@@ -285,10 +274,10 @@ const RebirthPage = (): JSX.Element => {
                         <RebirthPreloader rebirthType={basePath} />
                         {canBeClaimed && (
                             <img
-                                className="duck-page__image"
+                                className={'rebirth-rebirth-gate'}
                                 style={{ backgroundColor: '#363B46' }}
                                 src="/static/img/rebirth/gate_stoppped.svg"
-                                alt={`${animal.name} duck`}
+                                alt={`${animal.name}`}
                                 width="460px"
                             />
                         )}

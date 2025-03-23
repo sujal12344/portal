@@ -10,14 +10,17 @@ $width: calc(100vw / 3.5);
     background-color: #363b46;
     border-radius: 50%;
     animation: spin-img 15s linear infinite;
+
     //transition: 3s;
     @if ($dev) {
         background: red;
     }
+
     &:hover {
         background: lighten(#363b46, 10%);
         cursor: pointer;
     }
+
     &:active {
         animation: spin-img 0.5s linear infinite;
     }
@@ -25,8 +28,8 @@ $width: calc(100vw / 3.5);
 
 .rebirth-preloader {
     position: absolute;
-    left: 22vw;
-    top: -3vw;
+    left: 20vw;
+    top: -8vw;
     margin: auto;
     width: $width;
     height: $width;

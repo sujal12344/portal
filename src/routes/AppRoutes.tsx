@@ -86,10 +86,11 @@ const AppRoutes = (): JSX.Element => {
                     <Route path={ROUTES.NO_WINNER} element={<NoWinnersPage />} />
                     {/* <Route path={ROUTES.NEW_FARM} element={<PortfolioV2 />} /> */}
                     <Route path={ROUTES.DUCKLING} element={<DucklingPage />} />
-                    <Route path={ROUTES.REBIRTH} element={<Rebirth />} />
+                    <Route path={ROUTES.REBIRTH_DUCK} element={<Rebirth />} />
                     <Route path={ROUTES.REBIRTH_TURTLE} element={<Rebirth />} />
                     <Route path={ROUTES.REBIRTH_CANINE} element={<Rebirth />} />
                     <Route path={ROUTES.REBIRTH_FELINE} element={<Rebirth />} />
+                    <Route path={ROUTES.REBIRTH_EAGLE} element={<Rebirth />} />
                     <Route path={ROUTES.SHAKEIT} element={<ShakeIt />} />
                     <Route path={ROUTES.ITEM} element={<ArtefactPage />} />
                     <Route path={ROUTES.PETE} element={<PetePage />} />

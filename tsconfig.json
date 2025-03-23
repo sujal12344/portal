@@ -1,32 +1,38 @@
 {
-  "compilerOptions": {
-    "allowJs": true,
-    "allowSyntheticDefaultImports": true,
-    "esModuleInterop": true,
-    "forceConsistentCasingInFileNames": true,
-    "isolatedModules": true,
-    "jsx": "react-jsx",
-    "lib": ["dom", "dom.iterable", "esnext"],
-    "module": "esnext",
-    "moduleResolution": "node",
-    "noImplicitAny": false,
-    "noEmit": true,
-    "noFallthroughCasesInSwitch": true,
-    "resolveJsonModule": true,
-    "skipLibCheck": true,
-    "strict": true,
-    "target": "ESNext",
-    "paths": {
-        "$shared/*": [
-            "./shared/*"
+    "compilerOptions": {
+        "allowJs": true,
+        "allowSyntheticDefaultImports": true,
+        "esModuleInterop": true,
+        "forceConsistentCasingInFileNames": true,
+        "isolatedModules": true,
+        "jsx": "react-jsx",
+        "lib": [
+            "dom",
+            "dom.iterable",
+            "esnext"
         ],
-        "$/*": [
-            "./src/*"
+        "module": "esnext",
+        "moduleResolution": "node",
+        "noImplicitAny": false,
+        "noEmit": true,
+        "noFallthroughCasesInSwitch": true,
+        "resolveJsonModule": true,
+        "skipLibCheck": true,
+        "strict": true,
+        "target": "ESNext",
+        "paths": {
+            "$shared/*": [
+                "./shared/*"
+            ],
+            "$/*": [
+                "./src/*"
+            ]
+        },
+        "experimentalDecorators": true,
+        "types": [
+            "vite/client"
         ]
     },
-    "experimentalDecorators": true,
-    "types": ["vite/client"]
-  },
     "include": [
         "./src",
         "./shared"

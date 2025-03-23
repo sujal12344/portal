@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { beforeEach, describe, expect, it } from '@jest/globals';
 
 import IndexedSet from './IndexedSet';
@@ -392,21 +393,21 @@ describe('IndexedSet/utils', () => {
 describe('IndexedSet', () => {
     it('should create empty instance if no params passed', () => {
         const indexedSet = new IndexedSet();
-        // @ts-expect-error
+        // @ts-expect-error Property 'pile' does not exist on type 'IndexedSet'.
         expect(indexedSet.pile.size).toBe(0);
-        // @ts-expect-error
+        // @ts-expect-error Property 'index' does not exist on type 'IndexedSet'.
         expect(indexedSet.index.value.size).toBe(0);
-        // @ts-expect-error
+        // @ts-expect-error Property 'index' does not exist on type 'IndexedSet'.
         expect(indexedSet.index.keys.size).toBe(0);
     });
 
     it('should create predefined set if array of entries passed', () => {
         const indexedSet = new IndexedSet([entry1, entry2, entry3]);
-        // @ts-expect-error
+        // @ts-expect-error Property 'pile' does not exist on type 'IndexedSet'.
         expect(indexedSet.pile.size).toBe(3);
-        // @ts-expect-error
+        // @ts-expect-error Property 'index' does not exist on type 'IndexedSet'.
         expect(indexedSet.index.value.size).toBe(3);
-        // @ts-expect-error
+        // @ts-expect-error Property 'index' does not exist on type 'IndexedSet'.
         expect(indexedSet.index.keys.size).toBe(3);
     });
 
@@ -415,11 +416,11 @@ describe('IndexedSet', () => {
         indexedSet.add(entry1);
         indexedSet.add(entry2);
         indexedSet.add(entry3);
-        // @ts-expect-error
+        // @ts-expect-error Property 'pile' does not exist on type 'IndexedSet'.
         expect(indexedSet.pile.size).toBe(3);
-        // @ts-expect-error
+        // @ts-expect-error Property 'index' does not exist on type 'IndexedSet'.
         expect(indexedSet.index.value.size).toBe(3);
-        // @ts-expect-error
+        // @ts-expect-error Property 'index' does not exist on type 'IndexedSet'.
         expect(indexedSet.index.keys.size).toBe(3);
     });
 
@@ -474,7 +475,6 @@ describe('IndexedSet', () => {
 
     it('should return empty array if passed query with extra props', () => {
         const indexedSet = new IndexedSet([entry1, entry2]);
-        // @ts-expect-error
         const result = indexedSet.get({ assetId: 'assetId1', extra: 'prop' });
 
         expect(result.length).toBe(0);

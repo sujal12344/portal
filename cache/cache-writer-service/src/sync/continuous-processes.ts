@@ -1,7 +1,7 @@
 import localCache from '../services/local-cache';
 import sentryLoggerService from '../services/logger';
 import '../services/logger/sentry';
-import { sendMessage } from '../services/telegram';
+import { editMessage, sendMessage } from '../services/telegram';
 import processAchievements from './processors/cron-processors/achievements-processors';
 import processNftClear from './processors/cron-processors/clear-nft-processor';
 import issueNumberProcessor from './processors/cron-processors/issue-number-processor';
@@ -36,33 +36,65 @@ export default async function continuosProcesses() {
 }
 
 const LogProcesses = async (
-    processes: (
-        | (() => Promise<void>)
-        | (() => Promise<{
-              success: boolean;
-              error: any;
-          }>)
-    )[],
+    processes: ((() => Promise<void>) | (() => Promise<{ success: boolean; error: any }>))[],
 ) => {
-    sendMessage({ text: `SYNCING DATA STARTED ${process.env.NODE_ENV}` });
+    let messageId: number | null = null;
+    const processStatus: Record<string, string> = {};
+    let isShuttingDown = false;
+
+    const updateMessage = async () => {
+        const statusText =
+            Object.entries(processStatus)
+                .map(([name, status]) => `🔄 ${name}: ${status}`)
+                .join('\n') || 'No processes running.';
+
+        const text = `📌 *Process Status (${process.env.NODE_ENV}):*\n\n${statusText}`;
+
+        if (messageId) {
+            await editMessage({ messageId, text });
+        } else {
+            const msg = await sendMessage({ text });
+            messageId = msg?.message_id || null;
+        }
+    };
+
+    for (const p of processes) {
+        processStatus[p.name] = '⏳ In Progress';
+    }
+    await updateMessage();
+
+    // Handle shutdown signals to mark unfinished processes as "Canceled"
+    const handleShutdown = async () => {
+        if (isShuttingDown) return;
+        isShuttingDown = true;
+
+        Object.keys(processStatus).forEach((name) => {
+            if (processStatus[name] === '⏳ In Progress') {
+                processStatus[name] = '🚫 Canceled';
+            }
+        });
+
+        await updateMessage();
+        process.exit(1);
+    };
+
+    process.on('SIGINT', handleShutdown); // CTRL+C (manual termination)
+    process.on('SIGTERM', handleShutdown); // Kill command or server shutdown
+
     for (const p of processes) {
         const startTime = Date.now();
-        sendMessage({ text: `SYNCING DATA STARTED ${process.env.NODE_ENV} ${p.name}` });
         try {
             await p();
+            processStatus[p.name] = `✅ Completed (${((Date.now() - startTime) / 1000).toFixed(2)}s)`;
         } catch (e) {
-            try {
-                sentryLoggerService.captureException(e, {
-                    extra: { message: `SYNCING DATA ERROR ${process.env.NODE_ENV} ${p.name} ${e}` },
-                });
-                sendMessage({ text: `SYNCING DATA ERROR ${process.env.NODE_ENV} ${p.name} ${e}` });
-            } catch (e) {
-                console.error(`Error sending message to telegram: ${e}`);
-            }
+            processStatus[p.name] = `❌ Error: ${e}`;
+            sentryLoggerService.captureException(e, {
+                extra: { message: `SYNCING DATA ERROR ${process.env.NODE_ENV} ${p.name} ${e}` },
+            });
         }
-        sendMessage({
-            text: `SYNCING DATA FINISHED ${process.env.NODE_ENV} ${p.name} in ${(Date.now() - startTime) / 1000} seconds`,
-        });
+        await updateMessage();
     }
-    await sendMessage({ text: `SYNCING DATA FINISHED ${process.env.NODE_ENV}` });
+
+    // Final update to consolidate everything
+    await updateMessage();
 };

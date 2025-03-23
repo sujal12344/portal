@@ -1,6 +1,6 @@
 import cn from 'classnames';
 import { FC } from 'react';
-import { useLocation } from 'react-router-dom'; // Import useLocation to access the current URL
+import { useMatch } from 'react-router-dom'; // Import useLocation to access the current URL
 
 import { ANIMAL_PROPERTIES } from '$shared/constants';
 import { AnimalColorsProps, AnimalType, IAnimalDetailsLocked, IAnimalDetailsV2 } from '$shared/types/animals';
@@ -30,6 +30,7 @@ import CosmeticItems from './smarties/CosmeticItems';
 import useAnimalParamsV2, { IUseAnimalParams } from '$/hooks/animals/useAnimalParamsV2';
 import { getTextColorForBackground } from '$/components/Cards/EmptyStakingItem/utils';
 import { useRecoilValue } from 'recoil';
+import { ROUTES } from '$/constants';
 
 interface Props {
     withoutHeader: boolean;
@@ -39,7 +40,6 @@ interface Props {
 
 const AnimalPage: FC<Props> = ({ withoutHeader, animal }) => {
     const { nftId } = useRouteParams(); // Assuming you still want to get nftId
-    const location = useLocation(); // Get the current location
     const ts = useRecoilValue(animalPageRefetchAtom);
     const { isLoading, data, data: { achievements } = {} } = useAnimalDetailsV2(nftId, animal, ts);
     const { data: parameters, refetch } = useAnimalParamsV2(data as IUseAnimalParams, animal, {
@@ -47,6 +47,12 @@ const AnimalPage: FC<Props> = ({ withoutHeader, animal }) => {
     });
     const { color = '', animalDetails, animalDetails: { name: title = '' } = {}, genoType } = parameters || {};
     const backgroundColors = ANIMAL_PROPERTIES.find(({ animalType }) => animalType === animal) as AnimalColorsProps;
+    const isMainTab = useMatch(`${animal.toLowerCase()}${ROUTES.MAIN_TAB}`);
+    const isFarmingTab = useMatch(`${animal.toLowerCase()}${ROUTES.FARMING_TAB}`);
+    const isRebirthTab = useMatch(`${animal.toLowerCase()}${ROUTES.REBIRTH_TAB}`);
+    const isSendTab = useMatch(`${animal.toLowerCase()}${ROUTES.SEND_TAB}`);
+    const isMakeABidTab = useMatch(`${animal.toLowerCase()}${ROUTES.MAKE_A_BID_TAB}`);
+    const isTradeTab = useMatch(`${animal.toLowerCase()}${ROUTES.TRADE_TAB}`);
 
     if (!isAssetId(nftId)) {
         return (
@@ -63,9 +69,6 @@ const AnimalPage: FC<Props> = ({ withoutHeader, animal }) => {
     if (!data || !parameters) {
         return null;
     }
-
-    // Determine the current tab based on the URL
-    const currentTab = location.pathname.split('/').pop(); // Get the last part of the URL
 
     return (
         <StakingItemProvider>
@@ -109,22 +112,15 @@ const AnimalPage: FC<Props> = ({ withoutHeader, animal }) => {
                 </div>
 
                 <div className={st.content}>
-                    {currentTab === `${animal}_MAIN_TAB` && <TabMain animal={animal} refetchParameters={refetch} />}
-                    {currentTab === `${animal}_SEND_TAB` && <TabSend animal={animal} />}
-                    {currentTab === `${animal}_MAKE_A_BID_TAB` && <TabMakeABid animal={animal} />}
-                    {currentTab === `${animal}_FARMING_TAB` && (
-                        <TabFarming animal={animal} data={data as IAnimalDetailsV2} />
+                    {isMainTab && <TabMain animal={animal} refetchParameters={refetch} />}
+                    {isSendTab && <TabSend animal={animal} />}
+                    {isMakeABidTab && <TabMakeABid animal={animal} />}
+                    {isFarmingTab && <TabFarming animal={animal} data={data as IAnimalDetailsV2} />}
+                    {isTradeTab && <TabTrade animal={animal} />}
+                    {isRebirthTab && <TabRebirth animal={animal} />}
+                    {!isMainTab && !isSendTab && !isMakeABidTab && !isFarmingTab && !isTradeTab && !isRebirthTab && (
+                        <TabMain animal={animal} refetchParameters={refetch} />
                     )}
-                    {currentTab === `${animal}_TRADE_TAB` && <TabTrade animal={animal} />}
-                    {currentTab === `${animal}_REBIRTH_TAB` && <TabRebirth animal={animal} />}
-                    {currentTab !== `${animal}_MAIN_TAB` &&
-                        currentTab !== `${animal}_SEND_TAB` &&
-                        currentTab !== `${animal}_MAKE_A_BID_TAB` &&
-                        currentTab !== `${animal}_FARMING_TAB` &&
-                        currentTab !== `${animal}_TRADE_TAB` &&
-                        currentTab !== `${animal}_REBIRTH_TAB` && (
-                            <TabMain animal={animal} refetchParameters={refetch} />
-                        )}
                 </div>
             </div>
         </StakingItemProvider>

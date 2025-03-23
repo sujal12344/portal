@@ -86,7 +86,7 @@ export const getActions = ({
         },
         {
             id: 'rebirth',
-            hidden: !isOwnedByCurrentAddress || animal === AnimalType.EAGLES,
+            hidden: !isOwnedByCurrentAddress,
             href: getUrl(ROUTES[animal], { nftId, tab: EAnimalTabs.REBIRTH }),
             icon: iconRebirth,
             mod: st.btnRebirth,

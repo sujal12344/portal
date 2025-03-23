@@ -1716,7 +1716,7 @@
         "rebirth_tab": {
             "text": "Burn the Feline for a chance to get one of the following rewards. The rebirth cannot be reversed.",
             "chances": {},
-            "btn_text": "Burn for {{showWavesPrice}} PETE"
+            "btn_text": "Burn for {{showWavesPrice}} Puzzle"
         }
     },
     "shakeIt": {
@@ -1776,7 +1776,6 @@
                 "duckling_one": "20% Duckling",
                 "duckling_two": "40% Duckling",
                 "duckling_three": "80% Duckling",
-                "perch": "Perch",
                 "art_fire_armour": "Fire Suit Armour",
                 "art_sledge": "Sledge",
                 "art_item_dupli": "Item Duplicator",
@@ -1786,33 +1785,30 @@
                 "xmas_duck_23": "XMAS Duck 2023",
                 "art_fire_shield": "Fire Suit Shield",
                 "art_fire_tail": "Fire Suit Tail",
-                "beach_d": "Beach D",
-                "beach_s": "Beach S",
-                "beach_r": "Beach R",
-                "beach_g": "Beach G",
-                "turtle_genesis": "Turtle Genesis",
                 "art_cracker": "Nutcracker",
                 "xmas_turtle_23": "XMAS Turtle 2023",
                 "art_mutarium_d": "Mutarium D",
                 "art_mutarium_g": "Mutarium G",
-                "docking_a": "Docking A",
-                "docking_b": "Docking B",
-                "docking_c": "Docking C",
-                "docking_d": "Docking D",
                 "genesis_duck": "Genesis Duck",
                 "genesis_turtle": "Genesis Turtle",
                 "genesis_feline": "Genesis Feline",
                 "genesis_canine": "Genesis Canine",
-                "art_free_gene": "Free Gene Artefact",
-                "art_fix_gene": "Fix Gene Artefact",
+                "genesis_eagle": "Genesis Eagle",
+                "art_freegene": "Free Gene Artefact",
+                "art_fixgene": "Fix Gene Artefact",
                 "art_potion": "Potion",
-                "battleground_a": "Battleground A",
-                "battleground_b": "Battleground B",
-                "battleground_c": "Battleground C",
-                "battleground_d": "Battleground D",
+                "perch": "Perch",
+                "vperch": "vEGG Perch",
+                "beach": "Beach",
+                "docking": "Docking",
+                "battleground": "Battleground",
+                "garage": "Garage",
                 "art_cndy": "Candy",
                 "art_snw_glbes": "Snow Globe",
-                "art_xtree": "X-mas Tree"
+                "art_xtree": "X-mas Tree",
+                "art_mirror": "Splitting Mirror",
+                "genesis_eagles": "Genesis Eagles",
+                "genesis_felines": "Genesis Felines"
             }
         },
         "hwerase_modal": {

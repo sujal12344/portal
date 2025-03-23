@@ -12,6 +12,10 @@ const beachR = artefactService.getStakingItemImage('beaches', 'R');
 const perchG = artefactService.getStakingItemImage('perches', 'G');
 const perchB = artefactService.getStakingItemImage('perches', 'B');
 const perchY = artefactService.getStakingItemImage('perches', 'Y');
+const garageA = artefactService.getStakingItemImage('garages', 'A');
+const garageB = artefactService.getStakingItemImage('garages', 'B');
+const garageC = artefactService.getStakingItemImage('garages', 'C');
+const garageD = artefactService.getStakingItemImage('garages', 'D');
 // const feedLimit5Img = artefactService.getItemImage('ART-FEED5');
 // const feedLimit10Img = artefactService.getItemImage('ART-FEED10');
 const feedLimit25Img = artefactService.getItemImage('ART-FEED25');
@@ -23,7 +27,11 @@ const fireTail = artefactService.getItemImage('ART-FIRE_TAIL');
 const fireSword = artefactService.getItemImage('ART-FIRE_SWORD');
 const freeGene = artefactService.getItemImage('ART-FREEGENE');
 const fixGene = artefactService.getItemImage('ART-FIXGENE');
+const splittingMirror = artefactService.getItemImage('ART-MIRROR');
 const mutariumD = artefactService.getStakingItemImage('mutariums', 'D');
+const mutariumG = artefactService.getStakingItemImage('mutariums', 'G');
+const imgGenesisFeliA = artefactService.getItemImage('FELI-AAAAAAAA-GG');
+const imgGenesisEagleA = artefactService.getItemImage('EAGL-AAAAAAAA-GG');
 
 const ducksPreloaders = [
     perchG,
@@ -51,11 +59,23 @@ const felinesPreloaders = [
     feedLimit15Img,
 ];
 
+const eaglesPreloaders = [
+    fixGene,
+    freeGene,
+    mutariumD,
+    mutariumG,
+    perchB,
+    imgGenesisEagleA,
+    imgGenesisFeliA,
+    splittingMirror,
+];
+
 const preloaders = {
     'rebirth-duck': ducksPreloaders,
     'rebirth-turtle': turtlesPreloaders,
     'rebirth-canine': caninesPreloaders,
     'rebirth-feline': felinesPreloaders,
+    'rebirth-eagle': eaglesPreloaders,
 };
 
 export default preloaders;

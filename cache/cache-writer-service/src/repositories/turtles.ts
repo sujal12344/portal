@@ -101,7 +101,7 @@ const turtlesRepository = {
         color,
         genesTemplate,
         genotype,
-        offspring = null,
+        offspring = undefined,
         excluded = false,
         issueNumber,
         achievements = [],
