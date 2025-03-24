@@ -70,7 +70,7 @@ const TurtleOffers = (): JSX.Element => {
         },
     );
 
-    if (isOffersLoading || (!eggPrice && !eggError) || (!wavesPrice && !wavesError)) {
+    if (isOffersLoading) {
         return <Spinner className={st.spinner} />;
     }
 
@@ -80,7 +80,9 @@ const TurtleOffers = (): JSX.Element => {
 
     return (
         <>
-            {(wavesError || eggError) && <span style={{ margin: '10px' }}>{t('marketplace.exchange_error')}</span>}
+            {(wavesError || eggError || !wavesPrice || !eggPrice) && (
+                <span style={{ margin: '10px' }}>{t('marketplace.exchange_error')}</span>
+            )}
             <CardsContainer className={st.cardsContainer}>
                 {offersOnPage.map((item) => {
                     const { assetId, strategy: itemStrategy } = item;

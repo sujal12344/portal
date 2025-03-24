@@ -76,7 +76,7 @@ const DuckOffers = (): JSX.Element => {
         },
     );
 
-    if (isOffersLoading || (!eggPrice && !eggError) || (!wavesPrice && !wavesError)) {
+    if (isOffersLoading) {
         return <Spinner className={st.spinner} />;
     }
 
@@ -119,7 +119,9 @@ const DuckOffers = (): JSX.Element => {
 
     return (
         <>
-            {(wavesError || eggError) && <span style={{ margin: '10px' }}>{t('marketplace.exchange_error')}</span>}
+            {(wavesError || eggError || !wavesPrice || !eggPrice) && (
+                <span style={{ margin: '10px' }}>{t('marketplace.exchange_error')}</span>
+            )}
             <CardsContainer className={st.cardsContainer}>
                 {offersOnPageWithUsdPrice.map(({ item, footer }) => {
                     const { assetId, strategy: itemStrategy } = item;

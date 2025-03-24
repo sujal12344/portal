@@ -81,7 +81,7 @@ const ArtefactOffers = (): JSX.Element => {
         return peteService.isPete(item.issuer);
     };
 
-    if (isOffersLoading || (!eggPrice && !eggError) || (!wavesPrice && !wavesError)) {
+    if (isOffersLoading) {
         return <Spinner className={st.spinner} />;
     }
 
@@ -91,7 +91,9 @@ const ArtefactOffers = (): JSX.Element => {
 
     return (
         <>
-            {(wavesError || eggError) && <span style={{ margin: '10px' }}>{t('marketplace.exchange_error')}</span>}
+            {(wavesError || eggError || !wavesPrice || !eggPrice) && (
+                <span style={{ margin: '10px' }}>{t('marketplace.exchange_error')}</span>
+            )}
             <CardsContainer className={st.cardsContainer}>
                 {artefactsOnPage.map((item) => {
                     const { currency, instantPrice } = item.auction || {};
