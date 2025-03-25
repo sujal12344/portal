@@ -97,9 +97,10 @@ const DuckPage: FC<Props> = ({ withoutHeader }) => {
                             />
                         )}
 
-                        {genoType === 'WWWWSXSR' && (
-                            <DuckSoundPlayer large className={st.soundPlayer} audioSrc="/audio/duck_WWWWSXSR.mp3" />
-                        )}
+                        {genoType === 'WWWWSXSR' ||
+                            (genoType === 'WWWWZEUS' && (
+                                <DuckSoundPlayer large className={st.soundPlayer} audioSrc={`/audio/${genoType}.mp3`} />
+                            ))}
 
                         <Title size="h2" className={st.title}>
                             {title}

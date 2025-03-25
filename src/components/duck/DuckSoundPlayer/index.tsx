@@ -1,5 +1,5 @@
 import cn from 'classnames';
-import { FC, MouseEvent, createRef, useState } from 'react';
+import { FC, MouseEvent, createRef, useState, useEffect } from 'react';
 
 import st from './DuckSoundPlayer.module.scss';
 
@@ -12,6 +12,12 @@ interface DuckSoundPlayerProps {
 const DuckSoundPlayer: FC<DuckSoundPlayerProps> = ({ large, className, audioSrc }) => {
     const audioRef = createRef<HTMLAudioElement>();
     const [isAudioPlaying, setIsAudioPlaying] = useState(false);
+
+    useEffect(() => {
+        if (audioRef.current && audioSrc.includes('WWWWZEUS')) {
+            audioRef.current.volume = 0.15; // 15% of original sound
+        }
+    }, [audioRef, audioSrc]);
 
     const togglePlayAudio = (event: MouseEvent) => {
         event.preventDefault();

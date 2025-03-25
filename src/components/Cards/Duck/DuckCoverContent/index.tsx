@@ -1,3 +1,4 @@
+import DuckSoundPlayer from '$/components/duck/DuckSoundPlayer';
 import classes from './DuckCoverContent.module.scss';
 
 const DuckCoverContent = ({
@@ -11,6 +12,10 @@ const DuckCoverContent = ({
 }): JSX.Element => {
     if (genoType === 'WWWWWZOE') {
         return <video src="/static/duck/zoe.mp4" muted autoPlay loop />;
+    }
+
+    if (genoType === 'WWWWZEUS') {
+        <DuckSoundPlayer large audioSrc="/audio/WWWWZEUS.mp3" />;
     }
 
     if (genoType === 'WWWWLUCK') {

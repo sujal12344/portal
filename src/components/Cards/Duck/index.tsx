@@ -228,7 +228,11 @@ const Duck: FC<IProps> = (props) => {
             footer={footer || defaultFooter}
             {...{
                 secondSection:
-                    genoType === 'WWWWSXSR' ? <DuckSoundPlayer audioSrc="/audio/duck_WWWWSXSR.mp3" /> : secondSection,
+                    genoType === 'WWWWSXSR' || genoType === 'WWWWZEUS' ? (
+                        <DuckSoundPlayer audioSrc={`/audio/${genoType}.mp3`} />
+                    ) : (
+                        secondSection
+                    ),
             }}
             {...(!withoutLink && { to: href })}
             {...(onClick && {
