@@ -37,6 +37,7 @@ const DepositModal: FC<Props> = ({ isOpen, setIsOpen, balances, onDeposit }) => 
     });
 
     const [options, setOptions] = useState<Array<Balance & { available }>>([]);
+    const priceIsBroken = options.every(({ price }) => price === 0); // a very ugly condition, but needed to cases of swap api breaks
 
     useEffect(() => {
         const totalBalance = options.reduce((acc, { price, available, index }, i) => {
@@ -100,7 +101,23 @@ const DepositModal: FC<Props> = ({ isOpen, setIsOpen, balances, onDeposit }) => 
     });
 
     const noAvailable = options.some((option) => option.available === 0);
-    const disabled = depositAmount === 0 || noAvailable;
+    const disabled = noAvailable;
+    const valueByAsset = options
+        .filter(
+            (poolItem) =>
+                poolItem.available &&
+                ((percentage * options[minValueId.current].available) / 100) *
+                    poolItem.index *
+                    (1 / options[minValueId.current].index) <=
+                    poolItem.available,
+        )
+        .reduce((acc, pool) => {
+            acc[pool.title] = ((percentage * pool.available) / 100).toFixed(2);
+            return acc;
+        }, {});
+    const assetValuesText = Object.entries(valueByAsset)
+        .map(([key, value]) => `${value} ${key}`)
+        .join(', ');
 
     return (
         <Modal isShown={isOpen} onClose={closeModal} className={classes.content} overlayClassName={classes.overlay}>
@@ -135,10 +152,12 @@ const DepositModal: FC<Props> = ({ isOpen, setIsOpen, balances, onDeposit }) => 
                         className={cn(
                             classes.listItem,
                             (!poolItem.available ||
-                                ((percentage * options[minValueId.current].available) / 100) *
-                                    poolItem.index *
-                                    (1 / options[minValueId.current].index) >
-                                    poolItem.available) &&
+                                (poolItem.title === 'WAVES'
+                                    ? (percentage * poolItem.available) / 100 > poolItem.available
+                                    : ((percentage * poolItem.available) / 100) *
+                                          poolItem.index *
+                                          (1 / poolItem.index) >
+                                      poolItem.available)) &&
                                 classes.warning,
                         )}
                     >
@@ -181,9 +200,26 @@ const DepositModal: FC<Props> = ({ isOpen, setIsOpen, balances, onDeposit }) => 
                     </div>
                 ))}
             </div>
-
-            <Button className={classes.button} fluid color="default" onClick={onSubmit} disabled={disabled}>
-                <Trans i18nKey="pool.deposit_modal.submit" values={{ depositAmount: depositAmount.toFixed(4) }} />
+            {priceIsBroken && (
+                <h6 className={classes.priceError}>
+                    <Trans i18nKey="marketplace.exchange_error" />
+                </h6>
+            )}
+            <Button
+                className={cn(classes.button, { [classes.smallText]: priceIsBroken })}
+                fluid
+                color="default"
+                onClick={onSubmit}
+                disabled={disabled}
+            >
+                {!priceIsBroken ? (
+                    <Trans i18nKey="pool.deposit_modal.submit" values={{ depositAmount: depositAmount.toFixed(4) }} />
+                ) : (
+                    <>
+                        <Trans i18nKey="pool.deposit_modal.submit" />
+                        <span> {assetValuesText}</span>
+                    </>
+                )}
             </Button>
         </Modal>
     );

@@ -18,11 +18,14 @@ const DucksContent: FC = () => {
             <div className={st.sticky}>
                 <div className={st.dropdownWrapper}>
                     <select value={selectedAnimal} onChange={handleAnimalChange} className={st.genotypeInput}>
-                        {Object.values(AnimalType).map((animal) => (
-                            <option key={animal} value={animal}>
-                                {t(`animals.${animal.toLowerCase()}s`)}
-                            </option>
-                        ))}
+                        {Object.values(AnimalType).map(
+                            (animal) =>
+                                animal !== AnimalType.MUTANTS && (
+                                    <option key={animal} value={animal}>
+                                        {t(`animals.${animal.toLowerCase()}s`)}
+                                    </option>
+                                ),
+                        )}
                     </select>
                 </div>
                 <AnimalSearch selectedAnimal={selectedAnimal} />

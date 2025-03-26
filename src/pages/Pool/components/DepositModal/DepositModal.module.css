@@ -11,6 +11,7 @@
         align-items: flex-start;
         padding: 100px 10px;
     }
+
     .content {
         min-width: unset;
     }
@@ -118,4 +119,12 @@
 
 .warning {
     color: rgb(237, 130, 126);
+}
+
+.smallText {
+    font-size: 16px;
+}
+
+.priceError {
+    text-align: center;
 }

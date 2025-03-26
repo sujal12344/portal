@@ -35,6 +35,7 @@ const WithdrawModal: FC<Props> = ({ isOpen, setIsOpen, balances, onWithdraw, sha
     });
 
     const [options, setOptions] = useState<Balance[]>([]);
+    const priceIsBroken = options.every(({ price }) => price === 0); // a very ugly condition, but needed to cases of swap api breaks
 
     useEffect(() => {
         let totalBalance = 0;
@@ -53,7 +54,14 @@ const WithdrawModal: FC<Props> = ({ isOpen, setIsOpen, balances, onWithdraw, sha
     });
 
     const withdrawAmount = ((percentage * userTotalBalanceInUSD) / 100).toFixed(2);
-    const disabled = percentage * userTotalBalanceInUSD === 0;
+    const disabled = percentage * userTotalBalanceInUSD === 0 && !priceIsBroken;
+    const valueByAsset = options.reduce((acc, pool) => {
+        acc[pool.title] = ((percentage / 100) * pool.balance * share).toFixed(2);
+        return acc;
+    }, {});
+    const assetValuesText = Object.entries(valueByAsset)
+        .map(([key, value]) => `${value} ${key}`)
+        .join(', ');
 
     return (
         <Modal isShown={isOpen} onClose={closeModal} className={classes.content} overlayClassName={classes.overlay}>
@@ -97,9 +105,26 @@ const WithdrawModal: FC<Props> = ({ isOpen, setIsOpen, balances, onWithdraw, sha
                     </div>
                 ))}
             </div>
-
-            <Button className={classes.button} fluid color="default" onClick={onSubmit} disabled={disabled}>
-                <Trans i18nKey="pool.withdraw_modal.submit" values={{ withdrawAmount }} />
+            {priceIsBroken && (
+                <h6 className={classes.priceError}>
+                    <Trans i18nKey="marketplace.exchange_error" />
+                </h6>
+            )}
+            <Button
+                className={cn(classes.button, { [classes.smallText]: priceIsBroken })}
+                fluid
+                color="default"
+                onClick={onSubmit}
+                disabled={disabled}
+            >
+                {!priceIsBroken ? (
+                    <Trans i18nKey="pool.withdraw_modal.submit" values={{ withdrawAmount }} />
+                ) : (
+                    <>
+                        <Trans i18nKey="pool.withdraw_modal.submit" />
+                        <span> {assetValuesText}</span>
+                    </>
+                )}
             </Button>
         </Modal>
     );
