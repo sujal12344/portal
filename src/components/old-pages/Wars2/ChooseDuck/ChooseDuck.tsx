@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Trans } from 'react-i18next';
 import { shallowEqual, useDispatch, useSelector } from 'react-redux';
 import { Navigate } from 'react-router-dom';
@@ -11,7 +12,6 @@ import type { IDuckType, IDuckTypeExtended, IPlayerState, WarsState } from '$sha
 
 import ducksService from '$/services/api/ducks';
 import helperService from '$/services/api/helper';
-import history from '$/services/history';
 import { debounce } from '$/services/utils';
 import GameApiService from '$/services/Wars/GameApiService';
 import GameplayService from '$/services/Wars/GameplayService';
@@ -52,6 +52,7 @@ const ChooseDuck = (): JSX.Element => {
     const [refreshLaps, setRefreshLaps] = useState<number>(0);
 
     const dispatch = useDispatch();
+    const navigate = useNavigate();
     const interval = useTimer(wars.endDate);
     const [activeTab, setActiveTab] = useState<ChooseDuckTab>(ChooseDuckTab.Farm);
     const [ducks, setDucks] = useState<IDuckTypeExtended[] | null>(null);
@@ -93,7 +94,7 @@ const ChooseDuck = (): JSX.Element => {
         if (!suspendedTime) {
             const onDuckSelected = () => {
                 dispatch({ type: UPDATE_DUCK, payload: duck });
-                history.push('/promo/fight/gameplay');
+                navigate('/promo/fight/gameplay');
             };
             GameApiService.tryChooseDuck(duck.assetId).then(onDuckSelected, (error) => {
                 fetchDucks();

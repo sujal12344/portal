@@ -28,6 +28,9 @@ import { QR_HUNT_EVENT } from '$shared/enums';
 import CONFIG from '$/pages/QRHuntingLanding/configs';
 import { PortfolioTabs } from './pages/PortfolioPage/utils/types';
 import MutantPlayground from './pages/MutantsPlayground';
+import Rules from './components/old-pages/Wars/Rules';
+import Leaderboard from './components/old-pages/Wars/Leaderboard';
+import PersonalLeaderboard from './components/old-pages/Wars/PersonalLeaderboard';
 
 const Guide = lazy(async () => import('./pages/GuidePage'));
 const Onboarding = lazy(async () => import('./pages/OnboardingPage'));
@@ -57,6 +60,7 @@ const PetePage = lazy(async () => import('./pages/PetePage'));
 const Balance = lazy(async () => import('./pages/BalancePage'));
 const History = lazy(async () => import('./pages/HistoryPage'));
 const WarsPage = lazy(async () => import('./components/old-pages/Wars'));
+const Gameplay = lazy(async () => import('./components/old-pages/Wars/Gameplay'));
 const WelcomePage = lazy(async () => import('./pages/WelcomePage'));
 const ChooseCollectiveFarmPage = lazy(
     async () => import('./components/old-pages/Wars2/ChooseCollectiveFarm/ChooseCollectiveFarm'),
@@ -120,6 +124,38 @@ const BrowserRoutes = () => {
                     element={
                         <Base>
                             <ChooseCollectiveFarmPage />
+                        </Base>
+                    }
+                />
+                <Route
+                    path="promo/fight/farms/leaderboard"
+                    element={
+                        <Base>
+                            <Leaderboard />
+                        </Base>
+                    }
+                />
+                <Route
+                    path="promo/fight/leaderboard"
+                    element={
+                        <Base>
+                            <PersonalLeaderboard />
+                        </Base>
+                    }
+                />
+                <Route
+                    path="promo/fight/rules"
+                    element={
+                        <Base>
+                            <Rules />
+                        </Base>
+                    }
+                />
+                <Route
+                    path="promo/fight/gameplay/:gameId?"
+                    element={
+                        <Base>
+                            <Gameplay />
                         </Base>
                     }
                 />
