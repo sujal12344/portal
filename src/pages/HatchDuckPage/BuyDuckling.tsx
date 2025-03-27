@@ -74,7 +74,7 @@ const BuyDuckling = (): JSX.Element => {
             <Button
                 className={st.ducklingOverview}
                 color="darkGray"
-                onClick={() => navigate(`portfolio/${userAddress}/genesis-baby-duck`)}
+                onClick={() => navigate(`/portfolio/${userAddress}/ducklings/all/1`, { replace: true })}
             >
                 {t('hatch_duckling.duckling_overview')}
             </Button>
