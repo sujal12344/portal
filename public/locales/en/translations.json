@@ -69,7 +69,11 @@
             "buy_50": "Buy item/turtle/duck worth 50 $WAVES and receive {{reward}} $SPICE",
             "VEGG500000": "Earn 0.005 $vEGG in duck wars and get {{reward}} $SPICE tokens",
             "VEGG10000000": "Earn 0.1 $vEGG in duck wars and get {{reward}} $SPICE tokens",
-            "recharge": "Recharge a duck in hunt and get {{reward}} $SPICE tokens"
+            "recharge": "Recharge a duck in hunt and get {{reward}} $SPICE tokens",
+            "rebirthfeline": "Make a rebirth of a feline and receive instant cashback in {{reward}} $SPICE",
+            "rebirthcanine": "Make a rebirth of a canine and receive instant cashback in {{reward}} $SPICE",
+            "rebirtheagle": "Make a rebirth of an eagle and receive instant cashback in {{reward}} $SPICE",
+            "wearitem": "Wear 5 items and receive {{reward}} $SPICE"
         },
         "weekly_tasks": {
             "rebirth_1": "Make a rebirth of a duck 7 days in a row and get {{reward}} $SPICE tokens",
@@ -85,7 +89,11 @@
             "buy_50": "Buy item/turtle/duck worth 50 $WAVES in 7 days in a row and receive {{reward}} $SPICE",
             "VEGG500000": "Earn 0.005 $vEGG in duck wars 7 days in a row and receive {{reward}} $SPICE",
             "VEGG10000000": "Earn 0.1 $vEGG in duck wars 7 days in a row and receive {{reward}} $SPICE",
-            "recharge": "Recharge a duck in hunt 7 days in a row and receive {{reward}} $SPICE"
+            "recharge": "Recharge a duck in hunt 7 days in a row and receive {{reward}} $SPICE",
+            "rebirthfeline": "Make a rebirth of a feline 7 days in a row and receive {{reward}} $SPICE",
+            "rebirthcanine": "Make a rebirth of a canine 7 days in a row and receive {{reward}} $SPICE",
+            "rebirtheagle": "Make a rebirth of an eagle 7 days in a row and receive {{reward}} $SPICE",
+            "wearitem": "Wear 5 items 7 days in a row and receive {{reward}} $SPICE"
         }
     },
     "balance": {

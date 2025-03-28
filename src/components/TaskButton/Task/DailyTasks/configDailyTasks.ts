@@ -99,5 +99,33 @@ const configDailyTasks = [
         textSize: 'medium' as TextSize,
         reward: 0,
     },
+    {
+        name: 'REBIRTHEAGLE_1',
+        total: 1,
+        translationKey: 'tasks.daily_tasks.rebirtheagle',
+        textSize: 'medium' as TextSize,
+        reward: 0,
+    },
+    {
+        name: 'REBIRTHFELINE_1',
+        total: 1,
+        translationKey: 'tasks.daily_tasks.rebirthfeline',
+        textSize: 'medium' as TextSize,
+        reward: 0,
+    },
+    {
+        name: 'REBIRTHCANINE_1',
+        total: 1,
+        translationKey: 'tasks.daily_tasks.rebirthcanine',
+        textSize: 'medium' as TextSize,
+        reward: 0,
+    },
+    {
+        name: 'WEARITEM_5',
+        total: 1,
+        translationKey: 'tasks.daily_tasks.wearitem',
+        textSize: 'medium' as TextSize,
+        reward: 0,
+    },
 ];
 export default configDailyTasks;

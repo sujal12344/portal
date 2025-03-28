@@ -70,7 +70,11 @@
             "buy_50": "Compra artículo/tortuga/pato por valor de 50 $WAVES y recibe {{reward}} $SPICE",
             "VEGG500000": "Gané 0.005 $vEGG en Duck wars y consigue {{reward}} tokens $SPICE",
             "VEGG10000000": "Gané 0.1 $vEGG en Duck wars y consigue {{reward}} tokens $SPICE",
-            "recharge": "Recarga un pato en el hunt y consigue {{reward}} tokens $SPICE"
+            "recharge": "Recarga un pato en el hunt y consigue {{reward}} tokens $SPICE",
+            "rebirthfeline": "Haz renacer un felino y recibe reembolso instantáneo de {{reward}} $SPICE",
+            "rebirthcanine": "Haz renacer un canino y recibe reembolso instantáneo de {{reward}} $SPICE",
+            "rebirtheagle": "Haz renacer un águila y recibe reembolso instantáneo de {{reward}} $SPICE",
+            "wearitem": "Usa 5 artículos y recibe {{reward}} $SPICE"
         },
         "weekly_tasks": {
             "rebirth_1": "Haz un renacimiento de un pato 7 días seguidos y obtén {{reward}} tokens $SPICE",
@@ -86,7 +90,11 @@
             "buy_50": "Compra un artículo/tortuga/pato por valor de 50 $WAVES en 7 días seguidos y recibe  {{reward}} $SPICE",
             "VEGG500000": "Gané 0.005 $vEGG en Duck wars por 7 días seguidos y recibe {{reward}} $SPICE",
             "VEGG10000000": "Gané 0.1 $vEGG en Duck wars por 7 días seguidos y recibe {{reward}} $SPICE",
-            "recharge": "Recargue un pato en el hunt por 7 días seguidos y recibe {{}} $SPICE"
+            "recharge": "Recargue un pato en el hunt por 7 días seguidos y recibe {{}} $SPICE",
+            "rebirthfeline": "Haz renacer un felino 7 días seguidos y recibe {{reward}} $SPICE",
+            "rebirthcanine": "Haz renacer un canino 7 días seguidos y recibe {{reward}} $SPICE",
+            "rebirtheagle": "Haz renacer un águila 7 días seguidos y recibe {{reward}} $SPICE",
+            "wearitem": "Usa 5 artículos 7 días seguidos y recibe {{reward}} $SPICE"
         }
     },
     "balance": {
