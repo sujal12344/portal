@@ -82,3 +82,16 @@
     font-size: 18px;
     font-weight: normal;
 }
+
+@media (max-width: 540px) {
+    .animalTypes {
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+    }
+    .animalTypes button {
+        border-radius: 20px !important;
+        width: 80%;
+        height: 50px;
+    }
+}

@@ -3297,14 +3297,14 @@
     },
     "mutants_playground": {
         "title": "Mutants Playground",
-        "subtitle": "Build your own custom Mutant",
+        "subtitle": "Создайте своих собственных мутантов",
         "buttons": {
-            "clear": "Clear",
-            "random": "Random",
-            "generate": "Generate"
+            "clear": "Очистить",
+            "random": "Случайно",
+            "generate": "Сгенерировать"
         },
         "item_select": {
-            "title": "Select items"
+            "title": "Выберите предметы"
         }
     }
 }
