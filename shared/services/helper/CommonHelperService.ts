@@ -143,9 +143,13 @@ abstract class CommonHelperService {
             return data;
         } catch (error: unknown) {
             if (error instanceof Error) {
-                throw new Error(`[ERROR][FETCH CONTRACT DATA]: ${error.message}`);
+                throw new Error(
+                    `[ERROR][FETCH CONTRACT DATA]: ${error.message}, ${serviceUrl}, ${address}, ${matchString}`,
+                );
             }
-            throw new Error('[ERROR][FETCH CONTRACT DATA]: An unknown error occurred');
+            throw new Error(
+                `[ERROR][FETCH CONTRACT DATA]: An unknown error occurred, ${serviceUrl}, ${address}, ${matchString}`,
+            );
         }
     };
 
