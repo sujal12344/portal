@@ -55,7 +55,7 @@ export function mutantClaimHandler(onFarming: boolean, farmingData) {
         for (const key in farmingData) {
             if (farmingData.hasOwnProperty(key) && typeof farmingData[key] === 'object') {
                 const item = farmingData[key];
-                if (item.toClaim > 0) {
+                if (item?.toClaim > 0) {
                     return 1;
                 }
             }
