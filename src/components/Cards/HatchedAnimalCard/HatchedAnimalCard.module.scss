@@ -39,9 +39,14 @@
     filter: grayscale(1) invert(0.1);
 }
 
+.imgMutant {
+    scale: 1.8;
+}
+
 .imgCanine {
     filter: contrast(0.5);
 }
+
 .imgFeline {
     filter: contrast(0.5);
 }
