@@ -461,6 +461,10 @@
                     "title": "Xmas Stable",
                     "description": "This duck is locked in a stable! He is farming and playing wars at the same time and their production is boosted by 5%"
                 }
+            },
+            "mutant_gene": {
+                "gene_class": "Gene Class",
+                "gene": "Genes"
             }
         },
         "free": "FREE",

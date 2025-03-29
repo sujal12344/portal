@@ -138,6 +138,7 @@ const Animal: FC<IProps> = (props) => {
         rarity: 'rarity' in params ? params.rarity : undefined,
         rarityColor: 'rarity' in params ? getRarityColor(params?.rarity) : undefined,
         stakedBefore: onFarming || farmingParams?.stakedBefore,
+        isMutant: animalType === AnimalType.MUTANTS,
     };
 
     const claim = useMemo(() => {

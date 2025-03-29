@@ -75,3 +75,22 @@
 .pink {
     background-color: $color-pink;
 }
+
+.geneContainer {
+    display: flex;
+}
+
+.geneTitle {
+    display: flex;
+    flex-direction: column;
+    min-width: 80px;
+}
+
+.gene {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    margin-left: 2px;
+    margin-right: 2px;
+}

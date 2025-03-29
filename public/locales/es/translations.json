@@ -433,6 +433,10 @@
                     "title": "Establo de Navidad",
                     "description": "¡Este pato está encerrado en un establo! Está cultivando y jugando a las guerras al mismo tiempo y su producción aumenta un 5 %"
                 }
+            },
+            "mutant_gene": {
+                "gene_class": "Clase de gen",
+                "gene": "Gen"
             }
         },
         "free": "GRATIS",

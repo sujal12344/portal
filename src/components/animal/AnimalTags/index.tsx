@@ -18,9 +18,26 @@ interface IProps {
 const AnimalTags: FC<IProps> = ({ className, data, size = 'small', tagClassName }) => {
     const { t } = useTranslation();
 
+    let geneType = '';
+    let genes = '';
+    const genotype = data.name.split('-')[1];
+
+    for (let i = 0; i < genotype.length; i++) {
+        if (i % 2 === 0) {
+            geneType += genotype[i];
+        } else {
+            genes += genotype[i];
+        }
+    }
+    const mutantGenes = `${geneType}\n${genes}`;
     return (
         <div className={cn(st.tags, className)}>
             {getTags({ ...data, t }).map(({ isRender, content, id, mod, tooltipText, theme }) => {
+                let tText = tooltipText;
+                if (theme === 'genotype' && tooltipText) {
+                    tText = data.isMutant ? mutantGenes : tooltipText;
+                }
+
                 if (!isRender) {
                     return null;
                 }
@@ -32,7 +49,8 @@ const AnimalTags: FC<IProps> = ({ className, data, size = 'small', tagClassName 
                         className={cn(st.tag, mod, tagClassName)}
                         theme={theme}
                         size={size}
-                        tooltipText={tooltipText}
+                        tooltipText={tText}
+                        isMutant={data.isMutant}
                     >
                         {content}
                     </Tag>
