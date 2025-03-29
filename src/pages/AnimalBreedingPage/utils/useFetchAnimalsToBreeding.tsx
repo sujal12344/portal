@@ -22,19 +22,29 @@ const useFetchAnimalsToBreeding = (
     let animals: Promise<Array<IDuckDetailsV2 | ITurtleDetailsV2 | IAnimalDetailsV2>> | null = null;
     switch (animalType) {
         case AnimalType.DUCKS:
-            animals = ducksService.fetchFreeDucksBreeding(address);
+            animals = ducksService
+                .fetchFreeDucksBreeding(address)
+                .then((ducks) => ducks.filter((duck) => !duck.genotype.endsWith('O')));
             break;
         case AnimalType.TURTLES:
-            animals = turtlesService.fetchFreeTurtlesBreeding(address);
+            animals = turtlesService
+                .fetchFreeTurtlesBreeding(address)
+                .then((turtles) => turtles.filter((turtle) => !turtle.genotype.endsWith('O')));
             break;
         case AnimalType.CANINES:
-            animals = caninesService.fetchFreeAnimalsBreeding(address);
+            animals = caninesService
+                .fetchFreeAnimalsBreeding(address)
+                .then((canines) => canines.filter((canine) => !canine.genotype.endsWith('O')));
             break;
         case AnimalType.FELINES:
-            animals = felinesService.fetchFreeAnimalsBreeding(address);
+            animals = felinesService
+                .fetchFreeAnimalsBreeding(address)
+                .then((felines) => felines.filter((feline) => !feline.genotype.endsWith('O')));
             break;
         case AnimalType.EAGLES:
-            animals = eaglesService.fetchFreeAnimalsBreeding(address);
+            animals = eaglesService
+                .fetchFreeAnimalsBreeding(address)
+                .then((eagles) => eagles.filter((eagle) => !eagle.genotype.endsWith('O')));
             break;
         case AnimalType.MUTANTS:
             animals = Promise.all([
@@ -51,7 +61,9 @@ const useFetchAnimalsToBreeding = (
             );
             break;
         default:
-            animals = ducksService.fetchFreeDucksBreeding(address);
+            animals = ducksService
+                .fetchFreeDucksBreeding(address)
+                .then((ducks) => ducks.filter((duck) => !duck.genotype.endsWith('O')));
             break;
     }
 
