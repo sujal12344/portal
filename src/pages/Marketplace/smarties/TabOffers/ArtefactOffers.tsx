@@ -33,8 +33,8 @@ const ArtefactOffers = (): JSX.Element => {
     const { currentParam: dealType } = useFilters('dealType');
     const { price: eggPrice, error: eggError } = usePrice('EGG/USDT');
     const { price: wavesPrice, error: wavesError } = usePrice('WAVES/USDT');
-    const { isLoading: isOffersLoading, data: { items } = {}, data: { petes } = {} } = useMarketplaceOffers();
-    const allItems = useMemo(() => [...(items ?? []), ...(petes ?? [])], [items, petes]);
+    const { isLoading: isOffersLoading, data: { items } = {} } = useMarketplaceOffers();
+    const allItems = useMemo(() => [...(items ?? []), .../*petes ?? SHOULD BE FIXED*/ []], [items]);
     const { instantBuy } = useInstantBuy();
     const artefactsOnSale = useMemo(
         () => allItems?.map((item) => enrichAssetData(wavesPrice, eggPrice, item)),

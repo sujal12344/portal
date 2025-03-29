@@ -15,7 +15,6 @@ interface IMarketplace {
     ducks: any[];
     turtles: any[];
     items: any[];
-    petes: any[];
     mutants: any[];
     canines: any[];
     felines: any[];
@@ -40,7 +39,6 @@ const MarketplaceSchema = new Schema<IMarketplaceDocument>(
         felines: { type: Schema.Types.Array } as any,
         eagles: { type: Schema.Types.Array } as any,
         items: { type: Schema.Types.Array } as any,
-        petes: { type: Schema.Types.Array } as any,
         mutants: { type: Schema.Types.Array } as any,
         updatedAt: { type: Schema.Types.Date } as any,
     },
@@ -51,7 +49,6 @@ MarketplaceSchema.statics.set = async (data: {
     ducks: any[];
     turtles: any[];
     items: any[];
-    petes: any[];
     mutants: any[];
     canines: any[];
     felines: any[];
@@ -62,7 +59,6 @@ MarketplaceSchema.statics.set = async (data: {
         document.ducks = data.ducks;
         document.items = data.items;
         document.turtles = data.turtles;
-        document.petes = data.petes;
         document.mutants = data.mutants;
         document.canines = data.canines;
         document.felines = data.felines;
@@ -70,7 +66,7 @@ MarketplaceSchema.statics.set = async (data: {
         document.updatedAt = Date.now();
         await document.save();
     } else {
-        const { ducks, turtles, canines, felines, items, mutants, eagles, petes } = data;
+        const { ducks, turtles, canines, felines, items, mutants, eagles } = data;
         await MarketplaceModel.create({
             ducks,
             turtles,
@@ -79,7 +75,6 @@ MarketplaceSchema.statics.set = async (data: {
             mutants,
             eagles,
             items,
-            petes,
             updatedAt: Date.now(),
         } as any);
     }

@@ -233,7 +233,6 @@ export interface ICachedMarketplace {
     updatedAt: string;
     __v: number;
     items: ICachedMarketplaceItem[] | ICachedMarketplaceItemV2[];
-    petes: ICachedMarketplaceItem[];
 }
 export interface ICachedRentalMarketplaceV2 {
     ducks: ICachedMarketplaceDuckV2[];

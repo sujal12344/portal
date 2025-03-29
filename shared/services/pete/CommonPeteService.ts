@@ -53,7 +53,7 @@ abstract class CommonPeteService extends AbstractDataFetcher {
         ]);
         return [
             ...onSaleNfts.map((item) =>
-                this.formatPeteData({ assetDetails: item, owner: address, onSale: true, type: 'ART-PETE' }),
+                this.formatPeteData({ assetDetails: item, owner: address, onSale: true, type: 'PETE' }),
             ),
             ...onFarmNfts.map((item) =>
                 this.formatPeteData({
@@ -61,7 +61,7 @@ abstract class CommonPeteService extends AbstractDataFetcher {
                     owner: address,
                     isStaked: true,
                     onSale: false,
-                    type: 'ART-PETE',
+                    type: 'PETE',
                 }),
             ),
         ];
@@ -140,12 +140,12 @@ abstract class CommonPeteService extends AbstractDataFetcher {
                 auctionDetails = await this.auctionService.fetchLastAuctionDetails(nftId);
             }
             const originalName = assetDetails.name;
-            const manipulateAssetDetails = { ...assetDetails, name: 'ART-PETE' };
+            const manipulateAssetDetails = { ...assetDetails, name: 'PETE' };
             const peteDataFormated = this.formatPeteData({
                 assetDetails: manipulateAssetDetails,
                 owner: owner ?? (await this.helperService.getNftOwner(nftId)),
                 auctionDetails,
-                type: 'ART-PETE',
+                type: 'PETE',
                 onSale,
                 title: originalName,
             });
@@ -157,7 +157,7 @@ abstract class CommonPeteService extends AbstractDataFetcher {
                 assetDetails: assetDetails,
                 owner: onFarm.key.split('_')[0],
                 auctionDetails,
-                type: 'ART-PETE',
+                type: 'PETE',
                 isStaked: true,
                 title: assetDetails.name,
             });
@@ -167,7 +167,7 @@ abstract class CommonPeteService extends AbstractDataFetcher {
             assetDetails,
             owner: owner ?? (await this.helperService.getNftOwner(nftId)),
             auctionDetails,
-            type: 'ART-PETE',
+            type: 'PETE',
             onSale,
             isStaked: false,
         });

@@ -250,7 +250,7 @@ const itemsRepository = {
         return LockedNftsModel.aggregate([
             { $match: { dApp: AUCTION_DAPP_ADDRESS } },
             ...joinSingle({ from: 'nfts', on: '$assetId=nfts.assetId', to: 'nft' }),
-            { $match: { 'nft.type': { $in: ['ARTEFACT', 'MANTLE'] } } },
+            { $match: { 'nft.type': { $in: ['ARTEFACT', 'PETE', 'MANTLE'] } } },
             ...joinSingle({ from: 'nft-ownerships', on: '$assetId=nft-ownerships.assetId', to: 'ownership' }),
             { $match: { 'ownership.owner': { $ne: '' } } },
             ...joinSingle({ from: 'items-props', on: '$assetId=items-props.nftAssetId', to: 'props' }),

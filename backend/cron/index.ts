@@ -62,8 +62,9 @@ const updateMarketplaceJob = new CronJob('*/2 * * * *', async () => {
         const canines = await caninesService.fetchCaninesOnSale({ size: 200_000 });
         const felines = await felinesService.fetchFelinesOnSale({ size: 200_000 });
         const eagles = await eaglesService.fetchEaglesOnSale({ size: 200_000 });
-        const items = await artefactService.fetchArtefactsOnSale({ size: 200_000 });
-        const petesDetails = await peteService.fetchPeteDetailsForAddress(AUCTION_DAPP_ADDRESS).then((petes) =>
+        const rawItems = await artefactService.fetchArtefactsOnSale({ size: 200_000 });
+
+        /**const petesDetails = await peteService.fetchPeteDetailsForAddress(AUCTION_DAPP_ADDRESS).then((petes) =>
             petes.map((pete) => {
                 const originalName = pete.name;
                 const manipulateAssetDetails = { ...pete, name: 'ART-PETE' };
@@ -75,23 +76,33 @@ const updateMarketplaceJob = new CronJob('*/2 * * * *', async () => {
                     title: originalName,
                 });
             }),
-        );
+        );**/
 
         const allNfts = [
-            ...items,
+            ...rawItems,
             ...ducks,
             ...turtles,
             ...canines,
             ...felines,
             ...eagles,
-            ...petesDetails,
+            //...petesDetails,
             ...mutants,
         ];
+        const items = rawItems.map((nft) => {
+            let name = nft.name;
+            if (peteService.isPete(nft.issuer)) {
+                name = 'PETE';
+            }
+            return {
+                ...nft,
+                name,
+            };
+        });
         log(`\x1b[32m$${`(UMJ) Marketplace update, got ${allNfts.length} auctions`}\x1b[0m`);
 
-        const petes = petesDetails.filter((item) => item.issuer === PETE_DAPP_ADDRESS);
+        //const petes = petesDetails.filter((item) => item.issuer === PETE_DAPP_ADDRESS);
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        return MarketplaceModel.set({ ducks, items, turtles, petes, canines, felines, eagles, mutants } as any);
+        return MarketplaceModel.set({ ducks, items, turtles, canines, felines, eagles, mutants } as any);
     } catch (e) {
         log(`\x1b[31m$${'(UMJ) [ERROR] updateMarketplaceJob'}\x1b[0m`);
         console.error(e);

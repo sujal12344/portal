@@ -3342,11 +3342,15 @@
             },
             "art_felcpn": {
                 "title": "Feline Hatch Coupon",
-                "description": ""
+                "description": "Cheaper feline hatching"
             },
             "art_cancpn": {
                 "title": "Canine Hatch Coupon",
-                "description": ""
+                "description": "Cheaper canine hatching"
+            },
+            "pete": {
+                "title": "Pete nft",
+                "description": "Third party NFT"
             },
             "duck_mantle_0": {
                 "title": "Exported Mantle",

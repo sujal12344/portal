@@ -11,7 +11,6 @@ import ExternalLink from '$/components/common/ExternalLink';
 import { ROUTES } from '$/constants';
 import { useMarketplaceOffers } from '$/hooks/marketplace';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import peteService from '$/services/api/pete';
 
 import AdvancedFilters from '../../components/AdvancedFilters';
 import { useFilters } from '../../hooks';
@@ -41,8 +40,6 @@ import {
     TURTLE_GENES_ITEMS,
     EAGLE_GENES_ITEMS,
 } from './config';
-import { ICachedMarketplaceItem } from '$shared/types';
-import { ICachedMarketplaceItemV2 } from '$shared/types/marketplaces';
 
 interface IProps {
     className?: string;
@@ -71,24 +68,15 @@ const Sidebar: FC<IProps> = ({ className }) => {
         }
     };
 
-    function isCachedMarketplaceItem(
-        item: ICachedMarketplaceItem | ICachedMarketplaceItemV2,
-    ): item is ICachedMarketplaceItem {
-        return peteService.isPete(item.issuer);
-    }
+    const { data: { items } = {} } = useMarketplaceOffers();
 
-    const { data: { items } = {}, data: { petes } = {} } = useMarketplaceOffers();
-
-    const allItems = useMemo(() => [...(items ?? []), ...(petes ?? [])], [items, petes]);
+    const allItems = useMemo(() => [...(items ?? [])], [items]);
     const artefactTypes = useMemo(() => {
         const uniqueItemsMap = new Map((allItems ?? []).map((item) => [item.name, item]));
         const uniqueItems = [...uniqueItemsMap.values()];
-
         return uniqueItems.map((item) => ({
-            name: isCachedMarketplaceItem(item) ? item.type : item.name,
-            title: isCachedMarketplaceItem(item)
-                ? t(item.type)
-                : t(`artefacts.types.${item.name.replace('-', '_').toLocaleLowerCase()}.title`),
+            name: item.name,
+            title: t(`artefacts.types.${item.name.replace('-', '_').toLocaleLowerCase()}.title`),
         }));
     }, [allItems, t]);
     const isItems = [EItemTypes.ITEMS, EItemTypes.STORE].includes(currentParam);
