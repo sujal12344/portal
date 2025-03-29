@@ -20,7 +20,7 @@ RUN export VITE_NODE_ENV="DEVELOPMENT"
 RUN yarn build:staging
 
 
-FROM node:20-slim AS build-stage:20
+FROM node:20-slim AS build-stage-20
 RUN apt-get update \
   && apt-get install -y wget gnupg \
   && wget -q -O - https://dl-ssl.google.com/linux/linux_signing_key.pub | apt-key add - \
