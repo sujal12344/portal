@@ -1,5 +1,5 @@
 
-FROM node:18.20 AS build-stage-vite
+FROM node:20-slim AS build-stage-vite-20
 
 WORKDIR /app
 COPY ./locar-1.0.0.tgz /app/
@@ -22,7 +22,7 @@ RUN export NODE_OPTIONS="--max-old-space-size=12000"
 RUN yarn build
 
 
-FROM node:18.20-slim
+FROM node:20-slim AS build-stage:20
 RUN apt-get update \
     && apt-get install -y wget gnupg \
     && wget -q -O - https://dl-ssl.google.com/linux/linux_signing_key.pub | apt-key add - \
@@ -35,7 +35,7 @@ RUN apt-get update \
 ENV NODE_OPTIONS="--max-old-space-size=4000"
 RUN npm install pm2 -g && pm2 install pm2-logrotate
 COPY yarn.lock /app/
-COPY --from=build-stage-vite /app/build/ /app/build
+COPY --from=build-stage-vite-20 /app/build/ /app/build
 COPY ./src /app/src
 COPY ./backend /app/backend
 COPY ./shared /app/shared
