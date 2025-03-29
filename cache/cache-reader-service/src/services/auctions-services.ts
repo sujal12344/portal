@@ -45,3 +45,9 @@ export const getAuctions = async (
         },
     };
 };
+
+export const getUserOpenBids = async (address: string): Promise<Internal.BidEntity[]> => {
+    const userBids = await auctionsRepository.getUserOpenBids(address);
+
+    return userBids;
+};

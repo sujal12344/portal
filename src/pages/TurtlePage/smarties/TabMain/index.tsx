@@ -36,8 +36,8 @@ const TabMain: FC = () => {
             <Header />
 
             {onFarming && <OnFarming />}
-
-            {onSale && <OnSale />}
+            {/* this change is just a workaround to fix the tsc, this page should be erased in the TLK-673 */}
+            {onSale && <OnSale owner={data.owner} setTs={() => {}} />}
 
             <div className={st.buttonsContainer}>
                 <Title as="h2" size="h3" className={st.title}>

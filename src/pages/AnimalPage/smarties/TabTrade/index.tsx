@@ -19,6 +19,7 @@ import { useOwnedByCurrentAddress } from '../../hooks';
 import st from './TabTrade.module.scss';
 import { TABS } from './config';
 import ETabs from './types';
+import { animalPageRefetchAtom } from '../../config';
 
 type TabTradeProps = {
     animal: AnimalType;
@@ -66,7 +67,9 @@ const TabTrade: FC<TabTradeProps> = ({ animal }: TabTradeProps) => {
                 </BulletListItem>
             </ul>
 
-            <LockedIfBusy animalType={animal}>{currentTab === ETabs.MARKETPLACE && <Marketplace />}</LockedIfBusy>
+            <LockedIfBusy animalType={animal}>
+                {currentTab === ETabs.MARKETPLACE && <Marketplace refetchAtom={animalPageRefetchAtom} />}
+            </LockedIfBusy>
         </>
     );
 };

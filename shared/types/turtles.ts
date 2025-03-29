@@ -1,5 +1,6 @@
 import { AnimalConnection } from './animals';
 import { NftLocks } from './assets';
+import { AuctionData } from './auctions';
 
 export interface HatchingTurtlesParams {
     txId: txId;
@@ -119,6 +120,7 @@ export interface ITurtleDetailsV2 {
     offspring: string | null;
     parents: string[];
     issueNumber: number;
+    auction?: AuctionData;
     achievements: string[];
     grownFrom: string | null;
     genotype: string;

@@ -3,20 +3,23 @@ import { useTranslation } from 'react-i18next';
 
 import { CardsContainer } from '$/components/Cards';
 import CollapsablePagination from '$/components/common/CollapsablePagination';
-import Spinner from '$/components/common/Spinner';
 import Title from '$/components/common/Title';
-import { useMyBids } from '$/hooks/marketplace';
 import usePagination from '$/hooks/url-params/usePagination';
 
 import st from './MyBidsPage.module.scss';
-import BidItem from './smarties/BidItem';
 import paginationAtom from './state/pagination';
-
-const INITIAL_BIDS = [];
+import useAuctions from '$/hooks/marketplace/useAuctions';
+import useUserBids from '$/hooks/auctions/useUserBids';
+import useAuth from '$/hooks/useAuth';
+import Spinner from '$/components/common/Spinner';
+import BidItem from './smarties/BidItem';
 
 const TabBids: FC = () => {
+    const { userAddress } = useAuth();
     const { t } = useTranslation();
-    const { isFetching: isBidsLoading, data: bids = INITIAL_BIDS } = useMyBids();
+    const { data: userBIds = [] } = useUserBids(userAddress);
+    const bidsAuctionIds = userBIds?.map((bid) => bid.auctionId);
+    const { data: auctionsWithUserBids = [], isLoading: isBidsLoading } = useAuctions(bidsAuctionIds, false);
 
     const {
         itemsOnPage: bidsOnPage,
@@ -25,13 +28,13 @@ const TabBids: FC = () => {
         prevPage,
         nextPage,
         goTo,
-    } = usePagination(bids, paginationAtom, { itemsPerPage: 16 });
+    } = usePagination(auctionsWithUserBids, paginationAtom, { itemsPerPage: 16 });
 
     if (isBidsLoading) {
         return <Spinner className={st.spinner} />;
     }
 
-    if (!bids.length) {
+    if (!auctionsWithUserBids.length) {
         return (
             <div>
                 <Title className={st.emptyText}>{t('my_bids.empty_issue')}</Title>

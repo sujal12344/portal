@@ -31,15 +31,16 @@ auctionsRouter.get('/auctions/nfts/:assetId', async (req, res) => {
 
 auctionsRouter.get('/auctions', async (req, res) => {
     return apiListResolver(() => {
-        const { status, auctionId, assetId, sort, size, page } = getQueryParams(req.query, {
-            auctionId: { type: 'string[]' },
+        const { status, auctionIds, assetId, sort, size, page } = getQueryParams(req.query, {
+            auctionIds: { type: 'string[]' },
             assetId: { type: 'string[]' },
             status: { type: 'string[]' },
             sort: { type: isSort },
             size: { type: 'number' },
             page: { type: 'number' },
         });
-        return getAuctions({ auctionIds: auctionId, assetIds: assetId, statuses: status }, { size, page }, sort);
+
+        return getAuctions({ auctionIds: auctionIds, assetIds: assetId, statuses: status }, { size, page }, sort);
     }, res);
 });
 

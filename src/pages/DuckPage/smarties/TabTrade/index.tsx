@@ -19,6 +19,7 @@ import Marketplace from '../Marketplace';
 import st from './TabTrade.module.scss';
 import { TABS } from './config';
 import ETabs from './types';
+import { duckPageRefetchAtom } from '../../config';
 
 const TabTrade: FC<{ owner: string }> = ({ owner }) => {
     const { nftId } = useParams<{ nftId: string }>();
@@ -73,7 +74,9 @@ const TabTrade: FC<{ owner: string }> = ({ owner }) => {
                 </BulletListItem>
             </ul>
 
-            <LockedIfBusy>{currentTab === ETabs.MARKETPLACE && <Marketplace />}</LockedIfBusy>
+            <LockedIfBusy>
+                {currentTab === ETabs.MARKETPLACE && <Marketplace refetchAtom={duckPageRefetchAtom} />}
+            </LockedIfBusy>
         </>
     );
 };

@@ -37,6 +37,13 @@ export interface AuctionEntity {
     type: string;
 }
 
+export interface BidV2 {
+    bidId: string;
+    auctionId: string;
+    amount: integer;
+    author: addressId;
+    status?: BidStatusType;
+}
 export interface WithBids {
     highestBid: number;
     bids: Record<bidId, { bidId: bidId; amount: integer; author: addressId; status: BidStatusType }>;

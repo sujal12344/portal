@@ -1,6 +1,5 @@
 import { FC, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useQueryClient } from 'react-query';
 import { generatePath, useLocation } from 'react-router';
 import { useNavigate, useParams } from 'react-router-dom';
 
@@ -9,16 +8,15 @@ import Input from '$/components/common/Input';
 import { ROUTES } from '$/constants';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import { EAnimalTabs } from '$/types/animal';
-import { EDuckTabs } from '$/types/duck';
 
 import useInitAuction from './hooks';
 import st from './Marketplace.module.scss';
 import { singularize } from '$shared/utils';
 import { AnimalType } from '$shared/types/animals';
+import { RecoilState, useSetRecoilState } from 'recoil';
 
-const Marketplace: FC = () => {
+const Marketplace: FC<{ refetchAtom: RecoilState<number | undefined> }> = ({ refetchAtom }) => {
     const navigate = useNavigate();
-    const queryClient = useQueryClient();
     const { nftId = '' } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
     const { pathname } = useLocation();
@@ -27,13 +25,13 @@ const Marketplace: FC = () => {
 
     const [initialPriceInvalid, setInitialPriceInvalid] = useState(false);
     const [buyoutPriceInvalid, setBuyoutPriceInvalid] = useState(false);
+    const setTs = useSetRecoilState(refetchAtom);
     const [disabled, setDisabled] = useState(false);
     const [{ initialPrice, buyoutPrice, optionalComment }, setValues] = useState({
         initialPrice: '',
         buyoutPrice: '',
         optionalComment: '',
     });
-
     const handleInitAuction = useInitAuction({
         initialPrice: Number(initialPrice),
         instantPrice: Number(buyoutPrice),
@@ -42,13 +40,9 @@ const Marketplace: FC = () => {
         disabled,
         animalType: singularize(animalType).toUpperCase() as AnimalType,
         onTradeSendStart: () => setDisabled(true),
-        onTradeSendSuccess: async () => {
-            await queryClient.invalidateQueries([`${animalType}-details`, nftId]);
-            navigate(
-                animalType === 'duck'
-                    ? generatePath(ROUTES.DUCK, { nftId, tab: EDuckTabs.MAIN })
-                    : generatePath(ROUTES[animalType.toUpperCase()], { nftId, tab: EAnimalTabs.MAIN }),
-            );
+        onTradeSendSuccess: () => {
+            setTs(new Date().getTime());
+            navigate(generatePath(ROUTES[animalType.toUpperCase()], { nftId, tab: EAnimalTabs.MAIN }));
         },
         onTradeSendEnd: () => setDisabled(false),
         setInitialPriceInvalidState: setInitialPriceInvalid,

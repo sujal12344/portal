@@ -1,7 +1,7 @@
 import { IFarmingParamsV3 } from '$shared/types/farms';
 import type { ArtefactType } from './artefacts';
 import type { IAsset, Nft, NftLocks } from './assets';
-import type { AuctionDetails, WithBids } from './auctions';
+import type { AuctionData, AuctionDetails, WithBids } from './auctions';
 import { DuckConnectionType } from './connections';
 import type { RopeStatusEnum } from './hunt';
 import type { DuckAchievements } from './scan';
@@ -129,6 +129,7 @@ export interface IDuckDetailsV2 {
     issueNumber: number;
     achievements: string[];
     grownFrom: string | null;
+    auction?: AuctionData;
     genotype: string;
     issueHeight: number;
     createdAt: string;

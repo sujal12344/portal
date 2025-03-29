@@ -116,7 +116,8 @@ const TurtlePage: FC<Props> = ({ withoutHeader }) => {
                         {isFarmingTab && <TabFarming />}
                         {isTradeTab && <TabTrade />}
                         {isRebirthTab && <TabRebirth />}
-                        {isMakeABidTab && <TabMakeABid />}
+                        {/* this change is just a workaround to fix the tsc, this page should be erased in the TLK-673 */}
+                        {isMakeABidTab && <TabMakeABid animal={AnimalType.TURTLES} setTs={() => {}} />}
                         {!isMainTab &&
                             !isSendTab &&
                             !isFarmingTab &&

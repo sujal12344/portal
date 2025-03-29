@@ -3,7 +3,7 @@ import { toast } from 'react-toastify';
 
 import { AnimalType } from '$shared/types/animals';
 
-import { marketplaceOffersQueryKey, myBidsQueryKey } from '$/hooks/marketplace';
+import { marketplaceOffersQueryKey } from '$/hooks/marketplace';
 import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
@@ -22,9 +22,9 @@ type InstantBuyParams = {
 const useInstantBuy = (): { instantBuy: (params: InstantBuyParams) => void } => {
     const { t } = useTranslation();
 
-    const { authType, userAddress, needAuth } = useAuth();
+    const { authType, needAuth } = useAuth();
 
-    const invalidateQueryCache = useInvalidateQueryCache(myBidsQueryKey(userAddress), marketplaceOffersQueryKey);
+    const invalidateQueryCache = useInvalidateQueryCache(marketplaceOffersQueryKey);
 
     const instantBuy = useEffectiveCallback(
         async ({ auctionId, assetId, instantPrice, eggSell, animalType }: InstantBuyParams) => {

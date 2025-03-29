@@ -1,6 +1,6 @@
 import { AnimalConnection } from './animals';
 import { AssetDetails, NftLocks } from './assets';
-import { AuctionDetails } from './auctions';
+import { AuctionData, AuctionDetails } from './auctions';
 import { IFarmParamsMutant } from './farms';
 import { MutantAchievements } from './scan';
 
@@ -72,6 +72,7 @@ export interface IMutantDetailsV2 {
     rarity: number;
     canBreed: boolean;
     parents: string[];
+    auction?: AuctionData;
     issueNumber: number;
     achievements: string[];
     genotype: string;

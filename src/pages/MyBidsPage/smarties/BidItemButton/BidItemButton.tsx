@@ -1,26 +1,24 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-
-import type { AuctionDetails, WithBids } from '$shared/types';
-
 import CardFooter from '$/components/Cards/CardFooter';
-import { myBidsQueryKey } from '$/hooks/marketplace';
 import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
 import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
 import { showErrorMessage, showSuccessMessage } from '$/services/utils';
+import { AuctionData } from '$shared/types/auctions';
+import { useUserBidsQueryKey } from '$/hooks/auctions/useUserBids';
 
 interface Props {
-    auction: AuctionDetails & WithBids;
+    auction: AuctionData & { type: string };
 }
 
 const BidItemButton = ({ auction }: Props): JSX.Element => {
     const { bids, auctionId } = auction;
     const { t } = useTranslation();
     const { authType, userAddress } = useAuth();
-    const invalidateQueryCache = useInvalidateQueryCache(myBidsQueryKey(userAddress));
+    const invalidateQueryCache = useInvalidateQueryCache(useUserBidsQueryKey(userAddress));
     const [disabled, setDisabled] = useState(false);
 
     const myBids = useMemo(

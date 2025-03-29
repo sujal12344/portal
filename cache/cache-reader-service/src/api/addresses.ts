@@ -12,6 +12,7 @@ import { getUsersTurtles } from '../services/turtles-services';
 import getQueryParams from '../utils/getQueryParams';
 import { getUsersEagles } from '../services/eagles-services';
 import { getUsersHasAnimalType } from '../services/nfts-services';
+import { getUserOpenBids } from '../services/auctions-services';
 import itemsRepository from '../repository/items-repository';
 
 const addressesRouter = express.Router();
@@ -122,6 +123,16 @@ addressesRouter.get('/addresses/:address/items', async (req, res) => {
         const items = await getUserItems(address, { onlyAvailable }, sort, { page, size });
 
         return items;
+    }, res);
+});
+
+addressesRouter.get('/addresses/:address/bids', async (req, res) => {
+    const { address } = req.params;
+
+    return apiEntityResolver(async () => {
+        const userBids = await getUserOpenBids(address);
+
+        return { entity: userBids };
     }, res);
 });
 

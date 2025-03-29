@@ -14,7 +14,7 @@ import LockedIfBusy from '$/pages/DuckPage/components/LockedIfBusy';
 import Marketplace from '$/pages/DuckPage/smarties/Marketplace';
 import { EDuckTabs } from '$/types/duck';
 import { ETurtleTabs } from '$/types/turtle';
-
+import { animalPageRefetchAtom } from '$/pages/AnimalPage/config';
 import { useOwnedByCurrentAddress } from '../../hooks';
 import st from './TabTrade.module.scss';
 import { TABS } from './config';
@@ -72,8 +72,10 @@ const TabTrade: FC = () => {
                     />
                 </BulletListItem>
             </ul>
-
-            <LockedIfBusy>{currentTab === ETabs.MARKETPLACE && <Marketplace />}</LockedIfBusy>
+            {/* this change is just a workaround to fix the tsc, this page should be erased in the TLK-673 */}
+            <LockedIfBusy>
+                {currentTab === ETabs.MARKETPLACE && <Marketplace refetchAtom={animalPageRefetchAtom} />}
+            </LockedIfBusy>
         </>
     );
 };

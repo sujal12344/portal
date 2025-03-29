@@ -8,7 +8,7 @@ import { WithRentalParams } from '$shared/types/hunt';
 import ducksService from '$/services/api/ducks';
 import { isAssetId } from '$/utils/assets';
 
-const duckDetailsQueryKey = (nftId: duckId, refetchQuery?: string): string[] => [
+export const duckDetailsQueryKey = (nftId: duckId, refetchQuery?: string): string[] => [
     'duck-details-v2',
     nftId,
     refetchQuery || '',

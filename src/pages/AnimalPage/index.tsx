@@ -29,7 +29,7 @@ import TabRebirth from './smarties/TabRebirth';
 import CosmeticItems from './smarties/CosmeticItems';
 import useAnimalParamsV2, { IUseAnimalParams } from '$/hooks/animals/useAnimalParamsV2';
 import { getTextColorForBackground } from '$/components/Cards/EmptyStakingItem/utils';
-import { useRecoilValue } from 'recoil';
+import { useRecoilState } from 'recoil';
 import { ROUTES } from '$/constants';
 
 interface Props {
@@ -40,7 +40,7 @@ interface Props {
 
 const AnimalPage: FC<Props> = ({ withoutHeader, animal }) => {
     const { nftId } = useRouteParams(); // Assuming you still want to get nftId
-    const ts = useRecoilValue(animalPageRefetchAtom);
+    const [ts, setTs] = useRecoilState(animalPageRefetchAtom);
     const { isLoading, data, data: { achievements } = {} } = useAnimalDetailsV2(nftId, animal, ts);
     const { data: parameters, refetch } = useAnimalParamsV2(data as IUseAnimalParams, animal, {
         cacheTs: ts,
@@ -114,7 +114,7 @@ const AnimalPage: FC<Props> = ({ withoutHeader, animal }) => {
                 <div className={st.content}>
                     {isMainTab && <TabMain animal={animal} refetchParameters={refetch} />}
                     {isSendTab && <TabSend animal={animal} />}
-                    {isMakeABidTab && <TabMakeABid animal={animal} />}
+                    {isMakeABidTab && <TabMakeABid animal={animal} setTs={setTs} />}
                     {isFarmingTab && <TabFarming animal={animal} data={data as IAnimalDetailsV2} />}
                     {isTradeTab && <TabTrade animal={animal} />}
                     {isRebirthTab && <TabRebirth animal={animal} />}

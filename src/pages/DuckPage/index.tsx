@@ -31,7 +31,7 @@ import TabSend from './smarties/TabSend';
 import TabTrade from './smarties/TabTrade';
 import TabVeggFarming from './smarties/TabVeggFarming';
 import TabWars from './smarties/TabWars';
-import { useRecoilValue } from 'recoil';
+import { useRecoilState } from 'recoil';
 import useAnimalParamsV2, { IUseAnimalParams } from '$/hooks/animals/useAnimalParamsV2';
 
 interface Props {
@@ -40,7 +40,7 @@ interface Props {
 
 const DuckPage: FC<Props> = ({ withoutHeader }) => {
     const { nftId } = useRouteParams();
-    const ts = useRecoilValue(duckPageRefetchAtom);
+    const [ts, setTs] = useRecoilState(duckPageRefetchAtom);
     const { isLoading, data } = useDuckDetailsV2(nftId, ts);
     const { data: parameters } = useAnimalParamsV2(data as IUseAnimalParams, AnimalType.DUCKS, {
         cacheTs: ts,
@@ -134,7 +134,7 @@ const DuckPage: FC<Props> = ({ withoutHeader }) => {
                         {!!availableVeggFarming && isVeggFarmingTab && <TabVeggFarming data={data} />}
                         {isTradeTab && <TabTrade owner={data.owner} />}
                         {isRebirthTab && <TabRebirth data={data} />}
-                        {isMakeABidTab && <TabMakeABid />}
+                        {isMakeABidTab && <TabMakeABid animal={AnimalType.DUCKS} setTs={setTs} />}
                         {isRentTab && <TabDuckRent owner={data.owner} />}
                         {!isMainTab &&
                             !isHuntTab &&

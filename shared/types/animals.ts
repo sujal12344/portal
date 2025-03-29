@@ -1,5 +1,6 @@
 import { getAddress } from '$shared/domain/constants';
 import { Nft, NftLocks } from './assets';
+import { AuctionData } from './auctions';
 import { IDuckDetailsLocked } from './ducks';
 import { IMutantDetailsLocked } from './mutants';
 import { ITurtleDetailsLocked } from './turtles';
@@ -173,6 +174,7 @@ export interface IAnimalDetailsV2 {
     canBreed: boolean;
     offspring: string | null;
     parents: string[];
+    auction?: AuctionData;
     issueNumber: number;
     achievements: string[];
     grownFrom: string | null;

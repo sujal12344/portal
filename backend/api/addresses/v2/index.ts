@@ -9,6 +9,7 @@ import addressTurtlesRouter from './turtles';
 import addressArtefactsRouter from './artefacts';
 import addressEaglesRouter from './eagles';
 import addressAnimalsRouter from './animals';
+import addressAuctionsRouter from './auctions';
 
 const addressesV2Router = express.Router();
 
@@ -21,5 +22,6 @@ addressesV2Router.use(addressFelinesRouter);
 addressesV2Router.use(addressEaglesRouter);
 addressesV2Router.use(addressArtefactsRouter);
 addressesV2Router.use(addressAnimalsRouter);
+addressesV2Router.use(addressAuctionsRouter);
 
 export default addressesV2Router;

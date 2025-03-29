@@ -7,14 +7,8 @@ import { AnimalType } from '$shared/types/animals';
 import Button from '$/components/common/Button';
 import Title from '$/components/common/Title';
 import ROUTES from '$/constants/routes';
-import { useAnimalDetailsV2 } from '$/hooks/animals';
-import useFetchAnimalOnRental from '$/hooks/animals/useFetchAnimalOnRental';
-import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
-import { useTurtleDetailsV2 } from '$/hooks/turtle';
+import useFetchAuctionData from '$/hooks/animals/useFetchAnimalOnRental';
 import useAuth from '$/hooks/useAuth';
-import { EAnimalTabs } from '$/types/animal';
-import { EDuckTabs } from '$/types/duck';
-import { ETurtleTabs } from '$/types/turtle';
 import getUrl from '$/utils/getUrl';
 
 import ContentBlock from '../../components/ContentBlock';
@@ -24,54 +18,21 @@ import Bids from '../Bids';
 import st from './OnSale.module.scss';
 import { getStatistics } from './config';
 import { useOnSaleHandlers } from './hooks';
+import { SetterOrUpdater } from 'recoil';
+import { EAnimalTabs } from '$/types/animal';
 
-const OnSale: FC = () => {
+const OnSale: FC<{ owner: string; setTs: SetterOrUpdater<number | undefined> }> = ({ owner, setTs }) => {
     const { nftId } = useParams<{ nftId: string }>();
     const { userAddress } = useAuth();
     const { t } = useTranslation();
 
     const { pathname } = useLocation();
     const animalType = pathname.split('/')[1].toUpperCase() as AnimalType;
-
-    const { data: duckData } = useDuckDetailsV2(animalType === AnimalType.DUCKS ? (nftId ?? '') : '');
-    const { data: turtleData } = useTurtleDetailsV2(animalType === AnimalType.TURTLES ? (nftId ?? '') : '');
-    const { data: animalData } = useAnimalDetailsV2(
-        animalType === AnimalType.CANINES || animalType === AnimalType.FELINES ? (nftId ?? '') : '',
-        animalType,
-    );
-    const onSale = duckData?.onSale || turtleData?.onSale || animalData?.onSale;
-    const { data: rentalData } = useFetchAnimalOnRental(onSale && nftId ? nftId : '');
-
-    let data;
-    let description;
-    let tab;
-
-    switch (animalType) {
-        case AnimalType.DUCKS:
-            data = duckData;
-            description = '';
-            tab = EDuckTabs.MAKE_A_BID;
-            break;
-        case AnimalType.TURTLES:
-            data = turtleData;
-            description = '';
-            tab = ETurtleTabs.MAKE_A_BID;
-            break;
-        case AnimalType.CANINES:
-        case AnimalType.FELINES:
-            data = animalData;
-            description = '';
-            tab = EAnimalTabs.MAKE_A_BID;
-            break;
-    }
+    const { data: auctionData } = useFetchAuctionData(nftId as string);
     const { isBids, bidsCount, highestBidValue } = useBids();
-    const { handleRemove, handleAcceptHighestBid, handleInstantBuy } = useOnSaleHandlers();
-    const owner = duckData?.owner || turtleData?.owner || animalData?.owner;
+    const { handleRemove, handleAcceptHighestBid, handleInstantBuy } = useOnSaleHandlers(setTs);
     const isOwnedByCurrentAddress = userAddress === owner;
-
-    if (!data) {
-        return null;
-    }
+    const description = auctionData?.auctionDescription;
 
     return (
         <div className={st.content}>
@@ -81,7 +42,7 @@ const OnSale: FC = () => {
 
             <ContentBlock>
                 <Statistics
-                    items={getStatistics({ isOwnedByCurrentAddress, bidsCount, highestBidValue, data: rentalData, t })}
+                    items={getStatistics({ isOwnedByCurrentAddress, bidsCount, highestBidValue, data: auctionData, t })}
                 />
 
                 {description && <p className={st.description}>{description}</p>}
@@ -115,11 +76,7 @@ const OnSale: FC = () => {
                         fluid
                         className={st.btn}
                         size="big"
-                        href={
-                            animalType === AnimalType.DUCKS
-                                ? getUrl(ROUTES.DUCK, { nftId, tab })
-                                : getUrl(ROUTES[animalType.toUpperCase()], { nftId, tab })
-                        }
+                        href={getUrl(ROUTES[animalType], { nftId, tab: EAnimalTabs.MAKE_A_BID })}
                     >
                         {t('duckpage.main_tab.on_sale.make_a_bid_btn')}
                     </Button>

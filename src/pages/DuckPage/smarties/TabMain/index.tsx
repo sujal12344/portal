@@ -10,7 +10,7 @@ import { useRouteParams } from '$/hooks/react-router';
 
 import Header from '../../components/Header';
 import Statistics from '../../components/Statistics';
-import { DuckTabsProps } from '../../config';
+import { duckPageRefetchAtom, DuckTabsProps } from '../../config';
 import { useOwnedByCurrentAddress } from '../../hooks';
 import BidsHistory from '../BidsHistory';
 import InDuckHunt from '../InDuckHunt';
@@ -22,6 +22,7 @@ import OnSale from '../OnSale';
 // import useMarketPrice from '../OnSale/hooks/useMarketPrice';
 import st from './TabMain.module.scss';
 import { getActions, getStatistics } from './config';
+import { useSetRecoilState } from 'recoil';
 
 const TabMain: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
     const { nftId } = useRouteParams();
@@ -29,7 +30,7 @@ const TabMain: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
 
     const { rental, onFarming, onSale, onFarmingVegg, inWars, farmingParams, inHunt, owner } = data;
     const parameters = useDuckParams(data);
-
+    const setTs = useSetRecoilState(duckPageRefetchAtom);
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress(owner);
 
     // TODO: clean this up properly, for now just define as 0
@@ -49,7 +50,7 @@ const TabMain: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
 
             {onFarmingVegg && <OnFarmingVegg owner={owner} />}
 
-            {onSale && <OnSale />}
+            {onSale && <OnSale owner={data.owner} setTs={setTs} />}
 
             {inWars && <InWars />}
 

@@ -1,15 +1,11 @@
 import { useMemo } from 'react';
-import { useLocation, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 
 import { WAVES_DECIMALS } from '$shared/constants';
 import { IAuctionBidForAsset } from '$shared/types';
-import { AnimalType } from '$shared/types/animals';
 
-import { useAnimalDetailsV2 } from '$/hooks/animals';
 import useFetchAnimalOnRental from '$/hooks/animals/useFetchAnimalOnRental';
 import useBidsForAsset from '$/hooks/auctions/useBidsForAsset';
-import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
-import { useTurtleDetailsV2 } from '$/hooks/turtle';
 import { getSellAssetName } from '$/utils/ducks';
 
 type TBid = {
@@ -43,17 +39,7 @@ type TUseBids = {
 
 const useBids = (): TUseBids => {
     const { nftId = '' } = useParams<{ nftId: string }>();
-    const { pathname } = useLocation();
-    const animalName = pathname.split('/')[1].toUpperCase() as AnimalType;
-
-    const { data: duckData } = useDuckDetailsV2(animalName === AnimalType.DUCKS ? nftId : '');
-    const { data: turtleData } = useTurtleDetailsV2(animalName === AnimalType.TURTLES ? nftId : '');
-    const { data: animalData } = useAnimalDetailsV2(
-        animalName === AnimalType.CANINES || animalName === AnimalType.FELINES ? nftId : '',
-        animalName,
-    );
-    const onSale = duckData?.onSale || turtleData?.onSale || animalData?.onSale;
-    const { data: rentalData } = useFetchAnimalOnRental(onSale ? nftId : '');
+    const { data: rentalData } = useFetchAnimalOnRental(nftId);
     const { data: newBids = [] } = useBidsForAsset(nftId);
     const auctionId = rentalData?.auctionId;
     const eggSell = rentalData?.eggSell;

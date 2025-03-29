@@ -19,6 +19,8 @@ import OnFarming from '../OnFarming';
 import st from './TabMain.module.scss';
 import { getActions, getStatistics } from './config';
 import { QueryObserverResult } from 'react-query';
+import { useRecoilState } from 'recoil';
+import { animalPageRefetchAtom } from '../../config';
 
 interface PropsTabMain {
     animal: AnimalType;
@@ -28,7 +30,8 @@ interface PropsTabMain {
 const TabMain: FC<PropsTabMain> = ({ animal, refetchParameters }) => {
     const { nftId } = useRouteParams();
     const { t, i18n } = useTranslation();
-    const { data, data: { onFarming, onSale } = {}, refetch } = useAnimalDetailsV2(nftId, animal);
+    const [ts, setTs] = useRecoilState(animalPageRefetchAtom);
+    const { data, data: { onFarming, onSale } = {}, refetch } = useAnimalDetailsV2(nftId, animal, ts);
     const parameters = useAnimalParams(data, animal);
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress(animal);
 
@@ -50,7 +53,7 @@ const TabMain: FC<PropsTabMain> = ({ animal, refetchParameters }) => {
 
             {onFarming && <OnFarming animal={animal} toClaim={data.farmingParams?.toClaim} refetch={refetch} />}
 
-            {onSale && <OnSale />}
+            {onSale && <OnSale owner={data.owner} setTs={setTs} />}
 
             <div className={st.buttonsContainer}>
                 <Title as="h2" size="h3" className={st.title}>

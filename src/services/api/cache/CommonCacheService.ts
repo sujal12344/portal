@@ -1,16 +1,15 @@
 import { AuctionEntity } from '$shared/types/auctions';
+import { urlString } from '$shared/utils';
 
 import helperService from '../helper';
 
 class FrontendCacheService {
     protected helperService = helperService;
 
-    fetchAuctions = async (auctionIds: string[]): Promise<AuctionEntity[]> => {
+    fetchAuctions = async (auctionIds: string[], withNfts = false): Promise<AuctionEntity[]> => {
         try {
-            const params = { params: auctionIds, size: 200_000 };
             const data = await this.helperService.http.get<AuctionEntity[]>(
-                `${this.helperService.API_URL}/v1/auctions`,
-                params,
+                urlString(`${this.helperService.API_URL}/v1/auctions`, { auctionIds, size: 200_000 }),
             );
             return data.data;
         } catch (error: unknown | Error) {
