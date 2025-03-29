@@ -6,6 +6,7 @@ export const Canines = {
     EEEEEEEE: { name: 'Beaglebyte Prime' },
     FFFFFFFF: { name: 'Quantum Dalmatian' },
     WWWWHWTF: { name: 'HWEEN Canine 2024', unique: true },
+    WEASTRDG: { name: 'EASTER Doggo', unique: true },
     A: ['Bu', 'll', 'dog', ' ', 'En', 'cr', 'yp', 'tor'],
     B: ['Sh', 'ep', 'he', 'rd', ' ', 'Pro', 'to', 'type'],
     C: ['S', 'hi', 'ba', ' ', 'Ma', 'c', 'hi', 'na'],
