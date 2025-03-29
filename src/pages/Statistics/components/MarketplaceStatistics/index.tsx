@@ -152,7 +152,7 @@ const Statistics: FC = () => {
                     value={String(monthByType.get(ANIMAL_PREFIXES.CANI) || 0)}
                 />
                 <TotalItem
-                    title={t('statistics.marketplace.mutants')}
+                    title={t('statistics.marketplace.felines')}
                     value={String(monthByType.get(ANIMAL_PREFIXES.FELI) || 0)}
                 />
                 <TotalItem
