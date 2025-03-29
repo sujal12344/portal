@@ -7,6 +7,7 @@ import ducksService from '$/services/api/ducks';
 import { formatCurrency } from '$/services/utils';
 
 interface IEconomyItem {
+    id?: string;
     name: string;
     imgSrc: string;
     waves: number | string;
@@ -26,6 +27,7 @@ const useEconomyCards = (): IEconomyItem[] => {
                     const currency = d.eggSell ? 'EGG' : 'WAVES';
 
                     return {
+                        id: d._id,
                         name: duckParameters.duckDetails.name,
                         imgSrc: duckParameters.duckDetails.image,
                         waves: `${(amount / 1e8).toFixed(2)} ${currency}`,

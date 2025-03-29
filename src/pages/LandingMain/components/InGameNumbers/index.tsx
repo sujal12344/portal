@@ -13,7 +13,7 @@ const InGameNumbers = (): JSX.Element => {
                     <div className="inGame__title">{t('landing_main.in_game.title')}</div>
                 </div>
                 {cards.map((card, i) => (
-                    <div className="inGame__cell inGame__cell--card" key={card.title}>
+                    <div className="inGame__cell inGame__cell--card" key={card.description}>
                         <div className="inGame__card landing-page-in-numbers-event">
                             <div className="inGame__card-iw">
                                 <div className="inGame__card-title">

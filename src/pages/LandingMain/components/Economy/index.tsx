@@ -43,7 +43,7 @@ const Economy = (): JSX.Element => {
                 <div className="economy__cell economy__cell--image">
                     <div className="economy__image">
                         {cards.map((item, i) => (
-                            <div className="economy__image-img-wrapper" key={item.name + item.date}>
+                            <div className="economy__image-img-wrapper" key={item.id}>
                                 <img
                                     src={item.imgSrc}
                                     alt="img"
