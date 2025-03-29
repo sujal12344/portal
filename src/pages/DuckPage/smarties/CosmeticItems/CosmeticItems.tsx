@@ -24,6 +24,18 @@ const CosmeticItems = ({ duckDetails }: { duckDetails: IDuckDetailsLocked }): JS
     const animalConnections = duckConnections ?? DEFAULT_CONNECTIONS;
 
     const connections = useConnections(AnimalType.DUCKS, animalConnections, usersCosmetics, getWearableItemGroups());
+    const filteredConnections = connections.map((connection) => {
+        if (connection.group === 'head') {
+            return {
+                ...connection,
+                availableItems:
+                    duckDetails.canBreed || duckDetails.name.split('-')[1].startsWith('S')
+                        ? connection.availableItems.filter((item) => item.name !== 'ART-POMP')
+                        : connection.availableItems,
+            };
+        }
+        return connection;
+    });
 
     const isOwned = owner === userAddress;
     const isLocked = onSale || onFarming || inHunt || inWars || inRental;
@@ -45,7 +57,7 @@ const CosmeticItems = ({ duckDetails }: { duckDetails: IDuckDetailsLocked }): JS
 
     return (
         <div className={cn(st.cosmeticItemsList, { [st.locked]: isLocked || isJackpot(name) })}>
-            {connections.map((item) => {
+            {filteredConnections.map((item) => {
                 if (isJackpot(name) && item.group !== 'pet') return;
 
                 return (

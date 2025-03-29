@@ -34,6 +34,8 @@ export const selectTransactionByCode = async ({
     artefact,
 }: TransactionProps) => {
     try {
+        const addArtefacts = ['ART-POMP'];
+
         if (!transactionCode) throw new Error('No code was sent');
         const artefactTranslation = t(`artefacts.types.${itemName?.replaceAll('-', '_').toLowerCase()}.title`);
 
@@ -89,7 +91,7 @@ export const selectTransactionByCode = async ({
             });
         } else if (transactionCode === ModalConfigsFilterActions.WEAR && artefact && animalId) {
             const { waitForTransaction } = await transactionService.invokeAuthService(
-                authService.wearItemToDuck,
+                addArtefacts.includes(artefact.name) ? authService.addArtefactToDuck : authService.wearItemToDuck,
                 authType,
                 animalId,
                 artefact.assetId,

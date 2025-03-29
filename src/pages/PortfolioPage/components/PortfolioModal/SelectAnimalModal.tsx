@@ -13,7 +13,7 @@ import PortfolioCardComponent from '../PortfolioCardComponent';
 import useAuth from '$/hooks/useAuth';
 import useUserPageNfts from '../../hooks/useUserPageNfts';
 import { QueryClient } from 'react-query';
-import { WEARABLE_ITEM_GROUP } from '$shared/constants';
+import { ANIMAL_TYPE_BY_PREFIX, DUCK_ONLY_ITEMS, WEARABLE_ITEM_GROUP } from '$shared/constants';
 import { selectTransactionByCode } from '../../utils/transactions';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import { ModalConfigsFilterActions } from '../../utils/types';
@@ -54,7 +54,7 @@ const SelectAnimalModal = ({ queryClient }: { queryClient: QueryClient }) => {
             // TODO: create a separate wearable const for each animal to blocks weird combinations.
             const artefactType = WEARABLE_ITEM_GROUP[itemProperties.name];
 
-            return unlockedNfts?.filter(
+            const filteredNfts = unlockedNfts?.filter(
                 (
                     animal, // doesn't matter what connection have here since that we don't need the animal id or duck id
                 ) =>
@@ -68,6 +68,21 @@ const SelectAnimalModal = ({ queryClient }: { queryClient: QueryClient }) => {
                     ) &&
                     (!animal.name.endsWith('-JU') || (animal.name.endsWith('-JU') && artefactType === 'PET')),
             );
+
+            if (DUCK_ONLY_ITEMS.includes(itemProperties.name)) {
+                if (itemProperties.name === 'ART-POMP') {
+                    return filteredNfts?.filter(
+                        (nft) =>
+                            ANIMAL_TYPE_BY_PREFIX[nft.type] === AnimalType.DUCKS &&
+                            !nft.name.split('-')[1].startsWith('S') &&
+                            !nft.name.split('-')[2].startsWith('G') &&
+                            !nft.canBreed,
+                    );
+                }
+                return filteredNfts?.filter((nft) => ANIMAL_TYPE_BY_PREFIX[nft.type] === AnimalType.DUCKS);
+            }
+
+            return filteredNfts;
         }
         if (filterAction === ModalConfigsFilterActions.POTION) {
             fee = potionFee;
@@ -84,6 +99,7 @@ const SelectAnimalModal = ({ queryClient }: { queryClient: QueryClient }) => {
     })();
     const animalType = Object.values(AnimalType).find((item) => item === queryBy);
     const { description, header } = selectModalTexts(filterAction as ModalConfigsFilterActions, t, animalType);
+
     return (
         <Modal isOpen={open} size="xl" toggle={() => setOpen(false)}>
             <ModalHeader toggle={() => setOpen(false)}>

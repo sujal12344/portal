@@ -2630,7 +2630,8 @@
             "on_head_title": "Espejo dividido",
             "on_head_description": "Crea una copia exacta de cualquier pato  anterior a la generación génesis. Obtiene un nuevo número y logros actualizados.",
             "cloak_title": "Espejo dividido",
-            "cloak_description": "Crea una copia exacta de cualquier pato anterior a la generación génesis. Obtiene un nuevo número y logros actualizados."
+            "cloak_description": "Crea una copia exacta de cualquier pato anterior a la generación génesis. Obtiene un nuevo número y logros actualizados.",
+            "pomp_warning": "Aplicar este item eliminará a este pato junto con todos sus items y creará un nuevo pato. Continuar?"
         },
         "types": {
             "art_lake": {

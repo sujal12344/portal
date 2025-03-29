@@ -12,28 +12,51 @@ import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 import st from './CosmeticItems.module.scss';
 import { useSetRecoilState } from 'recoil';
 import { duckPageRefetchAtom } from '../../config';
+import { useNavigate } from 'react-router';
+import Swal from 'sweetalert2';
+import withReactContent from 'sweetalert2-react-content';
 
 interface Props {
     assetId: assetId;
     name: string;
 }
 
+const swal = withReactContent(Swal);
+
 const AvailableItem = ({ name, assetId }: Props): JSX.Element => {
-    const { authType } = useAuth();
+    const { userAddress, authType } = useAuth();
+    const navigate = useNavigate();
     const { nftId: duckId } = useRouteParams();
     const { t } = useTranslation();
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const setTs = useSetRecoilState(duckPageRefetchAtom);
+    const addArtefacts = ['ART-POMP'];
+
     const selectItem = useEffectiveCallback(async () => {
         try {
+            if (addArtefacts.includes(name)) {
+                const result = await swal.fire({
+                    title: t('artefacts.types.art_pomp.title'),
+                    text: t('artefacts.items.pomp_warning'),
+                    showCancelButton: true,
+                    confirmButtonText: t('common.confirm'),
+                });
+                if (!result.isConfirmed) {
+                    return;
+                }
+            }
+
             const { waitForTransaction } = await transactionService.invokeAuthService(
-                authService.wearItemToDuck,
+                addArtefacts.includes(name) ? authService.addArtefactToDuck : authService.wearItemToDuck,
                 authType,
                 duckId,
                 assetId,
                 extraFee,
             );
             await waitForTransaction();
+            if (addArtefacts.includes(name)) {
+                navigate(`/portfolio/${userAddress}/ducks/1`);
+            }
             setTs(Date.now());
             showSuccessMessage(t, 'Worn successfully!');
         } catch (e) {

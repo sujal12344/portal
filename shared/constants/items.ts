@@ -144,3 +144,5 @@ export const ITEM_GROUP: Record<`ART-${string}` | 'DUCK-MANTLE-0', ItemGroupType
     'ART-GFTR': 'CONSUMABLE',
     'DUCK-MANTLE-0': 'CONSUMABLE',
 };
+
+export const DUCK_ONLY_ITEMS: Array<`ART-${string}`> = ['ART-XSCARF', 'ART-POMP', 'ART-XHAT'];

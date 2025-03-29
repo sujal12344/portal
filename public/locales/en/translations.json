@@ -2792,7 +2792,8 @@
             "on_head_title": "Splitting Mirror",
             "on_head_description": "Create an exact copy of any duck older than the genesis generation. It gets a new number and refreshed achievements.",
             "cloak_title": "Splitting Mirror",
-            "cloak_description": "Create an exact copy of any duck older than the genesis generation. It gets a new number and refreshed achievements."
+            "cloak_description": "Create an exact copy of any duck older than the genesis generation. It gets a new number and refreshed achievements.",
+            "pomp_warning": "Applying this item will delete this duck alongside all its items and make a new one. Continue?"
         },
         "types": {
             "art_lake": {
