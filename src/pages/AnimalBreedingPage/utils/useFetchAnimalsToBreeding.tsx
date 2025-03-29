@@ -38,11 +38,11 @@ const useFetchAnimalsToBreeding = (
             break;
         case AnimalType.MUTANTS:
             animals = Promise.all([
-                ducksService.fetchFreeDucksBreeding(address, true),
-                turtlesService.fetchFreeTurtlesBreeding(address, true),
-                isMutantCanineEnabled ? caninesService.fetchFreeAnimalsBreeding(address, true) : Promise.resolve([]),
-                isMutantFelineEnabled ? felinesService.fetchFreeAnimalsBreeding(address, true) : Promise.resolve([]),
-                isMutantEagleEnabled ? eaglesService.fetchFreeAnimalsBreeding(address, true) : Promise.resolve([]),
+                ducksService.fetchFreeDucksBreeding(address, 'O'),
+                turtlesService.fetchFreeTurtlesBreeding(address, 'O'),
+                isMutantCanineEnabled ? caninesService.fetchFreeAnimalsBreeding(address, 'O') : Promise.resolve([]),
+                isMutantFelineEnabled ? felinesService.fetchFreeAnimalsBreeding(address, 'O') : Promise.resolve([]),
+                isMutantEagleEnabled ? eaglesService.fetchFreeAnimalsBreeding(address, 'O') : Promise.resolve([]),
             ]).then((results) =>
                 results
                     .flat()

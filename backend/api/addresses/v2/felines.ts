@@ -7,7 +7,7 @@ import { logError } from '$shared/services/log';
 import addressGuard from '../../../middlewares/address-guard';
 import cacheService from '../../../services/CacheService';
 import felinesService from '../../../services/FelinesService';
-import { parsePagination, parseSort, parseStringArray, parseUnlocked } from '../../../utils';
+import { parseBoolean, parsePagination, parseSort, parseStringArray, parseUnlocked } from '../../../utils';
 
 const addressFelinesRouter = express.Router();
 
@@ -43,9 +43,15 @@ addressFelinesRouter.get('/:address/felines', addressGuard, async (req, res) => 
     const { address } = req.params;
     const { page, size } = parsePagination(req);
     const sort = parseSort(req);
+    const canBreed = parseBoolean(req.query.canBreed);
+    const generation = req.query.generation as string | undefined;
 
     try {
-        const felines = await felinesService.fetchFelinesOnAddress(address, { unlocked: true, page, size }, sort);
+        const felines = await felinesService.fetchFelinesOnAddress(
+            address,
+            { unlocked: true, page, size, canBreed, generation },
+            sort,
+        );
 
         return res.status(200).json({ data: felines, error: null });
     } catch (error) {

@@ -111,8 +111,11 @@ export const userFelinesFilters = (filters: UserAnimalsFilters): Expression | Re
         byLocks.$or.push({});
     }
 
+    const byCanBreed = filters.canBreed !== undefined ? { 'props.canBreed': filters.canBreed } : {};
+    const byGeneration = filters.generation ? { 'props.generation': filters.generation } : {};
+
     return {
-        $and: [byLocks, byExistence],
+        $and: [byLocks, byExistence, byCanBreed, byGeneration],
     };
 };
 

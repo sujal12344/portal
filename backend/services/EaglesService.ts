@@ -1,7 +1,7 @@
 import { getAddress } from '$shared/domain/constants';
 import CommonEaglesService from '$shared/services/eagles';
 import { Pagination, Sort } from '$shared/types';
-import { Animal, EnrichedAnimal } from '$shared/types/cache-api';
+import { Animal, EnrichedAnimal, UserAnimalsFilters } from '$shared/types/cache-api';
 import { API_URL, APP_URL, IMAGES_SERVICE_URL } from '../constants';
 import assetsService from './AssetsService';
 import auctionService from './AuctionService';
@@ -44,19 +44,13 @@ class BackendEaglesService extends CommonEaglesService {
 
     fetchEaglesOnAddress = async (
         address: addressId,
-        filters?: Pagination & {
-            on?: string[];
-            unlocked?: boolean;
-            rentedByMe?: boolean;
-            details?: boolean;
-            newurl?: boolean;
-        },
+        filters?: Pagination & UserAnimalsFilters,
         sort?: Sort,
     ): Promise<{ data: EnrichedAnimal[] | Animal[]; pagination: Pagination }> => {
-        const { unlocked, on, rentedByMe, size, page, newurl } = filters ?? {};
+        const { on, unlocked, rentedByMe, page, size, generation, canBreed } = filters ?? {};
         const { data, pagination } = await cacheService.fetchUsersEagles(
             address,
-            { on, unlocked, rentedByMe, page, size },
+            { on, unlocked, rentedByMe, page, size, generation, canBreed },
             sort,
         );
 

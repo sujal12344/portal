@@ -92,7 +92,7 @@ export const getCaninesConnections = async (filters: { assetIds?: string[]; lock
     caninesRepository.getCaninesConnections(filters);
 
 export const getCanines = async (
-    filters: { lockedOn?: string[] },
+    filters: UserAnimalsFilters,
     pagination?: Pagination,
     sort?: Sort,
 ): Promise<Paged<External.AnimalEntity>> => {

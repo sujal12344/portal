@@ -110,8 +110,12 @@ export const userCaninesFilters = (filters: UserAnimalsFilters): Expression | Re
     if (byLocks.$or.length === 0) {
         byLocks.$or.push({});
     }
+
+    const byCanBreed = filters.canBreed !== undefined ? { 'props.canBreed': filters.canBreed } : {};
+    const byGeneration = filters.generation ? { 'props.generation': filters.generation } : {};
+
     return {
-        $and: [byLocks, byExistence],
+        $and: [byLocks, byExistence, byCanBreed, byGeneration],
     };
 };
 

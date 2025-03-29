@@ -91,7 +91,7 @@ export const getEaglesConnections = async (filters: { assetIds?: string[]; locke
     eaglesRepository.getEaglesConnections(filters);
 
 export const getEagles = async (
-    filters: { lockedOn?: string[] },
+    filters: UserAnimalsFilters,
     pagination?: Pagination,
     sort?: Sort,
 ): Promise<Paged<External.AnimalEntity>> => {

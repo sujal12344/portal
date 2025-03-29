@@ -9,7 +9,7 @@ import {
 } from '../../../../cache-common/models';
 
 import { totalSizeOf } from '../../domain/api';
-import type { Internal, Pagination, Sort, UserDucksFilters } from '../../types';
+import type { Internal, Pagination, Sort, UserAnimalsFilters, UserDucksFilters } from '../../types';
 import {
     groupBy,
     join,
@@ -81,7 +81,7 @@ const ducksRepository = {
 
     getUsersDucks: async (
         addressId: string,
-        filters?: UserDucksFilters,
+        filters?: UserAnimalsFilters & { rentedByMe?: boolean },
         sort?: Sort,
         pagination?: Pagination,
     ): Promise<Internal.DuckEntityProperPagination[]> => {

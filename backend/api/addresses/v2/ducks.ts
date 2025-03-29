@@ -6,7 +6,14 @@ import { logError } from '$shared/services/log';
 
 import addressGuard from '../../../middlewares/address-guard';
 import ducksService from '../../../services/DucksService';
-import { parseDetails, parsePagination, parseSort, parseStringArray, parseUnlocked } from '../../../utils';
+import {
+    parseBoolean,
+    parseDetails,
+    parsePagination,
+    parseSort,
+    parseStringArray,
+    parseUnlocked,
+} from '../../../utils';
 
 const addressDucksRouter = express.Router();
 
@@ -51,9 +58,15 @@ addressDucksRouter.get('/:address/ducks', addressGuard, async (req, res) => {
     const { page, size } = parsePagination(req);
     const sort = parseSort(req);
     const details: boolean = parseDetails(req);
+    const canBreed = parseBoolean(req.query.canBreed);
+    const generation = req.query.generation as string | undefined;
 
     try {
-        const ducks = await ducksService.fetchDucksOnAddress(address, { unlocked: true, page, size, details }, sort);
+        const ducks = await ducksService.fetchDucksOnAddress(
+            address,
+            { unlocked: true, page, size, details, canBreed, generation },
+            sort,
+        );
 
         return res.status(200).json({ data: ducks, error: null });
     } catch (error) {

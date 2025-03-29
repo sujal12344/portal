@@ -48,7 +48,7 @@ export const fetchDucksConnections = async (filters: {
 
 export const fetchUsersDucks = async (
     address: addressId,
-    filters: CacheApi.UserDucksFilters = {},
+    filters: CacheApi.UserAnimalsFilters & { rentedByMe?: boolean } = {},
     sorts: Sort = 'createdAt:DESC',
 ): Promise<Paged<CacheApi.Duck>> => {
     if (!isAddress(address)) {

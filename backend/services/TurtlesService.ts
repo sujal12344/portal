@@ -12,6 +12,7 @@ import scanService from './ScanService';
 import turtleBreedingService from './TurtlesBreedingService';
 import turtleFarmingService from './TurtlesFarmingService';
 import turtlesIncubatorService from './TurtlesIncubatorService';
+import { UserAnimalsFilters } from '$shared/types/cache-api';
 
 class BackendTurtlesService extends CommonTurtlesService {
     breedingService = turtleBreedingService;
@@ -48,17 +49,10 @@ class BackendTurtlesService extends CommonTurtlesService {
         rental: getAddress('RENT_DAPP_ADDRESS'),
     };
 
-    fetchTurtlesOnAddress = (
-        address: addressId,
-        filters?: Pagination & {
-            on?: string[];
-            unlocked?: boolean;
-        },
-        sort?: Sort,
-    ) => {
-        const { unlocked, on, size, page } = filters ?? {};
+    fetchTurtlesOnAddress = (address: addressId, filters?: Pagination & UserAnimalsFilters, sort?: Sort) => {
+        const { unlocked, on, size, page, canBreed, generation } = filters ?? {};
         return cacheService
-            .fetchUsersTurtles(address, { on, unlocked, page, size }, sort)
+            .fetchUsersTurtles(address, { on, unlocked, page, size, canBreed, generation }, sort)
             .then(({ data, pagination }) => ({
                 data,
                 pagination,

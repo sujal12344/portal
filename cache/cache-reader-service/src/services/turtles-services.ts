@@ -98,7 +98,7 @@ export const getTurtlesConnections = async (filters: { assetIds?: string[]; lock
     turtlesRepository.getTurtlesConnections(filters);
 
 export const getTurtles = async (
-    filters: { lockedOn?: string[] },
+    filters: UserAnimalsFilters,
     pagination?: Pagination,
     sort?: Sort,
 ): Promise<Paged<External.TurtleEntity>> => {

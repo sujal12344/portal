@@ -39,4 +39,6 @@ export interface UserAnimalsFilters extends Pagination {
     on?: addressId | addressId[];
     unlocked?: boolean;
     rentedByMe?: boolean;
+    generation?: string;
+    canBreed?: boolean;
 }

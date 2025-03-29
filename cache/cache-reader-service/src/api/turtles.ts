@@ -15,14 +15,15 @@ const turtlesRouter = express.Router();
 
 turtlesRouter.get('/turtles', async (req, res) => {
     return apiListResolver(() => {
-        const { sort, lockedOn, size, page } = getQueryParams(req.query, {
+        const { sort, lockedOn, size, page, canBreed, generation } = getQueryParams(req.query, {
             lockedOn: { type: 'string[]' },
             sort: { type: isSort },
             size: { type: 'number' },
             page: { type: 'number' },
+            canBreed: { type: 'boolean' },
+            generation: { type: 'string' },
         });
-
-        return getTurtles({ lockedOn }, { size, page }, sort);
+        return getTurtles({ lockedOn, canBreed, generation }, { size, page }, sort);
     }, res);
 });
 

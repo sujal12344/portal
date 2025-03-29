@@ -300,7 +300,7 @@ abstract class CommonAnimalsService {
     isLastGeneration = (name: string) =>
         this.getAnimalGeneration(name) === Object.keys(this.ANIMAL_GENERATION_NAMES).sort().reverse()[0];
 
-    fetchFreeAnimalsBreeding = async (address: addressId, forMutants = false): Promise<IAnimalDetailsV2[]> => {
+    fetchFreeAnimalsBreeding = async (address: addressId, generation?: string): Promise<IAnimalDetailsV2[]> => {
         if (!isAddress(address)) {
             return [];
         }
@@ -311,14 +311,15 @@ abstract class CommonAnimalsService {
                 params: {
                     size: 200_000,
                     details: false,
+                    generation,
+                    canBreed: true,
                 },
             },
         );
 
         const { data: result } = data;
-        return result.data.filter(
-            (animal: IAnimalDetailsV2) => animal.canBreed && (forMutants || !this.isLastGeneration(animal.name)),
-        );
+
+        return result.data;
     };
 
     getReadyAnimals = async (

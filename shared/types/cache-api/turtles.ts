@@ -31,9 +31,3 @@ export interface EnrichedTurtle extends Turtle {
 export interface TurtlesFilters extends Pagination {
     canBreed?: boolean;
 }
-
-export interface UserTurtlesFilters extends Pagination {
-    on?: addressId | addressId[];
-    unlocked?: boolean;
-    rentedByMe?: boolean;
-}

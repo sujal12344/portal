@@ -91,7 +91,7 @@ export const getFelinesConnections = async (filters: { assetIds?: string[]; lock
     felinesRepository.getFelinesConnections(filters);
 
 export const getFelines = async (
-    filters: { lockedOn?: string[] },
+    filters: UserAnimalsFilters,
     pagination?: Pagination,
     sort?: Sort,
 ): Promise<Paged<External.AnimalEntity>> => {

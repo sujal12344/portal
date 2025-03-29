@@ -1,7 +1,7 @@
 import CommonDucksService from '$shared/services/ducks';
 import type { Pagination, Sort } from '$shared/types';
 
-import { Duck, EnrichedDuck, veggEnrichedDuck } from '$shared/types/cache-api';
+import { Duck, EnrichedDuck, UserAnimalsFilters, veggEnrichedDuck } from '$shared/types/cache-api';
 import { API_URL, APP_URL, IMAGES_SERVICE_URL } from '../constants';
 import artefactService from './ArtefactService';
 import assetsService from './AssetsService';
@@ -60,18 +60,13 @@ class BackendDucksService extends CommonDucksService {
 
     fetchDucksOnAddress = async (
         address: addressId,
-        filters?: Pagination & {
-            on?: string[];
-            unlocked?: boolean;
-            rentedByMe?: boolean;
-            details?: boolean;
-        },
+        filters?: Pagination & UserAnimalsFilters & { details?: boolean },
         sort?: Sort,
     ): Promise<{ data: EnrichedDuck[] | Duck[] | veggEnrichedDuck[]; pagination: Pagination }> => {
-        const { unlocked, on, rentedByMe, size, page } = filters ?? {};
+        const { unlocked, on, rentedByMe, size, page, canBreed, generation } = filters ?? {};
         const { data, pagination } = await cacheService.fetchUsersDucks(
             address,
-            { on, unlocked, rentedByMe, page, size },
+            { on, unlocked, rentedByMe, page, size, canBreed, generation },
             sort,
         );
 

@@ -46,7 +46,7 @@ export const fetchTurtlesConnections = async (filters: {
 
 export const fetchUsersTurtles = async (
     address: addressId,
-    filters: CacheApi.UserTurtlesFilters = {},
+    filters: CacheApi.UserAnimalsFilters = {},
     sorts: Sort = 'createdAt:DESC',
 ): Promise<Paged<CacheApi.Turtle>> => {
     if (!isAddress(address)) {

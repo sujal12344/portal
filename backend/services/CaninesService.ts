@@ -1,7 +1,7 @@
 import { getAddress } from '$shared/domain/constants';
 import CommonCaninesService from '$shared/services/canines';
 import { Pagination, Sort } from '$shared/types';
-import { Animal, EnrichedAnimal } from '$shared/types/cache-api';
+import { Animal, EnrichedAnimal, UserAnimalsFilters } from '$shared/types/cache-api';
 import { API_URL, APP_URL, IMAGES_SERVICE_URL } from '../constants';
 import assetsService from './AssetsService';
 import auctionService from './AuctionService';
@@ -44,18 +44,13 @@ class BackendCaninesService extends CommonCaninesService {
 
     fetchCaninesOnAddress = async (
         address: addressId,
-        filters?: Pagination & {
-            on?: string[];
-            unlocked?: boolean;
-            rentedByMe?: boolean;
-            details?: boolean;
-        },
+        filters?: Pagination & UserAnimalsFilters,
         sort?: Sort,
     ): Promise<{ data: EnrichedAnimal[] | Animal[]; pagination: Pagination }> => {
-        const { unlocked, on, rentedByMe, size, page } = filters ?? {};
+        const { unlocked, on, rentedByMe, size, page, canBreed, generation } = filters ?? {};
         const { data, pagination } = await cacheService.fetchUsersCanines(
             address,
-            { on, unlocked, rentedByMe, page, size },
+            { on, unlocked, rentedByMe, page, size, generation, canBreed },
             sort,
         );
 

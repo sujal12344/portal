@@ -149,7 +149,7 @@ class FrontendTurtleService extends CommonTurtlesService {
         }
     };
 
-    fetchFreeTurtlesBreeding = async (address: addressId, forMutants = false): Promise<ITurtleDetailsV2[]> => {
+    fetchFreeTurtlesBreeding = async (address: addressId, generation?: string): Promise<ITurtleDetailsV2[]> => {
         if (!isAddress(address)) {
             return [];
         }
@@ -160,15 +160,14 @@ class FrontendTurtleService extends CommonTurtlesService {
                 params: {
                     size: 200_000,
                     details: false,
+                    generation,
+                    canBreed: true,
                 },
             },
         );
         const { data: result } = data;
-        return result.data.filter(
-            (turtle: ITurtleDetailsV2) =>
-                turtle.canBreed &&
-                (forMutants ? this.isLastGeneration(turtle.name) : !this.isLastGeneration(turtle.name)),
-        );
+
+        return result.data;
     };
 
     fetchAnimalConnections = async (assetId: turtleId): Promise<AnimalConnection[]> => {

@@ -7,7 +7,7 @@ import { logError } from '$shared/services/log';
 import addressGuard from '../../../middlewares/address-guard';
 import cacheService from '../../../services/CacheService';
 import eaglesService from '../../../services/EaglesService';
-import { parsePagination, parseSort, parseStringArray } from '../../../utils';
+import { parseBoolean, parsePagination, parseSort, parseStringArray } from '../../../utils';
 
 const addressEaglesRouter = express.Router();
 
@@ -42,9 +42,15 @@ addressEaglesRouter.get('/:address/eagles', addressGuard, async (req, res) => {
     const { address } = req.params;
     const { page, size } = parsePagination(req);
     const sort = parseSort(req);
+    const canBreed = parseBoolean(req.query.canBreed);
+    const generation = req.query.generation as string | undefined;
 
     try {
-        const eagles = await eaglesService.fetchEaglesOnAddress(address, { unlocked: true, page, size }, sort);
+        const eagles = await eaglesService.fetchEaglesOnAddress(
+            address,
+            { unlocked: true, page, size, canBreed, generation },
+            sort,
+        );
 
         return res.status(200).json({ data: eagles, error: null });
     } catch (error) {

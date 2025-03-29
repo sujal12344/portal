@@ -1,6 +1,6 @@
 import type { Expression, PipelineStage } from 'mongoose';
 
-import type { UserDucksFilters } from '../../types';
+import type { UserAnimalsFilters, UserDucksFilters } from '../../types';
 import { joinSingle, joinSingleWith, joinWith, rebase } from '../../utils/aggregate-helpers';
 
 export const projectConnection = (): [PipelineStage.Project] => [
@@ -176,7 +176,9 @@ export const rebaseNftWithLocks = (): PipelineStage => {
     });
 };
 
-export const userDucksFilters = (filters: UserDucksFilters): Expression | Record<string, Expression> => {
+export const userDucksFilters = (
+    filters: UserAnimalsFilters & { rentedByMe?: boolean },
+): Expression | Record<string, Expression> => {
     const byLocks = { $or: [] };
     const byExistence = filters.includeExtinct
         ? {}
@@ -191,10 +193,15 @@ export const userDucksFilters = (filters: UserDucksFilters): Expression | Record
 
         byLocks.$or.push(...on.map((dApp) => ({ locks: { $elemMatch: { dApp } } })));
     }
+
     if (byLocks.$or.length === 0) {
         byLocks.$or.push({});
     }
+
+    const byCanBreed = filters.canBreed !== undefined ? { 'props.canBreed': filters.canBreed } : {};
+    const byGeneration = filters.generation ? { 'props.generation': filters.generation } : {};
+
     return {
-        $and: [byLocks, byExistence],
+        $and: [byLocks, byExistence, byCanBreed, byGeneration],
     };
 };

@@ -19,17 +19,19 @@ addressesRouter.get('/addresses/:address/ducks', (req, res) => {
     const { address } = req.params;
 
     return apiListResolver(() => {
-        const { on, unlocked, rentedByMe, sort, size, page } = getQueryParams(req.query, {
+        const { on, unlocked, rentedByMe, sort, size, page, canBreed, generation } = getQueryParams(req.query, {
             on: { type: 'string[]' },
             unlocked: { type: 'boolean' },
             rentedByMe: { type: 'boolean' },
             includeExtinct: { type: 'boolean' },
+            canBreed: { type: 'boolean' },
+            generation: { type: 'string' },
             sort: { type: isSort },
             size: { type: 'number' },
             page: { type: 'number' },
         });
 
-        return getUsersDucks(address, { on, unlocked, rentedByMe }, sort, { page, size });
+        return getUsersDucks(address, { on, unlocked, rentedByMe, canBreed, generation }, sort, { page, size });
     }, res);
 });
 
@@ -51,16 +53,18 @@ addressesRouter.get('/addresses/:address/turtles', (req, res) => {
     const { address } = req.params;
 
     return apiListResolver(() => {
-        const { on, unlocked, sort, size, page } = getQueryParams(req.query, {
+        const { on, unlocked, sort, size, page, canBreed, generation } = getQueryParams(req.query, {
             on: { type: 'string[]' },
             unlocked: { type: 'boolean' },
             includeExtinct: { type: 'boolean' },
+            canBreed: { type: 'boolean' },
+            generation: { type: 'string' },
             sort: { type: isSort },
             size: { type: 'number' },
             page: { type: 'number' },
         });
 
-        return getUsersTurtles(address, { on, unlocked }, sort, { page, size });
+        return getUsersTurtles(address, { on, unlocked, canBreed, generation }, sort, { page, size });
     }, res);
 });
 
@@ -167,16 +171,18 @@ addressesRouter.get('/addresses/:address/canines', (req, res) => {
     const { address } = req.params;
 
     return apiListResolver(() => {
-        const { on, unlocked, sort, size, page } = getQueryParams(req.query, {
+        const { on, unlocked, sort, size, page, canBreed, generation } = getQueryParams(req.query, {
             on: { type: 'string[]' },
             unlocked: { type: 'boolean' },
             includeExtinct: { type: 'boolean' },
+            canBreed: { type: 'boolean' },
+            generation: { type: 'string' },
             sort: { type: isSort },
             size: { type: 'number' },
             page: { type: 'number' },
         });
 
-        return getUsersCanines(address, { on, unlocked }, sort, { page, size });
+        return getUsersCanines(address, { on, unlocked, canBreed, generation }, sort, { page, size });
     }, res);
 });
 
@@ -184,17 +190,19 @@ addressesRouter.get('/addresses/:address/felines', (req, res) => {
     const { address } = req.params;
 
     return apiListResolver(() => {
-        const { on, unlocked, sort, size, page } = getQueryParams(req.query, {
+        const { on, unlocked, sort, size, page, canBreed, generation } = getQueryParams(req.query, {
             on: { type: 'string[]' },
             unlocked: { type: 'boolean' },
             rentedByMe: { type: 'boolean' },
             includeExtinct: { type: 'boolean' },
+            canBreed: { type: 'boolean' },
+            generation: { type: 'string' },
             sort: { type: isSort },
             size: { type: 'number' },
             page: { type: 'number' },
         });
 
-        return getUsersFelines(address, { on, unlocked }, sort, { page, size });
+        return getUsersFelines(address, { on, unlocked, canBreed, generation }, sort, { page, size });
     }, res);
 });
 
@@ -202,17 +210,19 @@ addressesRouter.get('/addresses/:address/eagles', (req, res) => {
     const { address } = req.params;
 
     return apiListResolver(() => {
-        const { on, unlocked, sort, size, page } = getQueryParams(req.query, {
+        const { on, unlocked, sort, size, page, canBreed, generation } = getQueryParams(req.query, {
             on: { type: 'string[]' },
             unlocked: { type: 'boolean' },
             rentedByMe: { type: 'boolean' },
             includeExtinct: { type: 'boolean' },
+            canBreed: { type: 'boolean' },
+            generation: { type: 'string' },
             sort: { type: isSort },
             size: { type: 'number' },
             page: { type: 'number' },
         });
 
-        return getUsersEagles(address, { on, unlocked }, sort, { page, size });
+        return getUsersEagles(address, { on, unlocked, canBreed, generation }, sort, { page, size });
     }, res);
 });
 

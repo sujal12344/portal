@@ -3,7 +3,7 @@ import { calculateRarity } from '../domain/ducks';
 import NotFoundException from '../exceptions/NotFoundException';
 import ducksRepository from '../repository/ducks-repository';
 import { getMyRentedDucks } from '../services/rental-ducks-services';
-import type { External, Internal, Paged, Pagination, Sort, UserDucksFilters } from '../types';
+import type { External, Internal, Paged, Pagination, Sort, UserAnimalsFilters } from '../types';
 
 const convertDuckProps = (duckProps: Internal.DuckProps): External.DuckProps => ({
     assetId: duckProps.assetId,
@@ -59,7 +59,7 @@ export const getOneDuckLight = async (assetId: string) => {
 
 export const getUsersDucks = async (
     address: string,
-    filters?: UserDucksFilters,
+    filters?: UserAnimalsFilters & { rentedByMe?: boolean },
     sort?: Sort,
     pagination?: Pagination,
 ) => {
@@ -109,7 +109,7 @@ export const getDucksConnections = async (filters: { assetIds?: string[]; locked
     ducksRepository.getDucksConnections(filters);
 
 export const getDucks = async (
-    filters: { lockedOn?: string[] },
+    filters: UserAnimalsFilters,
     pagination?: Pagination,
     sort?: Sort,
 ): Promise<Paged<External.DuckEntity>> => {

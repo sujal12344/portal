@@ -131,7 +131,7 @@ class FrontendDucksService extends CommonDucksService {
 
     fetchOneAnimalDetailsV2 = async (nftId: string) => this.fetchOneDuckDetailsV2(nftId);
 
-    fetchFreeDucksBreeding = async (address: addressId, forMutants = false): Promise<IDuckDetailsV2[]> => {
+    fetchFreeDucksBreeding = async (address: addressId, generation?: string): Promise<IDuckDetailsV2[]> => {
         if (!isAddress(address)) {
             return [];
         }
@@ -140,14 +140,14 @@ class FrontendDucksService extends CommonDucksService {
             params: {
                 size: 200_000,
                 details: true, // needed because estimated farming power.
+                generation,
+                canBreed: true,
             },
         });
 
         const { data: result } = data;
-        return result.data.filter(
-            (duck: IDuckDetailsV2) =>
-                duck.canBreed && (forMutants ? this.isLastGeneration(duck.name) : !this.isLastGeneration(duck.name)),
-        );
+
+        return result.data;
     };
 
     fetchFreeDucks = async (address: addressId, details = false): Promise<IDuckDetailsV2[]> => {
