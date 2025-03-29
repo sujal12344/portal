@@ -25,7 +25,7 @@ import useWars from './hooks';
 const TabWars: FC<{ owner: string }> = ({ owner }) => {
     const { t } = useTranslation();
 
-    const { data: mantles } = useMantles();
+    const { data: mantles = [] } = useMantles();
 
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress(owner);
     const userHasMantles = Boolean(mantles?.length);
@@ -62,6 +62,7 @@ const TabWars: FC<{ owner: string }> = ({ owner }) => {
                         <>
                             <div className={st.container}>
                                 <ChooseMantle
+                                    mantles={mantles}
                                     selectedLevel={selectedLevel}
                                     selectedMantleId={selectedMantleId}
                                     setUpgradeData={setUpgradeData}

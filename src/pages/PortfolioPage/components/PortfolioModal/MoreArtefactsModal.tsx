@@ -21,7 +21,9 @@ const MoreArtefactsModal = () => {
     const nftsList = artefacts.filter((nft) => nft.name === itemProperties.name);
 
     const artefact =
-        typeof itemProperties === 'object' && 'type' in itemProperties && itemProperties.type === 'ARTEFACT'
+        typeof itemProperties === 'object' &&
+        'type' in itemProperties &&
+        (itemProperties.type === 'ARTEFACT' || itemProperties.type === 'MANTLE')
             ? (itemProperties as IArtefactV2)
             : undefined;
     const { description, header } = selectModalTexts(filterAction as ModalConfigsFilterActions, t, undefined, artefact);

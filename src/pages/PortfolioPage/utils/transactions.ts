@@ -181,6 +181,16 @@ export const selectTransactionByCode = async ({
             );
             await waitForTransaction();
             showSuccessMessage(t, 'portfolio.duck_cloned', { duckName: itemName });
+        } else if (transactionCode === ModalConfigsFilterActions.IMPORT_MANTLE && artefact) {
+            const { waitForTransaction } = await transactionService.invokeAuthService(
+                authService.importMantle,
+                authType,
+                artefact.mantleId,
+                artefact.assetId,
+                extraFee,
+            );
+            await waitForTransaction();
+            showSuccessMessage(t, 'portfolio.mantle_imported', { duckName: itemName });
         }
     } catch (err) {
         transactionService.handleException(err, ({ message }) => showErrorMessage(t, message, err));

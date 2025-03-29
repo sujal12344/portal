@@ -219,6 +219,7 @@ export interface ICachedMarketplaceItemV2 {
     issuer: string;
     owner: string;
     boostValue: number;
+    level?: number;
 }
 
 export interface ICachedMarketplace {

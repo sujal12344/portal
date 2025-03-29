@@ -38,6 +38,8 @@ export interface IArtefactV2 {
     boostValue?: number;
     auction?: AuctionData;
     lockedIn?: string;
+    level?: number;
+    mantleId?: string;
     isStaked: boolean;
     onSale: boolean;
 }

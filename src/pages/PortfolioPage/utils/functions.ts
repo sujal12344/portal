@@ -10,13 +10,14 @@ import { singularize } from '$shared/utils';
 import { ModalConfigsFilterActions } from './types';
 
 type ItemWarArray = {
-    artefactId: string;
-    invested: number;
+    assetId: string;
     level: string;
     type: string;
     count: number;
     status: string;
-    artefact: { id: string; level: number };
+    eggInvested: number;
+    blacklisted: boolean;
+    artefact: { id: string; level: number; eggInvested: number; blacklisted: boolean };
 };
 
 export const reduceListItemsArtifacts = (
@@ -28,11 +29,12 @@ export const reduceListItemsArtifacts = (
 }> => {
     const groupedItems = arrayItems.reduce(
         (acc, item) => {
-            const name = item.name;
-            if (!acc[name]) {
-                acc[name] = { item, count: 0 };
+            const key = item.name === 'DUCK-MANTLE-0' ? `${item.name}-level-${item.level}` : item.name;
+
+            if (!acc[key]) {
+                acc[key] = { item, count: 0 };
             }
-            acc[name].count++;
+            acc[key].count++;
             return acc;
         },
         {} as Record<string, { item: IArtefactV2; count: number }>,
@@ -54,13 +56,14 @@ export const reduceListItemsWar = (arrayItems: ItemWarArray[]): ItemWarArray[] =
     const reducedItemsArray = Object.values(
         arrayItems.reduce((obj, item) => {
             const level = item.level;
-            const artefactId = item.artefactId;
-            const invested = item.invested;
+            const artefactId = item.assetId;
+            const eggInvested = item.eggInvested;
             const type = item.type;
             const status = item.status;
-            const artefact = { id: item.artefactId, level: item.level };
+            const blacklisted = item.blacklisted;
+            const artefact = { id: item.assetId, level: item.level, eggInvested, blacklisted };
 
-            obj[level] = obj[level] || { level, artefactId, invested, type, status, artefact, count: 0 };
+            obj[level] = obj[level] || { level, artefactId, type, status, artefact, count: 0 };
 
             obj[level].count++;
             return obj;
@@ -152,6 +155,7 @@ export const selectModalTexts = (
         header = t(`portfolio.modals.select.select_duck`);
         description = t(`portfolio.modals.select.use_mantle_description`);
     }
+
     if (configAction === ModalConfigsFilterActions.MORE) {
         header = t(`portfolio.modals.select.more_items`, { item: t(`artefacts.types.${artefactName}.title`) });
 
@@ -168,6 +172,10 @@ export const selectModalTexts = (
             description = t(`portfolio.modals.select.select_to_wear_description`, {
                 item: t(`artefacts.types.${artefactName}.title`),
             });
+        }
+        if (artefact?.name === 'DUCK-MANTLE-0') {
+            header = t(`portfolio.modals.select.import_mantle`);
+            description = t(`portfolio.modals.select.import_mantle_description`);
         }
     }
     if (configAction === ModalConfigsFilterActions.POTION) {
@@ -200,6 +208,10 @@ export const selectButtonText = (t, artefact: IArtefactV2, count?: number) => {
 
     if (artefact && Object.keys(WEARABLE_ITEM_GROUP).includes(artefact.name)) {
         return t('artefact.equip');
+    }
+
+    if (artefact.name === 'DUCK-MANTLE-0') {
+        return t('artefact.import');
     }
 
     return t('artefact.use');

@@ -3,21 +3,16 @@ import { useSelector } from 'react-redux';
 
 import warsService from '$/services/api/wars';
 import { authAddressSelector } from '$/store/selectors';
-
-type TMantle = {
-    artefactId: string;
-    type: 'mantle';
-    status: string;
-    level: number;
-    invested: number;
-};
+import { IMantleDetails } from '$shared/types/games';
 
 export const mantlesQueryKey = (address: addressId): string[] => ['mantles', address];
 
-const useMantles = (): UseQueryResult<TMantle[]> => {
+const useMantles = (): UseQueryResult<IMantleDetails[]> => {
     const address = useSelector(authAddressSelector);
 
-    return useQuery(mantlesQueryKey(address), async () => warsService.getFreeMantles(address), { staleTime: Infinity });
+    return useQuery(mantlesQueryKey(address), async () => warsService.fetchFreeMantlesV2(address, true), {
+        staleTime: Infinity,
+    });
 };
 
 export default useMantles;

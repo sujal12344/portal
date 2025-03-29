@@ -113,7 +113,7 @@ export const SHAKEABLE_ITEMS_GROUP: Record<`ART-${string}`, 'CONSUMABLE'> = {
     'ART-SNW_GLBES': 'CONSUMABLE',
 };
 
-export const ITEM_GROUP: Record<`ART-${string}`, ItemGroupType> = {
+export const ITEM_GROUP: Record<`ART-${string}` | 'DUCK-MANTLE-0', ItemGroupType> = {
     ...WEARABLE_ITEM_GROUP,
     ...SHAKEABLE_ITEMS_GROUP,
     'ART-CURE': 'CONSUMABLE',
@@ -142,4 +142,5 @@ export const ITEM_GROUP: Record<`ART-${string}`, ItemGroupType> = {
     'ART-CANCPN': 'CONSUMABLE',
     'ART-GFTW': 'CONSUMABLE',
     'ART-GFTR': 'CONSUMABLE',
+    'DUCK-MANTLE-0': 'CONSUMABLE',
 };

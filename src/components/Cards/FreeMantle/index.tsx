@@ -6,27 +6,34 @@ import { DUCK_COLORS } from '$shared/constants';
 
 import Title from '$/components/common/Title';
 import TooltipItem from '$/components/old-pages/Portfolio/TooltipItem';
-import UpdateLevelModal from '$/components/old-pages/Portfolio/components/UpdateLevelModal';
+import { fireUpgradeMantleModal } from './components/UpdateLevelModal';
 import useAuth from '$/hooks/useAuth';
 
 import st from '../Artefact/Artefact.module.scss';
 import { Card } from '../Card';
+import transactionService from '$/services/api/transaction';
+import { authService } from '$/services/authentication';
+import { showSuccessMessage } from '$/services/utils';
+import { SetterOrUpdater } from 'recoil';
 
 interface IProps {
     artefact: {
         id: string;
         level: number;
+        eggInvested: number;
+        blacklisted: boolean;
     };
     num: number;
     onMantleUpgraded: () => void;
     onClick?: () => void;
+    updateState?: SetterOrUpdater<string>;
 }
 
-const FreeMantle: FC<IProps> = ({ artefact, onMantleUpgraded, onClick, num }) => {
+const FreeMantle: FC<IProps> = ({ artefact, onMantleUpgraded, onClick, num, updateState }) => {
     const { t } = useTranslation();
 
     const { authType, userAddress } = useAuth();
-    const { id, level } = artefact;
+    const { id, level, eggInvested, blacklisted } = artefact;
 
     const getLevel = () => {
         if (artefact.hasOwnProperty('level')) {
@@ -46,32 +53,65 @@ const FreeMantle: FC<IProps> = ({ artefact, onMantleUpgraded, onClick, num }) =>
     };
 
     const handleUpgradeMantle = () => {
-        const upgradeLevelModal = new UpdateLevelModal({
+        fireUpgradeMantleModal({
             t,
             authType,
             currentLevel: level,
             artefactId: id,
             userAddress,
-        });
-
-        upgradeLevelModal.fire().then(() => {
+            alreadyInvested: eggInvested,
+        }).then(() => {
             if (onMantleUpgraded) {
                 onMantleUpgraded();
             }
         });
     };
 
+    const onSellMantle = async () => {
+        if (!id) throw new Error('AssetId is Missing!');
+
+        const exportFee = Math.floor(eggInvested / 100) * 5;
+
+        try {
+            const { waitForTransaction } = await transactionService.invokeAuthService(
+                authService.exportMantle,
+                authType,
+                id,
+                exportFee,
+            );
+
+            await waitForTransaction();
+            if (updateState) {
+                updateState(`${id}${level}`);
+            }
+            showSuccessMessage(t, 'portfolio.start_mantle_trade_success', { level });
+        } catch (err) {
+            console.error(err);
+        }
+    };
+
     return (
         <Card
             background={`#${DUCK_COLORS.U}`}
             cover={<img src="/ducks/artefacts/mantle.svg" alt={t('mantle.free_mantle')} />}
-            footer={{
-                text: t('mantle.select_duck'),
-                secondButton: {
-                    text: t('mantle.upgrade'),
-                    onClick: handleUpgradeMantle,
-                },
-            }}
+            footer={
+                !blacklisted
+                    ? {
+                          text: t('mantle.select_duck'),
+                          secondButton: {
+                              text: t('mantle.upgrade'),
+                              onClick: handleUpgradeMantle,
+                          },
+                          bottomButton:
+                              eggInvested >= 1e8
+                                  ? {
+                                        text: t('mantle.export'),
+                                        onClick: onSellMantle,
+                                    }
+                                  : undefined,
+                      }
+                    : { buttonClassName: st.disabled }
+            }
             onClick={onClick}
         >
             <Title as="h3" size="h2" className={st.titleContainer}>
@@ -79,6 +119,8 @@ const FreeMantle: FC<IProps> = ({ artefact, onMantleUpgraded, onClick, num }) =>
                 {getLevel()}
                 {num !== undefined && num > 1 && <p className={st.number}>{num}x</p>}
             </Title>
+
+            {blacklisted && <p className={st.warn}>{t('mantle.blacklisted')}</p>}
 
             <p className={st.text}>{t('mantle.text')}</p>
         </Card>

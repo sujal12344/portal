@@ -237,6 +237,8 @@
         "successfully_claimed_asset": "Has reclamado con éxito {{asset}}!",
         "successfully_claimed_vegg": "Has reclamado con éxito VEGGs!",
         "transaction_link": "Aquí está la transacción",
+        "start_mantle_trade_success": "Has exportado con éxito el manto del nivel {{level}}",
+        "mantle_imported": "Has importado con éxito el manto de nivel {{level}}",
         "farming_power": "Poder Farming",
         "spice_to_claim": "Spice para reclamar",
         "egg_to_claim": "EGG para reclamar",
@@ -294,7 +296,9 @@
                 "select_shake_description": "¡Al agitar un {{item}}, puede ganar varias recompensas valiosas! Cuanta más experiencia, más artículos se pueden ganar",
                 "stake_item": "Seleccione un {{item}} para activar",
                 "select_to_wear": "Seleccione un {{item}} para vestir",
-                "select_to_wear_description": "Al usar ciertos artículos, su animal puede farmear más"
+                "select_to_wear_description": "Al usar ciertos artículos, su animal puede farmear más",
+                "import_mantle": "Selecciona un manto para importar",
+                "import_mantle_description": "Importa un manto para que puedas usarlo en las guerras de patos"
             }
         },
         "buy_perch": {
@@ -2138,7 +2142,16 @@
         "free_mantle": "Manto gratis para Duck Wars",
         "update": "Actualizar",
         "mantle": "Manto",
-        "text": "Pon un pato para enviarlo a Duck Wars"
+        "text": "Pon un pato para enviarlo a Duck Wars",
+        "export": "Exportar",
+        "blacklisted": "Bloqueado",
+        "warning": "Si el manto se envía a otro monedero mediante un método distinto a la compra a través del mercado, será restringido y no podrá ser utilizado.",
+        "update_level_modal": {
+            "current_level": "Nivel actual:",
+            "new_level": "Nuevo nivel:",
+            "selected_level_price": "Precio del nivel seleccionado:",
+            "upgrade_mantle_warning": "Cada nivel del manto aumenta las ganancias de un pato en un 100% y de un luchador que usa un pato en un 10%. <br /> Puedes quitar el manto del pato, el nivel del manto no desaparecerá."
+        }
     },
     "sidebar": {
         "welcome": "Bienvenido",
@@ -3002,6 +3015,10 @@
             "art_cancpn": {
                 "title": "Cupón de Incubación Canina",
                 "description": ""
+            },
+            "duck_mantle_0": {
+                "title": "Manto Exportado",
+                "description": "Nivel: {{level}}"
             }
         }
     },
@@ -3211,6 +3228,7 @@
         "activate": "Activar",
         "deactivate": "Desactivar",
         "equip": "Equipar",
+        "import": "Importar",
         "fee_warning": "{{ feeAmount }}% del precio será para la tarifa por el smart contract",
         "duck": {
             "remove": "Eliminar"

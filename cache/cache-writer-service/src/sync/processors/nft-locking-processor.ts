@@ -148,13 +148,9 @@ const processNftsLocks = async (transactions: ParsedTransaction[]) => {
             await thirdPartyRentLock(RENT_DAPP_ADDRESS);
             await thirdPartyUnlock(NEW_HUNT_DAPP_ADDRESS, 'ACCESS-HUNT');
 
-            await ifInvokeBy(GAME_DAPP_ADDRESS)
-                .methods('putOnArtefact')
-                .then(async ({ args }) => {
-                    const [assetId] = args;
-                    nftsTransfers.toAddress(GAME_DAPP_ADDRESS);
-                    await lockNft({ intoDApp: GAME_DAPP_ADDRESS, assetId: assetId.toString() });
-                });
+            if (hasInvocationOf(GAME_DAPP_ADDRESS).methods('putOnArtefact')) {
+                await lockNft({ intoDApp: GAME_DAPP_ADDRESS, assetId: transaction.invokeMethod.payments[0].assetId });
+            }
 
             await ifInvokeBy(GAME_DAPP_ADDRESS)
                 .methods('takeOffArtefact')

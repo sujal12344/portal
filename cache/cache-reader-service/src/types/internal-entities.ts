@@ -192,6 +192,11 @@ export interface ItemEntityProperPagination {
     metadata: Metadata[];
 }
 
+export interface MantleEntityProperPagination {
+    data: MantleEntity[];
+    metadata: Metadata[];
+}
+
 export type RentalDuck = {
     assetId: string;
     color: string;

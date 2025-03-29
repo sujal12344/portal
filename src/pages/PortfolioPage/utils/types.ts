@@ -40,6 +40,7 @@ export enum ModalConfigsFilterActions {
     REDEEM_MUTARIUM = 'redeem',
     HOUSE = 'house',
     MIRROR = 'mirror',
+    IMPORT_MANTLE = 'importMantle',
 }
 
 export type UserHasAnimal = {

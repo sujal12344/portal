@@ -59,3 +59,13 @@
     // color: #1bdf1b;
     // text-shadow: (1px 1px 0px black);
 }
+
+.warn {
+    color: rgb(129, 10, 10);
+    font-weight: 700;
+    font-size: 14px;
+}
+
+button.disabled {
+    display: none;
+}

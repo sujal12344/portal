@@ -39,3 +39,12 @@ export interface UserItemsFilters extends Pagination {
     type?: 'MANTLE' | 'ART' | 'ACCESS' | 'PETE';
     onlyAvailable: boolean;
 }
+
+export type MantleData = {
+    assetId: string;
+    excluded: boolean;
+    level: number;
+    type: 'MANTLE';
+    owner: string;
+    eggInvested: number;
+};

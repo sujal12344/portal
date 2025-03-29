@@ -2456,6 +2456,56 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
+    importMantle = async (authType, mantleId, nftMantleId, extraFee) => {
+        const txOptions = {
+            dApp: GAME_DAPP_ADDRESS,
+            call: {
+                function: 'importMantle',
+                args: [
+                    {
+                        type: 'string',
+                        value: mantleId,
+                    },
+                ],
+            },
+            payment: payment([
+                {
+                    assetId: nftMantleId,
+                    amount: 1,
+                },
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    exportMantle = async (authType, artefactId: string, exportFee: number) => {
+        const txOptions = {
+            dApp: GAME_DAPP_ADDRESS,
+            call: {
+                function: 'exportMantle',
+                args: [
+                    {
+                        type: 'string',
+                        value: artefactId,
+                    },
+                ],
+            },
+            payment: [
+                {
+                    assetId: EGG_ASSET_ID,
+                    amount: exportFee,
+                },
+            ],
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
     /**
      *
      * @param authType

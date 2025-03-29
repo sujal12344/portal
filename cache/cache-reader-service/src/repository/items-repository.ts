@@ -1,6 +1,8 @@
 import { AnyObject, PipelineStage } from 'mongoose';
 
 import {
+    ItemPropsModel,
+    ItemsProps,
     LockedNftsModel,
     NftOwnershipModel,
     Perch,
@@ -33,6 +35,8 @@ const projectItem = () => ({
         owner: 1,
         boostValue: '$booster.value',
         level: '$props.level',
+        mantleId: '$props.assetId',
+        eggInvested: '$props.eggInvested',
         available: '$props.available',
         auction: 1,
     },
@@ -56,6 +60,7 @@ export const projectMarketItem = (): PipelineStage => ({
             bids: '$auction.bids',
         },
         boostValue: '$booster.value',
+        level: '$props.level',
     },
 });
 
@@ -91,7 +96,12 @@ const getItemsForUser = (
             },
         },
         { $match },
-        ...joinSingle({ from: 'items-props', on: '$assetId=items-props.assetId', to: 'props' }),
+        ...joinSingle({ from: 'items-props', on: '$assetId=items-props.nftAssetId', to: 'props' }),
+        {
+            $match: {
+                $or: [{ 'nft.name': { $ne: 'DUCK-MANTLE-0' } }, { 'props.excluded': { $ne: false } }],
+            },
+        },
         ...joinSingle({ from: 'items-booster', on: '$nft.name=items-booster.name', to: 'booster' }),
         projectItem(),
         ...order(sort),
@@ -224,7 +234,7 @@ const itemsRepository = {
                     lock: { $arrayElemAt: ['$locks', 0] },
                 },
             },
-            ...joinSingle({ from: 'items-props', on: '$assetId=items-props.assetId', to: 'props' }),
+            ...joinSingle({ from: 'items-props', on: '$assetId=items-props.nftAssetId', to: 'props' }),
             ...lookupAuction(),
             ...joinSingle({ from: 'items-booster', on: '$nft.name=items-booster.name', to: 'booster' }),
             projectItem(),
@@ -239,9 +249,10 @@ const itemsRepository = {
         return LockedNftsModel.aggregate([
             { $match: { dApp: AUCTION_DAPP_ADDRESS } },
             ...joinSingle({ from: 'nfts', on: '$assetId=nfts.assetId', to: 'nft' }),
-            { $match: { 'nft.type': 'ARTEFACT' } },
+            { $match: { 'nft.type': { $in: ['ARTEFACT', 'MANTLE'] } } },
             ...joinSingle({ from: 'nft-ownerships', on: '$assetId=nft-ownerships.assetId', to: 'ownership' }),
             { $match: { 'ownership.owner': { $ne: '' } } },
+            ...joinSingle({ from: 'items-props', on: '$assetId=items-props.nftAssetId', to: 'props' }),
             ...joinActiveAuction({ assetIdField: '$assetId', to: 'auction' }),
             ...join({ from: 'bids', on: '$auction.auctionId=bids.auctionId', to: 'auction.bids' }),
             {
@@ -257,6 +268,10 @@ const itemsRepository = {
             ...order(sort),
             ...paginateNew({ page, size }),
         ]).exec();
+    },
+
+    getUserFreeMantles: async (userAddress: string): Promise<ItemsProps[]> => {
+        return ItemPropsModel.find({ owner: userAddress, status: 'FREE', excluded: false }, { _id: false, __v: false });
     },
 };
 

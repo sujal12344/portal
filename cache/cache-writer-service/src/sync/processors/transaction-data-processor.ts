@@ -43,6 +43,11 @@ const processMantlesData = async (transaction: ParsedTransaction) => {
         [GAME_DAPP_ADDRESS],
         {
             level: { regexp: REGEXP.MANTLE.LEVEL, getKey: getKeyPart(2) },
+            status: { regexp: REGEXP.MANTLE.STATUS, getKey: getKeyPart(6) },
+            owner: { regexp: REGEXP.MANTLE.OWNER, getKey: getKeyPart(4) },
+            nft: { regexp: REGEXP.MANTLE.NFT, getKey: getKeyPart(2) },
+            nftStatus: { regexp: REGEXP.MANTLE.NFT_STATUS, getKey: getKeyPart(4) },
+            eggInvested: { regexp: REGEXP.MANTLE.EGG_INVESTED, getKey: getKeyPart(4) },
         },
         itemsRepository.upsertMantleProps,
     );

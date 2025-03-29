@@ -9,10 +9,15 @@ import { ItemsBooster } from '../../../cache-common/models/items-booster';
 import MergedItemsModel from '../../../cache-common/models/mergedItems';
 
 const itemsRepository = {
-    upsertMantleProps: async (assetId: string, data: { level: number }): Promise<void> => {
+    upsertMantleProps: async (
+        assetId: string,
+        data: { level: number; status: string; owner: string; nft: string; eggInvested: number; nftStatus?: string },
+    ): Promise<void> => {
+        const excluded = data.nftStatus ? data.nftStatus === 'EXPORTED' : undefined;
+        const blacklisted = data.nftStatus === 'BLOCKED';
         await ItemPropsModel.updateOne(
             { assetId },
-            { $set: { assetId, type: 'MANTLE', ...data } },
+            { $set: { assetId, type: 'MANTLE', ...data, excluded, nftAssetId: data.nft, blacklisted } },
             { upsert: true },
         ).exec();
     },

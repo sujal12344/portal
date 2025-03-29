@@ -17,6 +17,11 @@ const REGEXP = {
     },
     MANTLE: {
         LEVEL: /^artefactId_.*?_level$/,
+        STATUS: /^address_.*_artefact_mantle_artefactId_.*?_status$/,
+        OWNER: /^artefact_ mantle_artefactId_.*?_owner$/,
+        NFT: /^artefactId_.*?_nft$/,
+        NFT_STATUS: /^artefact_ mantle_artefactId_.*_status$/,
+        EGG_INVESTED: /^artefact_mantle_artefactId_.*_invested/,
     },
     ITEM: {
         UNSTAKE_HEIGHT: /.*?_unstake_height$/,

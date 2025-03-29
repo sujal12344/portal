@@ -44,6 +44,7 @@ export enum ARTEFACT_TYPE {
     'GINGER' = 'ART-GINGER',
     'GFTW' = 'ART-GFTW',
     'GFTR' = 'ART-GFTR',
+    'EXPORTED-MANTLE' = 'DUCK-MANTLE-0',
 }
 
 export enum ITEM_GROUP_TYPE {

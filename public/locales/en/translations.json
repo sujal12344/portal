@@ -253,6 +253,8 @@
         "successfully_claimed_vegg": "You have successfully claimed VEGGs!",
         "successfully_claimed_reward": "You have successfully claimed your rewards!",
         "transaction_link": "Here is the transaction",
+        "start_mantle_trade_success": "You have successfully exported the level {{level}} mantle",
+        "mantle_imported": "You have successfully imported the level {{level}} mantle",
         "farming_power": "Farming power",
         "spice_to_claim": "Spice to claim",
         "egg_to_claim": "EGG to claim",
@@ -312,7 +314,9 @@
                 "select_shake_description": "By shaking a {{item}}, you can win various valuable rewards! The more experience, the more items can be gained",
                 "stake_item": "Select a {{item}} to activate",
                 "select_to_wear": "Select a {{item}} to wear",
-                "select_to_wear_description": "By wearing certain items, your animal can farm more"
+                "select_to_wear_description": "By wearing certain items, your animal can farm more",
+                "import_mantle": "Select a mantle to import",
+                "import_mantle_description": "Import a mantle so you can use it to play duck wars"
             }
         },
         "buy_perch": {
@@ -2299,7 +2303,16 @@
         "free_mantle": "Free mantle for Duck Wars",
         "upgrade": "Upgrade",
         "mantle": "Mantle",
-        "text": "Put on a duck to send to Duck Wars"
+        "text": "Put on a duck to send to Duck Wars",
+        "export": "Export",
+        "blacklisted": "Blocked",
+        "warning": "If the mantle is sent to another wallet through a method other than purchasing via the marketplace, it will be restricted and no longer usable.",
+        "update_level_modal": {
+            "current_level": "Current level:",
+            "new_level": "New level:",
+            "selected_level_price": "Selected level price:",
+            "upgrade_mantle_warning": "Each mantle level increases the earnings of a duck by 100%, and a fighter using a duck by 10%. <br /> You can remove the mantle from the duck, the level of the mantle will not disappear."
+        }
     },
     "sidebar": {
         "welcome": "Welcome",
@@ -3324,6 +3337,10 @@
             "art_cancpn": {
                 "title": "Canine Hatch Coupon",
                 "description": ""
+            },
+            "duck_mantle_0": {
+                "title": "Exported Mantle",
+                "description": "Level {{level}}"
             }
         }
     },
@@ -3535,6 +3552,7 @@
         "activate": "Activate",
         "deactivate": "Deactivate",
         "equip": "Equip",
+        "import": "Import",
         "fee_warning": "{{ feeAmount }}% of a deal will be taken as a fee by the smart contract",
         "duck": {
             "remove": "Remove"

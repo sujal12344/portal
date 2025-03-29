@@ -130,6 +130,11 @@ const PortfolioItemCard = ({
                 code: ModalConfigsFilterActions.REDEEM_MUTARIUM,
                 closeMoreModal: true,
             },
+            {
+                condition: name === 'DUCK-MANTLE-0',
+                code: ModalConfigsFilterActions.IMPORT_MANTLE,
+                closeMoreModal: true,
+            },
         ];
 
         for (const { condition, code, closeModal, closeMoreModal } of TRANSACTION_MAP) {
@@ -174,7 +179,7 @@ const PortfolioItemCard = ({
         );
     }
 
-    if (!Array.isArray(params)) {
+    if (params && !Array.isArray(params)) {
         if (isForModal && itemType === 'artefacts') {
             if (itemType === 'artefacts') {
                 return (
@@ -185,7 +190,8 @@ const PortfolioItemCard = ({
                         footerButtonText={selectButtonText(t, params)}
                         disabled={
                             disabledItems.includes(params.name) ||
-                            (CONTAINABLE_ITEMS.includes(params.name) && !!params.lockedIn)
+                            (CONTAINABLE_ITEMS.includes(params.name) && !!params.lockedIn) ||
+                            params.onSale
                         }
                     />
                 );
@@ -306,13 +312,13 @@ const PortfolioItemCard = ({
             return (
                 <>
                     {reduceListItemsWar(params).map(
-                        ({ artefactId, count, artefact }) =>
+                        ({ assetId, count, artefact }) =>
                             count > 0 && (
                                 <FreeMantle
-                                    key={artefactId}
+                                    key={assetId}
                                     artefact={artefact}
                                     num={count}
-                                    onMantleUpgraded={() => null} // add here a show success message (component)
+                                    onMantleUpgraded={() => setClaimedNftsId(`${artefact.id} ${artefact.level}`)} // add here a show success message (component)
                                     onClick={() =>
                                         onClick
                                             ? onClick()
@@ -322,6 +328,7 @@ const PortfolioItemCard = ({
                                                   artefact.id,
                                               )
                                     }
+                                    updateState={setClaimedNftsId}
                                 />
                             ),
                     )}

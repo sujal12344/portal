@@ -12,6 +12,7 @@ import { getUsersTurtles } from '../services/turtles-services';
 import getQueryParams from '../utils/getQueryParams';
 import { getUsersEagles } from '../services/eagles-services';
 import { getUsersHasAnimalType } from '../services/nfts-services';
+import itemsRepository from '../repository/items-repository';
 
 const addressesRouter = express.Router();
 
@@ -95,6 +96,15 @@ addressesRouter.get('/addresses/:address/mantles', (req, res) => {
         });
 
         return getUserMantles(address, { onlyAvailable }, sort, { page, size });
+    }, res);
+});
+addressesRouter.get('/addresses/:address/mantles/free', (req, res) => {
+    const { address } = req.params;
+
+    return apiEntityResolver(async () => {
+        const data = await itemsRepository.getUserFreeMantles(address);
+
+        return { entity: data };
     }, res);
 });
 

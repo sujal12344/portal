@@ -41,3 +41,10 @@ export const fetchArtefactsOnSale = async (filters: Pagination = {}): Promise<Pa
     });
     return itemsOnSale;
 };
+
+export const fetchUserFreeMantles = async (address: addressId): Promise<CacheApi.MantleData> => {
+    if (!isAddress(address)) {
+        throw new BadRequestException(`${address} in not a valid mainnet address`);
+    }
+    return get<CacheApi.MantleData>(`/v1/addresses/${address}/mantles/free`);
+};

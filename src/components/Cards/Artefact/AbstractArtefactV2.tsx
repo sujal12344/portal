@@ -76,7 +76,10 @@ const AbstractArtefact: FC<IProps> = ({
     const itemTitleKey = `artefacts.types.${name?.replaceAll('-', '_')?.toLowerCase()}.title`;
     const itemTitle = t(itemTitleKey);
     let itemDescription = (
-        <Trans i18nKey={`artefacts.types.${name?.replaceAll('-', '_')?.toLowerCase()}.description`} />
+        <Trans
+            i18nKey={`artefacts.types.${name?.replaceAll('-', '_')?.toLowerCase()}.description`}
+            values={artefact?.level ? { level: artefact.level } : {}}
+        />
     );
 
     if (itemTitle === itemTitleKey) return null;

@@ -3,26 +3,26 @@ import { useTranslation } from 'react-i18next';
 
 import Button from '$/components/common/Button';
 import Title from '$/components/common/Title';
-import { TUseUpgradeMantle, useMantles } from '$/hooks/items';
+import { TUseUpgradeMantle } from '$/hooks/items';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import { useToggleOpen } from '$/hooks/useToggleOpen';
 import BuyMantle from '$/pages/DuckPage/smarties/BuyMantle';
 
 import Mantle from '../../components/Mantle';
 import st from './ChooseMantle.module.scss';
+import { IMantleDetails } from '$shared/types/games';
 
 interface IProps {
     selectedLevel: number;
     selectedMantleId: string;
     setUpgradeData: Dispatch<SetStateAction<Partial<TUseUpgradeMantle>>>;
+    mantles: IMantleDetails[];
 }
 
-const ChooseMantle: FC<IProps> = ({ selectedLevel, selectedMantleId, setUpgradeData }) => {
+const ChooseMantle: FC<IProps> = ({ mantles, selectedLevel, selectedMantleId, setUpgradeData }) => {
     const { t } = useTranslation();
 
     const { isOpen: isBuyMantle, setOpen: setBuyMantle } = useToggleOpen();
-
-    const { data: mantles } = useMantles();
 
     const handleClick = useEffectiveCallback((id: string, newLevel: number) => {
         setBuyMantle(false);
@@ -55,13 +55,13 @@ const ChooseMantle: FC<IProps> = ({ selectedLevel, selectedMantleId, setUpgradeD
             </Title>
 
             <div className={st.container}>
-                {mantles?.map(({ artefactId, level }) => (
+                {mantles?.map(({ assetId, level }) => (
                     <Mantle
-                        key={artefactId}
-                        active={selectedMantleId === artefactId}
+                        key={assetId}
+                        active={selectedMantleId === assetId}
                         className={st.container}
                         currentLevel={level}
-                        id={artefactId}
+                        id={assetId}
                         min={level}
                         selectedLevel={selectedLevel}
                         onClick={handleClick}

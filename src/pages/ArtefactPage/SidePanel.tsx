@@ -42,7 +42,7 @@ const SidePanel = (): JSX.Element | null => {
 
     const itemTitleKey = `artefacts.types.${name?.replaceAll('-', '_')?.toLowerCase()}.title`;
     const itemDescriptionKey = `artefacts.types.${name?.replaceAll('-', '_')?.toLowerCase()}.description`;
-    let itemDescription = <Trans i18nKey={itemDescriptionKey} />;
+    let itemDescription = <Trans i18nKey={itemDescriptionKey} values={item.level ? { level: item.level } : {}} />;
 
     if (item?.name.includes('ART-FEED') && accountBoosters?.some((boost) => boost === 'ART-XSOCK')) {
         const feedNumber = Number(item.name.match(/\d+/)?.[0]);
@@ -95,6 +95,13 @@ const SidePanel = (): JSX.Element | null => {
                         }
                     </Tooltip>
                     <br />
+                    {item.name === 'DUCK-MANTLE-0' && (
+                        <span className={st.warn}>
+                            <Trans i18nKey={'mantle.warning'} />
+                        </span>
+                    )}
+                    <br />
+
                     <a href={getHyperLink()} target="_blank" rel="noreferrer">
                         Guide description
                     </a>

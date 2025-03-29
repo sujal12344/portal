@@ -175,3 +175,15 @@ export type WarsArtefactDetails = {
     invested: number;
     level: number;
 };
+
+export type IMantleDetails = {
+    assetId: string;
+    excluded: boolean;
+    blacklisted: boolean;
+    level: number;
+    type: 'MANTLE'; // maybe unnecessary
+    owner: string;
+    eggInvested: number;
+    nftAssetId: string;
+    status: string;
+};

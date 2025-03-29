@@ -89,7 +89,7 @@ const useUserPageNfts = (
                 return Promise.all([
                     artefactService.fetchUserArtefacts(userAddress),
                     duckHuntService.fetchAvailableItemsNumber(userAddress),
-                    warsService.getFreeMantles(userAddress),
+                    warsService.fetchFreeMantlesV2(userAddress),
                     peteService.getAllPete(userAddress),
                     farmingService.getEmptyPerches(userAddress),
                     turtlesFarmingService.getEmptySands(userAddress),
