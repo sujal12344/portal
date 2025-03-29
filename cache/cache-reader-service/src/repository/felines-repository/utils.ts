@@ -4,7 +4,7 @@ import type { UserAnimalsFilters } from '../../types';
 import { joinSingle, joinSingleWith, joinWith, rebase } from '../../utils/aggregate-helpers';
 
 export const projectConnection = (): [PipelineStage.Project] => [
-    { $project: { _id: 0, assetId: 1, animalId: 1, type: 1, item: '$item.name', connectedAt: 1, boostValue: 1 } },
+    { $project: { _id: 0, assetId: 1, animalId: 1, type: 1, item: 1, connectedAt: 1, boostValue: 1 } },
 ];
 
 export const joinFelineConnections = ({

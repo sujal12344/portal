@@ -274,7 +274,7 @@ const getSvg = async (name: string, queryParams: ParsedQs): Promise<string> => {
 
 const buildDuckItems = (connections) => {
     return connections.reduce((res, { item, type }) => {
-        res[type] = item;
+        res[type] = item.name;
         return res;
     }, {});
 };
@@ -350,7 +350,7 @@ imageRoutes.get('/turtles/:assetId.:type', async (req: express.Request, res: exp
         const { name: turtleName, connections: turtleConnections, exists } = turtle;
         const grayscale = exists === false || req.query.filter === 'grayscale';
         const genotype = turtleName.split('-')[1];
-        const items = turtleConnections.reduce((res, { item, type }) => ({ ...res, [type]: item }), {});
+        const items = turtleConnections.reduce((res, { item, type }) => ({ ...res, [type]: item.name }), {});
         const beachColor = onFarmingTurtles(turtle) ? getTurtleColor(turtle) : null;
 
         const svgBody = generator.generateTurtleFromGenotype(genotype, {
@@ -384,7 +384,7 @@ imageRoutes.get('/mutants/:assetId.:type', async (req: express.Request, res: exp
 
         const { name: mutantName, connections: mutantConnections } = mutant;
         const genotype = mutantName.split('-')[1];
-        const items = mutantConnections.reduce((res, { item, type }) => ({ ...res, [type]: item }), {});
+        const items = mutantConnections.reduce((res, { item, type }) => ({ ...res, [type]: item.name }), {});
         const mutariumColor = onFarmingMutants(mutant) ? getMutantColor(mutant) : null;
 
         const svgBody = generator.generateMutantFromGenotype(genotype, {
@@ -421,7 +421,7 @@ imageRoutes.get('/felines/:assetId.:type', async (req: express.Request, res: exp
         const { name: felineName, connections: felineConnections, exists } = felines;
         const grayscale = exists === false || req.query.filter === 'grayscale';
         const genotype = felineName.split('-')[1];
-        const items = felineConnections.reduce((res, { item, type }) => ({ ...res, [type]: item }), {});
+        const items = felineConnections.reduce((res, { item, type }) => ({ ...res, [type]: item.name }), {});
         const battlegroundColor = onFarmingFelines(felines) && getFelineColor(felines);
 
         const svgBody = generator.generateFelineFromGenotype(genotype, {
@@ -458,7 +458,7 @@ imageRoutes.get('/canines/:assetId.:type', async (req: express.Request, res: exp
         const { name: canineName, connections: canineConnections, exists } = canines;
         const grayscale = exists === false || req.query.filter === 'grayscale';
         const genotype = canineName.split('-')[1];
-        const items = canineConnections.reduce((res, { item, type }) => ({ ...res, [type]: item }), {});
+        const items = canineConnections.reduce((res, { item, type }) => ({ ...res, [type]: item.name }), {});
         const dockingColor = onFarmingCanines(canines) && getCanineColor(canines);
 
         const svgBody = generator.generateCanineFromGenotype(genotype, {
@@ -495,7 +495,10 @@ imageRoutes.get('/eagles/:assetId.:type', async (req: express.Request, res: expr
         const { name: eagleName, connections: eagleConnections, exists } = eagles;
         const grayscale = exists === false || req.query.filter === 'grayscale';
         const genotype = eagleName.split('-')[1];
-        const items = eagleConnections.reduce((res: DuckConnections, { item, type }) => ({ ...res, [type]: item }), {});
+        const items = eagleConnections.reduce(
+            (res: DuckConnections, { item, type }) => ({ ...res, [type]: item.name }),
+            {},
+        );
         const garageColor = onFarmingEagles(eagles) && getEagleColor(eagles);
 
         const svgBody = generator.generateEagleFromGenotype(genotype, {
