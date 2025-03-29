@@ -236,6 +236,7 @@ const itemsRepository = {
             },
             ...joinSingle({ from: 'items-props', on: '$assetId=items-props.nftAssetId', to: 'props' }),
             ...lookupAuction(),
+            ...join({ from: 'bids', on: '$auction.auctionId=bids.auctionId', to: 'auction.bids' }),
             ...joinSingle({ from: 'items-booster', on: '$nft.name=items-booster.name', to: 'booster' }),
             projectItem(),
             ...order(sort),

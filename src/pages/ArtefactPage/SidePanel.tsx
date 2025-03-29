@@ -7,7 +7,6 @@ import BuyoutPrice from './components/BuyoutPrice';
 import CurrentAuction from './components/CurrentAuction';
 import DucksInHouse from './components/DucksInHouse';
 import PreviousAuctions from './components/PreviousAuctions';
-import CancelAuctionButton from './components/buttons/CancelAuctionButton';
 import InstantBuyButton from './components/buttons/InstantBuyButton';
 import useAuctionHandlers from './hooks/useAuctionHandlers';
 import useItemOwnership from './hooks/useItemOwnership';
@@ -72,10 +71,6 @@ const SidePanel = (): JSX.Element | null => {
                     <h2 className="main-info__title">
                         <Trans i18nKey={itemTitleKey} />
                     </h2>
-
-                    <div className="main-info__header-buttons">
-                        {onSale && isOwnedByCurrentAddress && <CancelAuctionButton />}
-                    </div>
                 </div>
 
                 <div className="main-info__address">{assetId}</div>
@@ -126,7 +121,7 @@ const SidePanel = (): JSX.Element | null => {
             </div>
 
             <div className="bids">
-                {onSale && <CurrentAuction />}
+                {onSale && <CurrentAuction auctionData={auction} />}
                 <PreviousAuctions />
             </div>
         </>

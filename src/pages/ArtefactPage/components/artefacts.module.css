@@ -30,3 +30,9 @@
     font-size: 11px;
     letter-spacing: 0.5;
 }
+
+.auctionPrices {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+}

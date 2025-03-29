@@ -3557,6 +3557,7 @@
         "duck": {
             "remove": "Remove"
         },
+        "cancel_auction": "Cancel auction",
         "out_of_stock": "Out of stock",
         "sold": "Sold: {{ sold }}",
         "sold_with_max": "Sold: {{ sold }} / {{ max }}",

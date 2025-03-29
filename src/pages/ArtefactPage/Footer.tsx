@@ -24,9 +24,10 @@ import useItemOwnership from './hooks/useItemOwnership';
 import usePageData from './hooks/usePageData';
 import { isPlaceBidPanelOpenedAtom } from './state/view-states';
 import StartShakeButton from './components/buttons/StartShakeButton';
+import CancelAuctionButton from './components/buttons/CancelAuctionButton';
 
 const Footer = (): JSX.Element | null => {
-    const { artefact: item } = usePageData();
+    const { artefact: item, bids } = usePageData();
     const showPlaceBidPanel = useRecoilValue(isPlaceBidPanelOpenedAtom);
     const { showStartAuctionPanel } = useAuctionHandlers();
     const { isOwnedByCurrentAddress } = useItemOwnership();
@@ -68,6 +69,7 @@ const Footer = (): JSX.Element | null => {
         return (
             <div className="price-card">
                 <HighestBid />
+                <CancelAuctionButton />
                 <AcceptHighestBidButton />
             </div>
         );

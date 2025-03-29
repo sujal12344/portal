@@ -3233,6 +3233,7 @@
         "duck": {
             "remove": "Eliminar"
         },
+        "cancel_auction": "Cancelar subasta",
         "out_of_stock": "Agotado",
         "sold": "Vendido: {{ sold }}",
         "sold_with_max": "Vendido: {{ sold }} / {{ max }}",

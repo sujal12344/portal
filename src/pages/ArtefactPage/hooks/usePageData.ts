@@ -47,6 +47,7 @@ const usePageData = (): PageData => {
     const { data: eggPrice = DEFAULTS.PRICE, isLoading: eggPriceIsLoading } = useEggPrice();
     const { data: artefact, isLoading: artefactIsLoading, refetch: refetchArtefact } = useArtefactV2(nftId || '');
     const { data: artefactCooldown } = useArtefactCooldown(nftId || '', artefact?.name as ArtefactType);
+
     const {
         data: eggBalance = DEFAULTS.BALANCE,
         isLoading: eggBalanceIsLoading,
