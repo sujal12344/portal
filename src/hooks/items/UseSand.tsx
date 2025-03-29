@@ -113,13 +113,7 @@ const SandProvider: FC<PerchProviderProps> = (props) => {
 
     useEffect(() => {
         if (perches && Object.keys(perches).length > 0) {
-            const checkHighPerch = Object.keys(perches).reduce((acc, key) => {
-                if (key === sandColorLetter) {
-                    return sandColorLetter;
-                }
-                return acc;
-            });
-            setNumSand(perches[checkHighPerch]);
+            setNumSand(perches[sandColorLetter]);
             changeUserHasSands(numSand);
         }
     }, [changeUserHasSands, numSand, perches, sandColorLetter]);

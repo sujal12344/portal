@@ -75,7 +75,7 @@ const useFarmingHandlers = (): { handleSend: () => void; handleBuyAndSend: () =>
             await waitForTransaction();
             await handleSend();
 
-            showSuccessMessage(t, 'portfolio.perch_bought');
+            showSuccessMessage(t, 'animal_page.popups.stake_item_bought', { stakeItem: t('stake_items.beach') });
         } catch (err) {
             showError(err, t);
         }

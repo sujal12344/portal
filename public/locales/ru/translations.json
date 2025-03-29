@@ -790,6 +790,11 @@
         "select_eagle": "Выберите орла",
         "select_eagle_alt": "Пустой гараж с цветным фоном"
     },
+    "animal_page": {
+        "popups": {
+            "stake_item_bought": "Вы успешно купили {{stakeItem}}!"
+        }
+    },
     "duckpage": {
         "send_btn": "Отправить {{duckName}}",
         "lock_in_game": "Отправить в Duck Wars",

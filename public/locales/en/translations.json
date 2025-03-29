@@ -1038,6 +1038,11 @@
         "select_duck": "Select a Duck",
         "select_duck_alt": "Empty Ar Glasses with a color"
     },
+    "animal_page": {
+        "popups": {
+            "stake_item_bought": "You have successfully bought a {{stakeItem}}!"
+        }
+    },
     "mutantpage": {
         "full_guide_link": "Full Guide",
         "farming": {

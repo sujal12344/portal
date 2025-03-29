@@ -907,6 +907,11 @@
         "select_duck": "Seleccionar un pato",
         "select_duck_alt": "Gafas Ar vacíos con un color."
     },
+    "animal_page": {
+        "popups": {
+            "stake_item_bought": "Вы успешно купили {{stakeItem}}!"
+        }
+    },
     "duckpage": {
         "send_btn": "Enviar {{duckName}}",
         "lock_in_game": "Enviar a Duck Wars",
