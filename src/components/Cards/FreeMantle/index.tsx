@@ -70,7 +70,7 @@ const FreeMantle: FC<IProps> = ({ artefact, onMantleUpgraded, onClick, num, upda
     const onSellMantle = async () => {
         if (!id) throw new Error('AssetId is Missing!');
 
-        const exportFee = Math.floor(eggInvested / 100) * 5;
+        const exportFee = Math.min(Math.floor(eggInvested / 100) * 5, 10_0000_0000);
 
         try {
             const { waitForTransaction } = await transactionService.invokeAuthService(

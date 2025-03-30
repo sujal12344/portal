@@ -82,8 +82,12 @@ export const fireUpgradeMantleModal = async ({
     let toPay = int(0);
 
     const setToPay = () => {
-        const haveToInvestTotal = mantleService.calculatePriceForLevel(newLevel);
-        toPay = int(Math.trunc((Math.ceil((haveToInvestTotal - alreadyInvested) * 100) / 100) * 1e8));
+        toPay = int(
+            Math.ceil(
+                (mantleService.calculatePriceForLevel(newLevel) - mantleService.calculatePriceForLevel(currentLevel)) *
+                    100,
+            ) * 1e6,
+        );
     };
 
     setToPay();
@@ -113,7 +117,6 @@ export const fireUpgradeMantleModal = async ({
     });
 
     if (!result.isConfirmed) return;
-
     const availableCoupons = await couponsService.fetchAvailableCoupons(userAddress);
     const discountedToPay = couponsService.calculateDiscountedPrice(toPay, availableCoupons);
     const spentCoupons = couponsService.calculateSpentCoupons(toPay, availableCoupons);
