@@ -21,6 +21,7 @@ const felinesAchievementsPermission: AchievementsPermissions = {
     generation1: true,
     multigen: true,
     millesimal: true,
+    easter: true,
 };
 class FelinesAchievementsProcessor extends AnimalsAchievementsProcessor {
     private static _instance: FelinesAchievementsProcessor;

@@ -21,6 +21,7 @@ const eaglesAchievementsPermission: AchievementsPermissions = {
     valentine: false,
     grownup: false,
     xmasrage: false,
+    easter: true,
 };
 class EaglesAchievementsProcessor extends AnimalsAchievementsProcessor {
     private static _instance: EaglesAchievementsProcessor;

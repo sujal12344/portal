@@ -5,6 +5,7 @@ import { findDataEntryByKey } from '../../domain/filters';
 import type { AchievementsPermissions, AnimalsRepository, LocalCacheAnimal, ParsedStateUpdate } from '../../types';
 import AchievementsLocalCache from './AchievementsLocalCache';
 import AchievementsUpdater from './AchievementsUpdater';
+import { findEasterDate } from './utils';
 
 const EGG_ASSET_ID = configService.getValue('EGG_ASSET_ID');
 const NODE_URL = configService.getValue('SYNC_NODE_URL');
@@ -91,6 +92,27 @@ abstract class AnimalsAchievementsProcessor {
 
         if (!isJackpot({ generation }) && issueNumberByColor % 100 === 0 && this.achievementsPermissison.color100) {
             return 'color100';
+        }
+    };
+
+    protected createdOnEaster = (animal: LocalCacheAnimal): string | undefined => {
+        const startYear = 2024; // First Easter event with achievement.
+        const animalIssueDate = new Date(animal.createdAt);
+        const easterDate = findEasterDate(animalIssueDate.getUTCFullYear());
+
+        const easterStartDate = new Date(easterDate);
+        const easterEndDate = new Date(easterDate);
+        easterEndDate.setDate(easterEndDate.getDate() + 7);
+
+        const isDuringEaster = animalIssueDate >= easterStartDate && animalIssueDate <= easterEndDate;
+
+        const isAfterStartYear = animalIssueDate.getUTCFullYear() >= startYear;
+
+        if (isDuringEaster && isAfterStartYear) {
+            if (this.achievementsPermissison.easter) {
+                const eventYear = String(animalIssueDate.getUTCFullYear()).slice(-2);
+                return `easter${eventYear}`;
+            }
         }
     };
 
@@ -300,6 +322,7 @@ abstract class AnimalsAchievementsProcessor {
             this.isFirstAnimalEver(animal),
             this.isAnniversaryAnimal(animal),
             this.isMillesimalAnimal(animal),
+            this.createdOnEaster(animal),
             this.createdOnXmas(animal),
             this.createdOnStValentinesDay(animal),
             this.createdOnHalloween(animal),
@@ -397,6 +420,7 @@ abstract class AnimalsAchievementsProcessor {
                 this.isFirstAnimalEver(animal),
                 this.isAnniversaryAnimal(animal),
                 this.isMillesimalAnimal(animal),
+                this.createdOnEaster(animal),
                 this.createdOnXmas(animal),
                 this.createdOnStValentinesDay(animal),
                 this.createdOnHalloween(animal),

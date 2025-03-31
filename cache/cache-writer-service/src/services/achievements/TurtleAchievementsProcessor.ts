@@ -21,6 +21,7 @@ const turtlesAchievementsPermission: AchievementsPermissions = {
     generation1: true,
     multigen: true,
     millesimal: true,
+    easter: true,
 };
 class TurtlesAchievementsProcessor extends AnimalsAchievementsProcessor {
     private static _instance: TurtlesAchievementsProcessor;

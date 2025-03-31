@@ -21,6 +21,7 @@ const ducksAchievementsPermission: AchievementsPermissions = {
     generation1: true,
     multigen: true,
     millesimal: true,
+    easter: true,
 };
 class DucksAchievementsProcessor extends AnimalsAchievementsProcessor {
     private static _instance: DucksAchievementsProcessor;

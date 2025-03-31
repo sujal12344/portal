@@ -20,4 +20,5 @@ export const ACHIEVEMENT_TYPES = {
     'generation1': { color: 'platinum' },
     'grownup': { color: 'platinum' },
     'easter24': { color: 'golden' },
+    'easter25': { color: 'golden' },
 };

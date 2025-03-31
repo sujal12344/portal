@@ -47,6 +47,7 @@ export type AchievementsPermissions = {
     generation1: boolean;
     multigen: boolean;
     millesimal: boolean;
+    easter: boolean;
 };
 
 export type AnimalsRepository =

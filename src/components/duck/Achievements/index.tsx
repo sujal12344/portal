@@ -32,7 +32,7 @@ const Achievements: FC<IProps> = ({ className, items = [], itemClassName, animal
             target={
                 <img
                     alt={achievement}
-                    className={itemClassName}
+                    className={cn(itemClassName, st[achievement])}
                     id={achievement}
                     src={`/ducks/achievements/${achievement}.png`}
                 />

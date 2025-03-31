@@ -21,6 +21,7 @@ const mutantsAchievementsPermission: AchievementsPermissions = {
     generation1: false,
     multigen: false,
     millesimal: true,
+    easter: true,
 };
 class MutantsAchievementsProcessor extends AnimalsAchievementsProcessor {
     private static _instance: MutantsAchievementsProcessor;
