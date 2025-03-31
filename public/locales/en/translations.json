@@ -2315,6 +2315,7 @@
         "text": "Put on a duck to send to Duck Wars",
         "export": "Export",
         "blacklisted": "Blocked",
+        "max_level": "Max level",
         "warning": "If the mantle is sent to another wallet through a method other than purchasing via the marketplace, it will be restricted and no longer usable.",
         "update_level_modal": {
             "current_level": "Current level:",

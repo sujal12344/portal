@@ -12,9 +12,8 @@ import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 import 'rc-slider/assets/index.css';
 import { IWithTranslation } from '../../../old-pages/common.types';
 import transactionService from '$/services/api/transaction';
-import { fixFloat } from '$/utils/formatNumber';
 import mantleService from '$/services/MantleService';
-import { useTranslation } from 'react-i18next';
+import { Trans, useTranslation } from 'react-i18next';
 
 const SwalWithReact = withReactContent(Swal);
 
@@ -58,13 +57,16 @@ const UpgradeMantleBody: FC<IBodyProps> = (props) => {
                 <Slider
                     min={props.currentLevel + 1}
                     step={1}
-                    max={props.currentLevel + 99}
+                    max={339}
                     onChange={setLevel}
                     defaultValue={selectedLevel}
                 />
-                {t('mantle.update_level_modal.selected_level_price')}{' '}
-                {fixFloat(selectedLevelPrice / 1e8, { maxDecimals: 4 })}
-                <p className="muted">{t('mantle.update_level_modal.upgrade_mantle_warning')}</p>
+                <p
+                    style={{ marginBottom: '10px' }}
+                >{`${t('mantle.update_level_modal.selected_level_price')} ${selectedLevelPrice}`}</p>
+                <p className="muted">
+                    <Trans i18nKey="mantle.update_level_modal.upgrade_mantle_warning" components={{ br: <br /> }} />{' '}
+                </p>
             </div>
         </div>
     );

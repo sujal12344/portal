@@ -55,6 +55,7 @@ export const reduceListItemsArtifacts = (
 export const reduceListItemsWar = (arrayItems: ItemWarArray[]): ItemWarArray[] => {
     const reducedItemsArray = Object.values(
         arrayItems.reduce((obj, item) => {
+            const key = `${item.level}-${item.blacklisted}`; // Include blacklisted status in the key
             const level = item.level;
             const artefactId = item.assetId;
             const eggInvested = item.eggInvested;
@@ -63,9 +64,9 @@ export const reduceListItemsWar = (arrayItems: ItemWarArray[]): ItemWarArray[] =
             const blacklisted = item.blacklisted;
             const artefact = { id: item.assetId, level: item.level, eggInvested, blacklisted };
 
-            obj[level] = obj[level] || { level, artefactId, type, status, artefact, count: 0 };
+            obj[key] = obj[key] || { level, artefactId, type, status, artefact, count: 0 };
 
-            obj[level].count++;
+            obj[key].count++;
             return obj;
         }, {}),
     ) as ItemWarArray[];

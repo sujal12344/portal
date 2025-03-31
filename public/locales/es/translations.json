@@ -2154,6 +2154,7 @@
         "text": "Pon un pato para enviarlo a Duck Wars",
         "export": "Exportar",
         "blacklisted": "Bloqueado",
+        "max_level": "Nivel máx",
         "warning": "Si el manto se envía a otro monedero mediante un método distinto a la compra a través del mercado, será restringido y no podrá ser utilizado.",
         "update_level_modal": {
             "current_level": "Nivel actual:",

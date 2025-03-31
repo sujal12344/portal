@@ -89,7 +89,7 @@ const FreeMantle: FC<IProps> = ({ artefact, onMantleUpgraded, onClick, num, upda
             console.error(err);
         }
     };
-
+    const isMaxLevel = level === 339;
     return (
         <Card
             background={`#${DUCK_COLORS.U}`}
@@ -98,7 +98,7 @@ const FreeMantle: FC<IProps> = ({ artefact, onMantleUpgraded, onClick, num, upda
                 !blacklisted
                     ? {
                           text: t('mantle.select_duck'),
-                          secondButton: {
+                          [!isMaxLevel ? 'secondButton' : '']: {
                               text: t('mantle.upgrade'),
                               onClick: handleUpgradeMantle,
                           },
@@ -119,7 +119,7 @@ const FreeMantle: FC<IProps> = ({ artefact, onMantleUpgraded, onClick, num, upda
                 {getLevel()}
                 {num !== undefined && num > 1 && <p className={st.number}>{num}x</p>}
             </Title>
-
+            {isMaxLevel && <p className={st.warn}>{t('mantle.max_level')}</p>}
             {blacklisted && <p className={st.warn}>{t('mantle.blacklisted')}</p>}
 
             <p className={st.text}>{t('mantle.text')}</p>
