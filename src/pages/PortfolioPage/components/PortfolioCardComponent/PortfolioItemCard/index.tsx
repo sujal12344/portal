@@ -269,6 +269,18 @@ const PortfolioItemCard = ({
                             />
                         );
                     }
+                    if (itemType === 'garages') {
+                        return (
+                            <EmptyStakingItem
+                                key={`garages-${key}`}
+                                animalType={AnimalType.EAGLES}
+                                color={key}
+                                num={value as number}
+                                onClick={() => (onClick ? onClick() : handleOpenModalForStake(AnimalType.EAGLES, key))}
+                                isSingular={false}
+                            />
+                        );
+                    }
                     return null;
                 })}
             </>

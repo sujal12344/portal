@@ -18,13 +18,29 @@ interface IProps {
     onClick?: () => void;
     num?: number;
     animalType: AnimalType;
+    isSingular?: boolean;
+    singularizeOpt?: boolean;
 }
 
-const EmptyStakingItem: FC<IProps> = ({ hideFooter, color, onClick, num, animalType }) => {
+const EmptyStakingItem: FC<IProps> = ({
+    hideFooter,
+    color,
+    onClick,
+    num,
+    animalType,
+    isSingular = true,
+    singularizeOpt = true,
+}) => {
     const { t } = useTranslation();
     const animalName = animalType.toLowerCase();
     const animalProperties = ANIMAL_PROPERTIES.find((animal) => animal.animalType === animalType);
-    const stakingItem = singularize(animalProperties?.stakingItem as string, true);
+
+    const stakingItem = isSingular
+        ? singularize(animalProperties?.stakingItem as string, singularizeOpt)
+        : animalProperties?.stakingItem;
+
+    const itemName = t(`${stakingItem}.name`);
+    const itemDescription = t(`${stakingItem}.put_${animalName}`);
 
     const bgColor = animalProperties?.colors[color];
 
@@ -42,14 +58,12 @@ const EmptyStakingItem: FC<IProps> = ({ hideFooter, color, onClick, num, animalT
             onClick={onClick}
         >
             <Title as="h3" size="h2" className={st.titleContainer}>
-                <span style={{ color: getTextColorForBackground(animalType) }}>
-                    {t(`${singularize(animalProperties?.stakingItem as string, true)}.name`)}
-                </span>
+                <span style={{ color: getTextColorForBackground(animalType) }}>{itemName}</span>
                 {num !== undefined && num > 1 && <p className={st.number}>{num}x</p>}
             </Title>
 
             <p className={st.text} style={{ color: getTextColorForBackground(animalType) }}>
-                {t(`${singularize(animalProperties?.stakingItem as string, true)}.put_${animalName}`)}
+                {itemDescription}
             </p>
         </Card>
     );

@@ -26,6 +26,7 @@ import caninesFarmingService from '$/services/api/canines-farming/instance';
 import felinesFarmingService from '$/services/api/felines-farming/instance';
 import mutantsFarmingService from '$/services/api/mutants-farming';
 import eaglesService from '$/services/api/eagles';
+import eaglesFarmingService from '$/services/api/eagles-farming/instance';
 import rebirthEagleService from '$/services/api/rebirth-eagle';
 
 export const nftsUserPageQueryKey = (
@@ -97,6 +98,7 @@ const useUserPageNfts = (
                     mutantsFarmingService.getEmptyMutariums(userAddress),
                     caninesFarmingService.getEmptyFarmingItem(userAddress),
                     felinesFarmingService.getEmptyFarmingItem(userAddress),
+                    eaglesFarmingService.getEmptyFarmingItem(userAddress),
                 ]).then((results) => {
                     return {
                         arGlasses: results[1],
@@ -107,6 +109,7 @@ const useUserPageNfts = (
                         mutariums: results[7],
                         dockings: results[8],
                         battlegrounds: results[9],
+                        garages: results[10],
                         artefacts: results[0],
                         petes: results[3],
                     };
@@ -117,6 +120,7 @@ const useUserPageNfts = (
                     turtlesService.fetchUserPageTurtleV2(userAddress),
                     caninesService.fetchUserPageCanineV2(userAddress),
                     felinesService.fetchUserPageFelinesV2(userAddress),
+                    eaglesService.fetchUserPageEagleV2(userAddress),
                     mutantsService.fetchUserPageMutantsV2(userAddress),
                     eaglesService.fetchUserPageEagleV2(userAddress),
                 ]).then((results) => results.flat());
