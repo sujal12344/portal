@@ -287,6 +287,7 @@
         "no_duck_with_same_color": "На вашей ферме нет уток с подходящим цветом фона для выбранного насеста.",
         "no_animals_with_same_color": "На вашей ферме нет {{animalType}} такого же цвета, как выбранный {{stakingItem}}.",
         "no_proper_duck": "На вашей ферме нет подходящих уток.",
+        "no_proper_arkimal": "На вашей ферме нет подходящих уток.",
         "no_tab_amount": "У тебя нет {{data}}",
         "house_activated": "Вы успешно активировали {{house}}!",
         "tooltips": {

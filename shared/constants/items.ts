@@ -146,3 +146,32 @@ export const ITEM_GROUP: Record<`ART-${string}` | 'PETE' | 'DUCK-MANTLE-0', Item
 };
 
 export const DUCK_ONLY_ITEMS: Array<`ART-${string}`> = ['ART-XSCARF', 'ART-POMP', 'ART-XHAT'];
+
+export const INCOMPATIBLE_ITEMS_NON_DUCKS_GROUP: Record<`ART-${string}`, DuckConnectionType> = {
+    'ART-XHAT': 'HEAD',
+    'ART-POMP': 'HEAD',
+    'ART-BLUESHIRT': 'TOP',
+    'ART-BUILTBODY': 'TOP',
+    'ART-FREDYSWEATER': 'TOP',
+    'ART-GUARDSUIT': 'TOP',
+    'ART-LEATHERJCKET': 'TOP',
+    'ART-PEPESHIRT': 'TOP',
+    'ART-ROYALCOAT': 'TOP',
+    'ART-TANKTOP': 'TOP',
+    'ART-TRENCHCOAT': 'TOP',
+    'ART-TUXEDO': 'TOP',
+    'ART-WASSERMANVST': 'TOP',
+    'ART-ICECREAM': 'LEFT_WING',
+    'ART-ORB': 'LEFT_WING',
+    'ART-TOMMYGUN': 'LEFT_WING',
+    'ART-UMBRELLA': 'LEFT_WING',
+    'ART-KATANA': 'RIGHT_WING',
+    'ART-SCEPTER': 'RIGHT_WING',
+    'ART-SHOPBAG': 'RIGHT_WING',
+    'ART-SABER-PUR': 'RIGHT_WING',
+    'ART-SABER-BLU': 'RIGHT_WING',
+    'ART-SABER-YEL': 'RIGHT_WING',
+    'ART-SABER-RED': 'RIGHT_WING',
+    'ART-SABER-GRN': 'RIGHT_WING',
+    'ART-XSCARF': 'ACCESSORY',
+};

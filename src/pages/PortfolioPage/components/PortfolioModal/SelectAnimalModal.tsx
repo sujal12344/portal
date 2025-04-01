@@ -13,12 +13,14 @@ import PortfolioCardComponent from '../PortfolioCardComponent';
 import useAuth from '$/hooks/useAuth';
 import useUserPageNfts from '../../hooks/useUserPageNfts';
 import { QueryClient } from 'react-query';
-import { ANIMAL_TYPE_BY_PREFIX, DUCK_ONLY_ITEMS, WEARABLE_ITEM_GROUP } from '$shared/constants';
+import { ANIMAL_TYPE_BY_PREFIX, INCOMPATIBLE_ITEMS_NON_DUCKS_GROUP, WEARABLE_ITEM_GROUP } from '$shared/constants';
 import { selectTransactionByCode } from '../../utils/transactions';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import { ModalConfigsFilterActions } from '../../utils/types';
 import { selectModalTexts } from '../../utils/functions';
 import { AllAnimalProps, AnimalConnection, AnimalType } from '$shared/types/animals';
+import Button from '$/components/common/Button';
+import { useEffect, useState } from 'react';
 
 const SelectAnimalModal = ({ queryClient }: { queryClient: QueryClient }) => {
     const { userAddress, authType } = useAuth();
@@ -27,9 +29,13 @@ const SelectAnimalModal = ({ queryClient }: { queryClient: QueryClient }) => {
     const setMoreModalOpen = useSetRecoilState(portfolioMoreModalAtom);
     const setClaimedNftsId = useSetRecoilState(claimedNftsIdAtom);
     const { queryBy, itemProperties, filterAction, itemId } = useRecoilValue(portfolioAnimalModalConfigsAtom);
-    const { data, isFetched } = useUserPageNfts(queryBy, userAddress, queryClient, {});
+    const { data, isFetched, refetch } = useUserPageNfts(queryBy, userAddress, queryClient, {});
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const { data: potionFee } = useOracleStaticValue('potionFee');
+    const [selectedAnimal, setSelectedAnimal] = useState(AnimalType.DUCKS);
+    const animalButtons = Object.values(AnimalType);
+    const artefactType = WEARABLE_ITEM_GROUP[itemProperties?.name];
+    const isDuckOnly = Object.keys(INCOMPATIBLE_ITEMS_NON_DUCKS_GROUP).includes(itemProperties?.name);
     let fee = extraFee;
     const nfts = data as AllAnimalProps[] | undefined; // useUserPageNfts return a unknown type, so it's needed here.
 
@@ -52,7 +58,6 @@ const SelectAnimalModal = ({ queryClient }: { queryClient: QueryClient }) => {
         if (filterAction === ModalConfigsFilterActions.WEAR) {
             const forbiddenCombinationHeadTypes = ['HEAD', 'HELMET', 'MASK'];
             // TODO: create a separate wearable const for each animal to blocks weird combinations.
-            const artefactType = WEARABLE_ITEM_GROUP[itemProperties.name];
 
             const filteredNfts = unlockedNfts?.filter(
                 (
@@ -69,7 +74,7 @@ const SelectAnimalModal = ({ queryClient }: { queryClient: QueryClient }) => {
                     (!animal.name.endsWith('-JU') || (animal.name.endsWith('-JU') && artefactType === 'PET')),
             );
 
-            if (DUCK_ONLY_ITEMS.includes(itemProperties.name)) {
+            if (isDuckOnly) {
                 if (itemProperties.name === 'ART-POMP') {
                     return filteredNfts?.filter(
                         (nft) =>
@@ -100,6 +105,12 @@ const SelectAnimalModal = ({ queryClient }: { queryClient: QueryClient }) => {
     const animalType = Object.values(AnimalType).find((item) => item === queryBy);
     const { description, header } = selectModalTexts(filterAction as ModalConfigsFilterActions, t, animalType);
 
+    useEffect(() => {
+        if (open) {
+            setSelectedAnimal(AnimalType.DUCKS);
+        }
+    }, [open]);
+
     return (
         <Modal isOpen={open} size="xl" toggle={() => setOpen(false)}>
             <ModalHeader toggle={() => setOpen(false)}>
@@ -110,39 +121,57 @@ const SelectAnimalModal = ({ queryClient }: { queryClient: QueryClient }) => {
                 <span className={st.description}>
                     <span>{description}</span>
                 </span>
+                <div className={st.animalTypes}>
+                    {animalButtons.map((item) => {
+                        return (
+                            <Button
+                                color={item === selectedAnimal ? 'default' : 'darkGray'}
+                                shape="square"
+                                key={item}
+                                onClick={() => setSelectedAnimal(item)}
+                                disabled={isDuckOnly && item !== AnimalType.DUCKS}
+                            >
+                                {t(`animals.${item.toLowerCase()}s`)}
+                            </Button>
+                        );
+                    })}
+                </div>
                 <CardsContainer>
-                    {filteredNfts?.map((animal) => (
-                        <PortfolioCardComponent
-                            key={animal.assetId}
-                            nftType={queryBy}
-                            params={animal}
-                            itemType={animal.type}
-                            withoutLink
-                            buttonText={t('common.select')}
-                            onClick={async () => {
-                                await selectTransactionByCode({
-                                    authType,
-                                    t,
-                                    extraFee: fee,
-                                    animalId: animal.assetId,
-                                    transactionCode: filterAction,
-                                    stakeItemColor: itemProperties, // this just exist when the action is farming
-                                    nftType: animal.type,
-                                    artefactId: itemId,
-                                    itemName: animal.name,
-                                    artefact: itemProperties,
-                                });
-                                setMoreModalOpen(false);
-                                setOpen(false);
-                                setClaimedNftsId(`${animal.assetId}${itemId}${itemProperties}`);
-                            }}
-                        />
-                    ))}
+                    {filteredNfts
+                        ?.filter((animal) => ANIMAL_TYPE_BY_PREFIX[animal.type] === selectedAnimal)
+                        .map((animal) => (
+                            <PortfolioCardComponent
+                                key={animal.assetId}
+                                nftType={queryBy}
+                                params={animal}
+                                itemType={animal.type}
+                                withoutLink
+                                buttonText={t('common.select')}
+                                onClick={async () => {
+                                    await selectTransactionByCode({
+                                        authType,
+                                        t,
+                                        extraFee: fee,
+                                        animalId: animal.assetId,
+                                        transactionCode: filterAction,
+                                        stakeItemColor: itemProperties, // this just exist when the action is farming
+                                        nftType: animal.type,
+                                        artefactId: itemId,
+                                        itemName: animal.name,
+                                        artefact: itemProperties,
+                                    });
+                                    setMoreModalOpen(false);
+                                    setOpen(false);
+                                    setClaimedNftsId(`${animal.assetId}${itemId}${itemProperties}`);
+                                    refetch();
+                                }}
+                            />
+                        ))}
                 </CardsContainer>
 
                 {filteredNfts?.length === 0 && (
                     <Alert color="warning text-center">
-                        <Trans i18nKey="portfolio.no_proper_duck" />
+                        <Trans i18nKey="portfolio.no_proper_arkimal" />
                     </Alert>
                 )}
             </ModalBody>

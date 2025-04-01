@@ -40,7 +40,7 @@ const MoreArtefactsModal = () => {
                 </span>
                 <CardsContainer>
                     {nftsList?.map((artefact) => (
-                        <PortfolioItemCard params={artefact} itemType="artefacts" isForModal />
+                        <PortfolioItemCard key={artefact.assetId} params={artefact} itemType="artefacts" isForModal />
                     ))}
                 </CardsContainer>
             </ModalBody>

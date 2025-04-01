@@ -371,6 +371,7 @@
         "no_turtles_with_same_color": "No hay tortugas en tu granja del mismo color que la playa seleccionada.",
         "no_animals_with_same_color": "No hay {{animalType}} en tu granja del mismo color que la {{stakingItem}} seleccionada.",
         "no_proper_duck": "No tienes el pato adecuado para el artículo.",
+        "no_proper_arkimal": "No tienes el Arkimal adecuado para el artículo.",
         "no_proper_artefact": "No tienes ningún artefacto adecuado para el artículo.",
         "claim_rewards": "Reclamar Recompensas (Máx 7)",
         "claim_rewards_turtle": "Reclamar Recompensas",
@@ -3257,8 +3258,8 @@
                 "empty": "No puedes poner ningun pato en la casa"
             },
             "select_duck_to_dress": {
-                "title": "Selecciona un pato",
-                "empty": "No hay pato que puedas vestir"
+                "title": "Selecciona un arkimal",
+                "empty": "No hay arkimal que puedas vestir"
             },
             "select_artefact_to_use": {
                 "title": "Selecciona un artefacto",
