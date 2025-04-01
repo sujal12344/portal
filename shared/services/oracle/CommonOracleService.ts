@@ -41,6 +41,7 @@ abstract class CommonOracleService extends AbstractDataFetcher<AllData> {
         potionFee: 'static_potionFee',
         veggPerchFee: 'static_veggPerchFee',
         perchFee: 'static_perchFee',
+        turtleBeachFee: 'static_turtleBeachFee',
         caninePerchFee: 'static_caninePerchFee',
         felinePerchFee: 'static_felinePerchFee',
         duplicatorFee: 'static_duplicatorFee',

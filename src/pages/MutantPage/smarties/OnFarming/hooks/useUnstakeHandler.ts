@@ -46,7 +46,7 @@ const useOnFarmingHandlers = (): (() => Promise<void>) => {
             await invokeUnstake();
             imageCacheReset();
 
-            showSuccessMessage(t, 'turtlepage.farming.removed_from_farming');
+            showSuccessMessage(t, 'turtle_page.farming.removed_from_farming');
         } catch (err) {
             showError(err, t);
         }

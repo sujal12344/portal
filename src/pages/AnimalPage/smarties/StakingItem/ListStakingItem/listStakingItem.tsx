@@ -4,8 +4,6 @@ import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
 
 import { ANIMAL_PROPERTIES } from '$shared/constants';
-import { CANINE_COLORS } from '$shared/constants/canines';
-import { FELINE_COLORS } from '$shared/constants/felines';
 import { isJackpot } from '$shared/domain/ducks';
 import { AnimalType } from '$shared/types/animals';
 import { singularize } from '$shared/utils';
@@ -20,6 +18,7 @@ import ContentBlock from '$/pages/DuckPage/components/ContentBlock';
 import SelectedButton from '../SelectButton/SelectButton';
 import ShowStakingItem from '../ShowStakingItem';
 import st from './listStakingItem.module.scss';
+import { findFarmingFeeKey } from '$/pages/AnimalPage/config';
 
 type ListStakingItemsProps = {
     animalType: AnimalType;
@@ -31,6 +30,7 @@ const ListStakingItems: FC<ListStakingItemsProps> = ({ animalType }: ListStaking
     const { t } = useTranslation();
     const stakingItemTranslation = singularize(
         ANIMAL_PROPERTIES.find((animal) => animal.animalType === animalType)?.stakingItem ?? '',
+        animalType === AnimalType.TURTLES,
     );
     const {
         userHasStakingItems,
@@ -42,9 +42,11 @@ const ListStakingItems: FC<ListStakingItemsProps> = ({ animalType }: ListStaking
     const { data: stakingitem } = useStakingItem(animalType);
     const [availableStakingItem, setAvailableStakingItem] = useState<string[]>([]);
     const [selectedValue, setSelectedValue] = useState('');
-    const { data: price } = useOracleStaticValue(`${animalName}PerchFee` as 'caninePerchFee' | 'felinePerchFee');
+    const { data: price } = useOracleStaticValue(findFarmingFeeKey(animalType));
     const { data: stakingItemPrice } = useStakingItemPrice(Number(price));
-    const discountedPrice = useDiscountedPrice(price);
+    const discountedPrice = useDiscountedPrice(price as integer, animalType === AnimalType.TURTLES);
+    const animalProps = ANIMAL_PROPERTIES.find((prop) => prop.animalType === animalType);
+
     if (!animalDetails?.name) throw Error(`missing ${animalType}`);
 
     useEffect(() => {
@@ -52,10 +54,10 @@ const ListStakingItems: FC<ListStakingItemsProps> = ({ animalType }: ListStaking
             const listStakingItem = Object.keys(stakingitem).filter((key) => stakingitem[key] > 0);
             setAvailableStakingItem(listStakingItem);
             if (listStakingItem.length === 0 && isJackpot(animalDetails)) {
-                setAvailableStakingItem(['A', 'B', 'C', 'D']);
+                setAvailableStakingItem(Object.keys(animalProps!.colors));
             }
         }
-    }, [animalDetails, stakingitem]);
+    }, [animalDetails, stakingitem, animalProps]);
 
     const handleButtonClick = (value: string) => {
         setSelectedValue(value);
@@ -63,9 +65,7 @@ const ListStakingItems: FC<ListStakingItemsProps> = ({ animalType }: ListStaking
     };
     const mappedPerchItems = () =>
         availableStakingItem.map((index) => {
-            const stakingitemColor = `#${
-                animalType === AnimalType.CANINES ? CANINE_COLORS[index] : FELINE_COLORS[index]
-            }`;
+            const stakingitemColor = `#${animalProps?.colors[index]}`;
             return (
                 <div key={index}>
                     <SelectedButton value={index} selectedValue={selectedValue} handleButtonClick={handleButtonClick}>

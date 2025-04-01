@@ -10,7 +10,7 @@ import Button from '$/components/common/Button';
 import { authService } from '$/services/authentication';
 import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 import transactionService from '$/services/api/transaction';
-import useTurtleFarmingStats from '$/pages/TurtlePage/hooks/useFarmingStats';
+import useTurtleFarmingStats from '../../../../hooks/useTurtleFarmingStats';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import useAuth from '$/hooks/useAuth';
 import { claimedNftsIdAtom, isPortfolioFetchedAtom, nftsAtom } from '$/pages/PortfolioPage/utils/atoms';

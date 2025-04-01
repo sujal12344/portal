@@ -41,6 +41,7 @@ type FelinePeteRebirthPrice = ContractIntegerData<'static_felinePeteRebirthPrice
 type EagleRebirthPrice = ContractIntegerData<'static_eagleRebirthPrice'>;
 type VeggPerchPrice = ContractIntegerData<'static_veggPerchFee'>;
 type PerchPrice = ContractIntegerData<'static_perchFee'>;
+type BeachPrice = ContractIntegerData<'static_turtleBeachFee'>;
 export type MutariumPrice = ContractIntegerData<'static_mutariumFee'>;
 export type PerchPriceCanine = ContractIntegerData<'static_caninePerchFee'>;
 export type PerchPriceFeline = ContractIntegerData<'static_felinePerchFee'>;
@@ -87,6 +88,7 @@ export type AllData =
     | EagleRebirthPrice
     | VeggPerchPrice
     | PerchPrice
+    | BeachPrice
     | MutariumPrice
     | PerchPriceCanine
     | PerchPriceFeline

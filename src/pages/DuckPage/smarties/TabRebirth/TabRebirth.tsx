@@ -66,6 +66,7 @@ const TabRebirth: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
                 assetId,
                 rebirthPriceInt,
                 0 as integer,
+                0 as integer,
                 extraFee as integer,
                 AnimalType.DUCKS,
             );

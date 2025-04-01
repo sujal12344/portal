@@ -57,7 +57,7 @@ const TabFarming: FC = () => {
             <Header
                 title={
                     <Trans
-                        i18nKey="turtlepage.farming_tab.title"
+                        i18nKey="turtle_page.farming_tab.title"
                         components={{ span: <Text className={st.transparentBlack} /> }}
                         values={{ value: data?.farmingPower?.toFixed(0) }}
                     />

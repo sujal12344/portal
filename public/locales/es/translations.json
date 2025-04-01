@@ -1161,6 +1161,9 @@
         "farming_tab": {
             "title": "Enviar para farming <span>{{value}} EGG/mo</span>",
             "button_free_text": "Enviar para farming",
+            "button_text_discount": "Enviar para farming por {{eggValue}} VEGG, ahorraste {{vEggsValue}} EGG",
+            "button_text_vegg": "Enviar para farming por {{eggValue}} VEGG",
+            "button_text_full_price": "Enviar para farming por {{eggValue}} EGG",
             "button_text": "Enviar para farming por {{value}} EGG, ahorra {{spentValue}} EGG",
             "insufficient_funds_text": "Necesitas {{value}} EGG.",
             "rules": {
@@ -1297,33 +1300,36 @@
             "link": "Volver a la pestaña principal"
         }
     },
-    "turtlepage": {
-        "farming": {
+    "turtle_page": {
+        "on_farming": {
             "removed_from_farming": "Has eliminado la tortuga de la granja.",
             "successfully_claimed_spice": "¡Has reclamado Spice con éxito!"
         },
         "main_tab": {
             "actions": {
-                "farming": "Farming Spice"
+                "farming": "Cultivar Spice"
             }
         },
         "farming_tab": {
-            "title": "Enviar al farming: <span>{{value}} Poder de Farming</span>",
+            "title": "Enviar a la granja: <span>{{value}} Poder de cultivo</span>",
             "automatically_purchase": "La playa se comprará automáticamente.",
             "transaction_fee": "Tarifa de transacción {{value}} EGG.",
+            "button_text_discount": "Enviar a la granja por {{eggValue}} VEGG, ahorraste {{vEggsValue}} EGG",
+            "button_text_vegg": "Enviar a la granja por {{eggValue}} VEGG",
+            "button_text_full_price": "Enviar a la granja por {{eggValue}} EGG",
             "beach": {
                 "with_beach_title": "Tienes una playa disponible.",
-                "with_perch_select": "Seleccione color de playa: ",
-                " without_beach_title": "No tienes playa.",
-                " without_beach_text": "El costo de la playa es 2 EGG. La playa no se puede vender, pero se puede usar con otra tortuga."
+                "with_perch_select": "Selecciona el color de la playa: ",
+                "without_beach_title": "No tienes una playa.",
+                "without_beach_text": "El costo de la playa es 2 EGG. No se puede vender, pero se puede usar con otra tortuga."
             },
             "rules": {
                 "title": "Reglas",
                 "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs",
-                "text_1": "Para generar recompensas, <span>necesitas una playa del mismo color que el fondo de la tortuga que cuesta 2 eggs </span>. La playa no se puede vender, pero se puede usar con otra tortuga.",
-                "text_2": "<span>El poder de la granja de tortugas es fijo</span>, dependiendo de la cantidad de genes únicos.",
-                "text_3": "<span>50%</span> de todo el <span>SPICE</span> gastado se utiliza como recompensa para las tortugas.",
-                "text_4": "La <span>parte de la tortuga</span> depende de su poder de farming.",
+                "text_1": "Para generar recompensas, <span>necesitas una playa del mismo color que el fondo de la tortuga, que cuesta 2 EGG</span>. La playa no se puede vender, pero se puede usar con otra tortuga.",
+                "text_2": "<span>El poder de cultivo de la tortuga es fijo</span> y depende de la cantidad de genes únicos.",
+                "text_3": "<span>El 50%</span> de todo el <span>SPICE</span> gastado se usa como recompensa de staking para las tortugas.",
+                "text_4": "La <span>participación de la tortuga</span> depende de su poder de cultivo.",
                 "text_5": "Puedes reclamar <span>SPICE</span> en cualquier momento."
             }
         },
@@ -1332,12 +1338,12 @@
             "marketplace": {
                 "tab_label": "Mercado",
                 "instruction": {
-                    "text_1": "Precio inicial: monto mínimo para realizar una oferta",
-                    "text_2": "Precio de compra: el usuario que pague este precio puede obtener esta tortuga instantáneamente sin su aprobación",
-                    "text_3": "El contrato inteligente tomará el {{ feeAmount }}% de un acuerdo como una tarifa según EGGnomics."
+                    "text_1": "Precio inicial: monto mínimo para hacer una oferta",
+                    "text_2": "Precio de compra directa: el usuario que pague este precio puede obtener la tortuga al instante sin tu aprobación",
+                    "text_3": "{{ feeAmount }}% de la transacción será cobrado como tarifa por el contrato inteligente según la EGGnomics."
                 },
                 "initial_price": "Precio inicial",
-                "buyout_price": "Precio de compra",
+                "buyout_price": "Precio de compra directa",
                 "optional_comment": "Comentario opcional",
                 "btn_text": "Iniciar subasta"
             }
@@ -1345,46 +1351,52 @@
         "rebirth_tab": {
             "title": "Renacimiento",
             "text": "Quema la tortuga para tener la oportunidad de obtener una de las siguientes recompensas. El renacimiento no se puede revertir.",
-            "btn_text": "Quemar para obtener {{rebirthPrice}} EGG, {{showWavesPrice}} Waves, {{showSpicePrice}} $SPICE, guardar {{rebirthSpentCoupuns}} EGG",
-            "btn_free_text": "Grabar durante {{showWavesPrice}}Waves, {{showSpicePrice}} $SPICE, guardar {{rebirthSpentCoupuns}} EGG",
+            "btn_text": "Quemar por {{rebirthPrice}} EGG, {{showWavesPrice}} Waves, {{showSpicePrice}} $SPICE",
+            "btn_discount_text": "Quemar por {{rebirthPrice}} EGG, {{showWavesPrice}} Waves, {{showSpicePrice}} $SPICE, ahorraste {{rebirthSpentCoupuns}} EGG",
+            "btn_free_text": "Quemar por {{showWavesPrice}} Waves, {{showSpicePrice}} $SPICE, ahorraste {{rebirthSpentCoupuns}} EGG",
             "chances": {
                 "phoenix": "Pato Phoenix Jackpot",
                 "genesis": "Pato Génesis ÚNICO",
-                "gene_artefact": "Artefacto de gen gratis",
+                "gene_artefact": "Artefacto Genético Gratis",
+                "feed_5": "Artefacto de límite de alimentación +5",
                 "feed_10": "Artefacto de límite de alimentación +10",
-                "feed_50": "+50 Límite de alimentación Artefacto",
+                "feed_15": "Artefacto de límite de alimentación +15",
+                "feed_20": "Artefacto de límite de alimentación +20",
+                "feed_25": "Artefacto de límite de alimentación +25",
+                "feed_50": "Artefacto de límite de alimentación +50",
                 "feed_100": "Artefacto de límite de alimentación +100",
-                "art_snake": "Serpiente mascota",
-                "art_roboduck": "Mascota Roboduck",
+                "feed_500": "Artefacto de límite de alimentación +500",
+                "art_snake": "Mascota Serpiente",
+                "art_roboduck": "Mascota Pato Robot",
                 "art_crown": "Corona",
                 "art_katana": "Katana",
                 "art_scepter": "Cetro",
-                "art_builtbody": "Cuerpo construido",
+                "art_builtbody": "Cuerpo musculoso",
                 "glasses": "Gafas AR",
-                "suit": "Traje de corredor",
-                "duckling": "{{ level }} $SPICE patito",
-                "duckling_one": "20% patito",
-                "duckling_two": "40% patito",
-                "duckling_three": "80% patito",
-                "perch": "Nido",
-                "art_fire_armour": "Armadura de conjunto de fuego",
-                "art_fire_shield": "Escudo de la suite de fuego",
-                "art_fire_tail": "Cola de la Suite de Fuego",
+                "duckling": "Patito {{ level }} $SPICE",
+                "duckling_one": "20% Patito",
+                "duckling_two": "40% Patito",
+                "duckling_three": "80% Patito",
+                "perch": "Percha",
+                "art_fire_armour": "Armadura de Fuego",
+                "art_fire_shield": "Escudo de Fuego",
+                "art_fire_tail": "Cola de Fuego",
                 "beach_d": "Playa D",
                 "beach_s": "Playa S",
                 "beach_r": "Playa R",
                 "beach_g": "Playa G",
                 "turtle_genesis": "Tortuga Génesis",
                 "art_cracker": "Cascanueces",
-                "xmas_turtle_23": "Tortuga de NAVIDAD 2023",
-                "art_mutarium_d": "Mutario D",
-                "art_mutarium_g": "Mutario G"
+                "xmas_turtle_23": "Tortuga NAVIDAD 2023",
+                "art_mutarium_d": "Mutarium D",
+                "art_mutarium_g": "Mutarium G"
             }
         },
         "locked": {
-            "text": "La tortuga está bloqueada en otro contrato inteligente. ¡Para continuar, desbloquéalo primero!",
+            "text": "La tortuga está bloqueada en otro contrato inteligente. Para continuar, ¡desbloquéala primero!",
             "link": "Volver a la pestaña principal"
-        }
+        },
+        "full_guide_link": "Guía completa"
     },
     "mutantpage": {
         "full_guide_link": "Guía Completa",
@@ -1400,6 +1412,9 @@
             "legacy_title": "Enviar a la granja <span>{{value}} EGG/mes</span>",
             "title": "Enviar a la granja y obtener <span>recompensas</span>",
             "button_free_text": "Enviar a la granja",
+            "button_text_discount": "Enviar para farming por {{eggValue}} VEGG, ahorraste {{vEggsValue}} EGG",
+            "button_text_vegg": "Enviar para farming por {{eggValue}} VEGG",
+            "button_text_full_price": "Enviar para farming por {{eggValue}} EGG",
             "button_text": "Enviar a la granja por {{value}} EGG, guardado {{spentValue}} EGG",
             "insufficient_funds_text": "Necesitas {{value}} EGG.",
             "rules": {
@@ -1446,6 +1461,9 @@
         "farming_tab": {
             "title": "Enviar a la granja: <span>{{value}} Poder de Cultivo</span>",
             "button_free_text": "Enviar para farming",
+            "button_text_discount": "Enviar para farming por {{eggValue}} VEGG, ahorraste {{vEggsValue}} EGG",
+            "button_text_vegg": "Enviar para farming por {{eggValue}} VEGG",
+            "button_text_full_price": "Enviar para farming por {{eggValue}} EGG",
             "rules": {
                 "title": "Reglas",
                 "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs",
@@ -1500,6 +1518,9 @@
     "feline_page": {
         "full_guide_link": "Guía Completa",
         "button_free_text": "Enviar para farming",
+        "button_text_discount": "Enviar para farming por {{eggValue}} VEGG, ahorraste {{vEggsValue}} EGG",
+        "button_text_vegg": "Enviar para farming por {{eggValue}} VEGG",
+        "button_text_full_price": "Enviar para farming por {{eggValue}} EGG",
         "main_tab": {
             "on_farming": {
                 "claim_btn": "Reclamar {{value}} PETE",
@@ -1561,6 +1582,9 @@
     "eagle_page": {
         "full_guide_link": "Guía Completa",
         "button_free_text": "Enviar para farming",
+        "button_text_discount": "Enviar para farming por {{eggValue}} VEGG, ahorraste {{vEggsValue}} EGG",
+        "button_text_vegg": "Enviar para farming por {{eggValue}} VEGG",
+        "button_text_full_price": "Enviar para farming por {{eggValue}} EGG",
         "main_tab": {
             "on_farming": {
                 "claim_btn": "Reclamar {{value}} PUZZLE",

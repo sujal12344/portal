@@ -21,7 +21,9 @@ import { useOwnedByCurrentAddress } from '../../hooks';
 import RebirthOutcomes from '../RebirthOutcomes/RebirthOutcomes';
 import st from './TabRebirth.module.scss';
 import Swal from 'sweetalert2';
-import { OracleData } from '$shared/services/oracle';
+import { findRebirthFeeKey, selectRebirthButtonText } from '../../config';
+import useDiscountedPrice from '$/hooks/balances/useDiscountedPrice';
+import { toEggs } from '$shared/domain/amounts';
 
 type TabRebirthProps = {
     animal: AnimalType;
@@ -37,19 +39,11 @@ const TabRebirth: FC<TabRebirthProps> = ({ animal }: { animal: AnimalType }) => 
     const { data: { assetId } = {} } = useAnimalDetailsV2(nftId || '', animal);
 
     const { data: extraFee } = useOracleStaticValue('extraFee');
-    const firstRebirthAssetPrice = (() => {
-        if (animal === AnimalType.FELINES) return 'Pete';
-        if (animal === AnimalType.EAGLES) return '';
-        return 'Waves';
-    })();
 
-    const secondRebirthAssetPrice = animal === AnimalType.TURTLES ? 'Spice' : 'undefined';
-    const { data: firstRebirthPrice } = useOracleStaticValue(
-        `${animalName}${firstRebirthAssetPrice}RebirthPrice` as keyof OracleData,
-    );
-    const { data: secondRebirthPrice } = useOracleStaticValue(
-        `${animalName}${secondRebirthAssetPrice}RebirthPrice` as 'turtleSpiceRebirthPrice',
-    );
+    const { data: firstRebirthPrice } = useOracleStaticValue(findRebirthFeeKey(animal));
+    const { data: secondRebirthPrice = 0 } = useOracleStaticValue(findRebirthFeeKey(animal, 2));
+    const { data: thirdRebirthPrice = 0 } = useOracleStaticValue(findRebirthFeeKey(animal, 3));
+    const { discountedPrice, spentCoupons } = useDiscountedPrice(thirdRebirthPrice as integer);
 
     const showWavesPrice = ((firstRebirthPrice as integer) || 0) / 1e8;
 
@@ -81,7 +75,8 @@ const TabRebirth: FC<TabRebirthProps> = ({ animal }: { animal: AnimalType }) => 
                 authType,
                 assetId,
                 firstRebirthPrice as integer,
-                secondRebirthPrice ?? (0 as integer),
+                secondRebirthPrice as integer,
+                discountedPrice as integer,
                 extraFee as integer,
                 animal,
             );
@@ -97,7 +92,7 @@ const TabRebirth: FC<TabRebirthProps> = ({ animal }: { animal: AnimalType }) => 
 
     return (
         <>
-            <Header title={t('turtlepage.rebirth_tab.title')} className={st.title} />
+            <Header title={t('turtle_page.rebirth_tab.title')} className={st.title} />
 
             <p className={st.text}>{t(`${animalName}_page.rebirth_tab.text`)}</p>
 
@@ -106,9 +101,15 @@ const TabRebirth: FC<TabRebirthProps> = ({ animal }: { animal: AnimalType }) => 
                 {isOwnedByCurrentAddress && (
                     <LockedIfBusy>
                         <Button fluid size="medium" onClick={handleReborn}>
-                            {t(`${animalName}_page.rebirth_tab.btn_text`, {
-                                showWavesPrice,
-                            })}
+                            {t(
+                                `${animalName}_page.rebirth_tab.${selectRebirthButtonText(animal, { discountedPrice, spentCoupons })}`,
+                                {
+                                    showWavesPrice,
+                                    rebirthPrice: toEggs(discountedPrice),
+                                    showSpicePrice: toEggs(secondRebirthPrice as integer),
+                                    rebirthSpentCoupons: toEggs(spentCoupons),
+                                },
+                            )}
                         </Button>
                     </LockedIfBusy>
                 )}

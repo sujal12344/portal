@@ -11,7 +11,7 @@ import { getItems } from './config';
 import { useLocation } from 'react-router';
 import { PortfolioTabs } from '$/pages/PortfolioPage/utils/types';
 import useTurtleStatsData from '$/pages/PortfolioPage/hooks/useTurtleStatsData';
-import useTurtleFarmingStats from '$/pages/TurtlePage/hooks/useFarmingStats';
+import useTurtleFarmingStats from '../../../hooks/useTurtleFarmingStats';
 import { singularize } from '$shared/utils';
 
 type Props = {

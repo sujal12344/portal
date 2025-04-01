@@ -98,6 +98,7 @@ interface DappAnimal {
     dapp: string;
     asset: string | null;
     secondAsset?: string | null;
+    thirdAsset?: string | null;
 }
 
 interface DappAnimalMap {
@@ -174,8 +175,9 @@ class AuthenticationService {
         },
         [AnimalType.TURTLES]: {
             dapp: TURTLE_REBIRTH_DAPP_ADDRESS,
-            asset: EGG_ASSET_ID,
+            asset: WAVES_ASSET_ID,
             secondAsset: SPICE_ASSET_ID,
+            thirdAsset: EGG_ASSET_ID,
         },
         [AnimalType.CANINES]: {
             dapp: CANINE_REBIRTH_DAPP_ADDRESS,
@@ -1410,7 +1412,7 @@ class AuthenticationService {
         const txOptions = {
             dApp: dappAnimalMap.dapp,
             call: {
-                function: 'buyPerch',
+                function: animal === AnimalType.TURTLES ? 'buyBeach' : 'buyPerch',
                 args: [
                     {
                         type: 'string',
@@ -2119,6 +2121,7 @@ class AuthenticationService {
         assetId,
         rebirthPrice: integer | undefined,
         secondRebirthPrice: integer | undefined,
+        thirdRebirthPrice: integer | undefined,
         extraFee: integer,
         animalType: AnimalType,
     ) => {
@@ -2129,7 +2132,7 @@ class AuthenticationService {
             },
         ];
 
-        if ((extraFee && animalType === AnimalType.TURTLES) || animalType === AnimalType.DUCKS) {
+        if (extraFee && animalType === AnimalType.DUCKS) {
             payments.push({
                 assetId: WAVES_ASSET_ID,
                 amount: extraFee,
@@ -2141,12 +2144,20 @@ class AuthenticationService {
                 amount: rebirthPrice,
             });
         }
-        if (secondRebirthPrice && this.dappAnimalRebirth[animalType].secondAsset) {
+        if (secondRebirthPrice && animalType === AnimalType.TURTLES) {
             payments.push({
                 assetId: this.dappAnimalRebirth[animalType].secondAsset,
                 amount: secondRebirthPrice,
             });
         }
+
+        if (thirdRebirthPrice && animalType === AnimalType.TURTLES) {
+            payments.push({
+                assetId: this.dappAnimalRebirth[animalType].thirdAsset,
+                amount: thirdRebirthPrice,
+            });
+        }
+
         if ((extraFee && animalType === AnimalType.FELINES) || animalType === AnimalType.EAGLES) {
             payments.push({
                 assetId: WAVES_ASSET_ID,
@@ -2159,7 +2170,7 @@ class AuthenticationService {
             call: {
                 function: 'initRebirth',
                 args:
-                    animalType === AnimalType.DUCKS
+                    animalType === AnimalType.DUCKS || animalType === AnimalType.TURTLES
                         ? [
                               {
                                   type: 'string',

@@ -22,11 +22,11 @@ const SandBlock: FC = () => {
 
             <Title as="p" size="h2" className={cn(st.perchTitle, { [st.noPerchText]: !userHasMutariums })}>
                 {userHasMutariums
-                    ? t('turtlepage.farming_tab.beach.with_beach_title')
-                    : t('turtlepage.farming_tab.beach.without_beach_title')}
+                    ? t('turtle_page.farming_tab.beach.with_beach_title')
+                    : t('turtle_page.farming_tab.beach.without_beach_title')}
             </Title>
 
-            {!userHasMutariums && <p>{t('turtlepage.farming_tab.beach.without_beach_text')}</p>}
+            {!userHasMutariums && <p>{t('turtle_page.farming_tab.beach.without_beach_text')}</p>}
         </ContentBlock>
     );
 };

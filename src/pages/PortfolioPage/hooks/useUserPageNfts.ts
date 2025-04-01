@@ -92,7 +92,7 @@ const useUserPageNfts = (
                     warsService.fetchFreeMantlesV2(userAddress),
                     peteService.getAllPete(userAddress),
                     farmingService.getEmptyPerches(userAddress),
-                    turtlesFarmingService.getEmptySands(userAddress),
+                    turtlesFarmingService.getEmptyFarmingItem(userAddress),
                     veggFarmingService.getEmptyPerches(userAddress),
                     mutantsFarmingService.getEmptyMutariums(userAddress),
                     caninesFarmingService.getEmptyFarmingItem(userAddress),

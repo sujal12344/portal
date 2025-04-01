@@ -48,7 +48,7 @@ const TabTrade: FC = () => {
 
     return (
         <>
-            <Header title={t('turtlepage.trade_tab.title')} titleClassName={st.mainTitle}>
+            <Header title={t('turtle_page.trade_tab.title')} titleClassName={st.mainTitle}>
                 <TabsMenu
                     className={st.tabs}
                     tabClassName={st.tab}
@@ -60,15 +60,15 @@ const TabTrade: FC = () => {
 
             <ul className={st.list}>
                 <BulletListItem>
-                    <Trans key="1" i18nKey={`turtlepage.trade_tab.${currentTab}.instruction.text_1`} />
+                    <Trans key="1" i18nKey={`turtle_page.trade_tab.${currentTab}.instruction.text_1`} />
                 </BulletListItem>
                 <BulletListItem>
-                    <Trans key="1" i18nKey={`turtlepage.trade_tab.${currentTab}.instruction.text_2`} />
+                    <Trans key="1" i18nKey={`turtle_page.trade_tab.${currentTab}.instruction.text_2`} />
                 </BulletListItem>
                 <BulletListItem>
                     <Trans
                         key="1"
-                        i18nKey={`turtlepage.trade_tab.${currentTab}.instruction.text_3`}
+                        i18nKey={`turtle_page.trade_tab.${currentTab}.instruction.text_3`}
                         values={{ feeAmount: convertMarketplaceFee(feeAmount) }}
                     />
                 </BulletListItem>

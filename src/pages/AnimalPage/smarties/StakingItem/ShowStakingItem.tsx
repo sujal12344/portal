@@ -12,8 +12,18 @@ import GarageA from '$/assets/svg/garages/A.svg';
 import GarageB from '$/assets/svg/garages/B.svg';
 import GarageC from '$/assets/svg/garages/C.svg';
 import GarageD from '$/assets/svg/garages/D.svg';
+import BeachD from '$/assets/svg/beaches/D.svg';
+import BeachG from '$/assets/svg/beaches/G.svg';
+import BeachR from '$/assets/svg/beaches/R.svg';
+import BeachS from '$/assets/svg/beaches/S.svg';
 
 const animalStakingItemColors = {
+    [AnimalType.TURTLES]: {
+        D: BeachD,
+        G: BeachG,
+        R: BeachR,
+        S: BeachS,
+    },
     [AnimalType.CANINES]: {
         A: RedDocking,
         B: PurpleDocking,

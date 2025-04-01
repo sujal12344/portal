@@ -14,12 +14,20 @@ import { authAddressSelector } from '$/store/selectors';
 
 import { useAnimalDetailsV2, useAnimalParams } from '../animals';
 import eaglesFarmingService from '$/services/api/eagles-farming/instance';
+import turtlesFarmingService from '$/services/api/turtles-farming';
+import farmingService from '$/services/api/farming';
 
 export const useStakingItem = (animalType: AnimalType): UseQueryResult<Record<string, number>> => {
     const address = useSelector(authAddressSelector);
     let animalFarmingService;
 
     switch (animalType) {
+        case AnimalType.DUCKS:
+            animalFarmingService = farmingService;
+            break;
+        case AnimalType.TURTLES:
+            animalFarmingService = turtlesFarmingService;
+            break;
         case AnimalType.CANINES:
             animalFarmingService = caninesFarmingService;
             break;

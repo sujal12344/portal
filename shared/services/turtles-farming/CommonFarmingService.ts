@@ -204,7 +204,7 @@ abstract class CommonTurtlesFarmingService extends AbstractDataFetcher {
         farmingPower: integer;
     }) => (lastCheckFarmedAmount - withdrawnAmount + (currentInterest - assetLastCheckInterest) * farmingPower) / 1e6;
 
-    getEmptySands = async (address: addressId): Promise<{ B?: number; G?: number; Y?: number; R?: number }> => {
+    getEmptyFarmingItem = async (address: addressId): Promise<{ B?: number; G?: number; Y?: number; R?: number }> => {
         const emptyPerches = await this.fetchDataMatch(`address_${address}_beachesAvailable_.*?`, { avoidCache: true });
         const result = {};
         const possibleColors = ['R', 'D', 'S', 'G'];

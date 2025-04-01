@@ -30,7 +30,7 @@ const OnFarming: FC<PropsOnFarming> = ({ animal, toClaim, refetch }) => {
     const { data } = useAnimalDetailsV2(nftId, animal);
 
     const handleClaim = useClaimHandlers(refetch);
-    const handleUnstake = useUnstakeHandler(animal);
+    const handleUnstake = useUnstakeHandler(animal, refetch);
 
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress(animal);
 
@@ -50,17 +50,19 @@ const OnFarming: FC<PropsOnFarming> = ({ animal, toClaim, refetch }) => {
 
             {isOwnedByCurrentAddress && (
                 <>
-                    <Button
-                        fluid
-                        disabled={checkTooLittleToClaim(getToClaim(toClaim))}
-                        className={st.btn}
-                        size="big"
-                        onClick={handleClaim}
-                    >
-                        {t(`${animalName}_page.main_tab.on_farming.claim_btn`, {
-                            value: (getToClaim(toClaim) / 1e6).toFixed(4),
-                        })}
-                    </Button>
+                    {animal !== AnimalType.TURTLES && (
+                        <Button
+                            fluid
+                            disabled={checkTooLittleToClaim(getToClaim(toClaim))}
+                            className={st.btn}
+                            size="big"
+                            onClick={handleClaim}
+                        >
+                            {t(`${animalName}_page.main_tab.on_farming.claim_btn`, {
+                                value: (getToClaim(toClaim) / 1e6).toFixed(4),
+                            })}
+                        </Button>
+                    )}
                     <Button fluid className={st.btn} color="darkGray" size="big" onClick={handleUnstake}>
                         {t('duckpage.main_tab.on_farming.unstake_btn')}
                     </Button>

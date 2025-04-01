@@ -19,19 +19,17 @@ import { ETurtleTabs } from '$/types/turtle';
 import getUrl from '$/utils/getUrl';
 import showError from '$/utils/showError';
 
-import { OracleData } from '$shared/services/oracle';
+import { findFarmingFeeKey } from '../../config';
 
 const useFarmingHandlers = (animalType: AnimalType): { handleSend: () => void; handleBuyAndSend: () => void } => {
     const navigate = useNavigate();
     const queryClient = useQueryClient();
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
-    const animalName = animalType.toLowerCase();
     const { data, data: { assetId, name } = {} } = useAnimalDetailsV2(nftId || '', animalType);
-    const { data: price } = useOracleStaticValue(`${animalName}PerchFee` as keyof OracleData);
+    const { data: price } = useOracleStaticValue(findFarmingFeeKey(animalType));
     const { data: stakingItemPrice } = useStakingItemPrice(Number(price));
     const { stakingItemColorLetter } = useContext(StakingItemContext);
-
     const authType = useSelector(authTypeSelector);
 
     const { data: extraFee } = useOracleStaticValue('extraFee');

@@ -37,7 +37,6 @@ const Onboarding = lazy(async () => import('./pages/OnboardingPage'));
 const PlayAndEarnModal = lazy(async () => import('./pages/PlayAndEarnPage'));
 const PortfolioV2 = lazy(async () => import('./pages/PortfolioPage'));
 const DuckPage = lazy(async () => import('./pages/DuckPage'));
-const TurtlePage = lazy(async () => import('./pages/TurtlePage'));
 const AnimalPage = lazy(async () => import('./pages/AnimalPage'));
 const DucklingPage = lazy(async () => import('./pages/DucklingPage'));
 const BreedingPage = lazy(async () => import('./pages/AnimalBreedingPage/AnimalBreedingPage'));
@@ -110,7 +109,6 @@ const BrowserRoutes = () => {
                 <Route path="*" element={<MainLandingPage />} />
                 <Route path={ROUTES.PRIVACY_POLICY} element={<PrivacyPolicyPage />} />
                 <Route path={ROUTES.AS} element={<OtherUserViewerPage />} />
-                {/* AppRoutes */}
                 <Route
                     path={ROUTES.FIGHT}
                     element={
@@ -398,7 +396,7 @@ const BrowserRoutes = () => {
                     path={ROUTES.TURTLE}
                     element={
                         <Base>
-                            <TurtlePage withoutHeader={false} />
+                            <AnimalPage withoutHeader={false} animal={AnimalType.TURTLES} />
                         </Base>
                     }
                 />
