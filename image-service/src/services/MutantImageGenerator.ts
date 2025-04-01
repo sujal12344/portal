@@ -63,7 +63,12 @@ class MutantImageGenerator {
         this.countStyle = 0;
         this.classStyle = '';
         this.genotype = genotype;
-        this.geneParts = genotype.split('').map((gene) => (gene !== 'I' ? gene : `I_${druck}`));
+        this.geneParts = genotype.split('').map((gene, index) => {
+            if (gene === 'I') {
+                return genotype[index - 1] === 'D' ? `I_${druck}` : gene;
+            }
+            return gene;
+        });
         this.isPerched = !!options.mutariumColor;
         this.mutariumColor = options.mutariumColor ?? null;
         this.mutariumProperties = options.mutariumProperties as MutariumProperties;
@@ -190,19 +195,31 @@ class MutantImageGenerator {
     }
 
     getComputedBodyParts(): string {
+        const hasBackItem = this.items.BACK || this.items.TAIL;
+        const hasLeftWing = this.items.LEFT_WING;
+        const hasRightWing = this.items.RIGHT_WING;
+        const hasHead = this.items.HEAD || this.items.HELMET;
+        const hasTop = this.items.TOP;
         return `
-            ${this.getTail()}
-            ${this.getLeftWing()}
+            ${getItem(this.items.TAIL) ?? ''}
+            ${hasBackItem ? '' : this.getTail()}
+            ${hasLeftWing ? '' : this.getLeftWing()}   
+            ${getItem(this.items.LEFT_WING) ?? ''}
             ${this.getBody()}
             ${this.getHead()}
-            ${this.getAccessory()}
+            ${getItem(this.items.TOP) ?? ''}
+            ${hasTop ? '' : this.getAccessory()}
             ${getItem(this.items.BACK) ?? ''}
-            ${getItem(this.items.ACCESSORY) ?? ''}
             ${this.getEyes()}
+            ${getItem(this.items.ACCESSORY) ?? ''}
             ${this.getBeak()}
-            ${this.getOnHead()}
-            ${this.getRightWing()}
+            ${hasHead ? '' : this.getOnHead()}
+            ${hasRightWing ? '' : this.getRightWing()}
             ${this.getEyebrows()}
+            ${getItem(this.items.RIGHT_WING) ?? ''}
+            ${getItem(this.items.HEAD) ?? ''}
+            ${getItem(this.items.HELMET) ?? ''}
+            ${getItem(this.items.MASK) ?? ''}
             ${getItem(this.items.PET) ?? ''}
         `;
     }
