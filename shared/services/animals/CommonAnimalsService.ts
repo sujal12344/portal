@@ -15,6 +15,7 @@ import { NftLocks } from '$shared/types/assets';
 import {
     attempt,
     capitalize,
+    encodeBase64,
     getUrlToPNGithTimeStamp,
     getUrlToSVGWithTimeStamp,
     split,
@@ -129,12 +130,10 @@ abstract class CommonAnimalsService {
         locks: NftLocks[],
         params: { filter?: 'grayscale' } = {},
     ) => {
-        return urlString(`${this.IMAGES_SERVICE_URL}/api/${this.ANIMAL_PATH}/${assetId}.svg`, {
-            filter: params.filter,
-            name,
-            connections: JSON.stringify(connections),
-            locks: JSON.stringify(locks),
-        });
+        const payload = { name, connections, locks, filter: params.filter };
+        const encodedPayload = encodeBase64(payload);
+
+        return `${this.IMAGES_SERVICE_URL}/api/${this.ANIMAL_PATH}/${assetId}.svg?data=${encodedPayload}`;
     };
 
     getOneAnimal = async (callerAddress: addressId, hatchTxId: txId): Promise<AssetDetails & WithRarityParams> => {

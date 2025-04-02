@@ -10,6 +10,7 @@ import { IMutantDetails, IMutantDetailsLocked, IMutantParamsFromGenotype } from 
 import {
     attempt,
     capitalize,
+    encodeBase64,
     getUrlToPNGithTimeStamp,
     getUrlToSVGWithTimeStamp,
     split,
@@ -184,12 +185,10 @@ abstract class CommonMutantsService {
         locks: NftLocks[],
         params: { filter?: 'grayscale' } = {},
     ) => {
-        return urlString(`${this.IMAGES_SERVICE_URL}/api/mutants/${assetId}.svg`, {
-            filter: params.filter,
-            name,
-            connections: JSON.stringify(connections),
-            locks: JSON.stringify(locks),
-        });
+        const payload = { name, connections, locks, filter: params.filter };
+        const encodedPayload = encodeBase64(payload);
+
+        return `${this.IMAGES_SERVICE_URL}/api/mutants/${assetId}.svg?data=${encodedPayload}`;
     };
 
     getMutantParametersFromGenotype = (

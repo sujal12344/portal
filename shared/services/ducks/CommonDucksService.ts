@@ -24,7 +24,7 @@ import type {
     WithAchievements,
     WithRarityParams,
 } from '../../types';
-import { attempt, capitalize, chunkUpBy, getUrlToSVGWithTimeStamp, split, urlString } from '../../utils';
+import { attempt, capitalize, chunkUpBy, encodeBase64, getUrlToSVGWithTimeStamp, split, urlString } from '../../utils';
 import type CommonArtefactService from '../artefact';
 import type CommonAssetsService from '../assets';
 import type CommonAuctionService from '../auction';
@@ -673,12 +673,10 @@ abstract class CommonDucksService {
         locks: NftLocks[],
         params: { filter?: 'grayscale' } = {},
     ) => {
-        return urlString(`${this.IMAGES_SERVICE_URL}/api/ducks/${assetId}.svg`, {
-            filter: params.filter,
-            name,
-            connections: JSON.stringify(connections),
-            locks: JSON.stringify(locks),
-        });
+        const payload = { name, connections, locks, filter: params.filter };
+        const encodedPayload = encodeBase64(payload);
+
+        return `${this.IMAGES_SERVICE_URL}/api/ducks/${assetId}.svg?data=${encodedPayload}`;
     };
 
     /**

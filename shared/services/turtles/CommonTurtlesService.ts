@@ -8,7 +8,15 @@ import { AssetDetails, ITurtlesDetails, WithAchievements, WithRarityParams } fro
 import { AnimalConnection, IAnimalDetails, IAnimalsParamsFromGenotype } from '$shared/types/animals';
 import { NftLocks } from '$shared/types/assets';
 import { ITurtleDetailsLocked } from '$shared/types/turtles';
-import { attempt, capitalize, getUrlToPNGithTimeStamp, getUrlToSVGWithTimeStamp, split, urlString } from '../../utils';
+import {
+    attempt,
+    capitalize,
+    encodeBase64,
+    getUrlToPNGithTimeStamp,
+    getUrlToSVGWithTimeStamp,
+    split,
+    urlString,
+} from '../../utils';
 import CommonAssetsService from '../assets';
 import CommonAuctionService from '../auction';
 import type CommonHelperService from '../helper';
@@ -128,12 +136,10 @@ abstract class CommonTurtlesService {
         locks: NftLocks[],
         params: { filter?: 'grayscale' } = {},
     ) => {
-        return urlString(`${this.IMAGES_SERVICE_URL}/api/turtles/${assetId}.svg`, {
-            filter: params.filter,
-            name,
-            connections: JSON.stringify(connections),
-            locks: JSON.stringify(locks),
-        });
+        const payload = { name, connections, locks, filter: params.filter };
+        const encodedPayload = encodeBase64(payload);
+
+        return `${this.IMAGES_SERVICE_URL}/api/turtles/${assetId}.svg?data=${encodedPayload}`;
     };
 
     getOneAnimal = async (callerAddress: addressId, hatchTxId: txId): Promise<AssetDetails & WithRarityParams> => {

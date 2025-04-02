@@ -37,3 +37,6 @@ const getUrlWithTimeStamp = (extention: string) => {
 export const getUrlToSVGWithTimeStamp = getUrlWithTimeStamp('svg');
 
 export const getUrlToPNGithTimeStamp = getUrlWithTimeStamp('png');
+
+export const encodeBase64 = (data: object) =>
+    btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(data))));

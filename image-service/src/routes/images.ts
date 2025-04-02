@@ -286,17 +286,13 @@ const determinePerchColor = (animal) => {
 
 imageRoutes.get('/ducks/:assetId.:type', async (req: express.Request, res: express.Response) => {
     const { assetId, type } = req.params;
-    const { name, connections, locks } = req.query;
+    const encodedData = req.query.data as string;
 
     try {
         let duck;
-        if (name && connections && locks) {
-            duck = {
-                name,
-                connections: JSON.parse(connections as string),
-                locks: JSON.parse(locks as string),
-                exists: true,
-            };
+        if (encodedData) {
+            const decodedData = JSON.parse(decodeURIComponent(Buffer.from(encodedData, 'base64').toString('utf-8')));
+            duck = { ...decodedData, exists: true };
         } else {
             duck = await cacheService.fetchDuck(assetId);
             if (!duck) throw new Error('Duck not found.');
@@ -330,18 +326,14 @@ imageRoutes.get('/ducks/:assetId.:type', async (req: express.Request, res: expre
 
 imageRoutes.get('/turtles/:assetId.:type', async (req: express.Request, res: express.Response) => {
     const { assetId, type } = req.params;
-    const { name, connections, locks } = req.query;
+    const encodedData = req.query.data as string;
 
     try {
         let turtle;
 
-        if (name && connections && locks) {
-            turtle = {
-                name,
-                connections: JSON.parse(connections as string),
-                locks: JSON.parse(locks as string),
-                exists: true,
-            };
+        if (encodedData) {
+            const decodedData = JSON.parse(decodeURIComponent(Buffer.from(encodedData, 'base64').toString('utf-8')));
+            turtle = { ...decodedData, exists: true };
         } else {
             turtle = await cacheService.fetchTurtle(assetId);
             if (!turtle) throw new Error('Turtle not found.');
@@ -367,16 +359,13 @@ imageRoutes.get('/turtles/:assetId.:type', async (req: express.Request, res: exp
 
 imageRoutes.get('/mutants/:assetId.:type', async (req: express.Request, res: express.Response) => {
     const { assetId, type } = req.params;
-    const { name, connections, locks } = req.query;
+    const encodedData = req.query.data as string;
 
     try {
         let mutant;
-        if (name && connections) {
-            mutant = {
-                name,
-                connections: JSON.parse(connections as string),
-                locks: JSON.parse(locks as string),
-            };
+        if (encodedData) {
+            const decodedData = JSON.parse(decodeURIComponent(Buffer.from(encodedData, 'base64').toString('utf-8')));
+            mutant = { ...decodedData, exists: true };
         } else {
             mutant = await cacheService.fetchMutant(assetId);
             if (!mutant) throw new Error('Mutant not found.');
@@ -401,18 +390,14 @@ imageRoutes.get('/mutants/:assetId.:type', async (req: express.Request, res: exp
 
 imageRoutes.get('/felines/:assetId.:type', async (req: express.Request, res: express.Response) => {
     const { assetId, type } = req.params;
-    const { name, connections, locks } = req.query;
+    const encodedData = req.query.data as string;
 
     try {
         let felines;
 
-        if (name && connections && locks) {
-            felines = {
-                name,
-                connections: JSON.parse(connections as string),
-                locks: JSON.parse(locks as string),
-                exists: true,
-            };
+        if (encodedData) {
+            const decodedData = JSON.parse(decodeURIComponent(Buffer.from(encodedData, 'base64').toString('utf-8')));
+            felines = { ...decodedData, exists: true };
         } else {
             felines = await cacheService.fetchFelines(assetId);
             if (!felines) throw new Error('Felines not found.');
@@ -438,18 +423,14 @@ imageRoutes.get('/felines/:assetId.:type', async (req: express.Request, res: exp
 
 imageRoutes.get('/canines/:assetId.:type', async (req: express.Request, res: express.Response) => {
     const { assetId, type } = req.params;
-    const { name, connections, locks } = req.query;
+    const encodedData = req.query.data as string;
 
     try {
         let canines;
 
-        if (name && connections && locks) {
-            canines = {
-                name,
-                connections: JSON.parse(connections as string),
-                locks: JSON.parse(locks as string),
-                exists: true,
-            };
+        if (encodedData) {
+            const decodedData = JSON.parse(decodeURIComponent(Buffer.from(encodedData, 'base64').toString('utf-8')));
+            canines = { ...decodedData, exists: true };
         } else {
             canines = await cacheService.fetchCanines(assetId);
             if (!canines) throw new Error('Canines not found.');
@@ -475,18 +456,14 @@ imageRoutes.get('/canines/:assetId.:type', async (req: express.Request, res: exp
 
 imageRoutes.get('/eagles/:assetId.:type', async (req: express.Request, res: express.Response) => {
     const { assetId, type } = req.params;
-    const { name, connections, locks } = req.query;
+    const encodedData = req.query.data as string;
 
     try {
         let eagles;
 
-        if (name && connections && locks) {
-            eagles = {
-                name,
-                connections: JSON.parse(connections as string),
-                locks: JSON.parse(locks as string),
-                exists: true,
-            };
+        if (encodedData) {
+            const decodedData = JSON.parse(decodeURIComponent(Buffer.from(encodedData, 'base64').toString('utf-8')));
+            eagles = { ...decodedData, exists: true };
         } else {
             eagles = await cacheService.fetchEagle(assetId);
             if (!eagles) throw new Error('Eagles not found.');
