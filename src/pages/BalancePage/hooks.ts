@@ -38,7 +38,12 @@ export const useBalance = (assetName: keyof Assets) => {
 
     return useQuery(
         userTokenBalanceQueryKey(assetName, userAddress),
-        async () => pricesBalanceService.getTokenBalance(assetName, userAddress),
+        async () => {
+            const tokenBalance = await pricesBalanceService.getTokenBalance(assetName, userAddress);
+            const { price, decimals } = await pricesBalanceService.getAssetPrice(assetName);
+
+            return { ...tokenBalance, price: price / decimals };
+        },
         {
             placeholderData: { ...pricesBalanceService.getTokenInfo(assetName), balance: 0, price: 0 },
             staleTime: ONE_MINUTE,

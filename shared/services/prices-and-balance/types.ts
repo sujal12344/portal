@@ -10,7 +10,6 @@ export interface TokenInfo {
 
 export interface TokenBalance extends TokenInfo {
     balance: number;
-    price: number;
 }
 
 export interface CollectiveFarmBalance {

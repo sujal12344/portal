@@ -20,6 +20,7 @@ import {
 } from './utils';
 
 const PUZZLE_POOLS = getAddress('PUZZLE_POOLS');
+const PUZZLE_ORACLE = getAddress('PUZZLE_ORACLE');
 
 const XTN_ASSET_ID = getAssetID('XTN');
 const EGG_ASSET_ID = getAssetID('EGG');
@@ -136,13 +137,10 @@ export const TOKEN_INFO: Record<Exclude<keyof Assets, 'USDT'>, TokenInfo> = {
     },
 };
 
-const createTokenBalance =
-    (token) =>
-    (balance, price = 0) => ({
-        ...TOKEN_INFO[token],
-        balance: balance / DECIMALS[token],
-        price,
-    });
+const createTokenBalance = (token) => (balance) => ({
+    ...TOKEN_INFO[token],
+    balance: balance / DECIMALS[token],
+});
 
 const TOKEN_BALANCE: Record<Exclude<keyof Assets, 'USDT'>, (balance: integer, price?: number) => TokenBalance> = {
     WAVES: createTokenBalance('WAVES'),
@@ -227,7 +225,6 @@ abstract class CommonPricesBalanceService {
                 });
             allAssets = allAssets.concat(assets);
         }
-
         return allAssets;
     };
 
@@ -237,27 +234,55 @@ abstract class CommonPricesBalanceService {
         let error: string | null = null;
 
         try {
+            let response;
             if (inAssetName) {
-                ({
+                response = {
                     data: { price, decimals, error },
-                } = await this.helperService.http.get(`${this.API_URL}/v1/prices/${ofAssetName}/${inAssetName}`));
+                } = await this.helperService.http.get(`${this.API_URL}/v1/prices/${ofAssetName}/${inAssetName}`);
             } else {
-                ({
+                response = {
                     data: { price, decimals, error },
-                } = await this.helperService.http.get(`${this.API_URL}/v1/prices/${ofAssetName}`));
+                } = await this.helperService.http.get(`${this.API_URL}/v1/prices/${ofAssetName}`);
             }
+
+            if (response.data.price === 0) throw new Error("Swap is broken, price can't be zero");
         } catch (error: any) {
             log('[ERROR] getAssetPrice', ofAssetName, inAssetName, this.API_URL ?? '', error.message);
-        }
+            try {
+                // hardcoded URL because Puzzle oracle doesn't have a testnet dapp, and this works for both environments.
+                const response = await this.helperService.http.get(
+                    `https://cluster.node.turtlenetwork.eu/addresses/data/${PUZZLE_ORACLE}?matches=.%2A(_lastPrices).%2A`,
+                );
+                const assetData = response.data.find((data) => {
+                    if (ofAssetName === 'WAVES') {
+                        return data.key === `WAVES_lastPrices`;
+                    }
 
-        return { price, decimals, error };
+                    return data.key === `${ASSET['PRODUCTION'][ofAssetName]}_lastPrices`;
+                });
+
+                if (!assetData) {
+                    console.error(`getAssetPrice Fallback: Price for ${ofAssetName} not found`);
+                }
+
+                const assetPrice = assetData.value.split(',')[0];
+
+                price = assetPrice;
+                decimals = 1e6;
+                error = null;
+            } catch (err: any) {
+                log('[ERROR] getAssetPrice FALLBACK', ofAssetName, this.API_URL, error.message);
+            }
+        } finally {
+            return { price, decimals, error };
+        }
     }
     /**
      * Returns the price of the egg price in dollars
      * @return Promise<number>
      */
     getEggPrice = async () => {
-        const { decimals, price } = await this.getAssetPrice('EGG');
+        const { decimals, price, error } = await this.getAssetPrice('EGG');
         return price / decimals;
     };
     /**
