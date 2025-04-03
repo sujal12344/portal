@@ -56,7 +56,7 @@ const CosmeticItems = ({ duckDetails }: { duckDetails: IDuckDetailsLocked }): JS
     };
 
     return (
-        <div className={cn(st.cosmeticItemsList, { [st.locked]: isLocked || isJackpot(name) })}>
+        <div className={cn(st.cosmeticItemsList, { [st.locked]: isLocked })}>
             {filteredConnections.map((item) => {
                 if (isJackpot(name) && item.group !== 'pet') return;
 
