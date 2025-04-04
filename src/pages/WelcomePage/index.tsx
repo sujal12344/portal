@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Navigate } from 'react-router-dom';
+import { generatePath, Navigate } from 'react-router-dom';
 
 import WelcomeView from '$/components/WelcomeView';
 import { ROUTES } from '$/constants';
@@ -10,9 +10,16 @@ const WelcomePage = (): JSX.Element => {
     const { t } = useTranslation();
 
     if (userAddress) {
-        return <Navigate to={ROUTES.LOGIN} />;
+        return (
+            <Navigate
+                to={generatePath(ROUTES.NEW_FARM, {
+                    address: userAddress,
+                    tab: 'all',
+                    page: '1',
+                })}
+            />
+        );
     }
-
     return <WelcomeView title={t('welcome.title')} />;
 };
 

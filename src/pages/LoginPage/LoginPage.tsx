@@ -1,6 +1,6 @@
 import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
-import { Navigate } from 'react-router-dom';
+import { generatePath, Navigate } from 'react-router-dom';
 import { isMobile } from 'react-device-detect';
 import { ComponentType, useEffect, useState, useCallback } from 'react';
 import { useTranslation, withTranslation } from 'react-i18next';
@@ -23,6 +23,7 @@ import notInstalledKeeperImg from './static/notinstalledkeeper.svg';
 import mobileKeeperNotInstalledImg from './static/mobilekeepernotinstalled.svg';
 
 import './LoginPage.scss';
+import { ROUTES } from '$/constants';
 
 const WAVES_SVG = '/img/svgIcons/waves.svg';
 
@@ -110,7 +111,16 @@ function LoginPage(props: {
     }, [auth, doLogin]);
 
     if (redirectToPortfolio) {
-        return <Navigate to={`/portfolio/${auth.address}/ducks/1`} replace />;
+        return (
+            <Navigate
+                to={generatePath(ROUTES.NEW_FARM, {
+                    address: auth.address,
+                    tab: 'all',
+                    page: '1',
+                })}
+                replace
+            />
+        );
     }
 
     return (
