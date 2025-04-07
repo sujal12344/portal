@@ -18,6 +18,8 @@ import getUrl from '$/utils/getUrl';
 import showError from '$/utils/showError';
 import { useSetRecoilState } from 'recoil';
 import { duckPageRefetchAtom } from '../../config';
+import { AnimalCalls, AnimalType } from '$shared/types/animals';
+import { singularize } from '$shared/utils';
 
 const useFarmingHandlers = (): { handleSend: () => void; handleBuyAndSend: () => void } => {
     const navigate = useNavigate();
@@ -83,7 +85,10 @@ const useFarmingHandlers = (): { handleSend: () => void; handleBuyAndSend: () =>
             await waitForTransaction();
             await handleSend();
 
-            showSuccessMessage(t, 'portfolio.stakeItem_bought');
+            const stakeItem = AnimalCalls[AnimalType.DUCKS].stakeItem;
+            showSuccessMessage(t, 'portfolio.stakeItem_bought', {
+                stakeItem: t(`stake_items.${singularize(stakeItem, true)}`),
+            });
         } catch (err) {
             showError(err, t);
         }

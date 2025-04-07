@@ -174,4 +174,5 @@ export const INCOMPATIBLE_ITEMS_NON_DUCKS_GROUP: Record<`ART-${string}`, DuckCon
     'ART-SABER-RED': 'RIGHT_WING',
     'ART-SABER-GRN': 'RIGHT_WING',
     'ART-XSCARF': 'ACCESSORY',
+    'ART-PILGRIMHAT': 'HEAD',
 };

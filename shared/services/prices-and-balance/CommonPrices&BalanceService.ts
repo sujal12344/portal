@@ -1,3 +1,4 @@
+import { AnimalType } from '$shared/types/animals';
 import { ASSET, Assets } from '../../constants';
 import { ASSETS_BIMAP, getAddress, getAssetID } from '../../domain/constants';
 import DECIMALS from '../../domain/decimals';

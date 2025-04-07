@@ -1,9 +1,7 @@
 import { useContext } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useQueryClient } from 'react-query';
-import { useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom';
-
 import { AnimalCalls, AnimalType } from '$shared/types/animals';
 
 import { ROUTES } from '$/constants';
@@ -14,12 +12,14 @@ import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
 import { showSuccessMessage } from '$/services/utils';
-import { authTypeSelector } from '$/store/selectors';
 import { ETurtleTabs } from '$/types/turtle';
 import getUrl from '$/utils/getUrl';
 import showError from '$/utils/showError';
 
 import { findFarmingFeeKey } from '../../config';
+import accountBoosterService from '$/services/api/account-boosters';
+import useAuth from '$/hooks/useAuth';
+import { singularize } from '$shared/utils';
 
 const useFarmingHandlers = (animalType: AnimalType): { handleSend: () => void; handleBuyAndSend: () => void } => {
     const navigate = useNavigate();
@@ -30,15 +30,13 @@ const useFarmingHandlers = (animalType: AnimalType): { handleSend: () => void; h
     const { data: price } = useOracleStaticValue(findFarmingFeeKey(animalType));
     const { data: stakingItemPrice } = useStakingItemPrice(Number(price));
     const { stakingItemColorLetter } = useContext(StakingItemContext);
-    const authType = useSelector(authTypeSelector);
-
+    const { authType, userAddress } = useAuth();
     const { data: extraFee } = useOracleStaticValue('extraFee');
 
     const handleSend = useEffectiveCallback(async () => {
         if (!data) {
             return;
         }
-
         try {
             const { waitForTransaction } = await transactionService.invokeAuthService(
                 authService.stakeAnimalNFT,
@@ -64,22 +62,22 @@ const useFarmingHandlers = (animalType: AnimalType): { handleSend: () => void; h
         if (stakingItemPrice == null) {
             return;
         }
-
+        const isMistleToeStaked = await accountBoosterService.isUserStakedItem(userAddress, 'ART-XMISTL');
         try {
             const { waitForTransaction } = await transactionService.invokeAuthService(
                 authService.buyAnimalPerch,
                 authType,
                 stakingItemColorLetter,
-                stakingItemPrice,
+                animalType === AnimalType.TURTLES && isMistleToeStaked ? price : stakingItemPrice,
                 extraFee,
                 animalType,
             );
 
             await waitForTransaction();
             await handleSend();
-
+            const stakeItem = AnimalCalls[animalType].stakeItem;
             showSuccessMessage(t, 'portfolio.stakeItem_bought', {
-                stakingItem: t(`stake_items.${AnimalCalls[animalType].stakeItem}`),
+                stakeItem: t(`stake_items.${singularize(stakeItem, true)}`),
             });
         } catch (err) {
             showError(err, t);

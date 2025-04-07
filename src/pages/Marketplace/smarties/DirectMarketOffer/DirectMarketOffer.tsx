@@ -90,7 +90,7 @@ const DirectMarketOffer = ({ itemType }: Props): JSX.Element => {
             isAuth
             className={`${st.artefact} marketplace-store-items-event`}
             coverClassName={st.cover}
-            cover={<img src={artefactService.getItemImage(itemType)} alt={title} />}
+            cover={<img src={artefactService.getItemImageByAssetId(itemType)} alt={title} />}
             footer={footer}
             onClick={selectedValue > 1 ? buyMultiple : buy}
         >

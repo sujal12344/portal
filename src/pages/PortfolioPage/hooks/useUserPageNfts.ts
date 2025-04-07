@@ -120,7 +120,6 @@ const useUserPageNfts = (
                     turtlesService.fetchUserPageTurtleV2(userAddress),
                     caninesService.fetchUserPageCanineV2(userAddress),
                     felinesService.fetchUserPageFelinesV2(userAddress),
-                    eaglesService.fetchUserPageEagleV2(userAddress),
                     mutantsService.fetchUserPageMutantsV2(userAddress),
                     eaglesService.fetchUserPageEagleV2(userAddress),
                 ]).then((results) => results.flat());

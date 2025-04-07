@@ -21,6 +21,7 @@ import { selectModalTexts } from '../../utils/functions';
 import { AllAnimalProps, AnimalConnection, AnimalType } from '$shared/types/animals';
 import Button from '$/components/common/Button';
 import { useEffect, useState } from 'react';
+import Spinner from '$/components/common/Spinner';
 
 const SelectAnimalModal = ({ queryClient }: { queryClient: QueryClient }) => {
     const { userAddress, authType } = useAuth();
@@ -33,6 +34,7 @@ const SelectAnimalModal = ({ queryClient }: { queryClient: QueryClient }) => {
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const { data: potionFee } = useOracleStaticValue('potionFee');
     const [selectedAnimal, setSelectedAnimal] = useState(AnimalType.DUCKS);
+    const [exclusiveAnimal, setExclusiveAnimal] = useState<AnimalType | null>(AnimalType.DUCKS);
     const animalButtons = Object.values(AnimalType);
     const artefactType = WEARABLE_ITEM_GROUP[itemProperties?.name];
     const isDuckOnly = Object.keys(INCOMPATIBLE_ITEMS_NON_DUCKS_GROUP).includes(itemProperties?.name);
@@ -107,9 +109,24 @@ const SelectAnimalModal = ({ queryClient }: { queryClient: QueryClient }) => {
 
     useEffect(() => {
         if (open) {
-            setSelectedAnimal(AnimalType.DUCKS);
+            switch (filterAction) {
+                case ModalConfigsFilterActions.MANTLE:
+                case ModalConfigsFilterActions.POTION:
+                case ModalConfigsFilterActions.MIRROR:
+                case ModalConfigsFilterActions.GLASSES:
+                    setSelectedAnimal(AnimalType.DUCKS);
+                    setExclusiveAnimal(AnimalType.DUCKS);
+                    break;
+                case ModalConfigsFilterActions.FARMING:
+                    setExclusiveAnimal(animalType as AnimalType);
+                    setSelectedAnimal(animalType as AnimalType);
+                    break;
+                default:
+                    setSelectedAnimal(AnimalType.DUCKS);
+                    setExclusiveAnimal(null);
+            }
         }
-    }, [open]);
+    }, [open, filterAction, animalType]);
 
     return (
         <Modal isOpen={open} size="xl" toggle={() => setOpen(false)}>
@@ -123,13 +140,14 @@ const SelectAnimalModal = ({ queryClient }: { queryClient: QueryClient }) => {
                 </span>
                 <div className={st.animalTypes}>
                     {animalButtons.map((item) => {
+                        const isButtonDisabled = isDuckOnly || exclusiveAnimal !== null;
                         return (
                             <Button
                                 color={item === selectedAnimal ? 'default' : 'darkGray'}
                                 shape="square"
                                 key={item}
                                 onClick={() => setSelectedAnimal(item)}
-                                disabled={isDuckOnly && item !== AnimalType.DUCKS}
+                                disabled={isButtonDisabled}
                             >
                                 {t(`animals.${item.toLowerCase()}s`)}
                             </Button>
@@ -169,7 +187,9 @@ const SelectAnimalModal = ({ queryClient }: { queryClient: QueryClient }) => {
                         ))}
                 </CardsContainer>
 
-                {filteredNfts?.length === 0 && (
+                {!isFetched && <Spinner />}
+
+                {filteredNfts?.length === 0 && isFetched && (
                     <Alert color="warning text-center">
                         <Trans i18nKey="portfolio.no_proper_arkimal" />
                     </Alert>

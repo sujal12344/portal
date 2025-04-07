@@ -349,7 +349,7 @@ abstract class CommonArtefactService extends AbstractDataFetcher {
 
     getItemImage = (name = ''): string => `${this.helperService.API_URL}/v1/images/${name}.svg`;
 
-    getItemImageByAssetId = (assetId: string): string => `${this.IMAGES_SERVICE_URL}/api/items/${assetId}.svg`;
+    getItemImageByAssetId = (assetId: string): string => `${this.IMAGES_SERVICE_URL}/api/images/${assetId}.svg`;
 
     getStakingItemImage = <T extends keyof ItemMap>(item: T, name: ItemName<T>): string =>
         `${this.helperService.API_URL}/v1/${item}/${getUrlToSVGWithTimeStamp(name)}`;

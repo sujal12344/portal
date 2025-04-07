@@ -18,7 +18,7 @@ import { ModalConfigsFilterActions, PortfolioTabs } from '$/pages/PortfolioPage/
 import { selectTransactionByCode } from '$/pages/PortfolioPage/utils/transactions';
 import useAuth from '$/hooks/useAuth';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
-import { CONTAINABLE_ITEMS, MATERIAL_ITEMS, STAKEABLE_ITEMS } from '$shared/services/artefact';
+import { CONTAINABLE_ITEMS, MATERIAL_ITEMS, REBIRTH_USE_ITEMS, STAKEABLE_ITEMS } from '$shared/services/artefact';
 import { ArtefactType } from '$shared/types';
 
 const PortfolioItemCard = ({
@@ -39,7 +39,15 @@ const PortfolioItemCard = ({
     const setMoreModalOpen = useSetRecoilState(portfolioMoreModalAtom);
     const setModalConfigs = useSetRecoilState(portfolioAnimalModalConfigsAtom);
     const setClaimedNftsId = useSetRecoilState(claimedNftsIdAtom);
-    const disabledItems = ['ART-FREEGENE', 'ART-FIXGENE', 'ART-SNOWBALL', ...MATERIAL_ITEMS];
+    const disabledItems = [
+        'ART-FREEGENE',
+        'ART-FIXGENE',
+        'ART-SNOWBALL',
+        'ART-FELCPN',
+        'ART-CANCPN',
+        ...REBIRTH_USE_ITEMS,
+        ...MATERIAL_ITEMS,
+    ];
 
     const handleOpenModalForStake = (animalType: AnimalType, stakeItemLetter: string) => {
         setOpenModal(true);
@@ -65,7 +73,6 @@ const PortfolioItemCard = ({
             itemId,
         }));
     };
-
     const handleSelectArtefact = async (itemProperties: IArtefactV2) => {
         const { name, assetId } = itemProperties;
 

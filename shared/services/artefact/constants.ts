@@ -19,3 +19,4 @@ export const BREEDING_ITEMS: ArtefactType[] = ['ART-FREEGENE', 'ART-FIXGENE'];
 export const CONTAINABLE_ITEMS: ArtefactType[] = ['ART-BIGHOUSE', 'ART-HOUSE', 'ART-XMAS_STBLE'];
 export const MUTARIUM_ITEMS: ArtefactType[] = ['ART-MUTARIUM-D', 'ART-MUTARIUM-G'];
 export const MATERIAL_ITEMS: ArtefactType[] = ['ART-CNDY', 'ART-GFTR', 'ART-GFTW', 'ART-SKELHEAD', 'ART-BONE'];
+export const REBIRTH_USE_ITEMS: ArtefactType[] = ['ART-HWERASE', 'ART-HWRESCUE', 'ART-GIFT_DOUBL'];

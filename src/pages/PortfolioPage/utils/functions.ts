@@ -142,7 +142,9 @@ export const selectModalTexts = (
     const stakingItemName = singularize(stakingItem, true);
     const artefactName = artefact?.name.toLowerCase().replaceAll('-', '_');
     if (configAction === ModalConfigsFilterActions.FARMING) {
-        header = t(`portfolio.modals.select.put_on_farming`, { item: t(`farmingItems.${stakingItemName}`) });
+        header = t(`portfolio.modals.select.put_on_farming`, {
+            item: t(`farmingItems.${stakingItemName}`),
+        });
     }
     if (configAction === ModalConfigsFilterActions.FEED) {
         header = t(`portfolio.modals.select.use_feed`);

@@ -2774,7 +2774,7 @@
                 "title": "Bola de Nieve",
                 "description": "¡Hagamos una batalla de bolas de nieve!"
             },
-            "art_cust-cosm": {
+            "art_cust_cosm": {
                 "title": "Cosmetico personalizado",
                 "description": "Diseñaremos un item de acuerdo con su diseño deseado u otras referencias proporcionadas."
             },
@@ -3065,7 +3065,9 @@
         "beach": "Playa",
         "mutarium": "Mutarium",
         "docking": "Acoplamiento",
-        "battleground": "Campo de batalla"
+        "battleground": "Campo de batalla",
+        "garage": "Garage",
+        "garag": "Garage"
     },
     "item_crafting": {
         "subtitle": "Selecciona un ítem para crear",
