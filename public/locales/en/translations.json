@@ -868,7 +868,7 @@
             "title": "A duckling has born!"
         },
         "breed_button": {
-            "title": "Breed!"
+            "title": "Breed"
         },
         "description": "Select 2 turtles to breed and get a new unique one. <br/>As a result of breeding, parent turtle will become sterile and won't be able to breed anymore.",
         "no_ducks_start": "You need at least 2 turtles to breed them. Earn more EGG tokens and ",
@@ -921,9 +921,9 @@
             "title": "A duckling has born!"
         },
         "breed_button": {
-            "single_payment": "Breed!, for {{payment}} {{assetType}}",
-            "two_payments": "Breed! for {{firstPayment}} {{assetType}} and {{secondPayment}} {{secondAssetType}}",
-            "three_payments": "Breed! for {{firstPayment}} {{assetType}} and {{secondPayment}} {{secondAssetType}} and {{thirdPayment}} {{thirdAssetType}}"
+            "single_payment": "Breed for {{payment}} {{assetType}}",
+            "two_payments": "Breed for {{firstPayment}} {{assetType}} and {{secondPayment}} {{secondAssetType}}",
+            "three_payments": "Breed for {{firstPayment}} {{assetType}} and {{secondPayment}} {{secondAssetType}} and {{thirdPayment}} {{thirdAssetType}}"
         },
         "description": "Select 2 {{animalType}} to breed and get a new unique one. <br/> As a result of breeding, parent {{animalType}} will become sterile and won't be able to breed anymore.",
         "description_mutant": "Select one animal obstinate of each type to breed and get a Mutant. <br/>As a result of breeding, parent will become sterile and won't be able to breed anymore. If the mutant takes 8 genes from only one parent, it will die.<br/><span>Also, while breeding, each parent has a 10% chance of dying.</span>",

@@ -2,9 +2,8 @@
 @import 'src/styles/colors';
 
 .mainContainer {
-    display: grid;
-    grid-template-columns: 0.3fr 1fr;
-    border-top: 1px solid $border-color;
+    display: flex;
+    width: 100%;
 }
 
 .leftTabContainer {
@@ -116,13 +115,30 @@
     }
 }
 
+.cardContainer {
+    display: flex;
+    width: 60%;
+    gap: 20px;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.breedingInfo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 10px;
+}
+
 .middleContainer {
-    display: grid;
-    grid-template-columns: 400px 400px;
-    grid-template-rows: 460px 120px 1fr;
-    place-items: center;
+    display: flex;
+    // grid-template-columns: 400px 400px;
+    // grid-template-rows: 460px 120px 1fr;
+    // place-items: center;
     margin-top: 60px;
-    justify-content: space-evenly;
+    width: 100%;
+    align-items: center;
+    flex-direction: column;
 
     .card {
         background: #242c3d;
@@ -137,6 +153,7 @@
         backface-visibility: hidden;
         position: relative;
         z-index: 1;
+        flex-shrink: 0 !important;
 
         h4 {
             width: 100%;
@@ -213,17 +230,15 @@
     .animalCard {
         width: 340px;
         height: 420px;
+        flex-shrink: 0;
     }
 
     .breedBtn {
-        grid-column: 1 / 3;
         width: 400px;
     }
 
     .breedingInfoContainer {
         display: flex;
-        grid-row: 3 / 3;
-        grid-column: 1 / 3;
     }
 }
 
@@ -265,5 +280,52 @@
 .fixGeneModal {
     > div {
         border-radius: 20px;
+    }
+}
+
+.paymentsInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+@media screen and (max-width: 1200px) {
+    .cardContainer {
+        width: 90%;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .mainContainer {
+        flex-direction: column;
+    }
+
+    .leftTabContainer {
+        width: 100%;
+    }
+
+    .hatchingcardsContainer {
+        width: 60%;
+        margin: auto;
+    }
+}
+
+@media screen and (max-width: 720px) {
+    .cardContainer {
+        flex-direction: column;
+    }
+
+    .breedBtn {
+        width: fit-content !important;
+        padding-left: 30px;
+        padding-right: 30px;
+    }
+
+    .hatchingcardsContainer {
+        width: 100%;
+    }
+
+    .breedingInfoContainer {
+        flex-direction: column-reverse;
     }
 }

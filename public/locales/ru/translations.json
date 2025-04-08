@@ -676,9 +676,9 @@
             }
         },
         "breed_button": {
-            "single_payment": "Размножить! за {{payment}}",
-            "two_payments": "Размножить! за {{firstPayment}} {{assetType}} и {{secondPayment}} {{secondAssetType}}",
-            "three_payments": "Порода! за {{firstPayment}} {{assetType}} и {{secondPayment}} {{secondAssetType}} и {{thirdPayment}} {{thirdAssetType}}"
+            "single_payment": "Размножить за {{payment}}",
+            "two_payments": "Размножить за {{firstPayment}} {{assetType}} и {{secondPayment}} {{secondAssetType}}",
+            "three_payments": "Порода за {{firstPayment}} {{assetType}} и {{secondPayment}} {{secondAssetType}} и {{thirdPayment}} {{thirdAssetType}}"
         },
         "born_duckling_modal": {
             "title": "Утёнок родился!"

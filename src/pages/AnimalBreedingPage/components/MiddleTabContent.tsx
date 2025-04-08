@@ -18,8 +18,8 @@ const MiddleTabContent = (): JSX.Element => {
         useContext(breedingContext);
 
     return (
-        <>
-            <div className={st.middleContainer}>
+        <div className={st.middleContainer}>
+            <div className={st.cardContainer}>
                 <AnimalBreedingCard
                     path={path}
                     selectedAnimal={selectedFirstAnimal}
@@ -32,19 +32,20 @@ const MiddleTabContent = (): JSX.Element => {
                     setSelectedAnimal={setSelectedSecondAnimal}
                     shelf={2}
                 />
-                {selectedFirstAnimal && selectedSecondAnimal && (
-                    <>
-                        <BreedingButton path={path} />
-                        <div className={st.breedingInfoContainer}>
-                            <Probability firstAnimal={selectedFirstAnimal} secondAnimal={selectedSecondAnimal} />
-                            <UniqueGenesTable genotypes={[selectedFirstAnimal.name, selectedSecondAnimal.name]} />
-                        </div>
-                    </>
-                )}
-                <SelectAnimalModal path={path} />
             </div>
+
+            {selectedFirstAnimal && selectedSecondAnimal && (
+                <div className={st.breedingInfo}>
+                    <BreedingButton path={path} />
+                    <div className={st.breedingInfoContainer}>
+                        <Probability firstAnimal={selectedFirstAnimal} secondAnimal={selectedSecondAnimal} />
+                        <UniqueGenesTable genotypes={[selectedFirstAnimal.name, selectedSecondAnimal.name]} />
+                    </div>
+                </div>
+            )}
+            <SelectAnimalModal path={path} />
             <BornDucklingModal />
-        </>
+        </div>
     );
 };
 

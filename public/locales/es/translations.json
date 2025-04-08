@@ -790,9 +790,9 @@
             "title": "¡Ha nacido un patito!"
         },
         "breed_button": {
-            "single_payment": "¡Criar! por {{payment}} {{assetType}}",
-            "two_payments": "¡Criar! por {{firstPayment}} {{assetType}} y {{secondPayment}} {{secondAssetType}}",
-            "three_payments": "¡Reproducción! por {{firstPayment}} {{assetType}} y {{secondPayment}} {{secondAssetType}} y {{thirdPayment}} {{thirdAssetType}}"
+            "single_payment": "Criar por {{payment}} {{assetType}}",
+            "two_payments": "Criar por {{firstPayment}} {{assetType}} y {{secondPayment}} {{secondAssetType}}",
+            "three_payments": "Reproducción por {{firstPayment}} {{assetType}} y {{secondPayment}} {{secondAssetType}} y {{thirdPayment}} {{thirdAssetType}}"
         },
         "description": "Selecciona 2 {{animalType}} para criar y obtén uno nuevo y único. <br/>Como resultado de la reproducción, los {{animalType}} padres se volverán estériles y no podrán reproducirse más.",
         "description_mutant": "Selecciona un animal obstinado de cada tipo para criar y obtener un Mutante. <br/>Como resultado de la cría, los padres se volverán estériles y no podrán reproducirse más. Si el mutante hereda 8 genes de un solo progenitor, morirá.<br/><span>Además, durante la cría, cada progenitor tiene un 10% de probabilidad de morir.</span>",
