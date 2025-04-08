@@ -35,9 +35,10 @@ export const selectTransactionByCode = async ({
 }: TransactionProps) => {
     try {
         const addArtefacts = ['ART-POMP'];
-
         if (!transactionCode) throw new Error('No code was sent');
-        const artefactTranslation = t(`artefacts.types.${itemName?.replaceAll('-', '_').toLowerCase()}.title`);
+        const artefactName =
+            itemName?.toLowerCase().replaceAll('-', '_') ?? artefact?.name.toLowerCase().replaceAll('-', '_');
+        const artefactTranslation = t(`artefacts.types.${artefactName}.title`);
 
         if (transactionCode === ModalConfigsFilterActions.GLASSES && animalId) {
             const { waitForTransaction } = await transactionService.invokeAuthService(
@@ -149,7 +150,7 @@ export const selectTransactionByCode = async ({
                     extraFee,
                 );
                 await waitForTransaction();
-                showSuccessMessage(t, 'portfolio.stake_successfully', { itemName: artefactTranslation });
+                showSuccessMessage(t, 'portfolio.stake_sucessfully', { itemName: artefactTranslation });
             }
         } else if (transactionCode === ModalConfigsFilterActions.REDEEM_MUTARIUM && artefact) {
             const { waitForTransaction } = await transactionService.invokeAuthService(
@@ -171,7 +172,7 @@ export const selectTransactionByCode = async ({
                     extraFee,
                 );
                 await waitForTransaction();
-                showSuccessMessage(t, 'portfolio.stake_successfully', { itemName: artefactTranslation });
+                showSuccessMessage(t, 'portfolio.stake_sucessfully', { itemName: artefactTranslation });
             }
         } else if (transactionCode === ModalConfigsFilterActions.MIRROR && artefact) {
             const { waitForTransaction } = await transactionService.invokeAuthService(

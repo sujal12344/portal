@@ -7,7 +7,7 @@ import ducksService from '$/services/api/ducks';
 export const ducksForDuckhouseQueryKey = (userAddress: addressId): string[] => ['ducks-for-duckhouse', userAddress];
 
 const useDucksForDuckhouse = (userAddress: addressId): UseQueryResult<IDuckDetailsV2[]> =>
-    useQuery(ducksForDuckhouseQueryKey(userAddress), async () => ducksService.fetchFreeDucks(userAddress, true), {
+    useQuery(ducksForDuckhouseQueryKey(userAddress), async () => ducksService.fetchUserPageDucksV2(userAddress, true), {
         staleTime: Infinity,
     });
 
