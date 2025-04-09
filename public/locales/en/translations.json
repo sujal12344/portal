@@ -1784,6 +1784,7 @@
         "claim_btn_text": "Claim",
         "claim_double_btn_text": "Claim using ART-GIFT-DOUBL",
         "claim_using": "Claim using ",
+        "claim_rebirth": "Claim {{animalType}} rebirth",
         "congratulations": "Congratulations!",
         "sorry": "We are sorry...",
         "sorry_text": "Your duck flew away and left you only its immense gratitude",

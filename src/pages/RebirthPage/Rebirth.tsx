@@ -363,7 +363,7 @@ const RebirthPage = (): JSX.Element => {
                         isOpen={openHweraseModal}
                         onClose={onCloseHweraseModal}
                         hweraseId={artHwerase.assetId}
-                        animalType={AnimalType.CANINES}
+                        animalType={animalType}
                         finishRebirth={finishRebirth}
                     />
                 )}

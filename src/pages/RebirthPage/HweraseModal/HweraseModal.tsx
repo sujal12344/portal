@@ -20,14 +20,13 @@ type Props = {
 
 const HweraseModal = ({ isOpen, onClose, animalType, hweraseId, finishRebirth }: Props): JSX.Element => {
     const { t } = useTranslation();
-    const translationType = animalType.toLowerCase();
 
-    const availablePrizesNames = rebirthOutcomes[AnimalType.CANINES].map((item) => ({
+    const availablePrizesNames = rebirthOutcomes[animalType].map((item) => ({
         ...item,
         code: generateHweraseCodeByPrizeUrl(item.img, item.level),
-        title: t(`${translationType}_page.rebirth_tab.chances.${item.title}`),
+        title: t(`rebirth.rebirth_tab.chances.${item.title}`),
     }));
-
+    console.log(availablePrizesNames);
     return (
         <Modal isOpen={isOpen} size="xl" toggle={onClose}>
             <ModalHeader toggle={onClose}>
@@ -41,7 +40,7 @@ const HweraseModal = ({ isOpen, onClose, animalType, hweraseId, finishRebirth }:
                 <CardsContainer>
                     {availablePrizesNames.map((artefact) => (
                         <HweraseArtefactCard
-                            key={artefact.title}
+                            key={artefact.code}
                             code={artefact.code}
                             url={artefact.img}
                             title={artefact.title}

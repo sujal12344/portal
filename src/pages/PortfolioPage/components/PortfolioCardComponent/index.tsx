@@ -13,6 +13,7 @@ const PortfolioCardComponent = ({
     withoutLink = false,
     buttonText,
     onClick,
+    onRebirthClaim,
 }: {
     params;
     nftType: PortfolioType | 'ALL-CLASSES';
@@ -20,6 +21,7 @@ const PortfolioCardComponent = ({
     withoutLink?: boolean;
     buttonText?: string;
     onClick?;
+    onRebirthClaim?;
 }): JSX.Element | null => {
     switch (nftType) {
         case AnimalType.DUCKS:
@@ -41,7 +43,9 @@ const PortfolioCardComponent = ({
         case PortfolioTabs.DUCKLING:
             return <DucklingCard duckling={params} />;
         case PortfolioTabs.REBIRTH:
-            return <RebirthGates animalType={params.animalType} assetId={params.assetId} />;
+            return (
+                <RebirthGates animalType={params.animalType} assetId={params.assetId} onRebirthClaim={onRebirthClaim} />
+            );
         case PortfolioTabs.SHAKEIT:
             return <ShakeItGates assetId={params.assetId} type={params.type} />;
         case PortfolioTabs.ITEM:

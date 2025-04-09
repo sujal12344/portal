@@ -1641,6 +1641,7 @@
         "claim_btn_text": "Reclamar",
         "claim_double_btn_text": "Reclamar usando ART-GIFT-DOUBL",
         "claim_using": "Reclamar usando ",
+        "claim_rebirth": "Reclamar {{animalType}} renacimiento",
         "congratulations": "¡Felicidades!",
         "sorry": "Lo sentimos...",
         "sorry_text": "Tu pato se fue volando y solo te dejó su inmensa gratitud",

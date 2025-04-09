@@ -10,3 +10,20 @@
         color: #fff6;
     }
 }
+
+.claimButton {
+    width: 100%;
+}
+
+.spinner {
+    margin-bottom: 5px;
+}
+
+.claimOptions {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}

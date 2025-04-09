@@ -42,10 +42,15 @@ const TabTemplate = ({ userAddress, nftType, authType }: Props): JSX.Element => 
     const previousNftType = useRecoilValue(previousNftTypeAtom);
     const [claimedPreviousIds, setClaimedPreviousIds] = useState('');
     const setPortfolioIsFetched = useSetRecoilState(isPortfolioFetchedAtom);
-    const { data, isLoading, isFetched, isPreviousData, isError } = useUserPageNfts(nftType, userAddress, queryClient, {
-        claimedNftsId,
-        claimedPreviousIds,
-    });
+    const { data, isLoading, isFetched, isPreviousData, isError, refetch } = useUserPageNfts(
+        nftType,
+        userAddress,
+        queryClient,
+        {
+            claimedNftsId,
+            claimedPreviousIds,
+        },
+    );
     const nftTypeToRender = isPreviousData && previousNftType ? previousNftType : nftType;
     const { address, tab, page } = useRouteParams();
     const location = useLocation();
@@ -69,6 +74,10 @@ const TabTemplate = ({ userAddress, nftType, authType }: Props): JSX.Element => 
         const newUrl = `/portfolio/${address}/${itemType}/${tab}/${newPage}${location.search}`;
 
         navigate(newUrl);
+    };
+
+    const onRebirthClaim = () => {
+        refetch();
     };
 
     const onClick = async (animal) => {
@@ -161,6 +170,7 @@ const TabTemplate = ({ userAddress, nftType, authType }: Props): JSX.Element => 
                                     params={item}
                                     nftType={nftTypeToRender}
                                     onClick={onClick}
+                                    onRebirthClaim={onRebirthClaim}
                                 />
                             ));
                         }
