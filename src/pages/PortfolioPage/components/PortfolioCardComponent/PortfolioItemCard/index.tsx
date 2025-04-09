@@ -12,7 +12,7 @@ import {
     portfolioMoreModalAtom,
 } from '$/pages/PortfolioPage/utils/atoms';
 import { useTranslation } from 'react-i18next';
-import { WEARABLE_ITEM_GROUP } from '$shared/constants';
+import { INCOMPATIBLE_ITEMS_NON_DUCKS_GROUP, WEARABLE_ITEM_GROUP } from '$shared/constants';
 import { IArtefactV2 } from '$shared/types/items';
 import { ModalConfigsFilterActions, PortfolioTabs } from '$/pages/PortfolioPage/utils/types';
 import { selectTransactionByCode } from '$/pages/PortfolioPage/utils/transactions';
@@ -109,7 +109,9 @@ const PortfolioItemCard = ({
             setOpenModal(true);
             setModalConfigs((prev) => ({
                 ...prev,
-                queryBy: 'ALL-CLASSES',
+                queryBy: Object.keys(INCOMPATIBLE_ITEMS_NON_DUCKS_GROUP).includes(name)
+                    ? AnimalType.DUCKS
+                    : 'ALL-CLASSES',
                 unlocked: true,
                 filterAction: ModalConfigsFilterActions.WEAR,
                 itemProperties,

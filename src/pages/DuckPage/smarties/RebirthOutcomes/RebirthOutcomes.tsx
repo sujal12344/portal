@@ -17,6 +17,7 @@ const feedLimit15Img = artefactService.getItemImage('ART-FEED15');
 const feedLimit20Img = artefactService.getItemImage('ART-FEED20');
 const feedLimit25Img = artefactService.getItemImage('ART-FEED25');
 const feedLimit50Img = artefactService.getItemImage('ART-FEED50');
+const eastArmour = artefactService.getItemImage('ART-EAST_HELMET');
 const feedLimit100Img = artefactService.getItemImage('ART-FEED100');
 const snakeArtefactImg = staticsService.get('REBIRTH_OUTCOMES', 'SNAKE');
 const roboduckArtefactImg = staticsService.get('REBIRTH_OUTCOMES', 'ROBODUCK');
@@ -54,8 +55,18 @@ const RebirthOutcomes = (): JSX.Element => {
                     chance="0.9%"
                 />
             </RebirthOutcomeWrapper>
-            <RebirthOutcomeWrapper>
+            {/* <RebirthOutcomeWrapper> COMMMENTED JUST UNTIL THE END OF EASTER EVENT
                 <RebirthOutcome title={t('duckpage.rebirth_tab.chances.glasses')} img={imgGlasses} chance="11.6%" />
+            </RebirthOutcomeWrapper> */}
+            <RebirthOutcomeWrapper>
+                <RebirthOutcome
+                    title={t('duckpage.rebirth_tab.chances.art_east_helmet')}
+                    img={eastArmour}
+                    chance="5%"
+                />
+            </RebirthOutcomeWrapper>
+            <RebirthOutcomeWrapper>
+                <RebirthOutcome title={t('duckpage.rebirth_tab.chances.glasses')} img={imgGlasses} chance="6.6%" />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>
                 <RebirthOutcome

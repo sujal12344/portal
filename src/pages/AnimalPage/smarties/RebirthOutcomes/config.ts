@@ -38,6 +38,9 @@ const fireTail = artefactService.getItemImage('ART-FIRE_TAIL');
 const mirror = artefactService.getItemImage('ART-MIRROR');
 const imgGenesis = staticsService.get('REBIRTH_OUTCOMES', 'GENESIS'); // genesis ducks
 const imgGenesisTurtle = staticsService.get('REBIRTH_OUTCOMES', 'GENESIS_TURTLE');
+const eastSword = artefactService.getItemImage('ART-EAST_SWORD');
+const eastTail = artefactService.getItemImage('ART-EAST_TAIL');
+const eastArmour = artefactService.getItemImage('ART-EAST_ARMOUR');
 
 const rebirthOutcomesDucks: OutcomesProps[] = [
     {
@@ -129,10 +132,20 @@ const rebirthOutcomesDucks: OutcomesProps[] = [
     },
 ];
 const rebirthOutcomesTurtles: OutcomesProps[] = [
+    // {COMMMENTED JUST UNTIL THE END OF EASTER EVENT
+    //     title: 'beach',
+    //     img: compoundedBeaches,
+    //     chance: '20%',
+    // },
     {
         title: 'beach',
         img: compoundedBeaches,
-        chance: '20%',
+        chance: '5%',
+    },
+    {
+        title: 'art_east_armour',
+        img: eastArmour,
+        chance: '15%',
     },
     {
         title: 'perch',
@@ -246,30 +259,40 @@ const rebirthOutcomesCanines: OutcomesProps[] = [
         img: feedLimit10Img,
         chance: '7%',
     },
+    // { COMMMENTED JUST UNTIL THE END OF EASTER EVENT
+    //     title: 'feed_15',
+    //     img: feedLimit15Img,
+    //     chance: '3%',
+    // },
+    // {
+    //     title: 'feed_20',
+    //     img: feedLimit20Img,
+    //     chance: '3%',
+    // },
+    // {
+    //     title: 'feed_25',
+    //     img: feedLimit25Img,
+    //     chance: '2%',
+    // },
+    // {
+    //     title: 'feed_50',
+    //     img: feedLimit50Img,
+    //     chance: '2%',
+    // },
+    // {
+    //     title: 'feed_100',
+    //     img: feedLimit100Img,
+    //     chance: '2%',
+    // },
     {
         title: 'feed_15',
         img: feedLimit15Img,
         chance: '3%',
     },
     {
-        title: 'feed_20',
-        img: feedLimit20Img,
-        chance: '3%',
-    },
-    {
-        title: 'feed_25',
-        img: feedLimit25Img,
-        chance: '2%',
-    },
-    {
-        title: 'feed_50',
-        img: feedLimit50Img,
-        chance: '2%',
-    },
-    {
-        title: 'feed_100',
-        img: feedLimit100Img,
-        chance: '2%',
+        title: 'art_east_tail',
+        img: eastTail,
+        chance: '15%',
     },
     {
         title: 'duckling',
@@ -288,16 +311,16 @@ const rebirthOutcomesCanines: OutcomesProps[] = [
         img: potion,
         chance: '2%',
     },
-    {
-        title: 'art_mutarium_d',
-        img: mutariumDImg,
-        chance: '3%',
-    },
-    {
-        title: 'art_mutarium_g',
-        img: mutariumGImg,
-        chance: '3%',
-    },
+    // { COMMMENTED JUST UNTIL THE END OF EASTER EVENT
+    //     title: 'art_mutarium_d',
+    //     img: mutariumDImg,
+    //     chance: '3%',
+    // },
+    // {
+    //     title: 'art_mutarium_g',
+    //     img: mutariumGImg,
+    //     chance: '3%',
+    // },
 ];
 const rebirthOutcomesFelines: OutcomesProps[] = [
     {
@@ -326,30 +349,35 @@ const rebirthOutcomesFelines: OutcomesProps[] = [
         img: fixGene,
         chance: '2%',
     },
+    // { COMMMENTED JUST UNTIL THE END OF EASTER EVENT
+    //     title: 'feed_5',
+    //     img: feedLimit5Img,
+    //     chance: '10%',
+    // },
+    // {
+    //     title: 'feed_10',
+    //     img: feedLimit10Img,
+    //     chance: '7%',
+    // },
+    // {
+    //     title: 'feed_15',
+    //     img: feedLimit15Img,
+    //     chance: '3%',
+    // },
+    // {
+    //     title: 'feed_20',
+    //     img: feedLimit20Img,
+    //     chance: '3%',
+    // },
+    // {
+    //     title: 'feed_25',
+    //     img: feedLimit25Img,
+    //     chance: '2%',
+    // },
     {
-        title: 'feed_5',
-        img: feedLimit5Img,
-        chance: '10%',
-    },
-    {
-        title: 'feed_10',
-        img: feedLimit10Img,
-        chance: '7%',
-    },
-    {
-        title: 'feed_15',
-        img: feedLimit15Img,
-        chance: '3%',
-    },
-    {
-        title: 'feed_20',
-        img: feedLimit20Img,
-        chance: '3%',
-    },
-    {
-        title: 'feed_25',
-        img: feedLimit25Img,
-        chance: '2%',
+        title: 'art_east_sword',
+        img: eastSword,
+        chance: '25%',
     },
     {
         title: 'feed_50',

@@ -17,6 +17,7 @@ export const WEARABLE_ITEM_GROUP: Record<`ART-${string}`, DuckConnectionType> = 
 
     'ART-PUMPKIN': 'HELMET',
     'ART-FIRE_HELMET': 'HELMET',
+    'ART-EAST_HELMET': 'HELMET',
 
     'ART-FAWKESMASK': 'MASK',
 
@@ -27,6 +28,7 @@ export const WEARABLE_ITEM_GROUP: Record<`ART-${string}`, DuckConnectionType> = 
     'ART-TOMMYGUN': 'LEFT_WING',
     'ART-UMBRELLA': 'LEFT_WING',
     'ART-FIRE_SHIELD': 'LEFT_WING',
+    'ART-EAST_SWORD': 'LEFT_WING',
 
     'ART-KATANA': 'RIGHT_WING',
     'ART-SCEPTER': 'RIGHT_WING',
@@ -37,6 +39,7 @@ export const WEARABLE_ITEM_GROUP: Record<`ART-${string}`, DuckConnectionType> = 
     'ART-SABER-RED': 'RIGHT_WING',
     'ART-SABER-GRN': 'RIGHT_WING',
     'ART-FIRE_SWORD': 'RIGHT_WING',
+    'ART-EAST_SHIELD': 'RIGHT_WING',
 
     'ART-XSWEATER': 'TOP',
     'ART-BLUESHIRT': 'TOP',
@@ -84,6 +87,7 @@ export const WEARABLE_ITEM_GROUP: Record<`ART-${string}`, DuckConnectionType> = 
     'ART-JERSEY_ASTRL': 'TOP',
     'ART-JERSEY_TUNIS': 'TOP',
     'ART-FIRE_ARMOUR': 'TOP',
+    'ART-EAST_ARMOUR': 'TOP',
 
     'ART-CAT': 'PET',
     'ART-BORZOI': 'PET',
@@ -106,6 +110,7 @@ export const WEARABLE_ITEM_GROUP: Record<`ART-${string}`, DuckConnectionType> = 
     'ART-XMASKRMPS': 'PET',
     'ART-PEACOCKTAIL': 'TAIL',
     'ART-FIRE_TAIL': 'TAIL',
+    'ART-EAST_TAIL': 'TAIL',
 };
 
 export const SHAKEABLE_ITEMS_GROUP: Record<`ART-${string}`, 'CONSUMABLE'> = {
@@ -144,8 +149,6 @@ export const ITEM_GROUP: Record<`ART-${string}` | 'PETE' | 'DUCK-MANTLE-0', Item
     'ART-GFTR': 'CONSUMABLE',
     'DUCK-MANTLE-0': 'CONSUMABLE',
 };
-
-export const DUCK_ONLY_ITEMS: Array<`ART-${string}`> = ['ART-XSCARF', 'ART-POMP', 'ART-XHAT'];
 
 export const INCOMPATIBLE_ITEMS_NON_DUCKS_GROUP: Record<`ART-${string}`, DuckConnectionType> = {
     'ART-XHAT': 'HEAD',

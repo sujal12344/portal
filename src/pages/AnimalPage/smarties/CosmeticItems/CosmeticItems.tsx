@@ -11,6 +11,7 @@ import st from './CosmeticItems.module.scss';
 import Item from './Item';
 import { getTextColorForBackground } from '$/components/Cards/EmptyStakingItem/utils';
 import useConnections from '../../hooks/useConnections';
+import { INCOMPATIBLE_ITEMS_NON_DUCKS_GROUP } from '$shared/constants';
 
 const DEFAULT_CONNECTIONS: AnimalConnection[] = [];
 const DEFAULT_USER_COSMETICS: Partial<Record<AnimalsConnectionType, AssetDetails[]>> = {};
@@ -27,13 +28,14 @@ const CosmeticItems = ({
 
     const animalConnections = animalDetails?.connections ?? DEFAULT_CONNECTIONS;
     const { data: usersCosmetics = DEFAULT_USER_COSMETICS } = useCosmeticItemsByGroup(userAddress);
-    const incompatibleItems = ['ART-POMP', 'ART-XHAT', 'ART-XSCARF'];
-    usersCosmetics.HEAD = usersCosmetics.HEAD?.filter((item) => !incompatibleItems.includes(item.name));
-    usersCosmetics.ACCESSORY = usersCosmetics.ACCESSORY?.filter((item) => !incompatibleItems.includes(item.name));
+    Object.keys(usersCosmetics).forEach((key) => {
+        usersCosmetics[key as AnimalsConnectionType] = usersCosmetics[key as AnimalsConnectionType]?.filter(
+            (item) => !Object.keys(INCOMPATIBLE_ITEMS_NON_DUCKS_GROUP).includes(item.name),
+        );
+    });
 
     const isMutant = animalType === AnimalType.MUTANTS;
-    const allowedItems = ['PET', 'BACK', 'TAIL', 'ACCESSORY', 'HEAD', 'HELMET', 'MASK'];
-    const connections = useConnections(animalType, animalConnections, usersCosmetics, allowedItems);
+    const connections = useConnections(animalType, animalConnections, usersCosmetics);
 
     const isMutantFarming = (isMutant && animalDetails?.onFarming) || false;
     const isLocked = animalDetails?.onSale || (!isMutant && animalDetails?.onFarming) || isMutantFarming;

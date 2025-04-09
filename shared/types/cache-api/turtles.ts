@@ -14,7 +14,8 @@ export interface Turtle extends CommonNft {
     auction: Auction;
     connections: Connection[];
     locks: Lock[];
-    basePower?: number;
+    basePower: number;
+    farmingPower: number;
 }
 
 export interface EnrichedTurtle extends Turtle {

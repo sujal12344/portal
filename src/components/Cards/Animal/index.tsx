@@ -22,7 +22,6 @@ import AnimalCoverContent from './AnimalCoverContent';
 import { getButtonDisabled, getButtonText, getOnClick } from './config';
 import useAnimalParamsV2, { IUseAnimalParams } from '$/hooks/animals/useAnimalParamsV2';
 import { hasFarmingPower, hasMutantToClaim, hasToClaimDefault } from './typeGuards';
-import { ITurtleDetailsLocked } from '$shared/types/turtles';
 import { IMutantDetailsLocked } from '$shared/types/mutants';
 import { IDuckDetailsLocked } from '$shared/types/ducks';
 import { getTextColorForBackground } from '../EmptyStakingItem/utils';
@@ -100,16 +99,11 @@ const Animal: FC<IProps> = (props) => {
     const animalNumber = issueNumber;
 
     let farmingPower = 0;
-
-    if (animalType !== AnimalType.TURTLES) {
-        const fpParams = params as Exclude<AllAnimalProps, ITurtleDetailsLocked>;
-        if (hasFarmingPower(fpParams)) {
-            farmingPower = fpParams?.farmingPower;
-        } else {
-            farmingPower = fpParams.farmingParams?.estimatedFarmingPower || 0;
-        }
+    const fpParams = params;
+    if (hasFarmingPower(fpParams)) {
+        farmingPower = fpParams?.farmingPower;
     } else {
-        farmingPower = (params as ITurtleDetailsLocked).basePower; // turtle always have basePower stored.
+        farmingPower = fpParams.farmingParams?.estimatedFarmingPower || 0;
     }
 
     let toClaim = 0;

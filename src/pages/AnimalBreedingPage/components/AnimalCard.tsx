@@ -8,7 +8,7 @@ import { getFPColor, getRarityColor } from '$/components/old-pages/Portfolio/mis
 import st from '../AnimalBreedingPage.module.scss';
 import useAnimalParamsV2 from '$/hooks/animals/useAnimalParamsV2';
 import { hasFarmingPower } from '$/components/Cards/Animal/typeGuards';
-import { ITurtleDetailsLocked, ITurtleDetailsV2 } from '$shared/types/turtles';
+import { ITurtleDetailsV2 } from '$shared/types/turtles';
 import { ANIMAL_PREFIXES } from '$shared/enums';
 import { IDuckDetailsV2 } from '$shared/types/ducks';
 
@@ -32,16 +32,11 @@ const AnimalCard = ({ animal, selectAnimal, text }: AnimalCardProps): JSX.Elemen
         ) || {};
 
     let farmingPower = 0;
-
-    if (animal.type !== ANIMAL_PREFIXES.TURTLE) {
-        const fpParams = animal;
-        if (hasFarmingPower(fpParams)) {
-            farmingPower = fpParams?.farmingPower;
-        } else {
-            farmingPower = (fpParams as AnimalWithFarmingParams).farmingParams?.estimatedFarmingPower || 0;
-        }
+    const fpParams = animal;
+    if (hasFarmingPower(fpParams)) {
+        farmingPower = fpParams?.farmingPower;
     } else {
-        farmingPower = (animal as ITurtleDetailsLocked).basePower; // turtle always have basePower stored.
+        farmingPower = (fpParams as AnimalWithFarmingParams).farmingParams?.estimatedFarmingPower || 0;
     }
 
     let rarity;

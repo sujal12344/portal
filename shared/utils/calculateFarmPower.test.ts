@@ -26,9 +26,9 @@ it('should calculate farm power with base power, rarity, and worded items boost'
     const basePower = 100;
     const rarity = 5;
     const wordedItemsBoost = 200;
-    const expectedFp = 6;
-
-    const calculatedFp = calculateFpWithBasePower(basePower, rarity, wordedItemsBoost);
+    const expectedFp = 10;
+    const expectedSpecialFpBonus = 800;
+    const calculatedFp = calculateFpWithBasePower(basePower, rarity, wordedItemsBoost, expectedSpecialFpBonus);
 
     expect(calculatedFp).toBe(expectedFp);
 });
@@ -37,8 +37,9 @@ it('should calculate farm power with base power, rarity, and no items boost', ()
     const rarity = 50;
     const wordedItemsBoost = 0;
     const expectedFp = 50;
+    const expectedSpecialFpBonus = 0;
 
-    const calculatedFp = calculateFpWithBasePower(basePower, rarity, wordedItemsBoost);
+    const calculatedFp = calculateFpWithBasePower(basePower, rarity, wordedItemsBoost, expectedSpecialFpBonus);
 
     expect(calculatedFp).toBe(expectedFp);
 });

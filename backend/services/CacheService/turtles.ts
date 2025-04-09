@@ -8,15 +8,6 @@ import { Paged } from '$shared/types/cache-api';
 import BadRequestException from '../../exceptions/BadRequestException';
 import { get, getMany, getPaginated } from './common';
 
-export const fetchTurtlesProps = async (filters: {
-    assetId?: animalId | animalId[];
-    lockedOn?: addressId;
-}): Promise<Record<animalId, AnimalProps>> => {
-    const props = await getMany<AnimalProps>('/v1/turtles-props', filters);
-
-    return toRecord(props, ({ assetId }) => assetId);
-};
-
 export const fetchTurtlesConnections = async (filters: {
     assetId?: animalId | animalId[];
     lockedOn?: addressId;

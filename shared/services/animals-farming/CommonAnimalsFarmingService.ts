@@ -86,10 +86,15 @@ abstract class CommonAnimalsFarmingService extends AbstractDataFetcher {
 
             const woredItemsBoost = animal.connections?.reduce((acc, item) => acc + item.boostValue, 0) || 0;
             if (!animal.basePower) {
+                const specialFPBonus =
+                    animal.connections?.filter((connection) => connection.item.name.includes('ART-EAST')).length >= 5
+                        ? 1000
+                        : 0;
                 const estimatedFarmingPower = calculateFpWithBasePower(
                     estimatedBasePower as number,
                     animal.rarity,
                     woredItemsBoost,
+                    specialFPBonus,
                 );
                 return {
                     ...animal,
@@ -135,10 +140,15 @@ abstract class CommonAnimalsFarmingService extends AbstractDataFetcher {
         );
         if (!animal.farmingPower) {
             const woredItemsBoost = animal.connections?.reduce((acc, item) => acc + item.boostValue, 0) || 0;
+            const specialFPBonus =
+                animal.connections?.filter((connection) => connection.item.name.includes('ART-EAST')).length >= 5
+                    ? 1000
+                    : 0;
             const estimatedFarmingPower = calculateFpWithBasePower(
                 estimatedBasePower as number,
                 animal.rarity,
                 woredItemsBoost,
+                specialFPBonus,
             );
             return {
                 ...animal,

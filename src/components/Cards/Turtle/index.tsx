@@ -72,7 +72,6 @@ const Turtle: FC<IProps> = (props) => {
     const { data } = useAnimalParamsV2(params, AnimalType.TURTLES, { cacheTs }) || {};
     const href = to || getUrl(ROUTES.TURTLE, { nftId: assetId, tab: ETurtleTabs.MAIN });
     const { name: title, image } = data?.animalDetails || {};
-    const woredItemsBoost = params.connections?.reduce((acc, item) => acc + item.boostValue, 0) || 0;
 
     const achievementsData = params?.achievements;
     const tagsParams = {
@@ -82,7 +81,7 @@ const Turtle: FC<IProps> = (props) => {
         generationName: data?.generationName,
         generationNumber: data?.generationNumber,
         name,
-        farmingPower: params?.basePower * (1 + woredItemsBoost / 100),
+        farmingPower: params?.farmingPower,
         farmingColor: getFPColor(params?.basePower),
         withoutGeneration,
         canBreed,

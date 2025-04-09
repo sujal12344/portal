@@ -144,4 +144,5 @@ export interface ITurtleDetailsV2 {
     };
     eggProduction?: string;
     basePower: number;
+    farmingPower: number;
 }

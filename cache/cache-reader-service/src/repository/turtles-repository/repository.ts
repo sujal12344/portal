@@ -1,17 +1,10 @@
-import {
-    LockedNftsModel,
-    NftOwnershipModel,
-    NftsModel,
-    TurtleConnectionModel,
-    TurtlePropsModel,
-} from '../../../../cache-common/models';
+import { LockedNftsModel, NftOwnershipModel, NftsModel, TurtleConnectionModel } from '../../../../cache-common/models';
 
 import { configService } from '../../../../cache-common/ConfigService';
 import type { Internal, Pagination, Sort, UserAnimalsFilters } from '../../types';
 import { join, lookupAuction, joinSingle, order, paginateNew, rebase, when } from '../../utils/aggregate-helpers';
 import { exists, isAddress } from '../../utils/guards';
 import {
-    countTurtlesWithSameProp,
     joinActiveAuction,
     joinTurtleConnections,
     projectConnection,
@@ -125,23 +118,6 @@ const turtlesRepository = {
 
     getLockedOnDappTurtles: async (dApp: string) => {
         return LockedNftsModel.find({ dApp }).exec();
-    },
-
-    getTurtlesProps: async (filters: {
-        assetIds?: string[];
-        lockedOn?: string;
-        includeExtinct?: boolean;
-    }): Promise<Internal.TurtleProps[]> => {
-        const { assetIds = [], lockedOn } = filters;
-        const assetIdsFilter = lockedOn
-            ? assetIds.concat((await turtlesRepository.getLockedOnDappTurtles(lockedOn)).map(({ assetId }) => assetId))
-            : assetIds;
-
-        return TurtlePropsModel.aggregate([
-            ...when(assetIdsFilter.length > 0, { $match: { assetId: { $in: assetIdsFilter as any } } }),
-            ...countTurtlesWithSameProp({ to: 'animalWithSameGenotype', propField: 'genotype' }),
-            ...countTurtlesWithSameProp({ to: 'animalWithSameGenesTemplate', propField: 'genesTemplate' }),
-        ]);
     },
 
     getLockedTurtles: async (

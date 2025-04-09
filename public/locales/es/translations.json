@@ -1275,7 +1275,8 @@
                 "art_xmas_stble": "NAVIDAD Estable",
                 "xmas_duck_23": "Pato NAVIDAD 2023",
                 "art_mutarium_d": "Mutario D",
-                "art_mutarium_g": "Mutario G"
+                "art_mutarium_g": "Mutario G",
+                "art_east_helmet": "Casco de Pascua"
             }
         },
         "trade_tab": {
@@ -1707,7 +1708,10 @@
                 "art_xtree": "Árbol de Navidad",
                 "art_mirror": "Espejo Divisor",
                 "genesis_eagles": "Águilas Génesis",
-                "genesis_felines": "Felinos Génesis"
+                "genesis_felines": "Felinos Génesis",
+                "art_east_armour": "Armadura de Pascua",
+                "art_east_sword": "Espada de Pascua",
+                "art_east_tail": "Cola de Pascua"
             }
         },
         "hwerase_modal": {
@@ -3054,6 +3058,26 @@
                 "title": "Cupón de Incubación Canina",
                 "description": ""
             },
+            "art_east_helmet": {
+                "title": "Casco de Pascua",
+                "description": "Combina esto con otras 4 partes para darle a tu arkimal un bono único de poder de granja"
+            },
+            "art_east_armour": {
+                "title": "Armadura de Pascua",
+                "description": "Combina esto con otras 4 partes para darle a tu arkimal un bono único de poder de granja"
+            },
+            "art_east_sword": {
+                "title": "Espada de Pascua",
+                "description": "Combina esto con otras 4 partes para darle a tu arkimal un bono único de poder de granja"
+            },
+            "art_east_shield": {
+                "title": "Escudo de Pascua",
+                "description": "Combina esto con otras 4 partes para darle a tu arkimal un bono único de poder de granja"
+            },
+            "art_east_tail": {
+                "title": "Cola de Pascua",
+                "description": "Combina esto con otras 4 partes para darle a tu arkimal un bono único de poder de granja"
+            },
             "duck_mantle_0": {
                 "title": "Manto Exportado",
                 "description": "Nivel: {{level}}"
@@ -4258,7 +4282,7 @@
         "garage": "Cochera"
     },
     "mutants_playground": {
-        "title": "Mutants Playground", 
+        "title": "Mutants Playground",
         "subtitle": "Construye tu propio Mutante personalizado",
         "buttons": {
             "clear": "Borrar",

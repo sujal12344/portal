@@ -78,9 +78,8 @@ export interface TurtleProps {
     parents: string[];
     genotype: string;
     offspring?: string;
-    grownFrom?: string;
-    productivity?: number;
-    basePower?: number;
+    basePower: number;
+    farmingPower: number;
 }
 
 export interface MutantProps {

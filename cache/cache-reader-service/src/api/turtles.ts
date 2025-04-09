@@ -7,7 +7,6 @@ import {
     getTurtles,
     getTurtlesConnections,
     getTurtlesOnSale,
-    getTurtlesProps,
 } from '../services/turtles-services';
 import getQueryParams from '../utils/getQueryParams';
 
@@ -61,26 +60,6 @@ turtlesRouter.get('/turtles/light/:turtleId', async (req, res) => {
         console.log(`Turtle Execution time light: ${end - start} ms`);
 
         return { entity: turtle };
-    }, res);
-});
-
-turtlesRouter.get('/turtles-props', async (req, res) => {
-    return apiListResolver(async () => {
-        const { assetId, lockedOn } = getQueryParams(req.query, {
-            assetId: { type: 'string[]' },
-            lockedOn: { type: 'string' },
-        });
-
-        const props = await getTurtlesProps({ assetIds: assetId, lockedOn });
-
-        return {
-            data: props,
-            pagination: {
-                page: 1,
-                pageSize: props.length,
-                totalSize: props.length,
-            },
-        };
     }, res);
 });
 

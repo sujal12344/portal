@@ -3,7 +3,6 @@ import cn from 'classnames';
 import type { AssetDetails, DuckConnectionType } from '$shared/types';
 import { isJackpot } from '$shared/domain/animals';
 import { AnimalConnection, AnimalType } from '$shared/types/animals';
-import { getWearableItemGroups } from '$shared/domain/items';
 
 import useCosmeticItemsByGroup from '$/hooks/items/useCosmeticItemsByGroup';
 import useConnections from '$/pages/AnimalPage/hooks/useConnections';
@@ -23,7 +22,7 @@ const CosmeticItems = ({ duckDetails }: { duckDetails: IDuckDetailsLocked }): JS
     const { data: usersCosmetics = DEFAULT_USER_COSMETICS } = useCosmeticItemsByGroup(userAddress);
     const animalConnections = duckConnections ?? DEFAULT_CONNECTIONS;
 
-    const connections = useConnections(AnimalType.DUCKS, animalConnections, usersCosmetics, getWearableItemGroups());
+    const connections = useConnections(AnimalType.DUCKS, animalConnections, usersCosmetics);
     const filteredConnections = connections.map((connection) => {
         if (connection.group === 'head') {
             return {

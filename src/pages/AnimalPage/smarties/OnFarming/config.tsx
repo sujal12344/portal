@@ -7,14 +7,9 @@ import { TSwalOptions } from '$/types/swal';
 import getWavesExplorerLink from '$/utils/links';
 
 import { IProps as StatisticsProps } from '../../../DuckPage/components/Statistics';
-import { ANIMAL_PREFIXES } from '$shared/enums';
-import { ITurtleDetailsLocked } from '$shared/types/turtles';
 
 export const getStatistics = ({ data, t }: { data: AllAnimalProps; t: TFunction }): StatisticsProps['items'] => {
-    const farmingPower =
-        data.type === ANIMAL_PREFIXES.TURTLE
-            ? data.basePower
-            : (data as Exclude<AllAnimalProps, ITurtleDetailsLocked>).farmingPower;
+    const farmingPower = data.farmingPower;
 
     return [
         {

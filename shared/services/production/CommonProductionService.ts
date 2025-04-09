@@ -298,10 +298,16 @@ abstract class CommonProductionService {
 
             if (!duck.farmingPower) {
                 const woredItemsBoost = duck.connections?.reduce((acc, item) => acc + item.boostValue, 0) || 0;
+                const specialFPBonus =
+                    duck.connections?.filter((connection) => connection.item.name.includes('ART-EAST')).length >= 5
+                        ? 1000
+                        : 0;
+
                 const estimatedFarmingPower = calculateFpWithBasePower(
                     estimatedBasePower as number,
                     duck.oldRarity,
                     woredItemsBoost,
+                    specialFPBonus,
                 );
                 const eggProduction = this.calcEggProduction(estimatedFarmingPower, global);
                 return {
@@ -384,10 +390,16 @@ abstract class CommonProductionService {
             );
         if (!duck.farmingPower) {
             const woredItemsBoost = duck.connections?.reduce((acc, item) => acc + item.boostValue, 0) || 0;
+            const specialFPBonus =
+                duck.connections?.filter((connection) => connection.item.name.includes('ART-EAST')).length >= 5
+                    ? 1000
+                    : 0;
+
             const estimatedFarmingPower = calculateFpWithBasePower(
                 estimatedBasePower as number,
                 duck.oldRarity,
                 woredItemsBoost,
+                specialFPBonus,
             );
             const eggProduction = this.calcEggProduction(estimatedFarmingPower, global);
             return {
@@ -454,7 +466,7 @@ abstract class CommonProductionService {
                 globalLastCheck,
                 undefined,
             );
-            const editedFp = calculateFpWithBasePower(estimatedBasePower as number, rarity, 0);
+            const editedFp = calculateFpWithBasePower(estimatedBasePower as number, rarity, 0, 0);
             const eggProduction = this.calcEggProduction(editedFp, global);
             return {
                 ...nft,

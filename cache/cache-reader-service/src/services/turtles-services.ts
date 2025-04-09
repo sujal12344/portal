@@ -1,9 +1,10 @@
 import { withFallbackPaging } from '../domain/api';
+import { calculateTurtleFarmingPower } from '../domain/ducks';
 import NotFoundException from '../exceptions/NotFoundException';
 import turtlesRepository from '../repository/turtles-repository';
 import type { External, Internal, Paged, Pagination, Sort, UserAnimalsFilters } from '../types';
 
-const convertTurtleProps = (turtleProps: Internal.TurtleProps): External.TurtleProps => ({
+const convertTurtleProps = (turtleProps: Internal.TurtleEntity): External.TurtleProps => ({
     assetId: turtleProps.assetId,
     canBreed: turtleProps.canBreed,
     offspring: turtleProps.offspring,
@@ -11,8 +12,8 @@ const convertTurtleProps = (turtleProps: Internal.TurtleProps): External.TurtleP
     issueNumber: turtleProps.issueNumber,
     achievements: turtleProps.achievements,
     genotype: turtleProps.genotype,
-    productivity: turtleProps.productivity,
     basePower: turtleProps.basePower,
+    farmingPower: calculateTurtleFarmingPower(turtleProps),
 });
 
 const convertTurtle = (turtle: Internal.TurtleEntity): External.TurtleEntity => ({
@@ -86,12 +87,6 @@ export const getTurtlesOnSale = async (pagination?: Pagination, sort?: Sort): Pr
         data: turtles[0].data.map(convertTurtle),
         pagination: { totalSize: turtles[0].metadata[0]?.totalCount ?? 0, page, pageSize: size },
     };
-};
-
-export const getTurtlesProps = async (filters: { assetIds?: string[]; lockedOn?: string }) => {
-    const turtlesProps = await turtlesRepository.getTurtlesProps(filters);
-
-    return turtlesProps.map(convertTurtleProps);
 };
 
 export const getTurtlesConnections = async (filters: { assetIds?: string[]; lockedOn?: string }) =>

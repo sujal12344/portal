@@ -1462,7 +1462,8 @@
                 "art_xmas_stble": "XMAS Stable",
                 "xmas_duck_23": "XMAS Duck 2023",
                 "art_mutarium_d": "Mutarium D",
-                "art_mutarium_g": "Mutarium G"
+                "art_mutarium_g": "Mutarium G",
+                "art_east_helmet": "Easter Helmet"
             }
         },
         "trade_tab": {
@@ -1850,7 +1851,10 @@
                 "art_xtree": "X-mas Tree",
                 "art_mirror": "Splitting Mirror",
                 "genesis_eagles": "Genesis Eagles",
-                "genesis_felines": "Genesis Felines"
+                "genesis_felines": "Genesis Felines",
+                "art_east_armour": "Easter Armour",
+                "art_east_sword": "Easter Sword",
+                "art_east_tail": "Easter Tail"
             }
         },
         "hwerase_modal": {
@@ -3373,6 +3377,26 @@
                 "title": "Canine Hatch Coupon",
                 "description": "Cheaper canine hatching"
             },
+            "art_east_helmet": {
+                "title": "Easter Helmet",
+                "description": "Combine this with 4 other parts to give your arkimal a unique farm power bonus"
+            },
+            "art_east_armour": {
+                "title": "Easter Armour",
+                "description": "Combine this with 4 other parts to give your arkimal a unique farm power bonus"
+            },
+            "art_east_sword": {
+                "title": "Easter Sword",
+                "description": "Combine this with 4 other parts to give your arkimal a unique farm power bonus"
+            },
+            "art_east_shield": {
+                "title": "Easter Shield",
+                "description": "Combine this with 4 other parts to give your arkimal a unique farm power bonus"
+            },
+            "art_east_tail": {
+                "title": "Easter Tail",
+                "description": "Combine this with 4 other parts to give your arkimal a unique farm power bonus"
+            },
             "pete": {
                 "title": "Pete nft",
                 "description": "Third party NFT"
@@ -4603,7 +4627,7 @@
         "garag": "Garage"
     },
     "mutants_playground": {
-        "title": "Mutants Playground", 
+        "title": "Mutants Playground",
         "subtitle": "Build your own custom Mutant",
         "buttons": {
             "clear": "Clear",

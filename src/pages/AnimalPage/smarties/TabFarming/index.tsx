@@ -73,7 +73,7 @@ const TabFarming: FC<TabFarmingProps> = ({ animal, data }: TabFarmingProps) => {
                         i18nKey={`${animalName}_page.farming_tab.title`}
                         components={{ span: <Text className={st.transparentBlack} /> }}
                         values={{
-                            value: data?.farmingPower ?? data?.farmingParams?.estimatedFarmingPower ?? data?.basePower,
+                            value: data?.farmingPower ?? data?.farmingParams?.estimatedFarmingPower,
                         }}
                     />
                 }
