@@ -33,9 +33,8 @@ const useSortedItems = <T extends SomeAsset | SomeDuck>(items: T[] | undefined =
     const { currentParam } = useSorts('orderBy');
     const { currentParam: orderByAsc } = useSorts('orderByAsc');
 
-    const { price: eggPrice } = usePrice('EGG/USDT');
-    const { price: wavesPrice } = usePrice('WAVES/USDT');
-
+    const { price: eggPrice, error: eggError } = usePrice('EGG/USDT');
+    const { price: wavesPrice, error: wavesError } = usePrice('WAVES/USDT');
     const paramToSort = sortCases[currentParam];
 
     const byPriceWithPerch = sort(ascend(sortCases.priceWithPerch), items);
@@ -56,16 +55,41 @@ const useSortedItems = <T extends SomeAsset | SomeDuck>(items: T[] | undefined =
     if (isDevEnv()) return sort(orderByAsc ? ascend(paramToSort) : descend(paramToSort), byCardsLength);
 
     const sortedItems = [...items].sort((a, b) => {
-        const priceA = currentParam === 'buyoutPrice' ? getUsdPrice(a) : paramToSort(a);
-        const priceB = currentParam === 'buyoutPrice' ? getUsdPrice(b) : paramToSort(b);
+        const isUsdBroken = eggError || wavesError;
 
-        if (priceA < priceB) {
-            return -1;
-        } else if (priceA > priceB) {
-            return 1;
-        } else {
-            return 0;
+        if (currentParam === 'buyoutPrice') {
+            if (!isUsdBroken) {
+                const priceA = getUsdPrice(a);
+                const priceB = getUsdPrice(b);
+                return priceA - priceB;
+            } else {
+                const currencyA = a.auction.currency;
+                const currencyB = b.auction.currency;
+                if (currencyA !== currencyB) {
+                    if (currencyA === 'WAVES') return -1;
+                    if (currencyB === 'WAVES') return 1;
+                }
+
+                const normPriceA =
+                    currencyA === 'WAVES'
+                        ? a.auction.instantPrice / WAVES_DECIMALS
+                        : a.auction.instantPrice / EGG_DECIMALS;
+
+                const normPriceB =
+                    currencyB === 'WAVES'
+                        ? b.auction.instantPrice / WAVES_DECIMALS
+                        : b.auction.instantPrice / EGG_DECIMALS;
+
+                return normPriceA - normPriceB;
+            }
         }
+
+        const valueA = paramToSort(a);
+        const valueB = paramToSort(b);
+
+        if (valueA < valueB) return -1;
+        if (valueA > valueB) return 1;
+        return 0;
     });
 
     return orderByAsc ? sortedItems : sortedItems.reverse();
