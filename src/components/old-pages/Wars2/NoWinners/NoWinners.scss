@@ -1,12 +1,13 @@
 .no-winners {
     min-height: 100vh;
-    background-image: url(./../../../../assets/img/fight-result.png);
+    background-image: url(/img/wars/fight-result.png);
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;
     display: flex;
     align-items: center;
     justify-content: center;
+
     &__content {
         display: flex;
         height: 100%;
@@ -15,10 +16,12 @@
         align-items: center;
         flex-direction: column;
     }
+
     &__next-time {
         font-size: 32px;
         color: white;
     }
+
     &__btn {
         background: #0055ff;
         color: white !important;
@@ -28,6 +31,7 @@
         padding: 10px 20px;
         cursor: pointer;
         transition: 0.3s;
+
         &:hover {
             background: darken(#0055ff, 10%);
         }

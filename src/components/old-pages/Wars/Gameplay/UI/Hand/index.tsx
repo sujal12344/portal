@@ -9,6 +9,7 @@ import GameplayService from '$/services/Wars/GameplayService';
 
 import MoveCard from '../../../components/MoveCard';
 import classes from './Hand.module.sass';
+import cn from 'classnames';
 
 interface HandProps {
     wars: WarsState;
@@ -89,10 +90,10 @@ const Hand: FC<HandProps> = ({ wars, gameplayState, turnState, updateTurnState, 
                     ))}
                 </div>
                 <div className={classes.info}>
-                    <div className={classes.info__farm}>{FarmTitles[player.farm]}</div>
-                    <div className={classes.info__achievements}>
+                    <div className={cn(classes.info__farm, classes.info_text)}>{FarmTitles[player.farm]}</div>
+                    <div className={cn(classes.info__achievements, classes.info_text)}>
                         {duck.achievements.a.map((achievement) => (
-                            <div key={achievement} className={`${classes.info__achievement} ${achievement}`} />
+                            <div key={achievement} className={cn(classes.info__achievement, achievement)} />
                         ))}
 
                         {duck.achievements.a.length > 0 ? (
@@ -106,11 +107,13 @@ const Hand: FC<HandProps> = ({ wars, gameplayState, turnState, updateTurnState, 
                                 />
                             ))
                         ) : (
-                            <span>No achievements</span>
+                            <span className={classes.cardText}>No achievements</span>
                         )}
                     </div>
-                    <div className={classes.info__stats}>
-                        {Math.round(duck.rarity)}% rarity {duck.lvl} lvl
+                    <div className={cn(classes.info__stats, classes.info_text)}>
+                        <span className={classes.cardText}>
+                            {Math.round(duck.rarity)}% rarity {duck.lvl} lvl
+                        </span>
                     </div>
                 </div>
             </div>

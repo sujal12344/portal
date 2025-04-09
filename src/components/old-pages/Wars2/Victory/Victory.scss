@@ -3,13 +3,14 @@
 
 .victory {
     min-height: 100vh;
-    background-image: url(./../../../../assets/img/fight-result.png);
+    background-image: url(/img/wars/fight-result.png);
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;
     display: flex;
     align-items: center;
     justify-content: center;
+
     &__content {
         display: flex;
         height: 100%;
@@ -17,30 +18,38 @@
         align-items: center;
         flex-direction: column;
     }
+
     &__won {
         font-size: 32px;
         color: white;
     }
+
     &__prize {
         color: white;
         text-align: center;
+
         @include mediaRapture('desktop') {
             font-size: pxvh(17);
             max-width: pxvh(500);
         }
+
         @media all and (max-width: 1024px) {
             margin: 0 !important;
         }
     }
+
     &__img-text {
         text-align: center;
+
         img {
             max-width: 829px;
+
             @media all and (max-width: 1024px) {
                 max-width: 415px;
             }
         }
     }
+
     .btn {
         background: #0055ff;
         color: white;
@@ -48,9 +57,11 @@
         border-radius: 20px;
         padding: 10px 20px;
         transition: 0.3s;
+
         &:hover {
             background: darken(#0055ff, 20%);
         }
+
         @media all and (max-width: 1024px) {
             margin: 0 !important;
         }

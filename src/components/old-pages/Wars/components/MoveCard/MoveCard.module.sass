@@ -13,11 +13,13 @@ $cards: ("Attack_Move", "Defense_Move", "Heal_Move", "Ultimate", "Swirl", "Doubl
     transition: transform 300ms $bounceEasing
     &:hover
         transform: scale(1.07)
+        z-index: 2
 .active, .active:hover
     transform: scale(1.0001) translateY(-10%)
 .isOver .hint
     opacity: 1
     transform: scale(1)
+
 .hint
     pointer-events: none
     z-index: 1

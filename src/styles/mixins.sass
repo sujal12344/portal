@@ -33,7 +33,7 @@ $outOfAspectRatio: false
 $retina: 'only screen and (min--moz-device-pixel-ratio: 1.3), only screen and (-o-min-device-pixel-ratio: 2.6/2), only screen and (-webkit-min-device-pixel-ratio: 1.3), only screen and (min-device-pixel-ratio: 1.3), only screen and (min-resolution: 1.3dppx)'
 
 @mixin retina($url)
-    $path: '../assets/img/'
+    $path: '/img/'
     $filePath: str-slice($url, 0, -5)
     $ext: str-slice($url, -3)
 
@@ -42,7 +42,7 @@ $retina: 'only screen and (min--moz-device-pixel-ratio: 1.3), only screen and (-
         background-image: url($path + $filePath + '@2x' + '.' + $ext)
 
 @mixin webpRetina($url)
-    $path: '../assets/img/'
+    $path: '/img/'
     $filePath: str-slice($url, 0, -5)
     $ext: str-slice($url, -3)
 
@@ -55,7 +55,7 @@ $retina: 'only screen and (min--moz-device-pixel-ratio: 1.3), only screen and (-
                 background-image: url($path + $filePath + '@2x' + '.webp')
 
 @mixin webp($url)
-    $path: '../assets/img/'
+    $path: '/img/'
     $filePath: str-slice($url, 0, -5)
     $ext: str-slice($url, -3)
 
@@ -193,8 +193,8 @@ $retina: 'only screen and (min--moz-device-pixel-ratio: 1.3), only screen and (-
         $transition: append($transition, (nth($prop, $i) $time + s $easing), $separator: comma)
         $change: append($change, nth($prop, $i), $separator: comma)
 
-    transition: $transition
-    will-change: $change
+        transition: $transition
+        will-change: $change
 
 @mixin triangle($direction, $width, $height, $color: $color-white)
     content: ''
