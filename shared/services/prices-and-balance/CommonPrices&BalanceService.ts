@@ -138,10 +138,13 @@ export const TOKEN_INFO: Record<Exclude<keyof Assets, 'USDT'>, TokenInfo> = {
     },
 };
 
-const createTokenBalance = (token) => (balance) => ({
-    ...TOKEN_INFO[token],
-    balance: balance / DECIMALS[token],
-});
+const createTokenBalance =
+    (token) =>
+    (balance, price = 0) => ({
+        ...TOKEN_INFO[token],
+        balance: balance / DECIMALS[token],
+        price,
+    });
 
 const TOKEN_BALANCE: Record<Exclude<keyof Assets, 'USDT'>, (balance: integer, price?: number) => TokenBalance> = {
     WAVES: createTokenBalance('WAVES'),
