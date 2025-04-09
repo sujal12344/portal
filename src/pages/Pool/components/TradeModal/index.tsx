@@ -39,7 +39,13 @@ const TradeModal: FC<Props> = ({ isOpen, setIsOpen }) => {
     );
 
     const activeToOption = useMemo(
-        () => options.find(({ type }) => type === tradeData.cryptoTo),
+        // the default option for cryptoTo is always SPICE, the second find will never trigger after the selection because the tradeData is already set.
+        // so basically the find type === PETE is just a new default option for pools that don't have SPICE as an asset.
+        // type === SPICE and type === WAVES are used as fallback defaults because there's no viable way to dynamically choose the best default option when the component initializes.
+        // This is a hardcoded approach to cover common cases for some pools. WAVES is placed last because it's likely to be present in almost all pools when neither SPICE nor PETE are available.
+        () =>
+            options.find(({ type }) => type === tradeData.cryptoTo) ||
+            options.find(({ type }) => type === 'PETE' || type === 'SPICE' || type === 'WAVES'),
         [tradeData.cryptoTo, options],
     );
 
@@ -95,6 +101,16 @@ const TradeModal: FC<Props> = ({ isOpen, setIsOpen }) => {
     });
 
     const { trade } = useTrade();
+
+    useEffect(() => {
+        if (activeToOption && activeToOption.type !== tradeData.cryptoTo) {
+            setTradeData({
+                ...tradeData,
+                cryptoTo: activeToOption.type,
+            });
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [activeToOption, tradeData]);
 
     useEffect(() => {
         calculateRateAfterTrade(tradeData);

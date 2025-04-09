@@ -14,6 +14,7 @@ export type Option = {
     cover: string;
     balance: number;
     exchangeValue?: string;
+    assetId: string;
 };
 
 export type OptionWithAssetId = {
@@ -30,6 +31,7 @@ interface Props {
     pendingOptions: boolean;
     activeOption?: Option;
     className?: string;
+    filterBy?: string;
 }
 
 const CryptoDropdown = ({
@@ -39,6 +41,7 @@ const CryptoDropdown = ({
     options,
     activeOption,
     pendingOptions,
+    filterBy,
 }: Props): JSX.Element => {
     const [isOpen, setOpen] = useState(false);
 
@@ -72,23 +75,25 @@ const CryptoDropdown = ({
             </button>
 
             <div className={st.options}>
-                {options.map(({ type, balance, cover }) => (
-                    <button
-                        id={type}
-                        className={st.option}
-                        key={type}
-                        type="button"
-                        value={type}
-                        onClick={handleChoose}
-                    >
-                        <CryptoCurrency
-                            isActive={type === activeCryptoType}
-                            cover={cover}
-                            crypto={type}
-                            balance={balance}
-                        />
-                    </button>
-                ))}
+                {options
+                    .filter(({ type }) => type !== filterBy)
+                    .map(({ type, balance, cover }) => (
+                        <button
+                            id={type}
+                            className={st.option}
+                            key={type}
+                            type="button"
+                            value={type}
+                            onClick={handleChoose}
+                        >
+                            <CryptoCurrency
+                                isActive={type === activeCryptoType}
+                                cover={cover}
+                                crypto={type}
+                                balance={balance}
+                            />
+                        </button>
+                    ))}
             </div>
         </div>
     );

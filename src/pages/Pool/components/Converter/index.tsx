@@ -16,6 +16,7 @@ export type Option = {
     cover: string;
     balance: number;
     exchangeValue?: string;
+    assetId: string;
 };
 
 interface Props {
@@ -124,6 +125,7 @@ const Converter = ({
                     onChange={handleFromDropdownChange}
                     options={options}
                     pendingOptions={pendingOptions}
+                    filterBy={currentValue.cryptoTo}
                 />
             </div>
 
@@ -145,6 +147,7 @@ const Converter = ({
                     onChange={handleToDropdownChange}
                     options={options}
                     pendingOptions={pendingOptions}
+                    filterBy={currentValue.cryptoFrom}
                 />
             </div>
         </div>

@@ -80,7 +80,7 @@ export const TOKEN_INFO: Record<Exclude<keyof Assets, 'USDT'>, TokenInfo> = {
         assetId: PETE_ASSET_ID,
         decimals: DECIMALS.PETE,
         title: 'PETE',
-        cover: '/static/img/token/spice.svg',
+        cover: '/static/img/token/pete.png',
     },
     STREET: {
         assetId: STREET_ASSET_ID,
