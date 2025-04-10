@@ -1715,7 +1715,7 @@
                 "art_free_gene": "Free Gene Artefact",
                 "art_fix_gene": "Fix Gene Artefact"
             },
-            "btn_text": "Burn for {{showWavesPrice}} PUZZLE"
+            "btn_text": "Burn for {{showWavesPrice}} PETE"
         }
     },
     "eagle_page": {
