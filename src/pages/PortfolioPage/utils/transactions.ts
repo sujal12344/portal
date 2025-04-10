@@ -7,6 +7,7 @@ import { TFunction } from 'react-i18next';
 import { ModalConfigsFilterActions } from './types';
 import { ArtefactType } from '$shared/types';
 import { IArtefactV2 } from '$shared/types/items';
+import { ANIMAL_PREFIXES } from '$shared/enums';
 
 type TransactionProps = {
     authType: string;
@@ -175,14 +176,25 @@ export const selectTransactionByCode = async ({
                 showSuccessMessage(t, 'portfolio.stake_sucessfully', { itemName: artefactTranslation });
             }
         } else if (transactionCode === ModalConfigsFilterActions.MIRROR && artefact) {
-            const { waitForTransaction } = await transactionService.invokeAuthService(
-                authService.copyDuck,
-                authType,
-                animalId as ArtefactType,
-                artefact.assetId,
-                extraFee,
-            );
-            await waitForTransaction();
+            if (nftType === ANIMAL_PREFIXES.DUCK) {
+                const { waitForTransaction } = await transactionService.invokeAuthService(
+                    authService.copyDuck,
+                    authType,
+                    animalId as ArtefactType,
+                    artefact.assetId,
+                    extraFee,
+                );
+                await waitForTransaction();
+            } else {
+                const { waitForTransaction } = await transactionService.invokeAuthService(
+                    authService.copyNFT,
+                    authType,
+                    animalId as ArtefactType,
+                    artefact.assetId,
+                    extraFee,
+                );
+                await waitForTransaction();
+            }
             showSuccessMessage(t, 'portfolio.duck_cloned', { duckName: itemName });
         } else if (transactionCode === ModalConfigsFilterActions.IMPORT_MANTLE && artefact) {
             const { waitForTransaction } = await transactionService.invokeAuthService(

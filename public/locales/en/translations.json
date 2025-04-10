@@ -2516,7 +2516,7 @@
         "your_prize_pool_share": "Your Prize Pool Share",
         "check_rules": "Rules",
         "rules_title": "Check Rules",
-        "rules_text": "<ul>\n\t<li>In this version of the game, the combat system is tested and statistics are gathered for further improvements;</li>\n\t<li>Every 30 minutes, a new \"lap\" with its own prize pool is announced;</li>\n\t<li>Choose a Collective Farm you want to fight for;</li>\n\t<li>Win battles to get Share Tokens of the collective farm you chose. There’s no penalty for losing;</li>\n\t<li>You will automatically receive your tokens every 24 hours, after 13:00 UTC;</li>\n\t<li>Bring your opponent's health to 0 in order to win;</li>\n\t<li>In case of a tie, a player with an older jeduck serial number wins;</li>\n\t<li>The duckling you see on the screen is not an NFT, but only an illustration for the battle.\nIn each battle, a player chooses a Jeduck that serves as a mentor. Jeduck’s set of genes defines the deck of skill cards available to the player.\n</li></ul>",
+        "rules_text": "<ul><br/>\t<li>In this version of the game, the combat system is tested and statistics are gathered for further improvements;</li><br/>\t<li>Every 30 minutes, a new \"lap\" with its own prize pool is announced;</li><br/>\t<li>Choose a Collective Farm you want to fight for;</li><br/>\t<li>Win battles to get Share Tokens of the collective farm you chose. There’s no penalty for losing;</li><br/>\t<li>You will automatically receive your tokens every 24 hours, after 13:00 UTC;</li><br/>\t<li>Bring your opponent's health to 0 in order to win;</li><br/>\t<li>In case of a tie, a player with an older jeduck serial number wins;</li><br/>\t<li>The duckling you see on the screen is not an NFT, but only an illustration for the battle.<br/>In each battle, a player chooses a Jeduck that serves as a mentor. Jeduck’s set of genes defines the deck of skill cards available to the player.<br/></li></ul>",
         "leaderboard": "Leaderboard",
         "play": "Play",
         "play_in": "Play in {{in}}",
@@ -2556,8 +2556,8 @@
         "round_result": "Round {{id}} results",
         "information": "Information",
         "round": "Round",
-        "win": "Congratulations!!!\nYou won!",
-        "lose": "You’ve lost :(\nBetter luck next time",
+        "win": "Congratulations!!!<br/>You won!",
+        "lose": "You’ve lost :(<br/>Better luck next time",
         "draw": "Draw :(",
         "place": "Your Place",
         "points": "Your Points",
@@ -2638,7 +2638,7 @@
         "move_Black_Hole": "Black Hole",
         "move_Nerd_Attack": "Nerd Attack",
         "promo_fight_title": "Alpha test",
-        "promo_fight_text": "<p>Welcome to the Duck Wars alpha test. Get familiar with the game, try to climb to the top of the leaderboard.</p>\n\n<p>Soon, we will announce Clash of Farms contest with the prizes. Follow our twitter to not miss exact time of start: <a href=\"https://twitter.com/wavesducks\">@wavesducks</a></p>\n\n<p>Join our Discord to report feedback: <a href=\"https://discord.gg/QuEkYhbWKx\">https://discord.gg/QuEkYhbWKx</a></p>",
+        "promo_fight_text": "<p>Welcome to the Duck Wars alpha test. Get familiar with the game, try to climb to the top of the leaderboard.</p><br/><br/><p>Soon, we will announce Clash of Farms contest with the prizes. Follow our twitter to not miss exact time of start: <a href=\"https://twitter.com/wavesducks\">@wavesducks</a></p><br/><br/><p>Join our Discord to report feedback: <a href=\"https://discord.gg/QuEkYhbWKx\">https://discord.gg/QuEkYhbWKx</a></p>",
         "promo_fight_caption": "Every win gives 1 point",
         "you": "You",
         "matchmaking_not_available_title": "Game is paused",
@@ -2868,7 +2868,7 @@
             },
             "art_mirror": {
                 "title": "Splitting Mirror",
-                "description": "Single-use\n\nCreate an exact copy of any duck older than the Genesis generation. It gets a new number, refreshed achievements and drops the initial rarity. Cannot be used on Genesis ducks or Jackpots."
+                "description": "Single-use<br/><br/>Create an exact copy of any duck older than the Genesis generation. It gets a new number, refreshed achievements and drops the initial rarity. Cannot be used on Genesis ducks or Jackpots."
             },
             "art_customduck": {
                 "title": "Custom Jackpot Duck",
@@ -2876,7 +2876,7 @@
             },
             "art_xmistl": {
                 "title": "Mistletoe",
-                "description": "Reusable\n\nGives 10% discount on perches of all colors."
+                "description": "Reusable<br/><br/>Gives 10% discount on perches of all colors."
             },
             "art_xsock": {
                 "title": "X-mas Sock",
@@ -2888,11 +2888,11 @@
             },
             "art_pomp": {
                 "title": "Pompadour",
-                "description": "Single-use\n\nReplaces a hair gene of a chosen duck and can give it up to 100% rarity. The duck gets a new number and refreshed achievements. Can be used only on sterile ducks. Cannot be used on Genesis ducks or Jackpots."
+                "description": "Single-use<br/><br/>Replaces a hair gene of a chosen duck and can give it up to 100% rarity. The duck gets a new number and refreshed achievements. Can be used only on sterile ducks. Cannot be used on Genesis ducks or Jackpots."
             },
             "art_xhat": {
                 "title": "X-mas Hat",
-                "description": "Single-use\n\nAdds a new unique gene to your duck and can give it a rarity up to 100%. Gives a special card in Duck Wars. The duck also gets a new number and refreshed achievements. Can be used only on sterile ducks. Cannot be used on Genesis ducks or Jackpots."
+                "description": "Single-use<br/><br/>Adds a new unique gene to your duck and can give it a rarity up to 100%. Gives a special card in Duck Wars. The duck also gets a new number and refreshed achievements. Can be used only on sterile ducks. Cannot be used on Genesis ducks or Jackpots."
             },
             "art_cape": {
                 "title": "Magic Cape",
@@ -2940,7 +2940,7 @@
             },
             "art_item_dupli": {
                 "title": "Item Duplicator",
-                "description": "Single-use.\n\nCreate an exact copy of any Item."
+                "description": "Single-use.<br/><br/>Create an exact copy of any Item."
             },
             "art_tinsel": {
                 "title": "Xmas tinsel",
@@ -3462,7 +3462,7 @@
             "steps_step_3_title": "Claim NFT",
             "steps_step_3_text": " The winning bid will receive the Pokras Lampas Duck directly in their Waves wallet",
             "quote_title": "Arkimals have done a really great job!",
-            "quote_text": "The creativity of today's economy often brings different domains together, and blockchain-based gaming projects are among the most promising and exciting to explore and collaborate with.\n\nI'm happy to become a part of the Arkimals ecosystem and create my first in-game character, the LUCK & WISDOM duck, which hides two opposites encrypted in the writings. \n\nApart from bringing $EGG tokens at top speed to its owner, this unique NFT will also be a notable representation of calligraphy in the new digital age. \n\nAs for the balance between luck and wisdom, everyone should decide for themselves - in word as well as in deed.",
+            "quote_text": "The creativity of today's economy often brings different domains together, and blockchain-based gaming projects are among the most promising and exciting to explore and collaborate with.<br/><br/>I'm happy to become a part of the Arkimals ecosystem and create my first in-game character, the LUCK & WISDOM duck, which hides two opposites encrypted in the writings. <br/><br/>Apart from bringing $EGG tokens at top speed to its owner, this unique NFT will also be a notable representation of calligraphy in the new digital age. <br/><br/>As for the balance between luck and wisdom, everyone should decide for themselves - in word as well as in deed.",
             "quote_author_name": "Pokras Lampas",
             "quote_author_occupation": "CONTEMPORARY ARTIST",
             "faq_1_title": "1. What is an NFT?",
@@ -3506,7 +3506,7 @@
             "steps_step_3_title": "Claim NFT",
             "steps_step_3_text": " The winning bid will receive the Petr Yan Duck directly in their Waves wallet",
             "quote_title": "",
-            "quote_text": "MMA is the fastest growing sport in the world, which has been noted by a number of major players in the crypto business, using it as a marketing tool.\n\nMy character will be auctioned off on the day I reclaim the UFC belt in Abu Dhabi, October 30. My NFT for the game must fall into the hands of a true Fighter and a natural Leader who shares my Winning principle - NO MERCY.\n\nI am also excited to have the Waves team supporting me in Abu Dhabi at UFC 267 - I won't let my fans down and get what's mine back!",
+            "quote_text": "MMA is the fastest growing sport in the world, which has been noted by a number of major players in the crypto business, using it as a marketing tool.<br/><br/>My character will be auctioned off on the day I reclaim the UFC belt in Abu Dhabi, October 30. My NFT for the game must fall into the hands of a true Fighter and a natural Leader who shares my Winning principle - NO MERCY.<br/><br/>I am also excited to have the Waves team supporting me in Abu Dhabi at UFC 267 - I won't let my fans down and get what's mine back!",
             "quote_author_name": "Petr Yan",
             "quote_author_occupation": "MMA FIGHTER",
             "faq_1_title": "1. What is an NFT?",
@@ -3640,9 +3640,10 @@
                 "title": "Select an artefact to copy",
                 "empty": "No artefact to use"
             },
-            "select_duck_to_copy": {
-                "title": "Select a duck to copy",
-                "empty": "No duck to be copied"
+            "select_animal_to_copy": {
+                "title_generic": "Select an Arkimal to copy",
+                "title": "Select a {{animalType}} to copy",
+                "empty": "No {{animalType}} to be copied"
             },
             "add_69_farming_power_to_a_duck": {
                 "title": "Adds 69% farming power to a duck",
@@ -3727,12 +3728,12 @@
         },
         "in_game": {
             "title": "In-game numbers",
-            "c1": "The most\nexpensive duck",
-            "c2": "Monthly sales\nvolume",
-            "c3": "EGG to\nUSD rate",
-            "c4": "Total collective\nfarms investors",
-            "c5": "PVP fights\nmonthly",
-            "c6": "Total number\nof players"
+            "c1": "The most<br/>expensive duck",
+            "c2": "Monthly sales<br/>volume",
+            "c3": "EGG to<br/>USD rate",
+            "c4": "Total collective<br/>farms investors",
+            "c5": "PVP fights<br/>monthly",
+            "c6": "Total number<br/>of players"
         },
         "community": {
             "title": "Community",
@@ -3744,7 +3745,7 @@
                     "link": "https://t.me/wavesducksrounds/284"
                 },
                 "duckskuid": {
-                    "name": "Duckskuid Tournament\n",
+                    "name": "Duckskuid Tournament<br/>",
                     "link": "https://t.me/wavesducksrounds/282"
                 },
                 "creation": {
@@ -3752,23 +3753,23 @@
                     "link": "https://t.me/wavesducksrounds/214"
                 },
                 "galore": {
-                    "name": "Collective Farms: Giveaway Galore\n",
+                    "name": "Collective Farms: Giveaway Galore<br/>",
                     "link": "https://t.me/wavesducksrounds/155"
                 },
                 "moon": {
-                    "name": "Ducks to the moon\n",
+                    "name": "Ducks to the moon<br/>",
                     "link": "https://t.me/wavesducksrounds/118"
                 },
                 "perch": {
-                    "name": "Perch Round\n",
+                    "name": "Perch Round<br/>",
                     "link": "https://t.me/wavesducksrounds/70"
                 },
                 "quacklympic": {
-                    "name": "Quacklympic\nGames",
+                    "name": "Quacklympic<br/>Games",
                     "link": "https://t.me/wavesducksrounds/87"
                 },
                 "crack": {
-                    "name": "Quack Crack\n",
+                    "name": "Quack Crack<br/>",
                     "link": "https://t.me/wavesducksrounds/27"
                 }
             }
@@ -4202,7 +4203,7 @@
             "generation": {
                 "title": "Generation",
                 "text_1": "Ducks from the incubator belong to generation G, which stands for Genesis. Breeding (we’ll cover it in detail a little further) produces a Duckling that could be raised into duck of the following generations:",
-                "text_2": "A grown duck belongs to the generation following the generation of the youngest parent:\nGenesis + Genesis = Hero;\nHero + Hero or Genesis = Ideal;\nIdeal + Ideal, or Hero, or Genesis = Knight, etc.",
+                "text_2": "A grown duck belongs to the generation following the generation of the youngest parent:<br/>Genesis + Genesis = Hero;<br/>Hero + Hero or Genesis = Ideal;<br/>Ideal + Ideal, or Hero, or Genesis = Knight, etc.",
                 "generations": {
                     "genesis": "Genesis",
                     "hero": "Hero",
@@ -4616,7 +4617,14 @@
         "canines": "Canines",
         "felines": "Felines",
         "ducklings": "Ducklings",
-        "eagles": "Eagles"
+        "eagles": "Eagles",
+        "duck": "Duck",
+        "turtle": "Turtle",
+        "mutant": "Mutant",
+        "canine": "Canine",
+        "feline": "Feline",
+        "duckling": "Duckling",
+        "eagle": "Eagle"
     },
     "stake_items": {
         "perch": "Perch",

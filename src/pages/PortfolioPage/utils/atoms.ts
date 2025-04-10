@@ -4,7 +4,7 @@ import { AnimalType } from '$shared/types/animals';
 import { ModalConfigsFilterActions, PortfolioTabs, PortfolioType } from '$/pages/PortfolioPage/utils/types';
 
 type PortfolioAnimalModalConfigsAtomProps = {
-    queryBy: AnimalType | 'ALL-CLASSES' | PortfolioTabs.ITEM;
+    queryBy: AnimalType | AnimalType[] | 'ALL-CLASSES' | PortfolioTabs.ITEM;
     filterAction?: ModalConfigsFilterActions;
     unlocked: boolean;
     itemProperties?: any;

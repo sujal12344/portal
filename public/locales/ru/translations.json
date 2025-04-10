@@ -370,7 +370,7 @@
         "find_pair": "Найдите пару для вашей одинокой утки",
         "find_pair_description": "У вас есть одна утка, которая готова скрещиваться. Может самое время купить вторую утку на рынке, чтобы получить потомство?",
         "start_farming": "Некоторые из ваших уток могут бесплатно нести токены EGG",
-        "buy_egg_from_exchange": "Купить EGG с помощью банковской карты\n",
+        "buy_egg_from_exchange": "Купить EGG с помощью банковской карты<br/>",
         "buy_egg_from_description": "Создайте аккаунт c Waves.Exchange, подтвердите свою личность у наших проверенных партнеров и оплатите покупку с помощью дебетовой или кредитной карты.",
         "start_farming_description": "У вас есть утки с высокой уникальностью не на фарминге, купите насест и посадите утку на фарминг, чтобы получать токены EGG",
         "empty": {
@@ -1886,7 +1886,7 @@
         "your_prize_pool_share": "Your Prize Pool Share",
         "check_rules": "Rules",
         "rules_title": "Check Rules",
-        "rules_text": "<ul>\n\t<li>In this version of the game, the combat system is tested and statistics are gathered for further improvements;</li>\n\t<li>Every 30 minutes, a new \"lap\" with its own prize pool is announced;</li>\n\t<li>Choose a Collective Farm you want to fight for;</li>\n\t<li>Win battles to get Share Tokens of the collective farm you chose. There’s no penalty for losing;</li>\n\t<li>You will automatically receive your tokens every 24 hours, after 13:00 UTC;</li>\n\t<li>Bring your opponent's health to 0 in order to win;</li>\n\t<li>In case of a tie, a player with an older jeduck serial number wins;</li>\n\t<li>The duckling you see on the screen is not an NFT, but only an illustration for the battle.\nIn each battle, a player chooses a Jeduck that serves as a mentor. Jeduck's set of genes defines the deck of skill cards available to the player.\n</li></ul>",
+        "rules_text": "<ul><br/>\t<li>In this version of the game, the combat system is tested and statistics are gathered for further improvements;</li><br/>\t<li>Every 30 minutes, a new \"lap\" with its own prize pool is announced;</li><br/>\t<li>Choose a Collective Farm you want to fight for;</li><br/>\t<li>Win battles to get Share Tokens of the collective farm you chose. There’s no penalty for losing;</li><br/>\t<li>You will automatically receive your tokens every 24 hours, after 13:00 UTC;</li><br/>\t<li>Bring your opponent's health to 0 in order to win;</li><br/>\t<li>In case of a tie, a player with an older jeduck serial number wins;</li><br/>\t<li>The duckling you see on the screen is not an NFT, but only an illustration for the battle.<br/>In each battle, a player chooses a Jeduck that serves as a mentor. Jeduck's set of genes defines the deck of skill cards available to the player.<br/></li></ul>",
         "leaderboard": "Leaderboard",
         "play": "Play",
         "play_in": "Play in {{in}}",
@@ -1925,8 +1925,8 @@
         "round_result": "Round {{id}} results",
         "information": "Information",
         "round": "Round",
-        "win": "Congratulations!!!\nYou won!",
-        "lose": "You’ve lost :(\nBetter luck next time",
+        "win": "Congratulations!!!<br/>You won!",
+        "lose": "You’ve lost :(<br/>Better luck next time",
         "draw": "Draw :(",
         "place": "Your Place",
         "points": "Your Points",
@@ -2007,7 +2007,7 @@
         "move_Black_Hole": "Black Hole",
         "move_Nerd_Attack": "Nerd Attack",
         "promo_fight_title": "Alpha test",
-        "promo_fight_text": "<p>Welcome to the Duck Wars alpha test. Get familiar with the game, try to climb to the top of the leaderboard.</p>\n\n<p>Soon, we will announce Clash of Farms contest with the prizes. Follow our twitter to not miss exact time of start: <a href=\"https://twitter.com/wavesducks\">@wavesducks</a></p>\n\n<p>Join our Discord to report feedback: <a href=\"https://discord.gg/QuEkYhbWKx\">https://discord.gg/QuEkYhbWKx</a></p>",
+        "promo_fight_text": "<p>Welcome to the Duck Wars alpha test. Get familiar with the game, try to climb to the top of the leaderboard.</p><br/><br/><p>Soon, we will announce Clash of Farms contest with the prizes. Follow our twitter to not miss exact time of start: <a href=\"https://twitter.com/wavesducks\">@wavesducks</a></p><br/><br/><p>Join our Discord to report feedback: <a href=\"https://discord.gg/QuEkYhbWKx\">https://discord.gg/QuEkYhbWKx</a></p>",
         "promo_fight_caption": "Every win gives 1 point",
         "you": "Ты",
         "matchmaking_not_available_title": "Игра на паузе",
@@ -2076,7 +2076,7 @@
     "swap": {
         "maintenance_in_progress_alert": "Ведутся технические работы по замене токена $EGG. Все функции кроме скрещивания и маркетплейса временно недоступны.",
         "heading_1": "Замена EGG",
-        "text_1": "Мы запускаем обновленный токен EGG, заменяющий старый во всех продуктах экосистемы.\n",
+        "text_1": "Мы запускаем обновленный токен EGG, заменяющий старый во всех продуктах экосистемы.<br/>",
         "subheading_2": "Если у вас есть токены EGG, необходимо обменять их на новые.",
         "text_2": "В противном случае вы не сможете продолжать играть в Arkimals.",
         "subheading_3": "Каковы цели?",
@@ -2211,7 +2211,7 @@
             },
             "art_mirror": {
                 "title": "Разделяющее зеркало",
-                "description": "Одноразовое использование\n\nСоздайте точную копию любой утки старше поколения Genesis. Ей присваивается новый номер, обновляются достижения, и она теряет начальную редкость. Не может использоваться на утках Genesis или Джекпотах."
+                "description": "Одноразовое использование<br/><br/>Создайте точную копию любой утки старше поколения Genesis. Ей присваивается новый номер, обновляются достижения, и она теряет начальную редкость. Не может использоваться на утках Genesis или Джекпотах."
             },
             "art_customduck": {
                 "title": "Индивидуальная утиная Джекпот",
@@ -2219,7 +2219,7 @@
             },
             "art_xmistl": {
                 "title": "Омела",
-                "description": "Многоразовое использование\n\nДает 10% скидку на насесты всех цветов."
+                "description": "Многоразовое использование<br/><br/>Дает 10% скидку на насесты всех цветов."
             },
             "art_xsock": {
                 "title": "Рождественский носок",
@@ -2251,11 +2251,11 @@
             },
             "art_pomp": {
                 "title": "Помпадур",
-                "description": "Одноразовое использование\n\nЗаменяет ген волос выбранной утки и может дать ей до 100% редкости. Утке присваивается новый номер и обновляются достижения. Может использоваться только на бесплодных утках. Не может использоваться на утках Genesis или Джекпотах."
+                "description": "Одноразовое использование<br/><br/>Заменяет ген волос выбранной утки и может дать ей до 100% редкости. Утке присваивается новый номер и обновляются достижения. Может использоваться только на бесплодных утках. Не может использоваться на утках Genesis или Джекпотах."
             },
             "art_xhat": {
                 "title": "Рождественская шапка",
-                "description": "Одноразовое использование\n\nДобавляет новый уникальный ген вашей утке и может дать ей редкость до 100%. Дает специальную карту в Duck Wars. Утке также присваивается новый номер и обновляются достижения. Может использоваться только на бесплодных утках. Не может использоваться на утках Genesis или Джекпотах."
+                "description": "Одноразовое использование<br/><br/>Добавляет новый уникальный ген вашей утке и может дать ей редкость до 100%. Дает специальную карту в Duck Wars. Утке также присваивается новый номер и обновляются достижения. Может использоваться только на бесплодных утках. Не может использоваться на утках Genesis или Джекпотах."
             },
             "art_cape": {
                 "title": "Волшебный плащ",
@@ -2303,7 +2303,7 @@
             },
             "art_item_dupli": {
                 "title": "Дубликатор предметов",
-                "description": "Одноразовое использование.\n\nСоздайте точную копию любого предмета."
+                "description": "Одноразовое использование.<br/><br/>Создайте точную копию любого предмета."
             },
             "art_tinsel": {
                 "title": "Рождественская мишура",
@@ -2789,7 +2789,7 @@
             "steps_step_3_title": "Забрать NFT",
             "steps_step_3_text": "Победившая ставка получит утку Покраса Лампаса прямо в кошелек Waves",
             "quote_title": "Arkimals have done a really great job!",
-            "quote_text": "Современная креативная экономика всё чаще объединяет разные сферы – и игровые проекты на блокчейне одни из самых перспективных и интересных для изучения и совместных коллабораций.\n\nЯ рад присоединиться к экосистеме Arkimals и создать свой первый игровой персонаж – утку «LUCK & WISDOM», в зашифрованном тексте которой спрятаны две противоположности – удача и мудрость. \n\nЭтот уникальный NFT принесёт своему владельцу не только возможность получать внутриигровые токены $EGG с максимальной скоростью, но и станет достойной репрезентацией каллиграфического искусства в новой цифровой эпохе.\n\nА баланс между удачей и мудростью пусть каждый определяет сам – словом и делом.",
+            "quote_text": "Современная креативная экономика всё чаще объединяет разные сферы – и игровые проекты на блокчейне одни из самых перспективных и интересных для изучения и совместных коллабораций.<br/><br/>Я рад присоединиться к экосистеме Arkimals и создать свой первый игровой персонаж – утку «LUCK & WISDOM», в зашифрованном тексте которой спрятаны две противоположности – удача и мудрость. <br/><br/>Этот уникальный NFT принесёт своему владельцу не только возможность получать внутриигровые токены $EGG с максимальной скоростью, но и станет достойной репрезентацией каллиграфического искусства в новой цифровой эпохе.<br/><br/>А баланс между удачей и мудростью пусть каждый определяет сам – словом и делом.",
             "quote_author_name": "Pokras Lampas",
             "quote_author_occupation": "CONTEMPORARY ARTIST",
             "faq_1_title": "1. Что такое NFT?",
@@ -2845,7 +2845,7 @@
             "steps_step_3_title": "Забрать NFT",
             "steps_step_3_text": "Победившая ставка получит персонажа Петра Яна прямо в кошелек Waves",
             "quote_title": "",
-            "quote_text": "MMA - самый быстроразвивающийся спорт в мире, что отметили для себя ряд крупных игроков в криптобизнесе, используя его в качестве маркетингового инструмента.\n\nВ канун возврата пояса UFC в Абу-Даби 30 октября мой персонаж будет продаваться на аукционе. Мой NFT для игры должен попасть в руки настоящему Бойцу и прирожденному Лидеру, который разделяет мои принципы Победителя - NO MERCY.\n\nТакже рад что команда Waves будет поддерживать меня в Абу-Даби на UFC 267 - я не подведу своих болельщиков и верну свое!",
+            "quote_text": "MMA - самый быстроразвивающийся спорт в мире, что отметили для себя ряд крупных игроков в криптобизнесе, используя его в качестве маркетингового инструмента.<br/><br/>В канун возврата пояса UFC в Абу-Даби 30 октября мой персонаж будет продаваться на аукционе. Мой NFT для игры должен попасть в руки настоящему Бойцу и прирожденному Лидеру, который разделяет мои принципы Победителя - NO MERCY.<br/><br/>Также рад что команда Waves будет поддерживать меня в Абу-Даби на UFC 267 - я не подведу своих болельщиков и верну свое!",
             "quote_author_name": "Петр Ян",
             "quote_author_occupation": "ЧЕМПИОН UFC",
             "faq_1_title": "1. Что такое NFT?",
@@ -2917,9 +2917,10 @@
                 "title": "Выберите артефакт для использования",
                 "empty": "Нет артефакта для использования"
             },
-            "select_duck_to_copy": {
-                "title": "Выберите утку для копирования",
-                "empty": "Нет утки, которую можно скопировать"
+            "select_animal_to_copy": {
+                "title_generic": "Выберите аркимала для копирования",
+                "title": "Выберите {{animalType}}, чтобы скопировать",
+                "empty": "Нет {{animalType}}, которые можно скопировать"
             },
             "add_69_farming_power_to_a_duck": {
                 "title": "Добавляет 69% фермерской мощности утке",
@@ -3011,11 +3012,11 @@
         },
         "in_game": {
             "title": "Ключевые цифры",
-            "c1": "Самая дорогая\nутка",
-            "c2": "Ежемесячный объем\nпродаж",
-            "c3": "Курс EGG\nк USD",
-            "c4": "Всего инвесторов\nв коллективные фермы",
-            "c5": "PVP боев\nв месяц",
+            "c1": "Самая дорогая<br/>утка",
+            "c2": "Ежемесячный объем<br/>продаж",
+            "c3": "Курс EGG<br/>к USD",
+            "c4": "Всего инвесторов<br/>в коллективные фермы",
+            "c5": "PVP боев<br/>в месяц",
             "c6": "Всего игроков"
         },
         "community": {
@@ -3036,23 +3037,23 @@
                     "link": "https://t.me/wavesducksrounds/214"
                 },
                 "galore": {
-                    "name": "Коллективная ферма: раздачи подарков\n",
+                    "name": "Коллективная ферма: раздачи подарков<br/>",
                     "link": "https://t.me/wavesducksrounds/155"
                 },
                 "moon": {
-                    "name": "Утки на Луну\n",
+                    "name": "Утки на Луну<br/>",
                     "link": "https://t.me/wavesducksrounds/118"
                 },
                 "perch": {
-                    "name": "Окунь Раунд\n",
+                    "name": "Окунь Раунд<br/>",
                     "link": "https://t.me/wavesducksrounds/70"
                 },
                 "quacklympic": {
-                    "name": "Кряклимпик\nИгры",
+                    "name": "Кряклимпик<br/>Игры",
                     "link": "https://t.me/wavesducksrounds/87"
                 },
                 "crack": {
-                    "name": "Кряк Крэк\n",
+                    "name": "Кряк Крэк<br/>",
                     "link": "https://t.me/wavesducksrounds/27"
                 }
             }
@@ -3419,7 +3420,14 @@
         "canines": "Псовые",
         "felines": "Кошачьи",
         "ducklings": "Утята",
-        "eagles": "Oрлах"
+        "eagles": "Орлы",
+        "duck": "Утка",
+        "turtle": "Черепаха",
+        "mutant": "Мутант",
+        "canine": "Псовый",
+        "feline": "Кошачий",
+        "duckling": "Утёнок",
+        "eagle": "Орёл"
     },
     "stake_items": {
         "perch": "Насест",

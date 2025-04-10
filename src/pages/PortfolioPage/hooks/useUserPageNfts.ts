@@ -30,13 +30,15 @@ import eaglesFarmingService from '$/services/api/eagles-farming/instance';
 import rebirthEagleService from '$/services/api/rebirth-eagle';
 
 export const nftsUserPageQueryKey = (
-    nftType: PortfolioType | 'ALL-CLASSES',
+    nftType: PortfolioType | AnimalType[] | 'ALL-CLASSES',
     userAddress: addressId,
     claimedNftsId = '',
-): string[] => ['user-page', nftType, userAddress, claimedNftsId];
-
+): string[] => {
+    const normalizedType = Array.isArray(nftType) ? nftType.slice().sort().join('-') : nftType;
+    return ['nfts-user-page', normalizedType, userAddress, claimedNftsId || ''];
+};
 const useUserPageNfts = (
-    nftType: PortfolioType | 'ALL-CLASSES',
+    nftType: PortfolioType | AnimalType[] | 'ALL-CLASSES',
     userAddress: string,
     queryClient: QueryClient,
     options: {
@@ -45,8 +47,8 @@ const useUserPageNfts = (
     },
 ): UseQueryResult<unknown[]> => {
     const { claimedNftsId = '', claimedPreviousIds = '' } = options || {};
-    const fetchNfts = async () => {
-        switch (nftType) {
+    const fetchNftsByType = async (type: PortfolioType | 'ALL-CLASSES') => {
+        switch (type) {
             case AnimalType.DUCKS:
                 return ducksService.fetchUserPageDucksV2(userAddress);
             case AnimalType.TURTLES:
@@ -123,6 +125,15 @@ const useUserPageNfts = (
                     mutantsService.fetchUserPageMutantsV2(userAddress),
                     eaglesService.fetchUserPageEagleV2(userAddress),
                 ]).then((results) => results.flat());
+        }
+    };
+
+    const fetchNfts = async () => {
+        if (Array.isArray(nftType)) {
+            const allResults = await Promise.all(nftType.map(async (type) => fetchNftsByType(type)));
+            return allResults.flat();
+        } else {
+            return fetchNftsByType(nftType);
         }
     };
 

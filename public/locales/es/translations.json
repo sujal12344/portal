@@ -2357,7 +2357,7 @@
         "your_prize_pool_share": "Tu premio compartido",
         "check_rules": "Reglas",
         "rules_title": "Verificar reglas",
-        "rules_text": "<ul>\n\t<li>En esta versión del juego, se prueba el sistema de combate y se recopilan estadísticas para futuras mejoras;</li>\n\t<li>Cada 30 minutos, se anuncia una nueva \"lap\" con su propio premio acumulado;</li>\n\t<li>Elige una granja colectiva por la que quieras luchar;</li>\n\t<li>Gana batallas para obtenga Share Tokens de la granja colectiva que elija. No hay penalización por perder;</li>\n\t<li>Recibirá automáticamente sus tokens cada 24 horas, después de las 13:00 UTC;</li>\n\t<li>Lleva la salud de tu oponente a 0 para poder ganar;</li>\n\t<li>En caso de empate, gana un jugador con un número de serie de Jeduck más antiguo;</li>\n\t<li>El patito que ves en la pantalla no es un NFT, sino solo una ilustración para la batalla.\nEn cada batalla, un jugador elige un Jeduck que sirve como mentor. El conjunto de genes de Jeduck define el mazo de cartas de habilidad disponibles al reproductor.\n</li></ul>",
+        "rules_text": "<ul><br/>\t<li>En esta versión del juego, se prueba el sistema de combate y se recopilan estadísticas para futuras mejoras;</li><br/>\t<li>Cada 30 minutos, se anuncia una nueva \"lap\" con su propio premio acumulado;</li><br/>\t<li>Elige una granja colectiva por la que quieras luchar;</li><br/>\t<li>Gana batallas para obtenga Share Tokens de la granja colectiva que elija. No hay penalización por perder;</li><br/>\t<li>Recibirá automáticamente sus tokens cada 24 horas, después de las 13:00 UTC;</li><br/>\t<li>Lleva la salud de tu oponente a 0 para poder ganar;</li><br/>\t<li>En caso de empate, gana un jugador con un número de serie de Jeduck más antiguo;</li><br/>\t<li>El patito que ves en la pantalla no es un NFT, sino solo una ilustración para la batalla.<br/>En cada batalla, un jugador elige un Jeduck que sirve como mentor. El conjunto de genes de Jeduck define el mazo de cartas de habilidad disponibles al reproductor.<br/></li></ul>",
         "leaderboard": "Tabla de clasificación",
         "play": "Jugar",
         "play_in": "Jugar en {{in}}",
@@ -2397,8 +2397,8 @@
         "round_result": "Redondear resultados de {{id}}",
         "information": "Información",
         "round": "Ronda",
-        "win": "¡¡¡Felicitaciones!!!\n¡Ganaste!",
-        "lose": "Has perdido :(\nMás suerte la próxima vez",
+        "win": "¡¡¡Felicitaciones!!!<br/>¡Ganaste!",
+        "lose": "Has perdido :(<br/>Más suerte la próxima vez",
         "draw": "Empate:(",
         "place": "Tu lugar",
         "points": "Tus puntos",
@@ -2479,7 +2479,7 @@
         "move_Black_Hole": "Black Hole",
         "move_Nerd_Attack": "Nerd Attack",
         "promo_fight_title": "Test alfa",
-        "promo_fight_text": "<p>Bienvenido a la prueba alfa de Duck Wars. Familiarízate con el juego, intenta subir a la cima de la clasificación.</p>\n\n<p>Pronto anunciaremos Clash of Concurso de granjas con los premios. Sigue nuestro twitter para no perderte la hora exacta de inicio: <a href=\"https://twitter.com/wavesducks\">@wavesducks</a></p>\n\n< p>Únase a nuestro Discord para informar comentarios: <a href=\"https://discord.gg/QuEkYhbWKx\">https://discord.gg/QuEkYhbWKx</a></p>",
+        "promo_fight_text": "<p>Bienvenido a la prueba alfa de Duck Wars. Familiarízate con el juego, intenta subir a la cima de la clasificación.</p><br/><br/><p>Pronto anunciaremos Clash of Concurso de granjas con los premios. Sigue nuestro twitter para no perderte la hora exacta de inicio: <a href=\"https://twitter.com/wavesducks\">@wavesducks</a></p><br/><br/>< p>Únase a nuestro Discord para informar comentarios: <a href=\"https://discord.gg/QuEkYhbWKx\">https://discord.gg/QuEkYhbWKx</a></p>",
         "promo_fight_caption": "Cada victoria cuenta 1 punto",
         "you": "Ustedes",
         "matchmaking_not_available_title": "El juego está en pausa",
@@ -2689,7 +2689,7 @@
             },
             "art_mirror": {
                 "title": "División de Espejo",
-                "description": "De uso unico.\n\nCrea una copia exacta de cualquier pato más antiguo a la generación Génesis. Obtiene un nuevo número, logros actualizados y elimina la rareza inicial. No se puede utilizar en patos Génesis ni en Jackpots."
+                "description": "De uso unico.<br/><br/>Crea una copia exacta de cualquier pato más antiguo a la generación Génesis. Obtiene un nuevo número, logros actualizados y elimina la rareza inicial. No se puede utilizar en patos Génesis ni en Jackpots."
             },
             "art_customduck": {
                 "title": "Jackpot pato Personalizado",
@@ -2697,7 +2697,7 @@
             },
             "art_xmistl": {
                 "title": "Muérdago",
-                "description": "Reusable.\n\nOfrece un 10% de descuento en nidos de todos los colores."
+                "description": "Reusable.<br/><br/>Ofrece un 10% de descuento en nidos de todos los colores."
             },
             "art_xsock": {
                 "title": "Calcetín de Navidad",
@@ -2729,11 +2729,11 @@
             },
             "art_pomp": {
                 "title": "Copete",
-                "description": "Uso unico.\n\nReemplaza un gen del pelo de un pato elegido y puede darle hasta un 100% de rareza. El pato obtiene un nuevo número y logros actualizados. Sólo se puede utilizar en patos estériles. No se puede utilizar en patos Génesis ni en Jackpots."
+                "description": "Uso unico.<br/><br/>Reemplaza un gen del pelo de un pato elegido y puede darle hasta un 100% de rareza. El pato obtiene un nuevo número y logros actualizados. Sólo se puede utilizar en patos estériles. No se puede utilizar en patos Génesis ni en Jackpots."
             },
             "art_xhat": {
                 "title": "Gorro de Navidad",
-                "description": "Uso unico.\n\nAgrega un nuevo gen único a tu pato y puede darle una rareza de hasta el 100%. Da una tarjeta especial en Duck Wars. El pato también obtiene un nuevo número y logros actualizados. Sólo se puede utilizar en patos estériles. No se puede utilizar en patos Génesis ni en Jackpots."
+                "description": "Uso unico.<br/><br/>Agrega un nuevo gen único a tu pato y puede darle una rareza de hasta el 100%. Da una tarjeta especial en Duck Wars. El pato también obtiene un nuevo número y logros actualizados. Sólo se puede utilizar en patos estériles. No se puede utilizar en patos Génesis ni en Jackpots."
             },
             "art_cape": {
                 "title": "Capa Mágica",
@@ -2761,7 +2761,7 @@
             },
             "art_item_dupli": {
                 "title": "Duplicador de Item",
-                "description": "Uso unico.\n\nCrea una copia exacta de cualquier item."
+                "description": "Uso unico.<br/><br/>Crea una copia exacta de cualquier item."
             },
             "art_tinsel": {
                 "title": "Adorno de Navidad",
@@ -3140,7 +3140,7 @@
             "steps_step_3_title": "Reclamar el NFT",
             "steps_step_3_text": " La oferta ganadora recibirá el pato Pokras Lampas directamente en su billetera Waves.",
             "quote_title": "¡Wave patos ha hecho un gran trabajo!",
-            "quote_text": "La creatividad de la economía actual a menudo reúne diferentes dominios, y los proyectos de juegos basados en blockchain se encuentran entre los más prometedores y emocionantes para explorar y colaborar.\n\nEstoy feliz de formar parte del ecosistema Arkimals y crear mi primer personaje en el juego, el pato LUCK & WISDOM, que esconde dos opuestos cifrados en los escritos. \n\nAdemás de llevar tokens $EGG a máxima velocidad a su propietario, este NFT único también será una representación notable de la caligrafía en la nueva era digital. \n\nEn cuanto al equilibrio entre suerte y sabiduría, cada uno debería decidir por sí mismo, tanto de palabra como de hecho.",
+            "quote_text": "La creatividad de la economía actual a menudo reúne diferentes dominios, y los proyectos de juegos basados en blockchain se encuentran entre los más prometedores y emocionantes para explorar y colaborar.<br/><br/>Estoy feliz de formar parte del ecosistema Arkimals y crear mi primer personaje en el juego, el pato LUCK & WISDOM, que esconde dos opuestos cifrados en los escritos. <br/><br/>Además de llevar tokens $EGG a máxima velocidad a su propietario, este NFT único también será una representación notable de la caligrafía en la nueva era digital. <br/><br/>En cuanto al equilibrio entre suerte y sabiduría, cada uno debería decidir por sí mismo, tanto de palabra como de hecho.",
             "quote_author_name": "Pokras Lampas",
             "quote_author_occupation": "ARTISTA CONTEMPORÁNEO",
             "faq_1_title": "1. ¿Qué es un NFT?",
@@ -3184,7 +3184,7 @@
             "steps_step_3_title": "Reclamar el NFT",
             "steps_step_3_text": " La oferta ganadora recibirá el pato Petr Yan directamente en su billetera Waves.",
             "quote_title": "",
-            "quote_text": "El MMA es el deporte con el crecimiento más rapido del mundo, lo que ha sido observado por varias personas importantes en el negocio de las criptomonedas, usándolo como herramienta de marketing.\n\nMi personaje será subastado el día que reclame el cinturón de UFC en Abu Dhabi, el 30 de octubre. Mi NFT para el juego debe caer en manos de un verdadero luchador y un líder natural que comparta mi principio ganador -SIN PIEDAD.\n\nTambién estoy emocionado de tener el equipo de Waves apoyándome en Abu Dhabi en UFC 267. ¡No decepcionaré a mis fans y recuperaré lo que es mío!",
+            "quote_text": "El MMA es el deporte con el crecimiento más rapido del mundo, lo que ha sido observado por varias personas importantes en el negocio de las criptomonedas, usándolo como herramienta de marketing.<br/><br/>Mi personaje será subastado el día que reclame el cinturón de UFC en Abu Dhabi, el 30 de octubre. Mi NFT para el juego debe caer en manos de un verdadero luchador y un líder natural que comparta mi principio ganador -SIN PIEDAD.<br/><br/>También estoy emocionado de tener el equipo de Waves apoyándome en Abu Dhabi en UFC 267. ¡No decepcionaré a mis fans y recuperaré lo que es mío!",
             "quote_author_name": "Petr Yan",
             "quote_author_occupation": "LUCHADOR DE MMA",
             "faq_1_title": "1. ¿Qué es un NFT?",
@@ -3316,9 +3316,10 @@
                 "title": "Selecciona un artefacto",
                 "empty": "No hay artefacto para usar"
             },
-            "select_duck_to_copy": {
-                "title": "Selecciona un pato para copiar",
-                "empty": "No hay pato que copiar"
+            "select_animal_to_copy": {
+                "title_generic": "Seleccione un arkimal para copiar",
+                "title": "Selecciona un {{animalType}} para copiar",
+                "empty": "No hay {{animalType}} para copiar"
             },
             "add_69_farming_power_to_a_duck": {
                 "title": "Agrega un 69% de poder de cultivo a un pato",
@@ -3403,12 +3404,12 @@
         },
         "in_game": {
             "title": "Números del juego",
-            "c1": "El duck\nmás caro",
-            "c2": "Ventas mensuales\nvolumen",
-            "c3": "EGG a\ntasa en USD",
-            "c4": "Tetal de inversores\nen grtanjas colectivas",
-            "c5": "Batallas PVP\nmensuales",
-            "c6": "Número total\nde jugadores"
+            "c1": "El duck<br/>más caro",
+            "c2": "Ventas mensuales<br/>volumen",
+            "c3": "EGG a<br/>tasa en USD",
+            "c4": "Tetal de inversores<br/>en grtanjas colectivas",
+            "c5": "Batallas PVP<br/>mensuales",
+            "c6": "Número total<br/>de jugadores"
         },
         "community": {
             "title": "Comunidad",
@@ -3420,7 +3421,7 @@
                     "link": "https://t.me/wavesducksrounds/284"
                 },
                 "duckskuid": {
-                    "name": "Torneo de Duckskuid\n",
+                    "name": "Torneo de Duckskuid<br/>",
                     "link": "https://t.me/wavesducksrounds/282"
                 },
                 "creation": {
@@ -3428,23 +3429,23 @@
                     "link": "https://t.me/wavesducksrounds/214"
                 },
                 "galore": {
-                    "name": "Granjas Colectivas: Lluvia de Regalos\n",
+                    "name": "Granjas Colectivas: Lluvia de Regalos<br/>",
                     "link": "https://t.me/wavesducksrounds/155"
                 },
                 "moon": {
-                    "name": "Ducks a la luna\n",
+                    "name": "Ducks a la luna<br/>",
                     "link": "https://t.me/wavesducksrounds/118"
                 },
                 "perch": {
-                    "name": "Ronda de nidos\n",
+                    "name": "Ronda de nidos<br/>",
                     "link": "https://t.me/wavesducksrounds/70"
                 },
                 "quacklympic": {
-                    "name": "Juegos de\nQuackolimpiadas",
+                    "name": "Juegos de<br/>Quackolimpiadas",
                     "link": "https://t.me/wavesducksrounds/87"
                 },
                 "crack": {
-                    "name": "Quack Crack\n",
+                    "name": "Quack Crack<br/>",
                     "link": "https://t.me/wavesducksrounds/27"
                 }
             }
@@ -3875,7 +3876,7 @@
             "generation": {
                 "title": "Generación",
                 "text_1": "Los patos de la incubadora pertenecen a la generación G, que significa Génesis. La cría (que trataremos en detalle un poco más adelante) produce un patito que puede convertirse en pato de las siguientes generaciones:",
-                "text_2": "Un pato adulto pertenece a la generación siguiente a la del progenitor más joven:\nGénesis + Génesis = Héroe;\nHéroe + Héroe o Génesis = Ideal;\nIdeal + Ideal, o Héroe, o Génesis = Caballero, etc.",
+                "text_2": "Un pato adulto pertenece a la generación siguiente a la del progenitor más joven:<br/>Génesis + Génesis = Héroe;<br/>Héroe + Héroe o Génesis = Ideal;<br/>Ideal + Ideal, o Héroe, o Génesis = Caballero, etc.",
                 "generations": {
                     "genesis": "Genesis",
                     "hero": "Héroe",
@@ -4272,7 +4273,14 @@
         "canines": "Caninos",
         "felines": "Felinos",
         "ducklings": "Patitos",
-        "eagles": "Águilas"
+        "eagles": "Águilas",
+        "duck": "Pato",
+        "turtle": "Tortuga",
+        "mutant": "Mutante",
+        "canine": "Canino",
+        "feline": "Felino",
+        "duckling": "Patito",
+        "eagle": "Águila"
     },
     "stake_items": {
         "perch": "Percha",

@@ -4,7 +4,7 @@ import { ARTEFACT_LIST_MODAL_TYPE, DUCK_LIST_MODAL_TYPE } from '../../constants'
 import { duckListModalTypeAtom } from '../../state/modals';
 import SelectArtefactToCopyModal from './SelectArtefactToCopyModal';
 import SelectDuckForDuckhouseModal from './SelectDuckForDuckhouseModal';
-import SelectDuckModal from './SelectDuckModal';
+import SelectAnimalModal from './SelectAnimalModal';
 
 const DuckListModal = (): JSX.Element | null => {
     const currentModelType = useRecoilValue(duckListModalTypeAtom);
@@ -18,7 +18,7 @@ const DuckListModal = (): JSX.Element | null => {
         currentModelType === DUCK_LIST_MODAL_TYPE.SELECT_DUCK_TO_COPY ||
         currentModelType === DUCK_LIST_MODAL_TYPE.SELECT_DUCK_TO_POTION
     ) {
-        return <SelectDuckModal />;
+        return <SelectAnimalModal />;
     }
 
     if (currentModelType === ARTEFACT_LIST_MODAL_TYPE.SELECT_ARTEFACT_TO_COPY) {

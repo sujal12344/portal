@@ -186,7 +186,9 @@ export const selectModalTexts = (
         description = t(`portfolio.modals.select.use_potion_description`);
     }
     if (configAction === ModalConfigsFilterActions.MIRROR) {
-        header = t(`artefact.modal.select_duck_to_copy.title`);
+        header = t(`artefact.modal.select_animal_to_copy.title`, {
+            animal: t(`animals.${animalType?.toLowerCase()}`),
+        });
     }
 
     return { header, description };

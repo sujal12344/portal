@@ -22,6 +22,7 @@ import { AllAnimalProps, AnimalConnection, AnimalType } from '$shared/types/anim
 import Button from '$/components/common/Button';
 import { useEffect, useState } from 'react';
 import Spinner from '$/components/common/Spinner';
+import { ANIMAL_PREFIXES } from '$shared/enums';
 
 const SelectAnimalModal = ({ queryClient }: { queryClient: QueryClient }) => {
     const { userAddress, authType } = useAuth();
@@ -34,7 +35,7 @@ const SelectAnimalModal = ({ queryClient }: { queryClient: QueryClient }) => {
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const { data: potionFee } = useOracleStaticValue('potionFee');
     const [selectedAnimal, setSelectedAnimal] = useState(AnimalType.DUCKS);
-    const [exclusiveAnimal, setExclusiveAnimal] = useState<AnimalType | null>(AnimalType.DUCKS);
+    const [allowedAnimals, setAllowedAnimals] = useState<AnimalType[] | null>([AnimalType.DUCKS]);
     const animalButtons = Object.values(AnimalType);
     const artefactType = WEARABLE_ITEM_GROUP[itemProperties?.name];
     const isDuckOnly = Object.keys(INCOMPATIBLE_ITEMS_NON_DUCKS_GROUP).includes(itemProperties?.name);
@@ -97,14 +98,19 @@ const SelectAnimalModal = ({ queryClient }: { queryClient: QueryClient }) => {
         }
         if (filterAction === ModalConfigsFilterActions.MIRROR) {
             return unlockedNfts?.filter((nft) => {
-                const [, , suffix] = nft.name.split('-');
-                return suffix !== 'JU' && !suffix.startsWith('G');
+                const [animalType, , suffix] = nft.name.split('-');
+                if (animalType === ANIMAL_PREFIXES.DUCK) {
+                    return suffix !== 'JU' && !suffix.startsWith('G');
+                }
+                return suffix !== 'JU' && !suffix.startsWith('G') && !suffix.startsWith('O');
             });
         }
 
         return unlockedNfts;
     })();
-    const animalType = Object.values(AnimalType).find((item) => item === queryBy);
+    const animalType = Array.isArray(queryBy)
+        ? queryBy.find((item) => item === selectedAnimal)
+        : Object.values(AnimalType).find((item) => item === queryBy);
     const { description, header } = selectModalTexts(filterAction as ModalConfigsFilterActions, t, animalType);
 
     useEffect(() => {
@@ -112,18 +118,21 @@ const SelectAnimalModal = ({ queryClient }: { queryClient: QueryClient }) => {
             switch (filterAction) {
                 case ModalConfigsFilterActions.MANTLE:
                 case ModalConfigsFilterActions.POTION:
-                case ModalConfigsFilterActions.MIRROR:
                 case ModalConfigsFilterActions.GLASSES:
                     setSelectedAnimal(AnimalType.DUCKS);
-                    setExclusiveAnimal(AnimalType.DUCKS);
+                    setAllowedAnimals([AnimalType.DUCKS]);
+                    break;
+                case ModalConfigsFilterActions.MIRROR:
+                    setSelectedAnimal(animalType as AnimalType);
+                    setAllowedAnimals([AnimalType.DUCKS, AnimalType.EAGLES]);
                     break;
                 case ModalConfigsFilterActions.FARMING:
-                    setExclusiveAnimal(animalType as AnimalType);
+                    setAllowedAnimals([animalType as AnimalType]);
                     setSelectedAnimal(animalType as AnimalType);
                     break;
                 default:
                     setSelectedAnimal(AnimalType.DUCKS);
-                    setExclusiveAnimal(null);
+                    setAllowedAnimals(null);
             }
         }
     }, [open, filterAction, animalType]);
@@ -140,7 +149,8 @@ const SelectAnimalModal = ({ queryClient }: { queryClient: QueryClient }) => {
                 </span>
                 <div className={st.animalTypes}>
                     {animalButtons.map((item) => {
-                        const isButtonDisabled = isDuckOnly || exclusiveAnimal !== null;
+                        const isButtonDisabled =
+                            isDuckOnly || (allowedAnimals !== null && !allowedAnimals.includes(item));
                         return (
                             <Button
                                 color={item === selectedAnimal ? 'default' : 'darkGray'}

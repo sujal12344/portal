@@ -3267,6 +3267,7 @@ class AuthenticationService {
 
         return this.doSign(authType, txOptions);
     };
+
     copyDuck = async (authType, duckId: duckId, artefactId: assetId, extraFee) => {
         const txOptions = {
             dApp: LOOT_BOXES_DAPP_ADDRESS,
@@ -3277,6 +3278,33 @@ class AuthenticationService {
             payment: payment([
                 {
                     assetId: duckId,
+                    amount: 1,
+                },
+                {
+                    assetId: artefactId,
+                    amount: 1,
+                },
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    //Currently this only works for eagles.
+    copyNFT = async (authType, animalId: animalId, artefactId: assetId, extraFee) => {
+        const txOptions = {
+            dApp: EAGLES_BREEDER_DAPP_ADDRESS,
+            call: {
+                function: 'copyNFT',
+                args: [],
+            },
+            payment: payment([
+                {
+                    assetId: animalId,
                     amount: 1,
                 },
                 {

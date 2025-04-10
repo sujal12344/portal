@@ -5,6 +5,7 @@ import { AnimalType } from '$shared/types/animals';
 import ShakeItGates from '$/components/Cards/ShakeItGates';
 import PortfolioItemCard from './PortfolioItemCard';
 import { ANIMAL_TYPE_BY_PREFIX } from '$shared/constants';
+import { Fragment } from 'react/jsx-runtime';
 
 const PortfolioCardComponent = ({
     params,
@@ -16,53 +17,73 @@ const PortfolioCardComponent = ({
     onRebirthClaim,
 }: {
     params;
-    nftType: PortfolioType | 'ALL-CLASSES';
+    nftType: PortfolioType | AnimalType[] | 'ALL-CLASSES';
     itemType?: string;
     withoutLink?: boolean;
     buttonText?: string;
     onClick?;
     onRebirthClaim?;
 }): JSX.Element | null => {
-    switch (nftType) {
-        case AnimalType.DUCKS:
-            return <DuckV2 params={params} withoutLink={withoutLink} buttonText={buttonText} onClick={onClick} />;
-        case AnimalType.TURTLES:
-        case AnimalType.CANINES:
-        case AnimalType.FELINES:
-        case AnimalType.MUTANTS:
-        case AnimalType.EAGLES:
-            return (
-                <Animal
-                    params={params}
-                    animalType={nftType as AnimalType}
-                    withoutLink={withoutLink}
-                    buttonText={buttonText}
-                    onClick={onClick}
-                />
-            );
-        case PortfolioTabs.DUCKLING:
-            return <DucklingCard duckling={params} />;
-        case PortfolioTabs.REBIRTH:
-            return (
-                <RebirthGates animalType={params.animalType} assetId={params.assetId} onRebirthClaim={onRebirthClaim} />
-            );
-        case PortfolioTabs.SHAKEIT:
-            return <ShakeItGates assetId={params.assetId} type={params.type} />;
-        case PortfolioTabs.ITEM:
-            return <PortfolioItemCard itemType={itemType} params={params} onClick={onClick} />;
-        case 'ALL-CLASSES':
-            return (
-                <Animal
-                    params={params}
-                    animalType={ANIMAL_TYPE_BY_PREFIX[itemType as AnimalType]}
-                    withoutLink={withoutLink}
-                    buttonText={buttonText}
-                    onClick={onClick}
-                />
-            );
-        default:
-            return null;
+    const renderCard = (type: PortfolioType | AnimalType | 'ALL-CLASSES') => {
+        switch (type) {
+            case AnimalType.DUCKS:
+                return <DuckV2 params={params} withoutLink={withoutLink} buttonText={buttonText} onClick={onClick} />;
+            case AnimalType.TURTLES:
+            case AnimalType.CANINES:
+            case AnimalType.FELINES:
+            case AnimalType.MUTANTS:
+            case AnimalType.EAGLES:
+                return (
+                    <Animal
+                        params={params}
+                        animalType={type as AnimalType}
+                        withoutLink={withoutLink}
+                        buttonText={buttonText}
+                        onClick={onClick}
+                    />
+                );
+            case PortfolioTabs.DUCKLING:
+                return <DucklingCard duckling={params} />;
+            case PortfolioTabs.REBIRTH:
+                return (
+                    <RebirthGates
+                        animalType={params.animalType}
+                        assetId={params.assetId}
+                        onRebirthClaim={onRebirthClaim}
+                    />
+                );
+
+            case PortfolioTabs.SHAKEIT:
+                return <ShakeItGates assetId={params.assetId} type={params.type} />;
+            case PortfolioTabs.ITEM:
+                return <PortfolioItemCard itemType={itemType} params={params} onClick={onClick} />;
+            case 'ALL-CLASSES':
+                return (
+                    <Animal
+                        params={params}
+                        animalType={ANIMAL_TYPE_BY_PREFIX[itemType as AnimalType]}
+                        withoutLink={withoutLink}
+                        buttonText={buttonText}
+                        onClick={onClick}
+                    />
+                );
+            default:
+                return null;
+        }
+    };
+
+    if (Array.isArray(nftType)) {
+        return (
+            <>
+                {nftType.map((type) => {
+                    if (ANIMAL_TYPE_BY_PREFIX[params.type] !== type) return null;
+                    return <Fragment key={params.assetId}>{renderCard(type)}</Fragment>;
+                })}
+            </>
+        );
     }
+
+    return renderCard(nftType);
 };
 
 export default PortfolioCardComponent;

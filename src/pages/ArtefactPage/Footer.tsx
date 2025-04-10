@@ -135,7 +135,7 @@ const Footer = (): JSX.Element | null => {
             return (
                 <div className="price-card">
                     <SelectDuckButton
-                        transKey="artefact.modal.select_duck_to_copy.title"
+                        transKey="artefact.modal.select_animal_to_copy.title_generic"
                         modelType={DUCK_LIST_MODAL_TYPE.SELECT_DUCK_TO_COPY}
                     />
                     <OpenAuctionPanelButton />
