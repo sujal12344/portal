@@ -121,6 +121,7 @@ const MobilePopOver = ({
                         summedSelectedBabyDucksValue={summedSelectedBabyDucksValue}
                         ducklingPercentage={item.ducklingsPercent}
                         onResetSummedValue={onResetSummedValue}
+                        refreshSelectedDucks={onResetSummedValue}
                     />
                     {assetValue > 0 && (
                         <span>

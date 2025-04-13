@@ -1,14 +1,17 @@
 import { Trans, useTranslation } from 'react-i18next';
 import { Alert, Modal, ModalBody, ModalHeader } from 'reactstrap';
-
 import { AnimalType } from '$shared/types/animals';
 
-import { CardsContainer } from '$/components/Cards';
-import rebirthOutcomes from '$/pages/AnimalPage/smarties/RebirthOutcomes/config';
+import { CardsContainer, EmptyPerch } from '$/components/Cards';
+import rebirthOutcomes, {
+    rebirthStakingOutcomes,
+    rebirthVPerches,
+} from '$/pages/AnimalPage/smarties/RebirthOutcomes/config';
 
 import classes from './styles.module.css';
 import HweraseArtefactCard from './HweraseArtefactsCard';
 import generateHweraseCodeByPrizeUrl from './utils/generateHweraseCodeByPrizeUrl';
+import EmptyStakingItem from '$/components/Cards/EmptyStakingItem';
 
 type Props = {
     isOpen: boolean;
@@ -18,15 +21,64 @@ type Props = {
     finishRebirth: (hweraseId: string, code: string) => Promise<void>;
 };
 
+const stakingItems = ['beach', 'perch', 'vperch', 'docking', 'battleground', 'garage'];
+
 const HweraseModal = ({ isOpen, onClose, animalType, hweraseId, finishRebirth }: Props): JSX.Element => {
     const { t } = useTranslation();
+    const hasVPerch = rebirthOutcomes[animalType].some((item) => item.title === 'vperch');
+    const availablePrizesNames = rebirthOutcomes[animalType].filter((item) => !stakingItems.includes(item.title));
+    const stakingPrize =
+        animalType === AnimalType.TURTLES
+            ? [...rebirthStakingOutcomes[animalType], ...rebirthStakingOutcomes[AnimalType.DUCKS]]
+            : rebirthStakingOutcomes[animalType];
+    const combinedPrizes = [...availablePrizesNames, ...stakingPrize, ...(hasVPerch ? rebirthVPerches : [])].map(
+        (item, index) => {
+            let itemTitle = '';
+            let stakingKey: string | undefined = undefined;
+            let itemAnimalType = animalType;
+            if (stakingItems.includes(item.title)) {
+                let key = '';
+                switch (item.title) {
+                    case 'beach':
+                        key = 'sand';
+                        itemAnimalType = AnimalType.TURTLES;
+                        break;
+                    case 'vperch':
+                        key = 'vPerch';
+                        break;
+                    case 'garage':
+                        key = 'garages';
+                        itemAnimalType = AnimalType.EAGLES;
+                        break;
+                    case 'perch':
+                        key = 'perches';
+                        itemAnimalType = AnimalType.DUCKS;
+                        break;
+                    default:
+                        key = item.title;
+                        break;
+                }
 
-    const availablePrizesNames = rebirthOutcomes[animalType].map((item) => ({
-        ...item,
-        code: generateHweraseCodeByPrizeUrl(item.img, item.level),
-        title: t(`rebirth.rebirth_tab.chances.${item.title}`),
-    }));
-    console.log(availablePrizesNames);
+                stakingKey = `${key}-${item.code?.split('_')[1]}`;
+                const stakingTranslation = t(`rebirth.rebirth_tab.chances.${item.title}`, {
+                    type: stakingKey.split('-')[0],
+                });
+                itemTitle = stakingTranslation;
+            } else {
+                itemTitle = t(`rebirth.rebirth_tab.chances.${item.title}`);
+            }
+            return {
+                ...item,
+                key: `${index}-${item.title}`,
+                code: item.code ?? generateHweraseCodeByPrizeUrl(item.img, item.level),
+                title: itemTitle,
+                stakingKey,
+                itemAnimalType,
+                isVPerch: item.title === 'vperch',
+            };
+        },
+    );
+
     return (
         <Modal isOpen={isOpen} size="xl" toggle={onClose}>
             <ModalHeader toggle={onClose}>
@@ -38,16 +90,44 @@ const HweraseModal = ({ isOpen, onClose, animalType, hweraseId, finishRebirth }:
                     <Trans i18nKey="rebirth.hwerase_modal.choose_prize_to_hwerase" />
                 </span>
                 <CardsContainer>
-                    {availablePrizesNames.map((artefact) => (
-                        <HweraseArtefactCard
-                            key={artefact.code}
-                            code={artefact.code}
-                            url={artefact.img}
-                            title={artefact.title}
-                            onClick={async () => finishRebirth(hweraseId, artefact.code)}
-                            t={t}
-                        />
-                    ))}
+                    {combinedPrizes.map((artefact) => {
+                        if (!artefact.key) return null;
+
+                        if (artefact.isVPerch && artefact.stakingKey !== undefined) {
+                            return (
+                                <EmptyPerch
+                                    key={artefact.stakingKey}
+                                    isVPerch
+                                    color={artefact.stakingKey.split('-')[1]}
+                                    footerText={t('common.select')}
+                                    onClick={async () => finishRebirth(hweraseId, artefact.code ?? '')}
+                                />
+                            );
+                        }
+
+                        if (artefact.stakingKey !== undefined) {
+                            return (
+                                <EmptyStakingItem
+                                    key={artefact.stakingKey}
+                                    animalType={artefact.itemAnimalType}
+                                    color={artefact.stakingKey.split('-')[1]}
+                                    footerText={t('common.select')}
+                                    onClick={async () => finishRebirth(hweraseId, artefact.code ?? '')}
+                                />
+                            );
+                        }
+
+                        return (
+                            <HweraseArtefactCard
+                                key={artefact.key}
+                                code={artefact.code ?? ''}
+                                url={artefact.img}
+                                title={artefact.title}
+                                onClick={async () => finishRebirth(hweraseId, artefact.code ?? '')}
+                                t={t}
+                            />
+                        );
+                    })}
                 </CardsContainer>
 
                 {availablePrizesNames.length === 0 && (

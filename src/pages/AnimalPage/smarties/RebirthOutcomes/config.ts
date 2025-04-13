@@ -14,10 +14,11 @@ import genesisEagles from '$/assets/img/genesis_eagles.png';
 type OutcomesProps = {
     title: string;
     img: string;
-    chance: string;
+    chance?: string;
     newChance?: string;
     level?: number;
     size?: 'big' | 'bigger';
+    code?: string;
 };
 
 const feedLimit5Img = artefactService.getItemImage('ART-FEED5');
@@ -41,11 +42,35 @@ const imgGenesisTurtle = staticsService.get('REBIRTH_OUTCOMES', 'GENESIS_TURTLE'
 const eastSword = artefactService.getItemImage('ART-EAST_SWORD');
 const eastTail = artefactService.getItemImage('ART-EAST_TAIL');
 const eastArmour = artefactService.getItemImage('ART-EAST_ARMOUR');
+const vPerchR = artefactService.getStakingItemImage('vperches', 'R');
+const vPerchG = artefactService.getStakingItemImage('vperches', 'G');
+const vPerchB = artefactService.getStakingItemImage('vperches', 'B');
+const vPerchY = artefactService.getStakingItemImage('vperches', 'Y');
+const dockingA = artefactService.getStakingItemImage('dockings', 'A');
+const dockingB = artefactService.getStakingItemImage('dockings', 'B');
+const dockingC = artefactService.getStakingItemImage('dockings', 'C');
+const dockingD = artefactService.getStakingItemImage('dockings', 'D');
+const battlegroundA = artefactService.getStakingItemImage('battlegrounds', 'A');
+const battlegroundB = artefactService.getStakingItemImage('battlegrounds', 'B');
+const battlegroundC = artefactService.getStakingItemImage('battlegrounds', 'C');
+const battlegroundD = artefactService.getStakingItemImage('battlegrounds', 'D');
+const beachD = artefactService.getStakingItemImage('beaches', 'D');
+const beachG = artefactService.getStakingItemImage('beaches', 'G');
+const beachR = artefactService.getStakingItemImage('beaches', 'R');
+const beachS = artefactService.getStakingItemImage('beaches', 'S');
+const perchR = artefactService.getStakingItemImage('perches', 'R');
+const perchG = artefactService.getStakingItemImage('perches', 'G');
+const perchB = artefactService.getStakingItemImage('perches', 'B');
+const perchY = artefactService.getStakingItemImage('perches', 'Y');
+const garageA = artefactService.getStakingItemImage('garages', 'A');
+const garageB = artefactService.getStakingItemImage('garages', 'B');
+const garageC = artefactService.getStakingItemImage('garages', 'C');
+const garageD = artefactService.getStakingItemImage('garages', 'D');
 
 const rebirthOutcomesDucks: OutcomesProps[] = [
     {
-        title: 'docking',
-        img: compoundedDockings,
+        title: 'perch',
+        img: compoundedPerches,
         chance: '40%',
     },
     {
@@ -469,12 +494,183 @@ const rebirthOutcomesEagles: OutcomesProps[] = [
     },
 ];
 
+export const rebirthVPerches: OutcomesProps[] = [
+    {
+        title: 'vperch',
+        img: vPerchR,
+        code: 'vperch_R',
+        chance: '25%',
+    },
+    {
+        title: 'vperch',
+        img: vPerchG,
+        code: 'vperch_G',
+        chance: '25%',
+    },
+    {
+        title: 'vperch',
+        img: vPerchB,
+        code: 'vperch_B',
+        chance: '25%',
+    },
+    {
+        title: 'vperch',
+        img: vPerchY,
+        code: 'vperch_Y',
+        chance: '25%',
+    },
+];
+
+const rebirthOutcomeDockings: OutcomesProps[] = [
+    {
+        title: 'docking',
+        img: dockingA,
+        code: 'docking_A',
+        chance: '25%',
+    },
+    {
+        title: 'docking',
+        img: dockingB,
+        code: 'docking_B',
+        chance: '25%',
+    },
+    {
+        title: 'docking',
+        img: dockingC,
+        code: 'docking_C',
+        chance: '25%',
+    },
+    {
+        title: 'docking',
+        img: dockingD,
+        code: 'docking_D',
+        chance: '25%',
+    },
+];
+
+const rebirthOutcomeBattlegrounds: OutcomesProps[] = [
+    {
+        title: 'battleground',
+        img: battlegroundA,
+        code: 'battleground_A',
+        chance: '25%',
+    },
+    {
+        title: 'battleground',
+        img: battlegroundB,
+        code: 'battleground_B',
+        chance: '25%',
+    },
+    {
+        title: 'battleground',
+        img: battlegroundC,
+        code: 'battleground_C',
+        chance: '25%',
+    },
+    {
+        title: 'battleground',
+        img: battlegroundD,
+        code: 'battleground_D',
+        chance: '25%',
+    },
+];
+
+const rebirthOutcomePerches: OutcomesProps[] = [
+    {
+        title: 'perch',
+        img: perchR,
+        code: 'perch_R',
+        chance: '25%',
+    },
+    {
+        title: 'perch',
+        img: perchG,
+        code: 'perch_G',
+        chance: '25%',
+    },
+    {
+        title: 'perch',
+        img: perchB,
+        code: 'perch_B',
+        chance: '25%',
+    },
+    {
+        title: 'perch',
+        img: perchY,
+        code: 'perch_Y',
+        chance: '25%',
+    },
+];
+
+const rebirthOutcomeBeaches: OutcomesProps[] = [
+    {
+        title: 'beach',
+        img: beachD,
+        code: 'beach_D',
+        chance: '25%',
+    },
+    {
+        title: 'beach',
+        img: beachG,
+        code: 'beach_G',
+        chance: '25%',
+    },
+    {
+        title: 'beach',
+        img: beachR,
+        code: 'beach_R',
+        chance: '25%',
+    },
+    {
+        title: 'beach',
+        img: beachS,
+        code: 'beach_S',
+        chance: '25%',
+    },
+];
+
+const rebirthOutcomeGarages: OutcomesProps[] = [
+    {
+        title: 'garage',
+        img: garageA,
+        code: 'garage_A',
+        chance: '25%',
+    },
+    {
+        title: 'garage',
+        img: garageB,
+        code: 'garage_B',
+        chance: '25%',
+    },
+    {
+        title: 'garage',
+        img: garageC,
+        code: 'garage_C',
+        chance: '25%',
+    },
+    {
+        title: 'garage',
+        img: garageD,
+        code: 'garage_D',
+        chance: '25%',
+    },
+];
+
 const rebirthOutcomes: Record<AnimalType, OutcomesProps[]> = {
     [AnimalType.DUCKS]: rebirthOutcomesDucks,
     [AnimalType.TURTLES]: rebirthOutcomesTurtles,
     [AnimalType.CANINES]: rebirthOutcomesCanines,
     [AnimalType.FELINES]: rebirthOutcomesFelines,
     [AnimalType.EAGLES]: rebirthOutcomesEagles,
+    [AnimalType.MUTANTS]: [],
+};
+
+export const rebirthStakingOutcomes: Record<AnimalType, OutcomesProps[]> = {
+    [AnimalType.DUCKS]: rebirthOutcomePerches,
+    [AnimalType.TURTLES]: rebirthOutcomeBeaches,
+    [AnimalType.CANINES]: rebirthOutcomeDockings,
+    [AnimalType.FELINES]: rebirthOutcomeBattlegrounds,
+    [AnimalType.EAGLES]: rebirthOutcomeGarages,
     [AnimalType.MUTANTS]: [],
 };
 

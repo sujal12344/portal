@@ -34,6 +34,7 @@ export type ItemMap = {
     battlegrounds: DefaultStakeColors;
     mutariums: Mutariums;
     garages: DefaultStakeColors;
+    vperches: Perches;
 };
 
 export type ItemName<T extends keyof ItemMap> = keyof ItemMap[T] & string;

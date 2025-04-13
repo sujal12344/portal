@@ -17,9 +17,7 @@ import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import { useFilteredOffers, useFilters, useInstantBuy, usePaginationData, useSortedItems } from '../../hooks';
 import useFilteredGenes from '../../hooks/useFilteredGenes';
 import { enrichOfferData } from '../../utils';
-import CardContent from '../CardContent';
 import EmptyIssue from '../EmptyIssue';
-import UnusedItemTooltip from '../UnusedItemTooltip';
 import st from './TabOffers.module.scss';
 import getFooterConfig from './config';
 import { useTranslation } from 'react-i18next';
@@ -32,7 +30,6 @@ const AnimalOffers = (): JSX.Element => {
     const searchParams = new URLSearchParams(location.search);
     const animalType = searchParams.get('itemType') as string;
     const { currentParam: dealType } = useFilters('dealType');
-    const { currentParam: strategy } = useFilters('strategy');
 
     const { price: eggPrice, error: eggError } = usePrice('EGG/USDT');
     const { price: wavesPrice, error: wavesError } = usePrice('WAVES/USDT');
@@ -89,7 +86,7 @@ const AnimalOffers = (): JSX.Element => {
             )}
             <CardsContainer className={st.cardsContainer}>
                 {offersOnPage.map((item) => {
-                    const { assetId, strategy: itemStrategy } = item;
+                    const { assetId } = item;
 
                     const footer = getFooterConfig({
                         isArtefact: false,
@@ -98,7 +95,7 @@ const AnimalOffers = (): JSX.Element => {
                         address: userAddress,
                         dealType,
                         eggPrice,
-                        strategy,
+                        strategy: undefined,
                         wavesPrice,
                         animalType: singularize(animalType).toUpperCase() as AnimalType,
                         handleInstantBuy,
@@ -112,10 +109,7 @@ const AnimalOffers = (): JSX.Element => {
                                 key={assetId}
                                 params={item as unknown as ITurtleDetailsLocked}
                                 footer={footer}
-                                overlay={<UnusedItemTooltip {...itemStrategy} />}
-                            >
-                                <CardContent data={itemStrategy} />
-                            </Turtle>
+                            />
                         );
                     }
 
@@ -125,11 +119,8 @@ const AnimalOffers = (): JSX.Element => {
                             key={assetId}
                             params={item as unknown as IAnimalDetailsV2}
                             footer={footer}
-                            overlay={<UnusedItemTooltip {...itemStrategy} />}
                             animalType={singularize(animalType).toUpperCase() as AnimalType}
-                        >
-                            <CardContent data={itemStrategy} />
-                        </Animal>
+                        />
                     );
                 })}
             </CardsContainer>

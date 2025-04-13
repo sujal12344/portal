@@ -96,7 +96,7 @@ const ROUTES = {
     REBIRTH_TAB: '/:nftId/rebirth',
 
     DUCKLING: '/duckling/:nftId',
-    DUCKLINGS: '/portfolio/:address/baby-ducks',
+    DUCKLINGS: '/portfolio/:address/ducklings/:tab/:page?',
     FREE_DUCKLING: '/duckling/free-duckling',
     ITEM: '/item/:nftId',
     PETE: '/pete/:nftId',

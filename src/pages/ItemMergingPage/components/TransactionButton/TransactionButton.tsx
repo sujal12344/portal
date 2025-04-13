@@ -31,6 +31,7 @@ type TransactionButtonProps = {
     refetch;
     t: TFunction<'translation'>;
     disabled;
+    refreshSelectedDucks: () => void;
 };
 
 const TransactionButton = ({
@@ -48,6 +49,7 @@ const TransactionButton = ({
     onResetSummedValue,
     t,
     disabled,
+    refreshSelectedDucks,
 }: TransactionButtonProps): JSX.Element => {
     const { userAddress, authType } = useAuth();
     // const { data: extraFee } = useOracleStaticValue('extraFee');
@@ -108,6 +110,7 @@ const TransactionButton = ({
             await invalidateQueryCache();
             await refetch();
             showSuccessMessage(t, 'item_crafting.modal_success_text', { item: t(prize) });
+            refreshSelectedDucks();
         } catch (error) {
             transactionService.handleException(error, ({ message }) => showErrorMessage(t, message, error));
         }

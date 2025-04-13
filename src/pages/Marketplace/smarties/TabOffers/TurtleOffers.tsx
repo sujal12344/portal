@@ -15,9 +15,7 @@ import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
 import { useFilteredOffers, useFilters, useInstantBuy, usePaginationData, useSortedItems } from '../../hooks';
 import useFilteredGenes from '../../hooks/useFilteredGenes';
-import CardContent from '../CardContent';
 import EmptyIssue from '../EmptyIssue';
-import UnusedItemTooltip from '../UnusedItemTooltip';
 import st from './TabOffers.module.scss';
 import getFooterConfig from './config';
 import { useTranslation } from 'react-i18next';
@@ -31,7 +29,6 @@ const TurtleOffers = (): JSX.Element => {
     const animalType = searchParams.get('itemType') as string;
 
     const { currentParam: dealType } = useFilters('dealType');
-    const { currentParam: strategy } = useFilters('strategy');
 
     const { price: eggPrice, error: eggError } = usePrice('EGG/USDT');
     const { price: wavesPrice, error: wavesError } = usePrice('WAVES/USDT');
@@ -85,7 +82,7 @@ const TurtleOffers = (): JSX.Element => {
             )}
             <CardsContainer className={st.cardsContainer}>
                 {offersOnPage.map((item) => {
-                    const { assetId, strategy: itemStrategy } = item;
+                    const { assetId } = item;
 
                     const footer = getFooterConfig({
                         isArtefact: false,
@@ -95,23 +92,13 @@ const TurtleOffers = (): JSX.Element => {
                         dealType,
                         eggPrice,
                         history: location.state?.history || [],
-                        strategy,
+                        strategy: undefined,
                         wavesPrice,
                         animalType: AnimalType.TURTLES,
                         handleInstantBuy,
                     });
 
-                    return (
-                        <Turtle
-                            isAuth
-                            key={assetId}
-                            params={item as unknown as ITurtleDetailsV2}
-                            footer={footer}
-                            overlay={<UnusedItemTooltip {...itemStrategy} />}
-                        >
-                            <CardContent data={itemStrategy} />
-                        </Turtle>
-                    );
+                    return <Turtle isAuth key={assetId} params={item as unknown as ITurtleDetailsV2} footer={footer} />;
                 })}
             </CardsContainer>
 

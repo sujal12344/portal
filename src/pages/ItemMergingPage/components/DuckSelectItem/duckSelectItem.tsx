@@ -19,7 +19,6 @@ interface Props {
 const DuckCard: FC<Props> = ({ duck, onSelect, isSelected, disableButton, t }) => (
     <DuckV2
         withoutLink
-        withoutGeneration
         withoutExtra
         key={duck.assetId}
         footerEl={

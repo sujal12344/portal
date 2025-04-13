@@ -15,15 +15,16 @@ interface IProps {
     onClick?: () => void;
     num?: number;
     isVPerch?: boolean;
+    footerText?: string;
 }
 
-const EmptyPerch: FC<IProps> = ({ hideFooter, color, onClick, num, isVPerch }) => {
+const EmptyPerch: FC<IProps> = ({ hideFooter, color, onClick, num, isVPerch, footerText }) => {
     const { t } = useTranslation();
     return isVPerch ? (
         <Card
             background={`#${DUCK_COLORS[color]}`}
             cover={<img src={getVPerchUrl()} alt={t('vperch.select_duck_alt')} />}
-            footer={{ hidden: hideFooter, text: t('vperch.select_duck') }}
+            footer={{ hidden: hideFooter, text: footerText ?? t('vperch.select_duck') }}
             onClick={onClick}
         >
             <Title as="h3" size="h2" className={st.titleContainer}>

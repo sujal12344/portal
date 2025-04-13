@@ -21,7 +21,7 @@ const RebirthOutcomes = ({ animal }: { animal: AnimalType }): JSX.Element => {
                             item.level ? { level: item.level } : null,
                         )}
                         img={item.img}
-                        chance={item.chance}
+                        chance={item.chance ?? ''}
                         newChance={item.newChance}
                         size={item.size}
                     />

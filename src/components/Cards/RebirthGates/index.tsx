@@ -73,7 +73,7 @@ const RebirthGates: FC<IProps> = ({ assetId, animalType, onRebirthClaim }) => {
         return Math.max((finishBlock + 1 - lastBlockHeight) * 60 - timeDiff, 0);
     };
 
-    const claimRebirth = async (artefactId?: string, code?: string) => {
+    const claimRebirth = async (artefactId?: string, code?: string, giftDouble: boolean = false) => {
         if (!rebirth || !canBeClaimed || !userAddress) return;
         try {
             const { waitForTransaction } = await transactionService.invokeAuthService(
@@ -92,7 +92,6 @@ const RebirthGates: FC<IProps> = ({ assetId, animalType, onRebirthClaim }) => {
                 userAddress,
                 assetId,
             );
-
             if (rebirthData?.win) {
                 openSwalWrapper(SwalType.Simple, {
                     title: 'Congratulations',
@@ -101,6 +100,7 @@ const RebirthGates: FC<IProps> = ({ assetId, animalType, onRebirthClaim }) => {
                             prize={rebirthData?.win}
                             rebirthDetails={rebirthData}
                             rebirthType={animalRebirthService.rebirthType[animalType]}
+                            giftDouble={giftDouble}
                         />
                     ),
                     confirmButtonText: 'Close',
@@ -149,7 +149,7 @@ const RebirthGates: FC<IProps> = ({ assetId, animalType, onRebirthClaim }) => {
                     <Button
                         className={st.claimButton}
                         disabled={!giftDouble}
-                        onClick={async () => claimRebirth(giftDouble?.assetId)}
+                        onClick={async () => claimRebirth(giftDouble?.assetId, undefined, true)}
                         shape="rounded"
                     >
                         {t('rebirth.claim_using')}

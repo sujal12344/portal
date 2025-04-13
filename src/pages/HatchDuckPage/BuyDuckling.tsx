@@ -42,7 +42,9 @@ const BuyDuckling = (): JSX.Element => {
             );
             await waitForTransaction();
             showSuccessMessage(t, 'ducklings.hatch_success');
-            navigate(generatePath(ROUTES.DUCKLINGS, { address: userAddress }));
+            navigate(generatePath(ROUTES.DUCKLINGS, { address: userAddress, tab: 'all', page: '1' }), {
+                replace: true,
+            });
         } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
         }

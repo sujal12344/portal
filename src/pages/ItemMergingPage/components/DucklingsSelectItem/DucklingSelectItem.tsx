@@ -101,7 +101,7 @@ const DucklingCard: FC<IProps> = (props) => {
             isMutant={false}
             footerEl={
                 <Button
-                    disabled={summedSelectedBabyDucksValue === ducklingsPercent}
+                    disabled={summedSelectedBabyDucksValue >= ducklingsPercent}
                     className={isSelected ? st.btnSelected : st.btn}
                     onClick={onClick}
                 >

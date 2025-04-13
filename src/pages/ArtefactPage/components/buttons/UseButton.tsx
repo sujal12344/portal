@@ -35,6 +35,8 @@ const UseButton = (): JSX.Element | null => {
                 <Link
                     to={generatePath(ROUTES.DUCKLINGS, {
                         address: userAddress,
+                        tab: 'all',
+                        page: '1',
                     })}
                 >
                     <ActionButton color="secondary">

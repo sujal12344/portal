@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { generatePath } from 'react-router-dom';
+import { generatePath, useNavigate } from 'react-router-dom';
 
 import type { IArtefact } from '$shared/types';
 
@@ -17,9 +17,9 @@ interface Props {
 const BreedingArtefact = ({ artefact, num }: Props): JSX.Element => {
     const { t } = useTranslation();
     const { address } = useRouteParams();
+    const navigate = useNavigate();
     const linkToBreeding = useEffectiveCallback(() => {
-        const pathToRedirect = generatePath(ROUTES.DUCKLINGS, { address });
-        window.location.replace(pathToRedirect);
+        navigate(generatePath(ROUTES.BREEDING, { address: address, tab: 'all', page: '1' }));
     });
 
     return (

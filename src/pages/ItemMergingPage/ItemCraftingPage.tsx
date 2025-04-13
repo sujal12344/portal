@@ -231,6 +231,7 @@ const ItemCraftPage = (): JSX.Element => {
                                 assetId={assetId}
                                 assetValue={assetValue}
                                 refetch={refetch}
+                                refreshSelectedDucks={handleResetSummedValue}
                                 t={t}
                                 disabled={
                                     item.amountNeeded > item.quantityOwned ||

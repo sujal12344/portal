@@ -15,9 +15,7 @@ import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
 import { useFilteredOffers, useFilters, useInstantBuy, usePaginationData, useSortedItems } from '../../hooks';
 import useFilteredGenes from '../../hooks/useFilteredGenes';
-import CardContent from '../CardContent';
 import EmptyIssue from '../EmptyIssue';
-import UnusedItemTooltip from '../UnusedItemTooltip';
 import st from './TabOffers.module.scss';
 import getFooterConfig from './config';
 import { useTranslation } from 'react-i18next';
@@ -28,7 +26,6 @@ const MutantsOffers = (): JSX.Element => {
     const location = useLocation();
     const { t } = useTranslation();
     const { currentParam: dealType } = useFilters('dealType');
-    const { currentParam: strategy } = useFilters('strategy');
 
     const { price: eggPrice, error: eggError } = usePrice('EGG/USDT');
     const { price: wavesPrice, error: wavesError } = usePrice('WAVES/USDT');
@@ -95,7 +92,7 @@ const MutantsOffers = (): JSX.Element => {
                         dealType,
                         eggPrice,
                         history: location.state?.history || [],
-                        strategy,
+                        strategy: undefined,
                         wavesPrice,
                         animalType: AnimalType.MUTANTS,
                         handleInstantBuy,
@@ -107,11 +104,8 @@ const MutantsOffers = (): JSX.Element => {
                             key={assetId}
                             params={item as unknown as IMutantDetailsV2}
                             footer={footer}
-                            overlay={<UnusedItemTooltip {...itemStrategy} />}
                             animalType={AnimalType.MUTANTS}
-                        >
-                            <CardContent data={itemStrategy} />
-                        </Animal>
+                        />
                     );
                 })}
             </CardsContainer>

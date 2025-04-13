@@ -48,7 +48,9 @@ const GenericItem = ({
                         }
                         className={!isDuckling ? st.amount : st.amountPercent}
                     >
-                        {!isDuckling ? `${amountOwned}/${amountNeeded}` : `${amountOwned}%/${amountNeeded}%`}
+                        {!isDuckling
+                            ? `${amountOwned}/${amountNeeded}`
+                            : `${amountOwned?.toFixed(2)}%/${amountNeeded}%`}
                     </span>
                 )}
             </div>

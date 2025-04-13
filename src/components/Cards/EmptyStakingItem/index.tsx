@@ -20,6 +20,7 @@ interface IProps {
     animalType: AnimalType;
     isSingular?: boolean;
     singularizeOpt?: boolean;
+    footerText?: string;
 }
 
 const EmptyStakingItem: FC<IProps> = ({
@@ -30,6 +31,7 @@ const EmptyStakingItem: FC<IProps> = ({
     animalType,
     isSingular = true,
     singularizeOpt = true,
+    footerText,
 }) => {
     const { t } = useTranslation();
     const animalName = animalType.toLowerCase();
@@ -39,8 +41,8 @@ const EmptyStakingItem: FC<IProps> = ({
         ? singularize(animalProperties?.stakingItem as string, singularizeOpt)
         : animalProperties?.stakingItem;
 
-    const itemName = t(`${stakingItem}.name`);
-    const itemDescription = t(`${stakingItem}.put_${animalName}`);
+    const itemName = t(`${stakingItem === 'garag' ? 'garages' : stakingItem}.name`);
+    const itemDescription = t(`${stakingItem === 'garag' ? 'garages' : stakingItem}.put_${animalName}`);
 
     const bgColor = animalProperties?.colors[color];
 
@@ -52,7 +54,7 @@ const EmptyStakingItem: FC<IProps> = ({
             }
             footer={{
                 hidden: hideFooter,
-                text: t(`${stakingItem}.select_${animalName}`),
+                text: footerText ?? t(`${stakingItem}.select_${animalName}`),
                 buttonClassName: st[getTextColorForBackground(animalType)],
             }}
             onClick={onClick}

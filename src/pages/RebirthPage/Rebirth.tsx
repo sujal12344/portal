@@ -94,7 +94,7 @@ const RebirthPage = (): JSX.Element => {
         return (finishBlock + 1 - lastBlock.height) * 60 - timeDiff;
     };
 
-    const finishRebirth = async (artefactId?: string, code?: string) => {
+    const finishRebirth = async (artefactId?: string, code?: string, giftDouble: boolean = false) => {
         if (!rebirth || !animal || !animalType) return;
 
         try {
@@ -119,7 +119,12 @@ const RebirthPage = (): JSX.Element => {
                 openSwalWrapper(SwalType.Simple, {
                     title: 'Congratulations',
                     html: (
-                        <RebirthPreview prize={rebirthData?.win} rebirthDetails={rebirthData} rebirthType={basePath} />
+                        <RebirthPreview
+                            prize={rebirthData?.win}
+                            rebirthDetails={rebirthData}
+                            rebirthType={basePath}
+                            giftDouble={giftDouble}
+                        />
                     ),
                     confirmButtonText: 'Close',
                 })?.then((value) => {
@@ -341,7 +346,7 @@ const RebirthPage = (): JSX.Element => {
                             {hasItem.double && canBeClaimed && !claimedResult && (
                                 <Button
                                     className="finish-rebirth-btn"
-                                    onClick={async () => finishRebirth(artDouble?.assetId)}
+                                    onClick={async () => finishRebirth(artDouble?.assetId, undefined, true)}
                                 >
                                     <Trans i18nKey="rebirth.claim_using" />
                                     <Trans
