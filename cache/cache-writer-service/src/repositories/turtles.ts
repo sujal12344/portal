@@ -73,7 +73,7 @@ const turtlesRepository = {
         }
     },
 
-    bulkWriteAchievements: async (bulkUpdate: never[]): Promise<void> => {
+    bulkWrite: async (bulkUpdate: any[]): Promise<void> => {
         await TurtlePropsModel.bulkWrite(bulkUpdate);
     },
 

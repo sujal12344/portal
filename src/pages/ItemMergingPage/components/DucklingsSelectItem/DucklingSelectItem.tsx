@@ -28,6 +28,7 @@ interface IProps {
         issuer: string;
         picture: string;
         blacklisted: boolean;
+        startPercentage?: integer;
     };
     summedSelectedBabyDucksValue: number;
     ducklingsPercent: number;
@@ -38,7 +39,7 @@ const DucklingCard: FC<IProps> = (props) => {
         isPageWithNoParams,
         onClick,
         isSelected,
-        duckling: { growth, feedNeeded, generation, name, givenName, picture, blacklisted },
+        duckling: { startPercentage = 10, feedNeeded, generation, name, givenName, picture, blacklisted },
         summedSelectedBabyDucksValue,
         ducklingsPercent,
     } = props;
@@ -58,17 +59,17 @@ const DucklingCard: FC<IProps> = (props) => {
         return res;
     }, [generation, blacklisted]);
 
-    const width = `${Math.min((growth / feedNeeded) * 100, 100)}%`;
-    const fedEnough = growth >= feedNeeded;
+    const fedEnough = startPercentage >= feedNeeded;
+    const minStartPercentage = Math.max(startPercentage, 10);
+    const width = `${Math.min((minStartPercentage / feedNeeded) * 100, 100)}%`;
 
     const secondSection = (
         <>
             <div className={st.row}>
                 <div className={st.col}>
-                    <p className={st.smallText}>{t('baby_duck.current_level')}</p>
-
+                    <p className={st.smallText}>{t('baby_duck.start_percentage')}</p>
                     <p className={st.value}>
-                        {omitZeros(growth, 2)} / {omitZeros(feedNeeded, 2)}
+                        {omitZeros(minStartPercentage, 2)} / {omitZeros(feedNeeded, 2)}
                     </p>
                 </div>
 
@@ -97,7 +98,7 @@ const DucklingCard: FC<IProps> = (props) => {
             secondSection={secondSection}
             secondSectionClassName={st.secondSection}
             onClick={() => {}}
-            isMutant
+            isMutant={false}
             footerEl={
                 <Button
                     disabled={summedSelectedBabyDucksValue === ducklingsPercent}

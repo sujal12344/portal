@@ -68,7 +68,7 @@ const caninesRepository = {
         }
     },
 
-    bulkWriteAchievements: async (bulkUpdate: never[]): Promise<void> => {
+    bulkWrite: async (bulkUpdate: any[]): Promise<void> => {
         await CaninePropsModel.bulkWrite(bulkUpdate);
     },
 

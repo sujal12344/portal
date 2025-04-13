@@ -115,7 +115,7 @@ const mutantsRepository = {
         }
     },
 
-    bulkWriteAchievements: async (bulkUpdate: never[]): Promise<void> => {
+    bulkWrite: async (bulkUpdate: any[]): Promise<void> => {
         await MutantPropsModel.bulkWrite(bulkUpdate);
     },
 

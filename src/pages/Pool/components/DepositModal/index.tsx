@@ -1,5 +1,5 @@
 import cn from 'classnames';
-import { FC, useEffect, useRef, useState } from 'react';
+import { FC, useEffect, useState } from 'react';
 import { Trans } from 'react-i18next';
 
 import { Balance } from '$shared/services/AMM-pool';
@@ -25,96 +25,58 @@ type Props = {
 
 const DepositModal: FC<Props> = ({ isOpen, setIsOpen, balances, onDeposit }) => {
     const closeModal = useEffectiveCallback(() => setIsOpen(false));
+    const { userAddress } = useAuth();
     const [percentage, setPercentage] = useState(50);
     const [depositAmount, setDepositAmount] = useState(0);
-    const { userAddress } = useAuth();
-    const minValueId = useRef(0);
+    const [options, setOptions] = useState<Array<Balance & { available: number }>>([]);
 
     useOnEscapePress(isOpen ? closeModal : noop);
 
-    const onRangeChange = useEffectiveCallback((value) => {
-        setPercentage(value.target.value);
+    const onRangeChange = useEffectiveCallback((e) => {
+        setPercentage(Number(e.target.value));
     });
 
-    const [options, setOptions] = useState<Array<Balance & { available }>>([]);
-    const priceIsBroken = options.every(({ price }) => price === 0); // a very ugly condition, but needed to cases of swap api breaks
-
     useEffect(() => {
-        const totalBalance = options.reduce((acc, { price, available, index }, i) => {
-            if (i === minValueId.current) {
-                return acc + ((percentage * available) / 100) * price;
-            }
-            return (
-                acc +
-                ((percentage * options[minValueId.current].available) / 100) *
-                    index *
-                    (1 / options[minValueId.current].index) *
-                    price
-            );
+        const totalBalance = options.reduce((acc, { price, available }) => {
+            return acc + (percentage / 100) * available * price;
         }, 0);
-
         setDepositAmount(totalBalance);
     }, [percentage, options]);
 
     useEffect(() => {
         pricesBalanceService.getUserTokensBalance(userAddress).then((userBalances) => {
-            const options = balances.map((balance) => {
-                const { balance: available = 0 } =
-                    userBalances.find(
-                        (userBalance) =>
-                            userBalance.assetId === balance.assetId ||
-                            (userBalance.assetId === null && balance.assetId === 'WAVES'),
-                    ) ?? {};
-
+            const updatedOptions = balances.map((balance) => {
+                const userToken = userBalances.find(
+                    (ub) => ub.assetId === balance.assetId || (ub.assetId === null && balance.assetId === 'WAVES'),
+                );
                 return {
-                    available,
                     ...balance,
-                    price: balance.price,
+                    available: userToken?.balance ?? 0,
                 };
             });
-            const arr = options.map((options) => options.available);
-            minValueId.current = arr.indexOf(Math.min(...arr));
-            setOptions(options);
+            setOptions(updatedOptions);
         });
     }, [userAddress, balances]);
 
     const onSubmit = useEffectiveCallback(() => {
-        const payments = [
-            {
-                assetId: options[minValueId.current].assetId,
-                amount: Math.ceil(
-                    ((options[minValueId.current].available * percentage) / 100) *
-                        balances[minValueId.current].decimals,
-                ),
-            },
-        ];
-        for (let i = 0; i < options.length; i++) {
-            if (i === minValueId.current) {
-                continue;
-            }
-            payments.push({
-                assetId: options[i].assetId,
-                amount: Math.ceil(payments[0].amount * options[i].index * (1 / options[minValueId.current].index)),
-            });
-        }
+        const payments = options.map((option) => ({
+            assetId: option.assetId,
+            amount: Math.ceil(((option.available * percentage) / 100) * (option.decimals || 1)),
+        }));
         onDeposit(payments);
     });
 
-    const noAvailable = options.some((option) => option.available === 0);
-    const disabled = noAvailable;
-    const valueByAsset = options
-        .filter(
-            (poolItem) =>
-                poolItem.available &&
-                ((percentage * options[minValueId.current].available) / 100) *
-                    poolItem.index *
-                    (1 / options[minValueId.current].index) <=
-                    poolItem.available,
-        )
-        .reduce((acc, pool) => {
-            acc[pool.title] = ((percentage * pool.available) / 100).toFixed(2);
-            return acc;
-        }, {});
+    const disabled = options.some((option) => option.available === 0);
+
+    const priceIsBroken = options.every(({ price }) => price === 0);
+
+    const valueByAsset = options.reduce<Record<string, string>>((acc, option) => {
+        const value = ((option.available * percentage) / 100).toFixed(2);
+
+        acc[option.title] = value;
+        return acc;
+    }, {});
+
     const assetValuesText = Object.entries(valueByAsset)
         .map(([key, value]) => `${value} ${key}`)
         .join(', ');
@@ -129,7 +91,6 @@ const DepositModal: FC<Props> = ({ isOpen, setIsOpen, balances, onDeposit }) => 
                 <div className={classes.labelInfo}>
                     <Trans i18nKey="pool.deposit_modal.input_label" />
                 </div>
-
                 <div className={classes.percentage}>
                     {percentage}% <span className={classes.depositAmount}>($ {depositAmount.toFixed(4)})</span>
                 </div>
@@ -140,71 +101,54 @@ const DepositModal: FC<Props> = ({ isOpen, setIsOpen, balances, onDeposit }) => 
                 min={0}
                 step={1}
                 max={100}
-                disabled={noAvailable}
+                disabled={disabled}
                 defaultValue={percentage}
                 onChange={onRangeChange}
             />
 
             <div className={classes.list}>
-                {options.map((poolItem, i) => (
-                    <div
-                        key={poolItem.title}
-                        className={cn(
-                            classes.listItem,
-                            (!poolItem.available ||
-                                (poolItem.title === 'WAVES'
-                                    ? (percentage * poolItem.available) / 100 > poolItem.available
-                                    : ((percentage * poolItem.available) / 100) *
-                                          poolItem.index *
-                                          (1 / poolItem.index) >
-                                      poolItem.available)) &&
-                                classes.warning,
-                        )}
-                    >
+                {options.map((option) => (
+                    <div key={option.title} className={cn(classes.listItem, option.available === 0 && classes.warning)}>
                         <div className={classes.col}>
-                            <img className={classes.img} src={poolItem.cover} alt="" />
+                            <img className={classes.img} src={option.cover} alt="" />
                             <div>
-                                <div className={classes.assetName}>{poolItem.title}</div>
+                                <div className={classes.assetName}>{option.title}</div>
                                 <div className={classes.assetWeight}>
-                                    <Trans i18nKey="pool.deposit_modal.share" values={{ share: poolItem.weight }} />
+                                    <Trans
+                                        i18nKey="pool.deposit_modal.share"
+                                        values={{
+                                            share:
+                                                depositAmount > 0
+                                                    ? (
+                                                          ((option.available * option.price * (percentage / 100)) /
+                                                              depositAmount) *
+                                                          100
+                                                      ).toFixed(2)
+                                                    : '0.00',
+                                        }}
+                                    />
                                 </div>
                             </div>
                         </div>
-                        {i === minValueId.current ? (
-                            <div className={cn(classes.col, classes.amount)}>
-                                <div>{((percentage * poolItem.available) / 100).toFixed(2)}</div>
-                                <div className={classes.available}>
-                                    <Trans
-                                        i18nKey="pool.deposit_modal.available"
-                                        values={{ available: poolItem.available.toFixed(4) }}
-                                    />
-                                </div>
+                        <div className={cn(classes.col, classes.amount)}>
+                            <div>{((option.available * percentage) / 100).toFixed(4)}</div>
+                            <div className={classes.available}>
+                                <Trans
+                                    i18nKey="pool.deposit_modal.available"
+                                    values={{ available: option.available.toFixed(4) }}
+                                />
                             </div>
-                        ) : (
-                            <div className={cn(classes.col, classes.amount)}>
-                                <div>
-                                    {(
-                                        ((percentage * options[minValueId.current].available) / 100) *
-                                        poolItem.index *
-                                        (1 / options[minValueId.current].index)
-                                    ).toFixed(4)}
-                                </div>
-                                <div className={classes.available}>
-                                    <Trans
-                                        i18nKey="pool.deposit_modal.available"
-                                        values={{ available: poolItem.available.toFixed(4) }}
-                                    />
-                                </div>
-                            </div>
-                        )}
+                        </div>
                     </div>
                 ))}
             </div>
+
             {priceIsBroken && (
                 <h6 className={classes.priceError}>
                     <Trans i18nKey="marketplace.exchange_error" />
                 </h6>
             )}
+
             <Button
                 className={cn(classes.button, { [classes.smallText]: priceIsBroken })}
                 fluid

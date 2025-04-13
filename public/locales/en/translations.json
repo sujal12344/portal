@@ -692,7 +692,9 @@
         "btn": {
             "turn": "Turn into duck",
             "feed": "Feed"
-        }
+        },
+        "start_percentage": "start percentage",
+        "start_percentage_description": "The duckling's start percentage is the level it receives after hatching. Start percentages below 10 will be counted as 10"
     },
     "duck_incubator": {
         "claim": {

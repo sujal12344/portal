@@ -655,7 +655,9 @@
         "btn": {
             "turn": "Convertirse en pato",
             "feed": "Alimentar"
-        }
+        },
+        "start_percentage": "porcentaje inicial",
+        "start_percentage_description": "El porcentaje inicial del patito es el nivel que recibe al nacer. Los porcentajes iniciales por debajo de 10 se considerarán como 10."
     },
     "duck_incubator": {
         "claim": {

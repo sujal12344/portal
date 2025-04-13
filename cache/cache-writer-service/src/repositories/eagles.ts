@@ -68,7 +68,7 @@ const eaglesRepository = {
         }
     },
 
-    bulkWriteAchievements: async (bulkUpdate: never[]): Promise<void> => {
+    bulkWrite: async (bulkUpdate: any[]): Promise<void> => {
         await EaglePropsModel.bulkWrite(bulkUpdate);
     },
 

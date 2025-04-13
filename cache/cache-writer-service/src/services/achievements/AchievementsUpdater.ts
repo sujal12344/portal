@@ -37,7 +37,7 @@ class AchievementsUpdater {
                 },
             });
         }
-        await this.repository.bulkWriteAchievements(operations);
+        await this.repository.bulkWrite(operations);
     }
 }
 

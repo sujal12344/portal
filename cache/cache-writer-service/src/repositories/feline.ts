@@ -68,7 +68,7 @@ const felinesRepository = {
         }
     },
 
-    bulkWriteAchievements: async (bulkUpdate: never[]): Promise<void> => {
+    bulkWrite: async (bulkUpdate: any[]): Promise<void> => {
         await FelinePropsModel.bulkWrite(bulkUpdate);
     },
 

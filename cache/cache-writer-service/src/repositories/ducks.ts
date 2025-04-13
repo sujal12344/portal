@@ -1,10 +1,4 @@
-import {
-    DuckConnectionModel,
-    DuckPropsModel,
-    NftsModel,
-    type DuckConnection,
-    type DuckProps,
-} from '../../../cache-common/models';
+import { DuckConnectionModel, DuckPropsModel, NftsModel, type DuckProps } from '../../../cache-common/models';
 import type { LocalCacheAnimal } from '../types';
 
 const ducksRepository = {
@@ -70,7 +64,7 @@ const ducksRepository = {
         }
     },
 
-    bulkWriteAchievements: async (bulkUpdate: never[]): Promise<void> => {
+    bulkWrite: async (bulkUpdate: any[]): Promise<void> => {
         await DuckPropsModel.bulkWrite(bulkUpdate);
     },
 

@@ -44,7 +44,7 @@ const ItemCraftPage = (): JSX.Element => {
     const [genValue, setGenValue] = useState<number | undefined>();
 
     const summedSelectedBabyDucksValue = useMemo(
-        () => selectedBabyDucks.reduce((acc, duckling) => acc + (duckling?.growth || 0), 0),
+        () => selectedBabyDucks.reduce((acc, duckling) => acc + (duckling?.startPercentage || 0), 0),
         [selectedBabyDucks],
     );
 
@@ -69,8 +69,8 @@ const ItemCraftPage = (): JSX.Element => {
             const babyDucks = await babyDuckService.fetchBabyDucksForAddress(userAddress);
             const mostGrowthBabies = babyDucks.filter((baby) => baby.startPercentage !== undefined);
             const formatedDucklings = mostGrowthBabies.map((ducklings) => {
-                if (ducklings.growth <= 10) {
-                    ducklings.growth = 10 as integer;
+                if (!ducklings?.startPercentage || ducklings.startPercentage <= 10) {
+                    ducklings.startPercentage = 10 as integer;
                 }
                 return ducklings;
             });

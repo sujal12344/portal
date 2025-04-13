@@ -375,7 +375,6 @@ abstract class CommonProductionService {
     ): Promise<IDuckDetailsV2> => {
         const globalData = await this.farmingService.fetchGlobalData();
         const owner = this.farmingService.getDuckOwnerForFarming(duck);
-
         const { estimatedBasePower, global, toClaim, globalInterest, claimed } =
             await this.farmingService.fetchFarmingPower(
                 duck.assetId,
@@ -395,6 +394,7 @@ abstract class CommonProductionService {
                     ? 1000
                     : 0;
 
+            console.log(duck.basePower, specialFPBonus, woredItemsBoost, duck.oldRarity);
             const estimatedFarmingPower = calculateFpWithBasePower(
                 estimatedBasePower as number,
                 duck.oldRarity,

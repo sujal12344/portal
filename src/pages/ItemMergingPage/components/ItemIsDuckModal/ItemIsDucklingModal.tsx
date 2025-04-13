@@ -45,6 +45,7 @@ const ItemIsDucklingModal = ({
         <Modal isOpen={isOpen} toggle={closeModal} className={st.selectDuckModal}>
             <ModalHeader>
                 <h3>{t('item_crafting.select_ducklings')}</h3>
+                <p className={st.smallText}>{t('baby_duck.start_percentage_description')}</p>
             </ModalHeader>
             <ModalBody className={st.modalBody}>
                 {`${t('common.total')} ${summedSelectedBabyDucksValue}`}
