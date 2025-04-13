@@ -9,7 +9,7 @@
 .leftTabContainer {
     display: flex;
     flex-direction: column;
-    width: 460px;
+    max-width: 480px;
     border-right: 1px solid $border-color;
     min-height: 91.6dvh;
     color: #e8e8e8;
@@ -302,6 +302,7 @@
 
     .leftTabContainer {
         width: 100%;
+        max-width: 100%;
     }
 
     .hatchingcardsContainer {
