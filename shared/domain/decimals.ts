@@ -4,6 +4,7 @@ const DECIMALS: Record<keyof Assets, number> = {
     BTC: 1e8,
     EGG: 1e8,
     OLD_EGG: 1e8,
+    STOLEN_EGG: 1e8,
     ETH: 1e8,
     XTN: 1e6,
     USDT: 1e6,

@@ -4,6 +4,7 @@ import { EGG_DECIMALS, WAVES_DECIMALS } from './common';
 export type Assets = {
     EGG: string;
     OLD_EGG: string;
+    STOLEN_EGG: string;
     SPICE: string;
     BTC: string;
     ETH: string;
@@ -24,6 +25,7 @@ export type Assets = {
 export const ASSET: RecordByEnv<Assets> = {
     DEVELOPMENT: {
         OLD_EGG: '53bLXGQhnMxAoiWnza2SJQRp7hNQZVHnyrRziLmwdVjb',
+        STOLEN_EGG: '',
         EGG: 'Ag7HEcF5ewbQ84uczdJ2DBG2LA2riks2DtchM2A222vM',
         SPICE: 'HU8e8oyixyYTD93kjmBfBejhNbRE2qacTzgEyjjTogk7',
         BTC: '8LQW8f7P5d5PZM7GtZEBgaqRPGSzS3DfPuiXrURJ4AJS',
@@ -43,7 +45,8 @@ export const ASSET: RecordByEnv<Assets> = {
     },
     PRODUCTION: {
         OLD_EGG: 'JCGDtrVy64cCJ1wCKfCaiNQMnyYwii71TbE5QeAHfxgF',
-        EGG: 'C1iWsKGqLwjHUndiQ7iXpdmPum9PeCDFfyXBdJJosDRS',
+        STOLEN_EGG: 'C1iWsKGqLwjHUndiQ7iXpdmPum9PeCDFfyXBdJJosDRS',
+        EGG: '59muEkmqg3qLUkrwSD7L7ZYhVuoDuqkeono4FvDFHv84',
         SPICE: '6jsmMsMfpJWqxSGyxrkTvH5zZyaQd2P6VEY9fBz2T8FB',
         BTC: '8LQW8f7P5d5PZM7GtZEBgaqRPGSzS3DfPuiXrURJ4AJS',
         ETH: '474jTeYx2r2Va35794tCScAXWJG9hU2HcgxzMowaZUnu',
@@ -62,6 +65,7 @@ export const ASSET: RecordByEnv<Assets> = {
     },
     TEST: {
         OLD_EGG: '53bLXGQhnMxAoiWnza2SJQRp7hNQZVHnyrRziLmwdVjb',
+        STOLEN_EGG: '',
         EGG: 'Ag7HEcF5ewbQ84uczdJ2DBG2LA2riks2DtchM2A222vM',
         SPICE: 'HU8e8oyixyYTD93kjmBfBejhNbRE2qacTzgEyjjTogk7',
         BTC: '8LQW8f7P5d5PZM7GtZEBgaqRPGSzS3DfPuiXrURJ4AJS',
@@ -87,6 +91,7 @@ export const DECIMAL: Record<keyof Assets, integer> = {
     SPICE: 1e8 as integer,
     BTC: 1e8 as integer,
     ETH: 1e8 as integer,
+    STOLEN_EGG: EGG_DECIMALS,
     OLD_EGG: 1e2 as integer,
     USDT: 1e6 as integer,
     XTN: 1e6 as integer,

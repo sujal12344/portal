@@ -27,6 +27,7 @@ const XTN_ASSET_ID = getAssetID('XTN');
 const EGG_ASSET_ID = getAssetID('EGG');
 const SPICE_ASSET_ID = getAssetID('SPICE');
 const OLD_EGG_ASSET_ID = getAssetID('OLD_EGG');
+const STOLEN_EGG_ASSET_ID = getAssetID('STOLEN_EGG');
 const BTC_ASSET_ID = getAssetID('BTC');
 const ETH_ASSET_ID = getAssetID('ETH');
 const PETE_ASSET_ID = getAssetID('PETE');
@@ -50,6 +51,12 @@ export const TOKEN_INFO: Record<Exclude<keyof Assets, 'USDT'>, TokenInfo> = {
         assetId: OLD_EGG_ASSET_ID,
         decimals: DECIMALS.OLD_EGG,
         title: 'OLD_EGG',
+        cover: '/static/img/token/egg.svg',
+    },
+    STOLEN_EGG: {
+        assetId: STOLEN_EGG_ASSET_ID,
+        decimals: DECIMALS.OLD_EGG,
+        title: 'STOLEN_EGG',
         cover: '/static/img/token/egg.svg',
     },
     XTN: {
@@ -150,6 +157,7 @@ const TOKEN_BALANCE: Record<Exclude<keyof Assets, 'USDT'>, (balance: integer, pr
     WAVES: createTokenBalance('WAVES'),
     EGG: createTokenBalance('EGG'),
     OLD_EGG: createTokenBalance('OLD_EGG'),
+    STOLEN_EGG: createTokenBalance('STOLEN_EGG'),
     XTN: createTokenBalance('XTN'),
     ETH: createTokenBalance('ETH'),
     BTC: createTokenBalance('BTC'),

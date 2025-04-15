@@ -69,14 +69,14 @@ class EggPriceParser:
 			amount_egg += (payment["amount"] / 100)
 		elif payment_assetId is None:
 			amount_waves += (payment["amount"] / 1_0000_0000)
-		elif payment_assetId == "C1iWsKGqLwjHUndiQ7iXpdmPum9PeCDFfyXBdJJosDRS":
+		elif payment_assetId == "59muEkmqg3qLUkrwSD7L7ZYhVuoDuqkeono4FvDFHv84":
 			amount_egg += (payment["amount"] / 1_0000_0000)
 
 		if received_assetId == "JCGDtrVy64cCJ1wCKfCaiNQMnyYwii71TbE5QeAHfxgF":
 			amount_egg += (received["amount"] / 100)
 		elif received_assetId is None:
 			amount_waves += (received["amount"] / 1_0000_0000)
-		elif received_assetId == "C1iWsKGqLwjHUndiQ7iXpdmPum9PeCDFfyXBdJJosDRS":
+		elif received_assetId == "59muEkmqg3qLUkrwSD7L7ZYhVuoDuqkeono4FvDFHv84":
 			amount_egg += (received["amount"] / 1_0000_0000)
 
 		return amount_waves / amount_egg

@@ -285,7 +285,7 @@ class CollectiveFarmsPage extends React.Component<ICollectiveFarmsPageProps, ICo
                                     </a>
 
                                     <a
-                                        href="https://swop.fi/exchange/3PEeJQRJT4v4XvSUBPmxhdWKz439nae7KtQ?from=WAVES&to=C1iWsKGqLwjHUndiQ7iXpdmPum9PeCDFfyXBdJJosDRS"
+                                        href="https://swop.fi/exchange/3PEeJQRJT4v4XvSUBPmxhdWKz439nae7KtQ?from=WAVES&to=59muEkmqg3qLUkrwSD7L7ZYhVuoDuqkeono4FvDFHv84"
                                         type="button"
                                         className="card__button card__button-gray mr-0 link-unstyled text-white btn-swop cfpage-button-event"
                                         target="_blank"

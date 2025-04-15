@@ -64,7 +64,8 @@
     },
     "local-production": {
         "OLD_EGG_ASSET_ID": "JCGDtrVy64cCJ1wCKfCaiNQMnyYwii71TbE5QeAHfxgF",
-        "EGG_ASSET_ID": "C1iWsKGqLwjHUndiQ7iXpdmPum9PeCDFfyXBdJJosDRS",
+        "STOLEN_EGG_ASSET_ID": "C1iWsKGqLwjHUndiQ7iXpdmPum9PeCDFfyXBdJJosDRS",
+        "EGG_ASSET_ID": "59muEkmqg3qLUkrwSD7L7ZYhVuoDuqkeono4FvDFHv84",
         "SPICE_ASSET_ID": "6jsmMsMfpJWqxSGyxrkTvH5zZyaQd2P6VEY9fBz2T8FB",
         "ORACLE_ADDRESS": "3PJgZ6AK1WVCpdCmEZpesHmaKvrQDdXG5og",
         "DUCK_INCUBATOR_DAPP_ADDRESS": "3PEktVux2RhchSN63DsDo4b4mz4QqzKSeDv",
@@ -130,7 +131,8 @@
     },
     "production": {
         "OLD_EGG_ASSET_ID": "JCGDtrVy64cCJ1wCKfCaiNQMnyYwii71TbE5QeAHfxgF",
-        "EGG_ASSET_ID": "C1iWsKGqLwjHUndiQ7iXpdmPum9PeCDFfyXBdJJosDRS",
+        "STOLEN_EGG_ASSET_ID": "C1iWsKGqLwjHUndiQ7iXpdmPum9PeCDFfyXBdJJosDRS",
+        "EGG_ASSET_ID": "59muEkmqg3qLUkrwSD7L7ZYhVuoDuqkeono4FvDFHv84",
         "SPICE_ASSET_ID": "6jsmMsMfpJWqxSGyxrkTvH5zZyaQd2P6VEY9fBz2T8FB",
         "ORACLE_ADDRESS": "3PJgZ6AK1WVCpdCmEZpesHmaKvrQDdXG5og",
         "DUCK_INCUBATOR_DAPP_ADDRESS": "3PEktVux2RhchSN63DsDo4b4mz4QqzKSeDv",
