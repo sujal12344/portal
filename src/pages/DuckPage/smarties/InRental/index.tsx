@@ -8,28 +8,29 @@ import { RentalDuckStatus } from '$shared/types/marketplaces';
 
 import Button from '$/components/common/Button';
 import Title from '$/components/common/Title';
-import { duckDetailsQueryKey } from '$/hooks/duck';
 import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
 import useReactCountdown from '$/hooks/useReactCountdown';
 import useDuckRentHandlers from '$/pages/MarketplaceRental/hooks/useDuckRentHandlers';
-import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
 
 import ContentBlock from '../../components/ContentBlock';
 import StatisticItem from '../../components/StatisticItem';
 import st from './InRental.module.css';
+import { IDuckDetailsLocked } from '$shared/types/ducks';
+import { WithHuntParams, WithRentalParams } from '$shared/types/hunt';
+import { useSetRecoilState } from 'recoil';
+import { duckPageRefetchAtom } from '../../config';
 
 interface IProps {
     className?: string;
+    data: IDuckDetailsLocked & WithRentalParams & WithHuntParams;
 }
 
-const InRental: FC<IProps> = () => {
+const InRental: FC<IProps> = ({ data }) => {
     const { t } = useTranslation();
     const { nftId } = useParams<{ nftId: duckId }>();
-    const { data } = useDuckDetailsV2(nftId || '');
     const { userAddress } = useAuth();
-    const invalidateQueryCache = useInvalidateQueryCache(duckDetailsQueryKey(nftId || ''));
+    const setTs = useSetRecoilState(duckPageRefetchAtom);
     const {
         hunt: { dailyLimit = 0, totalCapacity = 0, laidEggs = 0, maxRadius = 0 } = {},
         rental: {
@@ -50,14 +51,14 @@ const InRental: FC<IProps> = () => {
     const handleOnClaimBack = useEffectiveCallback(async () => {
         setLoading(true);
         await handleClaimBack(nftId || '');
-        invalidateQueryCache();
+        setTs(Date.now());
         setLoading(false);
     });
 
     const handleOnSendBack = useEffectiveCallback(async () => {
         setLoading(true);
         await handleSendBack(nftId || '');
-        invalidateQueryCache();
+        setTs(Date.now());
         setLoading(false);
     });
 

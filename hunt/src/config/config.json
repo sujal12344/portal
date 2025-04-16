@@ -33,7 +33,8 @@
         "HUNT_MULTIPLIERS_DAPP_ADDRESS": "3MyveQa77NLHZ3PwJt7Fd7sSzZbopPb79pU",
         "WEARABLES_DAPP_ADDRESS": "3N1oZwpYE3p4x63jWiKpszmfLU3Lk3KtSWe",
         "LOOT_BOXES_DAPP_ADDRESS": "3N1ZfechNGoBTZyzvCAxGXPKchL4C6438dr",
-        "XMAS_STBLE_DAPP_ADDRESS": "3NCyT9Mj2u1Xmwb2PHUJDm9sTFA7U1t4R9J"
+        "XMAS_STBLE_DAPP_ADDRESS": "3NCyT9Mj2u1Xmwb2PHUJDm9sTFA7U1t4R9J",
+        "RENT_DAPP_ADDRESS": "3NB8oyxYk1GBf2iaUwSmjbmbAYp5Fdypj6B"
     },
     "local-production": {
         "NODE_URL": "https://cluster.node.turtlenetwork.eu",

@@ -28,11 +28,11 @@ const TabMain: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
     const { nftId } = useRouteParams();
     const { t, i18n } = useTranslation();
 
-    const { rental, onFarming, onSale, onFarmingVegg, inWars, farmingParams, inHunt, owner } = data;
+    const { inRental, onFarming, onSale, onFarmingVegg, inWars, farmingParams, inHunt, owner } = data;
     const parameters = useDuckParams(data);
     const setTs = useSetRecoilState(duckPageRefetchAtom);
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress(owner);
-
+    console.log(data);
     // TODO: clean this up properly, for now just define as 0
     // const marketPrice = useMarketPrice();
     const marketPrice = 0;
@@ -44,7 +44,7 @@ const TabMain: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
     return (
         <>
             <Header />
-            {rental && <InRental />}
+            {inRental && <InRental data={data} />}
 
             {onFarming && <OnFarming data={data} toClaim={farmingParams?.toClaim} owner={owner} />}
 
@@ -54,8 +54,8 @@ const TabMain: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
 
             {inWars && <InWars />}
 
-            {!rental && inHunt && <InDuckHunt onlyInHunt={data.locks.length === 1} />}
-            {!rental && !onFarming && !onFarmingVegg && !onSale && !inWars && !inHunt && (
+            {!inRental && inHunt && <InDuckHunt onlyInHunt={data.locks.length === 1} />}
+            {!inRental && !onFarming && !onFarmingVegg && !onSale && !inWars && !inHunt && (
                 <div className={st.buttonsContainer}>
                     <Title as="h2" size="h3" className={st.title}>
                         {t('duckpage.main_tab.actions.title')}

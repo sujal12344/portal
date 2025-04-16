@@ -103,7 +103,7 @@ const ADDRESS: RecordByEnv<Addresses> = {
         DUCK_CAPACITY_DAPP: '3MxVJox4gUBhTYKrzK458PLEwbnhsijAihN',
         SKILL_TREE_DAPP: '3N2iKmAK2hjZiqPD459iBpCfpoLLAiTu2Jz',
         BURN_DAPP: '3Mp8MKhxBFzzBhS6txZgmaD7xvsbZgLuhjB',
-        RENT_DAPP_ADDRESS: '',
+        RENT_DAPP_ADDRESS: '3NB8oyxYk1GBf2iaUwSmjbmbAYp5Fdypj6B',
         AMM_DAPP_LAYER_2_ADDRESS: '3MzT6Lr8UBLvCnz1rU1KeRc5xws5SSGiFpT',
         CF_AMM_DAPP: '',
         PETE_DAPP_ADDRESS: '3N2PjXqef29HexCE7PeGZa9eRjS2jVeaFe4',
@@ -213,7 +213,7 @@ const ADDRESS: RecordByEnv<Addresses> = {
         DUCK_CAPACITY_DAPP: '3MxVJox4gUBhTYKrzK458PLEwbnhsijAihN',
         SKILL_TREE_DAPP: '3N2iKmAK2hjZiqPD459iBpCfpoLLAiTu2Jz',
         BURN_DAPP: '3Mp8MKhxBFzzBhS6txZgmaD7xvsbZgLuhjB',
-        RENT_DAPP_ADDRESS: '', // Erase this
+        RENT_DAPP_ADDRESS: '3NB8oyxYk1GBf2iaUwSmjbmbAYp5Fdypj6B',
         AMM_DAPP_LAYER_2_ADDRESS: '3MzT6Lr8UBLvCnz1rU1KeRc5xws5SSGiFpT',
         CF_AMM_DAPP: '',
         LEASING_ADDRESS: '3Mx9X6Dpj3thXL2So77C4DG9AmBM4WX8Mvw',
