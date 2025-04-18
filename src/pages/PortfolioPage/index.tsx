@@ -9,19 +9,22 @@ import { ROUTES } from '$/constants';
 
 import TabTemplate from './components/TabTemplate';
 import useUserHasAnimals from './hooks/useUserHasAnimals';
+import { useRouteParams } from '$/hooks/react-router';
 
 interface PortfolioProps {
     nftType: PortfolioType;
 }
 
 const Portfolio = ({ nftType }: PortfolioProps): JSX.Element => {
-    const { userAddress, authType } = useAuth();
-    const { data } = useUserHasAnimals(userAddress);
+    const { authType } = useAuth();
+    const { address } = useRouteParams();
+
+    const { data } = useUserHasAnimals(address);
     const redirectFirst =
         Object.entries(data || {}).find(([_, value]) => value)?.[0] || PortfolioClassRoutesNames.DUCKS;
     const isNewFarm = useMatch(ROUTES.NEW_FARM);
 
-    if (!isAddress(userAddress)) {
+    if (!isAddress(address)) {
         return <Navigate to={ROUTES.WELCOME} />;
     }
 
@@ -29,7 +32,7 @@ const Portfolio = ({ nftType }: PortfolioProps): JSX.Element => {
         return (
             <Navigate
                 to={generatePath(ROUTES[`NEW_FARM_${redirectFirst.toUpperCase()}`], {
-                    address: userAddress,
+                    address: address,
                     tab: 'all',
                     page: '1',
                 })}
@@ -39,7 +42,7 @@ const Portfolio = ({ nftType }: PortfolioProps): JSX.Element => {
 
     return (
         <ContentWrapper>
-            <TabTemplate userAddress={userAddress} authType={authType} nftType={nftType} />
+            <TabTemplate userAddress={address} authType={authType} nftType={nftType} />
         </ContentWrapper>
     );
 };
