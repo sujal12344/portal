@@ -54,7 +54,8 @@ const AdminHuntCaughtEggsPage = (): JSX.Element => {
 
     useEffect(() => {
         navigate(urlString(ROUTES.ADMIN_HUNT_CAUGHT_EGGS, { addressId, date: dDate.format(DATE) }));
-    }, [navigate, addressId, dDate]);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [navigate, dDate]);
 
     useEffect(() => {
         if (addressId) {
