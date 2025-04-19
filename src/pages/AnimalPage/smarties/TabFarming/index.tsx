@@ -11,7 +11,7 @@ import ExternalLink from '$/components/common/ExternalLink';
 import Text from '$/components/common/Text';
 import Title from '$/components/common/Title';
 import useDiscountedPrice from '$/hooks/balances/useDiscountedPrice';
-import { StakingItemContext, useStakingItemPrice } from '$/hooks/items/UseStakingItem';
+import { StakingItemContext } from '$/hooks/items/UseStakingItem';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 
 import BulletList from '../../../DuckPage/components/BulletList';
@@ -26,6 +26,7 @@ import guideText from './config';
 import useFarmingHandlers from './hooks';
 import useAuth from '$/hooks/useAuth';
 import pricesAndBalanceService from '$/services/api/prices-and-balance';
+import useMistletoe from '../../hooks/useMistletoe';
 
 type TabFarmingProps = {
     animal: AnimalType;
@@ -34,6 +35,7 @@ type TabFarmingProps = {
 
 const TabFarming: FC<TabFarmingProps> = ({ animal, data }: TabFarmingProps) => {
     const { nftId } = useParams<{ nftId: string }>();
+    const { userAddress } = useAuth();
     const { t } = useTranslation();
     const animalName = animal.toLowerCase();
     const { userHasStakingItems, changeNftId } = useContext(StakingItemContext);
@@ -43,14 +45,19 @@ const TabFarming: FC<TabFarmingProps> = ({ animal, data }: TabFarmingProps) => {
         }
     }, [changeNftId, nftId]);
     const { data: price } = useOracleStaticValue(findFarmingFeeKey(animal));
-    const { data: stakingItemPrice } = useStakingItemPrice(Number(price));
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress(animal);
-    const { discountedPrice, spentCoupons } = useDiscountedPrice(price as integer | undefined);
+    const {
+        discountedPrice = 0,
+        spentCoupons,
+        originalPrice = 0,
+    } = useDiscountedPrice(price as integer | undefined, animal === AnimalType.TURTLES);
+    const { data: isMistleToeStaked } = useMistletoe(userAddress);
+    const buyPrice =
+        isMistleToeStaked && animal !== AnimalType.TURTLES ? discountedPrice - originalPrice * 0.1 : discountedPrice;
     const { handleSend, handleBuyAndSend } = useFarmingHandlers(animal);
-    const stakingItemPriceFormatting = Number(stakingItemPrice) / 1e8;
+    const buyPriceFormatting = Number(buyPrice) / 1e8;
     const priceWithCuppon = Number(spentCoupons) / 1e8;
 
-    const { userAddress } = useAuth();
     const [diffrence, setDiffrence] = useState<undefined | string>();
 
     useEffect(() => {
@@ -60,10 +67,10 @@ const TabFarming: FC<TabFarmingProps> = ({ animal, data }: TabFarmingProps) => {
             if (diff < 0) setDiffrence(toEggs(diff as integer).toFixed(2));
         };
 
-        if (!userHasStakingItems && stakingItemPrice) {
-            calculateDiffrence(stakingItemPrice as integer);
+        if (!userHasStakingItems && buyPrice) {
+            calculateDiffrence(buyPrice as integer);
         }
-    }, [stakingItemPrice, userAddress, userHasStakingItems]);
+    }, [buyPrice, userAddress, userHasStakingItems]);
 
     return (
         <>
@@ -85,10 +92,7 @@ const TabFarming: FC<TabFarmingProps> = ({ animal, data }: TabFarmingProps) => {
                     {t(`${animalName}_page.farming_tab.rules.title`)}
                 </Title>
 
-                <BulletList
-                    items={guideText(animalName, stakingItemPriceFormatting, priceWithCuppon)}
-                    className={st.list}
-                />
+                <BulletList items={guideText(animalName, buyPriceFormatting, priceWithCuppon)} className={st.list} />
 
                 <ExternalLink className={st.link} href={TurtleLinks.FarmingFullGuide}>
                     {t(`${animalName}_page.full_guide_link`)}
@@ -99,7 +103,7 @@ const TabFarming: FC<TabFarmingProps> = ({ animal, data }: TabFarmingProps) => {
                 <LockedIfBusy>
                     <ListStakingItems animalType={animal} />
 
-                    {stakingItemPrice != null && (
+                    {buyPrice != null && (
                         <Button
                             fluid
                             size="big"
@@ -107,12 +111,12 @@ const TabFarming: FC<TabFarmingProps> = ({ animal, data }: TabFarmingProps) => {
                             disabled={diffrence !== undefined}
                             onClick={userHasStakingItems ? handleSend : handleBuyAndSend}
                         >
-                            {userHasStakingItems || stakingItemPrice === 0
+                            {userHasStakingItems || buyPrice === 0
                                 ? t(`${animalName}_page.farming_tab.button_free_text`)
                                 : t(
-                                      `${animalName}_page.farming_tab.${selectFarmingButtonText(discountedPrice, spentCoupons)}`,
+                                      `${animalName}_page.farming_tab.${selectFarmingButtonText(buyPrice, spentCoupons)}`,
                                       {
-                                          eggValue: toEggs(discountedPrice as integer),
+                                          eggValue: toEggs(buyPrice as integer),
                                           vEggsValue: toEggs(spentCoupons as integer),
                                       },
                                   )}

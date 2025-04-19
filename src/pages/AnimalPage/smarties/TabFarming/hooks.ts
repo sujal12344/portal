@@ -20,6 +20,7 @@ import { findFarmingFeeKey } from '../../config';
 import accountBoosterService from '$/services/api/account-boosters';
 import useAuth from '$/hooks/useAuth';
 import { singularize } from '$shared/utils';
+import useDiscountedPrice from '$/hooks/balances/useDiscountedPrice';
 
 const useFarmingHandlers = (animalType: AnimalType): { handleSend: () => void; handleBuyAndSend: () => void } => {
     const navigate = useNavigate();
@@ -28,6 +29,10 @@ const useFarmingHandlers = (animalType: AnimalType): { handleSend: () => void; h
     const { t } = useTranslation();
     const { data, data: { assetId, name } = {} } = useAnimalDetailsV2(nftId || '', animalType);
     const { data: price } = useOracleStaticValue(findFarmingFeeKey(animalType));
+    const { discountedPrice = 0, originalPrice = 0 } = useDiscountedPrice(
+        price as integer | undefined,
+        animalType === AnimalType.TURTLES,
+    );
     const { data: stakingItemPrice } = useStakingItemPrice(Number(price));
     const { stakingItemColorLetter } = useContext(StakingItemContext);
     const { authType, userAddress } = useAuth();
@@ -63,12 +68,16 @@ const useFarmingHandlers = (animalType: AnimalType): { handleSend: () => void; h
             return;
         }
         const isMistleToeStaked = await accountBoosterService.isUserStakedItem(userAddress, 'ART-XMISTL');
+        const buyPrice =
+            isMistleToeStaked && animalType !== AnimalType.TURTLES
+                ? discountedPrice - originalPrice * 0.1
+                : discountedPrice;
         try {
             const { waitForTransaction } = await transactionService.invokeAuthService(
                 authService.buyAnimalPerch,
                 authType,
                 stakingItemColorLetter,
-                animalType === AnimalType.TURTLES && isMistleToeStaked ? price : stakingItemPrice,
+                buyPrice,
                 extraFee,
                 animalType,
             );

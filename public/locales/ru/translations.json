@@ -999,101 +999,101 @@
     },
     "turtle_page": {
         "on_farming": {
-            "removed_from_farming": "You have removed the turtle from farming.",
-            "successfully_claimed_spice": "You have successfully claimed Spice!"
+            "removed_from_farming": "Вы удалили черепаху с фермы.",
+            "successfully_claimed_spice": "Вы успешно получили SPICE!"
         },
         "main_tab": {
             "actions": {
-                "farming": "Farming Spice"
+                "farming": "Фарминг SPICE"
             }
         },
         "farming_tab": {
-            "title": "Send to farming: <span>{{value}} Farming Power</span>",
-            "automatically_purchase": "Beach will be purchased automatically.",
-            "transaction_fee": "Transaction fee {{value}} EGG.",
-            "button_text_discount": "Send to farming for {{eggValue}} VEGG, saved {{vEggsValue}} EGG",
-            "button_text_vegg": "Send to farming for {{eggValue}} VEGG",
-            "button_text_full_price": "Send to farming for {{eggValue}} EGG",
+            "title": "Отправить на ферму: <span>{{value}} Сила Фермерства</span>",
+            "automatically_purchase": "Пляж будет куплен автоматически.",
+            "transaction_fee": "Комиссия за транзакцию {{value}} EGG.",
+            "button_text_discount": "Отправить на ферму за {{eggValue}} VEGG, сэкономлено {{vEggsValue}} EGG",
+            "button_text_vegg": "Отправить на ферму за {{eggValue}} VEGG",
+            "button_text_full_price": "Отправить на ферму за {{eggValue}} EGG",
             "beach": {
-                "with_beach_title": "You have an available beach.",
-                "with_perch_select": "Select beach color: ",
-                "without_beach_title": "You have no beach.",
-                "without_beach_text": "Cost of the beach is 2 EGG. The beach cannot be sold, but can be used on another turtle."
+                "with_beach_title": "У вас есть доступный пляж.",
+                "with_perch_select": "Выберите цвет пляжа: ",
+                "without_beach_title": "У вас нет пляжа.",
+                "without_beach_text": "Стоимость пляжа составляет 2 EGG. Пляж нельзя продать, но его можно использовать с другой черепахой."
             },
             "rules": {
-                "title": "Rules",
+                "title": "Правила",
                 "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs",
-                "text_1": "To generate rewards, <span>you need a beach of the same color as the background of the turtle that costs 2 EGG</span>. The beach cannot be sold, but can be used with another turtle.",
-                "text_2": "<span>Turtle Farm Power is fixed</span>, depending on amount of unique genes.",
-                "text_3": "<span>50%</span> from all spent <span>SPICE</span> is used as staking reward for turtles.",
-                "text_4": "The <span>share of the turtle</span> depends on it's farming power.",
-                "text_5": "You can claim <span>SPICE</span> at any time."
+                "text_1": "Чтобы получать награды, <span>вам нужен пляж того же цвета, что и фон черепахи, стоимостью 2 EGG</span>. Пляж нельзя продать, но его можно использовать с другой черепахой.",
+                "text_2": "<span>Сила фермы черепах фиксирована</span> и зависит от количества уникальных генов.",
+                "text_3": "<span>50%</span> от всех потраченных <span>SPICE</span> используется как награда за стекинг для черепах.",
+                "text_4": "<span>Доля черепахи</span> зависит от её силы фермерства.",
+                "text_5": "Вы можете забрать <span>SPICE</span> в любое время."
             }
         },
         "trade_tab": {
-            "title": "Trade",
+            "title": "Торговля",
             "marketplace": {
-                "tab_label": "Marketplace",
+                "tab_label": "Маркетплейс",
                 "instruction": {
-                    "text_1": "Initial price:  a minimum amount to make a bid",
-                    "text_2": "Buyout price: user who pays this price can get this turtle instantly without your approvement",
-                    "text_3": "{{ feeAmount }}% of a deal will be taken as a fee by the smart contract according to the EGGnomics."
+                    "text_1": "Начальная цена: минимальная сумма для ставки",
+                    "text_2": "Цена выкупа: пользователь, заплативший эту цену, может получить черепаху мгновенно без вашего подтверждения",
+                    "text_3": "{{ feeAmount }}% от сделки будет удержано смарт-контрактом в соответствии с EGGномикой."
                 },
-                "initial_price": "Initial price",
-                "buyout_price": "Buyout price",
-                "optional_comment": "Optional comment",
-                "btn_text": "Start auction"
+                "initial_price": "Начальная цена",
+                "buyout_price": "Цена выкупа",
+                "optional_comment": "Комментарий (необязательно)",
+                "btn_text": "Начать аукцион"
             }
         },
         "rebirth_tab": {
-            "title": "Rebirth",
-            "text": "Burn the Turtle for a chance to get one of the following rewards. The rebirth cannot be reversed.",
+            "title": "Перерождение",
+            "text": "Сожгите черепаху, чтобы получить шанс на одну из следующих наград. Перерождение нельзя отменить.",
             "btn_text": "Сжечь за {{rebirthPrice}} EGG, {{showWavesPrice}} Waves, {{showSpicePrice}} $SPICE",
             "btn_discount_text": "Сжечь за {{rebirthPrice}} EGG, {{showWavesPrice}} Waves, {{showSpicePrice}} $SPICE, сэкономлено {{rebirthSpentCoupuns}} EGG",
-            "btn_free_text": "Burn for {{showWavesPrice}} Waves, {{showSpicePrice}} $SPICE, saved {{rebirthSpentCoupuns}} EGG",
+            "btn_free_text": "Сжечь за {{showWavesPrice}} Waves, {{showSpicePrice}} $SPICE, сэкономлено {{rebirthSpentCoupuns}} EGG",
             "chances": {
-                "phoenix": "Phoenix Jackpot duck",
-                "genesis": "UNIQUE Genesis duck",
-                "gene_artefact": "Free Gene Artefact",
-                "feed_5": "+5 Feed limit Artefact",
-                "feed_10": "+10 Feed limit Artefact",
-                "feed_15": "+15 Feed limit Artefact",
-                "feed_20": "+20 Feed limit Artefact",
-                "feed_25": "+25 Feed limit Artefact",
-                "feed_50": "+50 Feed limit Artefact",
-                "feed_100": "+100 Feed limit Artefact",
-                "feed_500": "+500 Feed limit Artefact",
-                "art_snake": "Snake pet",
-                "art_roboduck": "Roboduck pet",
-                "art_crown": "Crown",
-                "art_katana": "Katana",
-                "art_scepter": "Scepter",
-                "art_builtbody": "Built body",
-                "glasses": "AR Glasses",
-                "duckling": "{{ level }} $SPICE Duckling",
-                "duckling_one": "20% Duckling",
-                "duckling_two": "40% Duckling",
-                "duckling_three": "80% Duckling",
-                "perch": "Perch",
-                "art_fire_armour": "Fire Suit Armour",
-                "art_fire_shield": "Fire Suit Shield",
-                "art_fire_tail": "Fire Suit Tail",
-                "beach_d": "Beach D",
-                "beach_s": "Beach S",
-                "beach_r": "Beach R",
-                "beach_g": "Beach G",
-                "turtle_genesis": "Turtle Genesis",
-                "art_cracker": "Nutcracker",
-                "xmas_turtle_23": "XMAS Turtle 2023",
-                "art_mutarium_d": "Mutarium D",
-                "art_mutarium_g": "Mutarium G"
+                "phoenix": "Феникс Джекпот утка",
+                "genesis": "УНИКАЛЬНАЯ Генезис утка",
+                "gene_artefact": "Артефакт свободного гена",
+                "feed_5": "+5 Лимит корма Артефакт",
+                "feed_10": "+10 Лимит корма Артефакт",
+                "feed_15": "+15 Лимит корма Артефакт",
+                "feed_20": "+20 Лимит корма Артефакт",
+                "feed_25": "+25 Лимит корма Артефакт",
+                "feed_50": "+50 Лимит корма Артефакт",
+                "feed_100": "+100 Лимит корма Артефакт",
+                "feed_500": "+500 Лимит корма Артефакт",
+                "art_snake": "Питомец Змея",
+                "art_roboduck": "Питомец Робоутка",
+                "art_crown": "Корона",
+                "art_katana": "Катана",
+                "art_scepter": "Скипетр",
+                "art_builtbody": "Крепкое тело",
+                "glasses": "AR Очки",
+                "duckling": "{{ level }} $SPICE Утенок",
+                "duckling_one": "20% Утенок",
+                "duckling_two": "40% Утенок",
+                "duckling_three": "80% Утенок",
+                "perch": "Насест",
+                "art_fire_armour": "Огненные доспехи",
+                "art_fire_shield": "Огненный щит",
+                "art_fire_tail": "Огненный хвост",
+                "beach_d": "Пляж D",
+                "beach_s": "Пляж S",
+                "beach_r": "Пляж R",
+                "beach_g": "Пляж G",
+                "turtle_genesis": "Генезис Черепаха",
+                "art_cracker": "Щелкунчик",
+                "xmas_turtle_23": "Рождественская Черепаха 2023",
+                "art_mutarium_d": "Мутариум D",
+                "art_mutarium_g": "Мутариум G"
             }
         },
         "locked": {
-            "text": "Turtle is locked in another smart contract. To continue, unlock it first!",
-            "link": "Back to the main tab"
+            "text": "Черепаха заблокирована в другом смарт-контракте. Чтобы продолжить, сначала разблокируйте её!",
+            "link": "Вернуться на главную вкладку"
         },
-        "full_guide_link": "Full Guide"
+        "full_guide_link": "Полное руководство"
     },
     "mutantpage": {
         "full_guide_link": "Полное руководство",

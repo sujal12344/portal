@@ -1064,7 +1064,7 @@
             "legacy_title": "Send to farming <span>{{value}} EGG/mo</span>",
             "title": "Send to farming and get <span>rewards</span>",
             "button_free_text": "Send to farming",
-            "button_text_discount": "Send to farming for {{eggValue}} VEGG, saved {{vEggsValue}} EGG",
+            "button_text_discount": "Send to farming for {{eggValue}} EGG, saved {{vEggsValue}} EGG",
             "button_text_vegg": "Send to farming for {{eggValue}} VEGG",
             "button_text_full_price": "Send to farming for {{eggValue}} EGG",
             "button_text": "Send to farming for {{value}} EGG, saved {{spentValue}} EGG",
@@ -1343,7 +1343,7 @@
         "farming_tab": {
             "title": "Send to farming <span>{{value}} EGG/mo</span>",
             "button_free_text": "Send to farming",
-            "button_text_discount": "Send to farming for {{eggValue}} VEGG, saved {{vEggsValue}} EGG",
+            "button_text_discount": "Send to farming for {{eggValue}} EGG, saved {{vEggsValue}} EGG",
             "button_text_vegg": "Send to farming for {{eggValue}} VEGG",
             "button_text_full_price": "Send to farming for {{eggValue}} EGG",
             "button_text": "Send to farming for {{value}} EGG, saved {{spentValue}} EGG",
@@ -1505,7 +1505,7 @@
             "automatically_purchase": "Beach will be purchased automatically.",
             "transaction_fee": "Transaction fee {{value}} EGG.",
             "button_free_text": "Send to farming",
-            "button_text_discount": "Send to farming for {{eggValue}} VEGG, saved {{vEggsValue}} EGG",
+            "button_text_discount": "Send to farming for {{eggValue}} EGG, saved {{vEggsValue}} EGG",
             "button_text_vegg": "Send to farming for {{eggValue}} VEGG",
             "button_text_full_price": "Send to farming for {{eggValue}} EGG",
             "beach": {
@@ -1604,7 +1604,7 @@
         "farming_tab": {
             "title": "Send to farming: <span>{{value}} Farming Power</span>",
             "button_free_text": "Send to farming",
-            "button_text_discount": "Send to farming for {{eggValue}} VEGG, saved {{vEggsValue}} EGG",
+            "button_text_discount": "Send to farming for {{eggValue}} EGG, saved {{vEggsValue}} EGG",
             "button_text_vegg": "Send to farming for {{eggValue}} VEGG",
             "button_text_full_price": "Send to farming for {{eggValue}} EGG",
             "insufficient_funds_text": "You need {{value}} EGG.",
@@ -1670,7 +1670,7 @@
         "farming_tab": {
             "title": "Send to farming: <span>{{value}} Farming Power</span>",
             "button_free_text": "Send to farming",
-            "button_text_discount": "Send to farming for {{eggValue}} VEGG, saved {{vEggsValue}} EGG",
+            "button_text_discount": "Send to farming for {{eggValue}} EGG, saved {{vEggsValue}} EGG",
             "button_text_vegg": "Send to farming for {{eggValue}} VEGG",
             "button_text_full_price": "Send to farming for {{eggValue}} EGG",
             "rules": {
@@ -1735,7 +1735,7 @@
         "farming_tab": {
             "title": "Send to farming: <span>{{value}} Farming Power</span>",
             "button_free_text": "Send to farming",
-            "button_text_discount": "Send to farming for {{eggValue}} VEGG, saved {{vEggsValue}} EGG",
+            "button_text_discount": "Send to farming for {{eggValue}} EGG, saved {{vEggsValue}} EGG",
             "button_text_vegg": "Send to farming for {{eggValue}} VEGG",
             "button_text_full_price": "Send to farming for {{eggValue}} EGG",
             "rules": {
