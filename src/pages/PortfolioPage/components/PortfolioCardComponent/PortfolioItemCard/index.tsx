@@ -95,7 +95,7 @@ const PortfolioItemCard = ({
             setOpenModal(true);
             setModalConfigs((prev) => ({
                 ...prev,
-                queryBy: [AnimalType.DUCKS, AnimalType.EAGLES],
+                queryBy: [AnimalType.DUCKS, AnimalType.EAGLES, AnimalType.FELINES],
                 unlocked: true,
                 filterAction: ModalConfigsFilterActions.MIRROR,
                 itemProperties,

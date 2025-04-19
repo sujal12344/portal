@@ -3295,9 +3295,9 @@ class AuthenticationService {
     };
 
     //Currently this only works for eagles.
-    copyNFT = async (authType, animalId: animalId, artefactId: assetId, extraFee) => {
+    copyNFT = async (authType, animalId: animalId, artefactId: assetId, extraFee, nftType: ANIMAL_PREFIXES) => {
         const txOptions = {
-            dApp: EAGLES_BREEDER_DAPP_ADDRESS,
+            dApp: this.dappAnimalBreeder[nftType].dapp,
             call: {
                 function: 'copyNFT',
                 args: [],

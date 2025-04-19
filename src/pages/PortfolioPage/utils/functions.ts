@@ -187,7 +187,7 @@ export const selectModalTexts = (
     }
     if (configAction === ModalConfigsFilterActions.MIRROR) {
         header = t(`artefact.modal.select_animal_to_copy.title`, {
-            animal: t(`animals.${animalType?.toLowerCase()}`),
+            animalType: t(`animals.${animalType?.toLowerCase()}`).toLowerCase(),
         });
     }
 

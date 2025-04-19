@@ -69,6 +69,7 @@ const AnimalCard = ({
                     animal.assetId,
                     artefact.assetId,
                     extraFee,
+                    animal.type as ANIMAL_PREFIXES,
                 );
                 await waitForTransaction();
                 showSuccessMessage(t, 'portfolio.duck_cloned', { duckName: t(`animals.${animalType.toLowerCase()}`) });
@@ -181,7 +182,7 @@ const SelectAnimalModal = (): JSX.Element => {
 
     useEffect(() => {
         if (currentModelType === DUCK_LIST_MODAL_TYPE.SELECT_DUCK_TO_COPY) {
-            setAllowedAnimals([AnimalType.DUCKS, AnimalType.EAGLES]);
+            setAllowedAnimals([AnimalType.DUCKS, AnimalType.EAGLES, AnimalType.FELINES]);
         } else if (currentModelType === DUCK_LIST_MODAL_TYPE.SELECT_DUCK_TO_POTION) {
             setAllowedAnimals([AnimalType.DUCKS]);
         }

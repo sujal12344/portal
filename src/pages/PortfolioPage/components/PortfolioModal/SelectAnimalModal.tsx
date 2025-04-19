@@ -124,7 +124,7 @@ const SelectAnimalModal = ({ queryClient }: { queryClient: QueryClient }) => {
                     break;
                 case ModalConfigsFilterActions.MIRROR:
                     setSelectedAnimal(animalType as AnimalType);
-                    setAllowedAnimals([AnimalType.DUCKS, AnimalType.EAGLES]);
+                    setAllowedAnimals(queryBy as AnimalType[]);
                     break;
                 case ModalConfigsFilterActions.FARMING:
                     setAllowedAnimals([animalType as AnimalType]);
@@ -135,7 +135,7 @@ const SelectAnimalModal = ({ queryClient }: { queryClient: QueryClient }) => {
                     setAllowedAnimals(null);
             }
         }
-    }, [open, filterAction, animalType]);
+    }, [open, filterAction, animalType, queryBy]);
 
     return (
         <Modal isOpen={open} size="xl" toggle={() => setOpen(false)}>

@@ -192,6 +192,7 @@ export const selectTransactionByCode = async ({
                     animalId as ArtefactType,
                     artefact.assetId,
                     extraFee,
+                    nftType as ANIMAL_PREFIXES,
                 );
                 await waitForTransaction();
             }
