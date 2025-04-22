@@ -80,7 +80,7 @@ const TabSend: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
         <>
             <Header title={t('duckpage.send_tab.title')} titleClassName={st.title} />
 
-            <LockedIfBusy className={st.lockedContainer}>
+            <LockedIfBusy data={data} className={st.lockedContainer}>
                 <Text as="p" className={st.warning}>
                     {t('duckpage.send_tab.warning')}
                 </Text>

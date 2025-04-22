@@ -23,6 +23,7 @@ import Button from '$/components/common/Button';
 import { useEffect, useState } from 'react';
 import Spinner from '$/components/common/Spinner';
 import { ANIMAL_PREFIXES } from '$shared/enums';
+import { IDuckDetailsLocked } from '$shared/types/ducks';
 
 const SelectAnimalModal = ({ queryClient }: { queryClient: QueryClient }) => {
     const { userAddress, authType } = useAuth();
@@ -52,10 +53,15 @@ const SelectAnimalModal = ({ queryClient }: { queryClient: QueryClient }) => {
         if (filterAction === ModalConfigsFilterActions.FARMING) {
             const stakeItemLetter: string = itemProperties;
             return unlockedNfts?.filter(
+                (nft) => nft.name.endsWith('-JU') || nft.name[nft.name.length - 1] === stakeItemLetter,
+            );
+        }
+        if (filterAction === ModalConfigsFilterActions.VEGG_FARMING) {
+            const stakeItemLetter: string = itemProperties;
+            return (unlockedNfts as IDuckDetailsLocked[])?.filter(
                 (nft) =>
-                    stakeItemLetter === 'P' ||
-                    nft.name.endsWith('-JU') ||
-                    nft.name[nft.name.length - 1] === stakeItemLetter,
+                    nft.oldRarity >= 70 &&
+                    (nft.name.endsWith('-JU') || nft.name[nft.name.length - 1] === stakeItemLetter),
             );
         }
         if (filterAction === ModalConfigsFilterActions.WEAR) {
@@ -127,6 +133,7 @@ const SelectAnimalModal = ({ queryClient }: { queryClient: QueryClient }) => {
                     setAllowedAnimals(queryBy as AnimalType[]);
                     break;
                 case ModalConfigsFilterActions.FARMING:
+                case ModalConfigsFilterActions.VEGG_FARMING:
                     setAllowedAnimals([animalType as AnimalType]);
                     setSelectedAnimal(animalType as AnimalType);
                     break;

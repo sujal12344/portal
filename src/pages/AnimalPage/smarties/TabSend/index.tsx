@@ -22,9 +22,9 @@ import getUrl from '$/utils/getUrl';
 import showError from '$/utils/showError';
 
 import Header from '../../../DuckPage/components/Header';
-import LockedIfBusy from '../../../DuckPage/components/LockedIfBusy';
 import { useOwnedByCurrentAddress } from '../../hooks';
 import st from './TabSend.module.scss';
+import LockedIfBusy from '../../components/LockedIfBusy';
 
 interface PropsTabSend {
     animal: AnimalType;
@@ -77,7 +77,7 @@ const TabSend: FC<PropsTabSend> = ({ animal }) => {
         <>
             <Header title={t('duckpage.send_tab.title')} titleClassName={st.title} />
 
-            <LockedIfBusy className={st.lockedContainer}>
+            <LockedIfBusy className={st.lockedContainer} animalType={animal}>
                 <Text as="p" className={st.warning}>
                     {t('duckpage.send_tab.warning')}
                 </Text>

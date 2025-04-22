@@ -32,7 +32,6 @@ const TabMain: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
     const parameters = useDuckParams(data);
     const setTs = useSetRecoilState(duckPageRefetchAtom);
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress(owner);
-    console.log(data);
     // TODO: clean this up properly, for now just define as 0
     // const marketPrice = useMarketPrice();
     const marketPrice = 0;

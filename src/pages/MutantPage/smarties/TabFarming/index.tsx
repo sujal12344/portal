@@ -15,7 +15,6 @@ import useMutantDetails from '$/hooks/mutant/useMutantDetailsV2';
 import BulletList from '../../../DuckPage/components/BulletList';
 import ContentBlock from '../../../DuckPage/components/ContentBlock';
 import Header from '../../../DuckPage/components/Header';
-import LockedIfBusy from '../../../DuckPage/components/LockedIfBusy';
 import { TRANSACTION_FEE } from '../../config';
 import ListMutariums from '../MutariumBlock/ListMutariums/listMutariums';
 import st from './TabFarming.module.scss';
@@ -23,6 +22,7 @@ import GUIDE_TEXT from './config';
 import useFarmingHandlers from './hooks';
 import useAuth from '$/hooks/useAuth';
 import pricesAndBalanceService from '$/services/api/prices-and-balance';
+import LockedIfBusy from '../../components/LockedIfBusy';
 
 const TabFarming: FC = () => {
     const { nftId } = useParams<{ nftId: string }>();

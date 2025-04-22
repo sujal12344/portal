@@ -49,14 +49,14 @@ const PortfolioItemCard = ({
         ...MATERIAL_ITEMS,
     ];
 
-    const handleOpenModalForStake = (animalType: AnimalType, stakeItemLetter: string) => {
+    const handleOpenModalForStake = (animalType: AnimalType, stakeItemLetter: string, isVPerch = false) => {
         setOpenModal(true);
         setModalConfigs((prev) => ({
             ...prev,
             queryBy: animalType,
             unlocked: true,
             itemProperties: stakeItemLetter,
-            filterAction: ModalConfigsFilterActions.FARMING,
+            filterAction: isVPerch ? ModalConfigsFilterActions.VEGG_FARMING : ModalConfigsFilterActions.FARMING,
         }));
     };
     const handleOpenModalDefault = (
@@ -241,7 +241,9 @@ const PortfolioItemCard = ({
                                 isVPerch
                                 color={key}
                                 num={value as number}
-                                onClick={() => (onClick ? onClick() : handleOpenModalForStake(AnimalType.DUCKS, key))}
+                                onClick={() =>
+                                    onClick ? onClick() : handleOpenModalForStake(AnimalType.DUCKS, key, true)
+                                }
                             />
                         );
                     }

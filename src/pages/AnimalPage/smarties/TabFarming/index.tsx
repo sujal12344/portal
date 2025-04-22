@@ -17,7 +17,7 @@ import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import BulletList from '../../../DuckPage/components/BulletList';
 import ContentBlock from '../../../DuckPage/components/ContentBlock';
 import Header from '../../../DuckPage/components/Header';
-import LockedIfBusy from '../../../DuckPage/components/LockedIfBusy';
+import LockedIfBusy from '../../components/LockedIfBusy';
 import { findFarmingFeeKey, selectFarmingButtonText, TRANSACTION_FEE } from '../../config';
 import { useOwnedByCurrentAddress } from '../../hooks';
 import ListStakingItems from '../StakingItem/ListStakingItem/listStakingItem';
@@ -52,9 +52,11 @@ const TabFarming: FC<TabFarmingProps> = ({ animal, data }: TabFarmingProps) => {
         originalPrice = 0,
     } = useDiscountedPrice(price as integer | undefined, animal === AnimalType.TURTLES);
     const { data: isMistleToeStaked } = useMistletoe(userAddress);
+
     const buyPrice =
         isMistleToeStaked && animal !== AnimalType.TURTLES ? discountedPrice - originalPrice * 0.1 : discountedPrice;
-    const { handleSend, handleBuyAndSend } = useFarmingHandlers(animal);
+
+  const { handleSend, handleBuyAndSend } = useFarmingHandlers(animal);
     const buyPriceFormatting = Number(buyPrice) / 1e8;
     const priceWithCuppon = Number(spentCoupons) / 1e8;
 
@@ -100,7 +102,7 @@ const TabFarming: FC<TabFarmingProps> = ({ animal, data }: TabFarmingProps) => {
             </ContentBlock>
 
             {isOwnedByCurrentAddress && (
-                <LockedIfBusy>
+                <LockedIfBusy animalType={animal}>
                     <ListStakingItems animalType={animal} />
 
                     {buyPrice != null && (
@@ -116,8 +118,8 @@ const TabFarming: FC<TabFarmingProps> = ({ animal, data }: TabFarmingProps) => {
                                 : t(
                                       `${animalName}_page.farming_tab.${selectFarmingButtonText(buyPrice, spentCoupons)}`,
                                       {
-                                          eggValue: toEggs(buyPrice as integer),
-                                          vEggsValue: toEggs(spentCoupons as integer),
+                                          eggValue: toEggs(buyPrice as integer).toFixed(2),
+                                          vEggsValue: toEggs(spentCoupons as integer).toFixed(2),
                                       },
                                   )}
                             {diffrence !== undefined && (

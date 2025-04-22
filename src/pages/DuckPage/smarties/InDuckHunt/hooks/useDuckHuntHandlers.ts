@@ -23,7 +23,7 @@ const useDuckHuntHandlers = (): { handleUnlock: () => void; handleRequestUnlock:
     const { userAddress, requireSignature, publicKey } = useAuth();
     const [loading, setLoading] = useState(false);
     const setTs = useSetRecoilState(duckPageRefetchAtom);
-    const { data: { assetId, inHunt } = {}, refetch } = useDuckDetailsV2(nftId || '');
+    const { data: { assetId, inHunt } = {} } = useDuckDetailsV2(nftId || '');
     const { data: extraFee } = useOracleStaticValue('extraFee');
 
     const authType = useSelector(authTypeSelector);
@@ -51,7 +51,6 @@ const useDuckHuntHandlers = (): { handleUnlock: () => void; handleRequestUnlock:
 
             await waitForTransaction();
             setTs(Date.now());
-            await refetch();
         } catch (err) {
             showError(err, t);
         }
@@ -71,7 +70,7 @@ const useDuckHuntHandlers = (): { handleUnlock: () => void; handleRequestUnlock:
                 { duckId: assetId, address: userAddress },
                 { publicKey, signature, timestamp },
             );
-            await refetch();
+            setTs(Date.now());
             showSuccessMessage(t, 'duckpage.main_tab.in_duck_hunt.request_to_unstake_success');
         } catch (err) {
             showError(err, t);

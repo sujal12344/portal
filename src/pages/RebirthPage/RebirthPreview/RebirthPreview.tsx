@@ -19,6 +19,7 @@ import eaglesService from '$/services/api/eagles';
 import mutantsService from '$/services/api/mutants';
 import { AllAnimalServices } from '$/types/animal';
 import { ANIMAL_PROPERTIES, ANIMAL_TYPE_BY_PREFIX } from '$shared/constants';
+import { useTranslation } from 'react-i18next';
 
 type RebirthPaths = 'rebirth-duck' | 'rebirth-turtle' | 'rebirth-canine' | 'rebirth-feline' | 'rebirth-eagle';
 
@@ -54,6 +55,7 @@ const itemNames = {
 };
 
 const RebirthPreview: React.FC<IRebirthPreview> = ({ rebirthType, prize, rebirthDetails, giftDouble }) => {
+    const { t } = useTranslation();
     const [name, setName] = useState('');
     const [img, setImg] = useState('');
     const [name1, setName1] = useState('');
@@ -69,6 +71,18 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ rebirthType, prize, rebirth
         [AnimalType.EAGLES]: eaglesService,
     };
     const animalService: Exclude<AllAnimalServices, typeof mutantsService> = serviceMap[animalType];
+
+    const selectSecondIncubatorType = (rebirthType: Exclude<RebirthPaths, 'rebirth-duck'>) => {
+        switch (rebirthType) {
+            case 'rebirth-canine':
+            case 'rebirth-feline':
+                return turtlesService;
+            case 'rebirth-eagle':
+                return felinesService;
+            case 'rebirth-turtle':
+                return ducksService;
+        }
+    };
 
     useEffect(() => {
         let itemName = '';
@@ -141,7 +155,7 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ rebirthType, prize, rebirth
         };
 
         const prizeGenesisTurtle = async (prize: string, result) => {
-            if (prize.toLowerCase() === 'trtl_incubator') {
+            if (prize && prize.toLowerCase() === 'trtl_incubator') {
                 try {
                     const newTurtleId = result;
                     if (newTurtleId !== undefined) {
@@ -208,22 +222,42 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ rebirthType, prize, rebirth
             return null;
         };
 
-        const prizeGenesisAnimal = async (prize: string, result) => {
+        const prizeGenesisAnimal = async (prize: string, result, isSecondPrize = false) => {
             if (prize === 'incubator') {
                 try {
+                    if (isSecondPrize) {
+                        if (rebirthType === 'rebirth-duck') {
+                            const itemName = `Duckling $SPICE 100`;
+                            const itemImg = `ducks/ducklings/duckling-3.svg`;
+                            return { itemName, itemImg };
+                        } else {
+                            const secondAnimalDetails =
+                                await selectSecondIncubatorType(rebirthType).getOneAnimalDetailsV2(result);
+                            const { animalDetails } = selectSecondIncubatorType(
+                                rebirthType,
+                            ).getAnimalParametersFromGenotype(secondAnimalDetails.name);
+                            const itemName = secondAnimalDetails.name;
+                            const itemImg = animalDetails.image;
+                            const itemBg = {
+                                type: ANIMAL_TYPE_BY_PREFIX[itemName.split('-')[0]],
+                                color: itemName[itemName.length - 1],
+                            };
+                            return { itemName, itemImg, itemBg };
+                        }
+                    }
+
                     const oneAnimalDetails = await animalService.getOneAnimalDetailsV2(result);
-                    const { animalDetails } = await animalService.getAnimalParametersFromGenotype(
-                        oneAnimalDetails.name,
-                    );
+                    const { animalDetails } = animalService.getAnimalParametersFromGenotype(oneAnimalDetails.name);
                     const itemName = oneAnimalDetails.name;
                     const itemImg = animalDetails.image;
                     const itemBg = {
                         type: ANIMAL_TYPE_BY_PREFIX[itemName.split('-')[0]],
                         color: itemName[itemName.length - 1],
                     };
+
                     return { itemName, itemImg, itemBg };
                 } catch (err) {
-                    showErrorMessage(err);
+                    showErrorMessage(t, err);
                 }
             }
             return null;
@@ -289,10 +323,10 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ rebirthType, prize, rebirth
             }
         };
 
-        const getPrize = async (prize, resultWin, giftDouble) => {
+        const getPrize = async (prize, resultWin, giftDouble, isSecondPrize?: boolean) => {
             const functionsList = [
                 async (prize) => prizeGenesisFromOtherIncubator(prize, resultWin),
-                async (prize) => prizeGenesisAnimal(prize, resultWin),
+                async (prize) => prizeGenesisAnimal(prize, resultWin, isSecondPrize),
                 async (prize) => prizeGenesisTurtle(prize, resultWin),
                 (prize) => prizeDucklingRebirth(prize, giftDouble),
                 (prize) => prizeARRebirth(prize),
@@ -305,7 +339,6 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ rebirthType, prize, rebirth
             ];
             const results = await Promise.all(functionsList.map(async (foo) => foo(prize)));
             const result = results.find((resultObject) => resultObject);
-
             if (result) {
                 itemName = result.itemName;
                 itemImg = result.itemImg;
@@ -315,10 +348,11 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ rebirthType, prize, rebirth
                 return { itemName, itemImg, itemBg };
             }
         };
+
         const getResult = async () => {
             const primaryResult = await getPrize(prize, rebirthDetails.result, giftDouble);
             const secundaryResult = giftDouble
-                ? await getPrize(rebirthDetails.win1, rebirthDetails.result1, giftDouble)
+                ? await getPrize(rebirthDetails.win1, rebirthDetails.result1, giftDouble, true)
                 : null;
 
             if (primaryResult || secundaryResult) {
@@ -337,14 +371,14 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ rebirthType, prize, rebirth
         getResult();
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [rebirthType, giftDouble, prize, rebirthDetails, rebirthDetails.result, animalService]);
-    const animalProps = bg.type
+    const animalProps = bg?.type
         ? (ANIMAL_PROPERTIES.find(({ animalType: type }) => type === bg.type) as AnimalColorsProps)
         : undefined;
-    const animalProps1 = bg1.type
+    const animalProps1 = bg1?.type
         ? (ANIMAL_PROPERTIES.find(({ animalType: type }) => type === bg1.type) as AnimalColorsProps)
         : undefined;
     const bgColor = animalProps?.colors[bg.color];
-    const bgColor1 = animalProps1?.colors;
+    const bgColor1 = animalProps1?.colors[bg.color];
 
     return (
         <div className={st.contentContainer}>

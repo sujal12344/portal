@@ -24,8 +24,10 @@ import useFarmingHandlers from './hooks';
 import st from './TabFarming.module.scss';
 import pricesAndBalanceService from '$/services/api/prices-and-balance';
 import useAuth from '$/hooks/useAuth';
+import { IDuckDetailsLocked } from '$shared/types/ducks';
 
-const TabFarming: FC<{ owner: string }> = ({ owner }) => {
+const TabFarming: FC<{ data: IDuckDetailsLocked }> = ({ data }) => {
+    const { owner } = data;
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
     const { userHasPerches, changeNftId, perchColorLetter } = useContext(PerchContext);
@@ -80,7 +82,7 @@ const TabFarming: FC<{ owner: string }> = ({ owner }) => {
                 </ExternalLink>
             </ContentBlock>
             {isOwnedByCurrentAddress && (
-                <LockedIfBusy>
+                <LockedIfBusy data={data}>
                     <ListPerches perchesList={usePerches} perchContext={PerchContext} isVeggFarming={false} />
                     {perchPrice != null && perchColorLetter !== '' ? (
                         <Button

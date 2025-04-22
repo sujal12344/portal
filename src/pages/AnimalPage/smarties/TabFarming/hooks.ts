@@ -68,6 +68,7 @@ const useFarmingHandlers = (animalType: AnimalType): { handleSend: () => void; h
             return;
         }
         const isMistleToeStaked = await accountBoosterService.isUserStakedItem(userAddress, 'ART-XMISTL');
+
         const buyPrice =
             isMistleToeStaked && animalType !== AnimalType.TURTLES
                 ? discountedPrice - originalPrice * 0.1

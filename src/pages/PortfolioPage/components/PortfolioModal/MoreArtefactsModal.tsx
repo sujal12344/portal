@@ -18,7 +18,14 @@ const MoreArtefactsModal = () => {
 
     if (!itemProperties?.name || !artefacts) return null;
 
-    const nftsList = artefacts.filter((nft) => nft.name === itemProperties.name);
+    const nftsList = artefacts.filter((nft) => {
+        const c1 = nft.name === itemProperties.name;
+        if (nft.level) {
+            return c1 && nft.level === itemProperties.level;
+        }
+
+        return c1;
+    });
 
     const artefact =
         typeof itemProperties === 'object' &&

@@ -66,28 +66,30 @@ export const selectTransactionByCode = async ({
                 duckName: itemName,
             });
         } else if (transactionCode === ModalConfigsFilterActions.FARMING && animalId) {
-            if (stakeItemColor === 'P') {
-                const { waitForTransaction } = await transactionService.invokeAuthService(
-                    authService.stakeNftVFarming,
-                    authType,
-                    animalId,
-                    stakeItemColor,
-                    extraFee,
-                );
+            const { waitForTransaction } = await transactionService.invokeAuthService(
+                authService.stakeAnimalNFT,
+                authType,
+                animalId,
+                extraFee,
+                ANIMAL_TYPE_BY_PREFIX[nftType as AnimalType],
+                stakeItemColor,
+            );
 
-                await waitForTransaction();
-            } else {
-                const { waitForTransaction } = await transactionService.invokeAuthService(
-                    authService.stakeAnimalNFT,
-                    authType,
-                    animalId,
-                    extraFee,
-                    ANIMAL_TYPE_BY_PREFIX[nftType as AnimalType],
-                    stakeItemColor,
-                );
+            await waitForTransaction();
 
-                await waitForTransaction();
-            }
+            showSuccessMessage(t, 'portfolio.sent_to_farming', {
+                duckName: itemName,
+            });
+        } else if (transactionCode === ModalConfigsFilterActions.VEGG_FARMING && animalId) {
+            const { waitForTransaction } = await transactionService.invokeAuthService(
+                authService.stakeNftVFarming,
+                authType,
+                animalId,
+                stakeItemColor,
+                extraFee,
+            );
+
+            await waitForTransaction();
             showSuccessMessage(t, 'portfolio.sent_to_farming', {
                 duckName: itemName,
             });

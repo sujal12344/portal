@@ -21,10 +21,11 @@ import NoMantle from '../NoMantle';
 import st from './TabWars.module.scss';
 import RULES from './config';
 import useWars from './hooks';
+import { IDuckDetailsLocked } from '$shared/types/ducks';
 
-const TabWars: FC<{ owner: string }> = ({ owner }) => {
+const TabWars: FC<{ data: IDuckDetailsLocked }> = ({ data }) => {
     const { t } = useTranslation();
-
+    const { owner } = data;
     const { data: mantles = [] } = useMantles();
 
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress(owner);
@@ -57,7 +58,7 @@ const TabWars: FC<{ owner: string }> = ({ owner }) => {
             </Header>
 
             {isOwnedByCurrentAddress && (
-                <LockedIfBusy className={st.lockedContainer}>
+                <LockedIfBusy data={data} className={st.lockedContainer}>
                     {userHasMantles && (
                         <>
                             <div className={st.container}>

@@ -20,12 +20,13 @@ import st from './TabTrade.module.scss';
 import { TABS } from './config';
 import ETabs from './types';
 import { duckPageRefetchAtom } from '../../config';
+import { IDuckDetailsLocked } from '$shared/types/ducks';
 
-const TabTrade: FC<{ owner: string }> = ({ owner }) => {
+const TabTrade: FC<{ data: IDuckDetailsLocked }> = ({ data }) => {
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
     const { pathname } = useLocation();
-
+    const { owner } = data;
     const isDuck = pathname.includes('duck');
 
     const { data: feeAmount } = useOracleStaticValue('marketPlaceFee');
@@ -74,7 +75,7 @@ const TabTrade: FC<{ owner: string }> = ({ owner }) => {
                 </BulletListItem>
             </ul>
 
-            <LockedIfBusy>
+            <LockedIfBusy data={data}>
                 {currentTab === ETabs.MARKETPLACE && <Marketplace refetchAtom={duckPageRefetchAtom} />}
             </LockedIfBusy>
         </>

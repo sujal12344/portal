@@ -1,12 +1,8 @@
-import { useParams } from 'react-router-dom';
-import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
+import { IDuckDetailsLocked } from '$shared/types/ducks';
 
-const useCheckDuckLock = (): boolean => {
-    const { nftId } = useParams<{ nftId: string }>();
-
+const useCheckDuckLock = (data: IDuckDetailsLocked): boolean => {
     // Ensure 'data' is always destructurable
-    const { data = {} } = nftId ? useDuckDetailsV2(nftId) : {};
-    const { inWars, onFarming, onSale, inHunt } = data as Partial<Record<string, boolean>>;
+    const { inWars, onFarming, onSale, inHunt } = data;
 
     return Boolean(inWars || onFarming || onSale || inHunt);
 };

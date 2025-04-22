@@ -11,7 +11,6 @@ import { ROUTES } from '$/constants';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import { BulletListItem } from '$/pages/DuckPage/components/BulletList';
 import Header from '$/pages/DuckPage/components/Header';
-import LockedIfBusy from '$/pages/DuckPage/components/LockedIfBusy';
 import Marketplace from '$/pages/DuckPage/smarties/Marketplace';
 import { ETurtleTabs } from '$/types/turtle';
 
@@ -20,6 +19,7 @@ import st from './TabTrade.module.scss';
 import { TABS } from './config';
 import ETabs from './types';
 import { animalPageRefetchAtom } from '../../config';
+import LockedIfBusy from '../../components/LockedIfBusy';
 
 type TabTradeProps = {
     animal: AnimalType;

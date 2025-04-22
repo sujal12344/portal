@@ -69,7 +69,7 @@ const CosmeticItems = ({
                             {...item}
                             key={item.group}
                             isLocked={isLocked}
-                            disabled={hasForbiddenCombination(item.group)}
+                            disabled={hasForbiddenCombination(item.group) || animalDetails.locks.length > 0}
                             className={st[getTextColorForBackground(animalType)]}
                             isOwner={isOwner}
                             isMutant={isMutant}

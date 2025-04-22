@@ -68,7 +68,7 @@ const CosmeticItem: FC<IProps> = ({
                 onKeyPress={handleSelectOnEnterPress}
                 ref={ref}
             >
-                {assetId && name ? (
+                {!disabled && assetId && name ? (
                     <>
                         {isOwner && (
                             <span

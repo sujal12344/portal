@@ -29,6 +29,7 @@ export type PortfolioType = AnimalType | PortfolioTabs;
 
 export enum ModalConfigsFilterActions {
     FARMING = 'farming',
+    VEGG_FARMING = 'veggFarming',
     MANTLE = 'mantle',
     GLASSES = 'glasses',
     WEAR = 'wear',

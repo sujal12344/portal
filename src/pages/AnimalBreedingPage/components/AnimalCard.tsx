@@ -11,6 +11,7 @@ import { hasFarmingPower } from '$/components/Cards/Animal/typeGuards';
 import { ITurtleDetailsV2 } from '$shared/types/turtles';
 import { ANIMAL_PREFIXES } from '$shared/enums';
 import { IDuckDetailsV2 } from '$shared/types/ducks';
+import cn from 'classnames';
 
 type AnimalWithFarmingParams = IDuckDetailsV2 | IAnimalDetailsV2;
 
@@ -73,7 +74,7 @@ const AnimalCard = ({ animal, selectAnimal, text }: AnimalCardProps): JSX.Elemen
         <Card
             isPageWithNoParams
             background={bg}
-            className={st.animalCard}
+            className={cn(st.animalCard, { [st.whiteText]: animalProps.animalType === AnimalType.EAGLES })}
             cover={<img src={data?.animalDetails?.image} alt={animal.name} loading="lazy" />}
             footer={buttonText}
             {...(selectAnimal && {

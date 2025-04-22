@@ -66,7 +66,7 @@ const TabVeggFarming: FC<DuckTabsProps> = ({ data: duckDetails }: DuckTabsProps)
                 </ExternalLink>
             </ContentBlock>
             {isOwnedByCurrentAddress && (
-                <LockedIfBusy>
+                <LockedIfBusy data={duckDetails}>
                     <ListPerches perchesList={useVPerches} perchContext={VPerchContext} isVeggFarming />
                     {vPerchPrice != null && perchColorLetter !== '' ? (
                         <Button

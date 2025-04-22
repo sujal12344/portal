@@ -204,7 +204,7 @@ const processNftsLocks = async (transactions: ParsedTransaction[]) => {
                 }
             }
 
-            const animalInvoked = Object.entries(animalFarmingDappMap).find(([dapp, repository]) =>
+            const animalInvoked = Object.entries(animalFarmingDappMap).find(([dapp]) =>
                 hasInvocationOf(dapp).methods('stakeNFT'),
             );
             if (animalInvoked) {
@@ -263,7 +263,7 @@ const processNftsLocks = async (transactions: ParsedTransaction[]) => {
                 }
             }
 
-            const unstakeAnimalInvoked = Object.entries(animalFarmingDappMap).find(([dapp, repository]) =>
+            const unstakeAnimalInvoked = Object.entries(animalFarmingDappMap).find(([dapp]) =>
                 hasInvocationOf(dapp).methods('unstakeNFT'),
             );
 

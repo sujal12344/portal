@@ -89,7 +89,7 @@ const TabRebirth: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
             <RebirthOutcomes />
             <div className={st.burnBtn}>
                 {isOwnedByCurrentAddress && (
-                    <LockedIfBusy>
+                    <LockedIfBusy data={data}>
                         <Button fluid size="medium" onClick={handleReborn}>
                             {rebirthPrice === 0
                                 ? t('duckpage.rebirth_tab.btn_free_text', { rebirthSpentCoupuns })

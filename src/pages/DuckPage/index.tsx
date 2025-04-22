@@ -128,11 +128,11 @@ const DuckPage: FC<Props> = ({ withoutHeader }) => {
                     <div className={st.content}>
                         {isMainTab && <TabMain data={data} />}
                         {isHuntTab && <TabHunt data={data} />}
-                        {isWarsTab && <TabWars owner={data.owner} />}
+                        {isWarsTab && <TabWars data={data} />}
                         {isSendTab && <TabSend data={data} />}
-                        {isFarmingTab && <TabFarming owner={data.owner} />}
+                        {isFarmingTab && <TabFarming data={data} />}
                         {!!availableVeggFarming && isVeggFarmingTab && <TabVeggFarming data={data} />}
-                        {isTradeTab && <TabTrade owner={data.owner} />}
+                        {isTradeTab && <TabTrade data={data} />}
                         {isRebirthTab && <TabRebirth data={data} />}
                         {isMakeABidTab && <TabMakeABid animal={AnimalType.DUCKS} setTs={setTs} />}
                         {isRentTab && <TabDuckRent owner={data.owner} />}

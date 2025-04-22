@@ -1,5 +1,4 @@
 import { useTranslation } from 'react-i18next';
-import { useQueryClient } from 'react-query';
 import { useSelector } from 'react-redux';
 import { generatePath } from 'react-router';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -22,7 +21,6 @@ import { duckPageRefetchAtom } from '../../config';
 const useHuntHandlers = (): { handleSend: () => void; handleBuyAndSend: () => void } => {
     const navigate = useNavigate();
     const { data: glassesPrice } = useDappStatic(duckHuntService, 'accessItemPrice');
-    const queryClient = useQueryClient();
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
     const setTs = useSetRecoilState(duckPageRefetchAtom);
@@ -66,7 +64,6 @@ const useHuntHandlers = (): { handleSend: () => void; handleBuyAndSend: () => vo
 
             await waitForTransaction();
             setTs(Date.now());
-            await queryClient.invalidateQueries(['duck-details', nftId]);
             navigate(generatePath(ROUTES.DUCK, { nftId: nftId ?? null, tab: EDuckTabs.MAIN }), { replace: true });
 
             showSuccessMessage(t, 'portfolio.you_bought_glasses');

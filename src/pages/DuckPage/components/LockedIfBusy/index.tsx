@@ -12,17 +12,19 @@ import getUrl from '$/utils/getUrl';
 
 import { useCheckDuckLock } from '../../hooks';
 import st from './LockedIfBusy.module.scss';
+import { IDuckDetailsLocked } from '$shared/types/ducks';
 
 interface IProps {
+    data: IDuckDetailsLocked;
     className?: string;
     animalType?: AnimalType;
 }
 
-const LockedIfBusy: FC<IProps> = ({ className, children, animalType }) => {
+const LockedIfBusy: FC<IProps> = ({ data, className, children, animalType }) => {
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
 
-    const isLocked = useCheckDuckLock();
+    const isLocked = useCheckDuckLock(data);
 
     const { pathname } = useLocation();
     const isDuck = pathname.includes('duck');

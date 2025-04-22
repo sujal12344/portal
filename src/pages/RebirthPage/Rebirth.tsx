@@ -126,6 +126,7 @@ const RebirthPage = (): JSX.Element => {
                             giftDouble={giftDouble}
                         />
                     ),
+                    customClass: 'rebirthPreviewSwal',
                     confirmButtonText: 'Close',
                 })?.then((value) => {
                     if (value?.isConfirmed) {

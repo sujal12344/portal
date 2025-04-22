@@ -99,7 +99,7 @@ const TabRebirth: FC<TabRebirthProps> = ({ animal }: { animal: AnimalType }) => 
             <RebirthOutcomes animal={animal} />
             <div className={st.burnBtn}>
                 {isOwnedByCurrentAddress && (
-                    <LockedIfBusy>
+                    <LockedIfBusy animalType={animal}>
                         <Button fluid size="medium" onClick={handleReborn}>
                             {t(
                                 `${animalName}_page.rebirth_tab.${selectRebirthButtonText(animal, { discountedPrice, spentCoupons })}`,

@@ -19,6 +19,8 @@ import StatisticItem from '../../components/StatisticItem';
 import st from './InDuckHunt.module.scss';
 import qrCodeImg from './assets/qr-code.svg';
 import { useDuckHuntHandlers, useUnlockData } from './hooks';
+import { useRecoilValue } from 'recoil';
+import { duckPageRefetchAtom } from '../../config';
 
 interface IProps {
     onlyInHunt: boolean;
@@ -28,7 +30,8 @@ const InDuckHunt: FC<IProps> = ({ onlyInHunt }) => {
     const { t } = useTranslation();
     const { nftId = '' } = useParams<{ nftId: string }>();
     const { isDesktop } = useWindowSize();
-    const { data } = useDuckHuntDetailsV2(nftId!);
+    const ts = useRecoilValue(duckPageRefetchAtom);
+    const { data } = useDuckHuntDetailsV2(nftId!, ts);
     const {
         hunt: {
             dailyLimit = 0,

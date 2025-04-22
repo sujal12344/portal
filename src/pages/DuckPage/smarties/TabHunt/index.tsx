@@ -62,7 +62,7 @@ const TabHunt: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
             </Header>
 
             {isOwnedByCurrentAddress && !isHuntDisabled && (
-                <LockedIfBusy className={st.lockedContainer}>
+                <LockedIfBusy className={st.lockedContainer} data={data}>
                     <div className={st.block}>
                         <DuckPowerBlock />
                         {isOpen && (

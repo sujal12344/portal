@@ -64,7 +64,7 @@ const CosmeticItems = ({ duckDetails }: { duckDetails: IDuckDetailsLocked }): JS
                         {...item}
                         key={item.group}
                         isLocked={isLocked}
-                        disabled={hasForbiddenCombination(item.group)}
+                        disabled={hasForbiddenCombination(item.group) || duckDetails.locks.length > 0}
                     />
                 );
             })}

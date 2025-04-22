@@ -50,7 +50,7 @@ const CosmeticItem: FC<IProps> = ({ group, name, assetId, isLocked, availableIte
                 onKeyPress={handleSelectOnEnterPress}
                 ref={ref}
             >
-                {assetId && name ? (
+                {!disabled && assetId && name ? (
                     <>
                         <span className={cn(st.removeText, { [st.isOpen]: isOpen })}>{t('cosmetic.remove')}</span>
                         {isOpen && (
