@@ -19,7 +19,7 @@ export const Turtles = {
     F: ['Au', 're', 'li', 'an', ' ', 'Torto', 'ise', 'scale'],
     G: ['Gl', 'a', 'ci', 'ra', 'di', 'an', 't', 'us'],
     H: ['P', 'l', 'ut', 'or', 'to', 'i', 's', 'e'],
-    I: ['Lu', 'nar', ' ', 'Tur', 'tu', 'rem'],
+    I: ['Lu', 'na', 'r', ' ', 'Tur', 'tu', 'r', 'em'],
 };
 
 export const genesisTurtles = {
