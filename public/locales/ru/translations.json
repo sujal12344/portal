@@ -1728,6 +1728,8 @@
         "for": "Для",
         "or": "или",
         "no": "НЕТ",
+        "success": "Успех",
+        "unstake": "Снять",
         "available": "доступный",
         "discount": "скидка {{ percent }}%",
         "transaction_fee": "Комиссия",

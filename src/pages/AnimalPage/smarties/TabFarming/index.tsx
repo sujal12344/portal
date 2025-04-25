@@ -56,7 +56,7 @@ const TabFarming: FC<TabFarmingProps> = ({ animal, data }: TabFarmingProps) => {
     const buyPrice =
         isMistleToeStaked && animal !== AnimalType.TURTLES ? discountedPrice - originalPrice * 0.1 : discountedPrice;
 
-  const { handleSend, handleBuyAndSend } = useFarmingHandlers(animal);
+    const { handleSend, handleBuyAndSend } = useFarmingHandlers(animal);
     const buyPriceFormatting = Number(buyPrice) / 1e8;
     const priceWithCuppon = Number(spentCoupons) / 1e8;
 

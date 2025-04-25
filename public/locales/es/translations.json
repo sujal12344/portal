@@ -2163,6 +2163,8 @@
         "for": "Para",
         "or": "o",
         "no": "NO",
+        "success": "Exito",     
+        "unstake": "Despegar",
         "available": "Disponible",
         "discount": "{{ percent }}% de descuento",
         "transaction_fee": "Tarifa de transacción",

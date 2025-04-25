@@ -27,3 +27,42 @@
     @include radius(20);
     background: no-repeat url('./img/pokras-background.svg') 50% / cover;
 }
+
+$color-blue: #0055ff;
+
+.buttonHolder {
+    display: flex;
+    align-items: center;
+    height: auto;
+    min-height: 60px;
+    border-top: 1px solid transparentize(black, 0.8);
+}
+
+.unstakeBtn {
+    width: fit-content;
+    background-color: transparent;
+    border-left: 1px solid transparentize(black, 0.8);
+    margin-left: auto;
+    color: black;
+    &:hover {
+        background-color: $color-blue;
+        color: white !important;
+    }
+}
+
+.btn {
+    color: black;
+    background-color: transparent;
+    &:hover {
+        background-color: $color-blue;
+        color: white !important;
+    }
+}
+
+.white {
+    color: white !important;
+}
+
+.black {
+    color: black !important;
+}

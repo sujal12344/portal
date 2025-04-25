@@ -66,20 +66,42 @@ export const selectTransactionByCode = async ({
                 duckName: itemName,
             });
         } else if (transactionCode === ModalConfigsFilterActions.FARMING && animalId) {
-            const { waitForTransaction } = await transactionService.invokeAuthService(
-                authService.stakeAnimalNFT,
-                authType,
-                animalId,
-                extraFee,
-                ANIMAL_TYPE_BY_PREFIX[nftType as AnimalType],
-                stakeItemColor,
-            );
+            const animalType = ANIMAL_TYPE_BY_PREFIX[nftType as AnimalType];
+            if (stakeItemColor === 'P') {
+                const { waitForTransaction } = await transactionService.invokeAuthService(
+                    authService.stakeNftVFarming,
+                    authType,
+                    animalId,
+                    stakeItemColor,
+                    extraFee,
+                );
 
-            await waitForTransaction();
+                await waitForTransaction();
+            } else if (animalType === AnimalType.MUTANTS) {
+                const { waitForTransaction } = await transactionService.invokeAuthService(
+                    authService.stakeMutantNFT,
+                    authType,
+                    animalId,
+                    extraFee,
+                );
 
-            showSuccessMessage(t, 'portfolio.sent_to_farming', {
-                duckName: itemName,
-            });
+                await waitForTransaction();
+            } else {
+                const { waitForTransaction } = await transactionService.invokeAuthService(
+                    authService.stakeAnimalNFT,
+                    authType,
+                    animalId,
+                    extraFee,
+                    animalType,
+                    stakeItemColor,
+                );
+
+                await waitForTransaction();
+
+                showSuccessMessage(t, 'portfolio.sent_to_farming', {
+                    duckName: itemName,
+                });
+            }
         } else if (transactionCode === ModalConfigsFilterActions.VEGG_FARMING && animalId) {
             const { waitForTransaction } = await transactionService.invokeAuthService(
                 authService.stakeNftVFarming,

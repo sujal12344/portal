@@ -2320,6 +2320,8 @@
         "for": "For",
         "or": "or",
         "no": "NO",
+        "success": "Success",
+        "unstake": "Unstake",
         "available": "Available",
         "discount": "{{ percent }}% off",
         "transaction_fee": "Transaction Fee",

@@ -14,7 +14,7 @@ const PortfolioCardComponent = ({
     withoutLink = false,
     buttonText,
     onClick,
-    onRebirthClaim,
+    refetchData,
 }: {
     params;
     nftType: PortfolioType | AnimalType[] | 'ALL-CLASSES';
@@ -23,11 +23,20 @@ const PortfolioCardComponent = ({
     buttonText?: string;
     onClick?;
     onRebirthClaim?;
+    refetchData?: () => void;
 }): JSX.Element | null => {
     const renderCard = (type: PortfolioType | AnimalType | 'ALL-CLASSES') => {
         switch (type) {
             case AnimalType.DUCKS:
-                return <DuckV2 params={params} withoutLink={withoutLink} buttonText={buttonText} onClick={onClick} />;
+                return (
+                    <DuckV2
+                        params={params}
+                        withoutLink={withoutLink}
+                        buttonText={buttonText}
+                        onClick={onClick}
+                        refetch={refetchData}
+                    />
+                );
             case AnimalType.TURTLES:
             case AnimalType.CANINES:
             case AnimalType.FELINES:
@@ -40,6 +49,7 @@ const PortfolioCardComponent = ({
                         withoutLink={withoutLink}
                         buttonText={buttonText}
                         onClick={onClick}
+                        refetch={refetchData}
                     />
                 );
             case PortfolioTabs.DUCKLING:
@@ -49,7 +59,7 @@ const PortfolioCardComponent = ({
                     <RebirthGates
                         animalType={params.animalType}
                         assetId={params.assetId}
-                        onRebirthClaim={onRebirthClaim}
+                        onRebirthClaim={refetchData as () => void}
                     />
                 );
 

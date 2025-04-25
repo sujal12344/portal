@@ -6,7 +6,6 @@ import { useTranslation } from 'react-i18next';
 
 import { DUCK_COLORS } from '$shared/constants';
 import { isBirthdayEvent } from '$shared/domain/events';
-// import { RentalDuckStatus } from '$shared/types/marketplaces';
 import { getAddress } from '$shared/domain/constants';
 import { AnimalType } from '$shared/types/animals';
 import { IDuckDetailsLocked, IDuckDetailsV2 } from '$shared/types/ducks';
@@ -26,10 +25,12 @@ import { getToClaim } from '$/utils/ducks';
 import getUrl from '$/utils/getUrl';
 
 import { Card, CardTemplate } from '../Card';
-import { getButtonDisabled, getButtonText, getOnClick } from './config';
+import { getButtonDisabled, getButtonText, getOnClick, getOnUnstake } from './config';
 import st from './Duck.module.scss';
 import DuckCoverContent from './DuckCoverContent';
 import useAnimalParamsV2 from '$/hooks/animals/useAnimalParamsV2';
+import useAuth from '$/hooks/useAuth';
+import AnimalStakedFooter from './StakedFooter';
 
 export interface IProps {
     isAuth?: boolean;
@@ -50,6 +51,7 @@ export interface IProps {
     imageClassName?: string;
     footer?: TDuckCardFooter;
     footerEl?: ReactNode;
+    refetch?: () => void;
 }
 
 const DuckV2: FC<IProps> = (props) => {
@@ -93,8 +95,9 @@ const DuckV2: FC<IProps> = (props) => {
         secondSectionClassName,
         to,
         onClick,
+        refetch,
     } = props;
-
+    const { authType, userAddress, requireSignature, publicKey } = useAuth();
     const [cacheTs, setCacheTs] = useState(0);
     const { t } = useTranslation();
 
@@ -108,19 +111,20 @@ const DuckV2: FC<IProps> = (props) => {
         const { data } = useDuckHuntDetailsV2(assetId);
         huntData = data?.hunt;
     }
-    let house: { title: string; value: number } | null = null;
+    let house: { title: string; value: number; type: string } | null = null;
     const megaHouse = getAddress('MEGA_DUCK_HOUSE_DAPP');
     const duckHouse = getAddress('DUCK_HOUSE_DAPP');
     const xmasStable = getAddress('XMAS_STBLE_DAPP');
     const locks = (params as unknown as { locks: Array<{ dApp: string }> }).locks;
+
     if (locks) {
         for (const lock of locks)
             if (lock.dApp === megaHouse) {
-                house = { title: 'MEGA DUCK HOUSE', value: 15 };
+                house = { title: 'MEGA DUCK HOUSE', value: 15, type: 'ART-BIGHOUSE' };
             } else if (lock.dApp === duckHouse) {
-                house = { title: 'DUCK HOUSE', value: 30 };
+                house = { title: 'DUCK HOUSE', value: 30, type: 'ART-HOUSE' };
             } else if (lock.dApp === xmasStable) {
-                house = { title: 'XMAS STABLE', value: 5 };
+                house = { title: 'XMAS STABLE', value: 5, type: 'ART-XMAS_STBLE' };
             }
     }
 
@@ -198,6 +202,18 @@ const DuckV2: FC<IProps> = (props) => {
         }),
     };
 
+    const onUnstake = getOnUnstake({
+        onFarming,
+        house,
+        inWars,
+        assetId,
+        refetch,
+    });
+    const isStaked = onFarming || onFarmingVegg || inWars;
+    const stakedFooter = (
+        <AnimalStakedFooter onClick={clickHandler} buttonText={defaultFooter.text} onUnstake={onUnstake} />
+    );
+
     return (
         <Component
             className={className}
@@ -211,7 +227,7 @@ const DuckV2: FC<IProps> = (props) => {
                     {overlay}
                 </>
             }
-            footerEl={footerEl}
+            footerEl={isStaked ? stakedFooter : footerEl}
             footer={footer || defaultFooter}
             {...{
                 secondSection:

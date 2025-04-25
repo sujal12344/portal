@@ -76,7 +76,7 @@ const TabTemplate = ({ userAddress, nftType, authType }: Props): JSX.Element => 
         navigate(newUrl);
     };
 
-    const onRebirthClaim = () => {
+    const refetchData = () => {
         refetch();
     };
 
@@ -160,6 +160,7 @@ const TabTemplate = ({ userAddress, nftType, authType }: Props): JSX.Element => 
                                     params={array}
                                     nftType={nftTypeToRender}
                                     itemType={key}
+                                    refetchData={refetchData}
                                 />
                             ));
                         }
@@ -170,7 +171,7 @@ const TabTemplate = ({ userAddress, nftType, authType }: Props): JSX.Element => 
                                     params={item}
                                     nftType={nftTypeToRender}
                                     onClick={onClick}
-                                    onRebirthClaim={onRebirthClaim}
+                                    refetchData={refetchData}
                                 />
                             ));
                         }

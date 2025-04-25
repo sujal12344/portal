@@ -24,7 +24,13 @@ import useAnimalParamsV2, { IUseAnimalParams } from '$/hooks/animals/useAnimalPa
 import { hasFarmingPower, hasMutantToClaim, hasToClaimDefault } from './typeGuards';
 import { IMutantDetailsLocked } from '$shared/types/mutants';
 import { IDuckDetailsLocked } from '$shared/types/ducks';
+import AnimalStakedFooter from '../DuckV2/StakedFooter';
 import { getTextColorForBackground } from '../EmptyStakingItem/utils';
+import { authService } from '$/services/authentication';
+import useAuth from '$/hooks/useAuth';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
+import transactionService from '$/services/api/transaction/instance';
+import { showSuccessMessage } from '$/services/utils';
 
 export interface IProps {
     isAuth?: boolean;
@@ -47,6 +53,7 @@ export interface IProps {
     canBreed?: boolean;
     animalType: AnimalType;
     issueNumber?: number;
+    refetch?: () => void;
 }
 
 export function mutantClaimHandler(onFarming: boolean, farmingData) {
@@ -86,11 +93,12 @@ const Animal: FC<IProps> = (props) => {
         to,
         onClick,
         animalType,
+        refetch,
     } = props;
 
     const [cacheTs, setCacheTs] = useState(0);
     const { t } = useTranslation();
-
+    const { authType } = useAuth();
     const { data } = useAnimalParamsV2(params as IUseAnimalParams, animalType, { cacheTs }) || {};
 
     const animalProps = ANIMAL_PROPERTIES.find(({ animalType: type }) => type === animalType) as AnimalColorsProps;
@@ -150,20 +158,44 @@ const Animal: FC<IProps> = (props) => {
     });
     const Component = withoutAuth ? CardTemplate : Card;
     const bg = data?.color ? `#${animalProps.colors[data.color]}` : '';
+    const { data: extraFee } = useOracleStaticValue('extraFee');
 
+    const onUnstake = async () => {
+        if (!refetch) return;
+        const { waitForTransaction } = await transactionService.invokeAuthService(
+            authService.unstakeAnimalNFT,
+            authType,
+            assetId,
+            extraFee,
+            animalType,
+        );
+        await waitForTransaction();
+        refetch();
+        showSuccessMessage(t, 'common.success');
+    };
+
+    const footerText = getButtonText({
+        animalType,
+        onSale,
+        onFarming,
+        claim,
+        buttonText,
+        t,
+    });
     const defaultFooter = {
         buttonSize,
         disabled: getButtonDisabled({ disabled, withoutLink, toClaim, onFarming, onClick }),
-        text: getButtonText({
-            animalType,
-            onSale,
-            onFarming,
-            claim,
-            buttonText,
-            t,
-        }),
+        text: footerText,
         buttonClassName: st[getTextColorForBackground(animalType)],
     };
+    const stakedFooter = (
+        <AnimalStakedFooter
+            buttonText={footerText}
+            onClick={clickHandler}
+            onUnstake={onUnstake}
+            buttonColor={getTextColorForBackground(animalType)}
+        />
+    );
 
     return (
         <Component
@@ -178,7 +210,7 @@ const Animal: FC<IProps> = (props) => {
                     {overlay}
                 </>
             }
-            footerEl={footerEl}
+            footerEl={footerEl || onFarming ? stakedFooter : undefined}
             footer={footer || defaultFooter}
             {...{
                 secondSection,
