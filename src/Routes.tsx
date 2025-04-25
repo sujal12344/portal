@@ -31,6 +31,9 @@ import MutantPlayground from './pages/MutantsPlayground';
 import Rules from './components/old-pages/Wars/Rules';
 import Leaderboard from './components/old-pages/Wars/Leaderboard';
 import PersonalLeaderboard from './components/old-pages/Wars/PersonalLeaderboard';
+import useFeatureFlag from './hooks/features/useFeatureFlag';
+import DuckHuntProfileSkills from './pages/DuckHuntProfileSkills';
+import DuckHuntLeaderboardPage from './pages/DuckHuntLeaderboardPage';
 
 const Guide = lazy(async () => import('./pages/GuidePage'));
 const Onboarding = lazy(async () => import('./pages/OnboardingPage'));
@@ -92,6 +95,8 @@ const PrivacyPolicyPage = lazy(async () => import('./pages/PrivacyPolicyPage'));
 
 const BrowserRoutes = () => {
     const location = useLocation();
+    const isLeaderboardEnabled = useFeatureFlag('LEADERBOARD_ENABLED');
+    const isSkillTreeEnabled = useFeatureFlag('SKILL_TREE_ENABLED');
 
     const [onboardingWasCompleted] = useLocalStorage(ONBOARDING, Boolean);
 
@@ -633,14 +638,6 @@ const BrowserRoutes = () => {
                         </Base>
                     }
                 />
-                <Route
-                    path="/hunt/*"
-                    element={
-                        <Base>
-                            <UnderConstructionPage />
-                        </Base>
-                    }
-                />
                 <Route path={ROUTES.HUNT_NEED_DUCK} element={<MarketDucksPage />} />
                 <Route path={ROUTES.LANDING_HUNT_LAUNCH} element={<DuckHuntLaunchLanding />} />
                 <Route path={ROUTES.HUNT_LANDING} element={<DuckHuntLanding />} />
@@ -660,8 +657,23 @@ const BrowserRoutes = () => {
                 <Route path={ROUTES.HUNT_PROFILE} element={<DuckHuntProfile />} />
                 <Route path={ROUTES.HUNT_NEED_DUCK_MARKETPLACE} element={<MarketDucksPage />} />
                 <Route path={ROUTES.HUNT_NEED_DUCK_MY_DUCKS} element={<MyDucksPage />} />
+                <Route path={ROUTES.HUNT_NEED_DUCK} element={<MarketDucksPage />} />
+                {isSkillTreeEnabled && (
+                    <Route path={ROUTES.HUNT_PROFILE_SKILL_TREE} element={<DuckHuntProfileSkills />} />
+                )}
+                {isLeaderboardEnabled && <Route path={ROUTES.HUNT_LEADERBOARD} element={<DuckHuntLeaderboardPage />} />}
                 <Route path={ROUTES.HUNT_DUCK} element={<DuckPage withoutHeader={true} />} />
                 <Route path={ROUTES.HUNT_MAP} element={<DuckHuntMapPage />} />
+                <Route path={ROUTES.HUNT} element={<DuckHuntLandingRedirect />} />
+
+                <Route
+                    path="/hunt/*"
+                    element={
+                        <Base>
+                            <UnderConstructionPage />
+                        </Base>
+                    }
+                />
                 <Route
                     path={ROUTES.NEW_FARM}
                     element={
