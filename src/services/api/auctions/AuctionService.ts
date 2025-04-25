@@ -2,8 +2,12 @@
 import { EGG_DECIMALS } from '$shared/constants';
 import CommonAuctionService from '$shared/services/auction';
 import Cache from '$shared/structures/Cache';
-import type { ICachedMarketplace, ICachedRentalMarketplaceV2 } from '$shared/types';
-import { ICachedMyRentedDucksResponse, ICachedRentalMarketplaceResponse } from '$shared/types/marketplaces';
+import type { ICachedMarketplace, ICachedRentalMarketplaceV2, IDuckStrategy } from '$shared/types';
+import {
+    ICachedMarketplaceDuckV2,
+    ICachedMyRentedDucksResponse,
+    ICachedRentalMarketplaceResponse,
+} from '$shared/types/marketplaces';
 import { urlString } from '$shared/utils';
 
 import { Filters } from '$/pages/MarketplaceRental/state/filters';
@@ -20,21 +24,25 @@ const getRandomBool = () => Boolean(Math.round(Math.random()));
 const getStrategyMocks = () => ({
     collection: getRandomBool(),
     duckWarsCards: ['average', 'bulletproof', 'oneStep', ...Array(Math.floor(getRandom(0, 10)))],
-    buyback: Math.floor(getRandom(0, 30)),
+    payback: Math.floor(getRandom(0, 30)),
     estReward: getRandom(0, 10),
-    estBuyback: getRandom(0, 30).toFixed(1),
+    estpayback: getRandom(0, 30).toFixed(1),
     ...(getRandomBool() && {
         farming: {
             userHasCurrentColorPerch: getRandomBool(),
             price: Math.floor(getRandom(1, 500).toFixed(8)) * EGG_DECIMALS,
             priceWithPerch: Math.floor(getRandom(1, 500).toFixed(8)) * EGG_DECIMALS,
             farmingPower: Number(Math.random().toFixed(3)),
+            paybackWithPerch: Math.floor(getRandom(1, 500).toFixed(8)) * EGG_DECIMALS,
         },
     }),
     ...(getRandomBool() && {
         duckHunt: {
             eggsPerDay: Number(`${Math.round(Math.random())}${Math.random().toFixed(3).replace('0.', '.')}`),
+            userHasAvailableGlasses: getRandomBool(),
+            priceWithGlasses: Math.floor(getRandom(1, 500).toFixed(8)) * EGG_DECIMALS,
             total: `${Math.floor(getRandom(0, 50))}/${Math.floor(getRandom(0, 200))}`,
+            paybackWithGlasses: Math.floor(getRandom(1, 500).toFixed(8)) * EGG_DECIMALS,
         },
     }),
 });
@@ -133,6 +141,61 @@ class FrontendAuctionService extends CommonAuctionService {
                 canines: data.canines.map((item) => ({ ...item, strategy: getStrategyMocks() })),
                 felines: data.felines.map((item) => ({ ...item, strategy: getStrategyMocks() })),
                 eagles: data.eagles.map((item) => ({ ...item, strategy: getStrategyMocks() })),
+            };
+            this.marketplaceCache.data = dataWithStrategy;
+            return dataWithStrategy;
+        } catch (error) {
+            const err = error as Error;
+            console.error('An error occurred in method fetchCachedMarketplace:', err.message);
+            return {};
+        }
+    };
+
+    fetchCachedMarketplaceV2 = async (
+        getDucksMarketplaceStrategy: (
+            animal: ICachedMarketplaceDuckV2,
+            options: {
+                perchFee: number;
+                wavesPrice: number;
+                eggPrice: number;
+                perches: { [key: string]: number };
+                userHasAvailableGlasses: boolean;
+                glassesPrice: number;
+            },
+        ) => Promise<IDuckStrategy>,
+        options: {
+            perchFee: number;
+            wavesPrice: number;
+            eggPrice: number;
+            perches: { [key: string]: number };
+            userHasAvailableGlasses: boolean;
+            glassesPrice: number;
+        },
+    ): Promise<Partial<ICachedMarketplace>> => {
+        // if (this.marketplaceCache.data) {
+        //     return this.marketplaceCache.data;
+        // }
+
+        try {
+            const { data } = await this.helperService.http.get<ICachedMarketplace>(
+                `${this.helperService.API_URL}/v1/cache/marketplace`,
+            );
+
+            const ducksWithStrategy = await Promise.all(
+                data.ducks.map(async (item) => ({
+                    ...item,
+                    strategy: await getDucksMarketplaceStrategy(item, options),
+                })),
+            );
+
+            const dataWithStrategy = {
+                ...data,
+                ducks: ducksWithStrategy,
+                turtles: data.turtles,
+                mutants: data.mutants,
+                canines: data.canines,
+                felines: data.felines,
+                eagles: data.eagles,
             };
             this.marketplaceCache.data = dataWithStrategy;
             return dataWithStrategy;

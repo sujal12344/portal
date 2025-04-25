@@ -6,10 +6,10 @@ import Title from '$/components/common/Title';
 import st from './CardFarming.module.scss';
 
 interface IProps {
-    farmingPower: number | undefined;
+    estReward: number | undefined;
 }
 
-const CardFarming: FC<IProps> = ({ farmingPower }) => {
+const CardFarming: FC<IProps> = ({ estReward }) => {
     const { t } = useTranslation();
 
     return (
@@ -17,7 +17,7 @@ const CardFarming: FC<IProps> = ({ farmingPower }) => {
             <span className={st.title}>{t('marketplace.card_content.farming.title')}</span>
 
             <Title as="span" size="h3">
-                {t('marketplace.card_content.farming.value', { value: farmingPower })}
+                {t('marketplace.card_content.farming.value', { value: estReward })}
             </Title>
         </p>
     );

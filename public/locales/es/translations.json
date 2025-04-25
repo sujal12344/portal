@@ -2024,7 +2024,7 @@
             "price": "Precio",
             "buyout_price": "Precio de compra",
             "initial_price": "Precio inicial",
-            "est_buyback": "Recompra estimada",
+            "est_payback": "Recompra estimada",
             "est_reward": "Recompensa estimada",
             "speed": "Velocidad",
             "weight": "Peso",
@@ -2113,7 +2113,7 @@
                 "total": "Total",
                 "duck_with_glasses": "Pato + Gafas"
             },
-            "buyback": "Recompra estimada en {{value}} meses"
+            "payback": "Recompra estimada en {{value}} meses"
         },
         "connection_type": {
             "back": "Espalda",

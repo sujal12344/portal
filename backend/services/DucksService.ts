@@ -1,5 +1,5 @@
 import CommonDucksService from '$shared/services/ducks';
-import type { Pagination, Sort } from '$shared/types';
+import type { AssetDetails, Pagination, Sort, WithHuntParams } from '$shared/types';
 
 import { Duck, EnrichedDuck, UserAnimalsFilters, veggEnrichedDuck } from '$shared/types/cache-api';
 import { API_URL, APP_URL, IMAGES_SERVICE_URL } from '../constants';
@@ -90,7 +90,23 @@ class BackendDucksService extends CommonDucksService {
         const { page, size } = filters;
         const { data } = await cacheService.fetchDucksOnSale({ page, size });
         const eggPrdInfo = await this.productionService.addEggProductionAlternate(data);
-        return eggPrdInfo;
+
+        const ducksOnSale = await Promise.all(
+            eggPrdInfo.map(async (duck) => {
+                const huntData = await this.helperService.http.get<AssetDetails & WithHuntParams>(
+                    `${API_URL}/hunt/v2/ducks/${duck.assetId}`,
+                );
+                const huntStats = huntData.data;
+
+                return {
+                    ...duck,
+                    hunt: huntStats.hunt,
+                    huntPower: huntStats.huntPower,
+                };
+            }),
+        );
+
+        return ducksOnSale;
     };
 }
 

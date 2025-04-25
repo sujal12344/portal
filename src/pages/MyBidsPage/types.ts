@@ -37,7 +37,7 @@ export enum EMarketplaceSorting {
     BUYOUT_PRICE = 'buyoutPrice',
     INITIAL_PRICE = 'initialPrice',
     RARITY = 'rarity',
-    EST_BUYBACK = 'estBuyback',
+    EST_payback = 'estpayback',
     EST_REWARD = 'estReward',
     SPEED = 'speed',
     WEIGHT = 'weight',

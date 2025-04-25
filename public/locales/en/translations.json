@@ -2181,7 +2181,7 @@
             "price": "Price",
             "buyout_price": "Buyout price",
             "initial_price": "Initial price",
-            "est_buyback": "Estimated Buyback",
+            "est_payback": "Estimated payback",
             "est_reward": "Estimated Reward",
             "speed": "Speed",
             "weight": "Weight",
@@ -2256,7 +2256,7 @@
         },
         "card_button": {
             "farming": {
-                "title": "Est. buyback",
+                "title": "Est. payback",
                 "value": "{{value}} months",
                 "duck": "Duck",
                 "duck_with_perch": "Duck + Perch",
@@ -2270,7 +2270,7 @@
                 "total": "Total",
                 "duck_with_glasses": "Duck + Glasses"
             },
-            "buyback": "Est. buyback in {{value}} mo"
+            "payback": "Est. payback in {{value}} mo"
         },
         "connection_type": {
             "back": "Back",

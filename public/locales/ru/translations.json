@@ -1493,7 +1493,7 @@
             "price": "Цена",
             "buyout_price": "Цена выкупа",
             "initial_price": "Начальная цена",
-            "est_buyback": "Ожидаемый выкуп",
+            "est_payback": "Ожидаемый выкуп",
             "est_reward": "Ожидаемая награда",
             "speed": "Скорость",
             "weight": "Вес",
@@ -1582,7 +1582,7 @@
                 "total": "Всего",
                 "duck_with_glasses": "Утка + Очки"
             },
-            "buyback": "Ожид. выкуп за {{value}} мес"
+            "payback": "Ожид. выкуп за {{value}} мес"
         },
         "connection_type": {
             "back": "Спина",

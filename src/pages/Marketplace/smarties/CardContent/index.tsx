@@ -17,10 +17,10 @@ interface IProps {
 }
 
 const getComponentsMap = (data: IDuckStrategy) => {
-    const { duckWarsCards, farming: { farmingPower } = {}, duckHunt: { total, eggsPerDay } = {} } = data;
+    const { duckWarsCards, estReward, duckHunt: { total, eggsPerDay } = {} } = data;
 
     return {
-        [EStrategies.FARMING]: <CardFarming farmingPower={farmingPower} />,
+        [EStrategies.FARMING]: <CardFarming estReward={estReward} />,
         [EStrategies.DUCK_WARS]: <CardDuckWars cards={duckWarsCards} />,
         [EStrategies.DUCK_HUNT]: <CardDuckHunt eggsPerDay={eggsPerDay} />,
         [EStrategies.JUST_TO_HAVE]: <CardDuckH total={total} eggsPerDay={eggsPerDay} />,

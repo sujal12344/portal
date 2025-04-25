@@ -13,7 +13,7 @@ import { useMarketplaceOffers } from '$/hooks/marketplace';
 import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
-import { useFilteredOffers, useFilters, useInstantBuy, usePaginationData, useSortedItems } from '../../hooks';
+import { useFilters, useInstantBuy, usePaginationData, useSortedItems } from '../../hooks';
 import useFilteredGenes from '../../hooks/useFilteredGenes';
 import EmptyIssue from '../EmptyIssue';
 import st from './TabOffers.module.scss';
@@ -35,8 +35,7 @@ const TurtleOffers = (): JSX.Element => {
     const { isLoading: isOffersLoading, data: { turtles } = {} } = useMarketplaceOffers();
     const { instantBuy } = useInstantBuy();
 
-    const filteredOffers = useFilteredOffers(turtles);
-    const filterGenes = useFilteredGenes(filteredOffers);
+    const filterGenes = useFilteredGenes(turtles);
     const offers = useSortedItems(filterGenes);
 
     const {
@@ -92,7 +91,6 @@ const TurtleOffers = (): JSX.Element => {
                         dealType,
                         eggPrice,
                         history: location.state?.history || [],
-                        strategy: undefined,
                         wavesPrice,
                         animalType: AnimalType.TURTLES,
                         handleInstantBuy,

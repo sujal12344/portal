@@ -20,9 +20,9 @@ interface CachedMarketplaceAuction {
 
 interface DuckStrategy {
     collection: boolean;
-    buyback: number;
+    payback: number;
     duckWarsCards: string[];
-    estBuyback: number;
+    estpayback: number;
     estReward: number;
     farming?: {
         userHasCurrentColorPerch: boolean;

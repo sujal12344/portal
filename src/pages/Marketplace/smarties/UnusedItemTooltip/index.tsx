@@ -12,7 +12,7 @@ import { EStrategies } from '../../types';
 import st from './UnusedItemTooltip.module.scss';
 
 const UnusedItemTooltip: FC<IDuckStrategy> = (strategy) => {
-    const { farming: { userHasCurrentColorPerch } = {} } = strategy;
+    const { farming: { userHasCurrentColorPerch } = {}, duckHunt: { userHasAvailableGlasses } = {} } = strategy;
 
     const { t } = useTranslation();
 
@@ -31,7 +31,7 @@ const UnusedItemTooltip: FC<IDuckStrategy> = (strategy) => {
         );
     }
 
-    if (currentParam === EStrategies.DUCK_HUNT) {
+    if (currentParam === EStrategies.DUCK_HUNT && userHasAvailableGlasses) {
         return (
             <Tooltip
                 className={st.imgContainer}

@@ -1,11 +1,7 @@
 import { useMemo } from 'react';
 import { useRecoilState } from 'recoil';
 
-import {
-    ICachedMarketplaceAnimalV2,
-    ICachedMarketplaceDuckV2,
-    ICachedMarketplaceTurtleV2,
-} from '$shared/types/marketplaces';
+import { ICachedMarketplaceDuckV2 } from '$shared/types/marketplaces';
 
 import usePrice from '$/hooks/exchangers/usePrice';
 
@@ -16,9 +12,7 @@ import useFilters from './useFilters';
 
 const { FARMING, COLLECTION, DUCK_HUNT } = EStrategies;
 
-type TFilteredOffers = ICachedMarketplaceAnimalV2 | ICachedMarketplaceDuckV2 | ICachedMarketplaceTurtleV2;
-
-const useFilteredOffers = (items: TFilteredOffers[] | undefined): TFilteredOffers[] => {
+const useFilteredOffers = (items: ICachedMarketplaceDuckV2[] | undefined): ICachedMarketplaceDuckV2[] => {
     const [filters] = useRecoilState(filtersAtom);
     const { currentParam: currentStrategy } = useFilters('strategy');
     const { currentParam: dealType } = useFilters('dealType');
@@ -29,10 +23,10 @@ const useFilteredOffers = (items: TFilteredOffers[] | undefined): TFilteredOffer
     const filteredByStrategy = useMemo(
         () =>
             items?.filter(({ strategy }) => {
-                const { collection, farming, estBuyback, duckHunt: { eggsPerDay } = {} } = strategy;
+                const { collection, farming, estpayback, duckHunt: { eggsPerDay } = {} } = strategy;
                 switch (currentStrategy) {
                     case FARMING: {
-                        return isAuction ? farming && estBuyback : farming;
+                        return isAuction ? farming && estpayback : farming;
                     }
 
                     case COLLECTION: {

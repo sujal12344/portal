@@ -2,6 +2,7 @@ import { AnimalConnection } from './animals';
 import type { ArtefactType } from './artefacts';
 import type { BidStatusType } from './auctions';
 import { DuckConnection } from './ducks';
+import { WithHuntParams } from './hunt';
 
 export interface IMarketPrice {
     marketPrice: number;
@@ -31,19 +32,23 @@ export type IMarketPlaceAuctionV2 = Omit<ICachedMarketplaceAuction, 'assetId'>;
 
 export interface IDuckStrategy {
     collection: boolean;
-    buyback: number;
+    payback: number;
     duckWarsCards: string[];
-    estBuyback: number;
+    estpayback: number;
     estReward: number;
     farming?: {
         userHasCurrentColorPerch: boolean;
         farmingPower: number;
         price: number;
         priceWithPerch: number;
+        paybackWithPerch: number;
     };
     duckHunt?: {
         eggsPerDay: number;
+        userHasAvailableGlasses: boolean;
+        priceWithGlasses: number;
         total: string;
+        paybackWithGlasses: number;
     };
 }
 
@@ -84,7 +89,7 @@ export interface ICachedMarketplaceDuck {
     lockedAt: Date;
 }
 
-export interface ICachedMarketplaceDuckV2 {
+export interface ICachedMarketplaceDuckV2 extends WithHuntParams {
     assetId: string;
     name: string;
     canBreed: boolean;
@@ -117,7 +122,31 @@ export interface ICachedMarketplaceDuckV2 {
     };
 }
 
-export type ICachedMarketplaceAnimalV2 = Omit<ICachedMarketplaceDuckV2, 'oldRarity'>;
+export type ICachedMarketplaceAnimalV2 = {
+    assetId: string;
+    name: string;
+    canBreed: boolean;
+    rarity: number;
+    farmingPower: number;
+    eggProduction: string;
+    achievements: string[];
+    auction: ICachedMarketplaceAuction;
+    genotype: string;
+    owner: string;
+    issueNumber: number;
+    offspring: string;
+    generation: string;
+    connections: DuckConnection[];
+    farmingParams?: {
+        withdrawnAmount?: number;
+        estimatedFarmingPower?: number;
+        lastCheckFarmedAmount?: number;
+        globalFarmingPower?: number;
+        stakedBefore?: boolean;
+        toClaim?: number;
+        claimed?: number;
+    };
+};
 
 export interface ICachedMarketplaceTurtle {
     assetId: string;
@@ -142,9 +171,9 @@ export interface ICachedMarketplaceTurtleV2 {
     name: string;
     canBreed: boolean;
     basePower: number;
+    farmingPower: number;
     achievements: string[];
     auction: IMarketPlaceAuctionV2;
-    strategy: IDuckStrategy;
     owner: string;
     lockDuration: number;
     generation: string;

@@ -14,7 +14,7 @@ import { useMarketplaceOffers } from '$/hooks/marketplace';
 import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
-import { useFilteredOffers, useFilters, useInstantBuy, usePaginationData, useSortedItems } from '../../hooks';
+import { useFilters, useInstantBuy, usePaginationData, useSortedItems } from '../../hooks';
 import useFilteredGenes from '../../hooks/useFilteredGenes';
 import { enrichOfferData } from '../../utils';
 import EmptyIssue from '../EmptyIssue';
@@ -39,8 +39,7 @@ const AnimalOffers = (): JSX.Element => {
         [animalType, data, eggPrice, wavesPrice],
     );
     const { instantBuy } = useInstantBuy();
-    const filteredOffers = useFilteredOffers(animalsOnSale);
-    const filterGenes = useFilteredGenes(filteredOffers);
+    const filterGenes = useFilteredGenes(animalsOnSale);
     const offers = useSortedItems(filterGenes);
 
     const {
@@ -95,7 +94,6 @@ const AnimalOffers = (): JSX.Element => {
                         address: userAddress,
                         dealType,
                         eggPrice,
-                        strategy: undefined,
                         wavesPrice,
                         animalType: singularize(animalType).toUpperCase() as AnimalType,
                         handleInstantBuy,

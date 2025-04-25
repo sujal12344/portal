@@ -3,7 +3,7 @@ import { Trans } from 'react-i18next';
 import { generatePath } from 'react-router';
 
 import { WAVES_DECIMALS } from '$shared/constants';
-import type { ICachedMarketplaceDuck, IDuckStrategy } from '$shared/types';
+import type { IDuckStrategy } from '$shared/types';
 import { urlString } from '$shared/utils';
 import { IMarketPlaceAuctionV2 } from '$shared/types/marketplaces';
 import { AnimalType } from '$shared/types/animals';
@@ -44,29 +44,9 @@ interface IGetFooterConfig {
     }) => void;
 }
 
-const getEstBuybackText = (estBuyback) => (
-    <Trans i18nKey="marketplace.card_button.buyback" values={{ value: estBuyback }} />
+const getEstpaybackText = (estpayback) => (
+    <Trans i18nKey="marketplace.card_button.payback" values={{ value: estpayback }} />
 );
-
-const getFarmingBottomText = ({
-    assetPriceInUsd,
-    estBuyback,
-    farming,
-    instantPriceDollarsText,
-}: {
-    assetPriceInUsd: number;
-    estBuyback: number;
-    farming: ICachedMarketplaceDuck['strategy']['farming'] | undefined;
-    instantPriceDollarsText: string;
-}) => {
-    if (estBuyback) {
-        return getEstBuybackText(estBuyback);
-    }
-
-    const { userHasCurrentColorPerch, price: farmingPrice = 0 } = farming || {};
-
-    return userHasCurrentColorPerch ? instantPriceDollarsText : formatCurrency(farmingPrice * assetPriceInUsd);
-};
 
 const getFooterConfig = ({
     isArtefact,
@@ -84,16 +64,16 @@ const getFooterConfig = ({
     const {
         assetId,
         auction: { currency, startPrice, instantPrice, auctionId },
-        strategy: { farming, buyback, duckHunt, estReward, estBuyback = 0 } = {},
+        strategy: { farming, payback, duckHunt, estReward, estpayback = 0 } = {},
     } = item;
 
     const { userHasCurrentColorPerch, price: farmingPrice, priceWithPerch } = farming || {};
+    const { userHasAvailableGlasses } = duckHunt || {};
     const eggSell = currency !== 'WAVES';
     const disabled = owner === address;
     const assetPriceInUsd = eggSell ? eggPrice : wavesPrice;
     const startPriceReal = startPrice / WAVES_DECIMALS;
     const instantPriceReal = instantPrice / WAVES_DECIMALS;
-
     const instantPriceText = getPrice(instantPrice, eggSell, 2, true) || '—';
     const instantPriceDollarsText = formatCurrency(instantPriceReal * assetPriceInUsd);
     const isWhiteText = animalType === AnimalType.EAGLES || animalType === AnimalType.MUTANTS;
@@ -107,7 +87,7 @@ const getFooterConfig = ({
                     className: st.btn,
                     text: (
                         <CardFooterButton leftText topText={<Trans i18nKey="marketplace.card_button.farming.title" />}>
-                            <Trans i18nKey="marketplace.card_button.farming.value" values={{ value: buyback }} />
+                            <Trans i18nKey="marketplace.card_button.farming.value" values={{ value: payback }} />
                         </CardFooterButton>
                     ),
                     secondButton: {
@@ -120,23 +100,27 @@ const getFooterConfig = ({
                                         <p className={st.priceWithPerchContainer}>
                                             <Trans i18nKey="marketplace.card_button.farming.duck" />
                                             <span className={st.priceWithPerch}>
-                                                {getPrice(priceWithPerch, eggSell, 2, true) || '—'}
+                                                {`${priceWithPerch?.toFixed(1)} ${item.auction.currency}` || '—'}
                                             </span>
                                         </p>
                                     ) : (
                                         <Trans i18nKey="marketplace.card_button.farming.duck_with_perch" />
                                     )
                                 }
-                                bottomText={getFarmingBottomText({
-                                    assetPriceInUsd,
-                                    estBuyback,
-                                    farming,
-                                    instantPriceDollarsText,
-                                })}
+                                bottomText={
+                                    <>
+                                        <p>
+                                            {getEstpaybackText(
+                                                userHasCurrentColorPerch ? estpayback : farming?.paybackWithPerch,
+                                            )}{' '}
+                                        </p>
+                                        <span>{instantPriceDollarsText}</span>
+                                    </>
+                                }
                             >
                                 {userHasCurrentColorPerch
                                     ? instantPriceText
-                                    : getPrice(farmingPrice, eggSell, 2, true) || '—'}
+                                    : `${priceWithPerch?.toFixed(1)} ${item.auction.currency}` || '—'}
                             </CardFooterButton>
                         ),
                     },
@@ -156,7 +140,7 @@ const getFooterConfig = ({
                             <CardFooterButton
                                 leftText
                                 topText={<Trans i18nKey="marketplace.price" />}
-                                bottomText={estBuyback ? getEstBuybackText(estBuyback) : instantPriceDollarsText}
+                                bottomText={estpayback ? getEstpaybackText(estpayback) : instantPriceDollarsText}
                             >
                                 {instantPriceText}
                             </CardFooterButton>
@@ -189,8 +173,23 @@ const getFooterConfig = ({
                         text: (
                             <CardFooterButton
                                 leftText
-                                topText={<Trans i18nKey="marketplace.card_button.duck_hunt.duck_with_glasses" />}
-                                bottomText={estBuyback ? getEstBuybackText(estBuyback) : instantPriceDollarsText}
+                                topText={
+                                    userHasAvailableGlasses ? (
+                                        <Trans i18nKey="marketplace.card_button.farming.duck" />
+                                    ) : (
+                                        <Trans i18nKey="marketplace.card_button.duck_hunt.duck_with_glasses" />
+                                    )
+                                }
+                                bottomText={
+                                    <>
+                                        <p>
+                                            {getEstpaybackText(
+                                                userHasAvailableGlasses ? estpayback : duckHunt?.paybackWithGlasses,
+                                            )}{' '}
+                                        </p>
+                                        <span>{instantPriceDollarsText}</span>
+                                    </>
+                                }
                             >
                                 {instantPriceText}
                             </CardFooterButton>

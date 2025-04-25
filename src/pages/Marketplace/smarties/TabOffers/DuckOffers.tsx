@@ -10,7 +10,6 @@ import CollapsablePagination from '$/components/common/CollapsablePagination';
 import Spinner from '$/components/common/Spinner';
 import { ROUTES } from '$/constants';
 import usePrice from '$/hooks/exchangers/usePrice';
-import { useMarketplaceOffers } from '$/hooks/marketplace';
 import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
@@ -22,6 +21,7 @@ import UnusedItemTooltip from '../UnusedItemTooltip';
 import st from './TabOffers.module.scss';
 import getFooterConfig from './config';
 import { useTranslation } from 'react-i18next';
+import useMarketplaceOffersV2 from '$/hooks/marketplace/useMarketplaceOffersV2';
 
 const DuckOffers = (): JSX.Element => {
     const { userAddress } = useAuth();
@@ -37,7 +37,7 @@ const DuckOffers = (): JSX.Element => {
 
     const { price: eggPrice, error: eggError } = usePrice('EGG/USDT');
     const { price: wavesPrice, error: wavesError } = usePrice('WAVES/USDT');
-    const { isLoading: isOffersLoading, data: { ducks } = {} } = useMarketplaceOffers();
+    const { isLoading: isOffersLoading, data: { ducks } = {} } = useMarketplaceOffersV2();
 
     const { instantBuy } = useInstantBuy();
 
@@ -101,8 +101,8 @@ const DuckOffers = (): JSX.Element => {
         });
 
         const footerProps = footer.text as { props: { bottomText: string } };
-        // console.log(footerProps)
         const usdPrice = parseFloat(footerProps.props?.bottomText?.replace('$', ''));
+
         if (usdPrice) {
             return {
                 item,
@@ -124,7 +124,7 @@ const DuckOffers = (): JSX.Element => {
             )}
             <CardsContainer className={st.cardsContainer}>
                 {offersOnPageWithUsdPrice.map(({ item, footer }) => {
-                    const { assetId, strategy: itemStrategy } = item;
+                    const { assetId, strategy: itemStrategy } = item as ICachedMarketplaceDuckV2;
 
                     return (
                         <MarketplaceDuck

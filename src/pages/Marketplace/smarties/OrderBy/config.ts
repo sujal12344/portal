@@ -21,9 +21,9 @@ const rarity = {
     title: 'marketplace.order_by.rarity',
 };
 
-const estBuyback = {
-    name: EMarketplaceSorting.EST_BUYBACK,
-    title: 'marketplace.order_by.est_buyback',
+const estpayback = {
+    name: EMarketplaceSorting.EST_payback,
+    title: 'marketplace.order_by.est_payback',
 };
 
 const estReward = {
@@ -58,7 +58,7 @@ const getSortingItems = ({
 
     if (dealType === EDealTypes.INSTANT) {
         if (strategy === EStrategies.FARMING) {
-            return [rarity, price, estBuyback];
+            return [rarity, price, estpayback];
         }
 
         if (strategy === EStrategies.DUCK_WARS) {
