@@ -81,15 +81,16 @@ export const getItems = ({ nfts, nftType, tab, turtleData, availableToClaimTurtl
                   return totalFeed;
               }, 0)
             : 0;
+
     const stats: TotalStatsProps = nfts.reduce(
         (acc, nft) => {
+            if (nft.farmingParams?.globalFarmingPower != null) {
+                acc.globalFarmingPower = nft.farmingParams.globalFarmingPower;
+            }
+
             if (nft.onFarming && nft.type !== AnimalType.MUTANTS) {
                 if (nft.farmingPower) {
                     acc.totalFarmingPower += nft.farmingPower;
-                }
-
-                if (nft.farmingParams?.globalFarmingPower) {
-                    acc.globalFarmingPower = nft.farmingParams.globalFarmingPower;
                 }
 
                 if (nft.farmingParams?.toClaim) {
@@ -100,6 +101,7 @@ export const getItems = ({ nfts, nftType, tab, turtleData, availableToClaimTurtl
                     acc.assetProduction += fixFloat(nft.eggProduction / 1e8, { maxDecimals: 2 });
                 }
             }
+
             return acc;
         },
         {
@@ -109,6 +111,7 @@ export const getItems = ({ nfts, nftType, tab, turtleData, availableToClaimTurtl
             assetProduction: 0,
         },
     );
+
     const eggProductionTotal = 40 * 30.25;
     const percentageUserFarm =
         fixFloat((stats.totalFarmingPower * 100) / stats.globalFarmingPower, { maxDecimals: 2 }) || 0;
@@ -149,7 +152,7 @@ export const getItems = ({ nfts, nftType, tab, turtleData, availableToClaimTurtl
             isVisible: nftType === AnimalType.TURTLES,
             value: separateThousands(Number(turtleData.totalFarmingPower)),
             tooltipText: 'portfolio.tooltips.spice_farming_power',
-            tooltipValues: { share: percentageTurtleUserFarm, globalTurtleFarmPower: turtleData.totalFarmingPower },
+            tooltipValues: { share: percentageTurtleUserFarm, globalTurtleFarmPower: turtleData.globalFarmingPower },
             icon: turtleSpiceIcon,
             title: 'portfolio.farming_power',
         },
@@ -196,7 +199,7 @@ export const getItems = ({ nfts, nftType, tab, turtleData, availableToClaimTurtl
             isVisible: nftType === AnimalType.FELINES,
             value: separateThousands(stats.totalFarmingPower),
             tooltipText: 'portfolio.tooltips.pete_farming_power',
-            tooltipValues: { share: percentageUserFarm, globalTurtleFarmPower: stats.globalFarmingPower },
+            tooltipValues: { share: percentageUserFarm, globalFelineFarmPower: stats.globalFarmingPower },
             icon: peteService.getPeteImage(),
             title: 'portfolio.farming_power',
         },
@@ -217,8 +220,8 @@ export const getItems = ({ nfts, nftType, tab, turtleData, availableToClaimTurtl
         {
             isVisible: nftType === AnimalType.EAGLES,
             value: separateThousands(stats.totalFarmingPower),
-            tooltipText: 'portfolio.tooltips.pete_farming_power',
-            tooltipValues: { share: percentageUserFarm, globalTurtleFarmPower: stats.globalFarmingPower },
+            tooltipText: 'portfolio.tooltips.puzzle_farming_power',
+            tooltipValues: { share: percentageUserFarm, globalEagleFarmPower: stats.globalFarmingPower },
             icon: puzzleIcon,
             title: 'portfolio.farming_power',
         },
@@ -313,7 +316,7 @@ export const getItems = ({ nfts, nftType, tab, turtleData, availableToClaimTurtl
             tooltipText: 'portfolio.tooltips.mutants_farming_power',
             tooltipValues: {
                 share: allMutantsDataFarming.userShareMutantsFarmingPower,
-                globalTurtleFarmPower: allMutantsDataFarming.globalMutantsFarmingPower,
+                globalMutantFarmPower: allMutantsDataFarming.globalMutantsFarmingPower,
             },
             icon: mutantIcon,
             title: 'portfolio.farming_power',

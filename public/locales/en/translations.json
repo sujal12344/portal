@@ -405,7 +405,7 @@
             "spice_farming_power": "The total farming power from all your turtles on a beach combined. The global turtle farm power is {{globalTurtleFarmPower}}. And your share is {{share}}% .",
             "waves_farming_power": "The total farming power from all your canines on a docking combined. The global canine farm power is {{globalCanineFarmPower}}. And your share is {{share}}% .",
             "pete_farming_power": "The total farming power from all your felines on a battleground combined. The global feline farm power is {{globalFelineFarmPower}}. And your share is {{share}}% .",
-            "puzzle_farming_power": "The total farming power from all your eagles on a garage combined. The global eagle farm power is {{globalFelineFarmPower}}. And your share is {{share}}% .",
+            "puzzle_farming_power": "The total farming power from all your eagles on a garage combined. The global eagle farm power is {{globalEagleFarmPower}}. And your share is {{share}}% .",
             "mutants_farming_power": "The total farming power from all your mutants on a mutarium combined. The global mutant farm power is {{globalMutantFarmPower}}. And your share is {{share}}% .",
             "farming_power": "The number of EGG that can be farmed by your ducks on perches (per month). Total possible EGG to farm per month: {{perMonthProduction}}. And your share is {{share}}% ",
             "farming_power_vegg": "The total farming power from all your ducks on a vperch combined. The global duck farm power is {{globalDuckFarmPowerVegg}}. And your share is {{share}}% .",
