@@ -11,6 +11,10 @@ import IntroductionText from './components/IntroductionText';
 import { getTextColorForBackground } from '$/components/Cards/EmptyStakingItem/utils';
 import { singularize } from '$shared/utils';
 import { AnimalType } from '$shared/types/animals';
+import useAnimalHatchBreedingData from '$/hooks/animals/useAnimalHatchBreedingData';
+import { useEffect, useState } from 'react';
+import { useRecoilState } from 'recoil';
+import { hatchPageRefetchAtom } from './smarties/atoms';
 
 interface HatchPageProps {
     Texts: () => JSX.Element;
@@ -25,43 +29,37 @@ interface HatchPageProps {
         img: string;
         background: string;
     }>;
-    hatchingAnimals;
-    HatchingElement;
-    lastBlock: object | null;
-    updatePageData: () => void;
     babies?;
     BabyCard?;
 }
 
-const HatchPage = ({
-    Texts,
-    links,
-    Buttons,
-    cardsData,
-    hatchingAnimals,
-    HatchingElement,
-    lastBlock,
-    updatePageData,
-    babies,
-    BabyCard,
-}: HatchPageProps): JSX.Element => {
+const HatchPage = ({ Texts, links, Buttons, cardsData, babies, BabyCard }: HatchPageProps): JSX.Element => {
     const { t } = useTranslation();
     const location = useLocation();
     const pathname = location.pathname;
     const animalName = pathname.split('-')[1];
     const animalType = singularize(animalName).toUpperCase() as AnimalType;
+    const [claimedNftsId, setClaimedNftsId] = useRecoilState(hatchPageRefetchAtom);
+    const [claimedPreviousIds, setClaimedPreviousIds] = useState('');
+    const { data: hatchingAnimals = [], isFetched } = useAnimalHatchBreedingData(animalType, 'hatching', {
+        claimedNftsId,
+        claimedPreviousIds,
+    });
+
+    useEffect(() => {
+        if (isFetched) {
+            setClaimedPreviousIds(claimedNftsId);
+        }
+
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [isFetched]);
+
     return (
         <div className={st.layout}>
             <div className={`${st.content} hatch-page-content-event`}>
                 <IntroductionText Texts={Texts} links={links} Buttons={Buttons} />
                 <AnimalToHatch pathname={pathname} />
-                <HatchGenesisRow
-                    HatchingElement={HatchingElement}
-                    hatchingAnimals={hatchingAnimals}
-                    lastBlock={lastBlock}
-                    updatePageData={updatePageData}
-                    t={t}
-                />
+                <HatchGenesisRow hatchingAnimals={hatchingAnimals} setClaimedNftsId={setClaimedNftsId} t={t} />
             </div>
 
             <div className={st.cards}>

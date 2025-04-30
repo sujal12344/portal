@@ -15,6 +15,7 @@ const useFetchAnimalsToBreeding = (
     animalType: AnimalType,
     address: string,
     shelf: number | undefined,
+    claimedNftsId?: string,
 ): UseQueryResult<Array<IDuckDetailsV2 | ITurtleDetailsV2 | IAnimalDetailsV2> | null> => {
     const isMutantCanineEnabled = useFeatureFlag('MUTANT_CANINE_ENABLED');
     const isMutantFelineEnabled = useFeatureFlag('MUTANT_FELINE_ENABLED');
@@ -67,7 +68,7 @@ const useFetchAnimalsToBreeding = (
             break;
     }
 
-    return useQuery(['animal-to-breeding-query-key', animalType, shelf], async () => animals, {
+    return useQuery(['animal-to-breeding-query-key', animalType, shelf, claimedNftsId], async () => animals, {
         staleTime: Infinity,
     });
 };

@@ -107,6 +107,14 @@ interface DappAnimalMap {
 // TODO: ADD EAGLE HERE
 class AuthenticationService {
     dappAnimalMap: DappAnimalMap = {
+        [ANIMAL_PREFIXES.DUCK]: {
+            dapp: DUCK_INCUBATOR_DAPP_ADDRESS,
+            asset: EGG_ASSET_ID,
+        },
+        [ANIMAL_PREFIXES.TURTLE]: {
+            dapp: TURTLES_INCUBATOR_DAPP_ADDRESS,
+            asset: SPICE_ASSET_ID,
+        },
         [ANIMAL_PREFIXES.CANI]: {
             dapp: CANINES_INCUBATOR_DAPP_ADDRESS,
             asset: WAVES_ASSET_ID,
@@ -2781,11 +2789,21 @@ class AuthenticationService {
 
     finishBreedAnimalsHatching = async (authType, breedingTxId, extraFee, animal: ANIMAL_PREFIXES, isBreed = false) => {
         const dappAnimalMap = isBreed ? this.dappAnimalBreeder[animal] : this.dappAnimalMap[animal];
+        const functionName = (() => {
+            switch (animal) {
+                case ANIMAL_PREFIXES.DUCK:
+                    return isBreed ? 'finishHatching' : 'finishDuckHatching';
+                case ANIMAL_PREFIXES.TURTLE:
+                    return isBreed ? 'finishHatching' : 'finishTRTLHatching';
+                default:
+                    return 'finishHatching';
+            }
+        })();
 
         const txOptions = {
             dApp: dappAnimalMap.dapp,
             call: {
-                function: 'finishHatching',
+                function: functionName,
                 args: [
                     {
                         type: 'string',

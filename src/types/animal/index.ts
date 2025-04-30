@@ -7,6 +7,16 @@ import felinesService from '$/services/api/felines';
 import mutantsService from '$/services/api/mutants';
 import turtlesService from '$/services/api/turtles';
 import eaglesService from '$/services/api/eagles';
+import incubatorService from '$/services/api/incubator';
+import turtlesBreedingService from '$/services/api/turtles-breeding';
+import canineBreedingService from '$/services/api/canines-breeding';
+import felineBreedingService from '$/services/api/feline-breeding';
+import eagleBreedingService from '$/services/api/eagles-breeding';
+import mutantsBreedingService from '$/services/api/mutants-breeding';
+import turtlesIncubatorService from '$/services/api/turtles-incubator';
+import caninesIncubatorService from '$/services/api/canines-incubator';
+import felinesIncubatorService from '$/services/api/felines-incubator';
+import eaglesIncubatorService from '$/services/api/eagles-incubator';
 
 export enum EAnimalTabs {
     MAIN = 'main',
@@ -49,3 +59,18 @@ export type AllAnimalServices =
     | typeof felinesService
     | typeof mutantsService
     | typeof eaglesService;
+
+export type AllAnimalIncubatorServices =
+    | typeof incubatorService
+    | typeof turtlesIncubatorService
+    | typeof caninesIncubatorService
+    | typeof felinesIncubatorService
+    | typeof eaglesIncubatorService;
+
+export type AllAnimalBreedingServices =
+    | typeof ducksService
+    | typeof turtlesBreedingService
+    | typeof canineBreedingService
+    | typeof felineBreedingService
+    | typeof eagleBreedingService
+    | typeof mutantsBreedingService;

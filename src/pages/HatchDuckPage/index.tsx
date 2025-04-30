@@ -11,12 +11,9 @@ import babyDuckService from '$/services/api/baby-duck';
 import HatchPage from '../HatchPage';
 import st from '../HatchPage/HatchPage.module.scss';
 import BuyDuckling from './BuyDuckling';
-import HatchingDuck from './components/HatchingDuck';
 import { cardsData } from './config';
-import { usePageData } from './hooks';
 
 const HatchDuckPage: FC = () => {
-    const { hatchingDucks = [], lastBlock = {}, updatePageData } = usePageData();
     const { userAddress } = useAuth();
     const [babyDucks, setBabyDucks] = useState([] as Duckling[]);
     const { t } = useTranslation();
@@ -39,13 +36,13 @@ const HatchDuckPage: FC = () => {
     const introductionTexts = () => (
         <>
             <p className={st.text}>{t('hatch_duck.p2_white')}</p>
-            <p className={st.text}>
+            <div className={st.text}>
                 <ol className={st.list}>
                     <li className={st.item}>{t('hatch_duckling.steps.1')}</li>
                     <li className={st.item}>{t('hatch_duckling.steps.2')}</li>
                     <li className={st.item}>{t('hatch_duckling.steps.3')}</li>
                 </ol>
-            </p>
+            </div>
         </>
     );
 
@@ -73,10 +70,6 @@ const HatchDuckPage: FC = () => {
             links={links}
             Buttons={BuyDuckling}
             cardsData={cardsData}
-            hatchingAnimals={hatchingDucks}
-            HatchingElement={HatchingDuck}
-            lastBlock={lastBlock}
-            updatePageData={updatePageData}
             babies={babyDucks}
             BabyCard={DucklingCard}
         />

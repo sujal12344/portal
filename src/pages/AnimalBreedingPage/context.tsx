@@ -14,8 +14,8 @@ interface BreedingContext {
     setSelectedShelf: Dispatch<SetStateAction<any>>;
     bornDuckling: Duckling | null;
     setBornDuckling: Dispatch<SetStateAction<Duckling | null>>;
-    refetchBreedingCards: boolean;
-    setRefetchBreedingCards: Dispatch<SetStateAction<boolean>>;
+    claimedNftsId: string;
+    setClaimedNftsId: Dispatch<SetStateAction<string>>;
 }
 
 export const breedingContext = createContext({} as BreedingContext);
@@ -25,7 +25,7 @@ export const BreedingProvider: FC<{ children: React.ReactNode }> = ({ children }
     const [selectedSecondAnimal, setSelectedSecondAnimal] = useState<any>();
     const [selectedShelf, setSelectedShelf] = useState<any>();
     const [openAnimalModal, setOpenAnimalModal] = useState(false);
-    const [refetchBreedingCards, setRefetchBreedingCards] = useState(false);
+    const [claimedNftsId, setClaimedNftsId] = useState<string>('undefined');
     const [bornDuckling, setBornDuckling] = useState<Duckling | null>(null);
 
     const value = useMemo(
@@ -40,10 +40,10 @@ export const BreedingProvider: FC<{ children: React.ReactNode }> = ({ children }
             setBornDuckling,
             selectedShelf,
             setSelectedShelf,
-            refetchBreedingCards,
-            setRefetchBreedingCards,
+            claimedNftsId,
+            setClaimedNftsId,
         }),
-        [openAnimalModal, selectedFirstAnimal, selectedSecondAnimal, selectedShelf, bornDuckling, refetchBreedingCards],
+        [openAnimalModal, selectedFirstAnimal, selectedSecondAnimal, selectedShelf, bornDuckling, claimedNftsId],
     );
     return <breedingContext.Provider value={value}> {children} </breedingContext.Provider>;
 };

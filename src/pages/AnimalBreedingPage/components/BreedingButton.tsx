@@ -53,8 +53,7 @@ const BreedingButton = ({ path }: { path: string }): JSX.Element => {
         setBornDuckling,
         setSelectedFirstAnimal,
         setSelectedSecondAnimal,
-        setRefetchBreedingCards,
-        refetchBreedingCards,
+        setClaimedNftsId,
     } = useContext(breedingContext);
 
     const duckSpiceNeeded = getDucklingSpiceNeededByGeneration(selectedFirstAnimal.name, selectedSecondAnimal.name);
@@ -130,7 +129,7 @@ const BreedingButton = ({ path }: { path: string }): JSX.Element => {
                 transactionDetails?.assetUpdates.find(({ after }) => after?.name === 'BABY-11111111-HZ')?.after ?? {};
             const duckling = assetId ? await babyDuckService.fetchBabyDuckDetails(assetId) : null;
             setBornDuckling(duckling);
-            setRefetchBreedingCards(!refetchBreedingCards);
+            setClaimedNftsId(`${selectedFirstAnimal.assetId}, ${selectedSecondAnimal.assetId}`);
             setSelectedFirstAnimal(null);
             setSelectedSecondAnimal(null);
             fetchAnimalsCanBreed();

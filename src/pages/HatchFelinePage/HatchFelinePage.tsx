@@ -8,14 +8,13 @@ import babyFeline from '$/assets/svg/baby-feline.svg';
 
 import HatchPage from '../HatchPage';
 import st from '../HatchPage/HatchPage.module.scss';
-import HatchingFeline from './HatchingFeline';
 import { cardsData } from './config';
 import usePageData from './hooks/usePageData';
 import useArtefactUserV2 from '$/hooks/items/useArtefactUserV2';
 
 const HatchFelinePage = (): JSX.Element => {
     const { t } = useTranslation();
-    const { hatchingFelines = [], lastBlock = {}, updatePageData, buyFeline } = usePageData();
+    const { buyFeline } = usePageData();
     const felineHatchPrice = useFelineHatchPrice();
     const felineHatchCouponImage = artefactService.getItemImage('ART-FELCPN');
     const { userAddress } = useAuth();
@@ -64,18 +63,7 @@ const HatchFelinePage = (): JSX.Element => {
 
     const links = [];
 
-    return (
-        <HatchPage
-            Texts={introductionTexts}
-            links={links}
-            Buttons={buyFelinesButton}
-            cardsData={cardsData}
-            hatchingAnimals={hatchingFelines}
-            HatchingElement={HatchingFeline}
-            lastBlock={lastBlock}
-            updatePageData={updatePageData}
-        />
-    );
+    return <HatchPage Texts={introductionTexts} links={links} Buttons={buyFelinesButton} cardsData={cardsData} />;
 };
 
 export default HatchFelinePage;

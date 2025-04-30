@@ -3,22 +3,14 @@ import Button from '$/components/common/Button';
 import useEagleHatchPrice from '$/hooks/prices/useEagleHatchPrice';
 import HatchPage from '../HatchPage';
 import st from '../HatchPage/HatchPage.module.scss';
-import HatchingAnimal from './HatchingEagle';
 import { cardsData } from './config';
 import babyEagle from '$/assets/svg/eagle-hatching.svg';
 import usePageData from './hooks/usePageData';
-import useFeatureFlag from '$/hooks/features/useFeatureFlag';
-import { Navigate } from 'react-router-dom';
-import { ROUTES } from '$/constants';
 
 const HatchEaglePage = (): JSX.Element => {
     const { t } = useTranslation();
-    const { hatchingEagles = [], lastBlock = {}, updatePageData, buyEagle } = usePageData();
+    const { buyEagle } = usePageData();
     const eagleHatchPrice = useEagleHatchPrice();
-    const isEagleEnabled = useFeatureFlag('EAGLE_ENABLED');
-    if (!isEagleEnabled) {
-        return <Navigate to={ROUTES.HATCH_DUCK} />;
-    }
 
     const buyEagleButton = (): JSX.Element => (
         <div className={st.buttonsContainer}>
@@ -45,18 +37,7 @@ const HatchEaglePage = (): JSX.Element => {
 
     const links = [];
 
-    return (
-        <HatchPage
-            Texts={introductionTexts}
-            links={links}
-            Buttons={buyEagleButton}
-            cardsData={cardsData}
-            hatchingAnimals={hatchingEagles}
-            HatchingElement={HatchingAnimal}
-            lastBlock={lastBlock}
-            updatePageData={updatePageData}
-        />
-    );
+    return <HatchPage Texts={introductionTexts} links={links} Buttons={buyEagleButton} cardsData={cardsData} />;
 };
 
 export default HatchEaglePage;

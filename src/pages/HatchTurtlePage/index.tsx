@@ -9,13 +9,12 @@ import useTurtleHatchPrice from '$/hooks/prices/useTurtleHatchPrice';
 
 import HatchPage from '../HatchPage';
 import st from './HatchTurtlePage.module.scss';
-import HatchingTurtle from './HatchingTurtle';
 import { cardsData } from './config';
 import { usePageData } from './hooks';
 
 const HatchTurtlePage: FC = () => {
     const { t } = useTranslation();
-    const { hatchingTurtles = [], lastBlock = {}, updatePageData, buyTurtle } = usePageData();
+    const { buyTurtle } = usePageData();
     const turtleHatchPrice = useTurtleHatchPrice();
 
     const buyTurtleButton = (): JSX.Element => (
@@ -46,18 +45,7 @@ const HatchTurtlePage: FC = () => {
         },
     ];
 
-    return (
-        <HatchPage
-            Texts={introductionTexts}
-            links={links}
-            Buttons={buyTurtleButton}
-            cardsData={cardsData}
-            hatchingAnimals={hatchingTurtles}
-            HatchingElement={HatchingTurtle}
-            lastBlock={lastBlock}
-            updatePageData={updatePageData}
-        />
-    );
+    return <HatchPage Texts={introductionTexts} links={links} Buttons={buyTurtleButton} cardsData={cardsData} />;
 };
 
 export default HatchTurtlePage;

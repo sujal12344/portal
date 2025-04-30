@@ -48,7 +48,7 @@ abstract class CommonMutantsBreedingService extends AbstractDataFetcher {
         return breedings.filter((breeding) => breeding.value === 'BREEDING_STARTED').map(getDataKeyPart(1));
     };
 
-    fetchBreedingMutantsParams = async (address: addressId): Promise<BreedingMutantParams[]> => {
+    fetchBreedingAnimalsParams = async (address: addressId): Promise<BreedingMutantParams[]> => {
         if (!isAddress(address)) {
             return [];
         }

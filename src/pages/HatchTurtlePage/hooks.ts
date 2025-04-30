@@ -1,62 +1,25 @@
 import { useTranslation } from 'react-i18next';
 
-import type { HatchingTurtlesParams, ILastBlockHeader } from '$shared/types';
-
-import { userEGGBalanceQueryKey, userWavesBalanceQueryKey } from '$/hooks/balances';
-import useLastBlock, { lastBlockQueryKey } from '$/hooks/blockchain/useLastBlock';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import useTurtleHatchPrice from '$/hooks/prices/useTurtleHatchPrice';
-import useBreedingTurtles, { breedingTurtlesQueryKey } from '$/hooks/turtle/useBreedingTurtles';
-import useHatchingTurtles, { hatchingTurtlesQueryKey } from '$/hooks/turtle/useHatchingTurtles';
 import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
 import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
 import { showErrorMessage, showSuccessMessage } from '$/services/utils';
+import { useSetRecoilState } from 'recoil';
+import { hatchPageRefetchAtom } from '../HatchPage/smarties/atoms';
 
 interface PageData {
-    hatchingTurtles: HatchingTurtlesParams[] | undefined;
-    breedingTurtles: HatchingTurtlesParams[] | undefined;
-    lastBlock: ILastBlockHeader | undefined | null;
-    loading: boolean;
-    updatePageData: () => void;
     buyTurtle: () => void;
-    refetchHatching: () => void;
-    refetchBreeding: () => void;
 }
 
 export const usePageData = (): PageData => {
-    const { userAddress: address } = useAuth();
-    const {
-        data: hatchingTurtles = [],
-        isLoading: isHatchingTurtlesLoading,
-        refetch: refetchHatching,
-    } = useHatchingTurtles(address);
-    const {
-        data: breedingTurtles = [],
-        isLoading: isBreedingTurtlesLoading,
-        refetch: refetchBreeding,
-    } = useBreedingTurtles(address);
-    const { data: lastBlock, isLoading: isLastBlockLoading } = useLastBlock({
-        enabled: hatchingTurtles.length + breedingTurtles.length > 0,
-    });
-    const invalidateQueryCache = useInvalidateQueryCache(
-        lastBlockQueryKey(),
-        hatchingTurtlesQueryKey(address),
-        breedingTurtlesQueryKey(address),
-        userWavesBalanceQueryKey(address),
-        userEGGBalanceQueryKey(address),
-    );
     const { t } = useTranslation();
-
-    const updatePageData = useEffectiveCallback(async () => {
-        await invalidateQueryCache();
-    });
-
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const { authType } = useAuth();
     const turtleHatchPrice = useTurtleHatchPrice();
+    const setClaimedNftsId = useSetRecoilState(hatchPageRefetchAtom);
 
     const buyTurtle = useEffectiveCallback(async () => {
         if (turtleHatchPrice == null) {
@@ -70,22 +33,12 @@ export const usePageData = (): PageData => {
                 turtleHatchPrice * 1500000 + 1500000,
                 extraFee,
             );
-            await waitForTransaction();
-            updatePageData();
+            const { tx } = await waitForTransaction();
+            setClaimedNftsId(tx);
             showSuccessMessage(t, 'turtles.hatch_success');
-            refetchHatching();
         } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
         }
     });
-    return {
-        hatchingTurtles,
-        breedingTurtles,
-        lastBlock,
-        loading: isHatchingTurtlesLoading || isLastBlockLoading || isBreedingTurtlesLoading,
-        updatePageData,
-        buyTurtle,
-        refetchHatching,
-        refetchBreeding,
-    };
+    return { buyTurtle };
 };

@@ -25,12 +25,13 @@ const SelectAnimalModal = ({ path }: { path: string }): JSX.Element => {
         selectedSecondAnimal,
         setSelectedFirstAnimal,
         setSelectedSecondAnimal,
+        claimedNftsId,
     } = useContext(breedingContext);
     const {
         data: animalsToBreeding,
         isLoading: loading,
         refetch: fetchAnimalsCanBreed,
-    } = useFetchAnimalsToBreeding(animalName, userAddress, selectedShelf);
+    } = useFetchAnimalsToBreeding(animalName, userAddress, selectedShelf, claimedNftsId);
 
     const selectableAnimal = animalsToBreeding?.filter(({ assetId, type }) => {
         if (animalName === AnimalType.MUTANTS) {

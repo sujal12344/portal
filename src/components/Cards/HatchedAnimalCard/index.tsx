@@ -1,5 +1,5 @@
 import cn from 'classnames';
-import { FC, useContext } from 'react';
+import { Dispatch, FC, SetStateAction, useContext } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { generatePath, useLocation } from 'react-router';
 
@@ -36,7 +36,7 @@ interface IProps {
     onClick: () => void;
     animalType: string;
     animal: HatchingAnimalsParams;
-    updatePageData: () => void;
+    setClaimedNftsId: Dispatch<SetStateAction<string>>;
 }
 
 const HatchedAnimalCard: FC<IProps> = ({
@@ -46,7 +46,7 @@ const HatchedAnimalCard: FC<IProps> = ({
     imgClassName,
     animalType,
     animal,
-    updatePageData,
+    setClaimedNftsId,
 }) => {
     const { userAddress } = useAuth();
     const { setAnimal } = useContext(claimContext);
@@ -106,7 +106,7 @@ const HatchedAnimalCard: FC<IProps> = ({
             });
         }
 
-        updatePageData();
+        setClaimedNftsId(animal.txId);
     });
 
     const claimWithFixGene = () => {

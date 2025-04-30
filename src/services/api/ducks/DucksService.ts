@@ -273,6 +273,10 @@ class FrontendDucksService extends CommonDucksService {
     getOneAnimalDetailsV2 = async (nftId: string, details?: boolean): Promise<IDuckDetailsLocked> => {
         return this.getOneDuckDetailsV2(nftId, details);
     };
+
+    getOneAnimal = async (addressId: string, hatchTxId: string) => {
+        return this.getOneDuck(addressId, hatchTxId);
+    };
 }
 
 export default FrontendDucksService;

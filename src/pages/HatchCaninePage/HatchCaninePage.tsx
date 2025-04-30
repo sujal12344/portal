@@ -9,14 +9,13 @@ import babyCanine from '$/assets/svg/baby-canine.svg';
 
 import HatchPage from '../HatchPage';
 import st from '../HatchPage/HatchPage.module.scss';
-import HatchingAnimal from './HatchingCanine';
 import { cardsData } from './config';
 import usePageData from './hooks/usePageData';
 import useArtefactUserV2 from '$/hooks/items/useArtefactUserV2';
 
 const HatchCaninePage = (): JSX.Element => {
     const { t } = useTranslation();
-    const { hatchingCanines = [], lastBlock = {}, updatePageData, buyCanine } = usePageData();
+    const { buyCanine } = usePageData();
     const canineHatchPrice = useCanineHatchPrice();
     const canineHatchCouponImage = artefactService.getItemImage('ART-CANCPN');
     const { userAddress } = useAuth();
@@ -66,18 +65,7 @@ const HatchCaninePage = (): JSX.Element => {
 
     const links = [];
 
-    return (
-        <HatchPage
-            Texts={introductionTexts}
-            links={links}
-            Buttons={buyCanineButton}
-            cardsData={cardsData}
-            hatchingAnimals={hatchingCanines}
-            HatchingElement={HatchingAnimal}
-            lastBlock={lastBlock}
-            updatePageData={updatePageData}
-        />
-    );
+    return <HatchPage Texts={introductionTexts} links={links} Buttons={buyCanineButton} cardsData={cardsData} />;
 };
 
 export default HatchCaninePage;

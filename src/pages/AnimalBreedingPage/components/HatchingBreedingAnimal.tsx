@@ -1,4 +1,4 @@
-import { FC, useEffect, useRef, useState } from 'react';
+import { Dispatch, FC, SetStateAction, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 
@@ -11,7 +11,7 @@ import {
     TURTLE_COLORS,
 } from '$shared/constants';
 import { ANIMAL_PREFIXES } from '$shared/enums';
-import type { AssetDetails, ILastBlockHeader, NftName, WithRarityParams } from '$shared/types';
+import type { AssetDetails, NftName, WithRarityParams } from '$shared/types';
 import { AnimalType, HatchingAnimalsParams } from '$shared/types/animals';
 import { singularize } from '$shared/utils';
 
@@ -35,6 +35,7 @@ import mutantsService from '$/services/api/mutants';
 
 import st from '../AnimalBreedingPage.module.scss';
 import eaglesService from '$/services/api/eagles';
+import useLastBlock from '$/hooks/blockchain/useLastBlock';
 
 interface State {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -45,18 +46,18 @@ interface State {
 
 interface Props {
     animal: HatchingAnimalsParams;
-    updatePageData: () => void;
-    lastBlock: ILastBlockHeader;
     animalType: string;
-    refetch: () => void;
+    setClaimedNftsId: Dispatch<SetStateAction<string>>;
 }
 
-const HatchingBreedingAnimal: FC<Props> = ({ animal, updatePageData, lastBlock, animalType, refetch }) => {
+const HatchingBreedingAnimal: FC<Props> = ({ animal, animalType, setClaimedNftsId }) => {
     const { t } = useTranslation();
     const animalName = singularize(animalType).toUpperCase();
     const authType = useSelector(authTypeSelector);
-    const intervalPointer = useRef<number>();
     const { data: extraFee } = useOracleStaticValue('extraFee');
+    const { data: lastBlock, refetch } = useLastBlock({
+        enabled: !!animal,
+    });
     const [state, setState] = useState<State>({
         turtleClaimedSwalOptions: null,
         progressElement: null,
@@ -119,11 +120,10 @@ const HatchingBreedingAnimal: FC<Props> = ({ animal, updatePageData, lastBlock, 
             );
             openSwalWrapper(SwalType.ClaimLoader);
             const { fetchDetails } = await waitForTransaction();
-
+            setClaimedNftsId(txId);
             animalData = await animalService.getOneBreedingAnimal(address, txId);
             animalImage = animalService.getAnimalImageByAssetId(animalData.assetId);
 
-            updatePageData();
             showSuccessMessage(t, 'Bred successfully!');
             let diedParents: (NftName | null)[] = [];
             if (animalName === AnimalType.MUTANTS) {
@@ -156,44 +156,45 @@ const HatchingBreedingAnimal: FC<Props> = ({ animal, updatePageData, lastBlock, 
                     ),
                 });
             }
-            refetch();
         } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
         }
     });
 
+    const TARGET_BLOCK = animal.finishHeight;
+    const canBeClaimed = lastBlock && lastBlock.height >= TARGET_BLOCK;
+
     useEffect(() => {
-        const getSecondsRemaining = () => {
-            const currentTimestamp = Date.now();
-            const timeDiff = Math.ceil((currentTimestamp - lastBlock.timestamp) / 1000);
-            return (animal.finishHeight + 1 - lastBlock.height) * 60 - timeDiff;
-        };
+        if (!lastBlock || !animal || canBeClaimed) return;
 
-        intervalPointer.current = setInterval(
-            () => {
-                let secondsRemaining = getSecondsRemaining();
-                secondsRemaining = secondsRemaining < 0 ? 0 : secondsRemaining;
+        const blocksRemaining = Math.max(TARGET_BLOCK - lastBlock.height, 0);
+        let secondsCounter = blocksRemaining * 60;
+        let refetchInterval = 120;
 
-                setState((oldState) => {
-                    const secondsBecomeNull = oldState.secondsRemaining && !secondsRemaining;
-                    if (secondsBecomeNull) {
-                        updatePageData();
-                    }
+        const interval = setInterval(() => {
+            secondsCounter--;
+            refetchInterval--;
 
-                    return {
-                        ...oldState,
-                        secondsRemaining,
-                    };
-                });
-            },
-            1000,
-            true,
-        );
+            setState((prev) => ({
+                ...prev,
+                secondsRemaining: Math.max(secondsCounter, 0),
+            }));
 
-        return () => clearInterval(intervalPointer.current);
-    }, [lastBlock, animal, updatePageData]);
+            if (refetchInterval <= 0) {
+                refetch();
+                refetchInterval = 30;
+            }
 
-    const canBeClaimed = animal.finishHeight < lastBlock.height;
+            if (secondsCounter <= 0) {
+                if (!canBeClaimed) {
+                    refetch();
+                }
+                clearInterval(interval);
+            }
+        }, 1000);
+
+        return () => clearInterval(interval);
+    }, [setClaimedNftsId, refetch, animal, lastBlock, canBeClaimed, TARGET_BLOCK]);
 
     if (!canBeClaimed) {
         return (
@@ -214,7 +215,7 @@ const HatchingBreedingAnimal: FC<Props> = ({ animal, updatePageData, lastBlock, 
             animalClaimedSwalOptions={state.turtleClaimedSwalOptions}
             animalType={singularize(animalType)}
             animal={animal}
-            updatePageData={updatePageData}
+            setClaimedNftsId={setClaimedNftsId}
         />
     );
 };
