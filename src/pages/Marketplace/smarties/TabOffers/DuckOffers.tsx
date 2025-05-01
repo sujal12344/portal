@@ -119,7 +119,7 @@ const DuckOffers = (): JSX.Element => {
 
     return (
         <>
-            {(wavesError || eggError || !wavesPrice || !eggPrice) && (
+            {((wavesError && !wavesPrice) || (!eggPrice && eggError)) && (
                 <span style={{ margin: '10px' }}>{t('marketplace.exchange_error')}</span>
             )}
             <CardsContainer className={st.cardsContainer}>

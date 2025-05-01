@@ -21,6 +21,7 @@ import EmptyIssue from '../EmptyIssue';
 import st from './TabOffers.module.scss';
 import getFooterConfig from './config';
 import { useTranslation } from 'react-i18next';
+import useFilteredOffersDefault from '../../hooks/useFilteredOffersDefault';
 
 const AnimalOffers = (): JSX.Element => {
     const { userAddress } = useAuth();
@@ -39,7 +40,8 @@ const AnimalOffers = (): JSX.Element => {
         [animalType, data, eggPrice, wavesPrice],
     );
     const { instantBuy } = useInstantBuy();
-    const filterGenes = useFilteredGenes(animalsOnSale);
+    const filteredOffers = useFilteredOffersDefault(animalsOnSale);
+    const filterGenes = useFilteredGenes(filteredOffers);
     const offers = useSortedItems(filterGenes);
 
     const {
@@ -80,7 +82,7 @@ const AnimalOffers = (): JSX.Element => {
 
     return (
         <>
-            {(wavesError || eggError || !wavesPrice || !eggPrice) && (
+            {((wavesError && !wavesPrice) || (!eggPrice && eggError)) && (
                 <span style={{ margin: '10px' }}>{t('marketplace.exchange_error')}</span>
             )}
             <CardsContainer className={st.cardsContainer}>

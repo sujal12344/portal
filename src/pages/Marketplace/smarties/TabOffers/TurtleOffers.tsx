@@ -19,6 +19,7 @@ import EmptyIssue from '../EmptyIssue';
 import st from './TabOffers.module.scss';
 import getFooterConfig from './config';
 import { useTranslation } from 'react-i18next';
+import useFilteredOffersDefault from '../../hooks/useFilteredOffersDefault';
 
 const TurtleOffers = (): JSX.Element => {
     const { userAddress } = useAuth();
@@ -34,8 +35,8 @@ const TurtleOffers = (): JSX.Element => {
     const { price: wavesPrice, error: wavesError } = usePrice('WAVES/USDT');
     const { isLoading: isOffersLoading, data: { turtles } = {} } = useMarketplaceOffers();
     const { instantBuy } = useInstantBuy();
-
-    const filterGenes = useFilteredGenes(turtles);
+    const filteredOffers = useFilteredOffersDefault(turtles);
+    const filterGenes = useFilteredGenes(filteredOffers);
     const offers = useSortedItems(filterGenes);
 
     const {
@@ -76,7 +77,7 @@ const TurtleOffers = (): JSX.Element => {
 
     return (
         <>
-            {(wavesError || eggError || !wavesPrice || !eggPrice) && (
+            {((wavesError && !wavesPrice) || (!eggPrice && eggError)) && (
                 <span style={{ margin: '10px' }}>{t('marketplace.exchange_error')}</span>
             )}
             <CardsContainer className={st.cardsContainer}>

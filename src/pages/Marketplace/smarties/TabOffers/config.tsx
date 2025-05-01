@@ -67,7 +67,7 @@ const getFooterConfig = ({
         strategy: { farming, payback, duckHunt, estReward, estpayback = 0 } = {},
     } = item;
 
-    const { userHasCurrentColorPerch, price: farmingPrice, priceWithPerch } = farming || {};
+    const { userHasCurrentColorPerch, priceWithPerch } = farming || {};
     const { userHasAvailableGlasses } = duckHunt || {};
     const eggSell = currency !== 'WAVES';
     const disabled = owner === address;
@@ -100,7 +100,8 @@ const getFooterConfig = ({
                                         <p className={st.priceWithPerchContainer}>
                                             <Trans i18nKey="marketplace.card_button.farming.duck" />
                                             <span className={st.priceWithPerch}>
-                                                {`${priceWithPerch?.toFixed(1)} ${item.auction.currency}` || '—'}
+                                                {`${priceWithPerch?.toFixed(1)} ${item.auction.currency === 'WAVES' ? item.auction.currency : 'EGG'}` ||
+                                                    '—'}
                                             </span>
                                         </p>
                                     ) : (
@@ -120,7 +121,8 @@ const getFooterConfig = ({
                             >
                                 {userHasCurrentColorPerch
                                     ? instantPriceText
-                                    : `${priceWithPerch?.toFixed(1)} ${item.auction.currency}` || '—'}
+                                    : `${priceWithPerch?.toFixed(1)} ${item.auction.currency === 'WAVES' ? item.auction.currency : 'EGG'}` ||
+                                      '—'}
                             </CardFooterButton>
                         ),
                     },

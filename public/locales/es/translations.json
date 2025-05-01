@@ -2011,7 +2011,7 @@
             "no": "No"
         },
         "bids": "Ofertas",
-        "description": "Todos los patos, tortugas y artículos en venta",
+        "description": "Todos los Arkimals y artículos en venta se muestran aquí.",
         "trading_chat": "Chat de comerciantes en Telegram",
         "trading_chat_link": "https://t.me/ducks_market?ref=wavesducks.com",
         "tabs": {
@@ -2163,7 +2163,7 @@
         "for": "Para",
         "or": "o",
         "no": "NO",
-        "success": "Exito",     
+        "success": "Exito",
         "unstake": "Despegar",
         "available": "Disponible",
         "discount": "{{ percent }}% de descuento",

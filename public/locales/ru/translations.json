@@ -1480,7 +1480,7 @@
             "no": "Нет"
         },
         "bids": "Ставки",
-        "description": "Все утки, черепахи и предметы на продажу",
+        "description": "Здесь отображаются все Аркималы и предметы, выставленные на продажу",
         "trading_chat": "Чат трейдеров в Telegram",
         "trading_chat_link": "https://t.me/ducks_market?ref=wavesducks.com",
         "tabs": {
