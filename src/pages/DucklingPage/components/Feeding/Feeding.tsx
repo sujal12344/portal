@@ -10,11 +10,9 @@ import Range from '$/components/common/Range';
 import Spinner from '$/components/common/Spinner';
 import { useSpiceBalance } from '$/hooks/balances';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import useRangeWithInput from '$/hooks/useRangeWithInput';
-import { omitZeros } from '$/utils/formatNumber';
-
 import { isFeedingAtom } from '../../state';
 import classes from './Feeding.module.css';
+import { omitZeros } from '$/utils/formatNumber';
 
 interface Props {
     tokenName: string;
@@ -24,30 +22,34 @@ interface Props {
     onFeed: (paymentValue: number) => void;
 }
 
-const Feeding = (props: Props): JSX.Element => {
-    const { tokenName, feedLimit, calculateNewLevel, isHidden, onFeed } = props;
+const SCALE = 1e12;
+
+const Feeding = ({ tokenName, feedLimit, calculateNewLevel, isHidden, onFeed }: Props): JSX.Element => {
     const { t } = useTranslation();
-    const [paymentValue, setPaymentValue] = useState(0);
+    const [intValue, setIntValue] = useState(0);
     const isFeeding = useRecoilValue(isFeedingAtom);
     const { data: balanceWithDecimals = 0 } = useSpiceBalance();
     const balance = balanceWithDecimals / DECIMALS.SPICE;
 
-    const { rangeRef, inputRef, onRangeChange, onInputChange } = useRangeWithInput((e) => {
-        const newValue = parseFloat(e.currentTarget.value);
+    const max = Math.min(feedLimit, balance);
+    const maxInt = Math.floor(max * SCALE);
+    const paymentValue = intValue / SCALE;
 
-        if (rangeRef.current?.value && inputRef.current?.value && newValue > balance) {
-            rangeRef.current.value = String(balance);
-            inputRef.current.value = String(balance);
-        }
-        setPaymentValue(
-            Number.isNaN(newValue) || newValue > feedLimit || newValue > balance
-                ? Math.min(feedLimit, balance)
-                : newValue,
-        );
-    });
+    const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const val = parseFloat(e.target.value);
+        if (!val) return;
+        const scaled = Math.floor(val * SCALE);
+        setIntValue(Math.min(scaled, maxInt));
+    };
+
+    const handleRangeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        setIntValue(parseInt(e.currentTarget.value, 10));
+    };
+
     const feed = useEffectiveCallback(() => {
         onFeed(paymentValue);
     });
+
     const formDisabled = feedLimit === 0;
     const buttonText = paymentValue
         ? `${t('duckling_page.grow_up_to')} ${calculateNewLevel(paymentValue)}`
@@ -65,30 +67,27 @@ const Feeding = (props: Props): JSX.Element => {
 
                     <input
                         className={classes.input}
-                        ref={inputRef}
                         type="number"
-                        placeholder="0.1"
-                        step={1e-14}
+                        step="0.000000000001"
                         value={omitZeros(paymentValue, 8)}
-                        onChange={onInputChange}
+                        onChange={handleInputChange}
                     />
                 </div>
             </div>
 
             <Range
-                ref={rangeRef}
-                className="mt-3"
+                className="mt-3 w-full"
                 min={0}
-                step={1e-8}
-                max={feedLimit}
-                defaultValue={paymentValue}
-                onChange={onRangeChange}
-                maxLength={8}
+                max={maxInt}
+                step={1}
+                value={intValue}
+                onChange={handleRangeChange}
+                color="blue"
             />
 
             <Button
                 className={cn(classes.growButton, 'mt-3')}
-                disabled={formDisabled || !paymentValue || isFeeding}
+                disabled={formDisabled || intValue === 0 || isFeeding}
                 onClick={feed}
             >
                 {isFeeding ? <Spinner /> : buttonText}
