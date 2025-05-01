@@ -38,6 +38,15 @@ export enum AnimalPrefixes {
     EAGL = 'EAGL',
 }
 
+export enum AnimalTypeByPrefix {
+    DUCK = 'DUCK',
+    TRTL = 'TURTLE',
+    CANI = 'CANINE',
+    FELI = 'FELINE',
+    EAGL = 'EAGLE',
+    MTNT = 'MUTANT',
+}
+
 export enum AllNftType {
     ACCESS = 'ACCESS',
     DUCK = 'DUCK',

@@ -1,7 +1,10 @@
 import { NftsModel } from '../../../cache-common/models';
-import { AnimalPrefixes } from '../../../cache-common/types';
+import { AnimalPrefixes, AnimalTypeByPrefix } from '../../../cache-common/types';
 import ducksRepository from '../repository/ducks-repository';
+import { projectDuck } from '../repository/ducks-repository/utils';
 import { External, Paged } from '../types';
+import { joinSingle } from '../utils/aggregate-helpers';
+import { joinAnimalConnections } from '../utils/joinAnimalConnections';
 
 export const getFarmStats = async (): Promise<Paged<External.FarmStats>> => {
     const farmsStats = await ducksRepository.getFarmStats();
@@ -74,4 +77,35 @@ export const getUsersHasAnimalType = async (userAddress: string): Promise<Extern
     });
 
     return hasType as External.HasAnimal;
+};
+
+export const getAllJackpots = async () => {
+    const nameRegexMatch = { name: { $regex: '-JU$' } };
+    const pipelines = Object.entries(AnimalTypeByPrefix).map(([prefix, type]) => ({
+        pipeline: [
+            { $match: { ...nameRegexMatch, type: prefix } },
+            ...joinSingle({
+                from: `${type.toLowerCase()}-props`,
+                on: `$assetId=${type.toLowerCase()}-props.assetId`,
+                to: 'props',
+            }),
+            ...joinAnimalConnections({ assetIdField: '$assetId', connectionType: type }),
+        ],
+    }));
+
+    const initialPipeline = [{ $match: { type: '__INVALID__' } }];
+
+    const unionStages = pipelines.map(({ pipeline }) => ({
+        $unionWith: {
+            coll: 'nfts',
+            pipeline,
+        },
+    })) as any;
+
+    return NftsModel.aggregate([
+        ...initialPipeline,
+        ...unionStages,
+        ...joinSingle({ from: 'nft-ownerships', on: '$assetId=nft-ownerships.assetId', to: 'ownership' }),
+        projectDuck(), // doesn't matter what project is used.
+    ]).exec();
 };
