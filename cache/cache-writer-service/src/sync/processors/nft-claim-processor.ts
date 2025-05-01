@@ -6,26 +6,17 @@ import ducksRepository from '../../repositories/ducks';
 import eaglesRepository from '../../repositories/eagles';
 import felinesRepository from '../../repositories/feline';
 import mutantsRepository from '../../repositories/mutants';
-import turtlesRepository from '../../repositories/turtles';
 import { ParsedTransaction } from '../../types';
 
 const DUCK_FARMING_DAPP_ADDRESS = configService.getValue('DUCK_FARMING_DAPP_ADDRESS');
 const VEGG_FARMING_DAPP_ADDRESS = configService.getValue('VEGG_FARMING_DAPP_ADDRESS');
-const TURTLES_FARMING_DAPP_ADDRESS = configService.getValue('TURTLES_FARMING_DAPP_ADDRESS');
 const CANINES_FARMING_DAPP_ADDRESS = configService.getValue('CANINES_FARMING_DAPP_ADDRESS');
 const FELINES_FARMING_DAPP_ADDRESS = configService.getValue('FELINES_FARMING_DAPP_ADDRESS');
 const EAGLES_FARMING_DAPP_ADDRESS = configService.getValue('EAGLES_FARMING_DAPP_ADDRESS');
 const MUTANT_FARMING_DAPP_ADDRESS = configService.getValue('MUTANT_FARMING_DAPP_ADDRESS');
-const DUCK_HOUSE_DAPP_ADDRESS = configService.getValue('DUCK_HOUSE_DAPP_ADDRESS');
-const MEGA_DUCK_HOUSE_DAPP_ADDRESS = configService.getValue('MEGA_DUCK_HOUSE_DAPP_ADDRESS');
-const XMAS_STBLE_DAPP_ADDRESS = configService.getValue('XMAS_STBLE_DAPP_ADDRESS');
 
 const animalFarmingDappMap = {
     [DUCK_FARMING_DAPP_ADDRESS]: ducksRepository,
-    [DUCK_HOUSE_DAPP_ADDRESS]: ducksRepository,
-    [MEGA_DUCK_HOUSE_DAPP_ADDRESS]: ducksRepository,
-    [XMAS_STBLE_DAPP_ADDRESS]: ducksRepository,
-    [TURTLES_FARMING_DAPP_ADDRESS]: turtlesRepository,
     [MUTANT_FARMING_DAPP_ADDRESS]: mutantsRepository,
     [CANINES_FARMING_DAPP_ADDRESS]: caninesRepository,
     [FELINES_FARMING_DAPP_ADDRESS]: felinesRepository,
@@ -48,13 +39,17 @@ const processNftsClaim = async (transactions: ParsedTransaction[]) => {
 
         if (animalInvoked) {
             const animalRepository = animalInvoked[1];
-            const assetId = transaction.invokeMethod.args[0];
-            if (animalRepository && 'addFarmingPower' in animalRepository) {
+            const assetIds = transaction.invokeMethod.subCalls
+                .filter((subCall) => ['claimReward', 'claimDuckRewards'].includes(subCall.functionName))
+                .map((subCall) => subCall.args[0] as string);
+
+            for (const assetId of assetIds) {
                 const farmingPower = transaction.stateUpdates.dataEntries.find((entry) =>
                     new RegExp(`address_.*_asset_${assetId}_farmingPower`).test(entry.key),
                 );
+
                 if (farmingPower) {
-                    return animalRepository.addFarmingPower(assetId as string, getNumberValue(farmingPower));
+                    await animalRepository.addFarmingPower(assetId, getNumberValue(farmingPower));
                 }
             }
         }
