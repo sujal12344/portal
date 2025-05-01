@@ -1,4 +1,5 @@
 export const Eagles = {
+    WWCAESAR: { name: 'Eaglius Caesar', unique: true },
     AAAAAAAA: { name: 'Ratty Rocky' },
     BBBBBBBB: { name: 'Blackie Beaks' },
     CCCCCCCC: { name: 'Wild Birdie' },

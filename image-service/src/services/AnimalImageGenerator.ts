@@ -119,7 +119,6 @@ abstract class AnimalImageGenerator {
 
     protected getRightWing(): string {
         if ('RIGHT_WING' in this.items) {
-            console.log(this.items);
             return getItem(this.items.RIGHT_WING) ?? this.ANIMAL_PARAMETER.rightWing[this.geneParts[6]];
         }
 
