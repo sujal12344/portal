@@ -3034,6 +3034,41 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
+    massUseFeed = async (authType, artefactIds: string[], extraFee: number) => {
+        if (authType === KEEPER_LOGIN && !(KEEPER_LOGIN in this.signer)) {
+            this.signer[KEEPER_LOGIN] = new Signer({ NODE_URL });
+            await this.signer[KEEPER_LOGIN].setProvider(new ProviderKeeper());
+        } else {
+            await this.init(authType);
+        }
+
+        const txOptions: any[] = [];
+
+        for (let i = 0; i < artefactIds.length; i++) {
+            txOptions.push({
+                type: 16,
+                dApp: ACCOUNT_BOOSTER_DAPP_ADDRESS,
+                call: {
+                    function: 'oneTimeUseFeed',
+                    args: [],
+                },
+                payment: [
+                    {
+                        assetId: artefactIds[i],
+                        amount: 1,
+                    },
+                    {
+                        assetId: WAVES_ASSET_ID,
+                        amount: extraFee,
+                    },
+                ],
+                attachment: `${Date.now()}-${i}`,
+            });
+        }
+
+        return this.signer[authType].batch(txOptions).broadcast();
+    };
+
     redeemMutuarium = async (authType, artefactId: assetId, extraFee) => {
         const txOptions = {
             dApp: MUTANTS_FARMING_DAPP,

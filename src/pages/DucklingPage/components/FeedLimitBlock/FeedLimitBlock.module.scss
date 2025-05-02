@@ -29,12 +29,27 @@ a {
         height: 40px;
         background: #054ad5;
         color: white;
+        padding: 0 10px;
     }
 
     & > button,
     .selectFeedLimit {
         font-weight: 500;
         width: 100%;
+    }
+
+    .inputFeedLimit {
+        border-radius: 20px;
+        border: none;
+        height: 40px;
+        background: #054ad5;
+        color: white;
+        padding: 0 20px;
+    }
+
+    .inputFeedLimit::placeholder {
+        color: white;
+        opacity: 1;
     }
 }
 

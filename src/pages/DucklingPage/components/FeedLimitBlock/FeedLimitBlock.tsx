@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
+import { useQueryClient } from 'react-query';
 
 import LinearBlock from '$/components/LinearBlock';
 import Button from '$/components/common/Button';
@@ -22,20 +23,59 @@ interface Props {
     maxToFeed: number;
     growth: number;
     feedNeeded: number;
+    onFeedUsed?: () => Promise<number>;
 }
 
-const FeedLimitBlock = ({ maxToFeed, growth, feedNeeded }: Props): JSX.Element => {
+const FeedLimitBlock = ({ maxToFeed, growth, feedNeeded, onFeedUsed }: Props): JSX.Element => {
     const { t } = useTranslation();
     const { authType, userAddress } = useAuth();
     const { data } = useArtefactUserV2(userAddress);
     const [selectFeedLimit, setSelectedFeedLimit] = useState<string | undefined>();
+    const [inputValue, setInputValue] = useState<string>('1');
     const invalidateQueryCache = useInvalidateQueryCache(maxToFeedWithSignatureQueryKey(userAddress));
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const [userAllFeedLimits, setUserAllFeedLimits] = useState<IArtefactV2[] | undefined>(undefined);
+    const [amountOfEachFeed, setAmountOfEachFeed] = useState<{ name: string; count: number }[]>([]);
+    const [maxToFeedState, setMaxToFeedState] = useState<number>(0);
+    const [hasManuallyUpdated, setHasManuallyUpdated] = useState<boolean>(false);
 
     useEffect(() => {
+        if (!hasManuallyUpdated && maxToFeed > 0) {
+            setMaxToFeedState(maxToFeed);
+        }
+    }, [maxToFeed, hasManuallyUpdated]);
+
+    const queryClient = useQueryClient();
+
+    useEffect(() => {
+        if (!data) return;
+
         const isFeed = /^ART-FEED\d+$/;
-        setUserAllFeedLimits(data?.filter((item) => isFeed.test(item.name)));
+        const allFeeds = data.filter((item) => isFeed.test(item.name));
+        const feedLimits = allFeeds.filter(
+            (item) =>
+                item.name === 'ART-FEED5' ||
+                item.name === 'ART-FEED10' ||
+                item.name === 'ART-FEED15' ||
+                item.name === 'ART-FEED20' ||
+                item.name === 'ART-FEED25' ||
+                item.name === 'ART-FEED50' ||
+                item.name === 'ART-FEED100' ||
+                item.name === 'ART-FEED500',
+        );
+
+        setUserAllFeedLimits(feedLimits);
+
+        const typeCountMap: Record<string, number> = {};
+        for (const item of feedLimits) {
+            typeCountMap[item.name] = (typeCountMap[item.name] || 0) + 1;
+        }
+
+        const counts = Object.entries(typeCountMap)
+            .map(([name, count]) => ({ name, count }))
+            .sort((a, b) => Number(a.name.split('ART-FEED')[1]) - Number(b.name.split('ART-FEED')[1]));
+
+        setAmountOfEachFeed(counts);
     }, [data]);
 
     const result = userAllFeedLimits?.reduce(
@@ -60,34 +100,70 @@ const FeedLimitBlock = ({ maxToFeed, growth, feedNeeded }: Props): JSX.Element =
           )
         : [];
 
-    const amountOfEachFeed = result
-        ? Object.keys(result.typeCountMap)
-              .map((key) => ({
-                  name: key,
-                  count: result.typeCountMap[key],
-              }))
-              .sort((a, b) => Number(a.name.split('ART-FEED')[1]) - Number(b.name.split('ART-FEED')[1]))
-        : [];
+    const FEED_VALUES: Record<string, number> = {
+        'ART-FEED10': 10,
+        'ART-FEED15': 15,
+        'ART-FEED20': 20,
+        'ART-FEED25': 25,
+        'ART-FEED50': 50,
+        'ART-FEED100': 100,
+        'ART-FEED500': 500,
+    };
 
     const useFeed = useEffectiveCallback(async () => {
         try {
-            const { waitForTransaction } = await transactionService.invokeAuthService(
-                authService.oneTimeUseFeed,
-                authType,
-                selectFeedLimit as string,
-                extraFee,
+            const amount = parseInt(inputValue, 10);
+
+            if (isNaN(amount) || amount < 1 || amount > 7) {
+                showErrorMessage(t, 'Please select a valid amount');
+                return;
+            }
+
+            const selectedFeedLimitName = userFeedLimits?.find((item) => item.assetId === selectFeedLimit)?.name;
+
+            if (!selectedFeedLimitName) return;
+
+            const selectedFeedLimits = userAllFeedLimits
+                ?.filter((item) => item.name === selectedFeedLimitName)
+                .slice(0, amount)
+                .map((item) => item.assetId);
+
+            if (!selectedFeedLimits || selectedFeedLimits.length < amount) {
+                showErrorMessage(t, 'Not enough feed limits available.');
+                return;
+            }
+
+            await authService.massUseFeed(authType, selectedFeedLimits, extraFee as number);
+
+            const feedValue = FEED_VALUES[selectedFeedLimitName] ?? 0;
+            if (feedValue > 0) {
+                setMaxToFeedState((prev) => prev + feedValue * amount);
+                setHasManuallyUpdated(true);
+            }
+
+            await Promise.all([
+                invalidateQueryCache(),
+                queryClient.invalidateQueries(maxToFeedWithSignatureQueryKey(userAddress)),
+            ]);
+
+            await onFeedUsed?.();
+
+            const updatedUserFeedLimits = userAllFeedLimits?.filter(
+                (item) => !selectedFeedLimits.includes(item.assetId),
             );
-            await waitForTransaction();
-            await invalidateQueryCache();
-
-            const usedFeed = userFeedLimits?.find((item) => item.assetId === selectFeedLimit);
-            if (!usedFeed) return;
-
-            const updatedUserFeedLimits = userAllFeedLimits?.filter((item) => item.assetId !== selectFeedLimit);
             setUserAllFeedLimits(updatedUserFeedLimits);
 
-            const nextFeed = updatedUserFeedLimits?.find((item) => item.name === usedFeed.name);
-            setSelectedFeedLimit(nextFeed?.assetId ?? undefined);
+            setAmountOfEachFeed((prev) =>
+                prev.map((feed) => {
+                    if (feed.name === selectedFeedLimitName) {
+                        return { ...feed, count: Math.max(feed.count - amount, 0) };
+                    }
+                    return feed;
+                }),
+            );
+
+            setSelectedFeedLimit(undefined);
+            setInputValue('1');
 
             showSuccessMessage(t, 'Used successfully!');
         } catch (e) {
@@ -102,7 +178,7 @@ const FeedLimitBlock = ({ maxToFeed, growth, feedNeeded }: Props): JSX.Element =
             classNames={classes.withQuickMenu}
         >
             <div className={classes.defaultBlock}>
-                <span>{maxToFeed}</span>
+                <span>{maxToFeedState}</span>
                 <span className="yellow-color">
                     <Link to="/hunt" className={classes.increaseLink}>
                         <Trans i18nKey="duckling_page.blocks.feed_limit.duck_hunt" />
@@ -120,7 +196,10 @@ const FeedLimitBlock = ({ maxToFeed, growth, feedNeeded }: Props): JSX.Element =
                     <>
                         <select
                             className={classes.selectFeedLimit}
-                            onChange={({ target }) => setSelectedFeedLimit(target.value)}
+                            onChange={({ target }) => {
+                                setSelectedFeedLimit(target.value);
+                                setInputValue('1');
+                            }}
                         >
                             <option value="">{t('duckling_page.blocks.feed_limit.select_feed')}</option>
                             {userFeedLimits.map((feedLimit, ind) => (
@@ -130,7 +209,27 @@ const FeedLimitBlock = ({ maxToFeed, growth, feedNeeded }: Props): JSX.Element =
                                 </option>
                             ))}
                         </select>
-                        <Button size="small" onClick={useFeed} disabled={!selectFeedLimit}>
+
+                        {selectFeedLimit && (
+                            <select
+                                value={inputValue}
+                                onChange={(e) => {
+                                    const parsed = parseInt(e.target.value, 10);
+                                    if (!isNaN(parsed)) {
+                                        setInputValue(String(parsed));
+                                    }
+                                }}
+                                className={classes.inputFeedLimit}
+                            >
+                                {[...Array(7)].map((_, index) => (
+                                    <option key={`option-${index + 1}`} value={index + 1}>
+                                        {index + 1}
+                                    </option>
+                                ))}
+                            </select>
+                        )}
+
+                        <Button size="small" onClick={useFeed}>
                             {t('duckling_page.blocks.feed_limit.use_feed')}
                         </Button>
                     </>

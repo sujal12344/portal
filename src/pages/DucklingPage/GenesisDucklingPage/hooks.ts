@@ -1,11 +1,12 @@
-import { useMemo } from 'react';
-
-import useMaxToFeedWithSignature from '$/hooks/baby-ducks/useMaxToFeedWithSignature';
 import useAuth from '$/hooks/useAuth';
+import useMaxToFeedWithSignature from '$/hooks/baby-ducks/useMaxToFeedWithSignature';
 
-export const useFeedLimit = (): number => {
+const useFeedLimit = () => {
     const { userAddress } = useAuth();
-    const { data: serverSignature = { maxToFeed: 0 } } = useMaxToFeedWithSignature(userAddress);
+    const { data: serverSignature = { maxToFeed: 0 }, refetch } = useMaxToFeedWithSignature(userAddress);
+    const maxToFeed = serverSignature.maxToFeed < 0 ? 0 : serverSignature.maxToFeed / 1e8;
 
-    return useMemo(() => (serverSignature.maxToFeed < 0 ? 0 : serverSignature.maxToFeed / 1e8), [serverSignature]);
+    return { maxToFeed, refetch };
 };
+
+export default useFeedLimit;

@@ -15,7 +15,7 @@ import Header from '../components/Header';
 import Image from '../components/Image';
 import LevelBlock from '../components/LevelBlock';
 import Probabilities from '../components/Probabilities';
-import { useFeedLimit } from './hooks';
+import useFeedLimit from './hooks';
 import Feed from './smarties/Feed';
 import TurnIntoDuck from './smarties/TurnIntoDuck';
 
@@ -25,7 +25,13 @@ const GenesisDucklingPage = (): JSX.Element => {
     const { nftId } = useRouteParams();
     const { userAddress } = useAuth();
 
-    const maxToFeed = useFeedLimit();
+    const { maxToFeed, refetch: refetchFeedLimit } = useFeedLimit();
+
+    const refreshMaxToFeed = async () => {
+        const { data } = await refetchFeedLimit();
+        return data?.maxToFeed ? data.maxToFeed / 1e8 : 0;
+    };
+
     const { data: duckling, isLoading } = useBabyDuckDetails(nftId);
     const {
         growth = 0,
@@ -73,7 +79,14 @@ const GenesisDucklingPage = (): JSX.Element => {
                             <FeedingRule i18nKey="duckling_page.blocks.feeding_rules.steps_spice.2" />
                         </FeedingRules>
                         <LevelBlock growth={growth} feedNeeded={feedNeeded} />
-                        {isOwner && <FeedLimitBlock maxToFeed={maxToFeed} growth={growth} feedNeeded={feedNeeded} />}
+                        {isOwner && (
+                            <FeedLimitBlock
+                                maxToFeed={maxToFeed}
+                                growth={growth}
+                                feedNeeded={feedNeeded}
+                                onFeedUsed={refreshMaxToFeed}
+                            />
+                        )}
                         {isOwner && <Feed />}
                         <Probabilities />
                         {isOwner && growth >= feedNeeded && !blacklisted && <TurnIntoDuck />}
