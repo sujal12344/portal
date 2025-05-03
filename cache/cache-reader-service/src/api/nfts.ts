@@ -11,7 +11,7 @@ nftsRouter.get('/farm-stats', async (req, res) => {
     }, res);
 });
 
-nftsRouter.get('/nfts/arkimals/jackpots', async (req, res) => {
+nftsRouter.get('/arkimals/jackpots', async (req, res) => {
     return apiEntityResolver(async () => {
         const jackpots = await getAllJackpots();
         return { entity: jackpots };
