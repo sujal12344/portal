@@ -12,7 +12,7 @@ allAnimalsRouter.get('/jackpots', async (req: Request, res) => {
         const data = await cacheService.getAllJackpots();
         return res.status(200).json({ data, error: null });
     } catch (err) {
-        logError(err, '[ERROR][GET ALL JACKPOTS]', address);
+        logError(err, '[ERROR][GET ALL JACKPOTS]');
         httpClientErrorHandler(err, res);
     }
 });
