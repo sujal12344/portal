@@ -19,6 +19,7 @@ import EmptyIssue from '../EmptyIssue';
 import st from './TabOffers.module.scss';
 import getFooterConfig from './config';
 import { useTranslation } from 'react-i18next';
+import useFilteredOffersDefault from '../../hooks/useFilteredOffersDefault';
 
 const MutantsOffers = (): JSX.Element => {
     const { userAddress } = useAuth();
@@ -34,8 +35,8 @@ const MutantsOffers = (): JSX.Element => {
     const searchParams = new URLSearchParams(location.search);
     const animalType = searchParams.get('itemType') as string;
 
-    const filterGenes = useFilteredGenes(mutants);
-
+    const filteredOffers = useFilteredOffersDefault(mutants);
+    const filterGenes = useFilteredGenes(filteredOffers);
     const offers = useSortedItems(filterGenes);
 
     const {
