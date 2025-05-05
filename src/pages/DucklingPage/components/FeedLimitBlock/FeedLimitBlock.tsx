@@ -49,25 +49,25 @@ const FeedLimitBlock = ({ maxToFeed, growth, feedNeeded, onFeedUsed }: Props): J
 
     useEffect(() => {
         if (!data) return;
-
         const isFeed = /^ART-FEED\d+$/;
         const allFeeds = data.filter((item) => isFeed.test(item.name));
-        const feedLimits = allFeeds.filter(
+        const freeFeedLimits = allFeeds.filter(
             (item) =>
-                item.name === 'ART-FEED5' ||
-                item.name === 'ART-FEED10' ||
-                item.name === 'ART-FEED15' ||
-                item.name === 'ART-FEED20' ||
-                item.name === 'ART-FEED25' ||
-                item.name === 'ART-FEED50' ||
-                item.name === 'ART-FEED100' ||
-                item.name === 'ART-FEED500',
+                (item.name === 'ART-FEED5' ||
+                    item.name === 'ART-FEED10' ||
+                    item.name === 'ART-FEED15' ||
+                    item.name === 'ART-FEED20' ||
+                    item.name === 'ART-FEED25' ||
+                    item.name === 'ART-FEED50' ||
+                    item.name === 'ART-FEED100' ||
+                    item.name === 'ART-FEED500') &&
+                !item.lockedIn,
         );
 
-        setUserAllFeedLimits(feedLimits);
+        setUserAllFeedLimits(freeFeedLimits);
 
         const typeCountMap: Record<string, number> = {};
-        for (const item of feedLimits) {
+        for (const item of freeFeedLimits) {
             typeCountMap[item.name] = (typeCountMap[item.name] || 0) + 1;
         }
 
