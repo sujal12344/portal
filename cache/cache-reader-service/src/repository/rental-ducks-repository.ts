@@ -40,7 +40,7 @@ const getDucksMatch = (filter?: RentalDucksFilters) => {
     }
 
     if (filter.status) {
-        match.status = filter.status;
+        match.status = filter.status.toUpperCase();
     }
 
     // if (filter.productivityFrom) {
@@ -59,8 +59,9 @@ const getDucksMatchOwner = (filter?: RentalDucksFilters) => {
     if (!filter) {
         return match;
     }
-
-    if (filter.owner) {
+    if (filter.status === 'IDLE') {
+        match.owner = { $ne: filter.owner };
+    } else {
         match.owner = filter.owner;
     }
 

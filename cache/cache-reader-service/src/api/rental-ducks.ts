@@ -21,7 +21,7 @@ rentalDucksRouter.get('/rental-place', async (req, res) =>
             dailyEggFrom: { type: 'number' },
             dailyEggTo: { type: 'number' },
             lockTimeInDays: { type: 'number[]' },
-            owner: { type: 'JSON' },
+            owner: { type: 'string' },
             status: { type: 'string' },
         });
 

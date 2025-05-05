@@ -12,14 +12,11 @@ rentalDucksRoutes.get('/', async (req, res) => {
     try {
         const { query } = req;
         const sort = query?.sort as Sort;
+        query.owner = query.userAddress;
         if (query.activeTab === RentalplaceView.OFFERS) {
-            query.owner = JSON.stringify({ $ne: query.userAddress });
             query.status = RentalDuckStatus.IDLE;
         }
 
-        if (query.activeTab === RentalplaceView.MY_DUCKS) {
-            query.owner = query.userAddress;
-        }
         delete query.activeTab;
         delete query.userAddress;
 

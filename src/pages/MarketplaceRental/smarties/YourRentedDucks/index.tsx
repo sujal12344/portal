@@ -8,9 +8,9 @@ import Text from '$/components/common/Text';
 import Title from '$/components/common/Title';
 import useMarketplaceMyRentedDucks from '$/hooks/marketplace-rental/useMarketplaceMyRentedDucks';
 import useRentalStaticKeys from '$/hooks/marketplace-rental/useRentalStaticKeys';
-import MarketplaceDuck from '$/components/Cards/DuckMarketplace/DuckMarketplace';
 
 import st from './YourRentedDucks.module.css';
+import Duck from './Duck';
 
 interface IProps {
     className?: string;
@@ -32,7 +32,7 @@ const YourRentedDucks: FC<IProps> = ({ className }) => {
             <div className={st.grid}>
                 {ducks.map((duck) => (
                     <div key={duck.assetId} className={st.gridItem}>
-                        <MarketplaceDuck params={duck} />
+                        <Duck duck={duck} />
                     </div>
                 ))}
                 {ducks.length < initialRentSlotsCount &&
