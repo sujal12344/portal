@@ -17,6 +17,7 @@ import { formatCurrency, renderImage } from './getDuckPreviewImage';
 import { getDuckPreviewColorSubstrate } from './utils/colorSubstrate';
 import { engLanguageFile, filesContent } from './utils/importFiles';
 import { getEggPrice, getWavesPrice } from './utils/tokenPrice';
+import { getFPColor } from './utils/tagColors';
 
 const achievementsBody = {};
 const imagesPromises = [];
@@ -33,22 +34,29 @@ for (const filename of Object.keys(ACHIEVEMENT_TYPES)) {
 
 export const getTurtlePreviewImage = async (id: string, auctionId?: string): Promise<string | void | Buffer> => {
     await Promise.all(imagesPromises);
-    const turtle = await turtlesService.getOneAnimalDetails(id);
-    const { animalDetails, fullColor, genoType, color } = turtlesService.getAnimalParametersFromGenotype(turtle.name);
+    const turtle = await turtlesService.getOneAnimalDetailsV2(id);
+    const { animalDetails, fullColor, genoType, color } = turtlesService.getAnimalParameters(
+        turtle.name,
+        turtle.assetId,
+        turtle.connections,
+        turtle.locks,
+    );
+    const auctionData = await auctionService.getOneAnimalAuctions(id);
     const marketParams = await scanService.fetchDuckMarketPrice(
-        turtle.farmingPower,
+        turtle.basePower,
         turtle.canBreed,
-        turtle.achievements.a && turtle.achievements.a.length > 0,
+        turtle.achievements.length > 0,
         turtle.name.split('-')[1],
     );
     const eggPrice = await getEggPrice();
     const wavesPrice = await getWavesPrice();
-    const currentPrice = turtle.onSale ? turtle.startPrice / 1e8 : marketParams.marketPrice / 1e8;
+    const currentPrice = auctionData.startPrice / 1e8 || marketParams.marketPrice / 1e8;
+
     const priceParams = {
         priceType: auctionId ? 'SOLD FOR' : turtle.onSale ? 'START PRICE' : 'MARKET PRICE',
         price: currentPrice,
         priceInUsd: Math.round(currentPrice * eggPrice),
-        currencyName: turtle.eggSell || !turtle.onSale ? 'EGG' : 'WAVES',
+        currencyName: auctionData.currency,
         showOnSale: turtle.onSale ? 'block' : 'none',
         showInitialPrice: turtle.onSale ? 'block' : 'none',
     };
@@ -69,40 +77,44 @@ export const getTurtlePreviewImage = async (id: string, auctionId?: string): Pro
             auctionDetails.eggSell || !turtle.onSale ? priceParams.price * eggPrice : priceParams.price * wavesPrice,
         );
     }
-    const achievementParams = {};
-    for (let k = 0; k < 3; k++) {
-        achievementParams[`achievement${k}Status`] =
-            turtle.achievements.a && turtle.achievements.a.length > k ? 'auto' : 'none';
-        achievementParams[`achievement${k}ImageSVG`] =
-            turtle.achievements.a && turtle.achievements.a.length > k ? achievementsBody[turtle.achievements.a[k]] : '';
-        achievementParams[`achievement${k}Name`] =
-            turtle.achievements.a && turtle.achievements.a.length > k
-                ? engLanguageFile.achievement[turtle.achievements.a[k]].toUpperCase()
-                : '';
-    }
-    log(genoType);
+
+    let achievementsBlock = '';
+
+    turtle.achievements.forEach((achievementKey) => {
+        const achievementName =
+            engLanguageFile.achievement[achievementKey]?.toUpperCase().replace(`{{ANIMALTYPE}}`, 'DUCK') || '';
+        const achievementImg = achievementsBody[achievementKey] || '';
+
+        achievementsBlock += `
+               <div class="content-group__content">
+                   <img src="data:image/png;base64, ${achievementImg}" />
+                   <span>${escapeHtml(achievementName)}</span>
+               </div>
+           `;
+    });
+
     const renderParams = {
-        turtleUrl: `${IMAGES_SERVICE_URL}/api/images/TRTL-${genoType}-GG.svg`,
+        turtleUrl: animalDetails.image,
         name: animalDetails.name,
-        number: turtle.achievements.n,
-        rarity: turtle.farmingPower.toFixed(0),
+        number: turtle.issueNumber,
         ...priceParams,
         priceInUsd: formatCurrency(priceParams.priceInUsd),
-        achievementsStatus: turtle.achievements.a && turtle.achievements.a.length > 0 ? 'auto' : 'none',
-        noAchievementsStatus: !turtle.achievements.a || turtle.achievements.a.length === 0 ? 'auto' : 'none',
+        achievementsStatus: turtle.achievements && turtle.achievements.length > 0 ? 'auto' : 'none',
+        noAchievementsStatus: !turtle.achievements || turtle.achievements.length === 0 ? 'auto' : 'none',
         substrateSVG: getDuckPreviewColorSubstrate(color),
         breedStatusText: turtle.canBreed ? 'Breedable' : 'Sterile',
-        breedColor: turtle.canBreed ? '3f976e' : 'ec2121',
+        breedColor: turtle.canBreed ? '#3f976e' : '#ec2121',
+        fpColor: getFPColor(turtle.farmingPower || turtle.basePower),
+        power: turtle.farmingPower || turtle.basePower,
         fullColor,
-        rarityColor: turtle.farmingPower > 800 ? '7266ba' : turtle.farmingPower > 225 ? '4180FF' : '37bc9b',
-        ...achievementParams,
+        achievementsBlock,
     };
 
     let turtlePreviewBody = filesContent.turtleWithAchievements;
     Object.keys(renderParams).forEach((key) => {
         const regExp = new RegExp(`{{${key}}}`, 'igm');
         const escapedValue =
-            renderParams[key] && key.indexOf('SVG') !== -1
+            key === 'achievementsBlock' || key.indexOf('SVG') !== -1
                 ? renderParams[key]
                 : escapeHtml(renderParams[key]?.toString() ?? '');
         turtlePreviewBody = turtlePreviewBody.replace(regExp, escapedValue);

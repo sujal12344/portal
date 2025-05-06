@@ -3,7 +3,7 @@ import imageToBase64 from 'image-to-base64';
 import path from 'path';
 import puppeteer from 'puppeteer';
 
-import { ACHIEVEMENT_TYPES, DUCK_COLORS } from '$shared/constants';
+import { ACHIEVEMENT_TYPES, DUCK_COLORS, EGG_DECIMALS } from '$shared/constants';
 import { getProperty, isDevEnv } from '$shared/utils';
 
 import { toEggs } from '$shared/domain/amounts';
@@ -19,6 +19,9 @@ import { escapeHtml } from '../common';
 import { getDuckPreviewColorSubstrate } from './utils/colorSubstrate';
 import { engLanguageFile, filesContent } from './utils/importFiles';
 import { getEggPrice, getWavesPrice } from './utils/tokenPrice';
+import { Duck, EnrichedDuck } from '$shared/types/cache-api';
+import { DuckConnection, IDuckDetailsV2 } from '$shared/types/ducks';
+import { NftLocks } from '$shared/types/assets';
 
 const __dirname = path.resolve();
 
@@ -38,40 +41,21 @@ for (const filename of Object.keys(ACHIEVEMENT_TYPES)) {
 
 const puppeteerOptions = { args: ['--no-sandbox', '--disable-setuid-sandbox'] };
 
-export const renderImage = async (html = '', width = 1600, height = 836): Promise<string | void | Buffer> => {
+export const renderImage = async (html = '', width = 1600, height = 836): Promise<string | Buffer> => {
     const browser = await puppeteer.launch(puppeteerOptions);
     const page = await browser.newPage();
-    await page.setViewport({
-        width,
-        height,
-    });
+    await page.setViewport({ width, height });
     await page.setContent(html);
     const content = await page.$('body');
-    const imageBuffer = await content.screenshot({ omitBackground: true });
+    const imageBuffer = await content.screenshot();
     await page.close();
     await browser.close();
+
     return imageBuffer;
 };
 
 function getFarmPreviewBody(length) {
-    if (length === 0) {
-        return filesContent.farmZeroDuck;
-    }
-    if (length === 1) {
-        return filesContent.farmOneDuck;
-    }
-    if (length === 2) {
-        return filesContent.farmTwoDucks;
-    }
-    if (length === 3) {
-        return filesContent.farmThreeDucks;
-    }
-    if (length === 4 || length === 5) {
-        return filesContent.farmFourDucks;
-    }
-    if (length >= 6) {
-        return filesContent.farmSixDucks;
-    }
+    return filesContent.farmDucks;
 }
 
 const getItemReward = (reward: TRewardPreview) => {
@@ -153,79 +137,88 @@ export const getRewardPreviewImage = async (id: string): Promise<string | void |
 
 export const getDuckPreviewImage = async (id: string, auctionId?: string): Promise<string | void | Buffer> => {
     await Promise.all(imagesPromises);
-    const duck = await ducksService.getOneDuckDetails(id);
-    const { duckDetails, fullColor, genoType, color } = ducksService.getDuckParametersFromGenotype(duck.name);
+    const duck = await ducksService.getOneDuckDetailsV2(id, true);
+    const auctionData = await auctionService.getOneAnimalAuctions(id);
+    const { animalDetails, fullColor, color } = ducksService.getAnimalParameters(
+        duck.name,
+        duck.assetId,
+        duck.connections,
+        duck.locks,
+    );
+
     const marketParams = await scanService.fetchDuckMarketPrice(
         duck.rarity,
         duck.canBreed,
-        duck.achievements.a && duck.achievements.a.length > 0,
+        duck.achievements.length > 0,
         duck.name.split('-')[1],
     );
     const eggPrice = await getEggPrice();
     const wavesPrice = await getWavesPrice();
+    const currentPrice = auctionData.startPrice / 1e8 || marketParams.marketPrice / 1e8;
 
-    const currentPrice = duck.onSale ? duck.startPrice / 1e8 : marketParams.marketPrice / 1e8;
     const priceParams = {
         priceType: auctionId ? 'SOLD FOR' : duck.onSale ? 'START PRICE' : 'MARKET PRICE',
         price: currentPrice,
         priceInUsd: Math.round(currentPrice * eggPrice),
-        currencyName: duck.eggSell || !duck.onSale ? 'EGG' : 'WAVES',
+        currencyName: auctionData.currency,
         showOnSale: duck.onSale ? 'block' : 'none',
         showInitialPrice: duck.onSale ? 'block' : 'none',
     };
-    let auctionDetails;
-    if (auctionId) {
-        auctionDetails = await auctionService.fetchAuctionDetails(auctionId);
-        priceParams.price = auctionDetails.startPrice / 1e8;
-        priceParams.currencyName = auctionDetails.eggSell ? 'EGG' : 'WAVES';
-        if (auctionDetails.finalPrice) {
+    if (auctionData) {
+        priceParams.price = auctionData.startPrice / 1e8;
+        priceParams.currencyName = auctionData.currency;
+        if (auctionData.finalPrice) {
             priceParams.priceType = 'SOLD FOR';
             priceParams.showInitialPrice = 'none';
-            priceParams.price = auctionDetails.finalPrice / 1e8;
+            priceParams.price = auctionData.finalPrice / 1e8;
         } else {
             priceParams.priceType = 'START PRICE';
             priceParams.showInitialPrice = 'block';
         }
         priceParams.priceInUsd = Math.round(
-            auctionDetails.eggSell || !duck.onSale ? priceParams.price * eggPrice : priceParams.price * wavesPrice,
+            auctionData.currency === 'EGG' || !duck.onSale
+                ? priceParams.price * eggPrice
+                : priceParams.price * wavesPrice,
         );
     }
 
-    const achievementParams = {};
-    for (let k = 0; k < 3; k++) {
-        achievementParams[`achievement${k}Status`] =
-            duck.achievements.a && duck.achievements.a.length > k ? 'auto' : 'none';
-        achievementParams[`achievement${k}ImageSVG`] =
-            duck.achievements.a && duck.achievements.a.length > k ? achievementsBody[duck.achievements.a[k]] : '';
-        achievementParams[`achievement${k}Name`] =
-            duck.achievements.a && duck.achievements.a.length > k
-                ? engLanguageFile.achievement[duck.achievements.a[k]].toUpperCase()
-                : '';
-    }
-    const druck = helperService.assetIdAsFloat(id) > 0.5 ? '1' : '2';
+    let achievementsBlock = '';
+
+    duck.achievements.forEach((achievementKey) => {
+        const achievementName =
+            engLanguageFile.achievement[achievementKey]?.toUpperCase().replace(`{{ANIMALTYPE}}`, 'DUCK') || '';
+        const achievementImg = achievementsBody[achievementKey] || '';
+
+        achievementsBlock += `
+            <div class="content-group__content">
+                <img src="data:image/png;base64, ${achievementImg}" />
+                <span>${escapeHtml(achievementName)}</span>
+            </div>
+        `;
+    });
 
     const renderParams = {
-        duckUrl: `${IMAGES_SERVICE_URL}/api/images/DUCK-${genoType}-GG.svg?druck=${druck}`,
-        name: duckDetails.name,
-        number: duck.achievements.n,
-        rarity: duck.rarity.toFixed(0),
+        duckUrl: animalDetails.image,
+        name: animalDetails.name,
+        number: duck.issueNumber,
+        rarity: duck.rarity,
         ...priceParams,
         priceInUsd: formatCurrency(priceParams.priceInUsd),
-        achievementsStatus: duck.achievements.a && duck.achievements.a.length > 0 ? 'auto' : 'none',
-        noAchievementsStatus: !duck.achievements.a || duck.achievements.a.length === 0 ? 'auto' : 'none',
+        achievementsStatus: duck.achievements.length > 0 ? 'auto' : 'none',
+        noAchievementsStatus: duck.achievements.length === 0 ? 'auto' : 'none',
         substrateSVG: getDuckPreviewColorSubstrate(color),
         breedStatusText: duck.canBreed ? 'Breedable' : 'Sterile',
         breedColor: duck.canBreed ? '3f976e' : 'ec2121',
         fullColor,
         eggProduction: duck.eggProduction,
         rarityColor: duck.rarity === 100 ? '7266ba' : duck.rarity > 50 ? '4180FF' : '37bc9b',
-        ...achievementParams,
+        achievementsBlock,
     };
     let duckPreviewBody = filesContent.duckWithAchievements;
     Object.keys(renderParams).forEach((key) => {
         const regExp = new RegExp(`{{${key}}}`, 'igm');
         const escapedValue =
-            renderParams[key] && key.indexOf('SVG') !== -1
+            key === 'achievementsBlock' || key.indexOf('SVG') !== -1
                 ? renderParams[key]
                 : escapeHtml(renderParams[key]?.toString() ?? '');
         duckPreviewBody = duckPreviewBody.replace(regExp, escapedValue);
@@ -238,17 +231,22 @@ export const getDuckPreviewImage = async (id: string, auctionId?: string): Promi
     return renderImage(duckPreviewBody);
 };
 
-function getDuckProperty(duck) {
-    const { duckDetails, color } = ducksService.getDuckParametersFromGenotype(duck.name);
+function getDuckProperty(duck: Duck) {
+    const { animalDetails, color } = ducksService.getAnimalParameters(
+        duck.name,
+        duck.assetId,
+        duck.connections as Omit<DuckConnection, 'duckId'>[],
+        duck.locks as NftLocks[],
+    );
 
     return {
         color: `#${DUCK_COLORS[color]}`,
-        img: duckDetails.image,
+        img: animalDetails.image,
     };
 }
 
 export const getFarmPreviewImage = async (address: string): Promise<string | void | Buffer> => {
-    const { data: ducks } = await ducksService.fetchDucksOnAddress(address);
+    const { data: ducks } = await ducksService.fetchDucksOnAddress(address, { details: true, size: 200_000 });
     const duckPrices = await scanService.getDucksMarketPrice(ducks);
     const wavesPrice = await getWavesPrice();
     const totalPriceInWaves = duckPrices.reduce(
@@ -257,10 +255,11 @@ export const getFarmPreviewImage = async (address: string): Promise<string | voi
     );
     const farmCapitalization = (totalPriceInWaves / 100000000) * wavesPrice;
     const eggToClaim = ducks
-        .map((duck) => duck.farmingParams.toClaim ?? 0)
+        .map((duck) => duck?.farmingParams?.toClaim ?? 0)
         .reduce((accumulator, toClaim) => accumulator + toClaim, 0);
 
-    const eggProduction: number = ducks
+    const eggProduction: number = (ducks as EnrichedDuck[])
+        .filter((duck) => duck.farmingPower)
         .map((duck) => Number(duck.eggProduction) ?? 0)
         .reduce((acc, eggPrd) => acc + eggPrd, 0);
 
@@ -271,41 +270,28 @@ export const getFarmPreviewImage = async (address: string): Promise<string | voi
             minimumFractionDigits: 0,
         }).format(Number(farmCapitalization.toFixed(0))),
         duckNumber: ducks.length,
-        eggToClaim: eggToClaim.toFixed(2),
+        eggToClaim: (eggToClaim / EGG_DECIMALS).toFixed(2),
         eggProduction: eggProduction.toFixed(2),
 
-        duck1img: '',
-        duck1color: '',
-        duck2img: '',
-        duck2color: '',
-        duck3img: '',
-        duck3color: '',
-        duck4img: '',
-        duck4color: '',
-        duck5img: '',
-        duck5color: '',
-        duck6img: '',
-        duck6color: '',
-        duck7img: '',
-        duck7color: '',
-        duck8img: '',
-        duck8color: '',
-        duck9img: '',
-        duck9color: '',
+        ducksBlock: '',
     };
 
-    for (let i = 0; i < ducks.length; i++) {
-        const duckData = getDuckProperty(ducks[i]);
-        renderParams[`duck${i + 1}img`] = duckData.img;
-        renderParams[`duck${i + 1}color`] = duckData.color;
-    }
-
+    const ducksOnFarming = ducks.filter((duck) => duck.farmingPower).sort((a, b) => b.farmingPower - a.farmingPower);
+    let ducksBlock = '';
+    ducksOnFarming.forEach((duck, index) => {
+        if (index > 8) return;
+        const duckData = getDuckProperty(duck);
+        ducksBlock += `
+            <img class="x2" src="${escapeHtml(duckData.img)}" style="background-color: ${escapeHtml(duckData.color)};" />
+        `;
+    });
     let farmPreviewBody = getFarmPreviewBody(ducks.length);
+    renderParams.ducksBlock = ducksBlock;
 
     Object.keys(renderParams).forEach((key) => {
         const regExp = new RegExp(`{{${key}}}`, 'igm');
         const escapedValue =
-            renderParams[key] && key === 'duckSVG' ? renderParams[key] : escapeHtml(renderParams[key].toString());
+            key === 'ducksBlock' || key === 'duckSVG' ? renderParams[key] : escapeHtml(renderParams[key].toString());
         farmPreviewBody = farmPreviewBody.replace(regExp, escapedValue);
     });
 

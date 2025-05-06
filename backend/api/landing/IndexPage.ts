@@ -7,6 +7,12 @@ import ducksService from '../../services/DucksService';
 import mutantsService from '../../services/MutantsService';
 import turtlesService from '../../services/TurtlesService';
 import { escapeHtml } from '../common';
+import { AllAnimalProps, AnimalType } from '$shared/types/animals';
+import caninesService from '../../services/CaninesService';
+import eaglesService from '../../services/EaglesService';
+import felinesService from '../../services/FelinesService';
+import cacheService from '../../services/CacheService';
+import { engLanguageFile } from '../images/utils/importFiles';
 
 const indexPath = path.resolve(__dirname, '../build/index.html');
 const indexFileContent = fs.readFileSync(indexPath, { encoding: 'utf8' });
@@ -25,6 +31,7 @@ const sendIndex = async (req, res) => {
 
     const sendFile = (pageParams) => {
         if (sentResponse) return;
+
         const renderParams = pageParams || defaultPageParams;
         let indexPageBody = indexFileContent;
         Object.keys(renderParams).forEach((key) => {
@@ -46,155 +53,145 @@ const sendIndex = async (req, res) => {
             const pageUrl = pathParts[1];
             const parameter = pathParts.length > 2 ? pathParts[2] : null;
             let _pageParams = defaultPageParams;
-            switch (pageUrl) {
-                case 'portfolio': {
-                    if (!parameter) return sendFile(defaultPageParams);
-                    _pageParams = {
-                        ..._pageParams,
-                        title: `Portfolio of ${parameter} – Arkimals`,
-                        description: `The Duck Empire of ${parameter} as WavesDucks.com.`,
-                        // preview_image: `${getDomain()}/img/waves-duck-hunters.png`
-                        preview_image: `${getDomain()}/api/v1/preview/portfolio/${parameter}.png`,
-                    };
-                    break;
-                }
-                case 'duck': {
-                    const cacheIdString = defaultPageParams.cacheId ? `&cacheId=${defaultPageParams.cacheId}` : '';
-                    const auctionIdString = req.query.auctionId ? `&auctionId=${req.query.auctionId}` : '';
+            const cacheIdString = defaultPageParams.cacheId ? `&cacheId=${defaultPageParams.cacheId}` : '';
+            const auctionIdString = req.query.auctionId ? `&auctionId=${req.query.auctionId}` : '';
 
-                    setTimeout(() => {
-                        if (!sentResponse) {
-                            defaultPageParams.preview_image = `${getDomain()}/api/v1/preview/duck/${parameter}.png?t=${Date.now()}${cacheIdString}${auctionIdString}`;
-                            sendFile(defaultPageParams);
-                        }
-                    }, 7000);
+            if (Object.values(AnimalType).includes(pageUrl.toUpperCase())) {
+                setTimeout(() => {
+                    if (!sentResponse) {
+                        defaultPageParams.preview_image = `${getDomain()}/api/v1/preview/${pageUrl}/${parameter}.png?t=${Date.now()}${cacheIdString}${auctionIdString}`;
+                        sendFile(defaultPageParams);
+                    }
+                }, 7000);
 
-                    const duck = await ducksService.getOneDuckDetailsV2(parameter);
-                    const { generationName, fullColorName, duckDetails } = ducksService.getDuckParametersFromGenotype(
-                        duck.name,
-                    );
+                let animalService;
+                switch (pageUrl.toUpperCase()) {
+                    case AnimalType.DUCKS:
+                        animalService = ducksService;
+                        break;
+                    case AnimalType.TURTLES:
+                        animalService = turtlesService;
+                        break;
+                    case AnimalType.CANINES:
+                        animalService = caninesService;
+                        break;
+                    case AnimalType.FELINES:
+                        animalService = felinesService;
+                        break;
+                    case AnimalType.MUTANTS:
+                        animalService = mutantsService;
+                        break;
+                    case AnimalType.EAGLES:
+                        animalService = eaglesService;
+                        break;
+                }
+                const animal = (await animalService.getOneAnimalDetailsV2(parameter, true)) as AllAnimalProps;
+                const { generationName, fullColorName, animalDetails } = animalService.getAnimalParametersFromGenotype(
+                    animal.name,
+                );
 
-                    _pageParams = {
-                        title: `${duckDetails.name} (${generationName} on ${fullColorName}) with ${duck.rarity.toFixed(
-                            0,
-                        )}% rarity – Arkimals`,
-                        description: `${duckDetails.name} duck with rarity ${duck.rarity.toFixed(0)}% – Arkimals`,
-                        cacheId: defaultPageParams.cacheId,
-                        preview_image: `${getDomain()}/api/v1/preview/duck/${parameter}.png?t=${Date.now()}${cacheIdString}${auctionIdString}`,
-                    };
-                    break;
-                }
-                case 'spencerx': {
-                    _pageParams = {
-                        ..._pageParams,
-                        title: `SpencerX – Arkimals`,
-                        description: `SpencerX introduces a series of personalized NFT ducks with 100% rarity`,
-                        preview_image: `${getDomain()}/img/spencerx/sharing.png`,
-                    };
-                    break;
-                }
-                case 'pokraslampas': {
-                    _pageParams = {
-                        ..._pageParams,
-                        title: `Pokras Lampas – Arkimals`,
-                        description: `Pokras Lampas introduces a series of personalized NFT ducks with 100% rarity`,
-                        preview_image: `${getDomain()}/img/pokras/sharing.png`,
-                    };
-                    break;
-                }
-                case 'yan': {
-                    _pageParams = {
-                        ..._pageParams,
-                        title: `Petr Yan – Arkimals`,
-                        description: `Petr Yan introduces a personalized NFT duck with 100% rarity`,
-                        preview_image: `${getDomain()}/img/yan/sharing.png`,
-                    };
-                    break;
-                }
-                case 'hunt': {
-                    _pageParams = {
-                        ..._pageParams,
-                        title: `Arkimals Hunt`,
-                        description: `Hunt for rewards hidden all around you in augmented reality`,
-                        preview_image: `${getDomain()}/img/hunt/sharing.png`,
-                    };
-                    break;
-                }
-                case 'reward': {
-                    _pageParams = {
-                        ..._pageParams,
-                        title: `Arkimals Hunt`,
-                        description: `Hunt for rewards hidden all around you in augmented reality`,
-                        preview_image: `${getDomain()}/api/v1/preview/reward/${parameter}.png?t=${Date.now()}`,
-                    };
-                    break;
-                }
-                case 'turtle': {
-                    const cacheIdString = defaultPageParams.cacheId ? `&cacheId=${defaultPageParams.cacheId}` : '';
-                    const auctionIdString = req.query.auctionId ? `&auctionId=${req.query.auctionId}` : '';
+                const text =
+                    'rarity' in animal
+                        ? `with ${animal.rarity}% rarity`
+                        : `${generationName} with ${new Set(animal.genotype.split('-')[0]).size} different genes`;
+                _pageParams = {
+                    title: `${animalDetails.name} (${generationName} on ${fullColorName}) ${text} – Arkimals`,
+                    description: `${animalDetails.name} ${pageUrl} ${text} – Arkimals`,
+                    cacheId: defaultPageParams.cacheId,
+                    preview_image: `${getDomain()}/api/v1/preview/${pageUrl}/${parameter}.png?t=${Date.now()}${cacheIdString}${auctionIdString}`,
+                };
 
-                    setTimeout(() => {
-                        if (!sentResponse) {
-                            defaultPageParams.preview_image = `${getDomain()}/api/v1/preview/turtle/${parameter}.png?t=${Date.now()}${cacheIdString}${auctionIdString}`;
-                            sendFile(defaultPageParams);
-                        }
-                    }, 7000);
+                return sendFile(_pageParams);
+            } else {
+                switch (pageUrl) {
+                    case 'portfolio': {
+                        if (!parameter) return sendFile(defaultPageParams);
+                        _pageParams = {
+                            ..._pageParams,
+                            title: `Portfolio of ${parameter} – Arkimals`,
+                            description: `The Duck Empire of ${parameter} as WavesDucks.com.`,
+                            // preview_image: `${getDomain()}/img/waves-duck-hunters.png`
+                            preview_image: `${getDomain()}/api/v1/preview/portfolio/${parameter}.png`,
+                        };
+                        break;
+                    }
+                    case 'item': {
+                        const getNestedValue = (obj, path) => {
+                            return path.split('.').reduce((acc, key) => acc && acc[key], obj);
+                        };
 
-                    const turtle = await turtlesService.getOneAnimalDetailsV2(parameter);
-                    const { generationName, animalDetails } = turtlesService.getAnimalParametersFromGenotype(
-                        turtle.name,
-                    );
+                        setTimeout(() => {
+                            if (!sentResponse) {
+                                defaultPageParams.preview_image = `${getDomain()}/api/v1/preview/item/${parameter}.png?t=${Date.now()}${cacheIdString}${auctionIdString}`;
+                                sendFile(defaultPageParams);
+                            }
+                        }, 7000);
+                        const item = await cacheService.fetchItem(parameter);
+                        _pageParams = {
+                            title: getNestedValue(
+                                engLanguageFile,
+                                `artefacts.types.${item.name.replace(/\-/g, '_').toLowerCase()}.title`,
+                            ),
+                            description: getNestedValue(
+                                engLanguageFile,
+                                `artefacts.types.${item.name.replace(/\-/g, '_').toLowerCase()}.description`,
+                            ),
+                            cacheId: defaultPageParams.cacheId,
+                            preview_image: `${getDomain()}/api/v1/preview/item/${parameter}.png?t=${Date.now()}${cacheIdString}${auctionIdString}`,
+                        };
+                        break;
+                    }
+                    case 'spencerx': {
+                        _pageParams = {
+                            ..._pageParams,
+                            title: `SpencerX – Arkimals`,
+                            description: `SpencerX introduces a series of personalized NFT ducks with 100% rarity`,
+                            preview_image: `${getDomain()}/img/spencerx/sharing.png`,
+                        };
+                        break;
+                    }
+                    case 'pokraslampas': {
+                        _pageParams = {
+                            ..._pageParams,
+                            title: `Pokras Lampas – Arkimals`,
+                            description: `Pokras Lampas introduces a series of personalized NFT ducks with 100% rarity`,
+                            preview_image: `${getDomain()}/img/pokras/sharing.png`,
+                        };
+                        break;
+                    }
+                    case 'yan': {
+                        _pageParams = {
+                            ..._pageParams,
+                            title: `Petr Yan – Arkimals`,
+                            description: `Petr Yan introduces a personalized NFT duck with 100% rarity`,
+                            preview_image: `${getDomain()}/img/yan/sharing.png`,
+                        };
+                        break;
+                    }
+                    case 'hunt': {
+                        _pageParams = {
+                            ..._pageParams,
+                            title: `Arkimals Hunt`,
+                            description: `Hunt for rewards hidden all around you in augmented reality`,
+                            preview_image: `${getDomain()}/img/hunt/sharing.png`,
+                        };
+                        break;
+                    }
+                    case 'reward': {
+                        _pageParams = {
+                            ..._pageParams,
+                            title: `Arkimals Hunt`,
+                            description: `Hunt for rewards hidden all around you in augmented reality`,
+                            preview_image: `${getDomain()}/api/v1/preview/reward/${parameter}.png?t=${Date.now()}`,
+                        };
+                        break;
+                    }
 
-                    _pageParams = {
-                        title: `${animalDetails.name} (${generationName} with ${turtle.farmingPower} farm power – Arkimals`,
-                        description: `${animalDetails.name} turtle with farm power ${turtle.farmingPower} – Arkimals`,
-                        cacheId: defaultPageParams.cacheId,
-                        preview_image: `${getDomain()}/api/v1/preview/turtle/${parameter}.png?t=${Date.now()}${cacheIdString}${auctionIdString}`,
-                    };
-                    break;
+                    default:
+                        return sendFile(defaultPageParams);
                 }
-                case 'item': {
-                    const cacheIdString = defaultPageParams.cacheId ? `&cacheId=${defaultPageParams.cacheId}` : '';
-                    const auctionIdString = req.query.auctionId ? `&auctionId=${req.query.auctionId}` : '';
-                    setTimeout(() => {
-                        if (!sentResponse) {
-                            defaultPageParams.preview_image = `${getDomain()}/api/v1/preview/item/${parameter}.png?t=${Date.now()}${cacheIdString}${auctionIdString}`;
-                            sendFile(defaultPageParams);
-                        }
-                    }, 7000);
-                    const item = await artefactService.getArtefactDetails(parameter);
-                    _pageParams = {
-                        title: `${item.type}`,
-                        description: `${item.description}`,
-                        cacheId: defaultPageParams.cacheId,
-                        preview_image: `${getDomain()}/api/v1/preview/item/${parameter}.png?t=${Date.now()}${cacheIdString}${auctionIdString}`,
-                    };
-                    break;
-                }
-                case 'mutant': {
-                    const cacheIdString = defaultPageParams.cacheId ? `&cacheId=${defaultPageParams.cacheId}` : '';
-                    const auctionIdString = req.query.auctionId ? `&auctionId=${req.query.auctionId}` : '';
-                    setTimeout(() => {
-                        if (!sentResponse) {
-                            defaultPageParams.preview_image = `${getDomain()}/api/v1/preview/mutant/${parameter}.png?t=${Date.now()}${cacheIdString}${auctionIdString}`;
-                            sendFile(defaultPageParams);
-                        }
-                    }, 7000);
-                    const mutant = await mutantsService.getOneMutantDetailsV2(parameter);
-                    _pageParams = {
-                        title: `${mutant.name}`,
-                        description: `${mutant.name} mutant with farm power ${mutant.farmingPower.toFixed(
-                            0,
-                        )} – Waves Ducks`,
-                        cacheId: defaultPageParams.cacheId,
-                        preview_image: `${getDomain()}/api/v1/preview/mutant/${parameter}.png?t=${Date.now()}${cacheIdString}${auctionIdString}`,
-                    };
-                    break;
-                }
-                default:
-                    return sendFile(defaultPageParams);
+                return sendFile(_pageParams);
             }
-            return sendFile(_pageParams);
         }
         return sendFile(defaultPageParams);
     } catch (e) {

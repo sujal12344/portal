@@ -31,7 +31,7 @@ const auctionsRepository = {
                 $unset: 'nfts',
             },
             { $unset: ['_id', '__v'] },
-        ]);
+        ]).then((results) => results.reverse());
     },
 
     getUserOpenBids: async (address: string): Promise<Internal.BidEntity[]> => {

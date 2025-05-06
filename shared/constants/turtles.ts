@@ -65,10 +65,9 @@ export const TURTLE_COLORS = {
 };
 
 export const TurtleColorNames = {
-    B: 'Blue',
-    R: 'Red',
-    Y: 'Yellow',
+    R: 'Gray',
     G: 'Green',
-    J: 'Jackpot',
+    D: 'Red',
+    S: 'Yellow',
     U: 'Purple',
 };

@@ -9,6 +9,8 @@ import { getDuckPreviewImage, getFarmPreviewImage, getRewardPreviewImage } from 
 import { getItemPreviewImage } from './getItemPreviewImage';
 import { getMutantPreviewImage } from './getMutantPreviewImage';
 import { getTurtlePreviewImage } from './getTurtlePreviewImage';
+import { AnimalType } from '$shared/types/animals';
+import { getAnimalPreviewImage } from './getAnimalPreviewImage';
 
 const previewsCache = {};
 const getCacheKey = (id, cacheId) => `${id}-${cacheId}`;
@@ -21,12 +23,10 @@ ImageRoutes.get('/preview/:type/:id', async (req, res) => {
     const auctionId = req.query.auctionId ? (req.query.auctionId as string) : null;
 
     if (
-        type !== 'duck' &&
+        !Object.values(AnimalType).includes(type.toUpperCase() as AnimalType) &&
         type !== 'portfolio' &&
         type !== 'reward' &&
-        type !== 'turtle' &&
-        type !== 'item' &&
-        type !== 'mutant'
+        type !== 'item'
     ) {
         res.sendStatus(404);
         return;
@@ -42,7 +42,6 @@ ImageRoutes.get('/preview/:type/:id', async (req, res) => {
 
     try {
         let imageBuffer;
-
         if (type === 'reward') {
             imageBuffer = await getRewardPreviewImage(id);
         } else if (type === 'duck') {
@@ -52,9 +51,11 @@ ImageRoutes.get('/preview/:type/:id', async (req, res) => {
         } else if (type == 'turtle') {
             imageBuffer = await getTurtlePreviewImage(id, auctionId);
         } else if (type == 'item') {
-            imageBuffer = await getItemPreviewImage(id, auctionId);
+            imageBuffer = await getItemPreviewImage(id);
         } else if (type == 'mutant') {
             imageBuffer = await getMutantPreviewImage(id, auctionId);
+        } else if (Object.values(AnimalType).includes(type.toUpperCase() as AnimalType)) {
+            imageBuffer = await getAnimalPreviewImage(id, type.toUpperCase() as AnimalType, auctionId);
         }
 
         res.set('Content-Type', 'image/png');
@@ -67,13 +68,12 @@ ImageRoutes.get('/preview/:type/:id', async (req, res) => {
 
 ImageRoutes.get('/preview/preload/:type/:id', async (req, res) => {
     const type = req.params.type;
+
     if (
-        type !== 'duck' &&
+        !Object.values(AnimalType).includes(type.toUpperCase() as AnimalType) &&
         type !== 'portfolio' &&
         type !== 'reward' &&
-        type !== 'turtle' &&
-        type !== 'item' &&
-        type !== 'mutant'
+        type !== 'item'
     ) {
         log(`preload error`);
         res.sendStatus(404);
@@ -93,9 +93,15 @@ ImageRoutes.get('/preview/preload/:type/:id', async (req, res) => {
         } else if (type == 'turtle') {
             previewsCache[getCacheKey(id, cacheId)] = await getTurtlePreviewImage(id, auctionId);
         } else if (type == 'item') {
-            previewsCache[getCacheKey(id, cacheId)] = await getItemPreviewImage(id, auctionId);
+            previewsCache[getCacheKey(id, cacheId)] = await getItemPreviewImage(id);
         } else if (type == 'mutant') {
             previewsCache[getCacheKey(id, cacheId)] = await getMutantPreviewImage(id, auctionId);
+        } else if (Object.values(AnimalType).includes(type.toUpperCase() as AnimalType)) {
+            previewsCache[getCacheKey(id, cacheId)] = await getAnimalPreviewImage(
+                id,
+                type.toUpperCase() as AnimalType,
+                auctionId,
+            );
         }
         res.json({
             id,
@@ -127,6 +133,12 @@ ImageRoutes.get('/mutants/:filename', async (req, res) => {
     const [name, ext] = filename.split('.');
 
     res.redirect(urlString(`${IMAGES_SERVICE_URL}/api/images/MTNT-${name}-GG.${ext}`, { ...req.query } as any));
+});
+ImageRoutes.get('/eagles/:filename', async (req, res) => {
+    const { filename } = req.params;
+    const [name, ext] = filename.split('.');
+
+    res.redirect(urlString(`${IMAGES_SERVICE_URL}/api/images/EAGL-${name}-GG.${ext}`, { ...req.query } as any));
 });
 
 ImageRoutes.get('/perches/:filename', (req, res) => {

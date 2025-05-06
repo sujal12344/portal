@@ -125,7 +125,7 @@ export interface IMutantParamsFromGenotype {
     genoType: string;
     generation: string;
     color: string;
-    mutantInfo: {
+    animalDetails: {
         image: string;
         name: string;
     };

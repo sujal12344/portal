@@ -89,9 +89,13 @@ export const getLockedDucks = async (
     };
 };
 
-export const getDucksOnSale = async (pagination?: Pagination, sort?: Sort): Promise<Paged<External.DuckEntity>> => {
+export const getDucksOnSale = async (
+    pagination?: Pagination,
+    sort?: Sort,
+    assetIds?: string[],
+): Promise<Paged<External.DuckEntity>> => {
     const { page, size } = withFallbackPaging(pagination);
-    const [ducks] = await Promise.all([ducksRepository.getDucksOnSale(sort, { page, size })]);
+    const [ducks] = await Promise.all([ducksRepository.getDucksOnSale(sort, { page, size }, assetIds)]);
 
     return {
         data: ducks[0].data.map(convertDuck),

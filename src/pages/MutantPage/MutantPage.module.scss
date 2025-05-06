@@ -120,3 +120,21 @@
         padding-bottom: 80px;
     }
 }
+
+.tags,
+.achievements {
+    justify-content: center;
+}
+
+.achievements {
+    display: flex;
+    margin-top: 5px;
+}
+
+.achievement {
+    height: 26px;
+
+    & + & {
+        margin-left: 10px;
+    }
+}

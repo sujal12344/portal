@@ -111,7 +111,7 @@ abstract class CommonMutantsService {
         }));
     };
 
-    getOneMutantDetailsV2 = async (nftId: string, details?: boolean): Promise<IMutantDetailsLocked> => {
+    getOneAnimalDetailsV2 = async (nftId: string, details?: boolean): Promise<IMutantDetailsLocked> => {
         const { data } = await this.helperService.http.get<any>(urlString(`${this.API_URL}/v2/mutants/${nftId}`), {});
 
         const animal = data.entity;
@@ -191,7 +191,7 @@ abstract class CommonMutantsService {
         return `${this.IMAGES_SERVICE_URL}/api/mutants/${assetId}.svg?data=${encodedPayload}`;
     };
 
-    getMutantParametersFromGenotype = (
+    getAnimalParametersFromGenotype = (
         name: string,
         { assetId, cacheTs }: { assetId?: string; cacheTs?: number } = {},
     ): IMutantParamsFromGenotype => {
@@ -206,7 +206,7 @@ abstract class CommonMutantsService {
             ? MUTANT_GENERATION_NAMES[generation]
             : { name: generation, number: 'N/A', color: 'bg-inverse' };
 
-        const mutantInfo = {
+        const animalDetails = {
             image: assetId
                 ? this.getAnimalImageByAssetId(assetId, { cacheTs })
                 : this.getImageByGenotype(`${genoType}-${generationColor}`),
@@ -219,7 +219,7 @@ abstract class CommonMutantsService {
             genoType,
             generation,
             color,
-            mutantInfo,
+            animalDetails,
             fullColor,
             generationName,
             bgColor,

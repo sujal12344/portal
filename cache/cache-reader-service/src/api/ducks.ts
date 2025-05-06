@@ -29,12 +29,13 @@ ducksRouter.get('/ducks', async (req, res) => {
 
 ducksRouter.get('/ducks/on-sale', async (req, res) => {
     return apiListResolver(() => {
-        const { sort, size, page } = getQueryParams(req.query, {
+        const { sort, size, page, assetIds } = getQueryParams(req.query, {
             sort: { type: isSort },
+            assetIds: { type: 'string[]' },
             size: { type: 'number' },
             page: { type: 'number' },
         });
-        return getDucksOnSale({ page, size }, sort);
+        return getDucksOnSale({ page, size }, sort, assetIds);
     }, res);
 });
 

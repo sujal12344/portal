@@ -1,3 +1,4 @@
+import { AuctionData } from '$shared/types/auctions';
 import { getAddress } from '../../domain/constants';
 import { collectContractDataToObject, getDataKeyPart, getKeyPart } from '../../domain/contract-data';
 import CacheMap from '../../structures/CacheMap';
@@ -10,7 +11,7 @@ import type {
     WithAuctionDetails,
     WithBids,
 } from '../../types';
-import { dedupe, parseJSON, split, toInt, toRecord } from '../../utils';
+import { dedupe, parseJSON, split, toInt, toRecord, urlString } from '../../utils';
 import AbstractDataFetcher from '../AbstractDataFetcher';
 import type { AssetBidData, AssetIdByBid, BidStatus, Details, EggSell, LockedNft, NftLastAuction } from './data-types';
 
@@ -84,6 +85,15 @@ abstract class CommonAuctionService extends AbstractDataFetcher {
                 status: objectByKeys[`auction_${auctionId}_status`],
             };
         });
+    };
+
+    getOneAnimalAuctions = async (nftId: string): Promise<AuctionData> => {
+        const { data } = await this.helperService.http.get<AuctionData>(
+            urlString(`${this.helperService.API_URL}/v1/auctions/${nftId}?status=open`),
+            {},
+        );
+
+        return data;
     };
 
     fetchLastAuctionDetails = async (nftId: assetId): Promise<AuctionDetails> => {

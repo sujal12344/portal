@@ -43,10 +43,9 @@ export const FELINE_COLORS = {
 };
 
 export const FelineColorNames = {
-    B: 'Blue',
-    R: 'Red',
-    Y: 'Yellow',
-    G: 'Green',
-    J: 'Jackpot',
+    A: 'Blue',
+    B: 'Teal',
+    C: 'Yellow',
+    D: 'Green',
     U: 'Purple',
 };

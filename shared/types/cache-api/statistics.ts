@@ -1,3 +1,5 @@
+import { Bid } from './auctions';
+
 export type TotalValues = {
     totalBreedings: number;
 };
@@ -31,6 +33,7 @@ export interface AuctionEntity {
     startedAt: number;
     status: string;
     type: string;
+    bids: Bid[];
 }
 
 export interface NftStatistic {

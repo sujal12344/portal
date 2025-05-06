@@ -23,11 +23,10 @@ export const EAGLE_CURRENT_GENESIS = ['AAAAAAAA', 'BBBBBBBB', 'CCCCCCCC', 'DDDDD
 export const genesisGenesFelines = ['A', 'B', 'C', 'D', 'E'];
 
 export const EagleColorNames = {
-    B: 'Blue',
-    R: 'Red',
-    Y: 'Yellow',
-    G: 'Green',
-    J: 'Jackpot',
+    A: 'Dark Gray',
+    B: 'Dark Blue',
+    C: 'Dark Brown',
+    D: 'Black',
     U: 'Purple',
 };
 

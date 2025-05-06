@@ -33,7 +33,8 @@ export const fetchUserAvailablePerches = async (address: addressId): Promise<Cac
     return emptyPerches ?? DEFAULT_PERCHES;
 };
 
-export const fetchItem = async (itemId: itemId): Promise<CacheApi.Item> => get<CacheApi.Item>(`/v1/items/${itemId}`);
+export const fetchItem = async (itemId: itemId): Promise<CacheApi.ItemV2> =>
+    get<CacheApi.ItemV2>(`/v1/items/${itemId}`);
 
 export const fetchArtefactsOnSale = async (filters: Pagination = {}): Promise<Paged<CacheApi.Item>> => {
     const itemsOnSale = await getPaginated<CacheApi.Item>(`/v1/items/on-sale`, {

@@ -4,8 +4,16 @@ import { getAddress } from '../../domain/constants';
 import { getDataKeyPart, getKeyPart } from '../../domain/contract-data';
 import { isAddress } from '../../domain/guards';
 import CacheMap from '../../structures/CacheMap';
-import type { ArtefactDetails, ArtefactType, AssetDetails, AuctionDetails, IArtefact, ILootBox } from '../../types';
-import { dedupe, getUrlToSVGWithTimeStamp, split } from '../../utils';
+import type {
+    ArtefactDetails,
+    ArtefactType,
+    AssetDetails,
+    AuctionDetails,
+    IArtefact,
+    IArtefactV2,
+    ILootBox,
+} from '../../types';
+import { dedupe, getUrlToSVGWithTimeStamp, split, urlString } from '../../utils';
 import AbstractDataFetcher from '../AbstractDataFetcher';
 import type CommonAccountBoosterService from '../account-boosters';
 import type CommonAssetsService from '../assets';
@@ -38,6 +46,7 @@ const AUCTION_DAPP = getAddress('AUCTION_DAPP');
 
 abstract class CommonArtefactService extends AbstractDataFetcher {
     protected DAPP_ADDRESS = LOOT_BOXES_DAPP_ADDRESS;
+    protected AUCTION_DAPP = AUCTION_DAPP;
     abstract helperService: CommonHelperService;
     abstract auctionService: CommonAuctionService;
     abstract assetsService: CommonAssetsService;

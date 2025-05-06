@@ -24,6 +24,7 @@ import TabMain from './smarties/TabMain';
 import TabSend from './smarties/TabSend';
 import TabTrade from './smarties/TabTrade';
 import CosmeticItems from '../AnimalPage/smarties/CosmeticItems';
+import Achievements from '$/components/duck/Achievements';
 
 interface Props {
     withoutHeader: boolean;
@@ -31,10 +32,10 @@ interface Props {
 
 const MutantPage: FC<Props> = ({ withoutHeader }) => {
     const [cacheTs, setCacheTs] = useState(0);
-    const { nftId, tab } = useRouteParams();
+    const { nftId } = useRouteParams();
     const { isLoading, data } = useMutantDetailsV2(nftId);
     const mutantData = useMutantParams(data, { cacheTs });
-    const { color = '', mutantInfo, genoType } = mutantData || {};
+    const { color = '', animalDetails, genoType } = mutantData || {};
     const contextValue = useMemo(() => ({ resetImageCache: () => setCacheTs(Date.now()) }), [setCacheTs]);
     const isMainTab = useMatch(ROUTES.MUTANT_MAIN_TAB);
     const isSendTab = useMatch(ROUTES.MUTANT_SEND_TAB);
@@ -108,15 +109,22 @@ const MutantPage: FC<Props> = ({ withoutHeader }) => {
 
                         <img
                             className={st.mutantImage}
-                            src={mutantInfo?.image}
+                            src={animalDetails?.image}
                             alt={`mutant with genotype ${genoType}`}
                         />
 
                         <Title size="h2" className={st.title}>
-                            {mutantData?.mutantInfo.name}
+                            {mutantData?.animalDetails.name}
                         </Title>
                         <div className={st.tagsContainer}>
                             <AnimalTags data={tagsParams} className={st.tags} tagClassName={st.tag} size="medium" />
+
+                            <Achievements
+                                animalType={AnimalType.MUTANTS}
+                                items={data.achievements}
+                                className={st.achievements}
+                                itemClassName={st.achievement}
+                            />
                         </div>
                         <CosmeticItems animalType={AnimalType.MUTANTS} animalDetails={data} />
                     </div>

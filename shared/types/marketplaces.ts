@@ -9,6 +9,14 @@ export interface IMarketPrice {
     lastTrades: Array<{ amount: integer; timestamp: timestamp }>;
 }
 
+export interface IScanItemMarketSignature {
+    marketPrice: number;
+    signature: string;
+    signData: { item: string; price: number; timestamp: number };
+    pubKey: string;
+    signDataString: string;
+}
+
 export interface ICachedMarketplaceBid {
     amount: number;
     author: string;

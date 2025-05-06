@@ -15,7 +15,7 @@ const useMutantParams = (
 
     return useMemo(() => {
         if (assetId && description) {
-            return mutantsService.getMutantParametersFromGenotype(description, {
+            return mutantsService.getAnimalParametersFromGenotype(description, {
                 assetId,
                 cacheTs,
             });

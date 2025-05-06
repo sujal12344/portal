@@ -75,9 +75,13 @@ export const fetchLockedOnAddressesDucks = async (
     return getPaginated<CacheApi.Duck>('/v1/ducks', { ...filters, lockedOn: addresses, sort: sorts });
 };
 
-export const fetchDucksOnSale = async (filters: Pagination = {}): Promise<Paged<CacheApi.Duck>> => {
+export const fetchDucksOnSale = async (
+    filters: Pagination = {},
+    assetIds?: string[],
+): Promise<Paged<CacheApi.Duck>> => {
     const ducksOnSale = await getPaginated<CacheApi.Duck>(`/v1/ducks/on-sale`, {
         ...filters,
+        assetIds,
     });
     return ducksOnSale;
 };

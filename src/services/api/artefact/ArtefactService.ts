@@ -47,7 +47,6 @@ class FrontendArtefactService extends CommonArtefactService {
         lootBox: getAddress('LOOT_BOXES_DAPP'),
         booster: getAddress('ACCOUNT_BOOSTER_DAPP'),
     };
-    AUCTION_DAPP = getAddress('AUCTION_DAPP');
 
     fetchCosmeticsOnAddressByGroup = async (
         addressId: addressId,
@@ -103,7 +102,7 @@ class FrontendArtefactService extends CommonArtefactService {
     fetchOneArtefactDetails = async (nftId: assetId) => {
         try {
             const { data } = await this.helperService.http.get<{ entity: IArtefactV2; error: unknown }>(
-                urlString(`${API_URL}/v2/items/${nftId}`),
+                urlString(`${this.helperService.API_URL}/v2/items/${nftId}`),
                 {},
             );
 

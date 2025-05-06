@@ -70,7 +70,7 @@ class BackendDucksService extends CommonDucksService {
             sort,
         );
 
-        if (filters.details && !rentedByMe) {
+        if (filters?.details && !rentedByMe) {
             const eggPrdInfo = await this.productionService.addEggProductionAlternate(data);
             const allInfo = await this.productionService.addVEggProductionAlternate(eggPrdInfo as EnrichedDuck[]);
 
@@ -86,9 +86,9 @@ class BackendDucksService extends CommonDucksService {
         };
     };
 
-    fetchDucksOnSale = async (filters?: Pagination) => {
+    fetchDucksOnSale = async (filters?: Pagination, assetIds?: string[]) => {
         const { page, size } = filters;
-        const { data } = await cacheService.fetchDucksOnSale({ page, size });
+        const { data } = await cacheService.fetchDucksOnSale({ page, size }, assetIds);
         const eggPrdInfo = await this.productionService.addEggProductionAlternate(data);
 
         const ducksOnSale = await Promise.all(

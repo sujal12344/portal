@@ -9,7 +9,7 @@ import {
 } from '../../../../cache-common/models';
 
 import { totalSizeOf } from '../../domain/api';
-import type { Internal, Pagination, Sort, UserAnimalsFilters, UserDucksFilters } from '../../types';
+import type { Internal, Pagination, Sort, UserAnimalsFilters } from '../../types';
 import {
     groupBy,
     join,
@@ -45,7 +45,7 @@ const ducksRepository = {
         }
 
         return NftsModel.aggregate([
-            { $match: { assetId: { $in: assetIds as any }, type: 'DUCK' } },
+            { $match: { assetId: { $in: assetIds }, type: 'DUCK' } },
             ...joinSingle({ from: 'nft-ownerships', on: '$assetId=nft-ownerships.assetId', to: 'ownership' }),
             ...joinDuckConnections({ assetIdField: '$assetId' }),
             ...join({ from: 'locked-nfts', on: '$assetId=locked-nfts.assetId', to: 'locks' }),
@@ -65,7 +65,7 @@ const ducksRepository = {
         }
 
         return NftsModel.aggregate([
-            { $match: { assetId: { $in: assetIds as any }, type: 'DUCK' } },
+            { $match: { assetId: { $in: assetIds }, type: 'DUCK' } },
             ...joinSingle({ from: 'nft-ownerships', on: '$assetId=nft-ownerships.assetId', to: 'ownership' }),
             ...joinSingle({ from: 'duck-props', on: '$assetId=duck-props.assetId', to: 'props' }),
             ...lookupAuction(),
@@ -107,10 +107,15 @@ const ducksRepository = {
         return aggregate.exec();
     },
 
-    getDucksOnSale: async (sort?: Sort, pagination?: Pagination): Promise<Internal.DuckEntityProperPagination[]> => {
+    getDucksOnSale: async (
+        sort?: Sort,
+        pagination?: Pagination,
+        assetIds?: string[],
+    ): Promise<Internal.DuckEntityProperPagination[]> => {
         const { page, size } = pagination ?? {};
 
         return LockedNftsModel.aggregate([
+            ...when(!!assetIds && assetIds.length > 0, { $match: { assetId: { $in: assetIds } } }),
             { $match: { dApp: AUCTION_DAPP_ADDRESS } },
             ...joinSingle({ from: 'nfts', on: '$assetId=nfts.assetId', to: 'nft' }),
             { $match: { 'nft.type': 'DUCK' } },
@@ -128,7 +133,7 @@ const ducksRepository = {
         ]).exec();
     },
 
-    getFarmStats: async (filters?: {}, sort?: Sort, pagination?: Pagination): Promise<Internal.FarmStats[]> => {
+    getFarmStats: async (): Promise<Internal.FarmStats[]> => {
         return LockedNftsModel.aggregate([
             {
                 $group: { _id: '$dApp', count: { $sum: 1 } },
@@ -169,15 +174,15 @@ const ducksRepository = {
         ]).exec();
     },
 
-    getLockedDucksTotalSize: async (toDApps: string[], filters?: {}): Promise<number> => {
+    getLockedDucksTotalSize: async (toDApps: string[]): Promise<number> => {
         return totalSizeOf(LockedNftsModel, [
-            { $match: { dApp: { $in: toDApps as any } } },
+            { $match: { dApp: { $in: toDApps } } },
             ...joinSingle({ from: 'nfts', on: '$assetId=nfts.assetId', to: 'nft' }),
             { $match: { 'nft.type': 'DUCK' } },
             ...joinSingle({ from: 'nft-ownerships', on: '$assetId=nft-ownerships.assetId', to: 'ownership' }),
             { $match: { 'ownership.owner': { $ne: '' } } },
             ...joinSingle({ from: 'duck-props', on: '$nft.assetId=duck-props.assetId', to: 'props' }),
-            { $match: { 'props.excluded': { $ne: true as any } } },
+            { $match: { 'props.excluded': { $ne: true } } },
         ]);
     },
 
@@ -187,7 +192,7 @@ const ducksRepository = {
         pagination?: Pagination,
     ): Promise<Internal.DuckEntityProperPagination[]> => {
         return LockedNftsModel.aggregate([
-            { $match: { dApp: { $in: toDApps as any } } },
+            { $match: { dApp: { $in: toDApps } } },
             ...joinSingle({ from: 'nfts', on: '$assetId=nfts.assetId', to: 'nft' }),
             rebaseNftWithLocks(),
             { $match: { type: 'DUCK' } },
@@ -235,8 +240,8 @@ const ducksRepository = {
             : assetIds;
 
         return DuckPropsModel.aggregate([
-            ...when(assetIdsFilter.length > 0, { $match: { assetId: { $in: assetIdsFilter as any } } }),
-            ...when(grownFrom.length > 0, { $match: { grownFrom: { $in: grownFrom as any } } }),
+            ...when(assetIdsFilter.length > 0, { $match: { assetId: { $in: assetIdsFilter } } }),
+            ...when(grownFrom.length > 0, { $match: { grownFrom: { $in: grownFrom } } }),
             ...countDucksWithSameProp({ to: 'animalWithSameGenotype', propField: 'genotype' }),
             ...countDucksWithSameProp({ to: 'animalWithSameGenesTemplate', propField: 'genesTemplate' }),
         ]);
@@ -252,7 +257,7 @@ const ducksRepository = {
             : assetIds;
 
         return DuckConnectionModel.aggregate([
-            ...when(assetIdsFilter.length > 0, { $match: { duckId: { $in: assetIdsFilter as any } } }),
+            ...when(assetIdsFilter.length > 0, { $match: { duckId: { $in: assetIdsFilter } } }),
             ...joinSingle({ from: 'nfts', to: 'item', on: `$assetId=nfts.assetId` }),
             ...projectConnection(),
         ]);

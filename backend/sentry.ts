@@ -27,5 +27,11 @@ if ((process.env.NODE_ENV === 'production' && !process.env.LOCAL_PROD) || proces
         // Set sampling rate for profiling
         // This is relative to tracesSampleRate
         profilesSampleRate: 0.2,
+        beforeSend(event) {
+            if (!event.level || event.modules || event.contexts) {
+                return null;
+            }
+            return event;
+        },
     });
 }

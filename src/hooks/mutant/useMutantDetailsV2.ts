@@ -12,7 +12,7 @@ const useMutantDetailsV2 = (nftId: string): UseQueryResult<IMutantDetailsLocked>
     useQuery(
         mutantDetailsV2QueryKey(nftId),
         async () => {
-            const mutant = await mutantsService.getOneMutantDetailsV2(nftId, true);
+            const mutant = await mutantsService.getOneAnimalDetailsV2(nftId, true);
             return mutant;
         },
         {

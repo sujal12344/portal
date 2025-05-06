@@ -49,10 +49,9 @@ export const CANINE_COLORS = {
 };
 
 export const CanineColorNames = {
-    B: 'Blue',
-    R: 'Red',
-    Y: 'Yellow',
-    G: 'Green',
-    J: 'Jackpot',
+    A: 'Red',
+    B: 'Dark Purple',
+    C: 'Green',
+    D: 'Blue',
     U: 'Purple',
 };

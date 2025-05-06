@@ -489,6 +489,10 @@ abstract class CommonDucksService {
         return duckWithRarity;
     };
 
+    getOneAnimalDetailsV2 = async (nftId: string, details?: boolean): Promise<IDuckDetailsLocked> => {
+        return this.getOneDuckDetailsV2(nftId, details);
+    };
+
     getOneDuckDetailsV2 = async (nftId: string, details?: boolean): Promise<IDuckDetailsLocked> => {
         const { data } = await this.helperService.http.get<any>(urlString(`${this.API_URL}/v2/ducks/${nftId}`), {});
         const duck = data.entity;
@@ -798,6 +802,20 @@ abstract class CommonDucksService {
             bgColor,
             fullColorName,
             generationNumber: generationNumber ? generationNumber.toString() : '',
+        };
+    };
+
+    getAnimalParametersFromGenotype = (
+        name: string,
+        { assetId, cacheTs }: { assetId?: string; cacheTs?: number } = {},
+    ): IAnimalsParamsFromGenotype => {
+        const duckParameters = this.getDuckParametersFromGenotype(name, { cacheTs, assetId });
+
+        const { duckDetails, ...rest } = duckParameters;
+
+        return {
+            ...rest,
+            animalDetails: duckDetails,
         };
     };
 

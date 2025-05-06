@@ -8,6 +8,7 @@ import { log, logError } from '$shared/services/log';
 import { MutantAchievements, TurtleAchievements } from '$shared/types/scan';
 import { SCAN_URL } from '../constants';
 import helperService from './HelperService';
+import { IScanItemMarketSignature } from '$shared/types/marketplaces';
 
 class BackendScanService extends CommonScanService {
     protected duckAchievementsCacheMap = new CacheMap<duckId, DuckAchievements>({ ttl: ONE_HOUR });
@@ -192,6 +193,14 @@ class BackendScanService extends CommonScanService {
                 return turtles.map((duck) => ({ ...duck, position: 0, achievements: [] }));
             },
         );
+
+    fetchItemsMarketSignature = async (itemName: string): Promise<IScanItemMarketSignature> => {
+        const { data } = await this.helperService.http.get<IScanItemMarketSignature>(
+            urlString(`${this.SCAN_URL}/market/items/signature`, { item: itemName }),
+        );
+
+        return data;
+    };
 }
 
 const scanService = new BackendScanService();

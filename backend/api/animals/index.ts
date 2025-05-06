@@ -7,7 +7,6 @@ import express, { Request } from 'express';
 const allAnimalsRouter = express.Router();
 
 allAnimalsRouter.get('/jackpots', async (req: Request, res) => {
-
     try {
         const data = await cacheService.getAllJackpots();
         return res.status(200).json({ data, error: null });

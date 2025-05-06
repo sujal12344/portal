@@ -1,4 +1,6 @@
 import type { Pagination } from '../api';
+import { Nft } from '../assets';
+import { AuctionData } from '../auctions';
 import type { Auction } from './auctions';
 import type { CommonNft, Connection, Lock } from './common';
 import type { Pete } from './pete';
@@ -27,6 +29,11 @@ export interface Artefact extends CommonNft {
 }
 
 export type Item = Mantle | AccessItem | Artefact | Pete;
+
+export type ItemV2 = Nft &
+    AuctionData & {
+        lockedIn?: string;
+    };
 
 export type EmptyPerches = {
     R: number;

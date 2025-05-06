@@ -42,13 +42,7 @@ const fetchAnimalParams = async (
             case AnimalType.EAGLES:
                 return eaglesService.getAnimalParametersFromGenotype(name, { assetId, cacheTs }, animalsEnum.EAGLE);
             case AnimalType.MUTANTS: {
-                const mutantParameters = mutantsService.getMutantParametersFromGenotype(name, { assetId, cacheTs });
-                const { mutantInfo, ...rest } = mutantParameters;
-                const animalParameters = {
-                    ...rest,
-                    animalDetails: mutantInfo,
-                };
-                return animalParameters;
+                return mutantsService.getAnimalParametersFromGenotype(name, { assetId, cacheTs });
             }
             default:
                 throw new Error('Unknown animal type');

@@ -6,7 +6,7 @@ let eggUpdatedTimestamp = 0;
 let eggCachedPrice = 0;
 
 const getWavesPrice = async (): Promise<number> => {
-    if (Math.abs(wavesUpdatedTimestamp - Date.now()) < 600000) {
+    if (Math.abs(wavesUpdatedTimestamp - Date.now()) < 600000 && !!wavesCachedPrice && wavesCachedPrice !== 0) {
         return wavesCachedPrice;
     }
     wavesCachedPrice = await pricesAndBalanceService.getWavesPrice();
@@ -15,7 +15,7 @@ const getWavesPrice = async (): Promise<number> => {
 };
 
 const getEggPrice = async (): Promise<number> => {
-    if (Math.abs(eggUpdatedTimestamp - Date.now()) < 600000) {
+    if (Math.abs(eggUpdatedTimestamp - Date.now()) < 600000 && !!eggCachedPrice && eggCachedPrice !== 0) {
         return eggCachedPrice;
     }
     eggCachedPrice = await pricesAndBalanceService.getEggPrice();

@@ -84,7 +84,7 @@ export const enrichOfferData = <T extends { name: string; assetDetails?: AssetDe
     if (offer.assetDetails && mutantsService.isMutant(offer.assetDetails)) {
         enrichedOffer = {
             ...offer,
-            parameters: mutantsService.getMutantParametersFromGenotype(offer.assetDetails.description),
+            parameters: mutantsService.getAnimalParametersFromGenotype(offer.assetDetails.description),
         };
     }
 
