@@ -215,7 +215,7 @@ const PortfolioItemCard = ({
                     if (itemType === 'perches') {
                         return (
                             <EmptyStakingItem
-                                key={`perch-${key}`}
+                                key={`perch-${key}-${value}`}
                                 animalType={AnimalType.DUCKS}
                                 color={key}
                                 num={value as number}
@@ -226,7 +226,7 @@ const PortfolioItemCard = ({
                     if (itemType === 'sands') {
                         return (
                             <EmptyStakingItem
-                                key={`sand-${key}`}
+                                key={`sand-${key}-${value}`}
                                 animalType={AnimalType.TURTLES}
                                 color={key}
                                 num={value as number}
@@ -237,7 +237,7 @@ const PortfolioItemCard = ({
                     if (itemType === 'vPerches') {
                         return (
                             <EmptyPerch
-                                key={`vPerch-${key}`}
+                                key={`vPerch-${key}-${value}`}
                                 isVPerch
                                 color={key}
                                 num={value as number}
@@ -250,7 +250,7 @@ const PortfolioItemCard = ({
                     if (itemType === 'mutariums') {
                         return (
                             <EmptyStakingItem
-                                key={`mutarium-${key}`}
+                                key={`mutarium-${key}-${value}`}
                                 animalType={AnimalType.MUTANTS}
                                 color={key}
                                 num={value as number}
@@ -261,7 +261,7 @@ const PortfolioItemCard = ({
                     if (itemType === 'dockings') {
                         return (
                             <EmptyStakingItem
-                                key={`docking-${key}`}
+                                key={`docking-${key}-${value}`}
                                 animalType={AnimalType.CANINES}
                                 color={key}
                                 num={value as number}
@@ -272,7 +272,7 @@ const PortfolioItemCard = ({
                     if (itemType === 'battlegrounds') {
                         return (
                             <EmptyStakingItem
-                                key={`battleground-${key}`}
+                                key={`battleground-${key}-${value}`}
                                 animalType={AnimalType.FELINES}
                                 color={key}
                                 num={value as number}
@@ -283,7 +283,7 @@ const PortfolioItemCard = ({
                     if (itemType === 'garages') {
                         return (
                             <EmptyStakingItem
-                                key={`garages-${key}`}
+                                key={`garages-${key}-${value}`}
                                 animalType={AnimalType.EAGLES}
                                 color={key}
                                 num={value as number}

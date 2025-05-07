@@ -15,6 +15,7 @@ const PortfolioCardComponent = ({
     buttonText,
     onClick,
     refetchData,
+    children,
 }: {
     params;
     nftType: PortfolioType | AnimalType[] | 'ALL-CLASSES';
@@ -23,6 +24,7 @@ const PortfolioCardComponent = ({
     buttonText?: string;
     onClick?;
     onRebirthClaim?;
+    children?;
     refetchData?: () => void;
 }): JSX.Element | null => {
     const renderCard = (type: PortfolioType | AnimalType | 'ALL-CLASSES') => {
@@ -35,7 +37,9 @@ const PortfolioCardComponent = ({
                         buttonText={buttonText}
                         onClick={onClick}
                         refetch={refetchData}
-                    />
+                    >
+                        {children}
+                    </DuckV2>
                 );
             case AnimalType.TURTLES:
             case AnimalType.CANINES:

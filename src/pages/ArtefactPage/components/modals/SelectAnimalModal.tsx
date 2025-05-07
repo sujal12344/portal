@@ -5,7 +5,7 @@ import { useRecoilState } from 'recoil';
 
 import { ANIMAL_TYPE_BY_PREFIX, INCOMPATIBLE_ITEMS_NON_DUCKS_GROUP, WEARABLE_ITEM_GROUP } from '$shared/constants';
 import { IArtefactV2 } from '$shared/types';
-import { IDuckDetailsLocked } from '$shared/types/ducks';
+import { IDuckDetailsLocked, IDuckDetailsV2 } from '$shared/types/ducks';
 
 import { CardsContainer } from '$/components/Cards';
 import Animal from '$/components/Cards/Animal';
@@ -28,15 +28,18 @@ import Button from '$/components/common/Button';
 import useUserPageNfts from '$/pages/PortfolioPage/hooks/useUserPageNfts';
 import { useQueryClient } from 'react-query';
 import { ANIMAL_PREFIXES } from '$shared/enums';
+import useCalculateFPAfterPotion from '$/pages/PortfolioPage/hooks/useCalculateFPAfterPotion';
 
 const AnimalCard = ({
     animal,
     artefact,
     setClaimedNftsId,
+    children,
 }: {
     animal: AllAnimalProps;
     artefact: IArtefactV2;
     setClaimedNftsId;
+    children;
 }): JSX.Element => {
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const { data: potionFee } = useOracleStaticValue('potionFee');
@@ -107,6 +110,7 @@ const AnimalCard = ({
             withoutAuth
             withoutExtra
             key={animal.assetId}
+            children={children}
         />
     ) : (
         <Animal
@@ -150,6 +154,9 @@ const SelectAnimalModal = (): JSX.Element => {
     const [allowedAnimals, setAllowedAnimals] = useState<AnimalType[] | null>(null);
     const animalButtons = Object.values(AnimalType);
     const isDuckOnly = Object.keys(INCOMPATIBLE_ITEMS_NON_DUCKS_GROUP).includes(artefact?.name ?? '');
+    const { data: potionData } = useCalculateFPAfterPotion(freeAnimals as IDuckDetailsV2[], {
+        isEnabled: currentModelType === DUCK_LIST_MODAL_TYPE.SELECT_DUCK_TO_POTION,
+    });
 
     const isOpen = Object.values(DUCK_LIST_MODAL_TYPE).some((modal) => modal === currentModelType);
     const onCloseModal = () => setCurrentModelType(DUCK_LIST_MODAL_TYPE.NONE);
@@ -176,7 +183,7 @@ const SelectAnimalModal = (): JSX.Element => {
             });
             break;
         case DUCK_LIST_MODAL_TYPE.SELECT_DUCK_TO_POTION:
-            animals = freeAnimals.filter((duck) => duck.farmingParams?.stakedBefore);
+            animals = potionData || freeAnimals.filter((duck) => duck.farmingParams?.stakedBefore);
             break;
     }
 
@@ -233,7 +240,16 @@ const SelectAnimalModal = (): JSX.Element => {
                                     key={animal.assetId}
                                     artefact={artefact as IArtefactV2}
                                     setClaimedNftsId={setClaimedNftsId}
-                                />
+                                >
+                                    {animal.farmingParams &&
+                                        'estimatedBasePowerFromHeight' in animal?.farmingParams && (
+                                            <span className={st.potionCalculation}>
+                                                {t('portfolio.expected_fp_potion_text', {
+                                                    farmingPower: animal.farmingParams.estimatedBasePowerFromHeight,
+                                                })}
+                                            </span>
+                                        )}
+                                </AnimalCard>
                             ))
                     )}
                 </CardsContainer>

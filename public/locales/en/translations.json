@@ -271,6 +271,7 @@
         "mutarium_activated": "Mutarium Activated!",
         "feed_used": "Feed Limit used successfully",
         "stake_sucessfully": "You have staked the {{itemName}}",
+        "expected_fp_potion_text": "Approximate FP after reset: ~{{farmingPower}}",
         "filters": {
             "all": "All",
             "locked": "Locked",

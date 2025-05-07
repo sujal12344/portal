@@ -178,6 +178,7 @@
         "mutarium_activated": "Мутариум Активирован!",
         "feed_used": "Лимит корма успешно использован",
         "stake_sucessfully": "Вы ставили {{itemName}}",
+        "expected_fp_potion_text": "Приблизительный FP после сброса: ~{{farmingPower}}",
         "filters": {
             "all": "Все",
             "locked": "Заблокировано",

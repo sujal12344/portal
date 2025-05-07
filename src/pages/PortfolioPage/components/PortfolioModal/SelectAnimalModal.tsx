@@ -24,6 +24,7 @@ import { useEffect, useState } from 'react';
 import Spinner from '$/components/common/Spinner';
 import { ANIMAL_PREFIXES } from '$shared/enums';
 import { IDuckDetailsLocked } from '$shared/types/ducks';
+import useCalculateFPAfterPotion from '../../hooks/useCalculateFPAfterPotion';
 
 const SelectAnimalModal = ({ queryClient }: { queryClient: QueryClient }) => {
     const { userAddress, authType } = useAuth();
@@ -42,6 +43,9 @@ const SelectAnimalModal = ({ queryClient }: { queryClient: QueryClient }) => {
     const isDuckOnly = Object.keys(INCOMPATIBLE_ITEMS_NON_DUCKS_GROUP).includes(itemProperties?.name);
     let fee = extraFee;
     const nfts = data as AllAnimalProps[] | undefined; // useUserPageNfts return a unknown type, so it's needed here.
+    const { data: potionData } = useCalculateFPAfterPotion(nfts, {
+        isEnabled: filterAction === ModalConfigsFilterActions.POTION,
+    });
 
     const filteredNfts = (() => {
         if (!isFetched || !nfts) return;
@@ -100,7 +104,7 @@ const SelectAnimalModal = ({ queryClient }: { queryClient: QueryClient }) => {
         }
         if (filterAction === ModalConfigsFilterActions.POTION) {
             fee = potionFee;
-            return unlockedNfts?.filter((nft) => nft.basePower);
+            return potionData;
         }
         if (filterAction === ModalConfigsFilterActions.MIRROR) {
             return unlockedNfts?.filter((nft) => {
@@ -114,6 +118,7 @@ const SelectAnimalModal = ({ queryClient }: { queryClient: QueryClient }) => {
 
         return unlockedNfts;
     })();
+
     const animalType = Array.isArray(queryBy)
         ? queryBy.find((item) => item === selectedAnimal)
         : Object.values(AnimalType).find((item) => item === queryBy);
@@ -200,7 +205,15 @@ const SelectAnimalModal = ({ queryClient }: { queryClient: QueryClient }) => {
                                     setClaimedNftsId(`${animal.assetId}${itemId}${itemProperties}`);
                                     refetch();
                                 }}
-                            />
+                            >
+                                {animal.farmingParams && 'estimatedBasePowerFromHeight' in animal?.farmingParams && (
+                                    <span className={st.potionCalculation}>
+                                        {t('portfolio.expected_fp_potion_text', {
+                                            farmingPower: animal.farmingParams.estimatedBasePowerFromHeight,
+                                        })}
+                                    </span>
+                                )}
+                            </PortfolioCardComponent>
                         ))}
                 </CardsContainer>
 

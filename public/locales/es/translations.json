@@ -253,6 +253,7 @@
         "mutarium_activated": "¡Mutarium Activado!",
         "feed_used": "Límite de alimento usado con éxito",
         "stake_sucessfully": "Has apostado el {{itemName}} con éxito",
+        "expected_fp_potion_text": "FP aproximado después del reinicio: ~{{farmingPower}}",
         "filters": {
             "all": "Todos los",
             "locked": "Bloqueado",

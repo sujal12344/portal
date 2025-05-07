@@ -5,6 +5,7 @@ import { Duck, FarmStats } from '$shared/types/cache-api';
 import { IDuckDetailsV2 } from '$shared/types/ducks';
 import { IFarmingDetailsV2, IFarmingEntriesV2, IFarmingGlobalsV2, IFarmingParamsV2 } from '$shared/types/farms';
 import { capitalize, getEnv, int, split } from '$shared/utils';
+import { calculateFpWithBasePower } from '$shared/utils/calculateFarmPower';
 import Cache from '../../structures/Cache';
 import AbstractDataFetcher from '../AbstractDataFetcher';
 import {
@@ -180,6 +181,36 @@ abstract class CommonFarmingService extends AbstractDataFetcher {
             assetInterest: 0,
             claimed: 0,
         };
+    };
+
+    calcEstimatedFarmingPowerFromHeight = async (ducks: Array<IDuckDetailsV2>) => {
+        const chainHeight = await this.helperService.getBlockchainHeight();
+        const multplier = ((chainHeight - Number(this.FARMING_CALCULATION_VALUE)) * 100) / (60 * 24 * 30 * 3);
+        return ducks.map((duck) => {
+            const { name, farmingParams } = duck;
+            const uniqueGenes = name.slice(-1) == 'U' ? 8 : new Set(name.split('-')[1]).size;
+            const estimatedBasePower = (((Math.pow(1.5, uniqueGenes) * 100 * multplier) / 100) * 99) / 100;
+
+            const woredItemsBoost = duck.connections?.reduce((acc, item) => acc + item.boostValue, 0) || 0;
+            const specialFPBonus =
+                duck.connections?.filter((connection) => connection.item.name.includes('ART-EAST')).length >= 5
+                    ? 1000
+                    : 0;
+            const estimatedBasePowerFromHeight = calculateFpWithBasePower(
+                estimatedBasePower,
+                duck.oldRarity,
+                woredItemsBoost,
+                specialFPBonus,
+            );
+
+            return {
+                ...duck,
+                farmingParams: {
+                    ...farmingParams,
+                    estimatedBasePowerFromHeight,
+                },
+            };
+        });
     };
 
     //TODO: enrich this with claimable, stakerewards and other params

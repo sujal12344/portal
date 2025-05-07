@@ -44,3 +44,9 @@
     margin-bottom: 10px;
     flex-wrap: wrap;
 }
+
+.potionCalculation {
+    margin-top: 10px;
+    font-size: 14px;
+    font-weight: 500;
+}
