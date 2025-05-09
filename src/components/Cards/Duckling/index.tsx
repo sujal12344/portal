@@ -8,7 +8,7 @@ import Title from '$/components/common/Title';
 import ROUTES from '$/constants/routes';
 import useAuth from '$/hooks/useAuth';
 import type { TagTheme } from '$/types/ui/tags';
-import { omitZeros } from '$/utils/formatNumber';
+import { omitZeros, truncateToDeci } from '$/utils/formatNumber';
 
 import { Card } from '../Card';
 import st from './Duckling.module.scss';
@@ -63,7 +63,7 @@ const DucklingCard: FC<IProps> = (props) => {
                     <p className={st.smallText}>{t('baby_duck.current_level')}</p>
 
                     <p className={st.value}>
-                        {omitZeros(growth, 2)} / {omitZeros(feedNeeded, 2)}
+                        {truncateToDeci(growth, 2)} / {omitZeros(feedNeeded, 2)}
                     </p>
                 </div>
 

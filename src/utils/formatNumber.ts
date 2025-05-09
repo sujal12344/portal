@@ -18,6 +18,11 @@ export const omitZeros = (n: number, maxDecimals = 8): number => {
     return value;
 };
 
+export const truncateToDeci = (value: number, decimals: number): number => {
+    const factor = 10 ** decimals;
+    return Math.trunc(value * factor) / factor;
+};
+
 export const separateThousands = (number = 0): string => number?.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\xa0');
 
 export const fixFloat = (number: number | integer, { maxDecimals = 0 }: { maxDecimals?: number } = {}): number =>
