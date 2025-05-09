@@ -30,7 +30,9 @@ const Statistics: FC = () => {
         userShare,
         refetch,
         availableToClaim,
+        availableToClaimByAsset,
         alreadyClaimed,
+        alreadyClaimedByAsset,
         userIndexStacked,
         dailyRevenue,
         dailyVolume,
@@ -96,7 +98,9 @@ const Statistics: FC = () => {
                 <PoolComposition balances={balances} />
                 <LPReward
                     availableToClaim={availableToClaim}
+                    availableToClaimByAsset={availableToClaimByAsset}
                     alreadyClaimed={alreadyClaimed}
+                    alreadyClaimedByAsset={alreadyClaimedByAsset}
                     onClaim={onClaim}
                     disabled={!isAuth}
                 />

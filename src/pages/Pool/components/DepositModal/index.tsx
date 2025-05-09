@@ -1,5 +1,5 @@
 import cn from 'classnames';
-import { FC, useEffect, useState } from 'react';
+import { FC, useEffect, useMemo, useState } from 'react';
 import { Trans } from 'react-i18next';
 
 import { Balance } from '$shared/services/AMM-pool';
@@ -12,9 +12,9 @@ import Title from '$/components/common/Title';
 import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import { useOnEscapePress } from '$/hooks/useToggleOpen';
-import pricesBalanceService from '$/services/api/prices-and-balance';
 
 import classes from './DepositModal.module.css';
+import useUserTokensBalance from '../../hooks/useUserTokensBalance';
 
 type Props = {
     isOpen: boolean;
@@ -24,17 +24,51 @@ type Props = {
 };
 
 const DepositModal: FC<Props> = ({ isOpen, setIsOpen, balances, onDeposit }) => {
-    const closeModal = useEffectiveCallback(() => setIsOpen(false));
     const { userAddress } = useAuth();
+    const closeModal = useEffectiveCallback(() => setIsOpen(false));
     const [percentage, setPercentage] = useState(50);
     const [depositAmount, setDepositAmount] = useState(0);
     const [options, setOptions] = useState<Array<Balance & { available: number }>>([]);
-
+    const [smallerIndexAsset, setSmallerIndexAsset] = useState<Balance & { available: number }>();
+    const { data: userBalances } = useUserTokensBalance(userAddress);
     useOnEscapePress(isOpen ? closeModal : noop);
 
     const onRangeChange = useEffectiveCallback((e) => {
         setPercentage(Number(e.target.value));
     });
+
+    const findLowestPriceRange = useMemo(() => {
+        const lowestPriceArr = options.map((option) => {
+            const defineLowestPercentageAssetAmount = () => {
+                if (smallerIndexAsset?.assetKey === option.assetKey) {
+                    return (option.available * 1) / 100;
+                }
+                if (smallerIndexAsset) {
+                    return ((smallerIndexAsset?.available * 1) / 100) * option.index * (1 / smallerIndexAsset?.index);
+                }
+
+                return 0;
+            };
+            return option.available / defineLowestPercentageAssetAmount();
+        });
+        const lowestPrice = Math.min(...lowestPriceArr);
+        return 100 / lowestPrice;
+    }, [options, smallerIndexAsset]);
+
+    const defineAssetAmount = (option: Balance & { available: number }): number => {
+        if (smallerIndexAsset?.assetKey === option.assetKey) {
+            return (option.available * (percentage / findLowestPriceRange)) / 100;
+        }
+        if (smallerIndexAsset) {
+            return (
+                ((smallerIndexAsset?.available * (percentage / findLowestPriceRange)) / 100) *
+                option.index *
+                (1 / smallerIndexAsset?.index)
+            );
+        }
+
+        return 0;
+    };
 
     useEffect(() => {
         const totalBalance = options.reduce((acc, { price, available }) => {
@@ -44,24 +78,32 @@ const DepositModal: FC<Props> = ({ isOpen, setIsOpen, balances, onDeposit }) => 
     }, [percentage, options]);
 
     useEffect(() => {
-        pricesBalanceService.getUserTokensBalance(userAddress).then((userBalances) => {
-            const updatedOptions = balances.map((balance) => {
-                const userToken = userBalances.find(
-                    (ub) => ub.assetId === balance.assetId || (ub.assetId === null && balance.assetId === 'WAVES'),
-                );
-                return {
-                    ...balance,
-                    available: userToken?.balance ?? 0,
-                };
-            });
-            setOptions(updatedOptions);
+        const updatedOptions = balances.map((balance) => {
+            const userToken = userBalances?.find(
+                (ub) => ub.assetId === balance.assetId || (ub.assetId === null && balance.assetId === 'WAVES'),
+            );
+            return {
+                ...balance,
+                available: userToken?.balance ?? 0,
+            };
         });
-    }, [userAddress, balances]);
+
+        setOptions(updatedOptions);
+    }, [balances, userAddress, userBalances]);
+
+    useEffect(() => {
+        if (options.length > 0) {
+            const smallerIndex = options?.reduce((min, current) => {
+                return current.index < min.index ? current : min;
+            });
+            setSmallerIndexAsset(smallerIndex);
+        }
+    }, [options]);
 
     const onSubmit = useEffectiveCallback(() => {
         const payments = options.map((option) => ({
             assetId: option.assetId,
-            amount: Math.ceil(((option.available * percentage) / 100) * (option.decimals || 1)),
+            amount: Math.ceil(defineAssetAmount(option) * (option.decimals || 1)),
         }));
         onDeposit(payments);
     });
@@ -71,7 +113,7 @@ const DepositModal: FC<Props> = ({ isOpen, setIsOpen, balances, onDeposit }) => 
     const priceIsBroken = options.every(({ price }) => price === 0);
 
     const valueByAsset = options.reduce<Record<string, string>>((acc, option) => {
-        const value = ((option.available * percentage) / 100).toFixed(2);
+        const value = defineAssetAmount(option).toFixed(2);
 
         acc[option.title] = value;
         return acc;
@@ -116,22 +158,13 @@ const DepositModal: FC<Props> = ({ isOpen, setIsOpen, balances, onDeposit }) => 
                                 <div className={classes.assetWeight}>
                                     <Trans
                                         i18nKey="pool.deposit_modal.share"
-                                        values={{
-                                            share:
-                                                depositAmount > 0
-                                                    ? (
-                                                          ((option.available * option.price * (percentage / 100)) /
-                                                              depositAmount) *
-                                                          100
-                                                      ).toFixed(2)
-                                                    : '0.00',
-                                        }}
+                                        values={{ share: option.weight.toFixed(2) || '0.00' }}
                                     />
                                 </div>
                             </div>
                         </div>
                         <div className={cn(classes.col, classes.amount)}>
-                            <div>{((option.available * percentage) / 100).toFixed(4)}</div>
+                            <div> {defineAssetAmount(option).toFixed(4)}</div>
                             <div className={classes.available}>
                                 <Trans
                                     i18nKey="pool.deposit_modal.available"

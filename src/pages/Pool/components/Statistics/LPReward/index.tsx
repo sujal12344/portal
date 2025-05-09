@@ -10,11 +10,23 @@ import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
 import st from './LPReward.module.css';
+import Tooltip from '$/components/common/Tooltip';
 
-const LPReward: FC<{ disabled?: boolean; availableToClaim: number; alreadyClaimed: number; onClaim: () => void }> = ({
+type Props = {
+    disabled?: boolean;
+    availableToClaim: number;
+    alreadyClaimed: number;
+    onClaim: () => void;
+    availableToClaimByAsset: Array<{ assetKey: string; value: number }>;
+    alreadyClaimedByAsset: Array<{ assetKey: string; value: number }>;
+};
+
+const LPReward: FC<Props> = ({
     disabled = false,
     availableToClaim = 0,
     alreadyClaimed = 0,
+    alreadyClaimedByAsset,
+    availableToClaimByAsset,
     onClaim,
 }) => {
     const { t } = useTranslation();
@@ -29,21 +41,47 @@ const LPReward: FC<{ disabled?: boolean; availableToClaim: number; alreadyClaime
             <div className={st.title}>{t('pool.main.lp_reward.title')}</div>
 
             <div className={st.info}>
-                <div className={st.infoItem}>
-                    <div className={st.infoLabel}>
-                        <Icon className={st.icon} item={arrow} />
-                        {t('pool.main.lp_reward.claimed')}
+                <Tooltip
+                    position="top"
+                    target={
+                        <div className={st.infoItem}>
+                            <div className={st.infoLabel}>
+                                <Icon className={st.icon} item={arrow} />
+                                {t('pool.main.lp_reward.claimed')}
+                            </div>
+                            <div className={st.infoValue}>${alreadyClaimed.toFixed(2)}</div>
+                        </div>
+                    }
+                >
+                    <div className={st.column}>
+                        {alreadyClaimedByAsset.map((item) => (
+                            <span>
+                                {item.assetKey}: {item.value}
+                            </span>
+                        ))}
                     </div>
-                    <div className={st.infoValue}>${alreadyClaimed.toFixed(2)}</div>
-                </div>
+                </Tooltip>
 
-                <div className={st.infoItem}>
-                    <div className={st.infoLabel}>
-                        <Icon className={st.icon} item={check} />
-                        {t('pool.main.lp_reward.available')}
+                <Tooltip
+                    position="top"
+                    target={
+                        <div className={st.infoItem}>
+                            <div className={st.infoLabel}>
+                                <Icon className={st.icon} item={check} />
+                                {t('pool.main.lp_reward.available')}
+                            </div>
+                            <div className={cn(st.infoValue, st.available)}>${availableToClaim.toFixed(2)}</div>
+                        </div>
+                    }
+                >
+                    <div className={st.column}>
+                        {availableToClaimByAsset.map((item) => (
+                            <span>
+                                {item.assetKey}: {item.value}
+                            </span>
+                        ))}
                     </div>
-                    <div className={cn(st.infoValue, st.available)}>${availableToClaim.toFixed(2)}</div>
-                </div>
+                </Tooltip>
             </div>
 
             <div className={st.actionButton}>

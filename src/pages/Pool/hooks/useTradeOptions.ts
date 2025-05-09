@@ -8,8 +8,8 @@ import { useSwitch } from '$/hooks/react';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import { Option } from '$/pages/BuyEggPage/features/components/Converter/CryptoDropdown';
 import AMMPoolService from '$/services/api/AMM-pool';
-import pricesBalanceService from '$/services/api/prices-and-balance';
 import { authAddressSelector } from '$/store/selectors';
+import useUserTokensBalance from './useUserTokensBalance';
 
 interface TradeOptions {
     amm: string;
@@ -19,7 +19,7 @@ export const useTradeOptions = ({ amm }: TradeOptions): { pending: boolean; opti
     const authAddress = useSelector(authAddressSelector);
     const [pending, turnPendingOn, turnPendingOff] = useSwitch(false);
     const [options, setOptions] = useState<Option[]>([]);
-
+    const { data: balances } = useUserTokensBalance(authAddress);
     function truncateDecimals(num, digits) {
         const numS = num.toString();
         const decPos = numS.indexOf('.');
@@ -34,16 +34,13 @@ export const useTradeOptions = ({ amm }: TradeOptions): { pending: boolean; opti
     const fetch = useEffectiveCallback(() => {
         turnPendingOn();
         if (!amm) return;
-        Promise.all([
-            AMMPoolService.getAvailableAssets(String(amm)),
-            pricesBalanceService.getUserTokensBalance(authAddress),
-        ])
-            .then(([availableAssets, balances]) => {
+        AMMPoolService.getAvailableAssets(String(amm))
+            .then((availableAssets) => {
                 setOptions(
                     availableAssets.map((assetId) => {
                         const assetKey = ASSETS_BIMAP.getByValue(assetId)!;
                         const { balance = 0 } =
-                            balances.find(
+                            balances?.find(
                                 (balance) =>
                                     balance.assetId === assetId || (balance.assetId === null && assetId === 'WAVES'),
                             ) ?? {};

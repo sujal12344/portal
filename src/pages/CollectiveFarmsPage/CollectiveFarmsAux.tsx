@@ -27,6 +27,7 @@ import getExchangeRate from '../Pool/utils';
 import CollectiveFarmCard, { ICollectiveFarmType } from './components/CollectiveFarmCard';
 import InvestAmount from './components/InvestAmount';
 import modal from './CFModal.module.scss';
+import { useQuery } from 'react-query';
 
 interface IProps {
     loaded: boolean | undefined;
@@ -55,6 +56,10 @@ const CollectiveFarmAux: FC<IProps> = ({
     const CF_STRING = 'CF';
     const pools = AMMTokens.data;
     const cfPool = pools?.find((pool) => pool.details.name.includes(CF_STRING));
+    const { data: balances } = useQuery(
+        `assets-balance-${userAddress}`,
+        async () => await pricesAndBalanceService.getAssetBalances(userAddress),
+    );
 
     const getAssetName = useCallback((assetId: string): keyof Assets => {
         const valueAssetsEnv = Object.values(ASSET);
@@ -133,13 +138,13 @@ const CollectiveFarmAux: FC<IProps> = ({
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
             const paymentsByCollectiveFarms = new Map<string, any[]>();
             const balancesMap = new Map<string, number>();
-            if (authType && userAddress) {
+            if (authType && userAddress && balances) {
                 const collectiveFarmRewards = await collectiveFarmService.getCollectiveFarmRewards(userAddress);
                 const payments = await collectiveFarmService.getCollectiveFarmRewards(userAddress);
                 collectiveFarmRewards.forEach((item) => {
                     rewardsByCollectiveFarmMap.set(item.meta.collectiveFarm, item.totalEarned);
                 });
-                const balances = await pricesAndBalanceService.getAssetBalances(userAddress);
+
                 balances.forEach((asset) => {
                     balancesMap.set(asset.assetId, asset.balance);
                 });
@@ -190,7 +195,7 @@ const CollectiveFarmAux: FC<IProps> = ({
         } catch (e) {
             console.error(`Cannot load data: `, e);
         }
-    }, [authType, userAddress, setUpdatePageData]);
+    }, [authType, userAddress, setUpdatePageData, balances]);
 
     const handleInvest = async (address: string, farmName: string) => {
         try {

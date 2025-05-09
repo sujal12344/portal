@@ -164,6 +164,7 @@ const ROUTES = {
     RENTPLACE: '/rentplace',
 
     POOL: '/pool',
+    POOL_ROUTES: '/pool/:address',
 
     ITEM_CRAFTING: '/item-crafting',
 

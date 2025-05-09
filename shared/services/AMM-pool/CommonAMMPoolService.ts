@@ -14,6 +14,9 @@ abstract class CommonAMMPoolService {
     protected abstract helperService: CommonHelperService;
     protected abstract pricesAndBalanceService: CommonPricesAndBalanceService;
     protected abstract API_URL: string;
+    private eggCachedPrice: number = 0;
+    private eggUpdatedTimestamp: number = 0;
+    private readonly EGG_PRICE_TTL_MS = 60_000;
 
     getAvailableAssets = async (amm: string): Promise<string[]> => {
         const { data: staticTokenIds } = await this.helperService.fetchData(
@@ -36,9 +39,22 @@ abstract class CommonAMMPoolService {
         return response?.data?.balances;
     };
 
-    getEggPrice = async () => {
+    getEggPrice = async (): Promise<number> => {
+        const now = Date.now();
+        const isDataFetching = now - this.eggUpdatedTimestamp < this.EGG_PRICE_TTL_MS / 10; // fetching interval
+        const isValidCache = this.eggCachedPrice !== 0 && now - this.eggUpdatedTimestamp < this.EGG_PRICE_TTL_MS;
+
+        if (isDataFetching || isValidCache) {
+            return this.eggCachedPrice;
+        }
+
+        this.eggUpdatedTimestamp = now;
         const { decimals, price } = await this.pricesAndBalanceService.getAssetPrice('EGG');
-        return price / decimals;
+        const normalizedPrice = price / decimals;
+
+        this.eggCachedPrice = normalizedPrice;
+
+        return normalizedPrice;
     };
 
     getCalculatePrice = async (
@@ -168,7 +184,7 @@ abstract class CommonAMMPoolService {
             const matchingItems = data.filter((item: any) => {
                 return item.key.match(new RegExp(pattern));
             });
-            const day = this.helperService.getConvertedDay(await this.getPoolDailyStartTimer(amm), today - index);
+            const day = this.helperService.getConvertedDay(today, today - index);
             if (matchingItems.length === 0) {
                 monthlyVolumeData.push([day, 0]);
             }

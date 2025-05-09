@@ -78,3 +78,10 @@
 .disabled {
     opacity: 0.3;
 }
+
+.column {
+    display: flex;
+    flex-direction: column;
+    padding: 4px 12px;
+    gap: 4px;
+}

@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, useLocation, Navigate } from 'react-router-dom';
 
 import PageLoader from '$/components/common/PageLoader';
 import ROUTES from '$/constants/routes';
@@ -354,8 +354,9 @@ const BrowserRoutes = () => {
                         </Base>
                     }
                 />
+                <Route path={ROUTES.POOL} element={<Navigate to={ROUTES.POOL_ROUTES} replace />} />
                 <Route
-                    path={ROUTES.POOL}
+                    path={ROUTES.POOL_ROUTES}
                     element={
                         <Base>
                             <Pool />
