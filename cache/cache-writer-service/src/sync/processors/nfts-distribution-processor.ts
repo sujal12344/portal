@@ -16,6 +16,12 @@ const FELINE_FARMING_DAPP_ADDRESS = configService.getValue('FELINES_FARMING_DAPP
 const MUTANT_FARMING_DAPP_ADDRESS = configService.getValue('MUTANT_FARMING_DAPP_ADDRESS');
 const EAGLES_FARMING_DAPP_ADDRESS = configService.getValue('EAGLES_FARMING_DAPP_ADDRESS');
 
+const DUCK_REBIRTH_DAPP_ADDRESS = configService.getValue('DUCK_REBIRTH_DAPP_ADDRESS');
+const TURTLE_REBIRTH_DAPP_ADDRESS = configService.getValue('TURTLE_REBIRTH_DAPP_ADDRESS');
+const CANINE_REBIRTH_DAPP_ADDRESS = configService.getValue('CANINE_REBIRTH_DAPP_ADDRESS');
+const FELINE_REBIRTH_DAPP_ADDRESS = configService.getValue('FELINE_REBIRTH_DAPP_ADDRESS');
+const EAGLE_REBIRTH_DAPP_ADDRESS = configService.getValue('EAGLE_REBIRTH_DAPP_ADDRESS');
+
 const DUCK_HOUSE_DAPP_ADDRESS = configService.getValue('DUCK_HOUSE_DAPP_ADDRESS');
 const MEGA_DUCK_HOUSE_DAPP_ADDRESS = configService.getValue('MEGA_DUCK_HOUSE_DAPP_ADDRESS');
 const XSTBLE_DAPP_ADDRESS = configService.getValue('XMAS_STBLE_DAPP_ADDRESS');
@@ -29,6 +35,14 @@ const FARMING_DAPPS = [
     FELINE_FARMING_DAPP_ADDRESS,
     MUTANT_FARMING_DAPP_ADDRESS,
     EAGLES_FARMING_DAPP_ADDRESS,
+];
+
+const REBIRTH_DAPPS = [
+    DUCK_REBIRTH_DAPP_ADDRESS,
+    TURTLE_REBIRTH_DAPP_ADDRESS,
+    CANINE_REBIRTH_DAPP_ADDRESS,
+    FELINE_REBIRTH_DAPP_ADDRESS,
+    EAGLE_REBIRTH_DAPP_ADDRESS,
 ];
 
 const HOUSE_DAPPS = [DUCK_HOUSE_DAPP_ADDRESS, MEGA_DUCK_HOUSE_DAPP_ADDRESS, XSTBLE_DAPP_ADDRESS];
@@ -164,9 +178,15 @@ async function fetchNftDistributionData(nftId: string, nftName: string) {
                 }
             }
 
+            for (const REBIRTH_DAPP of REBIRTH_DAPPS) {
+                if (owner === REBIRTH_DAPP) {
+                    await nftsRepository.unlock({ assetId: nftId });
+                    return 'BURNED';
+                }
+            }
+
             return owner;
         }
-        return 'BURNED';
     } catch (error) {
         console.error(`Error fetching nft distribution data for the NFT: ${nftId}`, error);
         return '';
