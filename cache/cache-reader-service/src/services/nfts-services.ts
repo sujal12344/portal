@@ -89,6 +89,7 @@ export const getAllJackpots = async () => {
                 on: `$assetId=${type.toLowerCase()}-props.assetId`,
                 to: 'props',
             }),
+            { $match: { 'props.excluded': false } },
             ...joinAnimalConnections({ assetIdField: '$assetId', connectionType: type }),
         ],
     }));

@@ -4651,5 +4651,9 @@
         "item_select": {
             "title": "Select Items"
         }
+    },
+    "jackpot": {
+        "title": "All Jackpot",
+        "noData": "No Jackpots available"
     }
 }

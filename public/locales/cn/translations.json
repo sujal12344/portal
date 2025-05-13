@@ -1494,5 +1494,9 @@
         "item_select": {
             "title": "Select items"
         }
+    },
+    "jackpot": {
+        "title": "所有头奖",
+        "noData": "没有可用的头奖"
     }
 }

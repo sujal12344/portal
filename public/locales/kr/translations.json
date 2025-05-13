@@ -624,7 +624,7 @@
             "title": "농사에 <span>{{value}} EGG/월</span> 보내기",
             "button_free_text": "농사에 보내기",
             "button_text": "{{value}} EGG를 위해 농장에 보내세요",
-            "insufficient_funds_text":"  {{value}} EGG가 필요합니다.",          
+            "insufficient_funds_text": "  {{value}} EGG가 필요합니다.",
             "rules": {
                 "title": "규칙",
                 "guide_link": "https://help.wavesducks.com/en/articles/5824780-farming-how-to-produce-eggs",
@@ -2015,5 +2015,9 @@
                 "exchanges": "거래소에서"
             }
         }
+    },
+    "jackpot": {
+        "title": "모든 잭팟",
+        "noData": "사용 가능한 잭팟이 없습니다"
     }
 }

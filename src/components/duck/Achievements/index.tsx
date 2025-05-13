@@ -1,6 +1,7 @@
 import cn from 'classnames';
 import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
+import { v4 } from 'uuid';
 
 import { ACHIEVEMENT_TYPES } from '$shared/constants';
 import { AnimalType } from '$shared/types/animals';
@@ -26,7 +27,7 @@ const Achievements: FC<IProps> = ({ className, items = [], itemClassName, animal
 
     const achievements = items.map((achievement) => (
         <Tooltip
-            key={achievement}
+            key={v4()}
             theme={ACHIEVEMENT_TYPES[achievement].color}
             position="top"
             target={

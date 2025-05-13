@@ -92,6 +92,7 @@ const MainPage = lazy(async () => import('./pages/QRHuntingLanding/MainPage'));
 const OtherUserViewerPage = lazy(async () => import('./pages/OtherUserViewerPage'));
 const MainLandingPage = lazy(async () => import('./pages/LandingMain'));
 const PrivacyPolicyPage = lazy(async () => import('./pages/PrivacyPolicyPage'));
+const JackpotPage = lazy(async () => import('./pages/JackpotPage'));
 
 const BrowserRoutes = () => {
     const location = useLocation();
@@ -818,6 +819,7 @@ const BrowserRoutes = () => {
                         </QrHuntContextProvider>
                     }
                 />
+                <Route path={ROUTES.JACKPOT} element={<JackpotPage />} />
             </Routes>
         </Suspense>
     );

@@ -24,7 +24,7 @@ export enum StakingItemName {
     EAGLE = 'garages',
 }
 
-type AnimalTypeAcronyms = 'DUCK' | 'TRTL' | 'CANI' | 'FELI' | 'MTNT' | 'EAGL';
+export type AnimalTypeAcronyms = 'DUCK' | 'TRTL' | 'CANI' | 'FELI' | 'MTNT' | 'EAGL';
 
 export interface HatchingAnimalsParams {
     txId: txId;

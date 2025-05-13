@@ -4306,5 +4306,9 @@
         "item_select": {
             "title": "Seleccionar elementos"
         }
+    },
+    "jackpot": {
+        "title": "Todos los Jackpots",
+        "noData": "No hay Jackpots disponibles"
     }
 }

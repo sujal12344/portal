@@ -173,6 +173,8 @@ const ROUTES = {
     STATISTICS: '/statistics/:option?',
     WARS_STATS_DETAILS: '/wars-stats-details/:lapid',
     WARS_STATS_PLAYERS_DETAILS: '/wars-stats-players/:lapid',
+
+    JACKPOT: '/jackpot-overview',
 } as const;
 
 export default ROUTES;

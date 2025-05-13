@@ -1,0 +1,111 @@
+.jackpotPageContainer {
+    padding: 20px;
+    width: 100%;
+    margin: 0 auto;
+    background-color: #121520;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #2a303c;
+    padding-left: 40px;
+}
+
+.title {
+    font-size: 22px;
+    font-weight: 600;
+    color: #ffffff;
+    margin: 0;
+}
+
+.filters {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.timeFilter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    label {
+        font-size: 14px;
+        color: #a0a0a0;
+    }
+}
+
+.selectFilter {
+    background-color: #1e232d;
+    color: #ffffff;
+    border: 1px solid #2a303c;
+    border-radius: 4px;
+    padding: 6px 12px;
+    font-size: 14px;
+    appearance: none;
+    position: relative;
+    cursor: pointer;
+
+    &:focus {
+        outline: none;
+        border-color: #2196f3;
+    }
+
+    &::after {
+        content: '';
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 0;
+        height: 0;
+        border-left: 5px solid transparent;
+        border-right: 5px solid transparent;
+        border-top: 5px solid #ffffff;
+    }
+}
+
+.cardsContainer {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, 280px);
+    grid-auto-rows: 430px;
+    place-items: center;
+    gap: 8px;
+    padding: 0 2px;
+}
+
+.loadingContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+    color: white;
+    font-size: 18px;
+}
+
+.errorContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+    color: #f44336;
+    font-size: 16px;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.noDataMessage {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+    color: #bdbdbd;
+    font-size: 16px;
+}
