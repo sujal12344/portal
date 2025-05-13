@@ -75,7 +75,7 @@ const Pool: FC = () => {
                 </div>
             </div>
 
-            <Nav tabs className={st.customNav} justified>
+            <Nav tabs className={st.customNav}>
                 {statisticsTabs.map(({ key, label }) => (
                     <NavItem
                         key={key}

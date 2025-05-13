@@ -2,12 +2,13 @@ import { FC, useState, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Spinner, Table } from 'reactstrap';
 
-import Button from '$/components/common/Button';
-
 import useDuckWarsStats from '../../hooks/useDuckWarsStats';
-import st from './DuckWarsStatistics.module.scss';
+
+import st from '../../Statistics.module.scss';
+
 import DropdownButton from './components/DropdownButton';
 import Calendar from './components/Calendar';
+import Pagination from '../Pagination';
 
 const ITEMS_PER_PAGE = 10;
 
@@ -63,8 +64,8 @@ const DuckWarsStatistics: FC = () => {
     };
 
     return (
-        <div className={st.tableContainer}>
-            <div className={st.searchLap}>
+        <div className={st.container}>
+            <div className={st.controlsContainer}>
                 <input
                     type="text"
                     className={st.searchInput}
@@ -72,13 +73,13 @@ const DuckWarsStatistics: FC = () => {
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                 />
-                <div>
-                    <Button className={st.calendarButton} onClick={() => setShowCalendar(true)}>
+                <div className="d-flex align-items-center">
+                    <button className={st.calendarButton} onClick={() => setShowCalendar(true)} type="button">
                         {selectedDate ? formatDateToUTC(selectedDate) : t('Select Date')}
-                    </Button>
-                    <Button className={st.clearButton} onClick={handleClearFilters}>
+                    </button>
+                    <button className={st.clearButton} onClick={handleClearFilters} type="button">
                         {t('Clear Filters')}
-                    </Button>
+                    </button>
                 </div>
             </div>
             {showCalendar && (
@@ -91,8 +92,8 @@ const DuckWarsStatistics: FC = () => {
                     selectedDate={selectedDate}
                 />
             )}
-            <div className={st.statsTable}>
-                {data.status === 'loading' && <Spinner color="dark">Loading...</Spinner>}
+            <div className={st.table}>
+                {data.status === 'loading' && <Spinner color="dark">{t('common.loading')}...</Spinner>}
                 {data.status !== 'loading' && filteredRows.length === 0 && (
                     <div className={st.noData}>{t('No data available')}</div>
                 )}
@@ -124,23 +125,7 @@ const DuckWarsStatistics: FC = () => {
                     </Table>
                 )}
             </div>
-            <div className={st.pagination}>
-                <Button
-                    className={st.pageButton}
-                    onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
-                    disabled={currentPage === 1}
-                >
-                    Previous
-                </Button>
-                <span>{`Page ${currentPage} of ${totalPages}`}</span>
-                <Button
-                    className={st.pageButton}
-                    onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
-                    disabled={currentPage === totalPages}
-                >
-                    Next
-                </Button>
-            </div>
+            <Pagination currentPage={currentPage} totalPages={totalPages} setCurrentPage={setCurrentPage} />
         </div>
     );
 };

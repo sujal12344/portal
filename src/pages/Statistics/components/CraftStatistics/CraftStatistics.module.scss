@@ -1,33 +1,34 @@
-.mainContainer {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    padding: 0 20px;
+// .mainContainer {
+//     display: flex;
+//     flex-direction: column;
+//     gap: 20px;
+//     padding: 0 20px;
+//     margin: 0 3rem;
 
-    .dataContainer {
-        display: flex;
-        flex-direction: column;
-        gap: 20px;
-    }
+//     .dataContainer {
+//         display: flex;
+//         flex-direction: column;
+//         gap: 20px;
+//     }
 
-    .totalContainer {
-        display: flex;
-        gap: 10px;
-    }
+//     .totalContainer {
+//         display: flex;
+//         gap: 10px;
+//     }
 
-    .nftDataContainer {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-        gap: 10px;
-    }
+//     .nftDataContainer {
+//         display: grid;
+//         grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+//         gap: 10px;
+//     }
 
-    .label {
-        color: white;
-    }
-    h3.label {
-        font-size: 20px;
-    }
-    h5.label {
-        font-size: 16px;
-    }
-}
+//     .label {
+//         color: white;
+//     }
+//     h3.label {
+//         font-size: 20px;
+//     }
+//     h5.label {
+//         font-size: 16px;
+//     }
+// }

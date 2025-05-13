@@ -5,7 +5,7 @@ import React from 'react';
 
 import gray from 'highcharts/themes/gray';
 
-import st from './Chart.module.css';
+import st from './Chart.module.scss';
 
 export interface IVolumeHunt {
     huntOpenedEggs: Array<[number, number]>;

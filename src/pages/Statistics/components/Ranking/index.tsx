@@ -3,8 +3,9 @@ import { useTranslation } from 'react-i18next';
 import { Spinner, Table } from 'reactstrap';
 import { getAddress } from '../../../../../shared/domain/constants';
 import { NODE_URL } from '../../../../../src/constants/urls';
-import Button from '$/components/common/Button';
-import st from './RankingStatistics.module.css';
+
+import st from '../../Statistics.module.scss';
+import Pagination from '../Pagination';
 
 const ITEMS_PER_PAGE = 10;
 
@@ -87,16 +88,12 @@ const Ranking: FC = () => {
     const totalPages = Math.max(1, Math.ceil(rankingData.length / ITEMS_PER_PAGE));
 
     return (
-        <div className={st.tableContainer}>
-            <h2 className={st.title}>{t('statistics.experience_ranking.title')}</h2>
+        <div className={st.container}>
+            <h2 className={st.label}>{t('statistics.experience_ranking.title')}</h2>
 
-            <div className={st.statsTable}>
+            <div className={st.table}>
                 {loading && <Spinner color="dark">{t('common.loading')}...</Spinner>}
-                {error && (
-                    <div className={st.error} style={{ color: 'red', padding: '1rem' }}>
-                        {t('statistics.experience_ranking.error')}
-                    </div>
-                )}
+                {error && <div className={st.noData}>{t('statistics.experience_ranking.error')}</div>}
                 {!loading && !error && rankingData.length > 0 && (
                     <Table bordered responsive hover variant="dark">
                         <thead>
@@ -110,7 +107,7 @@ const Ranking: FC = () => {
                             {paginatedRows.map((user) => (
                                 <tr key={user.address}>
                                     <td className={st.tdCenter}>{user.rank}</td>
-                                    <td className={st.tdOverflow}>{user.address}</td>
+                                    <td className={st.tdCenter}>{user.address}</td>
                                     <td className={st.tdCenter}>{user.experience}</td>
                                 </tr>
                             ))}
@@ -119,25 +116,7 @@ const Ranking: FC = () => {
                 )}
             </div>
 
-            {rankingData.length > 0 && (
-                <div className={st.pagination}>
-                    <Button
-                        className={st.pageButton}
-                        onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
-                        disabled={currentPage === 1}
-                    >
-                        {t('common.previous')}
-                    </Button>
-                    <span>{`Page ${currentPage} of ${totalPages}`}</span>
-                    <Button
-                        className={st.pageButton}
-                        onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
-                        disabled={currentPage === totalPages}
-                    >
-                        {t('common.next')}
-                    </Button>
-                </div>
-            )}
+            <Pagination currentPage={currentPage} totalPages={totalPages} setCurrentPage={setCurrentPage} />
         </div>
     );
 };

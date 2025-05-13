@@ -9,7 +9,7 @@ $dropdownBgColor: #242c3d;
     border-radius: 8px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     width: 100%;
-    max-width: 1200px;
+    max-width: 1000px;
     margin: 0 auto;
 }
 
@@ -32,20 +32,38 @@ $dropdownBgColor: #242c3d;
     display: flex;
     flex-direction: row;
     width: 100%;
-    margin-bottom: 15px;
+    margin-bottom: 20px;
     justify-content: space-between;
-    align-items: center;
+    align-items: end;
+    gap: 1rem;
 
     & > div {
         display: flex;
+        align-items: center;
+        flex-shrink: 0;
     }
 }
 
 .searchInput {
     flex: 1;
-    padding: 10px;
-    border-radius: 4px;
-    border: 1px solid #ccc;
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 1px solid #2a303c;
+    background-color: #1a1e2e;
+    color: #ffffff;
+    font-size: 16px;
+    width: 100%;
+    transition: border-color 0.2s ease;
+
+    &:focus {
+        outline: none;
+        border: 2px solid #235edd;
+        box-shadow: 0 0 0 2px rgba(35, 94, 221, 0.2);
+    }
+
+    &::placeholder {
+        color: #6c7a93;
+    }
 }
 
 .buttonGroup {
@@ -53,53 +71,43 @@ $dropdownBgColor: #242c3d;
     gap: 10px;
 }
 
-.searchButton {
-    color: #ffffff;
-    border: none;
-    border-radius: 4px;
-    padding: 10px 15px;
-    cursor: pointer;
-    transition: background-color 0.2s ease-in-out;
-}
-
-.searchButton:hover {
-    background-color: #23a5dd;
-}
-
 .statsTable {
     width: 100%;
     overflow-x: auto;
     margin-bottom: 20px;
-}
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 
-.pagination {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-top: 20px;
-}
+    table {
+        border-collapse: separate;
+        border-spacing: 0;
+        width: 100%;
 
-.pageButton {
-    color: #ffffff;
-    border: none;
-    border-radius: 4px;
-    padding: 10px 20px;
-    margin: 0 5px;
-    cursor: pointer;
-    transition: background-color 0.2s ease-in-out;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-}
+        th {
+            background-color: #1a1e2e;
+            color: #ffffff;
+            font-weight: 600;
+            padding: 14px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            border-bottom: 2px solid #2a303c;
+        }
 
-.pageButton:hover {
-    background-color: #1e90ff;
-    /* Slightly darker blue on hover */
-}
+        td {
+            padding: 12px 14px;
+            border-bottom: 1px solid #2a303c;
+            vertical-align: middle;
+        }
 
-.pageButton:disabled {
-    background-color: #ccc;
-    opacity: 0.5;
-    cursor: not-allowed;
-    box-shadow: none;
+        tbody tr {
+            transition: background-color 0.2s ease;
+
+            &:hover {
+                background-color: rgba(35, 94, 221, 0.1);
+            }
+        }
+    }
 }
 
 .dropdownButton {
@@ -108,14 +116,14 @@ $dropdownBgColor: #242c3d;
     border: none !important;
     box-shadow: none !important;
     border-radius: 4px;
-    padding: 5px 10px;
+    padding: 5px;
     cursor: pointer;
     transition: 0.2s ease-in-out;
 
     &:hover {
         background-color: $dropdownBgColor;
         color: white;
-        scale: 1.2;
+        transform: scale(1.08);
         transition: 0.2s ease-in-out;
     }
 }
@@ -134,143 +142,191 @@ $dropdownBgColor: #242c3d;
     color: #ffffff;
 }
 
-.calendarButton {
-    background-color: #2376b5;
-    color: #ffffff;
-    border: none;
-    border-radius: 4px;
-    padding: 10px 15px;
-    cursor: pointer;
-    transition: background-color 0.2s ease-in-out;
-    margin-left: 10px;
-}
-
-.calendarButton:hover {
-    background-color: #23a5dd;
-}
-
 .calendarOverlay {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.5);
+    background-color: rgba(15, 20, 30, 0.8);
     display: flex;
     justify-content: center;
     align-items: center;
     z-index: 1000;
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
 }
 
 .calendar {
-    background-color: #ffffff;
-    border-radius: 8px;
-    padding: 20px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    max-width: 300px;
+    background-color: #1a1e2e;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.3),
+        0 0 0 1px rgba(255, 255, 255, 0.1);
+    max-width: 400px;
     width: 100%;
+    animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .calendarHeader {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 15px;
+    margin-bottom: 20px;
 }
 
 .calendarHeader button {
-    background: none;
+    background: rgba(35, 94, 221, 0.2);
     border: none;
     font-size: 18px;
     cursor: pointer;
-    color: #2376b5;
+    color: #23a5dd;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.calendarHeader button:hover {
+    background: rgba(35, 94, 221, 0.4);
+    transform: scale(1.05);
+}
+
+.calendarHeader button:disabled {
+    background: rgba(255, 255, 255, 0.05);
+    color: rgba(255, 255, 255, 0.3);
+    cursor: not-allowed;
+    transform: none;
 }
 
 .calendarHeader h2 {
     margin: 0;
     font-size: 18px;
-    color: #333;
+    color: #ffffff;
+    font-weight: 600;
+    letter-spacing: 0.5px;
 }
 
 .calendarWeekdays {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
-    gap: 5px;
-    margin-bottom: 10px;
+    gap: 8px;
+    margin-bottom: 12px;
 }
 
 .weekday {
     text-align: center;
-    font-weight: bold;
-    color: #666;
+    font-weight: 600;
+    color: #6c7a93;
     font-size: 14px;
+    padding: 8px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
 .calendarDays {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
-    gap: 5px;
+    gap: 8px;
+    margin-bottom: 4px;
 }
 
 .calendarDay {
     text-align: center;
-    padding: 8px;
+    padding: 10px 0;
     cursor: pointer;
-    border-radius: 4px;
-    color: #333;
+    border-radius: 50%;
+    color: #ffffff;
     font-size: 14px;
+    height: 40px;
+    width: 40px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+    position: relative;
 }
 
 .calendarDay:hover {
-    background-color: #e6f3ff;
+    background-color: rgba(35, 165, 221, 0.2);
 }
 
-.calendarDay.selected {
-    background-color: #23a5dd;
-    color: #ffffff;
-    font-weight: bold;
+.calendarDay:active {
+    transform: scale(0.95);
 }
 
-.closeButton {
-    margin-top: 15px;
-    background-color: #2376b5;
-    color: #ffffff;
-    border: none;
-    border-radius: 4px;
-    padding: 8px 15px;
-    cursor: pointer;
-    transition: background-color 0.2s ease-in-out;
-    width: 100%;
+.calendarDay.today {
+    position: relative;
 }
 
-.closeButton:hover {
+.calendarDay.today::after {
+    content: '';
+    position: absolute;
+    bottom: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
     background-color: #23a5dd;
 }
 
-.clearButton {
-    background-color: #dc3545;
-    color: #ffffff;
-    border: none;
-    border-radius: 4px;
-    padding: 10px 15px;
-    cursor: pointer;
-    transition: background-color 0.2s ease-in-out;
-    margin-left: 10px;
-}
-
-.clearButton:hover {
-    background-color: #c82333;
-}
-
+.calendarDay.selected,
 .calendarDay.highlighted {
-    background-color: #23a5dd;
+    background-color: #235edd;
     color: #ffffff;
-    font-weight: bold;
+    font-weight: 600;
+    box-shadow: 0 0 0 2px rgba(35, 94, 221, 0.5);
 }
 
 .calendarDay.future {
-    color: #ccc;
+    color: rgba(255, 255, 255, 0.3);
     cursor: not-allowed;
+    background-color: transparent;
+}
+
+.closeButton {
+    margin-top: 20px;
+    background-color: #235edd;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    width: 100%;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 8px rgba(35, 94, 221, 0.3);
+}
+
+.closeButton:hover {
+    background-color: #1e4fc0;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(35, 94, 221, 0.4);
+}
+
+.closeButton:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(35, 94, 221, 0.2);
 }
 
 .noData {
@@ -280,35 +336,59 @@ $dropdownBgColor: #242c3d;
     padding: 20px;
 }
 
+.span {
+    min-width: -webkit-fill-available;
+    min-width: -moz-available;
+    // min-width: fit-content;
+    color: #a0a0a0;
+    font-size: 14px;
+}
+
 @media screen and (max-width: 768px) {
     .statsTable {
-        font-size: 12pt;
-        max-width: 90%;
-        text-wrap: wrap;
-        overflow-y: auto;
-    }
+        font-size: 13px;
 
-    .tdOverflow,
-    .tdOverflowDate {
-        overflow-x: auto;
+        th,
+        td {
+            padding: 10px;
+        }
     }
 
     .tdOverflow {
         max-width: 90px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
 
     .tdOverflowDate {
         max-width: 80px;
-    }
-
-    .sticky-header th {
-        position: sticky;
-        top: 0;
-        z-index: 1;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
 
     .searchLap {
-        flex-direction: column-reverse;
-        gap: 10px;
+        flex-direction: column;
+        gap: 12px;
+
+        & > div {
+            width: 100%;
+            justify-content: space-between;
+        }
+    }
+
+    .calendarButton,
+    .clearButton {
+        flex: 1;
+    }
+
+    .pagination {
+        gap: 8px;
+    }
+
+    .pageButton {
+        min-width: 0;
+        padding: 8px 12px;
     }
 }

@@ -7,7 +7,7 @@ import gray from 'highcharts/themes/gray';
 
 import { TimeSeriesResultItem } from '$shared/types/cache-api';
 
-import st from './Chart.module.css';
+import st from './Chart.module.scss';
 
 interface ITimeSeriesStatistic {
     hatches: TimeSeriesResultItem[];

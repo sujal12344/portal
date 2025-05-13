@@ -1,7 +1,7 @@
 import cn from 'classnames';
 import { FC } from 'react';
 
-import st from './Total.module.css';
+import st from './Total.module.scss';
 
 type Props = {
     title: string;

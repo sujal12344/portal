@@ -1,12 +1,13 @@
 import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import TotalItem from '../TotalItem';
 import useNftStatistics from '../../hooks/useNftStatistics';
 import Chart from '../Chart';
-import st from '../../Statistics.module.scss';
 import { ANIMAL_TYPE_BY_PREFIX } from '$shared/constants';
 import { ANIMAL_PREFIXES } from '$shared/enums';
+
+import st from '../../Statistics.module.scss';
+import TotalItem from '../TotalItem';
 
 const Statistics: FC = () => {
     const { t } = useTranslation();
@@ -31,7 +32,7 @@ const Statistics: FC = () => {
                     );
                     return (
                         <div key={totalItems.type}>
-                            <h6>{title}</h6>
+                            <h6 className={st.h6}>{title}</h6>
                             <TotalItem
                                 title={t('statistics.total_item.rebirths')}
                                 value={String(totalItems.rebirthsCount)}
@@ -57,7 +58,7 @@ const Statistics: FC = () => {
                     );
                     return (
                         <div key={totalItems.type}>
-                            <h6>{title}</h6>
+                            <h6 className={st.h6}>{title}</h6>
                             <TotalItem
                                 title={t('statistics.total_item.rebirths')}
                                 value={String(totalItems.rebirthsCount)}

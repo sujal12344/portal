@@ -1,0 +1,43 @@
+.container {
+    background: rgba(30, 34, 59, 0.5);
+    border: 1px solid rgba(126, 87, 194, 0.15);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    margin-bottom: 12px;
+    transition: all 0.3s ease;
+}
+
+.container:hover {
+    background: rgba(43, 48, 77, 0.7);
+    border-color: rgba(126, 87, 194, 0.3);
+    transform: translateX(5px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+}
+
+.container:last-child {
+    margin-bottom: 0;
+}
+
+.title {
+    font-size: 16px;
+    line-height: 20px;
+    color: rgba(255, 255, 255, 0.7);
+    margin: 0;
+    font-weight: 500;
+}
+
+.value {
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 24px;
+    margin: 0;
+    background: linear-gradient(90deg, #fff, #d0d5ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 2px 8px rgba(255, 255, 255, 0.1);
+    text-align: right;
+}

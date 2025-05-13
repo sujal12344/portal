@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next';
 
-import TotalItem from '../TotalItem';
-
 import useOwnerData from '../../hooks/useOwnerData';
+
+import TotalItem from '../TotalItem';
 import st from '../../Statistics.module.scss';
 
 const WalletsStatistics = (): JSX.Element => {

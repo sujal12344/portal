@@ -1,12 +1,12 @@
 import { FC } from 'react';
-import st from './StakedStatistics.module.css';
-import TotalItem from '../../../Pool/components/Statistics/TotalItem';
-import Button from '$/components/common/Button';
+import { useTranslation } from 'react-i18next';
+import useAuth from '$/hooks/useAuth';
 import useStakedStats from '../../hooks/useStakedStats';
 import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
-import useAuth from '$/hooks/useAuth';
-import { useTranslation } from 'react-i18next';
+
+import st from '../../Statistics.module.scss';
+import TotalItem from '../TotalItem';
 
 const StakedStatistics: FC = () => {
     const { t } = useTranslation();
@@ -37,39 +37,41 @@ const StakedStatistics: FC = () => {
     };
 
     return (
-        <div className={st.containerCent}>
-            <div className={st.container}>
-                <p className={st.title}>{t('animals.felines')}</p>
-
-                <TotalItem title={t('statistics.staked.feline.locked')} value={String(stats.feline.global)} />
-                <TotalItem title={t('statistics.staked.feline.locked_fp')} value={String(stats.feline.globalFp)} />
-
-                <Button color="darkGray" onClick={handlePeteClaim}>
-                    {t('statistics.staked.buttons.claim_pete')}
-                </Button>
-            </div>
-            <div className={st.container}>
-                <p className={st.title}>{t('animals.eagles')}</p>
-                <TotalItem title={t('statistics.staked.eagle.locked')} value={String(stats.eagle.global)} />
-                <TotalItem title={t('statistics.staked.eagle.locked_fp')} value={String(stats.eagle.globalFp)} />
-
-                <Button color="darkGray" onClick={handlePuzzleClaim}>
-                    {t('statistics.staked.buttons.claim_puzzle')}
-                </Button>
-            </div>
-            <div className={st.container}>
-                <p className={st.title}>{t('animals.canines')}</p>
-
-                <TotalItem title={t('statistics.staked.canine.locked')} value={String(stats.canine.global)} />
-                <TotalItem title={t('statistics.staked.canine.locked_fp')} value={String(stats.canine.globalFp)} />
-
-                <div className={st.canineButtons}>
-                    <Button color="darkGray" onClick={handleClaimAndLiquidate} disabled={stats.wavesBalance < 1500000}>
-                        {t('statistics.staked.buttons.claim_and_liquidate')}
-                    </Button>
-                    <Button color="darkGray" onClick={handleTransferRewards}>
-                        {t('statistics.staked.buttons.transfer')}
-                    </Button>
+        <div className={st.container}>
+            <div className={st.totals}>
+                <div>
+                    <h6 className={st.h6}>{t('animals.felines')}</h6>
+                    <TotalItem title={t('statistics.staked.feline.locked')} value={String(stats.feline.global)} />
+                    <TotalItem title={t('statistics.staked.feline.locked_fp')} value={String(stats.feline.globalFp)} />
+                    <button color="darkGray" onClick={handlePeteClaim} className={st.buttons}>
+                        {t('statistics.staked.buttons.claim_pete')}
+                    </button>
+                </div>
+                <div>
+                    <h6 className={st.h6}>{t('animals.eagles')}</h6>
+                    <TotalItem title={t('statistics.staked.eagle.locked')} value={String(stats.eagle.global)} />
+                    <TotalItem title={t('statistics.staked.eagle.locked_fp')} value={String(stats.eagle.globalFp)} />
+                    <button color="darkGray" onClick={handlePuzzleClaim} className={st.buttons}>
+                        {t('statistics.staked.buttons.claim_puzzle')}
+                    </button>
+                </div>
+                <div>
+                    <h6 className={st.h6}>{t('animals.canines')}</h6>
+                    <TotalItem title={t('statistics.staked.canine.locked')} value={String(stats.canine.global)} />
+                    <TotalItem title={t('statistics.staked.canine.locked_fp')} value={String(stats.canine.globalFp)} />
+                    <div className={st.canineButtons}>
+                        <button
+                            color="darkGray"
+                            onClick={handleClaimAndLiquidate}
+                            disabled={stats.wavesBalance < 1500000}
+                            className={st.buttons}
+                        >
+                            {t('statistics.staked.buttons.claim_and_liquidate')}
+                        </button>
+                        <button color="darkGray" onClick={handleTransferRewards} className={st.buttons}>
+                            {t('statistics.staked.buttons.transfer')}
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
