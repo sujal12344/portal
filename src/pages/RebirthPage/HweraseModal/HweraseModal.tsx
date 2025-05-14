@@ -79,6 +79,13 @@ const HweraseModal = ({ isOpen, onClose, animalType, hweraseId, finishRebirth }:
         },
     );
 
+    const selectCodeText = (itemName: string) => {
+        if (itemName.startsWith('ART-')) {
+            return `item!${itemName}`;
+        }
+        return itemName;
+    };
+
     return (
         <Modal isOpen={isOpen} size="xl" toggle={onClose}>
             <ModalHeader toggle={onClose}>
@@ -100,7 +107,7 @@ const HweraseModal = ({ isOpen, onClose, animalType, hweraseId, finishRebirth }:
                                     isVPerch
                                     color={artefact.stakingKey.split('-')[1]}
                                     footerText={t('common.select')}
-                                    onClick={async () => finishRebirth(hweraseId, artefact.code ?? '')}
+                                    onClick={async () => finishRebirth(hweraseId, selectCodeText(artefact.code))}
                                 />
                             );
                         }
@@ -112,7 +119,7 @@ const HweraseModal = ({ isOpen, onClose, animalType, hweraseId, finishRebirth }:
                                     animalType={artefact.itemAnimalType}
                                     color={artefact.stakingKey.split('-')[1]}
                                     footerText={t('common.select')}
-                                    onClick={async () => finishRebirth(hweraseId, artefact.code ?? '')}
+                                    onClick={async () => finishRebirth(hweraseId, selectCodeText(artefact.code))}
                                 />
                             );
                         }
@@ -123,7 +130,7 @@ const HweraseModal = ({ isOpen, onClose, animalType, hweraseId, finishRebirth }:
                                 code={artefact.code ?? ''}
                                 url={artefact.img}
                                 title={artefact.title}
-                                onClick={async () => finishRebirth(hweraseId, artefact.code ?? '')}
+                                onClick={async () => finishRebirth(hweraseId, selectCodeText(artefact.code))}
                                 t={t}
                             />
                         );
