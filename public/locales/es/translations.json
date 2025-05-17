@@ -2748,9 +2748,25 @@
                 "title": "Gorro de Quacker",
                 "description": "Puede ser usado por un duck. La vida del conductor es dura, pero al menos tienes un pato elegante."
             },
+            "art_feed5": {
+                "title": "Limite de Alimento +5",
+                "description": "Agrega +5 a tu límite de alimento"
+            },
             "art_feed10": {
                 "title": "Limite de Alimento +10",
                 "description": "Agrega +10 a tu límite de alimento"
+            },
+            "art_feed15": {
+                "title": "Limite de Alimento +15",
+                "description": "Agrega +15 a tu límite de alimento"
+            },
+            "art_feed20": {
+                "title": "Limite de Alimento +20",
+                "description": "Agrega +20 a tu límite de alimento"
+            },
+            "art_feed25": {
+                "title": "Limite de Alimento +25",
+                "description": "Agrega +25 a tu límite de alimento"
             },
             "art_feed50": {
                 "title": "Limite de Alimento +50",
@@ -2759,6 +2775,10 @@
             "art_feed100": {
                 "title": "Limite de Alimento +100",
                 "description": "Agrega +100 a tu límite de alimento"
+            },
+            "art_feed500": {
+                "title": "Limite de Alimento +500",
+                "description": "Agrega +500 a tu límite de alimento"
             },
             "art_cure": {
                 "title": "Poción Sanadora",

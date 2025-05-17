@@ -35,7 +35,6 @@ const TabFarming: FC = () => {
     const isOwnedByCurrentAddress = userAddress === data?.owner;
     const { handleSend, handleBuyAndSend } = useFarmingHandlers();
     const [diffrence, setDiffrence] = useState<undefined | string>();
-    console.log(userHasMutariums);
 
     useEffect(() => {
         const calculateDiffrence = async (_perchPrice: number) => {
