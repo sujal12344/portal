@@ -30,3 +30,9 @@ export const fetchMergedItems = async (): Promise<CacheApi.CraftData[]> =>
     get<CacheApi.CraftData[]>(`/v1/statistics/craft`);
 
 export const fetchOwners = async (): Promise<number> => get<number>(`/v1/statistics/owners`);
+
+export const fetchNftsCreation = async (): Promise<CacheApi.NftsCreationByDate> =>
+    get<CacheApi.NftsCreationByDate>(`/v1/statistics/wallets/nfts-creation`);
+
+export const fetchDuckINteractions = async (): Promise<CacheApi.DuckInteractionsByDate> =>
+    get<CacheApi.DuckInteractionsByDate>(`/v1/statistics/ducks/interactions`);

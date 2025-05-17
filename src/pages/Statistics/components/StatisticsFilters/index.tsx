@@ -1,0 +1,88 @@
+import { ChangeEvent } from 'react';
+import st from '../../Statistics.module.scss';
+import { useSearchParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+
+const StatisticsFilters = ({
+    sortOptArr,
+    filterOptArr,
+    placeholder,
+    filterByTimePeriod,
+}: {
+    sortOptArr?: string[];
+    filterOptArr?: string[];
+    placeholder?: string;
+    filterByTimePeriod?: boolean;
+}) => {
+    const [searchParams, setSearchParams] = useSearchParams();
+    const { t } = useTranslation();
+
+    const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLSelectElement>, param: string) => {
+        const newParams = new URLSearchParams(searchParams);
+        newParams.set(param, e.target.value);
+        setSearchParams(newParams);
+    };
+
+    return (
+        <div className={st.controlsContainer}>
+            <input
+                type="text"
+                placeholder={placeholder || 'Search...'}
+                value={searchParams.get('search') || ''}
+                onChange={(e) => handleChange(e, 'search')}
+                className={st.searchInput}
+            />
+            <div className={st.selectControls}>
+                {filterByTimePeriod && (
+                    <select
+                        accessKey="time"
+                        className={st.select}
+                        value={searchParams.get('time') || ''}
+                        onChange={(e) => handleChange(e, 'time')}
+                    >
+                        <option key={'allTime'} value={'allTime'}>
+                            {t('statistics.all_time')}
+                        </option>
+                        <option key={'lastMonth'} value={'lastMonth'}>
+                            {t('statistics.last_month')}
+                        </option>
+                        <option key={'last24h'} value={'last24h'}>
+                            {t('statistics.last_24_hours')}
+                        </option>
+                    </select>
+                )}
+                {sortOptArr && (
+                    <select
+                        accessKey="sort"
+                        className={st.select}
+                        value={searchParams.get('sort') || ''}
+                        onChange={(e) => handleChange(e, 'sort')}
+                    >
+                        {sortOptArr.map((option) => (
+                            <option key={option} value={option.toLowerCase()}>
+                                {t('portfolio.filters.sort_by')} {t(`statistics.filters.${option}`)}
+                            </option>
+                        ))}
+                    </select>
+                )}
+                {filterOptArr && (
+                    <select
+                        accessKey="filter"
+                        className={st.select}
+                        value={searchParams.get('filter') || 'all'}
+                        onChange={(e) => handleChange(e, 'filter')}
+                    >
+                        <option value="all">All Types</option>
+                        {filterOptArr.map((option) => (
+                            <option key={option} value={option.toLowerCase()}>
+                                {t(`statistics.filters.${option}`)}
+                            </option>
+                        ))}
+                    </select>
+                )}
+            </div>
+        </div>
+    );
+};
+
+export default StatisticsFilters;

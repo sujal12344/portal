@@ -19,6 +19,8 @@ import DappsList from './components/DappsList';
 import RankingStatistics from './components/Ranking';
 import { useNavigate } from 'react-router-dom';
 import StakedStatistics from './components/StakedStatistics';
+import InteractionsStatistics from './components/InteractionsStatistics';
+import NftsCreationsStatistics from './components/NftsCreationsStatistics';
 
 interface IParams {
     option: string;
@@ -27,17 +29,19 @@ interface IParams {
 }
 
 const statisticsTabs = [
-    { key: 'nft', label: 'NFT', component: Statistics },
-    { key: 'marketplace', label: 'Marketplace', component: MarketplaceStatistics },
-    { key: 'burned', label: 'Burned', component: BurnedEggsStatistics },
-    { key: 'hunt', label: 'Hunt', component: HuntStatistics },
-    { key: 'duck_wars', label: 'Wars', component: DuckWarsStatistics },
-    { key: 'farm', label: 'Farms', component: FarmStatistics },
-    { key: 'craft', label: 'Item Crafting', component: CraftStatistics },
-    { key: 'wallets', label: 'Wallets', component: WalletsStatistics },
-    { key: 'dapps_list', label: 'Dapps', component: DappsList },
-    { key: 'ranking', label: 'Ranking', component: RankingStatistics },
-    { key: 'staked', label: 'Treasury', component: StakedStatistics },
+    { key: 'nft', component: Statistics },
+    { key: 'marketplace', component: MarketplaceStatistics },
+    { key: 'burned', component: BurnedEggsStatistics },
+    { key: 'hunt', component: HuntStatistics },
+    { key: 'duck_wars', component: DuckWarsStatistics },
+    { key: 'farm', component: FarmStatistics },
+    { key: 'craft', component: CraftStatistics },
+    { key: 'wallets', component: WalletsStatistics },
+    { key: 'dapps_list', component: DappsList },
+    { key: 'ranking', component: RankingStatistics },
+    { key: 'staked', component: StakedStatistics },
+    { key: 'nfts_creation', component: NftsCreationsStatistics },
+    { key: 'interactions', component: InteractionsStatistics },
 ];
 
 const Pool: FC = () => {
@@ -76,7 +80,7 @@ const Pool: FC = () => {
             </div>
 
             <Nav tabs className={st.customNav}>
-                {statisticsTabs.map(({ key, label }) => (
+                {statisticsTabs.map(({ key }) => (
                     <NavItem
                         key={key}
                         className={activeTab === key ? st.customNavItemSelected : st.customNavItem}
@@ -85,7 +89,7 @@ const Pool: FC = () => {
                         onClick={() => handleTabChange(key)}
                         disabled={false}
                     >
-                        {label}
+                        {t(`statistics.title.${key}`)}
                     </NavItem>
                 ))}
             </Nav>

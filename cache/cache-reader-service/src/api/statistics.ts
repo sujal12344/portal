@@ -4,6 +4,7 @@ import { apiEntityResolver } from '../domain/api';
 import statisticsService from '../services/statistic-services';
 import getQueryParams from '../utils/getQueryParams';
 import statisticsRepository from '../repository/statistics-repository';
+import transactionsRepository from '../repository/transactions-repository';
 
 const statisticsRouter = express.Router();
 
@@ -65,6 +66,22 @@ statisticsRouter.get('/statistics/owners', async (req, res) => {
         const data = await statisticsRepository.fetchUniqueOwners();
 
         return { entity: data };
+    }, res);
+});
+
+statisticsRouter.get('/statistics/wallets/nfts-creation', async (req, res) => {
+    return apiEntityResolver(async () => {
+        const data = await transactionsRepository.fetchWalletsWithNftsCreationCount();
+
+        return { entity: data };
+    }, res);
+});
+
+statisticsRouter.get('/statistics/ducks/interactions', async (req, res) => {
+    return apiEntityResolver(async () => {
+        const data = await transactionsRepository.getInteractionStats();
+
+        return { entity: data[0] };
     }, res);
 });
 

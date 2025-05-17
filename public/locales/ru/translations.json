@@ -1606,6 +1606,34 @@
         "all_time": "За всё время",
         "last_month": "Последний месяц",
         "last_24_hours": "Последние 24 часа",
+        "title": {
+            "nft": "NFT",
+            "marketplace": "Маркетплейс",
+            "burned": "Сожжено",
+            "hunt": "Охота",
+            "duck_wars": "Войны",
+            "farm": "Фермы",
+            "craft": "Создание предметов",
+            "wallets": "Кошельки",
+            "dapps_list": "Dapps",
+            "ranking": "Рейтинг",
+            "staked": "Казна",
+            "nfts_creation": "Создание NFT",
+            "interactions": "Взаимодействия"
+        },
+        "hint": {
+            "nfts_creations": "Количество уникальных кошельков, которые совершили транзакцию за указанный период времени."
+        },
+        "filters": {
+            "all_types": "Все типы",
+            "incubator": "Инкубатор",
+            "breeder": "Разведение",
+            "rebirth": "Перерождение",
+            "farming": "Фермерство",
+            "name": "Имя",
+            "amount": "Количество",
+            "address": "Адрес"
+        },
         "total_item": {
             "rebirths": "Возрождения",
             "hatches": "Вылупления",

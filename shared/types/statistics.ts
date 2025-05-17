@@ -19,3 +19,34 @@ export type CraftData = {
     lastMonth: CraftDataProps;
     today: CraftDataProps;
 };
+
+export type NftsCreation = {
+    senders: string[];
+    count: number;
+    functionName: string;
+    dApp: string;
+};
+
+export type NftsCreationByDate = {
+    allTime: NftsCreation[];
+    lastMonth: NftsCreation[];
+    last24h: NftsCreation[];
+};
+
+export type DuckInteractions = {
+    simpleInteractions: Array<{
+        count: number;
+        dApp: string;
+    }>;
+    methodCounts: Array<{
+        count: number;
+        dApp: string;
+        functionName: string;
+    }>;
+};
+
+export type DuckInteractionsByDate = {
+    allTime: DuckInteractions;
+    lastMonth: DuckInteractions;
+    last24h: DuckInteractions;
+};

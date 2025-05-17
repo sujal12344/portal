@@ -1730,6 +1730,34 @@
         "all_time": "Todo el tiempo",
         "last_month": "El mes pasado",
         "last_24_hours": "Últimas 24 horas",
+        "title": {
+            "nft": "NFT",
+            "marketplace": "Mercado",
+            "burned": "Quemados",
+            "hunt": "Caza",
+            "duck_wars": "Guerras",
+            "farm": "Granjas",
+            "craft": "Creación de Ítems",
+            "wallets": "Carteras",
+            "dapps_list": "Dapps",
+            "ranking": "Clasificación",
+            "staked": "Tesorería",
+            "nfts_creation": "Creaciones de NFTs",
+            "interactions": "Interacciones"
+        },
+        "hint": {
+            "nfts_creations": "Número de billeteras únicas que realizaron una transacción en un período de tiempo determinado."
+        },
+        "filters": {
+            "all_types": "Todos los Tipos",
+            "incubator": "Incubadora",
+            "breeder": "Criador",
+            "rebirth": "Renacimiento",
+            "farming": "Farming",
+            "name": "Nombre",
+            "amount": "Cantidad",
+            "address": "Dirección"
+        },
         "total_item": {
             "rebirths": "Renacimientos",
             "hatches": "Eclosiones",

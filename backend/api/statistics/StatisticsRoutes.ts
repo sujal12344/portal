@@ -174,4 +174,14 @@ StatisticsRoutes.get('/statistics/craft', async (req, res) => {
     }
 });
 
+StatisticsRoutes.get('/statistics/wallets/nfts-creation', async (req, res) => {
+    const data = await cacheService.fetchNftsCreation();
+    return res.json(data);
+});
+
+StatisticsRoutes.get('/statistics/ducks/interactions', async (req, res) => {
+    const data = await cacheService.fetchDuckINteractions();
+    return res.json(data);
+});
+
 export default StatisticsRoutes;

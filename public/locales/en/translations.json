@@ -1873,6 +1873,34 @@
         "all_time": "All Time",
         "last_month": "Last Month",
         "last_24_hours": "Last 24 hours",
+        "title": {
+            "nft": "NFT",
+            "marketplace": "Marketplace",
+            "burned": "Burned",
+            "hunt": "Hunt",
+            "duck_wars": "Wars",
+            "farm": "Farms",
+            "craft": "Item Crafting",
+            "wallets": "Wallets",
+            "dapps_list": "Dapps",
+            "ranking": "Ranking",
+            "staked": "Treasury",
+            "nfts_creation": "Nfts Creations",
+            "interactions": "Interactions"
+        },
+        "hint": {
+            "nfts_creations": "Number of unique wallets that made a transaction in a given period of time."
+        },
+        "filters": {
+            "all_types": "All Types",
+            "incubator": "Incubator",
+            "breeder": "Breeder",
+            "rebirth": "Rebirth",
+            "farming": "Farming",
+            "name": "Name",
+            "amount": "Amount",
+            "address": "Address"
+        },
         "total_item": {
             "rebirths": "Rebirths",
             "hatches": "Hatches",
