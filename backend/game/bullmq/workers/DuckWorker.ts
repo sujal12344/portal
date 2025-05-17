@@ -164,7 +164,7 @@ export default class DuckWorker {
             }
             return account;
         }, {});
-        const contractItemsDuckIds = contractItems.map(({ duckId }) => duckId);
+        const contractItemsDuckIds = Array.from(contractItems).map(({ duckId }) => duckId);
         const ducksExists = await DuckModel.find(
             { assetId: { $in: contractItemsDuckIds } },
             { assetId: true, farmContract: true, selectFarmContract: true },
