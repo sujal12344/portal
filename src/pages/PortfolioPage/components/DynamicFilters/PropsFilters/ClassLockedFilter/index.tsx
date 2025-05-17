@@ -1,5 +1,5 @@
 import cn from 'classnames';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useRecoilValue } from 'recoil';
 
 import { AllAnimalProps, AnimalType } from '$shared/types/animals';
@@ -17,10 +17,11 @@ const ClassLockedFilter = ({ itemType }: { itemType: string }): JSX.Element | nu
     const { t } = useTranslation();
     const { address, tab } = useRouteParams();
     const animal = singularize(itemType).toUpperCase() as AnimalType;
+    const { search } = useLocation();
 
     const handlePageChange = (newTab: string) => {
         const newTabUrl = newTab.replace(/-Duck(s)?/i, '').toLowerCase();
-        const newUrl = `/portfolio/${address}/${itemType}/${newTabUrl}/1`;
+        const newUrl = `/portfolio/${address}/${itemType}/${newTabUrl}/1${search}`;
         return newUrl;
     };
 

@@ -22,7 +22,7 @@ const PropsFilters = ({ isDesktop }: { isDesktop: boolean }): JSX.Element | null
 
     const updateUrl = (params) => {
         const newUrl = `${pathname}?${params.toString()}`;
-        navigate(newUrl);
+        navigate(newUrl, { replace: true });
     };
 
     if (itemType === 'items' || !Array.isArray(nfts)) return null;
