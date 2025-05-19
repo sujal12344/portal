@@ -1,7 +1,7 @@
 export {};
 const rebirthOutcomesDucks = [
     {
-        title: 'docking',
+        title: 'perch',
         chance: '40%',
     },
     {

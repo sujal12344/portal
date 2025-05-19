@@ -50,18 +50,8 @@ const RebirthOutcomes = (): JSX.Element => {
                     chance={'0.9%'}
                 />
             </RebirthOutcomeWrapper>
-            {/* <RebirthOutcomeWrapper> COMMMENTED JUST UNTIL THE END OF EASTER EVENT
+            <RebirthOutcomeWrapper>
                 <RebirthOutcome title={t('duckpage.rebirth_tab.chances.glasses')} img={imgGlasses} chance="11.6%" />
-            </RebirthOutcomeWrapper> */}
-            <RebirthOutcomeWrapper>
-                <RebirthOutcome
-                    title={t('duckpage.rebirth_tab.chances.art_east_helmet')}
-                    img={eastArmour}
-                    chance="5%"
-                />
-            </RebirthOutcomeWrapper>
-            <RebirthOutcomeWrapper>
-                <RebirthOutcome title={t('duckpage.rebirth_tab.chances.glasses')} img={imgGlasses} chance="6.6%" />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>
                 <RebirthOutcome
