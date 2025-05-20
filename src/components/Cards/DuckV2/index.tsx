@@ -227,7 +227,7 @@ const DuckV2: FC<IProps> = (props) => {
                     {overlay}
                 </>
             }
-            footerEl={isStaked ? stakedFooter : footerEl}
+            footerEl={footerEl}
             footer={footer || defaultFooter}
             {...{
                 secondSection:

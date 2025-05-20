@@ -157,6 +157,7 @@ const Animal: FC<IProps> = (props) => {
         setCacheTs(Date.now());
     });
     const Component = withoutAuth ? CardTemplate : Card;
+    const isMutant = animalType === AnimalType.MUTANTS;
     const bg = data?.color ? `#${animalProps.colors[data.color]}` : '';
     const { data: extraFee } = useOracleStaticValue('extraFee');
 
@@ -203,6 +204,7 @@ const Animal: FC<IProps> = (props) => {
             secondSectionClassName={secondSectionClassName}
             isAuth={isAuth}
             background={bg}
+            isMutant={isMutant}
             coverClassName={cn(imageClassName)}
             cover={
                 <>
@@ -210,7 +212,7 @@ const Animal: FC<IProps> = (props) => {
                     {overlay}
                 </>
             }
-            footerEl={footerEl || onFarming ? stakedFooter : undefined}
+            footerEl={footerEl}
             footer={footer || defaultFooter}
             {...{
                 secondSection,

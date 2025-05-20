@@ -26,11 +26,23 @@ const BidItem: React.FC<Props> = ({ item }) => {
     }
     if (type === 'ARTEFACT' && artefact) {
         return (
-            <AbstractArtefactV2 isAuth key={assetId} artefact={artefact} footerEl={<BidItemButton auction={item} />} />
+            <AbstractArtefactV2
+                isAuth
+                key={assetId}
+                artefact={artefact}
+                footerEl={<BidItemButton auction={item} animalType={animalType} />}
+            />
         );
     }
     if (type === ANIMAL_PREFIXES.DUCK && animal) {
-        return <DuckV2 isAuth key={assetId} params={animal as any} footerEl={<BidItemButton auction={item} />} />;
+        return (
+            <DuckV2
+                isAuth
+                key={assetId}
+                params={animal as any}
+                footerEl={<BidItemButton auction={item} animalType={animalType} />}
+            />
+        );
     }
     if (type === ANIMAL_PREFIXES.TURTLE) {
         return (
@@ -38,7 +50,7 @@ const BidItem: React.FC<Props> = ({ item }) => {
                 isAuth
                 key={assetId}
                 params={animal as ITurtleDetailsLocked}
-                footerEl={<BidItemButton auction={item} />}
+                footerEl={<BidItemButton auction={item} animalType={animalType} />}
             />
         );
     }
@@ -48,7 +60,7 @@ const BidItem: React.FC<Props> = ({ item }) => {
                 isAuth
                 key={assetId}
                 params={animal as IAnimalDetailsLocked}
-                footerEl={<BidItemButton auction={item} />}
+                footerEl={<BidItemButton auction={item} animalType={animalType} />}
                 animalType={animalType}
             />
         );

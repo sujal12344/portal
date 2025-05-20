@@ -4,6 +4,7 @@ import { AdminEgg } from '$shared/types';
 import { ICheat, ICheatAdmin } from '$shared/types/hunt';
 
 import Button from '$/components/common/Button';
+import { AnimalType } from '$shared/types/animals';
 
 export enum EDuckTabs {
     HUNT = 'hunt',
@@ -42,6 +43,8 @@ export type TDuckCardFooter = {
     text?: ReactNode;
     to?: string;
     isMutant?: boolean;
+    isEagle?: boolean;
+    animalType?: AnimalType;
     onClick?: (event: SyntheticEvent) => void;
 };
 

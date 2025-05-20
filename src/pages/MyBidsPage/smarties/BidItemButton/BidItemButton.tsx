@@ -9,12 +9,14 @@ import { authService } from '$/services/authentication';
 import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 import { AuctionData } from '$shared/types/auctions';
 import { useUserBidsQueryKey } from '$/hooks/auctions/useUserBids';
+import { AnimalType } from '$shared/types/animals';
 
 interface Props {
     auction: AuctionData & { type: string };
+    animalType: AnimalType;
 }
 
-const BidItemButton = ({ auction }: Props): JSX.Element => {
+const BidItemButton = ({ auction, animalType }: Props): JSX.Element => {
     const { bids, auctionId } = auction;
     const { t } = useTranslation();
     const { authType, userAddress } = useAuth();
@@ -56,6 +58,8 @@ const BidItemButton = ({ auction }: Props): JSX.Element => {
             onClick={cancelBids}
             disabled={disabled}
             text={myBids.length > 1 ? 'Cancel bids' : 'Cancel bid'}
+            isMutant={animalType == AnimalType.MUTANTS}
+            isEagle={animalType == AnimalType.EAGLES}
         />
     );
 };

@@ -21,6 +21,7 @@ const CardFooter: FC<TDuckCardFooter> = ({
     dropdown,
     onClick,
     isMutant,
+    isEagle,
 }) => {
     if (hidden) {
         return null;
@@ -36,13 +37,13 @@ const CardFooter: FC<TDuckCardFooter> = ({
     const { text: bottomButtonText, to: bottomButtonTo, onClick: onBottomButtonClick } = bottomButton || {};
 
     const btnProps = { fluid: true, disabled: !isAuth || disabled, size };
-    const isMutantColor = isMutant ? st.mutantColorText : st.btn;
+    const isMutantColor = isMutant || isEagle ? st.mutantColorText : st.btn;
     return (
         <div className={cn(st.footer, className)}>
             {dropdown}
             <Button
                 {...btnProps}
-                className={cn(st.btn, { [st.asLink]: asLink }, buttonClassName, isMutant)}
+                className={cn(isMutantColor, { [st.asLink]: asLink, [st.mutantColorText]: isMutant }, buttonClassName)}
                 {...(asLink && { href: to })}
                 onClick={onClick}
             >
