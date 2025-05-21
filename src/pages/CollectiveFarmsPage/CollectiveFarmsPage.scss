@@ -27,15 +27,6 @@
             height: 220px;
         }
 
-        &--divider:after {
-            content: '';
-            display: block;
-            position: absolute;
-            width: calc(100% - 24px);
-            border-bottom: 1px solid #353b47;
-            margin: 20px 0;
-        }
-
         &__card--parameter {
             display: flex;
             justify-content: stretch;
@@ -69,28 +60,6 @@
         }
     }
 
-    .three-cards {
-        grid-template-columns: repeat(3, 1fr);
-    }
-
-    @media (min-width: 1600px) {
-        .xl-four-cards {
-            grid-template-columns: repeat(4, 1fr);
-        }
-    }
-
-    @media (max-width: 800px) {
-        .xl-four-cards {
-            grid-template-columns: repeat(2, 1fr);
-        }
-    }
-
-    @media (max-width: 600px) {
-        .xl-four-cards {
-            grid-template-columns: repeat(1, 1fr);
-        }
-    }
-
     .no-eggs-tip {
         background: #292f3c;
         border-radius: 24px;
@@ -118,16 +87,41 @@
         margin: 0;
     }
 
-    &__cards {
-        padding: 0 $desktop-padding;
-
-        @include media_768() {
-            padding: 0 $mobile-padding;
-        }
-    }
-
     .linkToIncome {
         color: $color-yellow;
+    }
+}
+
+.cf-card-columns-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, 400px);
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 0 $desktop-padding;
+
+    .cf-card-container {
+        display: flex;
+    }
+
+    .cf-card-container-inner {
+        display: grid;
+        grid-template-rows: 60px 1fr 30px;
+        gap: 20px;
+    }
+
+    .cf-card-button {
+        transition: 0.3s ease-out all;
+        outline: none;
+    }
+
+    @include media_768() {
+        padding: 0 $mobile-padding;
+        grid-template-columns: repeat(auto-fit, 300px);
+
+        .cf-card-container-inner {
+            grid-template-rows: 80px 1fr 60px;
+        }
     }
 }
 

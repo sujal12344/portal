@@ -1,4 +1,4 @@
-import { FC, useCallback, useState } from 'react';
+import { Dispatch, FC, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button, CardColumns, Modal, ModalBody, ModalHeader } from 'reactstrap';
 import cn from 'classnames';
@@ -8,11 +8,9 @@ import { getAssetID } from '$shared/domain/constants';
 import DECIMALS from '$shared/domain/decimals';
 
 import AMMPoolService from '$/services/api/AMM-pool';
-import collectiveFarmService from '$/services/api/collective-farm';
 import ducksService from '$/services/api/ducks';
-import pricesAndBalanceService from '$/services/api/prices-and-balance';
 import { authService } from '$/services/authentication';
-import { showErrorMessage, showSuccessMessage, shuffle } from '$/services/utils';
+import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 import Title from '$/components/common/Title';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import transactionService from '$/services/api/transaction';
@@ -24,16 +22,15 @@ import useBuyWithCrypto from '../Pool/hooks';
 import useAMMTokens from '../Pool/hooks/useAMMTokens';
 import useTrade from '../Pool/hooks/useTrade';
 import getExchangeRate from '../Pool/utils';
-import CollectiveFarmCard, { ICollectiveFarmType } from './components/CollectiveFarmCard';
+import CollectiveFarmCard from './components/CollectiveFarmCard';
 import InvestAmount from './components/InvestAmount';
 import modal from './CFModal.module.scss';
-import { useQuery } from 'react-query';
-
+import { ICollectiveFarms } from '$shared/types';
 interface IProps {
     loaded: boolean | undefined;
-    collectiveFarms: ICollectiveFarmType[];
+    collectiveFarms: ICollectiveFarms[];
     errorInAmount: string | null;
-    setReturnUrlPath: ({ returnUrlPath }) => void;
+    setReturnUrlPath: Dispatch<React.SetStateAction<string | null>>;
     setUpdatePageData: (loaded: boolean, collectiveFarms) => void;
 }
 
@@ -48,7 +45,7 @@ const CollectiveFarmAux: FC<IProps> = ({
     const { t } = useTranslation();
     const { authType, userAddress } = useAuth();
     const { tradeData, setTradeData } = useBuyWithCrypto();
-    const [currentFarm, setFarm] = useState<ICollectiveFarmType | null>(null);
+    const [currentFarm, setFarm] = useState<ICollectiveFarms | null>(null);
     const [executeInvest, setIsInvest] = useState(true);
     const [shouldInvest, setShouldInvest] = useState(true);
     const [eggValue, setEggValue] = useState<string>('');
@@ -56,10 +53,6 @@ const CollectiveFarmAux: FC<IProps> = ({
     const CF_STRING = 'CF';
     const pools = AMMTokens.data;
     const cfPool = pools?.find((pool) => pool.details.name.includes(CF_STRING));
-    const { data: balances } = useQuery(
-        `assets-balance-${userAddress}`,
-        async () => await pricesAndBalanceService.getAssetBalances(userAddress),
-    );
 
     const getAssetName = useCallback((assetId: string): keyof Assets => {
         const valueAssetsEnv = Object.values(ASSET);
@@ -69,23 +62,6 @@ const CollectiveFarmAux: FC<IProps> = ({
         }
         return '' as keyof Assets;
     }, []);
-
-    const updateTradeData = useCallback(
-        async (sharedAssetId: string) => {
-            AMMPoolService.getAssetToAssetPrice(
-                getAssetID(tradeData.cryptoFrom),
-                getAssetID(getAssetName(sharedAssetId)),
-                cfPool?.address || '',
-            ).then((realRate) => {
-                setTradeData({
-                    ...tradeData,
-                    cryptoTo: getAssetName(sharedAssetId),
-                    toCount: realRate * tradeData.fromCount,
-                });
-            });
-        },
-        [cfPool?.address, getAssetName, setTradeData, tradeData],
-    );
 
     const calculateRateAfterTrade = useEffectiveCallback((data) => {
         if (cfPool?.address === undefined) return;
@@ -103,7 +79,6 @@ const CollectiveFarmAux: FC<IProps> = ({
             };
             setTradeData(newData);
 
-            getExchangeRate(newData);
             setShouldInvest(getExchangeRate(newData) < 1);
         });
 
@@ -114,6 +89,29 @@ const CollectiveFarmAux: FC<IProps> = ({
             amm: cfPool?.address,
         });
     });
+
+    const updateTradeData = useCallback(
+        async (sharedAssetId: string) => {
+            AMMPoolService.getAssetToAssetPrice(
+                getAssetID(tradeData.cryptoFrom),
+                getAssetID(getAssetName(sharedAssetId)),
+                cfPool?.address || '',
+            ).then((realRate) => {
+                setTradeData({
+                    ...tradeData,
+                    cryptoTo: getAssetName(sharedAssetId),
+                    toCount: realRate * tradeData.fromCount,
+                });
+
+                calculateRateAfterTrade({
+                    ...tradeData,
+                    cryptoTo: getAssetName(sharedAssetId),
+                    toCount: realRate * tradeData.fromCount,
+                });
+            });
+        },
+        [calculateRateAfterTrade, cfPool?.address, getAssetName, setTradeData, tradeData],
+    );
 
     const executeTrade = useCallback(
         async (amount: number): Promise<number> => {
@@ -133,53 +131,6 @@ const CollectiveFarmAux: FC<IProps> = ({
     const updatePageData = useCallback(async () => {
         try {
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            let collectiveFarms: any[] = await collectiveFarmService.getActiveCollectiveFarms();
-            const rewardsByCollectiveFarmMap = new Map<string, number>();
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            const paymentsByCollectiveFarms = new Map<string, any[]>();
-            const balancesMap = new Map<string, number>();
-            if (authType && userAddress && balances) {
-                const collectiveFarmRewards = await collectiveFarmService.getCollectiveFarmRewards(userAddress);
-                const payments = await collectiveFarmService.getCollectiveFarmRewards(userAddress);
-                collectiveFarmRewards.forEach((item) => {
-                    rewardsByCollectiveFarmMap.set(item.meta.collectiveFarm, item.totalEarned);
-                });
-
-                balances.forEach((asset) => {
-                    balancesMap.set(asset.assetId, asset.balance);
-                });
-                payments.forEach((payment) => {
-                    const currentValue = paymentsByCollectiveFarms.get(payment.collectiveFarm) || [];
-                    paymentsByCollectiveFarms.set(payment.collectiveFarm, currentValue.concat([payment]));
-                });
-            }
-
-            collectiveFarms = shuffle(
-                collectiveFarms.map((farm) => {
-                    const userBalance = balancesMap.get(farm.shareAssetId) || 0;
-                    if (authType && userAddress) {
-                        farm.user = {
-                            shareTokens: userBalance,
-                            totalEarned: rewardsByCollectiveFarmMap.get(farm.contract) || '',
-                            sharePercentage: ((userBalance / farm.totalLiquidity) * 100).toFixed(3),
-                        };
-
-                        farm.payments = paymentsByCollectiveFarms.get(farm.contract);
-                    }
-
-                    farm.ducks = {
-                        capitalization: '...',
-                        eggProduction: '...',
-                        apy: '...',
-                        numberOfDucks: '...',
-                        eggBalance: '...',
-                        wavesBalance: '...',
-                    };
-                    return farm;
-                }),
-            );
-
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
             const updatedCollectiveFarms: any = [];
             for (const farm of collectiveFarms) {
                 const ducks = await ducksService.fetchUserDuckOnFarming(farm.contract);
@@ -195,7 +146,7 @@ const CollectiveFarmAux: FC<IProps> = ({
         } catch (e) {
             console.error(`Cannot load data: `, e);
         }
-    }, [authType, userAddress, setUpdatePageData, balances]);
+    }, [setUpdatePageData, collectiveFarms]);
 
     const handleInvest = async (address: string, farmName: string) => {
         try {
@@ -237,11 +188,9 @@ const CollectiveFarmAux: FC<IProps> = ({
         }
     };
 
-    const investEggInCollectiveFarm = (contract: string, farm: ICollectiveFarmType, isInvest: boolean) => {
+    const investEggInCollectiveFarm = (contract: string, farm: ICollectiveFarms, isInvest: boolean) => {
         if (!(authType && userAddress)) {
-            setReturnUrlPath({
-                returnUrlPath: `/login?returnUrl=${encodeURIComponent(`/collective-farms?invest=`)}${contract}`,
-            });
+            setReturnUrlPath(`/login?returnUrl=${encodeURIComponent(`/collective-farms?invest=`)}${contract}`);
             return;
         }
         const collectiveFarm = farm;
@@ -255,7 +204,7 @@ const CollectiveFarmAux: FC<IProps> = ({
     return (
         <>
             {loaded && (
-                <CardColumns className="three-cards xl-four-cards collective-farms__cards">
+                <CardColumns className="cf-card-columns-container">
                     {collectiveFarms.map((farm) => (
                         <CollectiveFarmCard key={farm.contract} farm={farm} investEgg={investEggInCollectiveFarm} />
                     ))}
@@ -270,13 +219,17 @@ const CollectiveFarmAux: FC<IProps> = ({
                     <Title>
                         {executeInvest && shouldInvest
                             ? t(`collective_farms.invest_in`, { farmName: currentFarm?.title })
-                            : t(`collective_farms.trade_in`)}
+                            : t(`collective_farms.trade_in`, { farmName: currentFarm?.title })}
                     </Title>
                 </ModalHeader>
                 <ModalBody className={modal.body}>
                     <InvestAmount errorInAmount={errorInAmount || ''} />
-                    <span className={cn(modal.tradeRate, { [modal.visible]: Boolean(getExchangeRate(tradeData)) })}>
-                        1 {tradeData.cryptoFrom} = {getExchangeRate(tradeData)} {tradeData.cryptoTo}
+                    <span
+                        className={cn(modal.tradeRate, {
+                            [modal.visible]: Boolean(getExchangeRate(tradeData)) && eggValue,
+                        })}
+                    >
+                        1 {tradeData.cryptoFrom} = {Math.max(getExchangeRate(tradeData), 1)} {tradeData.cryptoTo}
                     </span>
                     <input
                         type="text"
@@ -306,7 +259,6 @@ const CollectiveFarmAux: FC<IProps> = ({
                                 fromCount: Number(input.value),
                             };
 
-                            setTradeData(newData);
                             calculateRateAfterTrade(newData);
                         }}
                     />

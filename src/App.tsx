@@ -14,6 +14,7 @@ import useDynamicVh from '$/hooks/useDynamicVh';
 import UnderConstructionPage from '$/pages/UnderConstructionPage';
 
 import '$/styles/global.css';
+import '$/styles/socials.scss';
 import useEventStyles from './hooks/features/useEventStyles';
 import BrowserRoutes from './Routes';
 import './Vendor';

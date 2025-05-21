@@ -1,0 +1,69 @@
+.youtube {
+    color: #e62117;
+    position: relative;
+    &::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        translate: -50% -50%;
+        width: 40%;
+        height: 40%;
+        background: white;
+        z-index: -1;
+    }
+}
+
+.telegram {
+    color: #24a1de;
+    position: relative;
+    &::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        translate: -50% -50%;
+        width: 80%;
+        height: 80%;
+        border-radius: 50%;
+        background: white;
+        z-index: -1;
+    }
+}
+
+.twitter {
+    color: #08a0e9;
+}
+
+.twitch {
+    color: #8956fb;
+    position: relative;
+    &::after {
+        content: '';
+        position: absolute;
+        top: 40%;
+        left: 50%;
+        translate: -50% -50%;
+        width: 78%;
+        height: 65%;
+        border-radius: 4px 0px 5px 0px;
+        background: white;
+        z-index: -1;
+    }
+}
+
+.discord {
+    color: #738adb;
+    position: relative;
+    &::after {
+        content: '';
+        position: absolute;
+        top: 40%;
+        left: 50%;
+        translate: -50% -50%;
+        width: 80%;
+        height: 60%;
+        background: white;
+        z-index: -1;
+    }
+}

@@ -25,6 +25,7 @@ export interface ICollectiveFarms {
     payments?: any;
     ducks?: any;
     active: boolean;
+    locked_investments: boolean;
 }
 
 export interface ICollectiveFarmReward {
