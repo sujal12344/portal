@@ -55,47 +55,7 @@
         "more_options": "Mas opciones"
     },
     "tasks": {
-        "title": "Tasks",
-        "daily_tasks": {
-            "rebirth_1": "Haz que un pato renazca y recibe un reembolso instantáneo en {{reward}} $SPICE",
-            "rebirthturtle_1": "Haz que una tortuga renazca y recibe un reembolso instantáneo en {{reward}} $SPICE",
-            "rope_5": "Ata el egg 5 veces y obtén {{reward}} tokens $SPICE",
-            "rope_10": "Ata el egg 10 veces y obtén {{reward}} tokens $SPICE",
-            "rope_15": "Ata el egg 15 veces y obtén {{reward}} tokens $SPICE",
-            "rope_50": "Ata el egg 50 veces y obtén {{reward}} tokens $SPICE",
-            "feedduckling10_1": "Alimenta tu patito Genesis con 10 tokens $SPICE en una sola vez y reciba un reembolso instantáneo en {{reward}} $SPICE",
-            "levelup": "¡Sube de nivel tu árbol de habilidades y recibe {{reward}} $SPICE por cada nivel!",
-            "buy_5": "Compra un artículo/tortuga/pato por valor de 5 $WAVES y recibe {{reward}} $SPICE",
-            "buy_20": "Compra un artículo/tortuga/pato por valor de 20 $WAVES y recibe {{reward}} $SPICE",
-            "buy_50": "Compra artículo/tortuga/pato por valor de 50 $WAVES y recibe {{reward}} $SPICE",
-            "VEGG500000": "Gané 0.005 $vEGG en Duck wars y consigue {{reward}} tokens $SPICE",
-            "VEGG10000000": "Gané 0.1 $vEGG en Duck wars y consigue {{reward}} tokens $SPICE",
-            "recharge": "Recarga un pato en el hunt y consigue {{reward}} tokens $SPICE",
-            "rebirthfeline": "Haz renacer un felino y recibe reembolso instantáneo de {{reward}} $SPICE",
-            "rebirthcanine": "Haz renacer un canino y recibe reembolso instantáneo de {{reward}} $SPICE",
-            "rebirtheagle": "Haz renacer un águila y recibe reembolso instantáneo de {{reward}} $SPICE",
-            "wearitem": "Usa 5 artículos y recibe {{reward}} $SPICE"
-        },
-        "weekly_tasks": {
-            "rebirth_1": "Haz un renacimiento de un pato 7 días seguidos y obtén {{reward}} tokens $SPICE",
-            "rebirthturtle_1": "Haz un renacimiento de una tortuga 7 días seguidos y obtén {{reward}} tokens $SPICE",
-            "rope_5": "Ata el egg 5 veces en 7 días seguidos y obtén {{reward}} tokens $SPICE",
-            "rope_10": "Ata el egg 10 veces en 7 días seguidos y obtén {{reward}} tokens $SPICE",
-            "rope_15": "Ata el  egg 15 veces en 7 días seguidos y obtén {{reward}} tokens $SPICE",
-            "rope_50": "Ata el egg 50 veces en 7 días seguidos y obtén {{reward}} tokens $SPICE",
-            "feedduckling10_1": "Alimenta tu patito Genesis con 10 tokens $SPICE en una sola vez durante 7 días seguidos y consigue {{reward}} $SPICE",
-            "levelup": "Sube de nivel tu árbol de habilidades durante 7 días seguidos y recibe {{reward}} $SPICE!",
-            "buy_5": "Compra un artículo/tortuga/pato por valor de 5 $WAVES en 7 días seguidos y recibe {{reward}} $SPICE",
-            "buy_20": "Compra un artículo/tortuga/pato por valor de 20 $WAVES en 7 días seguidos y recibe {{reward}} $SPICE",
-            "buy_50": "Compra un artículo/tortuga/pato por valor de 50 $WAVES en 7 días seguidos y recibe  {{reward}} $SPICE",
-            "VEGG500000": "Gané 0.005 $vEGG en Duck wars por 7 días seguidos y recibe {{reward}} $SPICE",
-            "VEGG10000000": "Gané 0.1 $vEGG en Duck wars por 7 días seguidos y recibe {{reward}} $SPICE",
-            "recharge": "Recargue un pato en el hunt por 7 días seguidos y recibe {{}} $SPICE",
-            "rebirthfeline": "Haz renacer un felino 7 días seguidos y recibe {{reward}} $SPICE",
-            "rebirthcanine": "Haz renacer un canino 7 días seguidos y recibe {{reward}} $SPICE",
-            "rebirtheagle": "Haz renacer un águila 7 días seguidos y recibe {{reward}} $SPICE",
-            "wearitem": "Usa 5 artículos 7 días seguidos y recibe {{reward}} $SPICE"
-        }
+        "title": "Tasks"
     },
     "balance": {
         "leasing": {

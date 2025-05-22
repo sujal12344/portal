@@ -9,7 +9,7 @@ import st from './TasksPreview.module.scss';
 
 interface ITaskPreview {
     actions: Array<{ name: string; value: number }>;
-    taskConfig: Array<{ name: string; total: number; translationKey: string; textSize: TextSize; reward: number }>;
+    taskConfig: Array<{ name: string; total: number; text: string; textSize?: TextSize; reward?: number }>;
     isDaily?: boolean;
 }
 
@@ -22,7 +22,7 @@ const TasksPreview: React.FC<ITaskPreview> = ({ actions, taskConfig, isDaily }):
         const textStyle = {
             fontSize: config.textSize || 'medium',
         };
-        const reward = config.reward / 100000000;
+
         return (
             <div className={st.task_container} key={config.name}>
                 <CircularProgressBar
@@ -32,7 +32,7 @@ const TasksPreview: React.FC<ITaskPreview> = ({ actions, taskConfig, isDaily }):
                     totalTask={config.total}
                 />
                 <Text as="p" align="center" size={textStyle.fontSize} className={st.Text}>
-                    {t(config.translationKey, { reward })}
+                    {config.text}
                 </Text>
             </div>
         );
