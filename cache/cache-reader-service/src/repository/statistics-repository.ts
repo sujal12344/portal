@@ -1,14 +1,16 @@
 import { PipelineStage } from 'mongoose';
 import {
+    AuctionModel,
     BreedingsModel,
     HatchesModel,
-    NftOwnership,
     NftOwnershipModel,
     RebirthsModel,
     RichlistModel,
 } from '../../../cache-common/models';
 import { RichlistProps } from '../../../cache-common/models/richlist';
 import MergedItemsModel, { MergedItems } from '../../../cache-common/models/mergedItems';
+import { joinSingle } from '../utils/aggregate-helpers';
+import { MarketplaceDailyStatistics, MarketplaceStatisticsResult } from '../types/statistics';
 
 const statisticsRepository = {
     async getTotalValuesInternal(
@@ -110,9 +112,9 @@ const statisticsRepository = {
                 },
             },
         ];
-        const breedings = await BreedingsModel.aggregate(agg).catch((err) => console.log(err));
-        const hatches = await HatchesModel.aggregate(agg).catch((err) => console.log(err));
-        const rebirths = await RebirthsModel.aggregate(agg).catch((err) => console.log(err));
+        const breedings = await BreedingsModel.aggregate(agg).catch((err) => console.error(err));
+        const hatches = await HatchesModel.aggregate(agg).catch((err) => console.error(err));
+        const rebirths = await RebirthsModel.aggregate(agg).catch((err) => console.error(err));
         return {
             rebirths,
             hatches,
@@ -141,6 +143,156 @@ const statisticsRepository = {
     async fetchUniqueOwners(): Promise<number> {
         const uniqueOwners = await NftOwnershipModel.distinct('owner').exec();
         return uniqueOwners.length;
+    },
+
+    async fetchMarketplaceStatistics(): Promise<MarketplaceStatisticsResult[]> {
+        const now = Date.now();
+        const last24hDate = now - 24 * 60 * 60 * 1000;
+        const lastMonthDate = now - 30 * 24 * 60 * 60 * 1000;
+
+        const stats = await AuctionModel.aggregate([
+            ...joinSingle({ from: 'nfts', to: 'nfts', on: '$assetId=nfts.assetId' }),
+            {
+                $facet: {
+                    allTime: [
+                        {
+                            $group: {
+                                _id: { type: '$nfts.type', status: '$status' },
+                                count: { $sum: 1 },
+                            },
+                        },
+                        {
+                            $group: {
+                                _id: '$_id.type',
+                                data: {
+                                    $push: {
+                                        k: '$_id.status',
+                                        v: '$count',
+                                    },
+                                },
+                                total: { $sum: '$count' },
+                            },
+                        },
+                        {
+                            $project: {
+                                _id: 0,
+                                type: '$_id',
+                                stats: {
+                                    $mergeObjects: [{ created: '$total' }, { $arrayToObject: '$data' }],
+                                },
+                            },
+                        },
+                    ],
+                    lastMonth: [
+                        { $match: { startedAt: { $gte: lastMonthDate } } },
+                        {
+                            $group: {
+                                _id: { type: '$nfts.type', status: '$status' },
+                                count: { $sum: 1 },
+                            },
+                        },
+                        {
+                            $group: {
+                                _id: '$_id.type',
+                                data: {
+                                    $push: {
+                                        k: '$_id.status',
+                                        v: '$count',
+                                    },
+                                },
+                                total: { $sum: '$count' },
+                            },
+                        },
+                        {
+                            $project: {
+                                _id: 0,
+                                type: '$_id',
+                                stats: {
+                                    $mergeObjects: [{ created: '$total' }, { $arrayToObject: '$data' }],
+                                },
+                            },
+                        },
+                    ],
+                    last24h: [
+                        { $match: { startedAt: { $gte: last24hDate } } },
+                        {
+                            $group: {
+                                _id: { type: '$nfts.type', status: '$status' },
+                                count: { $sum: 1 },
+                            },
+                        },
+                        {
+                            $group: {
+                                _id: '$_id.type',
+                                data: {
+                                    $push: {
+                                        k: '$_id.status',
+                                        v: '$count',
+                                    },
+                                },
+                                total: { $sum: '$count' },
+                            },
+                        },
+                        {
+                            $project: {
+                                _id: 0,
+                                type: '$_id',
+                                stats: {
+                                    $mergeObjects: [{ created: '$total' }, { $arrayToObject: '$data' }],
+                                },
+                            },
+                        },
+                    ],
+                },
+            },
+        ]);
+        return stats[0];
+    },
+
+    async fetchMarketplaceStatisticsDaily(sinceTimestamp?: number): Promise<MarketplaceDailyStatistics[]> {
+        const matchStage: any = {};
+        if (sinceTimestamp) {
+            matchStage.startedAt = { $gte: sinceTimestamp };
+        }
+
+        const stats = await AuctionModel.aggregate([
+            ...joinSingle({ from: 'nfts', to: 'nfts', on: '$assetId=nfts.assetId' }),
+            { $match: matchStage },
+            {
+                $project: {
+                    date: {
+                        $dateToString: { format: '%Y-%m-%d', date: { $toDate: '$startedAt' } },
+                    },
+                    type: '$nfts.type',
+                },
+            },
+            {
+                $group: {
+                    _id: { type: '$type', date: '$date' },
+                    count: { $sum: 1 },
+                },
+            },
+            {
+                $group: {
+                    _id: '$_id.type',
+                    data: {
+                        $push: {
+                            date: '$_id.date',
+                            count: '$count',
+                        },
+                    },
+                },
+            },
+            {
+                $project: {
+                    _id: 0,
+                    type: '$_id',
+                    data: 1,
+                },
+            },
+        ]);
+
+        return stats;
     },
 };
 

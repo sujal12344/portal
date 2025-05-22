@@ -6,62 +6,75 @@ import React from 'react';
 import gray from 'highcharts/themes/gray';
 
 import st from './Chart.module.scss';
+import { MarketplaceDailyStatistics } from '$shared/types/cache-api';
+import { TFunction } from 'react-i18next';
 
-export interface IVolumeChartMarketplace {
-    items: Array<[number, number]>;
-    petes: Array<[number, number]>;
-    ducks: Array<[number, number]>;
-    turtles: Array<[number, number]>;
-    canines: Array<[number, number]>;
+interface ChartProps {
+    data: MarketplaceDailyStatistics[];
+    t: TFunction<'translation', undefined>;
+    conversor: { [key: string]: string };
 }
-const YEAR_DAYS = 366;
 
-const Chart: React.FC<IVolumeChartMarketplace> = ({ items, petes, ducks, turtles, canines }) => {
-    function getYearlyDates() {
-        const dates: string[] = [new Date(Date.now()).toISOString().split('T')[0]];
-        for (let i = 0; i <= YEAR_DAYS; i++) {
-            dates.push(new Date(Date.now() - 1000 * 3600 * (i * 24)).toISOString().split('T')[0]);
+const Chart: React.FC<ChartProps> = ({ data, t, conversor }) => {
+    const allDatesSet = new Set<string>();
+    const seriesData: Record<string, Record<string, number>> = {};
+
+    const TYPE_COLORS: Record<string, string> = {
+        ARTEFACT: 'var(--color-yellow)',
+        TRTL: 'var(--color-green)',
+        EAGL: 'var(--color-blue)',
+        MTNT: 'var(--color-orange)',
+        DUCK: 'var(--color-pink)',
+        FELI: 'var(--color-red)',
+        MANTLE: 'var(--color-purple)',
+        CANI: 'var(--color-cyan)',
+    };
+
+    for (const entry of data) {
+        const { type, data: points } = entry;
+        if (!type) continue;
+        seriesData[type] = {};
+        for (const { date, count } of points) {
+            seriesData[type][date] = count;
+            allDatesSet.add(date);
         }
-        return dates;
     }
 
-    const invertDaysPassed = (arr) =>
-        arr.map((obj) => {
-            const daysPassedInverted = YEAR_DAYS - obj[0];
-            return [daysPassedInverted + 1, obj[1]];
-        });
+    const allDatesSorted = Array.from(allDatesSet).sort((a, b) => new Date(a).getTime() - new Date(b).getTime());
 
-    const itemsInv = invertDaysPassed(items);
-    const petesInv = invertDaysPassed(petes);
-    const ducksInv = invertDaysPassed(ducks);
-    const turtlesInv = invertDaysPassed(turtles);
-    const caninesInv = invertDaysPassed(canines);
+    const categories = allDatesSorted.map((d) => dayjs(d).format('DD/MM/YYYY'));
 
-    const yearDates = getYearlyDates();
-    const sorted = yearDates
-        .sort((a, b) => new Date(a).getTime() - new Date(b).getTime())
-        .map((date) => dayjs(date).format('DD/MM/YYYY'))
-        .filter((date) => {
-            const currentYear = new Date().getFullYear();
-            const dateYear = date.split('/')[2];
-            return parseInt(dateYear, 10) >= currentYear - 1;
-        });
+    const highchartsSeries = Object.entries(seriesData).map(([type, dateMap]) => {
+        const seriesPoints = allDatesSorted.map((date) => dateMap[date] ?? 0);
+        const tKey = conversor[type] as string;
+        const itemKey = `animals.${tKey.toLowerCase()}s`;
+        let itemName = t(itemKey);
 
-    const options = {
+        if (itemKey === itemName) {
+            itemName = t(`statistics.marketplace.${tKey}`);
+        }
+        return {
+            type: 'spline' as const,
+            name: itemName,
+            data: seriesPoints,
+            color: TYPE_COLORS[type] ?? undefined,
+        };
+    });
+
+    const options: Highcharts.Options = {
         title: {
-            text: 'Created auctions (Items - Petes - Ducks - Turtles)',
+            text: t('statistics.marketplace.chart_title'),
         },
         xAxis: {
             type: 'datetime',
-            categories: sorted,
+            categories,
             gridLineWidth: 1,
             gridLineColor: '#404654',
         },
         yAxis: {
             gridLineWidth: 0,
-
             title: {
-                text: 'Count',
+                text: t('common.count'),
             },
         },
         chart: {
@@ -74,47 +87,28 @@ const Chart: React.FC<IVolumeChartMarketplace> = ({ items, petes, ducks, turtles
         plotOptions: {
             series: {
                 color: 'white',
-                type: 'spline',
             },
         },
         credits: {
             enabled: false,
         },
-        series: [
-            {
-                name: 'Items',
-                data: itemsInv,
-                color: 'var(--color-yellow)',
-            },
-            {
-                name: 'Petes',
-                data: petesInv,
-                color: 'var(--color-light-blue)',
-            },
-            {
-                name: 'Ducks',
-                data: ducksInv,
-                color: 'var(--color-pink)',
-            },
-            {
-                name: 'Turtles',
-                data: turtlesInv,
-                color: 'var(--color-green)',
-            },
-            {
-                name: 'Canines',
-                data: caninesInv,
-                color: 'var(--color-green)',
-            },
-        ],
+        series: highchartsSeries,
     };
+
     gray(Highcharts);
     return (
         <div className={st.container}>
             <HighchartsReact
                 highcharts={Highcharts}
                 options={options}
-                containerProps={{ style: { height: '100%', width: '100%', display: 'block', overflow: 'hidden' } }}
+                containerProps={{
+                    style: {
+                        height: '100%',
+                        width: '100%',
+                        display: 'block',
+                        overflow: 'hidden',
+                    },
+                }}
             />
         </div>
     );

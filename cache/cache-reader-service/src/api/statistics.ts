@@ -53,6 +53,22 @@ statisticsRouter.get('/statistics/richlist', async (req, res) => {
     }, res);
 });
 
+statisticsRouter.get('/statistics/marketplace/daily', async (req, res) => {
+    return apiEntityResolver(async () => {
+        const data = await statisticsRepository.fetchMarketplaceStatisticsDaily();
+
+        return { entity: data };
+    }, res);
+});
+
+statisticsRouter.get('/statistics/marketplace', async (req, res) => {
+    return apiEntityResolver(async () => {
+        const data = await statisticsRepository.fetchMarketplaceStatistics();
+
+        return { entity: data };
+    }, res);
+});
+
 statisticsRouter.get('/statistics/craft', async (req, res) => {
     return apiEntityResolver(async () => {
         const data = await statisticsRepository.fetchMergedItems();

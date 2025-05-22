@@ -90,3 +90,26 @@ export type DuckInteractionsByDate = {
     lastMonth: DuckInteractions;
     last24h: DuckInteractions;
 };
+
+export type MarketplaceStatisticsStats = {
+    created: number;
+    cancelled: number;
+    open: number;
+    finished: number;
+};
+
+export type MarketplaceStatistics = {
+    type: string;
+    stats: MarketplaceStatisticsStats;
+};
+
+export type MarketplaceStatisticsResult = {
+    allTime: MarketplaceStatistics;
+    lastMonth: MarketplaceStatistics;
+    last24h: MarketplaceStatistics;
+};
+
+export type MarketplaceDailyStatistics = {
+    data: Array<{ date: string; count: number }>;
+    type: string;
+};

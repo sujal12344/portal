@@ -34,5 +34,11 @@ export const fetchOwners = async (): Promise<number> => get<number>(`/v1/statist
 export const fetchNftsCreation = async (): Promise<CacheApi.NftsCreationByDate> =>
     get<CacheApi.NftsCreationByDate>(`/v1/statistics/wallets/nfts-creation`);
 
+export const fetchMarketplaceStatisticsDaily = async (): Promise<CacheApi.MarketplaceDailyStatistics> =>
+    get<CacheApi.MarketplaceDailyStatistics>(`/v1/statistics/marketplace/daily`);
+
+export const fetchMarketplaceStatistics = async (): Promise<CacheApi.MarketplaceStatisticsResult> =>
+    get<CacheApi.MarketplaceStatisticsResult>(`/v1/statistics/marketplace`);
+
 export const fetchDuckINteractions = async (): Promise<CacheApi.DuckInteractionsByDate> =>
     get<CacheApi.DuckInteractionsByDate>(`/v1/statistics/ducks/interactions`);

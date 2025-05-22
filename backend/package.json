@@ -7,7 +7,7 @@
     "scripts": {
         "test": "jest",
         "test:mongodb": "LOCAL_MONGO=true jest --detectOpenHandles --config jest.integration.config.js",
-        "start": "NODE_ENV=development webpack --watch --config ./webpack.backend.config.js",
+        "start": "cross-env NODE_ENV=development webpack --watch --config ./webpack.backend.config.js",
         "start:backend:local-prod": "cross-env NODE_ENV=production LOCAL_PROD=true webpack --watch --config ./webpack.backend.config.js",
         "prod-inspect": "NODE_ENV=production nodemon --inspect=9002 index.ts",
         "build": "cross-env NODE_ENV=production webpack --mode production --config ./webpack.config.js",

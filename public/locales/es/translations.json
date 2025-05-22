@@ -1768,18 +1768,15 @@
             "hunt_opened_eggs": "Huevos abiertos"
         },
         "marketplace": {
-            "all_time": "Todo el tiempo",
-            "last_month": "El mes pasado",
-            "items": "Ítems - Creado",
-            "petes": "Pete NFTs - Creado",
-            "ducks": "Patos - Creado",
-            "turtles": "Tortugas - Creado",
-            "canines": "Caninos - Creado",
-            "felines": "Felinos - Creado",
-            "mutants": "Mutantes - Creado",
+            "items": "Ítems",
+            "mantles": "Mantos",
+            "petes": "Pete NFTs",
             "total": "Total",
-            "total_open": "Total - Abierto",
-            "total_finished": "Total - Finalizado"
+            "created": "Creado",
+            "open": "Abierto",
+            "cancelled": "Cancelado",
+            "finished": "Finalizado",
+            "chart_title": "Subastas creadas por tipo"
         },
         "hunt": {
             "last_payment": "Último Pago"
@@ -2179,6 +2176,7 @@
         "start": "Inicio",
         "hide": "Ocultar",
         "send": "Enviar",
+        "count": "Cuenta",
         "cost": "Coste",
         "loading": "Cargando",
         "show": "Mostrar",

@@ -1911,18 +1911,15 @@
             "hunt_opened_eggs": "Opened eggs"
         },
         "marketplace": {
-            "all_time": "All Time",
-            "last_month": "Last Month",
-            "items": "Items - Created",
-            "petes": "Pete NFTs - Created",
-            "ducks": "Ducks - Created",
-            "turtles": "Turtles - Created",
-            "canines": "Canines - Created",
-            "felines": "Felines - Created",
-            "mutants": "Mutants - Created",
+            "items": "Items",
+            "mantles": "Mantles",
+            "petes": "Pete NFTs",
             "total": "Total",
-            "total_open": "Total - Open",
-            "total_finished": "Total - Finished"
+            "created": "Created",
+            "open": "Open",
+            "cancelled": "Cancelled",
+            "finished": "Finished",
+            "chart_title": "Created auctions by type"
         },
         "hunt": {
             "last_payment": "Last Payment"
@@ -2336,6 +2333,7 @@
         "start": "Start",
         "hide": "Hide",
         "send": "Send",
+        "count": "Count",
         "cost": "Cost",
         "loading": "Loading",
         "show": "Show",

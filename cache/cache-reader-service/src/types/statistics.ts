@@ -18,3 +18,30 @@ export type StatisticsTimeSeriesResult = {
     rebirths: TimeSeriesResultItem[];
     breedings: TimeSeriesResultItem[];
 };
+
+type MarketplaceStatisticsStats = {
+    created: number;
+    cancelled: number;
+    open: number;
+    finished: number;
+};
+
+export type MarketplaceStatisticsResult = {
+    allTime: {
+        type: string;
+        stats: MarketplaceStatisticsStats;
+    };
+    lastMonth: {
+        type: string;
+        stats: MarketplaceStatisticsStats;
+    };
+    last24h: {
+        type: string;
+        stats: MarketplaceStatisticsStats;
+    };
+};
+
+export type MarketplaceDailyStatistics = {
+    data: Array<{ date: string; count: number }>;
+    type: string;
+};

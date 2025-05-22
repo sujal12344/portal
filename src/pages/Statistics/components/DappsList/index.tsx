@@ -1,6 +1,5 @@
-import { FC, useState } from 'react';
+import { FC, useEffect, useState } from 'react';
 import useDappsList from '../../hooks/useDappsList';
-import { useTranslation } from 'react-i18next';
 import useWindowSize from '$/hooks/useWindowSize';
 
 import TotalItem from '../TotalItem';
@@ -9,13 +8,16 @@ import Pagination from '../Pagination';
 import StatisticsFilters from '../StatisticsFilters';
 import { useLocation } from 'react-router-dom';
 import { filteredAndSortedDapps, formatDappTitle } from '../../utils';
+import { useTranslation } from 'react-i18next';
+import { Tooltip } from 'reactstrap';
+import React from 'react';
 
 const DappsList: FC = () => {
     const { data: dapps = {} } = useDappsList();
     const { t } = useTranslation();
     const [currentPage, setCurrentPage] = useState(1);
     const location = useLocation();
-
+    const [tooltipOpen, setTooltipOpen] = useState(false);
     const { isMobile } = useWindowSize();
     const ITEMS_PER_PAGE = isMobile ? 4 : 12;
 
@@ -29,6 +31,16 @@ const DappsList: FC = () => {
 
     const totalPages = Math.ceil(itemList.length / ITEMS_PER_PAGE);
 
+    useEffect(() => {
+        if (tooltipOpen) {
+            const timer = setTimeout(() => {
+                setTooltipOpen(false);
+            }, 2000);
+
+            return () => clearTimeout(timer);
+        }
+    }, [tooltipOpen]);
+
     return (
         <div className={st.container}>
             <StatisticsFilters
@@ -40,7 +52,20 @@ const DappsList: FC = () => {
             {paginatedDapps.length > 0 ? (
                 <div className={st.totals}>
                     {paginatedDapps.map(([key, value]) => (
-                        <TotalItem key={key} title={formatDappTitle(key)} value={value} />
+                        <React.Fragment key={key}>
+                            <TotalItem
+                                title={formatDappTitle(key)}
+                                value={value}
+                                id="address-item"
+                                onClick={() => {
+                                    setTooltipOpen(true);
+                                    navigator.clipboard.writeText(value);
+                                }}
+                            />
+                            <Tooltip target="address-item" isOpen={tooltipOpen}>
+                                {t('portfolio.tooltips.address_copied')}
+                            </Tooltip>
+                        </React.Fragment>
                     ))}
                 </div>
             ) : (

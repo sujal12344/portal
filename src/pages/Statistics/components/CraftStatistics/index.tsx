@@ -63,30 +63,38 @@ const CraftStatistics: FC = () => {
                         value={String(craftData.lastMonth.totalBurned)}
                     />
                 </div>
-                <h6 className={st.h6}>{t('statistics.craft.items_crafted')}</h6>
-                <div className={st.totals}>
-                    {Object.entries(craftData.lastMonth.createdItems).map(([key, value]) => (
-                        <TotalItem
-                            key={key}
-                            title={t(`artefacts.types.${key.replace('-', '_').toLowerCase()}.title`)}
-                            value={String(value)}
-                        />
-                    ))}
-                </div>
-                <h6 className={st.h6}>{t('statistics.craft.items_burned')}</h6>
-                <div className={st.totals}>
-                    {Object.entries(craftData.lastMonth.burnedItems).map(([key, value]) => (
-                        <TotalItem
-                            key={key}
-                            title={
-                                key.includes('BABY-')
-                                    ? 'Baby Duck'
-                                    : t(`artefacts.types.${key.replace('-', '_').toLowerCase()}.title`)
-                            }
-                            value={String(value)}
-                        />
-                    ))}
-                </div>
+                {Object.entries(craftData.lastMonth.createdItems).length > 0 && (
+                    <>
+                        <h6 className={st.h6}>{t('statistics.craft.items_crafted')}</h6>
+                        <div className={st.totals}>
+                            {Object.entries(craftData.lastMonth.createdItems).map(([key, value]) => (
+                                <TotalItem
+                                    key={key}
+                                    title={t(`artefacts.types.${key.replace('-', '_').toLowerCase()}.title`)}
+                                    value={String(value)}
+                                />
+                            ))}
+                        </div>
+                    </>
+                )}
+                {Object.entries(craftData.lastMonth.burnedItems).length > 0 && (
+                    <>
+                        <h6 className={st.h6}>{t('statistics.craft.items_burned')}</h6>
+                        <div className={st.totals}>
+                            {Object.entries(craftData.lastMonth.burnedItems).map(([key, value]) => (
+                                <TotalItem
+                                    key={key}
+                                    title={
+                                        key.includes('BABY-')
+                                            ? 'Baby Duck'
+                                            : t(`artefacts.types.${key.replace('-', '_').toLowerCase()}.title`)
+                                    }
+                                    value={String(value)}
+                                />
+                            ))}
+                        </div>
+                    </>
+                )}
             </div>
             <h2 className={st.label}>{t('statistics.last_24_hours')}</h2>
             <div>
@@ -100,34 +108,38 @@ const CraftStatistics: FC = () => {
                         value={String(craftData.today.totalBurned)}
                     />
                 </div>
-                <h6 className={st.h6}>
-                    {Object.values(craftData.today.createdItems).length > 0 && t('statistics.craft.items_crafted')}
-                </h6>
-                <div className={st.totals}>
-                    {Object.entries(craftData.today.createdItems).map(([key, value]) => (
-                        <TotalItem
-                            key={key}
-                            title={t(`artefacts.types.${key.replace('-', '_').toLowerCase()}.title`)}
-                            value={String(value)}
-                        />
-                    ))}
-                </div>
-                <h6 className={st.h6}>
-                    {Object.values(craftData.today.burnedItems).length > 0 && t('statistics.craft.items_burned')}
-                </h6>
-                <div className={st.totals}>
-                    {Object.entries(craftData.today.burnedItems).map(([key, value]) => (
-                        <TotalItem
-                            key={key}
-                            title={
-                                key.includes('BABY-')
-                                    ? 'Baby Duck'
-                                    : t(`artefacts.types.${key.replace('-', '_').toLowerCase()}.title`)
-                            }
-                            value={String(value)}
-                        />
-                    ))}
-                </div>
+                {Object.values(craftData.today.createdItems).length > 0 && (
+                    <>
+                        <h6 className={st.h6}>{t('statistics.craft.items_crafted')}</h6>
+                        <div className={st.totals}>
+                            {Object.entries(craftData.today.createdItems).map(([key, value]) => (
+                                <TotalItem
+                                    key={key}
+                                    title={t(`artefacts.types.${key.replace('-', '_').toLowerCase()}.title`)}
+                                    value={String(value)}
+                                />
+                            ))}
+                        </div>
+                    </>
+                )}
+                {Object.values(craftData.today.burnedItems).length > 0 && (
+                    <>
+                        <h6 className={st.h6}>{t('statistics.craft.items_burned')}</h6>
+                        <div className={st.totals}>
+                            {Object.entries(craftData.today.burnedItems).map(([key, value]) => (
+                                <TotalItem
+                                    key={key}
+                                    title={
+                                        key.includes('BABY-')
+                                            ? 'Baby Duck'
+                                            : t(`artefacts.types.${key.replace('-', '_').toLowerCase()}.title`)
+                                    }
+                                    value={String(value)}
+                                />
+                            ))}
+                        </div>
+                    </>
+                )}
             </div>
             <div>{/* <Chart/> */}</div>
         </div>

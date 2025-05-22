@@ -4,10 +4,10 @@
     "description": "",
     "main": "build/cache.js",
     "scripts": {
-        "test": "NODE_ENV=production nodemon --inspect=10002 src/test.ts",
-        "start": "NODE_ENV=development nodemon --inspect src/cache-reader.ts",
-        "start:local-prod": "NODE_ENV=production nodemon --inspect src/cache-reader.ts",
-        "start:prod": "NODE_ENV=production nodemon --inspect src/cache-reader.ts",
+        "test": "cross-env NODE_ENV=production nodemon --inspect=10002 src/test.ts",
+        "start": "cross-env NODE_ENV=development nodemon --inspect src/cache-reader.ts",
+        "start:local-prod": "cross-env NODE_ENV=production nodemon --inspect src/cache-reader.ts",
+        "start:prod": "cross-env NODE_ENV=production nodemon --inspect src/cache-reader.ts",
         "build": "tsc"
     },
     "author": "",
@@ -23,6 +23,7 @@
         "@waves/ts-lib-crypto": "^1.4.4-beta.1",
         "axios": "^0.21.1",
         "cors": "^2.8.5",
+        "cross-env": "^7.0.3",
         "eslint": "^9.20.1",
         "express": "^4.17.1",
         "mongoose": "^6.0.5",

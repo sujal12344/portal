@@ -1,183 +1,76 @@
 import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { ANIMAL_PREFIXES } from '$shared/enums';
-import { AuctionEntity } from '$shared/types/auctions';
+import { filterByDatePeriod, timePeriodTitle } from '../../utils';
 
-import useAuctions from '$/hooks/marketplace/useAuctions';
-import helperService from '$/services/api/helper';
-
-import Chart from './Chart';
 import st from '../../Statistics.module.scss';
 import TotalItem from '../TotalItem';
+import useMarketplaceStatistics from '../../hooks/useMarketplaceStatistics';
+import StatisticsFilters from '../StatisticsFilters';
+import { MarketplaceStatistics, MarketplaceStatisticsStats } from '$shared/types/cache-api';
+import { ANIMAL_TYPE_BY_PREFIX } from '$shared/constants';
+import useDailyMarketplaceStatistics from '../../hooks/useDailyMarketplaceStatistics';
+import Chart from './Chart';
 
 const Statistics: FC = () => {
     const { t } = useTranslation();
-    const resAuctions = useAuctions([]);
+    const { data: auctionsStatistics } = useMarketplaceStatistics();
+    const { data: dailyAuctionsStatistics = [] } = useDailyMarketplaceStatistics();
+    const title = timePeriodTitle(t);
+    const conversor = { ...ANIMAL_TYPE_BY_PREFIX, ARTEFACT: 'items', MANTLE: 'mantles' };
 
-    const { data: allAuctions = [] } = resAuctions;
-    const monthAuctions = allAuctions.filter((obj) => {
-        const currentDate = new Date();
-        const objDate = new Date(obj.startedAt);
-        return objDate.getMonth() >= currentDate.getMonth() - 1 && objDate.getFullYear() === currentDate.getFullYear();
-    });
+    if (!auctionsStatistics) return null;
 
-    const yearAuctions = allAuctions.filter((auction) => {
-        const currentYear = new Date().getFullYear();
-        const auctionDate = new Date(auction.startedAt);
-        return auctionDate.getFullYear() >= currentYear - 1;
-    });
+    const itemListByTime: MarketplaceStatistics[] = filterByDatePeriod(auctionsStatistics);
 
-    const processAuctionData = (auctions: AuctionEntity[]) => {
-        const counts = {
-            byType: new Map<string, number>(),
-            byStatus: new Map<string, number>(),
-            total: auctions.length,
-        };
+    const totalItemByTime = itemListByTime.reduce(
+        (acc, item) => {
+            const stats = item.stats;
+            acc.created += stats.created || 0;
+            acc.cancelled += stats.cancelled || 0;
+            acc.open += stats.open || 0;
+            acc.finished += stats.finished || 0;
+            return acc;
+        },
+        { created: 0, cancelled: 0, open: 0, finished: 0 } as MarketplaceStatisticsStats,
+    );
 
-        auctions.forEach((auction) => {
-            counts.byType.set(auction.type, (counts.byType.get(auction.type) || 0) + 1);
-
-            counts.byStatus.set(auction.status, (counts.byStatus.get(auction.status) || 0) + 1);
-        });
-
-        return counts;
-    };
-
-    const { byType, byStatus, total } = processAuctionData(allAuctions);
-    const { byType: monthByType, byStatus: monthByStatus, total: monthTotal } = processAuctionData(monthAuctions);
-
-    const getTimeSeriesArr = (arr: AuctionEntity[], type: string): Array<[number, number]> => {
-        const result: Array<[number, number]> = [];
-        const auctionCountMap = new Map<number, number>();
-
-        for (const auction of arr) {
-            if (auction.type === type) {
-                const daysPassed = helperService.getDaysPassed(auction.startedAt);
-
-                auctionCountMap.set(daysPassed, (auctionCountMap.get(daysPassed) || 0) + 1);
-            }
-        }
-        auctionCountMap.forEach((count, daysPassed) => {
-            result.push([daysPassed, count]);
-        });
-
-        return result.sort((a, b) => a[0] - b[0]);
-    };
-
-    const timeSeriesItems = getTimeSeriesArr(yearAuctions, 'ARTEFACT');
-    const timeSeriesPetes = getTimeSeriesArr(yearAuctions, 'PETE');
-    const timeSeriesDucks = getTimeSeriesArr(yearAuctions, ANIMAL_PREFIXES.DUCK);
-    const timeSeriesTurtles = getTimeSeriesArr(yearAuctions, ANIMAL_PREFIXES.TURTLE);
-    const timeSeriesCanines = getTimeSeriesArr(yearAuctions, ANIMAL_PREFIXES.CANI);
-
-    const synchronizeArray = (arr) => {
-        const sincArr = [...arr];
-
-        const passedDaysSet: Set<number> = new Set();
-
-        [
-            ...timeSeriesItems,
-            ...timeSeriesPetes,
-            ...timeSeriesDucks,
-            ...timeSeriesTurtles,
-            ...timeSeriesCanines,
-        ].forEach((item) => passedDaysSet.add(item[0]));
-
-        const passedDays = Array.from(passedDaysSet).sort((a, b) => a - b);
-
-        passedDays.forEach((day) => {
-            if (!sincArr.some((obj) => obj[0] === day)) {
-                sincArr.push([day, 0]);
-            }
-        });
-
-        // Filtrar os elementos válidos (<= 366) e ordenar por dia
-        return sincArr.filter((obj) => obj[0] && obj[0] <= 366).sort((a, b) => a[0] - b[0]);
-    };
-
-    const sincItems = synchronizeArray(timeSeriesItems);
-    const sincPetes = synchronizeArray(timeSeriesPetes);
-    const sincDucks = synchronizeArray(timeSeriesDucks);
-    const sincTurtles = synchronizeArray(timeSeriesTurtles);
-    const sincCanines = synchronizeArray(timeSeriesCanines);
-    // TODO: ADD EAGLE HERE
     return (
         <div className={st.container}>
-            <h2 className={st.label}>{t('statistics.marketplace.all_time')}</h2>
+            <StatisticsFilters filterByTimePeriod />
+            <h2 className={st.label}>{title}</h2>
             <div className={st.totals}>
-                <TotalItem title={t('statistics.marketplace.items')} value={String(byType.get('ARTEFACT') || 0)} />
-                <TotalItem title={t('statistics.marketplace.petes')} value={String(byType.get('PETE') || 0)} />
-                <TotalItem
-                    title={t('statistics.marketplace.ducks')}
-                    value={String(byType.get(ANIMAL_PREFIXES.DUCK) || 0)}
-                />
-                <TotalItem
-                    title={t('statistics.marketplace.turtles')}
-                    value={String(byType.get(ANIMAL_PREFIXES.TURTLE) || 0)}
-                />
-                <TotalItem
-                    title={t('statistics.marketplace.canines')}
-                    value={String(byType.get(ANIMAL_PREFIXES.CANI) || 0)}
-                />
-                <TotalItem
-                    title={t('statistics.marketplace.felines')}
-                    value={String(byType.get(ANIMAL_PREFIXES.FELI) || 0)}
-                />
-                <TotalItem
-                    title={t('statistics.marketplace.mutants')}
-                    value={String(byType.get(ANIMAL_PREFIXES.MTNT) || 0)}
-                />
-                <TotalItem title={t('statistics.marketplace.total_open')} value={String(byStatus.get('open') || 0)} />
-                <TotalItem
-                    title={t('statistics.marketplace.total_finished')}
-                    value={String(byStatus.get('finished') || 0)}
-                />
-                <TotalItem title={t('statistics.marketplace.total')} value={String(total)} />
+                <div>
+                    <h6 className={st.h6}>{t('statistics.marketplace.total')}</h6>
+                    {Object.entries(totalItemByTime).map(([key, value]) => (
+                        <TotalItem key={key} title={t(`statistics.marketplace.${key}`)} value={String(value)} />
+                    ))}
+                </div>
+                {itemListByTime.map((item) => {
+                    if (!item.type) return;
+                    const tKey = conversor[item.type] as string;
+                    const itemKey = `animals.${tKey.toLowerCase()}s`;
+                    let itemName = t(itemKey);
+
+                    if (itemKey === itemName) {
+                        itemName = t(`statistics.marketplace.${tKey}`);
+                    }
+
+                    return (
+                        <div key={item.type}>
+                            <h6 className={st.h6}>{itemName}</h6>
+                            {Object.entries(item.stats).map(([key, value]) => (
+                                <TotalItem
+                                    key={`${item.type}-${key}`}
+                                    title={t(`statistics.marketplace.${key}`)}
+                                    value={String(value)}
+                                />
+                            ))}
+                        </div>
+                    );
+                })}
             </div>
-            <h2 className={st.label}>{t('statistics.marketplace.last_month')}</h2>
-            <div className={st.totals}>
-                <TotalItem title={t('statistics.marketplace.items')} value={String(monthByType.get('ARTEFACT') || 0)} />
-                <TotalItem title={t('statistics.marketplace.petes')} value={String(monthByType.get('PETE') || 0)} />
-                <TotalItem
-                    title={t('statistics.marketplace.ducks')}
-                    value={String(monthByType.get(ANIMAL_PREFIXES.DUCK) || 0)}
-                />
-                <TotalItem
-                    title={t('statistics.marketplace.turtles')}
-                    value={String(monthByType.get(ANIMAL_PREFIXES.TURTLE) || 0)}
-                />
-                <TotalItem
-                    title={t('statistics.marketplace.canines')}
-                    value={String(monthByType.get(ANIMAL_PREFIXES.CANI) || 0)}
-                />
-                <TotalItem
-                    title={t('statistics.marketplace.felines')}
-                    value={String(monthByType.get(ANIMAL_PREFIXES.FELI) || 0)}
-                />
-                <TotalItem
-                    title={t('statistics.marketplace.mutants')}
-                    value={String(monthByType.get(ANIMAL_PREFIXES.MTNT) || 0)}
-                />
-                <TotalItem
-                    title={t('statistics.marketplace.total_open')}
-                    value={String(monthByStatus.get('open') || 0)}
-                />
-                <TotalItem
-                    title={t('statistics.marketplace.total_finished')}
-                    value={String(monthByStatus.get('finished') || 0)}
-                />
-                <TotalItem title={t('statistics.marketplace.total')} value={String(monthTotal)} />
-            </div>
-            <div className={st.main}>
-                <Chart
-                    items={sincItems}
-                    petes={sincPetes}
-                    ducks={sincDucks}
-                    turtles={sincTurtles}
-                    canines={sincCanines}
-                />
-            </div>
+            <Chart data={dailyAuctionsStatistics} t={t} conversor={conversor} />
         </div>
     );
 };
