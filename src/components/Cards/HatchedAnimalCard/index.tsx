@@ -36,7 +36,7 @@ interface IProps {
     onClick: () => void;
     animalType: string;
     animal: HatchingAnimalsParams;
-    setClaimedNftsId: Dispatch<SetStateAction<string>>;
+    setClaimedNftsIds: Dispatch<SetStateAction<string[]>>;
 }
 
 const HatchedAnimalCard: FC<IProps> = ({
@@ -46,7 +46,7 @@ const HatchedAnimalCard: FC<IProps> = ({
     imgClassName,
     animalType,
     animal,
-    setClaimedNftsId,
+    setClaimedNftsIds,
 }) => {
     const { userAddress } = useAuth();
     const { setAnimal } = useContext(claimContext);
@@ -106,7 +106,7 @@ const HatchedAnimalCard: FC<IProps> = ({
             });
         }
 
-        setClaimedNftsId(animal.txId);
+        setClaimedNftsIds((prev) => [...prev, animal.txId]);
     });
 
     const claimWithFixGene = () => {

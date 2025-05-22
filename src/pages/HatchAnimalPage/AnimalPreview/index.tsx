@@ -32,7 +32,7 @@ const AnimalPreview: FC<Props> = ({ name, assetId, animalImg, color, description
                 style={{ backgroundColor: bgColor }}
             />
 
-            <Title size="h2" className={st.title}>
+            <Title size="h3" className={st.title}>
                 {isMutant ? description : name}
             </Title>
             {isMutant && (

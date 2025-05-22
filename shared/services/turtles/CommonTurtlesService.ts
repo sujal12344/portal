@@ -146,14 +146,14 @@ abstract class CommonTurtlesService {
         const turtleId = await attempt(
             () => this.turtlesIncubatorService.fetchAnimalIdByHatchTx(callerAddress, hatchTxId),
             {
-                interAttemptsSleepTime: 1000,
-                maxAttempts: 5,
+                interAttemptsSleepTime: 2000,
+                maxAttempts: 9,
                 isResultSatisfies: (res) => res != null,
             },
         );
 
         if (!turtleId) {
-            throw new Error(`Can't find turtle id with for ${callerAddress} with transaction ${hatchTxId}`);
+            throw new Error(`Can't find TURTLE id with for ${callerAddress} with transaction ${hatchTxId}`);
         }
 
         const turtle = await this.assetsService.fetchAssetDetails(turtleId.value);
@@ -176,7 +176,7 @@ abstract class CommonTurtlesService {
         );
 
         if (!turtleId) {
-            throw new Error(`Can't find turtle id with for ${callerAddress} with transaction ${hatchTxId}`);
+            throw new Error(`Can't find TURTLE id with for ${callerAddress} with transaction ${hatchTxId}`);
         }
 
         const turtle = await this.assetsService.fetchAssetDetails(turtleId.value);

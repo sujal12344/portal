@@ -452,7 +452,10 @@
     },
     "hatch_animal": {
         "hatching_cards": {
-            "cards_count": "Te quedan {{quantity}} eclosiones"
+            "cards_count": "Te quedan {{quantity}} eclosiones",
+            "claim_animals": "Reclama todos los {{animal}} (Máximo 7)",
+            "claiming_animals": "Reclamando {{animal}}",
+            "claimed_title": "¡Felicidades! Has reclamado tu {{animal}}"
         }
     },
     "hatch_duck": {
@@ -621,7 +624,11 @@
         "start_percentage_description": "El porcentaje inicial del patito es el nivel que recibe al nacer. Los porcentajes iniciales por debajo de 10 se considerarán como 10."
     },
     "duck_incubator": {
+        "hatching":{
+            "success_message": "¡Hurra! ¡Has reclamado tu pato!"
+        },
         "claim": {
+            "batch_claim_success_title": "¡Felicidades! Has conseguido tus Patos.",
             "claim_btn_ready": "Reclama el pato",
             "claim_btn_in_progress": "Criando un pato..."
         }
@@ -644,6 +651,7 @@
             "loading": "Cargando..."
         },
         "claim": {
+            "batch_claim_success_title": "¡Felicidades! Has conseguido tus Tortugas.",
             "claim_btn_ready": "Reclama la tortuga",
             "claim_btn_in_progress": "Criando una tortuga..."
         }
@@ -666,6 +674,7 @@
             "loading": "Cargando..."
         },
         "claim": {
+            "batch_claim_success_title": "¡Felicidades! Has conseguido tus Caninos.",
             "claim_btn_ready": "Reclama la canino",
             "claim_btn_in_progress": "Criando una canino..."
         }
@@ -688,6 +697,7 @@
             "loading": "Cargando..."
         },
         "claim": {
+            "batch_claim_success_title": "¡Felicidades! Has reclamado a tus Felinos.",
             "claim_btn_ready": "Reclama la felino",
             "claim_btn_in_progress": "Criando una felino..."
         }
@@ -710,6 +720,7 @@
             "loading": "Cargando..."
         },
         "claim": {
+            "batch_claim_success_title": "¡Felicidades! Has conseguido tus Águilas.",
             "claim_btn_ready": "Reclamar el águila",
             "claim_btn_in_progress": "Criando un águila..."
         }

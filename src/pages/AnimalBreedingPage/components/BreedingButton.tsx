@@ -129,7 +129,7 @@ const BreedingButton = ({ path }: { path: string }): JSX.Element => {
                 transactionDetails?.assetUpdates.find(({ after }) => after?.name === 'BABY-11111111-HZ')?.after ?? {};
             const duckling = assetId ? await babyDuckService.fetchBabyDuckDetails(assetId) : null;
             setBornDuckling(duckling);
-            setClaimedNftsId(`${selectedFirstAnimal.assetId}, ${selectedSecondAnimal.assetId}`);
+            setClaimedNftsId([`${selectedFirstAnimal.assetId}, ${selectedSecondAnimal.assetId}`]);
             setSelectedFirstAnimal(null);
             setSelectedSecondAnimal(null);
             fetchAnimalsCanBreed();

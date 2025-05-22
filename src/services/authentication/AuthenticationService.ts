@@ -18,6 +18,7 @@ import { getReferrerAddress } from '$/browser/localStorage';
 import { getPublicKey } from '$/browser/localStorage/public-key';
 import { API_URL, NODE_URL, SCAN_URL } from '$/constants';
 import collectiveFarmsService from '$/services/api/collective-farm';
+
 import {
     KEEPER_LOGIN,
     MM_LOGIN,
@@ -2820,6 +2821,60 @@ class AuthenticationService {
         };
 
         return this.doSign(authType, txOptions);
+    };
+
+    finishBatchBreedAnimalsHatching = async (
+        authType,
+        breedingTxIds: string[],
+        extraFee: number,
+        animal: ANIMAL_PREFIXES,
+        isBreed = false,
+    ) => {
+        if (authType === KEEPER_LOGIN && !(KEEPER_LOGIN in this.signer)) {
+            this.signer[KEEPER_LOGIN] = new Signer({ NODE_URL });
+            await this.signer[KEEPER_LOGIN].setProvider(new ProviderKeeper());
+        } else {
+            await this.init(authType);
+        }
+
+        const dappAnimalMap = isBreed ? this.dappAnimalBreeder[animal] : this.dappAnimalMap[animal];
+
+        const functionName = (() => {
+            switch (animal) {
+                case ANIMAL_PREFIXES.DUCK:
+                    return isBreed ? 'finishHatching' : 'finishDuckHatching';
+                case ANIMAL_PREFIXES.TURTLE:
+                    return isBreed ? 'finishHatching' : 'finishTRTLHatching';
+                default:
+                    return 'finishHatching';
+            }
+        })();
+
+        const txOptions: any[] = [];
+
+        for (let i = 0; i < breedingTxIds.length; i++) {
+            txOptions.push({
+                type: 16,
+                dApp: dappAnimalMap.dapp,
+                call: {
+                    function: functionName,
+                    args: [
+                        {
+                            type: 'string',
+                            value: breedingTxIds[i],
+                        },
+                    ],
+                },
+                payment: [
+                    {
+                        assetId: WAVES_ASSET_ID,
+                        amount: extraFee,
+                    },
+                ],
+            });
+        }
+
+        return this.signer[authType].batch(txOptions).broadcast();
     };
 
     buyDuckling = async (authType, ducklingPrice: integer, extraFee) => {

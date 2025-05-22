@@ -37,7 +37,8 @@ interface State {
 
 interface Props {
     animal: HatchingAnimalsParams;
-    setClaimedNftsId: Dispatch<SetStateAction<string>>;
+    setClaimedNftsId: Dispatch<SetStateAction<string[]>>;
+    onClaimAll?: () => void;
 }
 
 const HatchingCard: FC<Props> = ({ animal, setClaimedNftsId }) => {
@@ -54,6 +55,7 @@ const HatchingCard: FC<Props> = ({ animal, setClaimedNftsId }) => {
     const animalType = animalName.toUpperCase();
     const animalPrefix = Object.entries(ANIMAL_TYPE_BY_PREFIX).find(([_, value]) => value === animalType)?.[0];
     const { data: lastBlock, refetch } = useLastBlock();
+
     const animalServiceMap: { [key: string]: Exclude<AllAnimalServices, typeof mutantsService> } = {
         [AnimalType.DUCKS]: ducksService,
         [AnimalType.TURTLES]: turtlesService,
@@ -80,6 +82,7 @@ const HatchingCard: FC<Props> = ({ animal, setClaimedNftsId }) => {
             await waitForTransaction();
 
             const animalData = await animalService.getOneAnimal(address, txId);
+
             const animalImage = animalService.getAnimalImageByData(animalData.assetId, animalData.name, [], []);
 
             if (animalData) {
@@ -94,7 +97,7 @@ const HatchingCard: FC<Props> = ({ animal, setClaimedNftsId }) => {
                         />
                     ),
                 });
-                setClaimedNftsId(animalData.assetId);
+                setClaimedNftsId([animalData.assetId]);
             }
         } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
@@ -155,7 +158,7 @@ const HatchingCard: FC<Props> = ({ animal, setClaimedNftsId }) => {
             animalClaimedSwalOptions={state.animalClaimedSwalOptions}
             animalType={animalName}
             animal={animal}
-            setClaimedNftsId={setClaimedNftsId}
+            setClaimedNftsIds={setClaimedNftsId}
         />
     );
 };

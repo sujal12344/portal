@@ -40,26 +40,36 @@ const HatchPage = ({ Texts, links, Buttons, cardsData, babies, BabyCard }: Hatch
     const animalName = pathname.split('-')[1];
     const animalType = singularize(animalName).toUpperCase() as AnimalType;
     const [claimedNftsId, setClaimedNftsId] = useRecoilState(hatchPageRefetchAtom);
-    const [claimedPreviousIds, setClaimedPreviousIds] = useState('');
+    const [claimedPreviousId, setClaimedPreviousId] = useState<string[]>([]);
     const { data: hatchingAnimals = [], isFetched } = useAnimalHatchBreedingData(animalType, 'hatching', {
         claimedNftsId,
-        claimedPreviousIds,
+        claimedPreviousId,
     });
+
+    const fetchHatchingAnimals = () => {
+        const newId = Date.now().toString();
+        setClaimedNftsId((prev) => [...prev, newId]);
+    };
 
     useEffect(() => {
         if (isFetched) {
-            setClaimedPreviousIds(claimedNftsId);
+            setClaimedPreviousId(claimedNftsId);
         }
 
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [isFetched]);
+    }, [isFetched, claimedNftsId]);
 
     return (
         <div className={st.layout}>
             <div className={`${st.content} hatch-page-content-event`}>
                 <IntroductionText Texts={Texts} links={links} Buttons={Buttons} />
                 <AnimalToHatch pathname={pathname} />
-                <HatchGenesisRow hatchingAnimals={hatchingAnimals} setClaimedNftsId={setClaimedNftsId} t={t} />
+                <HatchGenesisRow
+                    hatchingAnimals={hatchingAnimals}
+                    setClaimedNftsIds={setClaimedNftsId}
+                    t={t}
+                    refetchHatchingAnimals={fetchHatchingAnimals}
+                />
             </div>
 
             <div className={st.cards}>

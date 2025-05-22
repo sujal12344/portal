@@ -59,14 +59,13 @@
     position: relative;
     width: 100%;
     height: 100%;
-    max-width: 468px;
-    max-height: 468px;
+    max-width: 268px;
+    max-height: 268px;
     object-fit: cover;
-    margin-bottom: 10px;
 
     @include media_1024() {
-        max-width: 368px;
-        max-height: 368px;
+        max-width: 268px;
+        max-height: 268px;
         margin-bottom: 0;
     }
 

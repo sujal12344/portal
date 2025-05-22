@@ -138,13 +138,13 @@ abstract class CommonAnimalsService {
 
     getOneAnimal = async (callerAddress: addressId, hatchTxId: txId): Promise<AssetDetails & WithRarityParams> => {
         const animalId = await attempt(() => this.incubatorService.fetchAnimalIdByHatchTx(callerAddress, hatchTxId), {
-            interAttemptsSleepTime: 1000,
-            maxAttempts: 5,
+            interAttemptsSleepTime: 2000,
+            maxAttempts: 9,
             isResultSatisfies: (res) => res != null,
         });
 
         if (!animalId) {
-            throw new Error(`Can't find duck id with for ${callerAddress} with transaction ${hatchTxId}`);
+            throw new Error(`Can't find ${this.ANIMAL_PATH} id for ${callerAddress} with transaction ${hatchTxId}`);
         }
 
         const animal = await this.assetsService.fetchAssetDetails(animalId.value);

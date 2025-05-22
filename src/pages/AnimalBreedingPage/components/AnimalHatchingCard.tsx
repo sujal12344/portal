@@ -10,16 +10,16 @@ import { singularize } from '$shared/utils';
 
 const AnimalHatchingCard = ({ path }: { path: string }): JSX.Element | null => {
     const { claimedNftsId, setClaimedNftsId } = useContext(breedingContext);
-    const [claimedPreviousIds, setClaimedPreviousIds] = useState('');
+    const [claimedPreviousId, setClaimedPreviousId] = useState<string[]>([]);
     const animalType = singularize(path).toUpperCase() as AnimalType;
     const { data: breedingData, isFetched } = useAnimalHatchBreedingData(animalType, 'breeding', {
         claimedNftsId,
-        claimedPreviousIds,
+        claimedPreviousId,
     });
 
     useEffect(() => {
         if (isFetched) {
-            setClaimedPreviousIds(claimedNftsId);
+            setClaimedPreviousId(claimedNftsId);
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [isFetched, breedingData]);

@@ -3,15 +3,14 @@
     @include f-center();
     flex-direction: column;
     flex: 1;
-    min-width: 0;
+    width: 250px;
     position: sticky;
     top: 0;
-    height: 100%;
+    margin: 0px auto;
 
     @include media_768() {
         position: relative;
         height: auto;
-        margin-bottom: 20px;
     }
 }
 
@@ -19,15 +18,12 @@
     @include radius();
     background: no-repeat 50% / cover;
     position: relative;
-    height: 100%;
-    max-width: 468px;
-    max-height: 468px;
+    max-width: 268px;
     object-fit: cover;
-    margin-bottom: 10px;
 
     @include media_1024() {
-        max-width: 368px;
-        max-height: 368px;
+        max-width: 268px;
+        max-height: 268px;
         margin-bottom: 0;
     }
 
@@ -36,4 +32,10 @@
         position: static;
         height: 260px;
     }
+}
+
+.title {
+    font-size: 1.1rem;
+    max-width: 300px;
+    margin-top: 1rem;
 }

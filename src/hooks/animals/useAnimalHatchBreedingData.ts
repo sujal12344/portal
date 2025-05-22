@@ -20,15 +20,15 @@ const useAnimalBreedingDataQueryKey = (
     animalType: AnimalType,
     dataType: 'hatching' | 'breeding',
     address: string,
-    claimedNftsId = '',
+    claimedNftsId: string[] | undefined = [],
 ) => [dataType, animalType, address, claimedNftsId];
 
 const useAnimalHatchBreedingData = (
     animalType: AnimalType,
     dataType: 'hatching' | 'breeding',
     options: {
-        claimedNftsId?: string;
-        claimedPreviousIds?: string;
+        claimedNftsId?: string[];
+        claimedPreviousId?: string[];
     },
 ): UseQueryResult<HatchingAnimalsParams[]> => {
     const { userAddress: address } = useAuth();
@@ -60,7 +60,7 @@ const useAnimalHatchBreedingData = (
             keepPreviousData: true,
             placeholderData: () => {
                 const queryData = queryClient.getQueryData(
-                    useAnimalBreedingDataQueryKey(animalType, dataType, address, options?.claimedPreviousIds),
+                    useAnimalBreedingDataQueryKey(animalType, dataType, address, options?.claimedPreviousId),
                 );
                 return queryData;
             },

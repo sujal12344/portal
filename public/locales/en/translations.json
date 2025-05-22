@@ -478,7 +478,10 @@
     },
     "hatch_animal": {
         "hatching_cards": {
-            "cards_count": "You have {{quantity}} hatches left"
+            "cards_count": "You have {{quantity}} hatches left",
+            "claim_animals": "Claim all {{animal}} (Max 7)",
+            "claiming_animals": "Claiming {{animal}}",
+            "claimed_title": "Congratulations! You have claimed your {{animal}}"
         }
     },
     "hatch_duck": {
@@ -658,7 +661,11 @@
         "start_percentage_description": "The duckling's start percentage is the level it receives after hatching. Start percentages below 10 will be counted as 10"
     },
     "duck_incubator": {
+        "hatching":{
+            "success_message": "Hooray, you have claimed your Duck!"
+        },
         "claim": {
+            "batch_claim_success_title": "Congratulations! You have claimed your Ducks.",
             "claim_btn_ready": "Claim the duck",
             "claim_btn_in_progress": "Raising a duck..."
         }
@@ -678,6 +685,7 @@
             "loading": "Loading..."
         },
         "claim": {
+            "batch_claim_success_title": "Congratulations! You have claimed your Mutants.",
             "claim_btn_ready": "Claim the Mutant",
             "claim_btn_in_progress": "Raising a mutant..."
         }
@@ -700,6 +708,7 @@
             "loading": "Loading..."
         },
         "claim": {
+            "batch_claim_success_title": "Congratulations! You have claimed your Turtles.",
             "claim_btn_ready": "Claim the turtle",
             "claim_btn_in_progress": "Raising a turtle..."
         }
@@ -722,6 +731,7 @@
             "loading": "Loading..."
         },
         "claim": {
+            "batch_claim_success_title": "Congratulations! You have claimed your Canines.",
             "claim_btn_ready": "Claim the canine",
             "claim_btn_in_progress": "Raising a canine..."
         }
@@ -744,6 +754,7 @@
             "loading": "Loading..."
         },
         "claim": {
+            "batch_claim_success_title": "Congratulations! You have claimed your Felines.",
             "claim_btn_ready": "Claim the feline",
             "claim_btn_in_progress": "Raising a feline..."
         }
@@ -766,6 +777,7 @@
             "loading": "Loading..."
         },
         "claim": {
+            "batch_claim_success_title": "Congratulations! You have claimed your Eagles.",
             "claim_btn_ready": "Claim the eagle",
             "claim_btn_in_progress": "Raising an eagle..."
         }

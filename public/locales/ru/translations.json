@@ -361,7 +361,10 @@
     },
     "hatch_animal": {
         "hatching_cards": {
-            "cards_count": "У вас осталось {{quantity}} вылуплений"
+            "cards_count": "У вас осталось {{quantity}} вылуплений",
+            "claim_animals": "Забрать всех {{animal}} (Макс. 7)",
+            "claiming_animals": "Утверждая {{animal}}",
+            "claimed_title": "Поздравляем! Вы забрали своего {{animal}}"
         }
     },
     "hatch_duck": {
@@ -510,7 +513,11 @@
         "start_percentage_description": "Начальный процент утёнка — это уровень, который он получает после вылупления. Начальные проценты ниже 10 будут учитываться как 10."
     },
     "duck_incubator": {
+        "hatching":{
+            "success_message": "Ура, вы получили свою утку!"
+        },
         "claim": {
+            "batch_claim_success_title": "Поздравляем! Вы получили своих уток.",
             "claim_btn_ready": "Забрать утку",
             "claim_btn_in_progress": "Выращивание утки..."
         }
@@ -533,6 +540,7 @@
             "loading": "Загрузка..."
         },
         "claim": {
+            "batch_claim_success_title": "Поздравляем! Вы забрали своих Мутантов.",
             "claim_btn_ready": "Забрать черепаху",
             "claim_btn_in_progress": "Выращивание черепахи..."
         }
@@ -555,6 +563,7 @@
             "loading": "Загрузка..."
         },
         "claim": {
+            "batch_claim_success_title": "Поздравляем! Вы получили своих собак.",
             "claim_btn_ready": "Забрать собаку",
             "claim_btn_in_progress": "Выращивание собаки..."
         }
@@ -577,6 +586,7 @@
             "loading": "Загрузка..."
         },
         "claim": {
+            "batch_claim_success_title": "Поздравляем! Вы забрали своих кошек.",
             "claim_btn_ready": "Забрать кота",
             "claim_btn_in_progress": "Выращивание кота..."
         }
@@ -599,6 +609,7 @@
             "loading": "Загрузка..."
         },
         "claim": {
+            "batch_claim_success_title": "Поздравляем! Вы получили своих орлов.",
             "claim_btn_ready": "Забрать орла",
             "claim_btn_in_progress": "Воспитание орла..."
         }

@@ -47,7 +47,7 @@ interface State {
 interface Props {
     animal: HatchingAnimalsParams;
     animalType: string;
-    setClaimedNftsId: Dispatch<SetStateAction<string>>;
+    setClaimedNftsId: Dispatch<SetStateAction<string[]>>;
 }
 
 const HatchingBreedingAnimal: FC<Props> = ({ animal, animalType, setClaimedNftsId }) => {
@@ -120,7 +120,7 @@ const HatchingBreedingAnimal: FC<Props> = ({ animal, animalType, setClaimedNftsI
             );
             openSwalWrapper(SwalType.ClaimLoader);
             const { fetchDetails } = await waitForTransaction();
-            setClaimedNftsId(txId);
+            setClaimedNftsId([txId]);
             animalData = await animalService.getOneBreedingAnimal(address, txId);
             animalImage = animalService.getAnimalImageByAssetId(animalData.assetId);
 
@@ -215,7 +215,7 @@ const HatchingBreedingAnimal: FC<Props> = ({ animal, animalType, setClaimedNftsI
             animalClaimedSwalOptions={state.turtleClaimedSwalOptions}
             animalType={singularize(animalType)}
             animal={animal}
-            setClaimedNftsId={setClaimedNftsId}
+            setClaimedNftsIds={setClaimedNftsId}
         />
     );
 };
