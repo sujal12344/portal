@@ -242,7 +242,7 @@
         "farming_power": "Poder Farming",
         "spice_to_claim": "Spice para reclamar",
         "egg_to_claim": "EGG para reclamar",
-        "vegg_to_claim": "VEGG para reclamar",
+        "vegg_to_claim": "vEGG para reclamar",
         "waves_to_claim": "WAVES para reclamar",
         "pete_to_claim": "PETE para reclamar",
         "puzzle_to_claim": "PUZZLE para reclamar",
@@ -267,7 +267,7 @@
             "achievements": "Logros",
             "used_items": "Ítems usados",
             "on_farming": "En la granja",
-            "on_vegg_farming": "En cultivo de VEGG",
+            "on_vegg_farming": "En cultivo de vEGG",
             "on_sale": "En venta",
             "in_hunt": "En Caza de Patos",
             "in_wars": "En Guerras de Patos",
@@ -392,7 +392,7 @@
             "waves_to_claim_canines": "Número total de WAVES que pueden ser reclamados ahora de tus caninos",
             "pete_to_claim_felines": "Número total de PETE que pueden ser reclamados ahora de tus felinos",
             "puzzle_to_claim_felines": "Número total de PUZZLE que pueden ser reclamados ahora de tus águilas",
-            "vegg_to_claim": "Número total de VEGG que pueden ser reclamados ahora de tus patos",
+            "vegg_to_claim": "Número total de vEGG que pueden ser reclamados ahora de tus patos",
             "total_feed_needed": "Total de alimento necesario",
             "total_feed_needed_text": "Cantidad total de especia necesaria para evolucionar todos tus patitos",
             "number_of_referrals": "El número de referencias que se unieron a Arkimals usando tu enlace y eclosionaron un pato o compraron una percha",
@@ -482,9 +482,9 @@
             "in_wars": "En Duck Wars",
             "in_hunt": "En Duck Hunt",
             "on_farming": "En farming",
-            "on_farming_vegg": "En farming VEGG",
+            "on_farming_vegg": "En farming vEGG",
             "claim": "Claim {{claim}} {{asset}}",
-            "claim_vegg": "Claim {{claim}} VEGG",
+            "claim_vegg": "Claim {{claim}} vEGG",
             "stake": "Usar",
             "in_rental": "Alquiler",
             "rented": "Rentado"
@@ -875,7 +875,7 @@
     },
     "vperch": {
         "name": "VPercha",
-        "put_duck": "Pon un pato en él para cultivar VEGG",
+        "put_duck": "Pon un pato en él para cultivar vEGG",
         "select_duck": "Seleccionar un pato",
         "select_duck_alt": "VPercha vacía con un color"
     },
@@ -965,7 +965,7 @@
             "on_farming": {
                 "title": "En farming",
                 "claim_btn": "Reclamar {{value}} EGG",
-                "claim_btn_vegg": "Reclamar {{value}} VEGG",
+                "claim_btn_vegg": "Reclamar {{value}} vEGG",
                 "unstake_btn": "Unstake",
                 "statistics": {
                     "farming_power": "Poder Farming",
@@ -1056,7 +1056,7 @@
             "actions": {
                 "title": "Uso",
                 "farming": "Farming <span>{{value}} EGG/mo</span>",
-                "vegg_farming": "Farming $VEGG",
+                "vegg_farming": "Farming $vEGG",
                 "duckWars": "Duck Wars <span>Earn $vEGG</span>",
                 "trade": "Trade <span>est {{price}}</span>",
                 "rent": "Enviar <span>to rental</span>",
@@ -1165,9 +1165,11 @@
             "title": "Enviar para farming <span>{{value}} EGG/mo</span>",
             "button_free_text": "Enviar para farming",
             "button_text_discount": "Enviar para farming por {{eggValue}} EGG, ahorraste {{vEggsValue}} EGG",
-            "button_text_vegg": "Enviar para farming por {{eggValue}} VEGG",
+            "button_text_vegg": "Enviar para farming por {{eggValue}} vEGG",
             "button_text_full_price": "Enviar para farming por {{eggValue}} EGG",
-            "button_text": "Enviar para farming por {{value}} EGG, ahorra {{spentValue}} EGG",
+            "button_text": "Enviar para farming por {{value}} EGG, {{spentValue}} vEGG",
+            "button_text_no_saved": "Enviar para farming por {{value}} EGG",
+
             "insufficient_funds_text": "Necesitas {{value}} EGG.",
             "rules": {
                 "title": "Reglas",
@@ -1200,7 +1202,7 @@
             }
         },
         "vegg_farming_tab": {
-            "title": "Enviar a farming $VEGG",
+            "title": "Enviar a farming $vEGG",
             "important": "El pato quedará encerrado para siempre en el contrato inteligente. ¡No será posible sacarlo del stake!",
             "automatically_purchase": "vPerch se comprará automáticamente.",
             "rules": {
@@ -1208,7 +1210,7 @@
                 "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs/how-to-produce-veggs",
                 "text_1": "Para generar recompensas, <span>necesitas una vPerch del mismo color que el fondo del pato que cuesta 2 EGGs</span>. La vPerch no se puede vender.",
                 "text_2": "<span>La rareza de los patos puede disminuir</span>, debido a la aparición de un pato con los mismos genes, su poder de farming también disminuirá.",
-                "text_3": "El $VEGG proviene del $VEGG gastado en el ecosistema, que se comparte entre todos los patos involucrados en la cría.",
+                "text_3": "El $vEGG proviene del $vEGG gastado en el ecosistema, que se comparte entre todos los patos involucrados en la cría.",
                 "text_4": "La <span>parte del duck</span> depende de su rareza y del número total de patos en granja.",
                 "text_5": "La capacidad de farming de patos se deprecia aproximadamente <span>1.1% por día</span>."
             }
@@ -1318,8 +1320,8 @@
             "title": "Enviar a la granja: <span>{{value}} Poder de cultivo</span>",
             "automatically_purchase": "La playa se comprará automáticamente.",
             "transaction_fee": "Tarifa de transacción {{value}} EGG.",
-            "button_text_discount": "Enviar a la granja por {{eggValue}} VEGG, ahorraste {{vEggsValue}} EGG",
-            "button_text_vegg": "Enviar a la granja por {{eggValue}} VEGG",
+            "button_text_discount": "Enviar a la granja por {{eggValue}} vEGG, ahorraste {{vEggsValue}} EGG",
+            "button_text_vegg": "Enviar a la granja por {{eggValue}} vEGG",
             "button_text_full_price": "Enviar a la granja por {{eggValue}} EGG",
             "beach": {
                 "with_beach_title": "Tienes una playa disponible.",
@@ -1417,9 +1419,12 @@
             "title": "Enviar a la granja y obtener <span>recompensas</span>",
             "button_free_text": "Enviar a la granja",
             "button_text_discount": "Enviar para farming por {{eggValue}} EGG, ahorraste {{vEggsValue}} EGG",
-            "button_text_vegg": "Enviar para farming por {{eggValue}} VEGG",
+            "button_text_vegg": "Enviar para farming por {{eggValue}} vEGG",
             "button_text_full_price": "Enviar para farming por {{eggValue}} EGG",
-            "button_text": "Enviar a la granja por {{value}} EGG, guardado {{spentValue}} EGG",
+            "button_text": "Enviar a la granja por {{value}} EGG, {{spentValue}} vEGG",
+            "button_text_no_saved": "Enviar a la granja por {{value}} EGG",
+            "button_text_only_vegg": "Enviar a la agricultura por {{value}} vEGG",
+
             "insufficient_funds_text": "Necesitas {{value}} EGG.",
             "rules": {
                 "title": "Reglas",
@@ -1466,7 +1471,7 @@
             "title": "Enviar a la granja: <span>{{value}} Poder de Cultivo</span>",
             "button_free_text": "Enviar para farming",
             "button_text_discount": "Enviar para farming por {{eggValue}} EGG, ahorraste {{vEggsValue}} EGG",
-            "button_text_vegg": "Enviar para farming por {{eggValue}} VEGG",
+            "button_text_vegg": "Enviar para farming por {{eggValue}} vEGG",
             "button_text_full_price": "Enviar para farming por {{eggValue}} EGG",
             "rules": {
                 "title": "Reglas",
@@ -1523,7 +1528,7 @@
         "full_guide_link": "Guía Completa",
         "button_free_text": "Enviar para farming",
         "button_text_discount": "Enviar para farming por {{eggValue}} EGG, ahorraste {{vEggsValue}} EGG",
-        "button_text_vegg": "Enviar para farming por {{eggValue}} VEGG",
+        "button_text_vegg": "Enviar para farming por {{eggValue}} vEGG",
         "button_text_full_price": "Enviar para farming por {{eggValue}} EGG",
         "main_tab": {
             "on_farming": {
@@ -1587,7 +1592,7 @@
         "full_guide_link": "Guía Completa",
         "button_free_text": "Enviar para farming",
         "button_text_discount": "Enviar para farming por {{eggValue}} EGG, ahorraste {{vEggsValue}} EGG",
-        "button_text_vegg": "Enviar para farming por {{eggValue}} VEGG",
+        "button_text_vegg": "Enviar para farming por {{eggValue}} vEGG",
         "button_text_full_price": "Enviar para farming por {{eggValue}} EGG",
         "main_tab": {
             "on_farming": {
@@ -2774,25 +2779,9 @@
                 "title": "Gorro de Quacker",
                 "description": "Puede ser usado por un duck. La vida del conductor es dura, pero al menos tienes un pato elegante."
             },
-            "art_feed5": {
-                "title": "Limite de Alimento +5",
-                "description": "Agrega +5 a tu límite de alimento"
-            },
             "art_feed10": {
                 "title": "Limite de Alimento +10",
                 "description": "Agrega +10 a tu límite de alimento"
-            },
-            "art_feed15": {
-                "title": "Limite de Alimento +15",
-                "description": "Agrega +15 a tu límite de alimento"
-            },
-            "art_feed20": {
-                "title": "Limite de Alimento +20",
-                "description": "Agrega +20 a tu límite de alimento"
-            },
-            "art_feed25": {
-                "title": "Limite de Alimento +25",
-                "description": "Agrega +25 a tu límite de alimento"
             },
             "art_feed50": {
                 "title": "Limite de Alimento +50",
@@ -2801,10 +2790,6 @@
             "art_feed100": {
                 "title": "Limite de Alimento +100",
                 "description": "Agrega +100 a tu límite de alimento"
-            },
-            "art_feed500": {
-                "title": "Limite de Alimento +500",
-                "description": "Agrega +500 a tu límite de alimento"
             },
             "art_cure": {
                 "title": "Poción Sanadora",
@@ -4352,9 +4337,5 @@
         "item_select": {
             "title": "Seleccionar elementos"
         }
-    },
-    "jackpot": {
-        "title": "Todos los Jackpots",
-        "noData": "No hay Jackpots disponibles"
     }
 }

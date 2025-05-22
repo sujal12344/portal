@@ -67,7 +67,7 @@ const AvailableItem = ({ name, assetId }: Props): JSX.Element => {
     return (
         <div role="button" tabIndex={-1} className={st.selectionItem} onClick={selectItem} onKeyPress={selectItem}>
             <img src={artefactService.getItemImage(name)} alt={name} className={st.selectionImage} />
-            <p>{t(`artefacts.types.${name.replace('-', '_').toLowerCase()}.title`)}</p>
+            <p>{t(`artefacts.types.${name.replace(/-/g, '_').toLowerCase()}.title`)}</p>
         </div>
     );
 };

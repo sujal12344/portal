@@ -1423,7 +1423,7 @@
             "button": "Send to Rental for 1 EGG",
             "button_with_glasses_text": "Send to Rental",
             "button_without_glasses_text": "Send to Rental for {{price}} EGG",
-            "sent_to_rental": "You have successfully sent {{duckName}} to Rentalplace!",
+            "sent_to_rental": "You have successfully sent {{duckName}} to Rental place!",
             "rent_a_duck": {
                 "title": "How to rent a duck"
             }
