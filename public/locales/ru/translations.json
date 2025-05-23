@@ -1827,6 +1827,11 @@
         "farm-stats": {
             "title": "NFT заблокированы в смарт-контрактах"
         },
+        "burned": {
+              "eggs_burned_daily": "EGGs сожжено ежедневно",
+              "date": "Дата",
+              "burned_eggs": "Сожженные EGGs"
+        },
         "craft": {
             "total_crafted": "Всего создано",
             "total_burned": "Всего сожжено",

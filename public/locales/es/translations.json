@@ -1787,6 +1787,11 @@
                 "players": "Jugadores"
             }
         },
+        "burned": {
+            "eggs_burned_daily": "EGGs Quemado diariamente",
+            "date": "Fecha",
+            "burned_eggs": "EGGs quemado"
+        },
         "farm-stats": {
             "title": "NFT bloqueados en contratos inteligentes"
         },

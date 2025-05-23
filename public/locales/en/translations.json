@@ -1863,6 +1863,11 @@
         "hint": {
             "nfts_creations": "Number of unique wallets that made a transaction in a given period of time."
         },
+        "burned": {
+            "eggs_burned_daily": "EGGs Burned Daily",
+            "date": "Date",
+            "burned_eggs": "Burned eggs"
+        },
         "filters": {
             "all_types": "All Types",
             "incubator": "Incubator",

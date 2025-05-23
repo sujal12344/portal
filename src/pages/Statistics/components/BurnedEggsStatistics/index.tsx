@@ -2,8 +2,8 @@ import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import useBurnedAmm from '$/hooks/amm/useBurnedAmm';
-import useBurnedEggs from '$/hooks/burned-eggs/useBurnedEggs';
-
+import { useBurnedEggs } from '$/hooks/burned-eggs/useBurnedEggs';
+import BurnedNFTChart from './Chart';
 import st from '../../Statistics.module.scss';
 import TotalItem from '../TotalItem';
 
@@ -12,9 +12,11 @@ const BurnedEggsStatistics: FC = () => {
     const { data: burnedsAmmPool = [] } = useBurnedAmm();
     const { data: burnedEggs = [] } = useBurnedEggs();
     const values = burnedEggs.map((burnedEgg) => burnedEgg.value);
+
     const total = Number(values.reduce((acc, value) => acc + value, 0).toFixed(2));
     return (
         <div className={st.container}>
+            <BurnedNFTChart />
             <h2 className={st.label}>Total Burned Egg</h2>
             <div className={st.totals}>
                 <TotalItem title="Total Burned Eggs" value={String(total)} />

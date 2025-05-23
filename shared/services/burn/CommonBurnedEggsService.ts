@@ -10,7 +10,7 @@ const BURN_DAPP_ADDRESS = getAddress('BURN_DAPP');
 abstract class CommonBurnedEggsService extends AbstractDataFetcher {
     protected DAPP_ADDRESS = BURN_DAPP_ADDRESS;
     fetchBurnedEggs = async (): Promise<IDappAddress[]> => {
-        const results = await this.fetchDataMatch<BurnedEgg>('BURN_DAPP_.*', { avoidCache: true });
+        const results = await this.fetchDataMatch<BurnedEgg>('BURN_DAPP_.*', { avoidCache: false });
         const dappAddress = results.map((dappAddress) => {
             const address = dappAddress.key.split('_')[2];
             const key = this.getNameAddressByValue(address) || address;
@@ -22,6 +22,11 @@ abstract class CommonBurnedEggsService extends AbstractDataFetcher {
             return { key, value: this.getTotalDappValue(dappAddress, key) };
         });
         return burnedEggsTotalValue;
+    };
+
+    fetchDailyBurnedEggs = async (): Promise<IDappAddress[]> => {
+        const results = await this.fetchDataMatch<BurnedEgg>('BURN_\\d+$', { avoidCache: false });
+        return results;
     };
 
     private getNameAddressByValue = (value: string): string | undefined => {
