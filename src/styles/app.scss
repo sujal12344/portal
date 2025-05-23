@@ -109,7 +109,7 @@ body {
     white-space: nowrap;
     margin-bottom: 8px;
     @include media-breakpoint-down(md) {
-        margin: 0 10px 10px 0 !important;
+        margin: 0 0px 0px 4px !important;
     }
 }
 

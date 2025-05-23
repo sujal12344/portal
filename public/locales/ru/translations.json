@@ -1719,7 +1719,8 @@
             "top": "Верхняя одежда",
             "tail": "Хвост",
             "pet": "Питомец",
-            "consumable": "Расходник"
+            "consumable": "Расходник",
+            "mantle": "Мантия"
         },
         "cataloguePlacement": "Каталог",
         "uniqueGenes": "Уникальные гены"

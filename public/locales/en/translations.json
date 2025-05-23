@@ -2287,7 +2287,8 @@
             "top": "Outerwear",
             "tail": "Tail",
             "pet": "Pet",
-            "consumable": "Consumable"
+            "consumable": "Consumable",
+            "mantle":"Mantle"
         },
         "cataloguePlacement": "Catalogue",
         "uniqueGenes": "Unique Genes"

@@ -16,7 +16,7 @@ import getUrl from '$/utils/getUrl';
 
 import { IProps as StatisticsProps } from '../../components/Statistics';
 import st from './TabMain.module.scss';
-import icoDuckWars from './img/duck-wars.svg';
+// import icoDuckWars from './img/duck-wars.svg';
 import icoFarming from './img/farming.svg';
 import icoHunt from './img/hunt.svg';
 import icoRebirth from './img/rebirth.svg';
@@ -48,7 +48,7 @@ type TGetActions = Array<{
 
 export const getActions = ({ isOwnedByCurrentAddress, data, marketPrice, nftId, t }: IGetActions): TGetActions => {
     const {
-        inWars = false,
+        // inWars = false,
         onFarming = false,
         onSale = false,
         farmingParams,
@@ -99,19 +99,19 @@ export const getActions = ({ isOwnedByCurrentAddress, data, marketPrice, nftId, 
                 />
             ),
         },
-        {
-            id: 'duckWars',
-            hidden: inWars,
-            href: getUrl(ROUTES.DUCK, { nftId, tab: EDuckTabs.WARS }),
-            icon: icoDuckWars,
-            mod: st.btnDuckWars,
-            title: (
-                <Trans
-                    i18nKey="duckpage.main_tab.actions.duckWars"
-                    components={{ span: <Text color="yellow" className={st.btnAdditionalInfo} /> }}
-                />
-            ),
-        },
+        // {
+        //     id: 'duckWars',
+        //     hidden: inWars,
+        //     href: getUrl(ROUTES.DUCK, { nftId, tab: EDuckTabs.WARS }),
+        //     icon: icoDuckWars,
+        //     mod: st.btnDuckWars,
+        //     title: (
+        //         <Trans
+        //             i18nKey="duckpage.main_tab.actions.duckWars"
+        //             components={{ span: <Text color="yellow" className={st.btnAdditionalInfo} /> }}
+        //         />
+        //     ),
+        // },
         {
             id: 'trade',
             hidden: !isOwnedByCurrentAddress || onSale,

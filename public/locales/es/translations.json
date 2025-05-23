@@ -2134,7 +2134,8 @@
             "top": "Ropa exterior",
             "tail": "Cola",
             "pet": "Mascota",
-            "consumable": "Consumible"
+            "consumable": "Consumible",
+            "mantle": "Manto"
         },
         "cataloguePlacement": "Catálogo",
         "uniqueGenes": "Genes únicos"
