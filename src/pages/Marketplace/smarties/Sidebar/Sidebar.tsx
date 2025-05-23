@@ -76,7 +76,7 @@ const Sidebar: FC<IProps> = ({ className }) => {
         const uniqueItems = [...uniqueItemsMap.values()];
         return uniqueItems.map((item) => ({
             name: item.name,
-            title: t(`artefacts.types.${item.name.replace('-', '_').toLocaleLowerCase()}.title`),
+            title: t(`artefacts.types.${item.name.replaceAll('-', '_').toLocaleLowerCase()}.title`),
         }));
     }, [allItems, t]);
     const isItems = [EItemTypes.ITEMS, EItemTypes.STORE].includes(currentParam);
