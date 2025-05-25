@@ -57,8 +57,8 @@
     background: no-repeat 50% / cover;
     position: relative;
     height: 100%;
-    max-width: 268px;
-    max-height: 268px;
+    max-width: 468px;
+    max-height: 468px;
     object-fit: cover;
 
     @include media_1024() {
@@ -70,7 +70,7 @@
     @include media_768() {
         object-fit: contain;
         position: static;
-        height: 260px;
+        height: 360px;
     }
 }
 
