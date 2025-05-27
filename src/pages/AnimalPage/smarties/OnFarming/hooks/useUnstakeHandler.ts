@@ -46,7 +46,7 @@ const useOnFarmingHandlers = (animalType: AnimalType, refetch: () => void): (() 
         try {
             await invokeUnstake();
             refetch();
-            showSuccessMessage(t, `${animalType.toLowerCase()}_page.on_farming.removed_from_farming`);
+            showSuccessMessage(t, `${animalType.toLowerCase()}_page.main_tab.on_farming.removed_from_farming`);
         } catch (err) {
             showError(err, t);
         }
