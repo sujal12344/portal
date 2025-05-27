@@ -16,7 +16,6 @@ const DEFAULT_CONNECTIONS: AnimalConnection[] = [];
 const DEFAULT_USER_COSMETICS: Partial<Record<DuckConnectionType, AssetDetails[]>> = {};
 
 const CosmeticItems = ({ duckDetails }: { duckDetails: IDuckDetailsLocked }): JSX.Element | null => {
-    const forbiddenCombinationHeadTypes = ['HEAD', 'HELMET', 'MASK'];
     const { userAddress } = useAuth();
     const { name = '', owner, onSale, onFarming, inWars, inHunt, inRental, connections: duckConnections } = duckDetails;
     const { data: usersCosmetics = DEFAULT_USER_COSMETICS } = useCosmeticItemsByGroup(userAddress);
@@ -38,35 +37,17 @@ const CosmeticItems = ({ duckDetails }: { duckDetails: IDuckDetailsLocked }): JS
 
     const isOwned = owner === userAddress;
     const isLocked = onSale || onFarming || inHunt || inWars || inRental;
-    const duckTypesFromDuckConnections = duckConnections?.map(({ type }) => type);
-    const duckHasItemForbiddenCombination = duckTypesFromDuckConnections?.some((duckItemType) =>
-        forbiddenCombinationHeadTypes.includes(duckItemType.toUpperCase()),
-    );
 
     if (!isOwned) {
         return null;
     }
-    const hasForbiddenCombination = (typeGroup: string) => {
-        const itemIsForbiddenCombination = forbiddenCombinationHeadTypes.some(
-            (typeItem) => typeItem === typeGroup.toUpperCase(),
-        );
-
-        return duckHasItemForbiddenCombination && itemIsForbiddenCombination;
-    };
 
     return (
         <div className={cn(st.cosmeticItemsList, { [st.locked]: isLocked })}>
             {filteredConnections.map((item) => {
                 if (isJackpot(name) && item.group !== 'pet') return;
 
-                return (
-                    <Item
-                        {...item}
-                        key={item.group}
-                        isLocked={isLocked}
-                        disabled={hasForbiddenCombination(item.group) || duckDetails.locks.length > 0}
-                    />
-                );
+                return <Item {...item} key={item.group} isLocked={isLocked} disabled={duckDetails.locks.length > 0} />;
             })}
         </div>
     );

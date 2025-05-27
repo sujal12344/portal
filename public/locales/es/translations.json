@@ -2298,7 +2298,8 @@
         "burn_item": "¿Te gustaría incinerar también el objeto con el que está adornado el duck?",
         "remove_price_false": "Eliminar por un ROBODUCK y {{extraFeeRemoveUi}} WAVES",
         "remove_price_true": "Eliminar por un ROBODUCK",
-        "blocked": "Bloqueado"
+        "blocked": "Bloqueado",
+        "removed_successfully": "¡Eliminado con éxito!"
     },
     "guide": {
         "farming": "Cómo cultivar",

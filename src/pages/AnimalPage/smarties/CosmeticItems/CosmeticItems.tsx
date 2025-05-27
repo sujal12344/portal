@@ -23,7 +23,6 @@ const CosmeticItems = ({
     animalDetails: AllAnimalProps;
     animalType: AnimalType;
 }): JSX.Element | null => {
-    const forbiddenCombinationHeadTypes = ['HEAD', 'HELMET', 'MASK'];
     const { userAddress } = useAuth();
 
     const animalConnections = animalDetails?.connections ?? DEFAULT_CONNECTIONS;
@@ -39,18 +38,6 @@ const CosmeticItems = ({
 
     const isMutantFarming = (isMutant && animalDetails?.onFarming) || false;
     const isLocked = animalDetails?.onSale || (!isMutant && animalDetails?.onFarming) || isMutantFarming;
-    const animalTypesFromAnimalConnections = animalConnections.map(({ type }) => type);
-    const animalHasItemForbiddenCombination = animalTypesFromAnimalConnections.some((animalItemType) =>
-        forbiddenCombinationHeadTypes.includes(animalItemType.toUpperCase()),
-    );
-
-    const hasForbiddenCombination = (typeGroup: string) => {
-        const itemIsForbiddenCombination = forbiddenCombinationHeadTypes.some(
-            (typeItem) => typeItem === typeGroup.toUpperCase(),
-        );
-
-        return animalHasItemForbiddenCombination && itemIsForbiddenCombination;
-    };
 
     const isOwner = animalDetails?.owner === userAddress;
 
@@ -69,7 +56,7 @@ const CosmeticItems = ({
                             {...item}
                             key={item.group}
                             isLocked={isLocked}
-                            disabled={hasForbiddenCombination(item.group) || animalDetails.locks.length > 0}
+                            disabled={animalDetails.locks.length > 0}
                             className={st[getTextColorForBackground(animalType)]}
                             isOwner={isOwner}
                             isMutant={isMutant}

@@ -2452,7 +2452,8 @@
         "burn_item": "Would you like to incinerate the item the duck is adorned with as well?",
         "remove_price_false": "Remove for one ROBODUCK and {{extraFeeRemoveUi}} WAVES",
         "remove_price_true": "Remove for one ROBODUCK",
-        "blocked": "Blocked"
+        "blocked": "Blocked",
+        "removed_successfully": "Removed Successfully!"
     },
     "guide": {
         "farming": "How to farm",
