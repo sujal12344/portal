@@ -33,13 +33,22 @@ const setLockToFarmAccount = async (farmAddress, val) => {
     await wt.waitForTx(invoke.id, { apiBase: NODE_URL });
 };
 
-const collectFarmingRewardProxy = async (farmAddress, duckIds) => {
+const collectFarmingRewardProxy = async (farmAddress, duckIds: string[]) => {
+    const listValues: Array<{ type: 'string'; value: string }> = duckIds.map((duckId) => ({
+        type: 'string',
+        value: duckId,
+    }));
     const invoke = wt.invokeScript(
         {
             dApp: farmAddress,
             call: {
-                function: 'claimFarmingRewardProxy',
-                args: [{ type: 'string', value: duckIds.join(';') }],
+                function: 'claimFarmingRewardProxyList',
+                args: [
+                    {
+                        type: 'list',
+                        value: listValues,
+                    },
+                ],
             },
         },
         masterAccountSeed,
@@ -66,7 +75,7 @@ const getDucksWithFarmingReward = async (farmAddress): Promise<EnrichedDuck[]> =
 };
 
 const callCollectFarmingReward = async (farmAddress, ducksWithReward) => {
-    const batches = helperService.batchEntries(ducksWithReward, 10);
+    const batches = helperService.batchEntries(ducksWithReward, 13);
 
     for (const batch of batches) {
         const duckIds = batch.map((duck) => duck.assetId);
