@@ -1788,9 +1788,11 @@
             }
         },
         "burned": {
-            "eggs_burned_daily": "EGGs Quemado diariamente",
+            "eggs_burned_daily": "EGGs quemados/EGGs ganados diariamente",
             "date": "Fecha",
-            "burned_eggs": "EGGs quemado"
+            "burned_eggs": "EGGs quemado",
+            "eggs": "EGGs",
+            "topup_eggs": "EGGs de recarga"
         },
         "farm-stats": {
             "title": "NFT bloqueados en contratos inteligentes"

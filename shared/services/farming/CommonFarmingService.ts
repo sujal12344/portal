@@ -2,11 +2,12 @@ import { ADDRESS } from '$shared/constants';
 import { getAddress } from '$shared/domain/constants';
 import { getKeyPart } from '$shared/domain/contract-data';
 import { Duck, FarmStats } from '$shared/types/cache-api';
-import { IDuckDetailsV2 } from '$shared/types/ducks';
+import { IDuckDetailsV2, IDappAddress } from '$shared/types/ducks';
 import { IFarmingDetailsV2, IFarmingEntriesV2, IFarmingGlobalsV2, IFarmingParamsV2 } from '$shared/types/farms';
 import { capitalize, getEnv, int, split } from '$shared/utils';
 import { calculateFpWithBasePower } from '$shared/utils/calculateFarmPower';
 import Cache from '../../structures/Cache';
+import { TopUp } from '../animals-farming/data-types';
 import AbstractDataFetcher from '../AbstractDataFetcher';
 import {
     Claimed,
@@ -73,6 +74,11 @@ abstract class CommonFarmingService extends AbstractDataFetcher {
             }
         }
         return owner;
+    };
+
+    fetchDailyTopUp = async (): Promise<IDappAddress[]> => {
+        const results = await this.fetchDataMatch<TopUp>('TOPUP_\\d+$', { avoidCache: false });
+        return results;
     };
 
     //TODO: we should refactor this and fully use the cache service to determine the ducks, not go to the database itself anymore.

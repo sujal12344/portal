@@ -1864,9 +1864,11 @@
             "nfts_creations": "Number of unique wallets that made a transaction in a given period of time."
         },
         "burned": {
-            "eggs_burned_daily": "EGGs Burned Daily",
+            "eggs_burned_daily": "EGGs Burned/EGGs Earned Daily",
             "date": "Date",
-            "burned_eggs": "Burned eggs"
+            "burned_eggs": "Burned EGGs",
+            "eggs": "EGGs",
+            "topup_eggs": "Earned EGGs"
         },
         "filters": {
             "all_types": "All Types",

@@ -1829,9 +1829,11 @@
             "title": "NFT заблокированы в смарт-контрактах"
         },
         "burned": {
-              "eggs_burned_daily": "EGGs сожжено ежедневно",
-              "date": "Дата",
-              "burned_eggs": "Сожженные EGGs"
+            "eggs_burned_daily": "EGGs сожжены/EGGs заработаны ежедневно",
+            "date": "Дата",
+            "burned_eggs": "Сгоревшие EGGs",
+            "eggs": "EGGs",
+            "topup_eggs": "Пополнить EGGs"
         },
         "craft": {
             "total_crafted": "Всего создано",

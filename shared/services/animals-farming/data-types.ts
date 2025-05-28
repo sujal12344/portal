@@ -5,6 +5,7 @@ export type TotalFarmingPower = ContractIntegerData<'total_farmingPower'>;
 export type TotalLastCheckInterestHeight = ContractIntegerData<'total_lastCheckInterestHeight'>;
 
 export type Owner = ContractStringData<`asset_${animalId}_owner`, addressId>;
+export type TopUp = ContractIntegerData<`TOPUP_.*`>;
 
 export type BasePower = ContractIntegerData<`${duckId}_basePower`>;
 export type TotalStaked = ContractIntegerData<`total_staked`>;

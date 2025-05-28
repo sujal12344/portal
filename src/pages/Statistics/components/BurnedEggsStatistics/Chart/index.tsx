@@ -4,19 +4,21 @@ import HighchartsReact from 'highcharts-react-official';
 import gray from 'highcharts/themes/gray';
 import { toEggs } from '$shared/domain/amounts';
 import { useTranslation } from 'react-i18next';
+import { useDailyTopUp } from '$/hooks/duck/useDailyTopUp';
 
 import { useDailyBurnedEggs } from '$/hooks/burned-eggs/useBurnedEggs';
 import st from './Chart.module.scss';
 
 gray(Highcharts);
 
-function formatBurnedData(burnedData: { key: string; value: number }[]): [number, number][] {
-    return burnedData
+function formatData(data: { key: string; value: number }[], isBurned: Boolean): [number, number][] {
+    const pattern = isBurned ? /BURN_(\d+)/ : /TOPUP_(\d+)/;
+    return data
         .reverse()
         .map(({ key, value }) => {
-            const match = key.match(/BURN_(\d+)/);
+            const match = key.match(pattern);
             if (!match) return null;
-            const daysAgo = burnedData.length + 2 - parseInt(match[1], 10);
+            const daysAgo = data.length + 2 - parseInt(match[1], 10);
             const date = new Date(Date.now() - daysAgo * 24 * 60 * 60 * 1000);
 
             return [date.getTime(), toEggs(value as integer)];
@@ -27,7 +29,9 @@ function formatBurnedData(burnedData: { key: string; value: number }[]): [number
 
 const BurnedNFTChart: React.FC = () => {
     const { data: dailyBurned } = useDailyBurnedEggs();
-    const volumeData = formatBurnedData(dailyBurned || []);
+    const { data: dailyTopUp = [] } = useDailyTopUp();
+    const burnedData = formatData(dailyBurned || [], true);
+    const topUpData = formatData(dailyTopUp || [], false);
     const { t } = useTranslation();
 
     const options: Highcharts.Options = {
@@ -67,8 +71,14 @@ const BurnedNFTChart: React.FC = () => {
         series: [
             {
                 name: t('statistics.burned.burned_eggs'),
-                data: volumeData,
+                data: burnedData,
                 color: '#ffffff',
+                type: 'line',
+            },
+            {
+                name: t('statistics.burned.topup_eggs'),
+                data: topUpData,
+                color: '#f00',
                 type: 'line',
             },
         ],

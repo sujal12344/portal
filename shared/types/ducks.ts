@@ -25,6 +25,11 @@ export interface IDuckParameters {
     generationNumber: string;
 }
 
+export interface IDappAddress {
+    key: string;
+    value: number;
+}
+
 export type TArtefacts = {
     mantle?: {
         id: string;
