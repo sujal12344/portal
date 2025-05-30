@@ -22,6 +22,8 @@ import { collectFarmingReward } from './collective-farms-oracle';
 import InGameNumbers from './in-game-numbers';
 import { loadLastPurchasesLog } from './last-purchases-log';
 import eaglesService from '../services/EaglesService';
+import customLog from '$shared/utils/customLog';
+import { sendMessage } from '../telegram';
 // TODO: Maybe find a solution to this cron?
 let marketplaceUpdateInProgress = false;
 let marketplaceUpdateStartedTs = 0;
@@ -104,7 +106,10 @@ const updateMarketplaceJob = new CronJob('*/2 * * * *', async () => {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         return MarketplaceModel.set({ ducks, items, turtles, canines, felines, eagles, mutants } as any);
     } catch (e) {
-        log(`\x1b[31m$${'(UMJ) [ERROR] updateMarketplaceJob'}\x1b[0m`);
+        customLog('(UMJ) [ERROR] updateMarketplaceJob', 'brightRed');
+        sendMessage({
+            text: `[${process.env.NODE_ENV.toUpperCase()} MARKETPLACE ERROR]: updateMarketplaceJob: ${e.message}`,
+        });
         console.error(e);
         marketplaceUpdateInProgress = false;
     }

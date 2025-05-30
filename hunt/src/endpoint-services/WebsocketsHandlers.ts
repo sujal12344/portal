@@ -193,8 +193,8 @@ class WebsocketsHandlers {
     }
 }
 
-const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN ?? '6722187123:AAET148cqVM8BaPWllBa8Tn3Br5_oZtA2Z8';
-const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID ?? '-4016398016';
+export const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN ?? '7674739018:AAFjp3rGhXKTK6-nCVUxgyEP41DSSx66if8';
+export const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID ?? '-1002579346714';
 //TODO CLEAN THIS UP
 const sendMessage = async (msg: { text: string }) => {
     try {
