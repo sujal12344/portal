@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { useQueryClient } from 'react-query';
 
 import Button from '$/components/common/Button';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
@@ -12,6 +13,7 @@ import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 import st from './CosmeticItems.module.scss';
 import { useSetRecoilState } from 'recoil';
 import { duckPageRefetchAtom } from '../../config';
+import useArtefactV2 from '$/hooks/items/useArtefactV2';
 
 interface Props {
     roboDuckId: assetId;
@@ -28,6 +30,10 @@ const RemoveItem = ({ roboDuckId, nameItem, userChoice, closeButton }: Props): J
     const { data: extraFeeRemove } = useOracleStaticValue('extraFeeRemove');
     const extraFeeForRemove = extraFeeRemove || 0;
     const extraFeeRemoveUi = (extraFeeForRemove / 100000000).toFixed(0);
+
+    const queryClient = useQueryClient();
+    const { refetch } = useArtefactV2(duckId);
+
     const removeItem = useEffectiveCallback(async () => {
         if (userChoice !== undefined) {
             const booleanValue = JSON.parse(userChoice);
@@ -42,6 +48,8 @@ const RemoveItem = ({ roboDuckId, nameItem, userChoice, closeButton }: Props): J
                     nameItem,
                 );
                 await waitForTransaction();
+                queryClient.invalidateQueries(['UserOwnedItemsV2']);
+                refetch();
                 showSuccessMessage(t, 'Removed successfully!');
                 setTs(Date.now());
             } catch (e) {
