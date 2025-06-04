@@ -1,4 +1,4 @@
-import { FC, useMemo } from 'react';
+import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 import { generatePath } from 'react-router';
 import { useNavigate } from 'react-router-dom';
@@ -11,7 +11,6 @@ import { AnimalType } from '$shared/types/animals';
 import Button from '$/components/common/Button';
 import { ROUTES } from '$/constants';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
-import useRebirthPrice, { useRebirthSpentCoupons } from '$/hooks/prices/useRebirthPrice';
 import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import transactionService from '$/services/api/transaction';
@@ -24,19 +23,19 @@ import { DuckTabsProps } from '../../config';
 import { useOwnedByCurrentAddress } from '../../hooks';
 import RebirthOutcomes from '../RebirthOutcomes';
 import st from './TabRebirth.module.scss';
+import useDiscountedPrice from '$/hooks/balances/useDiscountedPrice';
 
 const TabRebirth: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
     const navigate = useNavigate();
     const { t } = useTranslation();
     const { authType } = useAuth();
+    const { data: duckRebirthPrice } = useOracleStaticValue('duckRebirthAmount');
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress(data.owner);
-    const rebirthPriceInt = useRebirthPrice();
-    const rebirthSpentCoupunsInt = useRebirthSpentCoupons();
-    const rebirthPrice = useMemo(() => toEggs(rebirthPriceInt), [rebirthPriceInt]);
-    const rebirthSpentCoupuns = useMemo(() => toEggs(rebirthSpentCoupunsInt), [rebirthSpentCoupunsInt]);
+    const { discountedPrice = 0, spentCoupons = 0 } = useDiscountedPrice(duckRebirthPrice, true);
     const { assetId } = data;
     const { data: extraFee } = useOracleStaticValue('extraFee');
-
+    const rebirthPrice = toEggs(discountedPrice);
+    const rebirthSpentCoupons = toEggs(spentCoupons);
     const handleReborn = useEffectiveCallback(async () => {
         if (!assetId) {
             return;
@@ -45,9 +44,9 @@ const TabRebirth: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
             title: t('common.are_you_sure'),
             icon: 'info',
             confirmButtonText:
-                rebirthPrice === 0
-                    ? t('duckpage.rebirth_tab.btn_free_text', { rebirthSpentCoupuns })
-                    : t('duckpage.rebirth_tab.btn_text', { rebirthPrice, rebirthSpentCoupuns }),
+                rebirthSpentCoupons === 0
+                    ? t('duckpage.rebirth_tab.btn_text_full_price', { rebirthPrice })
+                    : t('duckpage.rebirth_tab.btn_text', { rebirthPrice, rebirthSpentCoupons }),
             showCancelButton: true,
             cancelButtonText: t('common.cancel'),
             customClass: {
@@ -64,7 +63,7 @@ const TabRebirth: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
                 authService.initRebirth,
                 authType,
                 assetId,
-                rebirthPriceInt,
+                discountedPrice,
                 0 as integer,
                 0 as integer,
                 extraFee as integer,
@@ -91,9 +90,9 @@ const TabRebirth: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
                 {isOwnedByCurrentAddress && (
                     <LockedIfBusy data={data}>
                         <Button fluid size="medium" onClick={handleReborn}>
-                            {rebirthPrice === 0
-                                ? t('duckpage.rebirth_tab.btn_free_text', { rebirthSpentCoupuns })
-                                : t('duckpage.rebirth_tab.btn_text', { rebirthPrice, rebirthSpentCoupuns })}
+                            {rebirthSpentCoupons === 0
+                                ? t('duckpage.rebirth_tab.btn_text_full_price', { rebirthPrice })
+                                : t('duckpage.rebirth_tab.btn_text', { rebirthPrice, rebirthSpentCoupons })}
                         </Button>
                     </LockedIfBusy>
                 )}

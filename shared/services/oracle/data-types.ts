@@ -33,6 +33,7 @@ type TurtleIncubationFee = ContractIntegerData<'static_turtleIncubationFee'>;
 type CanineIncubationFee = ContractIntegerData<'static_canineIncubationFee'>;
 type FelineIncubationFee = ContractIntegerData<'static_felineIncubationFee'>;
 type EagleIncubationFee = ContractIntegerData<'static_eagleIncubationFee'>;
+type DuckRebirthAmount = ContractIntegerData<'static_duckRebirthAmount'>;
 type TurtleSpiceRebirthPrice = ContractIntegerData<'static_turtleSpiceRebirthPrice'>;
 type TurtleWavesRebirthPrice = ContractIntegerData<'static_turtleWavesRebirthPrice'>;
 type TurtleEggRebirthPrice = ContractIntegerData<'static_turtleEggRebirthPrice'>;
@@ -80,6 +81,7 @@ export type AllData =
     | CanineIncubationFee
     | FelineIncubationFee
     | EagleIncubationFee
+    | DuckRebirthAmount
     | TurtleSpiceRebirthPrice
     | TurtleWavesRebirthPrice
     | TurtleEggRebirthPrice

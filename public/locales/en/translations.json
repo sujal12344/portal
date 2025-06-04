@@ -1403,8 +1403,8 @@
         "rebirth_tab": {
             "title": "Rebirth",
             "text": "Burn the duck for a chance to get one of the following rewards. The rebirth cannot be reversed.",
-            "btn_text": "Burn for {{rebirthPrice}} EGG, you saved {{rebirthSpentCoupuns}} EGG",
-            "btn_free_text": "Burn, saved {{rebirthSpentCoupuns}} EGG",
+            "btn_text": "Burn for {{rebirthPrice}} EGG and {{rebirthSpentCoupons}} vEGG",
+            "btn_text_full_price": "Burn for {{rebirthPrice}} EGG",
             "chances": {
                 "phoenix": "Phoenix Jackpot duck",
                 "genesis": "Genesis duck",

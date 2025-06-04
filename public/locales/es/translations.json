@@ -1221,8 +1221,8 @@
         "rebirth_tab": {
             "title": "Renacimiento",
             "text": "Quema el pato para tener la oportunidad de obtener una de las siguientes recompensas. El renacimiento no se puede revertir.",
-            "btn_text": "Quema por {{rebirthPrice}} EGG, guardaste {{rebirthSpentCoupuns}} EGG",
-            "btn_free_text": "Quemar, guardar {{rebirthSpentCoupuns}} EGG",
+            "btn_text": "Quema por {{rebirthPrice}} EGG y {{rebirthSpentCoupons}} vEGG",
+            "btn_text_full_price": "Quemar por {{rebirthPrice}} EGG",
             "chances": {
                 "phoenix": "Phoenix pato Jackpot",
                 "génesis": "Pato Génesis",

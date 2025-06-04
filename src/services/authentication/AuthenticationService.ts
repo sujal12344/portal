@@ -2128,7 +2128,7 @@ class AuthenticationService {
     initRebirth = async (
         authType,
         assetId,
-        rebirthPrice: integer | undefined,
+        rebirthPrice: number | undefined,
         secondRebirthPrice: integer | undefined,
         thirdRebirthPrice: integer | undefined,
         extraFee: integer,

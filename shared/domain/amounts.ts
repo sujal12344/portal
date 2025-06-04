@@ -2,7 +2,7 @@ import { Assets, EGG_DECIMALS, PETE_DECIMALS, SPICE_DECIMALS, WAVES_DECIMALS } f
 import { roundUp } from '../utils';
 import DECIMALS from './decimals';
 
-export const toEggs = (num: eggint | integer): egg => num / EGG_DECIMALS;
+export const toEggs = (num: eggint | integer | number): egg => num / EGG_DECIMALS;
 export const toWaves = (num: wavesint | integer): waves => num / WAVES_DECIMALS;
 export const toSpice = (num: spiceint | integer): waves => num / SPICE_DECIMALS;
 export const toPete = (num: spiceint | integer): waves => num / PETE_DECIMALS;
