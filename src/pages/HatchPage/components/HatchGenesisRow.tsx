@@ -60,9 +60,8 @@ const HatchGenesisRow = ({
     const animalService = animalServiceMap[animalType];
 
     const [hatchingAnimalsSorted, setHatchingAnimalsSorted] = useState<HatchingAnimalsParams[]>([]);
-
     useEffect(() => {
-        setHatchingAnimalsSorted([...hatchingAnimals].reverse().slice(0, 3));
+        setHatchingAnimalsSorted([...hatchingAnimals].sort((a, b) => a.finishHeight - b.finishHeight).slice(0, 3));
     }, [hatchingAnimals]);
 
     const claimableAnimalsCount =

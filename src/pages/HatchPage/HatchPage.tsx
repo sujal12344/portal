@@ -55,8 +55,6 @@ const HatchPage = ({ Texts, links, Buttons, cardsData, babies, BabyCard }: Hatch
         if (isFetched) {
             setClaimedPreviousId(claimedNftsId);
         }
-
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [isFetched, claimedNftsId]);
 
     return (

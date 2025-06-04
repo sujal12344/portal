@@ -30,6 +30,7 @@ const AnimalHatchingCard = ({ path }: { path: string }): JSX.Element | null => {
         <>
             {breedingData.length > 0 ? (
                 breedingData
+                    .sort((a, b) => a.finishHeight - b.finishHeight)
                     .slice(0, 3)
                     .map((params) => (
                         <HatchingBreedingAnimal
