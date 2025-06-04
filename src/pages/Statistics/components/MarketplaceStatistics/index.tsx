@@ -17,7 +17,7 @@ const Statistics: FC = () => {
     const { data: auctionsStatistics } = useMarketplaceStatistics();
     const { data: dailyAuctionsStatistics = [] } = useDailyMarketplaceStatistics();
     const title = timePeriodTitle(t);
-    const conversor = { ...ANIMAL_TYPE_BY_PREFIX, ARTEFACT: 'items', MANTLE: 'mantles' };
+    const conversor = { ...ANIMAL_TYPE_BY_PREFIX, ARTEFACT: 'items', MANTLE: 'mantles', PETE: 'petes' };
 
     if (!auctionsStatistics) return null;
 

@@ -84,7 +84,6 @@ const AdminHuntPlayerPage = lazy(async () => import('./pages/AdminHuntPlayerPage
 const Statistics = lazy(async () => import('./pages/Statistics'));
 const Calculator = lazy(async () => import('./pages/CalculatorPage/BreedingCalculator'));
 const ItemMergingPage = lazy(async () => import('./pages/ItemMergingPage'));
-const MarketplaceStatistics = lazy(async () => import('./pages/Statistics/components/MarketplaceStatistics'));
 const MutantPage = lazy(async () => import('./pages/MutantPage'));
 const LoginPage = lazy(async () => import('./pages/LoginPage/LoginPage'));
 const CodeRedeemPage = lazy(async () => import('./pages/QRHuntingLanding/CodeRedeemPage'));
@@ -382,7 +381,6 @@ const BrowserRoutes = () => {
                 />
                 <Route path={ROUTES.WARS_STATS_PLAYERS_DETAILS} element={<StatsPlayerDetails />} />
                 <Route path={ROUTES.BREEDING_CALCULATOR} element={<Calculator />} />
-                <Route path={ROUTES.MARKETPLACE_STATISTICS} element={<MarketplaceStatistics />} />
                 <Route
                     path={ROUTES.COLLECTIVE_FARMS}
                     element={

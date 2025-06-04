@@ -19,7 +19,11 @@ const StatisticsFilters = ({
 
     const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLSelectElement>, param: string) => {
         const newParams = new URLSearchParams(searchParams);
-        newParams.set(param, e.target.value);
+        if (e.target.value.trim() === '') {
+            newParams.delete(param);
+        } else {
+            newParams.set(param, e.target.value);
+        }
         setSearchParams(newParams);
     };
 
