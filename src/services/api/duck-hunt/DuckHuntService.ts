@@ -676,6 +676,13 @@ class FrontendDuckHuntService extends CommonThirdPartyService {
             },
         );
     };
+
+    fetchUserLastLocation = async (userAddress: string) => {
+        const { data: userLastLocation } = await helperService.http.get(
+            `${API_URL}/hunt/v1/address/${userAddress}/last-location`,
+        );
+        return userLastLocation;
+    };
 }
 
 export default FrontendDuckHuntService;

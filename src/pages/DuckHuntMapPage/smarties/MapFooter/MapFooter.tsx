@@ -1,9 +1,8 @@
-import useFeatureFlag from '$/hooks/features/useFeatureFlag';
 import useCurrentGeolocation from '$/hooks/useCurrentGeolocation';
 
 import BoosterButton from '../BoosterButton';
+import ConfigEggsAmountToShowButton from '../ConfigEggsAmountToShowButton';
 import LeaderboardButton from '../LeaderboardButton';
-import RechargeButton from '../RechargeButton';
 import ShowDucksButton from '../ShowDucksButton';
 import StartARButton from '../StartARButton';
 import SwitchOnGeolocationLink from '../SwitchOnGeolocationLink';
@@ -12,7 +11,6 @@ import classes from './MapFooter.module.css';
 
 const MapFooter = (): JSX.Element | null => {
     const { status } = useCurrentGeolocation();
-    const isBoostersEnabled = useFeatureFlag('BOOSTERS_ENABLED');
 
     if (status === 'disabled') {
         return <SwitchOnGeolocationLink />;
@@ -26,7 +24,8 @@ const MapFooter = (): JSX.Element | null => {
             </div>
             <div className={classes.mapFooter}>
                 <ShowDucksButton />
-                {isBoostersEnabled ? <BoosterButton /> : <RechargeButton />}
+                <ConfigEggsAmountToShowButton />
+                <BoosterButton />
                 <StartARButton />
                 <div className={classes.desktopOnly}>
                     <LeaderboardButton />

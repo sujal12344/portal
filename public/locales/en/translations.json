@@ -4469,6 +4469,14 @@
                 "easter_egg_catch_bonus": "Easter Egg Catch Bonus",
                 "no_bonus": "No Pet Bonuses"
             }
+        },
+        "footer": {
+            "visible_eggs": {
+                "button_text": "Visible Eggs",
+                "modal_title": "Amount of eggs rendered",
+                "golden_eggs_range": "Golden Eggs",
+                "purple_eggs_range": "Purple Eggs"
+            }
         }
     },
     "duck_hunt_landing": {

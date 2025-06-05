@@ -168,3 +168,20 @@ export interface ICheatAdmin {
     cheatIds: string[];
     submittedCheatsCount: number;
 }
+
+export type TUserLocationMeta = {
+    speed30m: number;
+};
+
+export type TUserLocation = {
+    _id?: string;
+    address: string;
+    signature: string;
+    location: TLocation;
+    deviceId: string;
+
+    meta?: TUserLocationMeta;
+    distanceFromLast: number;
+    speed: number;
+    createdAt: Date;
+};

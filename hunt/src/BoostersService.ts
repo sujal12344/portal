@@ -20,7 +20,6 @@ export class BoostersService {
     }
 
     async activateBooster({ userAddress, boosterId, boosterType }) {
-        console.log('activateBooster', { userAddress, boosterId, boosterType });
         const { location } = await userLocationsRepository.getUserLastLocation(userAddress);
 
         await boosterRepository.activateBooster({ boosterId, location });

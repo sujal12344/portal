@@ -37,6 +37,7 @@ import huntConfigsService from './services/hunt-configs';
 import marketplaceService from './services/marketplace';
 import ropeService from './services/rope';
 import { checkDBConnection, checkServiceHealth, isDevEnv, isStageEnv, log, parseIntParam } from './utils';
+import userLocationsRepository from './repository/user-locations';
 
 const server = createServer();
 
@@ -99,6 +100,20 @@ server.get('/api/v1/address/:address/stats', addressGuardMiddleware, async (cont
 
     try {
         const result = await statsEndpointServices.getStatsForAddress(address, deviceId);
+
+        resolve(jsonResponse('200 OK', result));
+    } catch (e) {
+        log('[ERROR][GET STATS]', address, e);
+        resolve(errorResponse(e));
+    }
+});
+
+server.get('/api/v1/address/:address/last-location', addressGuardMiddleware, async (context, res, resolve) => {
+    const { address } = context.params;
+    const deviceId = context.query.get('deviceId') ?? undefined;
+
+    try {
+        const result = await userLocationsRepository.getUserLastLocation(address, deviceId);
 
         resolve(jsonResponse('200 OK', result));
     } catch (e) {

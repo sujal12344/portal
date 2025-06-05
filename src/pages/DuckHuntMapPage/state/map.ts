@@ -41,3 +41,12 @@ export const isAccountBlockedAtom = atom<boolean | null>({
     key: 'duck-hunt.account.blocked',
     default: false,
 });
+
+export const goldenEggsToShownAtom = atom<number>({
+    key: 'duck-hunt-golden-eggs-to-shown',
+    default: 10,
+});
+export const purpleEggsToShownAtom = atom<number>({
+    key: 'duck-hunt-purple-eggs-to-shown',
+    default: 10,
+});

@@ -1,0 +1,33 @@
+@import '/src/styles/mixins.sass';
+
+.mainContainer {
+    position: relative;
+}
+
+.modal {
+    background: $color-yellow;
+    position: absolute;
+    bottom: 80px;
+    left: 50%;
+    translate: -50%;
+    min-width: 200px;
+    padding: 8px;
+    border-radius: 20px;
+
+    &::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 0;
+        border-left: 12px solid transparent;
+        border-right: 12px solid transparent;
+        border-top: 24px solid $color-yellow;
+        left: 50%;
+        translate: -50%;
+    }
+
+    p,
+    span {
+        font-size: 14px;
+    }
+}

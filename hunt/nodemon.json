@@ -1,10 +1,17 @@
 {
     "restartable": "rs",
-    "ignore": [".git", "node_modules/", "dist/", "coverage/"],
-    "watch": ["*.ts"],
+    "ignore": [
+        ".git",
+        "node_modules/",
+        "dist/",
+        "coverage/"
+    ],
+    "watch": [
+        "*.ts"
+    ],
     "execMap": {
         "#ts": "TS_NODE_FILES=true node --trace-deprecation --abort-on-uncaught-exception -r ts-node/register",
-        "ts": "node -r ts-node/register"
+        "ts": "node -r ts-node/register -r dotenv-flow/config"
     },
     "ext": "js,json,ts"
 }

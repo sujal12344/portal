@@ -4056,79 +4056,99 @@
         "skills": {
             "magnetism": {
                 "title": "Magnetismo",
-                "tooltip": "El magnetismo es un efecto adicional que acercará tus Golden EGGs hacia ti.",
+                "tooltip": "El magnetismo es un efecto adicional que hará que tus Golden Eggs aparezcan más cerca de ti",
                 "bonus": "{{value}}m más cerca"
             },
             "hatching": {
                 "title": "Incubación adicional",
-                "tooltip": "La incubación aumenta el número de EGGs que puedes incubar sin añadir nuevos patos al juego",
-                "bonus": "{{value}} eggs"
+                "tooltip": "La incubación aumenta el número de huevos que puedes incubar sin añadir nuevos patos al juego",
+                "bonus": "{{value}} huevos"
             },
             "stealing": {
                 "title": "Robo",
-                "tooltip": "Robar aumenta tu probabilidad de robar una recompensa del EGG de otra persona",
-                "bonus": "{{value}}% oportunidad"
+                "tooltip": "El robo aumenta tu probabilidad de robar una recompensa del huevo de otra persona",
+                "bonus": "{{value}}% de probabilidad"
             }
         },
         "boosters": {
             "ART-SNOWBALL": {
                 "title": "Bola de nieve",
-                "tooltip": "Las Bolas de nieve, congelan todos los EGGs en un radio de 5 km a la redonda.",
-                "bonus": "Congela todos los EGGs en un radio de 5 km"
+                "tooltip": "Las bolas de nieve congelan todos los huevos en un radio de 5 km a la redonda.",
+                "bonus": "Congela todos los huevos en un radio de 5 km a la redonda"
             },
             "ART-GNGR_BREAD": {
-                "title": "Galletas de jengibre",
-                "tooltip": "Las Galletas de jengibre, hacen que todos tus patos vuelen en un radio de 1 km a tu alrededor",
+                "title": "Galleta de jengibre",
+                "tooltip": "Las galletas de jengibre hacen que todos tus patos vuelen en un radio de 1 km a tu alrededor",
                 "bonus": "Hace que todos tus patos vuelen en un radio de 1 km a tu alrededor"
             },
             "ART-TINSEL": {
                 "title": "Espumillón",
-                "tooltip": "Los espumillones, hace que todos tus patos pongan EGGs al instante.",
-                "bonus": "Hace que todos tus patos pongan EGGs al instante."
+                "tooltip": "El espumillón hace que todos tus patos pongan un huevo al instante.",
+                "bonus": "Hace que todos tus patos pongan un huevo al instante."
             },
             "ART-STINSEL": {
                 "title": "Super Espumillón",
-                "tooltip": "Los super espumillones, hace que todos tus patos pongan múltiples EGGs al instante.",
-                "bonus": "Hace que todos tus patos pongan múltiples EGGs al instante."
+                "tooltip": "El super espumillón hace que todos tus patos pongan múltiples huevos al instante.",
+                "bonus": "Hace que todos tus patos pongan múltiples huevos al instante."
             },
             "ART-XTINSEL": {
-                "title": "Espumillón extremo",
-                "tooltip": "Los espumillones extremos, hace que todos tus patos pongan muchos EGGs al instante.",
-                "bonus": "Hace que todos tus patos pongan muchos EGGs al instante."
+                "title": "Espumillón Extremo",
+                "tooltip": "El espumillón extremo hace que todos tus patos pongan muchos huevos al instante.",
+                "bonus": "Hace que todos tus patos pongan muchos huevos al instante."
             }
         },
         "dialog": {
             "stealing": {
                 "title": "Robo",
-                "description": "Aumenta tu probabilidad de robar una recompensa del EGG de otra persona",
+                "description": "Aumenta tu probabilidad de robar una recompensa del huevo de otra persona",
                 "bonus": "+{{bonus}}%"
             },
             "magnetism": {
                 "title": "Magnetismo",
-                "description": "Efecto adicional que hará que tus Golden EGG aparezcan más cerca de ti",
-                "bonus": "+{{bonus}}m Cercano"
+                "description": "Efecto adicional que hará que tus Golden Eggs aparezcan más cerca de ti",
+                "bonus": "+{{bonus}}m más cerca"
             },
             "hatching": {
                 "title": "Incubación",
-                "description": "Aumenta el número de EGGs que puedes incubar sin patos",
-                "bonus": "+{{bonus}} eggs por día"
+                "description": "Aumenta el número de huevos que puedes incubar sin patos",
+                "bonus": "+{{bonus}} huevos por día"
             }
         },
         "map": {
             "notifications": {
-                "duck_shown": "¡Tus patos son ahora visibles para todos los demás jugadores!"
+                "duck_shown": "¡Tus patos ahora son visibles para todos los demás jugadores!"
             }
         },
         "skillTree": {
             "btn": "Árbol de habilidades",
-            "points": "({{count}} point)",
-            "points_plural": "({{count}} points)"
+            "points": "({{count}} punto)",
+            "points_plural": "({{count}} puntos)"
         },
         "notifications": {
-            "skills_reset_success": "Has adquirido una nueva habilidad",
-            "skills_reset_failure": "Algo ha ido mal. Póngase en contacto con el servicio de atención al cliente para obtener más información.",
-            "level_up_success": "Has comprado con éxito un nuevo nivel",
-            "level_up_failure": "Algo ha ido mal. Póngase en contacto con el servicio de atención al cliente para obtener más información."
+            "skills_reset_success": "Has adquirido una nueva habilidad con éxito",
+            "skills_reset_failure": "Algo salió mal. Por favor, contacta con el servicio de atención al cliente para más detalles.",
+            "level_up_success": "Has comprado un nuevo nivel con éxito",
+            "level_up_failure": "Algo salió mal. Por favor, contacta con el servicio de atención al cliente para más detalles."
+        },
+        "pets": {
+            "bonuses": {
+                "additional_limit": "Límite adicional",
+                "additional_capacity": "Capacidad adicional",
+                "additional_range_pinguin": "Rango adicional Pingüino",
+                "additional_range_sledge": "Rango adicional Trineo",
+                "additional_range_bunny": "Rango adicional Conejo",
+                "additional_steal": "Robo adicional",
+                "easter_egg_catch_bonus": "Bono de captura de huevo de Pascua",
+                "no_bonus": "Sin bonificaciones de mascotas"
+            }
+        },
+        "footer": {
+            "visible_eggs": {
+                "button_text": "Huevos visibles",
+                "modal_title": "Cantidad de huevos mostrados",
+                "golden_eggs_range": "Golden Eggs",
+                "purple_eggs_range": "Huevos Morados"
+            }
         }
     },
     "duck_hunt_landing": {

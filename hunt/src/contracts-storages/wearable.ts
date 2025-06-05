@@ -127,7 +127,6 @@ class WearableContractDataStorage {
         const duckConnections = await apiService.getDuckConnections(duckId);
 
         const fireItemsConnections = duckConnections?.filter((connection) => {
-            console.log(connection);
             return connection.item.name.startsWith('ART-FIRE_');
         });
 
