@@ -97,6 +97,7 @@ export const claimAllAnimals = async ({
                             assetId={d.assetId}
                             animalImg={img}
                             color={animalProps.colors}
+                            forBatch
                         />
                     );
                 })}

@@ -661,7 +661,7 @@
         "start_percentage_description": "The duckling's start percentage is the level it receives after hatching. Start percentages below 10 will be counted as 10"
     },
     "duck_incubator": {
-        "hatching":{
+        "hatching": {
             "success_message": "Hooray, you have claimed your Duck!"
         },
         "claim": {
@@ -2290,7 +2290,7 @@
             "tail": "Tail",
             "pet": "Pet",
             "consumable": "Consumable",
-            "mantle":"Mantle"
+            "mantle": "Mantle"
         },
         "cataloguePlacement": "Catalogue",
         "uniqueGenes": "Unique Genes"
@@ -2302,6 +2302,7 @@
         "btn": "Go to Waves Exchange"
     },
     "common": {
+        "and": "and",
         "previous": "Previous",
         "next": "Next",
         "breed_later": "Breed later",
@@ -4453,9 +4454,9 @@
             "points_plural": "({{count}} points)"
         },
         "notifications": {
-            "skills_reset_success": "You have suceesfully bought a new skill",
+            "skills_reset_success": "You have succesfully reset your skills",
             "skills_reset_failure": "Something went wrong. Please contact customer support for details",
-            "level_up_success": "You have suceesfully bought a new level",
+            "level_up_success": "You have succesfully bought a new level",
             "level_up_failure": "Something went wrong. Please contact customer support for details"
         },
         "pets": {

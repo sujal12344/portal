@@ -17,14 +17,15 @@ interface Props {
     color: AnimalColors;
     description?: string;
     diedParents?: (NftName | null)[];
+    forBatch?: boolean;
 }
 
-const AnimalPreview: FC<Props> = ({ name, assetId, animalImg, color, description, diedParents = [] }) => {
+const AnimalPreview: FC<Props> = ({ name, assetId, animalImg, color, description, diedParents = [], forBatch }) => {
     const bgColor = `#${color[name[name.length - 1]]}`;
     const isMutant = name.startsWith('MTNT');
 
     return (
-        <div className={st.imageContainer}>
+        <div className={forBatch ? st.imageContainerBatch : st.imageContainer}>
             <img
                 className={st.animalImage}
                 src={animalImg ?? Tooltip}

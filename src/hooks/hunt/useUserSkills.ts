@@ -1,6 +1,5 @@
 import { useQuery, UseQueryResult } from 'react-query';
 
-import useFeatureFlag from '$/hooks/features/useFeatureFlag';
 import useAuth from '$/hooks/useAuth';
 import userService from '$/services/api/user';
 import type { ActivatedSkills } from '$/types/hunt';
@@ -21,10 +20,9 @@ export const activatedSkillsQueryKey = (address: string): string[] => ['activate
 
 export default function useUserSkills(): UseQueryResult<ActivatedSkills> {
     const { isAuth, userAddress } = useAuth();
-    const isSkillTreeEnabled = useFeatureFlag('SKILL_TREE_ENABLED');
 
     return useQuery(activatedSkillsQueryKey(userAddress), async () => userService.getActivatedSkills(userAddress), {
-        enabled: isAuth && isSkillTreeEnabled,
+        enabled: isAuth,
         refetchOnMount: false,
         placeholderData: initialData,
         staleTime: Infinity,

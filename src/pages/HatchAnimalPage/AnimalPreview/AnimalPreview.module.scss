@@ -1,5 +1,6 @@
 @import 'src/styles/mixins';
-.imageContainer {
+
+.imageContainerBatch {
     @include f-center();
     flex-direction: column;
     flex: 1;
@@ -12,25 +13,64 @@
         position: relative;
         height: auto;
     }
+
+    .animalImage {
+        @include radius();
+        background: no-repeat 50% / cover;
+        position: relative;
+        max-width: 268px;
+        object-fit: cover;
+
+        @include media_1024() {
+            max-width: 268px;
+            max-height: 268px;
+            margin-bottom: 0;
+        }
+
+        @include media_768() {
+            object-fit: contain;
+            position: static;
+            height: 260px;
+        }
+    }
 }
 
-.animalImage {
-    @include radius();
-    background: no-repeat 50% / cover;
-    position: relative;
-    max-width: 268px;
-    object-fit: cover;
-
-    @include media_1024() {
-        max-width: 268px;
-        max-height: 268px;
-        margin-bottom: 0;
-    }
+.imageContainer {
+    @include f-center();
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    position: sticky;
+    top: 0;
+    height: 100%;
 
     @include media_768() {
-        object-fit: contain;
-        position: static;
-        height: 260px;
+        position: relative;
+        height: auto;
+        margin-bottom: 20px;
+    }
+
+    .animalImage {
+        @include radius();
+        background: no-repeat 50% / cover;
+        position: relative;
+        height: 100%;
+        max-width: 468px;
+        max-height: 468px;
+        object-fit: cover;
+        margin-bottom: 10px;
+
+        @include media_1024() {
+            max-width: 368px;
+            max-height: 368px;
+            margin-bottom: 0;
+        }
+
+        @include media_768() {
+            object-fit: contain;
+            position: static;
+            height: 260px;
+        }
     }
 }
 

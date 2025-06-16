@@ -22,7 +22,7 @@ const selectButtonText = (
                 (typeof spentCoupons !== 'undefined' && spentCoupons === originalPrice))
         ) {
             buttonText = t('breeding.breed_button.two_payments', {
-                firstPayment: fixFloatRoundUp(discountedPrice as integer, { maxDecimals: 4 }),
+                firstPayment: fixFloatRoundUp(Math.max(discountedPrice, spentCoupons) as integer, { maxDecimals: 4 }),
                 secondPayment: fixFloatRoundUp(secondPayment as integer, { maxDecimals: 4 }),
                 assetType,
                 secondAssetType: 'SPICE',

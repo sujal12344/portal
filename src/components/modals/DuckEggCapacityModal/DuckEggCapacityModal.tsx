@@ -1,6 +1,6 @@
 import { Trans, useTranslation } from 'react-i18next';
 
-import { DUCK_INCREASE_CAPACITY_LIMIT, EGG_DECIMALS } from '$shared/constants';
+import { DUCK_INCREASE_CAPACITY_LIMIT } from '$shared/constants';
 import { noop, stringifyFloat } from '$shared/utils';
 
 import Button from '$/components/common/Button';
@@ -15,6 +15,8 @@ import { useOnEscapePress } from '$/hooks/useToggleOpen';
 import useDuckIncreaseCapacity from '$/pages/DuckPage/smarties/InDuckHunt/hooks/useDuckIncreaseCapacity';
 
 import classes from './DuckEggCapacityModal.module.css';
+import { fixFloat } from '$/utils/formatNumber';
+import { toEggs } from '$shared/domain/amounts';
 
 interface DuckEggCapacityModalProps {
     children: JSX.Element;
@@ -50,9 +52,8 @@ const DuckEggCapacityModal = ({
     const min = currentCapacity + 1;
     const max = currentCapacity + DUCK_INCREASE_CAPACITY_LIMIT;
     const disabled = loading;
-    const formatValue = (value: number) => (value / EGG_DECIMALS).toFixed(4);
-    const formattedAmount = formatValue(paymentAmount);
-    const formattedEggsSaved = formatValue(eggsSaved);
+    const formattedAmount = fixFloat(toEggs(paymentAmount), { maxDecimals: 4 });
+    const formattedEggsSaved = fixFloat(toEggs(eggsSaved), { maxDecimals: 4 });
 
     return (
         <Modal isShown={isOpen} onClose={closeModal} className={classes.content} overlayClassName={classes.overlay}>
@@ -89,8 +90,14 @@ const DuckEggCapacityModal = ({
                     <Trans i18nKey="duckpage.main_tab.in_duck_hunt.modal.close" />
                 </Button>
                 <Button color="default" onClick={submit} disabled={disabled}>
-                    {formattedAmount} EGG <br />
-                    {formattedEggsSaved} SAVED
+                    {Number(formattedAmount) > 0 && `${formattedAmount} EGG `}
+                    {Number(formattedAmount) > 0 && Number(formattedEggsSaved) > 0 && (
+                        <>
+                            {t('common.and')}
+                            <br />
+                        </>
+                    )}
+                    {Number(formattedEggsSaved) && `${formattedEggsSaved} vEGG`}
                 </Button>
             </div>
         </Modal>

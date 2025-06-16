@@ -78,8 +78,6 @@ const getRopeOptions = async (options: {
     const discount = await huntDiscountsRepository.getRopeDiscount(options.userAddress);
     ropeMaxDistance += await increaseRopeSize(options.userAddress);
 
-    console.log('ropeMaxDistance', { ropeMaxDistance });
-
     return {
         ownerLastLocation: options.ownerLastLocation,
         isRopeEnabledForUser: options.isRopeEnabledForUser,

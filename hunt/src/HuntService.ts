@@ -291,8 +291,9 @@ export class HuntService {
 
             const ducks = await ducksStorage.getOwnedByUser(userAddress);
 
-            for (const duck of ducks) {
-                console.log('lay egg for duck', duck);
+            for (let i = 0; i < ducks.length; i++) {
+                const duck = ducks[i];
+                console.log(`lay egg for duck: ${i + 1} / ${ducks.length}`);
                 await this.generateEggsForDuckWithoutChecks(duck, blockchainEntropyHeader).catch((e) =>
                     console.log('error laying egg', e),
                 );

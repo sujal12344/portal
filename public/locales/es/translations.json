@@ -624,7 +624,7 @@
         "start_percentage_description": "El porcentaje inicial del patito es el nivel que recibe al nacer. Los porcentajes iniciales por debajo de 10 se considerarán como 10."
     },
     "duck_incubator": {
-        "hatching":{
+        "hatching": {
             "success_message": "¡Hurra! ¡Has reclamado tu pato!"
         },
         "claim": {
@@ -1140,7 +1140,6 @@
             "button_text_full_price": "Enviar para farming por {{eggValue}} EGG",
             "button_text": "Enviar para farming por {{value}} EGG, {{spentValue}} vEGG",
             "button_text_no_saved": "Enviar para farming por {{value}} EGG",
-
             "insufficient_funds_text": "Necesitas {{value}} EGG.",
             "rules": {
                 "title": "Reglas",
@@ -1395,7 +1394,6 @@
             "button_text": "Enviar a la granja por {{value}} EGG, {{spentValue}} vEGG",
             "button_text_no_saved": "Enviar a la granja por {{value}} EGG",
             "button_text_only_vegg": "Enviar a la agricultura por {{value}} vEGG",
-
             "insufficient_funds_text": "Necesitas {{value}} EGG.",
             "rules": {
                 "title": "Reglas",
@@ -2149,6 +2147,7 @@
         "btn": "Ir a Waves Exchange"
     },
     "common": {
+        "and": "y",
         "previous": "Anterior",
         "next": "Siguiente",
         "breed_later": "Reproducir más tarde",
@@ -4125,7 +4124,7 @@
             "points_plural": "({{count}} puntos)"
         },
         "notifications": {
-            "skills_reset_success": "Has adquirido una nueva habilidad con éxito",
+            "skills_reset_success": "Has restablecido tus habilidades con éxito",
             "skills_reset_failure": "Algo salió mal. Por favor, contacta con el servicio de atención al cliente para más detalles.",
             "level_up_success": "Has comprado un nuevo nivel con éxito",
             "level_up_failure": "Algo salió mal. Por favor, contacta con el servicio de atención al cliente para más detalles."

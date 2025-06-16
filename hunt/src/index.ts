@@ -10,13 +10,13 @@ import huntStorage from './contracts-storages/hunt';
 import multipliersContractDataStorage from './contracts-storages/multipliers';
 import ropeStorage from './contracts-storages/rope';
 import { mongoService } from './database';
-import userSkillsStorage from './local-storages/user-skills';
 import startServer from './server';
 import blockchainService from './services/blockchain';
 import ducksInGameService from './services/ducks-in-game';
 import detectionService from './services/gesture-detection';
 import QueuedAccountsApi from './structures/QueuedAccountsApi';
 import { isReadonly, log } from './utils';
+import userSkillsStorage from './local-storages/user-skills';
 
 process.on('unhandledRejection', (reason) => {
     // @ts-expect-error auto-switched from ts-ignore

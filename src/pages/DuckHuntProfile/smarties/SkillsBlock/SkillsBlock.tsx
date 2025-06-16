@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 import Button from '$/components/common/Button';
 import HuntText from '$/components/duck-hunt/HuntText';
 import { ROUTES } from '$/constants';
-import useFeatureFlag from '$/hooks/features/useFeatureFlag';
 import useLevelInfo from '$/hooks/hunt/useLevelInfo';
 import useHuntTheme from '$/hooks/themes/useHuntTheme';
 import { SkillType } from '$/pages/DuckHuntProfile/types';
@@ -23,7 +22,6 @@ const SkillsBlock = (): JSX.Element => {
     const levelInfo = useLevelInfo();
     const lvl = levelInfo?.currentLevel != null ? levelInfo.currentLevel + 1 : NO_VALUE;
     const { value: theme } = useHuntTheme();
-    const isSkillTreeEnabled = useFeatureFlag('SKILL_TREE_ENABLED');
 
     const filledExperience = levelInfo.levelExp ?? 0;
     const totalExperience = levelInfo.totalLevelExp ?? 0;
@@ -70,13 +68,7 @@ const SkillsBlock = (): JSX.Element => {
                 />
             </div>
             <div>
-                <Button
-                    color="yellow"
-                    href={ROUTES.HUNT_PROFILE_SKILL_TREE}
-                    fluid
-                    shape="rounded"
-                    disabled={!isSkillTreeEnabled}
-                >
+                <Button color="yellow" href={ROUTES.HUNT_PROFILE_SKILL_TREE} fluid shape="rounded">
                     {t('duck_hunt.skillTree.btn')}{' '}
                     {levelInfo?.upgradePoints
                         ? t('duck_hunt.skillTree.points', { count: levelInfo.upgradePoints })

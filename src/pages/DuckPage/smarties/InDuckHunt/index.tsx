@@ -2,8 +2,6 @@ import { FC, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
 
-import { isDevEnv } from '$shared/utils';
-
 import Button from '$/components/common/Button';
 import Text from '$/components/common/Text';
 import Title from '$/components/common/Title';
@@ -88,8 +86,7 @@ const InDuckHunt: FC<IProps> = ({ onlyInHunt }) => {
                     title="duckpage.main_tab.in_duck_hunt.statistics.radius"
                     value={t('duckpage.main_tab.in_duck_hunt.statistics.km', { value: (maxRadius / 1000).toFixed(2) })}
                 />
-                {/* <StatisticItem title="duckpage.main_tab.in_duck_hunt.statistics.recharge_daily_limits" value={10} /> */}
-                {/* <StatisticItem title="duckpage.main_tab.in_duck_hunt.statistics.recharge_capacity_limit" value={5} /> */}
+
                 {showUnstakeButton ? (
                     <StatisticItem
                         title="duckpage.main_tab.in_duck_hunt.statistics.can_be_unlocked"
@@ -109,25 +106,11 @@ const InDuckHunt: FC<IProps> = ({ onlyInHunt }) => {
                         }
                     />
                 )}
-                {/* <StatisticItem title="duckpage.main_tab.in_duck_hunt.statistics.earned" value={0.00123456} /> */}
             </ContentBlock>
 
-            {isDevEnv() ? (
-                <>
-                    <Button fluid size="big" className={st.btn} color="darkGray" onClick={() => null}>
-                        {t('duckpage.main_tab.in_duck_hunt.daily_limit_btn')}
-                    </Button>
-                    {onlyInHunt && (
-                        <Button fluid size="big" className={st.btn} color="darkGray" onClick={openModal}>
-                            {t('duckpage.main_tab.in_duck_hunt.total_capacity_btn')}
-                        </Button>
-                    )}
-                </>
-            ) : (
-                <Button fluid size="big" className={st.btn} color="darkGray" onClick={openModal}>
-                    {t('duckpage.main_tab.in_duck_hunt.total_capacity_btn')}
-                </Button>
-            )}
+            <Button fluid size="big" className={st.btn} color="darkGray" onClick={openModal}>
+                {t('duckpage.main_tab.in_duck_hunt.total_capacity_btn')}
+            </Button>
 
             {showUnstakeButton && (
                 <Button

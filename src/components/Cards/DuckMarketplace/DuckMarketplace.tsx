@@ -6,9 +6,6 @@ import { isBirthdayEvent } from '$shared/domain/events';
 import { IDuckMarketplaceDetails } from '$shared/types/ducks';
 import { AnimalType } from '$shared/types/animals';
 
-import useDuckDetailsWithoutExtraV2 from '$/hooks/duck/useDuckDetailsWithoutExtraV2';
-import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
-import { useDuckParams } from '$/hooks/duck';
 import getUrl from '$/utils/getUrl';
 import ROUTES from '$/constants/routes';
 import { getRarityColor } from '$/components/old-pages/Portfolio/misc';
@@ -24,6 +21,7 @@ import { Card, CardTemplate } from '../Card';
 import { getButtonDisabled } from '../DuckV2/config';
 import st from '../DuckV2/Duck.module.scss';
 import DuckCoverContent from '../DuckV2/DuckCoverContent';
+import useAnimalParamsV2 from '$/hooks/animals/useAnimalParamsV2';
 
 export interface IProps {
     isAuth?: boolean;
@@ -62,7 +60,7 @@ const MarketplaceDuck: FC<IProps> = (props) => {
         imageClassName,
         overlay,
         params,
-        params: { assetId, canBreed, name, rarity, farmingParams, farmingPower, achievements, basePower },
+        params: { assetId, canBreed, name, rarity, farmingParams, farmingPower, achievements, basePower, connections },
         secondSection,
         secondSectionClassName,
         to,
@@ -71,55 +69,46 @@ const MarketplaceDuck: FC<IProps> = (props) => {
 
     const [cacheTs] = useState(0);
 
-    const {
-        bgColor,
-        color = '',
-        duckDetails,
-        generationName,
-        generationNumber,
-        genoType,
-    } = useDuckParams(params, { cacheTs }) || {};
+    const { data } = useAnimalParamsV2({ assetId, connections, locks: [], name }, AnimalType.DUCKS, { cacheTs }) || {};
 
     const href = to || getUrl(ROUTES.DUCK, { nftId: assetId, tab: EDuckTabs.MAIN });
-    const { name: title, image } = duckDetails || {};
-    let achievementsData = achievements;
+    const { animalDetails, genoType } = data || {};
+    const achievementsData = achievements;
     let huntData;
-    let fp = farmingPower || farmingParams?.estimatedFarmingPower;
-    if (withoutExtra && (!achievements || !fp)) {
-        const { data: duckDetailsData } = useDuckDetailsWithoutExtraV2(assetId);
-        achievementsData = duckDetailsData?.achievements || [];
-        fp = farmingPower || duckDetailsData?.farmingParams?.estimatedFarmingPower;
-    } else if (!achievements || !fp) {
-        const { data: duckDetailsData } = useDuckDetailsV2(assetId);
-        achievementsData = duckDetailsData?.achievements || [];
-        huntData = duckDetailsData?.hunt;
-        fp = farmingPower || duckDetailsData?.farmingParams?.estimatedFarmingPower;
-    } else if (!withoutExtra) {
+    const fp = farmingPower || farmingParams?.estimatedFarmingPower;
+
+    if (!withoutExtra) {
         const { data } = useDuckHuntDetailsV2(assetId);
         huntData = data?.hunt;
     }
 
     const tagsParams = {
         assetId,
-        bgColor,
+        bgColor: data?.bgColor,
         canBreed,
         duckNumber: params.issueNumber,
-        generationName,
-        generationNumber,
+        generationName: data?.generationName,
+        generationNumber: data?.generationNumber,
         name,
         rarity,
         rarityColor: getRarityColor(rarity),
         withoutGeneration,
         huntCapacityTotal: huntData ? huntData.totalCapacity : -1,
         huntCapacityLeft: huntData ? huntData.totalCapacity - huntData.laidEggs : -1,
-        huntPower: rarity || -1234,
+        huntPower: Math.round(rarity) || -1234,
         farmingPower: fp || 0,
         stakedBefore: Boolean(basePower),
     };
 
     const Component = withoutAuth ? CardTemplate : Card;
-    const bg = isBirthdayEvent() ? `center / cover url("/ducks/birthday-bg/${color}.svg")` : `#${DUCK_COLORS[color]}`;
-
+    let bg = '';
+    if (data) {
+        if (isBirthdayEvent()) {
+            bg = `center / cover url("/ducks/birthday-bg/${data.color}.svg")`;
+        } else {
+            bg = `#${DUCK_COLORS[data.color]}`;
+        }
+    }
     const defaultFooter = {
         buttonSize,
         disabled: getButtonDisabled({
@@ -139,7 +128,7 @@ const MarketplaceDuck: FC<IProps> = (props) => {
             coverClassName={cn({ [st.video]: genoType === 'WWWWWZOE' }, imageClassName)}
             cover={
                 <>
-                    <DuckCoverContent genoType={genoType} image={image} title={title} />
+                    <DuckCoverContent genoType={genoType} image={animalDetails?.image} title={animalDetails?.name} />
                     {overlay}
                 </>
             }
@@ -156,7 +145,7 @@ const MarketplaceDuck: FC<IProps> = (props) => {
             {...(!withoutLink && { to: href })}
         >
             <Title as="h3" size="h2" className={st.title}>
-                {title}
+                {animalDetails?.name}
             </Title>
 
             <DuckTags data={tagsParams} className={st.tags} />
