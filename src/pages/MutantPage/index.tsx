@@ -1,5 +1,5 @@
 import cn from 'classnames';
-import { FC, useMemo, useState } from 'react';
+import { FC, useMemo } from 'react';
 import { Navigate, generatePath, useMatch } from 'react-router-dom';
 
 import { MUTANT_COLORS } from '$shared/constants/mutants';
@@ -25,13 +25,15 @@ import TabSend from './smarties/TabSend';
 import TabTrade from './smarties/TabTrade';
 import CosmeticItems from '../AnimalPage/smarties/CosmeticItems';
 import Achievements from '$/components/duck/Achievements';
+import { useRecoilState } from 'recoil';
+import { animalPageRefetchAtom } from '../AnimalPage/config';
 
 interface Props {
     withoutHeader: boolean;
 }
 
 const MutantPage: FC<Props> = ({ withoutHeader }) => {
-    const [cacheTs, setCacheTs] = useState(0);
+    const [cacheTs, setCacheTs] = useRecoilState(animalPageRefetchAtom);
     const { nftId } = useRouteParams();
     const { isLoading, data } = useMutantDetailsV2(nftId);
     const mutantData = useMutantParams(data, { cacheTs });

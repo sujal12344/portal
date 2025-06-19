@@ -13,6 +13,8 @@ import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import st from './CosmeticItems.module.scss';
 import { useSetRecoilState } from 'recoil';
 import { animalPageRefetchAtom } from '../../config';
+import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
+import useCosmeticItemsByGroup from '$/hooks/items/useCosmeticItemsByGroup';
 
 interface Props {
     assetId: assetId;
@@ -20,7 +22,8 @@ interface Props {
 }
 
 const AvailableItem = ({ name, assetId }: Props): JSX.Element => {
-    const { authType } = useAuth();
+    const { authType, userAddress } = useAuth();
+    const invalidateQueryCache = useInvalidateQueryCache(useCosmeticItemsByGroup(userAddress));
     const { nftId: animalId } = useRouteParams();
     const { t } = useTranslation();
     const { data: extraFee } = useOracleStaticValue('extraFee');
@@ -36,6 +39,7 @@ const AvailableItem = ({ name, assetId }: Props): JSX.Element => {
                 extraFee,
             );
             await waitForTransaction();
+            await invalidateQueryCache();
             showSuccessMessage(t, 'Worn successfully!');
             setTs(new Date().getTime());
         } catch (e) {

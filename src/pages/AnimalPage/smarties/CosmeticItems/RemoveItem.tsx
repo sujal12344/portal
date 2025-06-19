@@ -12,6 +12,8 @@ import Button from '$/components/common/Button';
 import st from './CosmeticItems.module.scss';
 import { animalPageRefetchAtom } from '../../config';
 import { useRecoilState } from 'recoil';
+import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
+import useCosmeticItemsByGroup from '$/hooks/items/useCosmeticItemsByGroup';
 
 interface Props {
     roboDuckId: assetId;
@@ -20,7 +22,8 @@ interface Props {
     closeButton: boolean;
 }
 const RemoveItem = ({ roboDuckId, nameItem, userChoice, closeButton }: Props): JSX.Element => {
-    const { authType } = useAuth();
+    const { authType, userAddress } = useAuth();
+    const invalidateQueryCache = useInvalidateQueryCache(useCosmeticItemsByGroup(userAddress));
     const { nftId: animalId } = useRouteParams();
     const { t } = useTranslation();
     const { data: extraFee } = useOracleStaticValue('extraFee');
@@ -42,6 +45,7 @@ const RemoveItem = ({ roboDuckId, nameItem, userChoice, closeButton }: Props): J
                     nameItem,
                 );
                 await waitForTransaction();
+                await invalidateQueryCache();
                 showSuccessMessage(t, 'Removed successfully!');
                 setTs(new Date().getTime());
             } catch (e) {
