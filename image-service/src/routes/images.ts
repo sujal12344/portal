@@ -23,7 +23,7 @@ import { parseBoolean, parseString } from '../utils/parsers';
 
 const WORLD = {
     [getAddress('HUNT_DAPP')]: Worlds.Hunt,
-    [getAddress('GAME_DAPP')]: Worlds.Wars,
+    [getAddress('MANTLE_DAPP')]: Worlds.Wars,
 };
 
 const imageRoutes = express.Router();

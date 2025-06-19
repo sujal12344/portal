@@ -57,7 +57,7 @@ const TURTLES_FARMING_DAPP_ADDRESS = getAddress('TURTLES_FARMING_DAPP');
 const CANINES_FARMING_DAPP_ADDRESS = getAddress('CANINES_FARMING_DAPP');
 const FELINES_FARMING_DAPP_ADDRESS = getAddress('FELINES_FARMING_DAPP');
 const EAGLES_FARMING_DAPP_ADDRESS = getAddress('EAGLES_FARMING_DAPP');
-const GAME_DAPP_ADDRESS = getAddress('GAME_DAPP');
+const MANTLE_DAPP_ADDRESS = getAddress('MANTLE_DAPP');
 const HUNT_ADDRESS = getAddress('HUNT_DAPP');
 const DUCK_INCUBATOR_DAPP_ADDRESS = getAddress('DUCK_INCUBATOR_DAPP');
 const LOOT_BOXES_DAPP_ADDRESS = getAddress('LOOT_BOXES_DAPP');
@@ -2362,7 +2362,7 @@ class AuthenticationService {
 
     takeOffArtefact = async (authType, duckId, extraFee, artefactType = 'mantle') => {
         const txOptions = {
-            dApp: GAME_DAPP_ADDRESS,
+            dApp: MANTLE_DAPP_ADDRESS,
             call: {
                 function: 'takeOffArtefact',
                 args: [
@@ -2448,7 +2448,7 @@ class AuthenticationService {
 
     upgradeArtefact = async (authType, artefactId, paymentSize, couponsAmount) => {
         const txOptions = {
-            dApp: GAME_DAPP_ADDRESS,
+            dApp: MANTLE_DAPP_ADDRESS,
             call: {
                 function: 'upgradeMantleByCoupons',
                 args: [
@@ -2475,7 +2475,7 @@ class AuthenticationService {
 
     importMantle = async (authType, mantleId, nftMantleId, extraFee) => {
         const txOptions = {
-            dApp: GAME_DAPP_ADDRESS,
+            dApp: MANTLE_DAPP_ADDRESS,
             call: {
                 function: 'importMantle',
                 args: [
@@ -2502,7 +2502,7 @@ class AuthenticationService {
 
     exportMantle = async (authType, artefactId: string, exportFee: number) => {
         const txOptions = {
-            dApp: GAME_DAPP_ADDRESS,
+            dApp: MANTLE_DAPP_ADDRESS,
             call: {
                 function: 'exportMantle',
                 args: [
@@ -2592,7 +2592,7 @@ class AuthenticationService {
 
     buyMantle = async (authType, price) => {
         const txOptions = {
-            dApp: GAME_DAPP_ADDRESS,
+            dApp: MANTLE_DAPP_ADDRESS,
             call: {
                 function: 'buyArtefact',
                 args: [
@@ -2903,7 +2903,7 @@ class AuthenticationService {
 
     putOnArtefact = async (authType, duckId, artefactId, extraFee) => {
         const txOptions = {
-            dApp: GAME_DAPP_ADDRESS,
+            dApp: MANTLE_DAPP_ADDRESS,
             call: {
                 function: 'putOnArtefact',
                 args: [

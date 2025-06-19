@@ -30,7 +30,6 @@ import TabRebirth from './smarties/TabRebirth';
 import TabSend from './smarties/TabSend';
 import TabTrade from './smarties/TabTrade';
 import TabVeggFarming from './smarties/TabVeggFarming';
-import TabWars from './smarties/TabWars';
 import { useRecoilState } from 'recoil';
 import useAnimalParamsV2, { IUseAnimalParams } from '$/hooks/animals/useAnimalParamsV2';
 
@@ -48,7 +47,6 @@ const DuckPage: FC<Props> = ({ withoutHeader }) => {
     const { color = '', animalDetails, animalDetails: { name: title = '' } = {}, genoType } = parameters || {};
     const isMainTab = useMatch(ROUTES.DUCK_MAIN_TAB);
     const isHuntTab = useMatch(ROUTES.DUCK_HUNT_TAB);
-    const isWarsTab = useMatch(ROUTES.DUCK_WARS_TAB);
     const isSendTab = useMatch(ROUTES.DUCK_SEND_TAB);
     const isFarmingTab = useMatch(ROUTES.DUCK_FARMING_TAB);
     const isVeggFarmingTab = useMatch(ROUTES.DUCK_VEGG_FARMING_TAB);
@@ -128,7 +126,6 @@ const DuckPage: FC<Props> = ({ withoutHeader }) => {
                     <div className={st.content}>
                         {isMainTab && <TabMain data={data} />}
                         {isHuntTab && <TabHunt data={data} />}
-                        {isWarsTab && <TabWars data={data} />}
                         {isSendTab && <TabSend data={data} />}
                         {isFarmingTab && <TabFarming data={data} />}
                         {!!availableVeggFarming && isVeggFarmingTab && <TabVeggFarming data={data} />}
@@ -138,7 +135,6 @@ const DuckPage: FC<Props> = ({ withoutHeader }) => {
                         {isRentTab && <TabDuckRent owner={data.owner} />}
                         {!isMainTab &&
                             !isHuntTab &&
-                            !isWarsTab &&
                             !isSendTab &&
                             !isFarmingTab &&
                             !isVeggFarmingTab &&

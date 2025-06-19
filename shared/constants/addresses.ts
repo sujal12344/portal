@@ -22,7 +22,7 @@ export type Addresses = {
     EAGLE_REBIRTH_DAPP: string;
     BABY_DUCKS_DAPP: string;
     BREEDING_BABY_DUCKS_DAPP: string;
-    GAME_DAPP: string;
+    MANTLE_DAPP: string;
     HUNT_DAPP: string;
     LOOT_BOXES_DAPP: string;
     ACCOUNT_BOOSTER_DAPP: string;
@@ -87,7 +87,7 @@ const ADDRESS: RecordByEnv<Addresses> = {
         AUCTION_DAPP: '3N3Ctnjg7Fd3TXkwJFNg8eCbWZn9E1avQwS',
         COUPONS_DAPP: '3MwFCBSWkWf9JMqmRyN5WEdoF2MCEPUB1Jx',
         REFERRAL_DAPP: '3MtCto83UgaYLqkeqUVj3apiBt6YzTHgTsf',
-        GAME_DAPP: '3N3ow28aEESPBAtyxhjWAyRhpMaXSTLcy33',
+        MANTLE_DAPP: '3N3ow28aEESPBAtyxhjWAyRhpMaXSTLcy33',
         HUNT_DAPP: '3MzYJ5tJs1rdz6Pzr7zvyfezTLPuVxFSRvT',
         HUNT_TRANSFER_ADDRESS: '',
         PUZZLE_POOLS: ['3MwFjFBcnarwx5dRetVMDb9UYwqGcpNE9Qm', '3N4XqrBrauR8vxrs7o6vmHW3z4X16V5FEG6'],
@@ -142,7 +142,7 @@ const ADDRESS: RecordByEnv<Addresses> = {
         AUCTION_DAPP: '3PEBtiSVLrqyYxGd76vXKu8FFWWsD1c5uYG',
         COUPONS_DAPP: '3P5W1D4UuSZrNfeZFJZcD5wT2avfbHbzTvS',
         BREEDING_BABY_DUCKS_DAPP: '3PKdgEHMR7HzTQdXkHqTPRUWtBXhYF1NihS',
-        GAME_DAPP: '3PR87TwfWio6HVUScSaHGMnFYkGyaVdFeqT',
+        MANTLE_DAPP: '3PR87TwfWio6HVUScSaHGMnFYkGyaVdFeqT',
         HUNT_DAPP: '3P3Gtbq2raMqBkks8tr6sTZH9uHCoVTBfQ8',
         LOOT_BOXES_DAPP: '3P5E9xamcWoymiqLx8ZdmR7o4fJSRMGp1WR',
         WEARABLES_DAPP: '3PCxXZk5r9nL8ppcqRjDAqeYWzRQSDapxWw',
@@ -197,7 +197,7 @@ const ADDRESS: RecordByEnv<Addresses> = {
         AUCTION_DAPP: '3N3Ctnjg7Fd3TXkwJFNg8eCbWZn9E1avQwS',
         COUPONS_DAPP: '3MwFCBSWkWf9JMqmRyN5WEdoF2MCEPUB1Jx',
         REFERRAL_DAPP: '3MtCto83UgaYLqkeqUVj3apiBt6YzTHgTsf',
-        GAME_DAPP: '3N3ow28aEESPBAtyxhjWAyRhpMaXSTLcy33',
+        MANTLE_DAPP: '3N3ow28aEESPBAtyxhjWAyRhpMaXSTLcy33',
         HUNT_DAPP: '3MzYJ5tJs1rdz6Pzr7zvyfezTLPuVxFSRvT',
         HUNT_TRANSFER_ADDRESS: '',
         PUZZLE_POOLS: ['3MwFjFBcnarwx5dRetVMDb9UYwqGcpNE9Qm', '3N4XqrBrauR8vxrs7o6vmHW3z4X16V5FEG6'],

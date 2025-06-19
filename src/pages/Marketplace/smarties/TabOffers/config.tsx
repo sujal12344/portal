@@ -127,28 +127,6 @@ const getFooterConfig = ({
                         ),
                     },
                 };
-            case EStrategies.DUCK_WARS:
-                return {
-                    disabled,
-                    className: st.btn,
-                    text: (
-                        <CardFooterButton leftText topText={<Trans i18nKey="marketplace.card_button.est_reward" />}>
-                            {`${estReward?.toFixed(2)} CF`}
-                        </CardFooterButton>
-                    ),
-                    secondButton: {
-                        to,
-                        text: (
-                            <CardFooterButton
-                                leftText
-                                topText={<Trans i18nKey="marketplace.price" />}
-                                bottomText={estpayback ? getEstpaybackText(estpayback) : instantPriceDollarsText}
-                            >
-                                {instantPriceText}
-                            </CardFooterButton>
-                        ),
-                    },
-                };
             case EStrategies.DUCK_HUNT:
                 return {
                     disabled,

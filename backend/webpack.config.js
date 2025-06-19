@@ -6,8 +6,6 @@ module.exports = {
     mode: process.env.NODE_ENV,
     entry: {
         bundle: './index.ts',
-        gameServer: './gameServer.ts',
-        gameWorker: './game/bullmq/index.ts',
     },
     target: 'node',
     output: {

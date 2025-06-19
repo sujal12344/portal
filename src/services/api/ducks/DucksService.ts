@@ -22,7 +22,7 @@ import productionService from '../production';
 import rentalDucksService from '../rental-ducks';
 import scanService from '../scan';
 import veggFarmingService from '../vegg-farming';
-import warsService from '../wars';
+import warsService from '../mantle';
 import { AxiosError } from 'axios';
 
 class FrontendDucksService extends CommonDucksService {

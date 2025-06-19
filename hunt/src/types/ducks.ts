@@ -29,7 +29,6 @@ export type WithPartialHuntParams = {
 
 enum Worlds {
     None = 'None',
-    Wars = 'wars',
     Hunt = 'hunt',
 }
 
@@ -58,8 +57,6 @@ interface Asset {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     onSale?: any;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    inWars?: any;
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     lockedInGame?: any;
 
     world?: Worlds;
@@ -72,7 +69,6 @@ interface Asset {
 export interface DuckDetails extends Asset {
     canBreed?: boolean;
     eggSell?: boolean;
-    inWars?: boolean;
     lockedInGame?: boolean;
     onFarming?: boolean;
     onSale?: boolean;

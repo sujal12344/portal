@@ -13,8 +13,6 @@
         "build": "cross-env NODE_ENV=production webpack --mode production --config ./webpack.config.js",
         "build:backend": "cross-env NODE_ENV=production webpack --mode production --config ./webpack.backend.config.js",
         "build:backend:staging": "cross-env NODE_ENV=development webpack --mode development --config ./webpack.backend.config.js",
-        "build:game": "cross-env NODE_ENV=production webpack --mode production --config ./webpack.game.config.js",
-        "build:game:staging": "cross-env NODE_ENV=development webpack --mode development --config ./webpack.config.js",
         "prod": "NODE_ENV=production node bundle.js",
         "create-migration": "migrate-mongo create {{args}}"
     },
@@ -25,13 +23,6 @@
         "@babel/node": "^7.14.9",
         "@babel/plugin-transform-modules-commonjs": "^7.15.0",
         "@babel/preset-env": "^7.15.0",
-        "@bull-board/express": "^4.6.4",
-        "@colyseus/core": "^0.14.22",
-        "@colyseus/monitor": "^0.14.22",
-        "@colyseus/proxy": "^0.12.6",
-        "@colyseus/redis-driver": "^0.14.22",
-        "@colyseus/redis-presence": "^0.14.20",
-        "@colyseus/ws-transport": "^0.14.21",
         "@keeper-wallet/swap-client": "0.1.0",
         "@sentry/node": "^8.0.0",
         "@sentry/profiling-node": "^8.32.0",
@@ -46,10 +37,6 @@
         "axios": "^0.28.0",
         "babel-loader": "^8.2.2",
         "body-parser": "^1.19.2",
-        "bull": "^3.29.2",
-        "bull-repl": "^0.29.0",
-        "bullmq": "^3.2.4",
-        "colyseus": "^0.14.23",
         "cors": "^2.8.5",
         "cron": "^1.8.2",
         "cross-env": "^7.0.3",
@@ -95,7 +82,6 @@
         "ts-jest": "^29.0.2"
     },
     "peerDependencies": {
-        "@colyseus/schema": "^1.0.15",
         "@waves/ts-types": "^1.0.5"
     }
 }

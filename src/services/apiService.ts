@@ -45,8 +45,6 @@ export const apiService = {
     getNftOwner: helperService.getNftOwner,
     getBlockchainHeight: helperService.getBlockchainHeight,
     getNftsOnAddress: helperService.getNftsOnAddress,
-    getCurrentWarsLap: ducksService.getCurrentWarsLap,
-    getWarsLapByTs: ducksService.getWarsLapByTs,
     formatArtefactData: artefactService.formatArtefactData,
     getArtefactDetails: artefactService.getArtefactDetails,
     batchEntries: helperService.batchEntries,

@@ -132,10 +132,6 @@
         "title": "Juegue&Gané",
         "message": "Si eres un desarrollador de juegos y quieres integrarte con Waves pato Metaverse, escríbenos a hi@wavesducks.com",
         "cards": {
-            "wars": {
-                "title": "Duck Wars",
-                "description": "Batallas de cartas tácticas"
-            },
             "waveslands": {
                 "title": "WavesLands",
                 "description": "Simulador económico"
@@ -187,12 +183,10 @@
         "stakeItem_bought": "¡Felicidades! ¡Has comprado una {{stakeItem}} nueva!",
         "sent_to_farming": "Has enviado correctamente {{duckName}} al farming!",
         "sent_to_duck_hunt": "Has enviado correctamente {{duckName}} a Duck Hunt!",
-        "sent_to_wars": "Has enviado correctamente {{duckName}} a Duck Wars!",
         "duck_cloned": "Has clonado con éxito {{duckName}}!",
         "duck_dressed": "Te has vestido con éxito {{duckName}}!",
         "duck_potion": "El poder ¡El poder de la granja ha sido restablecido!",
         "artefact_copied": "Has copiado correctamente {{artefactName}}!",
-        "no_free_ducks": "No hay patos gratis para enviar al Duck Wars!",
         "invitation_link_copied": "Enlace de invitación copiado al portapapeles",
         "successfully_claimed_asset": "Has reclamado con éxito {{asset}}!",
         "successfully_claimed_vegg": "Has reclamado con éxito VEGGs!",
@@ -251,7 +245,7 @@
                 "select_duck": "Seleccione un pato",
                 "more_items": "Seleccione un {{item}}",
                 "wear_glasses_description": "Un pato con gafas AR está listo para jugar Hunt",
-                "use_mantle_description": "Un pato con el manto está listo para jugar Duck Wars",
+                "use_mantle_description": "Un pato con el manto recibe un aumento en el cultivo de vEGG",
                 "use_potion_description": "Elige un pato que haya estado en farming antes para reiniciar su poder de farming",
                 "select_shake": "Elija un {{item}} para agitar",
                 "select_shake_description": "¡Al agitar un {{item}}, puede ganar varias recompensas valiosas! Cuanta más experiencia, más artículos se pueden ganar",
@@ -320,7 +314,6 @@
         "buy_a_mantle_btn": "Comprar por {{mantlePrice}} $EGG",
         "buy_a_loot_box_btn": "Comprar por {{lootBoxPrice}} $EGG",
         "buy_perch_desc": "Poner un pato a poner EGG",
-        "buy_mantle_desc": "Para enviar un pato a Duck Wars",
         "buy_loot_box_desc": "Obtén uno de los elementos aleatorios y mejora tu patos",
         "select_duck_for_farming": "Selecciona un pato para poner en Farming",
         "select_artefact_to_use": "Seleccione un artefacto para usar",
@@ -893,7 +886,6 @@
     },
     "duckpage": {
         "send_btn": "Enviar {{duckName}}",
-        "lock_in_game": "Enviar a Duck Wars",
         "upgrade_mantle": "Actualización de Manto",
         "send_text": "Tenga en cuenta que perderá el acceso al NFT",
         "send_placeholder": "Pegar la dirección de Waves de los destinatarios",
@@ -1028,7 +1020,6 @@
                 "title": "Uso",
                 "farming": "Farming <span>{{value}} EGG/mo</span>",
                 "vegg_farming": "Farming $vEGG",
-                "duckWars": "Duck Wars <span>Earn $vEGG</span>",
                 "trade": "Trade <span>est {{price}}</span>",
                 "rent": "Enviar <span>to rental</span>",
                 "rent_subtitle": "Obtén recompensas alquilando un pato",
@@ -1081,19 +1072,6 @@
             "transaction_fee": "Tarifa de transacción {{value}} EGG."
         },
         "wars_tab": {
-            "title": "Enviar a Duck Wars",
-            "rules": {
-                "title": "Reglas",
-                "guide_link": "https://waves-ducks-1.gitbook.io/guides/duck-wars-how-to-get-rewards-for-battles",
-                "text_1": "Duck Wars es un juego de batalla de cartas donde <span>los jugadores luchan entre sí usando los ducks</span> y obtienen recompensas por ganar.",
-                "text_2": "Los jugadores pueden usar sus propios patos en las batallas o alquilarlos a otros jugadores. La participación del propietario es del 50%.",
-                "text_3": "Para enviar un pato a las batallas, <pink>necesitas ponerle un manto</pink> por valor de 0.1 EGG en el y <orange>seleccionar una granja colectiva</orange> por el cual luchará.",
-                "text_4": "Para ganar una batalla, tanto el jugador que lucha como el dueño del pato están <span>recompensados con $vEGG</span>. $vEGG es un egg virtual que se puede gastar como cupón, lo que le permite evitar el uso de EGG. Puedes, por ejemplo, comprar perchas con él.",
-                "text_5": "El monto de la recompensa por una batalla depende del tamaño actual del grupo por ronda (<span>9 $vEGG tokens cada 24 horas</span>) y el nivel del manto.",
-                "text_6": "Cada nivel de fuerza del manto del pato aumenta la recompensa por ganar la batalla: en un 100% para el jeduck y el luchador.",
-                "text_7": "Los tokens de acciones obtenidos se envían automáticamente a los participantes una vez al día.",
-                "text_8": "La tasa de ganancia del pato y <span>las ganancias se definen por los genes, la rareza y los logros del pato y las habilidades del jugador</span>."
-            },
             "no_mantle_text": "No tienes mantos disponibles",
             "buy_mantle": {
                 "title": "Comprar manto",
@@ -1121,8 +1099,6 @@
                 "title": "Elige granja colectiva",
                 "farm_statistics": "{{players}} jugadores, {{ducks}} ducks, {{apy}}% APY"
             },
-            "send_btn": "Enviar a Duck Wars",
-            "send_btn_with_price": "Enviar a Duck Wars por {{value}} EGG",
             "automatically_purchase": "El manto se comprará automáticamente.",
             "transaction_fee": "Tarifa de transacción {{value}} EGG."
         },
@@ -2192,10 +2168,10 @@
     },
     "mantle": {
         "select_duck": "Selecciona un pato",
-        "free_mantle": "Manto gratis para Duck Wars",
+        "free_mantle": "Manto gratis para potenciar tu pato en el farming de vEGG",
         "update": "Actualizar",
         "mantle": "Manto",
-        "text": "Pon un pato para enviarlo a Duck Wars",
+        "text": "Ponlo en un pato para potenciar tu pato en el farming de vEGG",
         "export": "Exportar",
         "blacklisted": "Bloqueado",
         "max_level": "Nivel máx",
@@ -2204,7 +2180,7 @@
             "current_level": "Nivel actual:",
             "new_level": "Nuevo nivel:",
             "selected_level_price": "Precio del nivel seleccionado:",
-            "upgrade_mantle_warning": "Cada nivel del manto aumenta las ganancias de un pato en un 100% y de un luchador que usa un pato en un 10%. <br /> Puedes quitar el manto del pato, el nivel del manto no desaparecerá."
+            "upgrade_mantle_warning": "Cada nivel del manto aumenta la producción de vEGG de un pato en un 1% en el farming de vEGG. <br /> Puedes quitar el manto del pato, el nivel del manto no desaparecerá."
         }
     },
     "sidebar": {
@@ -2363,209 +2339,6 @@
         "trade_in": "Comerciar en {{farmName}}",
         "tokens": "Tokens de participación de la granja colectiva"
     },
-    "fight": {
-        "prize": "Premio",
-        "time_left": "Tiempo restante",
-        "your_place": "Tu lugar",
-        "your_points": "Tus Puntos",
-        "your_draws": "Tus sorteos",
-        "your_prize_pool_share": "Tu premio compartido",
-        "check_rules": "Reglas",
-        "rules_title": "Verificar reglas",
-        "rules_text": "<ul><br/>\t<li>En esta versión del juego, se prueba el sistema de combate y se recopilan estadísticas para futuras mejoras;</li><br/>\t<li>Cada 30 minutos, se anuncia una nueva \"lap\" con su propio premio acumulado;</li><br/>\t<li>Elige una granja colectiva por la que quieras luchar;</li><br/>\t<li>Gana batallas para obtenga Share Tokens de la granja colectiva que elija. No hay penalización por perder;</li><br/>\t<li>Recibirá automáticamente sus tokens cada 24 horas, después de las 13:00 UTC;</li><br/>\t<li>Lleva la salud de tu oponente a 0 para poder ganar;</li><br/>\t<li>En caso de empate, gana un jugador con un número de serie de Jeduck más antiguo;</li><br/>\t<li>El patito que ves en la pantalla no es un NFT, sino solo una ilustración para la batalla.<br/>En cada batalla, un jugador elige un Jeduck que sirve como mentor. El conjunto de genes de Jeduck define el mazo de cartas de habilidad disponibles al reproductor.<br/></li></ul>",
-        "leaderboard": "Tabla de clasificación",
-        "play": "Jugar",
-        "play_in": "Jugar en {{in}}",
-        "go_back": "Regresar",
-        "matchmaking_title": "Buscando oponente",
-        "next_time": "Más suerte la próxima vez",
-        "play_one_more": "Juega uno más",
-        "you_won": "Ganaste",
-        "fight_prize": "Premio de la pelea",
-        "fight_prize_text": "Por ganar, los jugadores obtienen recompensas en tokens de la granja colectiva por la que luchan. La cantidad de la recompensa depende del número de victorias y de los mantos de jeduck usados ​​a lo largo de la vuelta y enviados a los participantes al final de la vuelta.",
-        "mantle_level": "Nivel del manto",
-        "matchmaking_time_left": "Tiempo restante aproximado",
-        "opponent_found": "¡Tu oponente ha sido encontrado!",
-        "sec": "segundo",
-        "overall_stats": "Tus estadísticas generales",
-        "wins": "Gana",
-        "loses": "Pierde",
-        "draws": "Empates",
-        "choose_moves": "Elige tus movimientos",
-        "choose_move": "Elegir movimiento",
-        "choose_target_points": "Elegir puntos objetivo",
-        "choose_targets": "Elegir objetivos",
-        "make_your_turn": "Haz tu turno",
-        "wait_opponent": "Espera a tu oponente",
-        "result_title": "Resultados de la ronda 1",
-        "attack_Furry": "Ataque Peludo",
-        "attack_Basic": "Ataque Básico",
-        "attack_Alt": "Ataque alternativo",
-        "attack_log_Furry": "Obtienes 2 puntos de ataque",
-        "attack_log_Basic": "Obtienes 1 punto de ataque",
-        "attack_log_Alt": "Obtienes 1 punto de ataque",
-        "target_Up": "Arriba",
-        "target_Mid": "Medio",
-        "target_Down": "Abajo",
-        "make_turn": "Hacer giro",
-        "turn_made": "Espera al oponente",
-        "round_result": "Redondear resultados de {{id}}",
-        "information": "Información",
-        "round": "Ronda",
-        "win": "¡¡¡Felicitaciones!!!<br/>¡Ganaste!",
-        "lose": "Has perdido :(<br/>Más suerte la próxima vez",
-        "draw": "Empate:(",
-        "place": "Tu lugar",
-        "points": "Tus puntos",
-        "prize_pool": "Tu parte del premio acumulado",
-        "back_to_menu": "Volver al menú",
-        "defense_points": "Puntos de defensa",
-        "attack_points": "Puntos de ataque",
-        "next_turn": "Siguiente turno",
-        "frozen_one": "Congelado por 1 turno. Haz turno",
-        "frozen_multiple": "Congelado por 2 turnos. Haz el turno",
-        "move_log_attack": "Otorga {{val}} punto de ataque",
-        "move_log_attack_damage": "{{val}} daño",
-        "move_log_heal": "Curar por {{val}} HP",
-        "move_log_self_damage": "Autodaño por {{val}} HP",
-        "move_log_defence": "Otorga ${action.count} punto de defensa",
-        "move_log_heal_enemy": "Cura al oponente por {{val}} HP",
-        "result_heal_try": "Intenté curarme pero el HP estaba lleno",
-        "result_heal": "Curado por {{val}} HP",
-        "result_healed_try": "El oponente intentó curarte pero HP estaba lleno",
-        "result_healed": "Curaste al oponente por {{val}} HP",
-        "result_heal_enemy_try": "Intentaste curar al oponente pero el HP estaba lleno",
-        "result_heal_enemy": "El oponente se curó por {{val}} HP",
-        "result_opponent_heal_try": "El oponente intentó curarse pero el HP estaba lleno",
-        "result_opponent_heal": "El oponente se cura por {{val}} HP",
-        "result_attack_try": "Intentó realizar daño, pero tu oponente se defendió",
-        "result_attack": "Hiciste daño {{val}}",
-        "result_attacked_try": "El oponente intentó causar daño, pero tú te defendiste",
-        "result_attacked": "El oponente realizó daño {{val}}",
-        "result_attack_targets": "Intentaste atacar objetivos {{val}}",
-        "result_attack_targets_blocked": "pero el oponente bloqueó {{val}}",
-        "result_opponent_attack_targets": "El oponente intentó atacar los objetivos {{val}}",
-        "result_opponent_attack_targets_blocked": "pero bloqueaste a {{val}}",
-        "move_Attack_Move": "Ataque",
-        "move_Average": "Promedio",
-        "move_Defense_Move": "Defensa",
-        "move_Heal_Move": "Curar",
-        "move_Swirl": "Remolino",
-        "move_Double-Hit": "Doble Golpe",
-        "move_Sniper": "Francotirador",
-        "move_Balance_Stance": "Postura de equilibrio",
-        "move_Hit_And_Run": "Golpea y corre",
-        "move_Defender": "Defensor",
-        "move_Berserk": "Loco",
-        "move_Stone_Wall": "Muro de Piedra",
-        "move_Safe_Is_Priority": "Lo seguro es prioridad",
-        "move_Perfect_Balance": "Equilibrio perfecto",
-        "move_Fortress": "Fortaleza",
-        "move_Love": "Amor",
-        "move_Mega_Heal": "Mega cura",
-        "move_Sharp_Wall": "Pared afilada",
-        "move_Pioneer": "Pionero",
-        "move_Last_Train": "Último tren",
-        "move_Billionaire_Boys_Club": "Club de los chicos millonarios",
-        "move_Anniversary_Duck": "Pato aniversario",
-        "move_Halloween_Elixir": "Elixir de Halloween",
-        "move_Colored_Anniversary": "Aniversario color",
-        "move_High_five": "Choca esos 5!",
-        "move_Rarity_Destroyer": "Destructor de rareza",
-        "move_One_Step_From_Jackpot": "A un paso del Jackpot",
-        "move_DNA_Guard": "Guardia de ADN",
-        "move_The_first_duck_ever": "El primer pato",
-        "move_The_first_duck_its_genotype": "Primer tipo",
-        "move_The_first_duck_its_generación": "Primera generación",
-        "move_Ultimate": "Último",
-        "move_Grown_up": "Crecido",
-        "move_Xmas_rage": "Furia navideña",
-        "move_Xmas_hat": "Sombrero de Navidad",
-        "move_Nunchaku": "Nunchaku",
-        "move_Magic_Cape": "Pura Magia",
-        "move_Quacker_Hat": "¡Cuac! Sombrero de cuacador",
-        "move_Snowman": "Muñeco de nieve",
-        "move_frozen": "❄️ Esta tarjeta está congelada por el muñeco de nieve ❄️",
-        "move_Reflector": "Reflector",
-        "move_Lady_Power": "Lady Move",
-        "move_Zen_Wisdom": "Zen Wisdom",
-        "move_Craziness": "Craziness",
-        "move_Noise_Cancellation": "Noise Cancellation",
-        "move_Black_Hole": "Black Hole",
-        "move_Nerd_Attack": "Nerd Attack",
-        "promo_fight_title": "Test alfa",
-        "promo_fight_text": "<p>Bienvenido a la prueba alfa de Duck Wars. Familiarízate con el juego, intenta subir a la cima de la clasificación.</p><br/><br/><p>Pronto anunciaremos Clash of Concurso de granjas con los premios. Sigue nuestro twitter para no perderte la hora exacta de inicio: <a href=\"https://twitter.com/wavesducks\">@wavesducks</a></p><br/><br/>< p>Únase a nuestro Discord para informar comentarios: <a href=\"https://discord.gg/QuEkYhbWKx\">https://discord.gg/QuEkYhbWKx</a></p>",
-        "promo_fight_caption": "Cada victoria cuenta 1 punto",
-        "you": "Ustedes",
-        "matchmaking_not_available_title": "El juego está en pausa",
-        "matchmaking_not_available_text": "El juego no estará disponible durante unos minutos",
-        "wait_for_opponent_sign": "Esperar la señal del oponente",
-        "sign_required": "Tienes que firmar los datos del juego para continuar.",
-        "sign_time_left": "Tiempo restante",
-        "online": "Jugadores en peleas ahora",
-        "tournament": "Torneo",
-        "tournament_time_left_until_lap": "Hasta la próxima vuelta",
-        "tooltip_lap_ends_in": "El sistema de batalla se basa en vueltas. Cada 24 horas, se anuncia una nueva vuelta con su propio grupo de recompensas.",
-        "tooltip_reward_pool": "Las recompensas se pagan en tokens de acciones de la granja colectiva elegida. Es un tipo especial de token que te da derecho a pagos en EGG, la moneda principal del juego.",
-        "tooltip_tokens_earned": "La cantidad de recompensa depende de la cantidad de victorias y de mantos jeduck usados ​​a lo largo de la vuelta y enviados a los participantes al final de la vuelta.",
-        "tooltip_until_next_lap": "El sistema de batalla se basa en vueltas. Cada 6 horas se anuncia una nueva vuelta con su propio premio acumulado",
-        "tooltip_current_fight_prize": "Eres recompensado por ganar con un token de la granja que elijas. La recompensa disminuye después de cada batalla, pero se restablece cuando comienza la siguiente vuelta",
-        "tournament_time_left": "Tiempo restante hasta la siguiente vuelta",
-        "tournament_total_prize": "Premio total",
-        "tournament_round_prize": "Premio de pelea actual",
-        "tournament_round_pool": "Premio de vuelta",
-        "tokens_earned_estimated": "Recompensa estimada por vuelta",
-        "choose_farm_title": "Elegir Granja Colectiva",
-        "choose_farm_text": "Para luchar por tu granja colectiva y ganar sus tokens",
-        "choose_farm_button": "Elegir",
-        "choose_farms_text": "La granja colectiva seleccionada se fija hasta el final de la vuelta. Una vuelta dura 6 horas y durante este tiempo puedes ganar un número ilimitado de tokens, pero sin exceder la cantidad total de fichas restantes de la granja elegida. ",
-        "players_count": "Número de jugadores",
-        "reclamar": "Reclamar",
-        "wait_for_moves": "Esperar los movimientos de los jugadores",
-        "moves_skipped": "Los jugadores se saltaron sus movimientos",
-        "oponente": "Oponente",
-        "next_round": "Siguiente ronda",
-        "total_earned": "Cantidad total ganada",
-        "your_wins": "Tus victorias",
-        "tournament_text": "¡El evento Clash Of Farms comenzará pronto!<br>Únete a nuestro Discord para informar comentarios: <a target=\"_blank\"href=\"https://discord.gg/QuEkYhbWKx\">discord.gg/QuEkYhbWKx</a>",
-        "tournament_caption": "¡Prepárate para la batalla! Puedes practicar antes de que comience el evento.",
-        "farms_ranking": "Ranking de Granjas",
-        "new_round_coming_title": "Espera la próxima ronda",
-        "new_round_coming_text": "Las recompensas de la ronda anterior se están calculando, la nueva ronda comienza en unos minutos",
-        "leaderboard_farm_title": "Ranking de Granjas Colectivas",
-        "leaderboard_farms_text": "",
-        "tokens_earned": "Tokens ganados",
-        "farm": "Granja",
-        "rarity": "Rareza",
-        "my_ducks": "Mis patos",
-        "total_tokens_earned": "Total de tokens ganados",
-        "total_matches": "Partidos jugados",
-        "earned_this_match": "Ganaste este partido",
-        "earned_total": "Total ganado",
-        "total_wins_lap": "Total de victorias en esta vuelta",
-        "total_earned_lap": "Total ganado en esta vuelta",
-        "tournament_tab_Farm": "Granja colectiva",
-        "tournament_tab_Ducks": "Mis patos",
-        "ducks_tab_CurrentRound": "Ronda actual",
-        "ducks_tab_Statistics": "Estadísticas",
-        "ducks_tab_Overall": "Todas las rondas",
-        "choose_duck_fighter": "Elige tu Jeduck",
-        "choose_duck_tab_All": "Todos los patos",
-        "choose_duck_tab_Available": "Granja colectiva",
-        "choose_duck_tab_My": "Mis patos",
-        "no_ducks": "No hay patos",
-        "matches": "Coincidencias",
-        "earned": "Ganado",
-        "overall": "General",
-        "my_ducks_empty": "Puedes enviar tus patos a Duck Wars desde tu granja",
-        "ducks_count": "Los patos cuentan",
-        "auto_farm_select": "Unirse automáticamente a esta granja colectiva en la siguiente vuelta",
-        "locked_in_fight": "Encerrado en pelea",
-        "choose_duck_fighter_text": "Verás una lista de patos disponibles para que luches. Cada pato solo puede estar en una batalla a la vez. Presiona el botón Actualizar si todos los patos están ocupados. Además, puedes elegir otra granja colectiva en la siguiente vuelta, con más Jeducks y menos jugadores.",
-        "community": "Chat",
-        "game_server_error_title": "Duck Wars no está disponible actualmente.",
-        "game_server_error_text": "Vuelve a intentarlo más tarde."
-    },
     "swap": {
         "maintenance_in_progress_alert": "El mantenimiento está en marcha debido al intercambio de tokens EGG. Todas las funciones no están disponibles con la excepción del mercado y la reproducción.",
         "heading_1": "Intercambio de EGGs",
@@ -2631,11 +2404,11 @@
                 "mistletoe_title": "Muérdago",
                 "mistletoe_description": "Ofrece 10% de descuento en nidos de todos los colores",
                 "hat_title": "Sombrero",
-                "hat_description": "Agrega un nuevo gen único a tu pato y puede hacerlo 100% raro. Da una tarjeta especial en Duck Wars",
+                "hat_description": "Agrega un nuevo gen único a tu pato y puede hacerlo 100% raro.",
                 "scarf_title": "Bufanda",
                 "scarf_description": "+69% al poder farming de un pato",
                 "sweater_title": "Suéter",
-                "sweater_description": "Pon un pato en la granja y podrá cultivar y participar en Duck Wars simultáneamente",
+                "sweater_description": "",
                 "sock_title": "Calcetín",
                 "sock_description": "Permite hacer una pausa en la alimentación de los patitos durante una semana cada mes sin penalizaciones",
                 "christmas-tree_title": "Árbol de Navidad",
@@ -2748,7 +2521,7 @@
             },
             "art_xhat": {
                 "title": "Gorro de Navidad",
-                "description": "Uso unico.<br/><br/>Agrega un nuevo gen único a tu pato y puede darle una rareza de hasta el 100%. Da una tarjeta especial en Duck Wars. El pato también obtiene un nuevo número y logros actualizados. Sólo se puede utilizar en patos estériles. No se puede utilizar en patos Génesis ni en Jackpots."
+                "description": "Uso unico.<br/><br/>Agrega un nuevo gen único a tu pato y puede darle una rareza de hasta el 100%. El pato también obtiene un nuevo número y logros actualizados. Sólo se puede utilizar en patos estériles. No se puede utilizar en patos Génesis ni en Jackpots."
             },
             "art_cape": {
                 "title": "Capa Mágica",
@@ -2896,7 +2669,7 @@
             },
             "art_xsweater": {
                 "title": "Jersey de Navidad",
-                "description": "Pon un pato en la farm y podrá farmear y participar en Duck Wars simultáneamente."
+                "description": ""
             },
             "art_blueshirt": {
                 "title": "Camiseta Azul",
@@ -2968,11 +2741,11 @@
             },
             "art_plr_bear": {
                 "title": "Oso polar",
-                "description": "Otorga +1,5 de ataque en Duck wars."
+                "description": ""
             },
             "art_deer": {
                 "title": "Ciervo",
-                "description": "Otorga un aumento de salud de +10 en Duck Wars, mientras que las cartas de efecto muestran solo la mitad de su impacto habitual en las primeras 3 rondas."
+                "description": ""
             },
             "art_gngr_bread": {
                 "title": "Galleta de Jengibre",
@@ -3382,12 +3155,7 @@
         "play_and_earn": {
             "title": "Juega y gana",
             "text": "Comienza gratis para recibir recompensas en múltiples modos play-to-earn, donde los patos son los personajes principales.",
-            "items": {
-                "wars": {
-                    "title": "Duck Wars",
-                    "description": "Juego de batalla de cartas"
-                }
-            }
+            "items": {}
         },
         "raise_duckling": {
             "title": "Crecimiento de patitos",
@@ -3518,7 +3286,7 @@
         "blocks": {
             "free_duckling": {
                 "title": "Patito gratis",
-                "text": "Patito gratis que se puede usar en Duck wars y se convertirá en NFT después de la primera alimentación."
+                "text": "Patito gratis que se convertirá en NFT después de la primera alimentación."
             },
             "feeding_rules": {
                 "title": "Reglas de Alimentación",
@@ -3636,10 +3404,6 @@
                     "sell_duck": {
                         "title": "Mercado: Cómo vender un pato",
                         "link": "https://waves-ducks-1.gitbook.io/guides/marketplace-how-to-trade-ducks-for-waves"
-                    },
-                    "duck_wars": {
-                        "title": "Duck Wars: Cómo enviar tu pato a las batallas",
-                        "link": "https://waves-ducks-1.gitbook.io/guides/duck-wars-how-to-get-rewards-for-battles"
                     }
                 }
             },
@@ -3664,9 +3428,8 @@
                         "title": "Duck Paper 2.0",
                         "link": "https://medium.com/wavesprotocol/metaverse-duckpaper-f3e7fc9992b2"
                     },
-                    "how_to_play_duck_wars": {
-                        "title": "Cómo jugar Duck Wars",
-                        "link": "https://waves-ducks-1.gitbook.io/guides/duck-wars-how-to-get-rewards-for-battles"
+                    "how_to_play_duck_hunt": {
+                        "title": "Cómo jugar Duck Hunt"
                     }
                 }
             },
@@ -3696,7 +3459,7 @@
                 },
                 "share_token": {
                     "title": "Tokens de participación en granjas colectivas",
-                    "text": "Es un tipo especial de tokens que le dan derecho a pagos regulares en EGG. Los obtienes como recompensa por ganar en Duck Wars o al invertir directamente en una de las granjas colectivas."
+                    "text": "Es un tipo especial de tokens que le dan derecho a pagos regulares en EGG. Los obtienes como recompensa al invertir directamente en una de las granjas colectivas."
                 },
                 "vEGG": {
                     "title": "vEGG",
@@ -3739,6 +3502,10 @@
                     "farm": "Farm"
                 },
                 "info": "El APY del farm puede cambiar a lo largo del tiempo en ambas direcciones. Algunas farms pueden tener una estrategia a largo plazo que posiblemente afecte las cifras actuales."
+            },
+            "hunt": {
+                "play_hunt": "Pon tu pato en Duck Hunt equipándolo con gafas AR. Los patos en Duck Hunt pondrán huevos dorados.",
+                "catch_eggs": "Cuando te acerques lo suficiente, recoge los huevos dorados. Los huevos te darán recompensas y aumentarán tu experiencia de caza, proporcionando potentes mejoras para potenciar tu caza."
             }
         }
     },
@@ -3983,18 +3750,8 @@
                 "play_and_earn": {
                     "item": {
                         "title": "2. Juega y gana",
-                        "buttons": {
-                            "duck_wars": {
-                                "title": "Duck Wars <span>Gana $vEGG</span>",
-                                "description": "Batallas tácticas de cartas"
-                            }
-                        },
-                        "links": {
-                            "duck_wars": {
-                                "title": "Cómo jugar a Duck Wars",
-                                "link": "https://waves-ducks-1.gitbook.io/guides/duck-wars-how-to-get-rewards-for-battles"
-                            }
-                        }
+                        "buttons": {},
+                        "links": {}
                     }
                 },
                 "move_and_earn": {

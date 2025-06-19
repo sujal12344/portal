@@ -58,36 +58,7 @@ export type {
     ICachedRentalMarketplaceV2,
 } from './marketplaces';
 export type { IMaxToFeedWithSignature } from './feeds';
-export type {
-    IInGameNumbers,
-    IInGameNumbersData,
-    IPlayerState,
-    IDuckType,
-    IDuckTypeExtended,
-    IDuckStats,
-    IDucksStatsItem,
-    WarsState,
-    WarsFarmsStats,
-    ILapRewards,
-    ILapFedData,
-    IDuckWarsStats,
-    WarsArtefactLevels,
-    WarsArtefactDetails,
-} from './games';
-export type {
-    GameplayPlayerDuck,
-    GameplayMove,
-    GameplayAction,
-    GameplayAvailableMoves,
-    Gameplay,
-    GameplayPlayer,
-    GameplayPlayerMove,
-    GameplayRound,
-    GameplayRoundResult,
-    GameplayPlayerAction,
-    GameplayTurnState,
-    GameplayTransactionType,
-} from './gameplays';
+
 export type { DuckAchievements, TurtleAchievements } from './scan';
 export type {
     HuntDuck,

@@ -1,5 +1,3 @@
-import type { WarsState } from '$shared/types';
-
 export interface StateInterface {
     auth: {
         eggsBalance: number;
@@ -15,5 +13,4 @@ export interface StateInterface {
         amount: number;
         depositLimit: { min: number | null; max: number | null };
     };
-    wars: WarsState;
 }

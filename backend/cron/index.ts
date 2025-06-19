@@ -4,9 +4,7 @@ import { getAddress } from '$shared/domain/constants';
 import { log } from '$shared/services/log';
 import type { IFarm } from '$shared/types';
 
-import GameModel from '../game/models/game';
 import MarketplaceModel from '../game/models/marketplace';
-import PlayerModel from '../game/models/player';
 import artefactService from '../services/ArtefactService';
 import caninesService from '../services/CaninesService';
 import collectiveFarmService from '../services/CollectiveFarmService';
@@ -28,9 +26,6 @@ import { sendMessage } from '../telegram';
 let marketplaceUpdateInProgress = false;
 let marketplaceUpdateStartedTs = 0;
 const isMasterProcess = process.env.pm_id ? parseInt(process.env.pm_id, 10) === 1 : true;
-
-const AUCTION_DAPP_ADDRESS = getAddress('AUCTION_DAPP');
-const PETE_DAPP_ADDRESS = getAddress('PETE_DAPP_ADDRESS');
 
 const payCollectiveFarmsRewardsJob = new CronJob('1 0 * * *', () => {
     collectFarmingReward()
@@ -115,66 +110,6 @@ const updateMarketplaceJob = new CronJob('*/2 * * * *', async () => {
     }
 });
 
-const inGameNumbersJob = new CronJob('*/10 * * * *', async () => {
-    try {
-        log('(IGN) Starting inGameNumbersJob');
-        const monthlySales = helperService.numberFormatter((await pricesBalanceService.getMonthlySalesUsd()) * 1.5, 1);
-        const EGGToUsdtRate = Number(await pricesBalanceService.getEggPrice()).toFixed(0);
-        const collectiveFarmsInvestors = ((await collectiveFarmService.getCollectiveFarms()) as IFarm[])
-            .reduce((acc, farm) => acc + farm.participants, 0)
-            .toString();
-        const playersCount = `${await PlayerModel.countDocuments()}`;
-        const dateNow = new Date();
-        const time30DaysAgo = dateNow.getTime() - 30 * 24 * 60 * 60 * 1000;
-        const dateNow30DaysAgo = new Date(time30DaysAgo);
-        const pvpCount: string = helperService.numberFormatter(
-            (
-                await GameModel.aggregate([
-                    {
-                        $match: {
-                            farmsStats: { $exists: true },
-                            startDate: { $gte: dateNow30DaysAgo as any },
-                        },
-                    },
-                    {
-                        $project: {
-                            startDate: true,
-                            endDate: true,
-                            farmsStats: {
-                                $objectToArray: '$farmsStats',
-                            },
-                        },
-                    },
-                    { $unwind: { path: '$farmsStats' } },
-                    {
-                        $group: {
-                            _id: null,
-                            total: { $sum: '$farmsStats.v.games' },
-                        },
-                    },
-                    {
-                        $project: {
-                            _id: 0,
-                            total: 1,
-                        },
-                    },
-                ])
-            )[0]?.total ?? 0,
-            1,
-        );
-        await InGameNumbers.deleteMany({});
-        await InGameNumbers.create({
-            pvpCount,
-            playersCount,
-            monthlySales,
-            EGGToUsdtRate,
-            collectiveFarmsInvestors,
-        });
-    } catch (e) {
-        log('(IGN) [ERROR]', e);
-    }
-});
-
 const loadLastPurchasesLogJob = new CronJob('*/10 * * * *', async () => {
     loadLastPurchasesLog().catch((err) => {
         log('(LPL) [ERROR]', err);
@@ -191,7 +126,6 @@ const startCronJobs = (): void => {
     }
     try {
         loadLastPurchasesLogJob.start();
-        inGameNumbersJob.start();
         updateCollectiveFarmRewardsJob.start();
         updateMarketplaceJob.start();
 

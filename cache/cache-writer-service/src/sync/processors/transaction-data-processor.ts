@@ -8,7 +8,7 @@ import DucklingsProcessor from '../../services/ducklings/DucklingsProcessor';
 import { setDirectMarket, setPerchByColor } from '../../services/items-services';
 import type { ParsedTransaction } from '../../types';
 
-const GAME_DAPP_ADDRESS = configService.getValue('GAME_DAPP_ADDRESS');
+const MANTLE_DAPP_ADDRESS = configService.getValue('MANTLE_DAPP_ADDRESS');
 const LOOT_BOXES_DAPP_ADDRESS = configService.getValue('LOOT_BOXES_DAPP_ADDRESS');
 const DUCK_FARMING_DAPP_ADDRESS = configService.getValue('DUCK_FARMING_DAPP_ADDRESS');
 
@@ -40,7 +40,7 @@ const processPerchesData = async (transaction: ParsedTransaction, DAPP: string) 
 const processMantlesData = async (transaction: ParsedTransaction) => {
     await processUpdates(
         transaction,
-        [GAME_DAPP_ADDRESS],
+        [MANTLE_DAPP_ADDRESS],
         {
             level: { regexp: REGEXP.MANTLE.LEVEL, getKey: getKeyPart(2) },
             status: { regexp: REGEXP.MANTLE.STATUS, getKey: getKeyPart(6) },

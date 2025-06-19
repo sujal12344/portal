@@ -1,11 +1,9 @@
 import { getAddress } from '$shared/domain/constants';
-import { CollectiveFarmBalance } from '$shared/services/prices-and-balance';
-import { IDuckType, type WithHuntParams } from '$shared/types';
+import { type WithHuntParams } from '$shared/types';
 import { IDuckDetailsLocked, IDuckDetailsV2 } from '$shared/types/ducks';
 import { WithRentalParams } from '$shared/types/hunt';
 
 import { getRarityColor } from '$/components/old-pages/Portfolio/misc';
-import { TFarmsWithStats } from '$/hooks/farms';
 import { TTagsData } from '$/types/ui/tags';
 import { atom } from 'recoil';
 import { IAnimalsParamsFromGenotype } from '$shared/types/animals';
@@ -16,11 +14,6 @@ export interface DuckTabsProps {
 
 export const MANTLE_MAX_LEVEL = 340;
 export const TRANSACTION_FEE = 0.0075;
-
-export const getCurrentFarmData = (
-    farms: CollectiveFarmBalance[] | TFarmsWithStats[],
-    farmContract: IDuckType['farmContract'] | undefined,
-): CollectiveFarmBalance | undefined => farms.find(({ contract }) => contract === farmContract);
 
 export const getTagsParams = ({
     data,

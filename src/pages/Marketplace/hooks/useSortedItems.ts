@@ -1,7 +1,7 @@
 import { IDuckStrategy, IMarketPlaceAuctionV2 } from '$shared/types/marketplaces';
-import { isDevEnv } from '$shared/utils';
+// import { isDevEnv } from '$shared/utils';
 
-import { ascend, descend, sort } from '$/utils/functional';
+// import { ascend, descend, sort } from '$/utils/functional';
 import usePrice from '$/hooks/exchangers/usePrice';
 
 import useSorts from './useSorts';
@@ -26,7 +26,6 @@ const sortCases: Record<string, (offer: SomeAsset | SomeDuck) => string | number
     estReward: ({ strategy }) => strategy?.estReward || 0,
     eggsPerDay: ({ strategy }) => (strategy?.duckHunt ? strategy.duckHunt.eggsPerDay : 0),
     priceWithPerch: ({ strategy }) => (strategy?.farming ? strategy.farming.priceWithPerch : 0),
-    cardsLength: ({ strategy }) => (strategy ? strategy.duckWarsCards.length : 0),
 };
 
 const useSortedItems = <T extends SomeAsset | SomeDuck>(items: T[] | undefined = []): T[] => {
@@ -36,9 +35,6 @@ const useSortedItems = <T extends SomeAsset | SomeDuck>(items: T[] | undefined =
     const { price: eggPrice, error: eggError } = usePrice('EGG/USDT');
     const { price: wavesPrice, error: wavesError } = usePrice('WAVES/USDT');
     const paramToSort = sortCases[currentParam];
-
-    const byPriceWithPerch = sort(ascend(sortCases.priceWithPerch), items);
-    const byCardsLength = sort(ascend(sortCases.cardsLength), byPriceWithPerch);
 
     const getUsdPrice = (item: T) => {
         if (item.auction.instantPrice) {
@@ -51,8 +47,6 @@ const useSortedItems = <T extends SomeAsset | SomeDuck>(items: T[] | undefined =
             return 0;
         }
     };
-
-    if (isDevEnv()) return sort(orderByAsc ? ascend(paramToSort) : descend(paramToSort), byCardsLength);
 
     const sortedItems = [...items].sort((a, b) => {
         const isUsdBroken = eggError || wavesError;

@@ -2,7 +2,6 @@ import { FC, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 
 import ExternalLink from '$/components/common/ExternalLink';
-import Switcher from '$/components/common/Switcher';
 import Text from '$/components/common/Text';
 import Title from '$/components/common/Title';
 import { ROUTES } from '$/constants';
@@ -58,31 +57,6 @@ const Strategies: FC<IProps> = ({ className }) => {
                         ),
                     }}
                 />
-            </StrategyItem>
-
-            <StrategyItem type={EStrategies.DUCK_WARS}>
-                <Trans
-                    i18nKey="marketplace.strategies.duck_wars.content"
-                    components={{
-                        blue: <Text color="blue" />,
-                        magenta: <Text color="magenta" />,
-                        br: <br />,
-                        guide: (
-                            <ExternalLink
-                                className={st.externalLink}
-                                href={getUrl(ROUTES.GUIDE, { tab: GuideEnum.PLAY_AND_EARN })}
-                            />
-                        ),
-                    }}
-                />
-
-                <Switcher
-                    checked={maximizeReward}
-                    className={st.switcher}
-                    onChange={() => setMaximizeReward(!maximizeReward)}
-                >
-                    {t('marketplace.strategies.duck_wars.maximize_reward')}
-                </Switcher>
             </StrategyItem>
 
             <StrategyItem type={EStrategies.DUCK_HUNT}>

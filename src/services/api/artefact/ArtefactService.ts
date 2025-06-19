@@ -39,7 +39,7 @@ class FrontendArtefactService extends CommonArtefactService {
     IMAGES_SERVICE_URL = IMAGES_SERVICE_URL;
 
     STAKED_CONTRACTS = {
-        // wars: getAddress('GAME_DAPP'),
+        // wars: getAddress('MANTLE_DAPP'),
         // hunt: getAddress('HUNT_DAPP'),
         xmasStble: getAddress('XMAS_STBLE_DAPP'),
         megaHouse: getAddress('MEGA_DUCK_HOUSE_DAPP'),

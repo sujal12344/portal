@@ -112,11 +112,9 @@
         "not_enough_egg": "Недостаточно EGG для покупки насеста",
         "stakeItem_bought": "Поздравляем! Вы купили новый {{stakeItem}}!",
         "sent_to_farming": "Вы успешно отправили утку {{duckName}} в фарминг!",
-        "sent_to_wars": "Вы успешно отправили {{duckName}} в Duck Wars!",
         "duck_cloned": "Вы успешно клонировали {{duckName}}!",
         "duck_potion": "Мощность фермы была сброшена!",
         "duck_dressed": "Вы успешно надели предмет на {{duckName}}!",
-        "no_free_ducks": "У вас нет уток, которых можно отправить в Duck Wars!",
         "invitation_link_copied": "Ссылка-приглашение скопирована в буфер обмена",
         "successfully_claimed_egg": "Вы успешно забрали токены EGG!",
         "transaction_link": "Вот ссылка на транзакцию",
@@ -176,7 +174,7 @@
                 "select_duck": "Выберите утку",
                 "more_items": "Выберите {{item}}",
                 "wear_glasses_description": "Утка в AR-очках готова играть в Охоту",
-                "use_mantle_description": "Утка в мантии готова играть в Утиные Войны",
+                "use_mantle_description": "Утка в мантии получает увеличение в фермерстве vEGG",
                 "use_potion_description": "Выберите утку, которая уже была на фарминге, чтобы сбросить её фарминг-силу",
                 "select_shake": "Выберите {{item}}, чтобы потрясти",
                 "select_shake_description": "Потрясая {{item}}, вы можете выиграть множество ценных наград! Чем больше опыта, тем больше предметов можно получить",
@@ -240,7 +238,6 @@
         "buy_a_suit_btn": "Купить за {{suitPrice}} $EGG",
         "buy_a_loot_box_btn": "Купить за {{lootBoxPrice}} $EGG",
         "buy_perch_desc": "Для отправить утки на фарминг",
-        "buy_mantle_desc": "Для отправки утки в Duck Wars",
         "buy_loot_box_desc": "Дает шанс получить из случайных предметов, который усилит ваших уток",
         "select_duck_for_farming": "Выберите утку, чтобы посадить на насест",
         "select_animal_for_farming": "Выберите {{animalType}}, чтобы поместить на ферму",
@@ -776,7 +773,6 @@
     },
     "duckpage": {
         "send_btn": "Отправить {{duckName}}",
-        "lock_in_game": "Отправить в Duck Wars",
         "upgrade_mantle": "Улучшить мантию",
         "send_text": "Вы потеряете доступ к NFT",
         "send_placeholder": "Вставьте адрес получателя в сети Waves",
@@ -912,7 +908,6 @@
                 "title": "Использовать",
                 "farming": "Сила фермерства <span>{{value}}</span> оценка: ~{{est}} EGG/мес",
                 "vegg_farming": "Фермерство $VEGG",
-                "duckWars": "Утячьи войны <span>Зарабатывайте $vEGG</span>",
                 "trade": "Торговля <span>оценка {{price}}</span>",
                 "rent": "Отправить <span>в аренду</span>",
                 "rent_subtitle": "Получайте награды, сдавая утку в аренду",
@@ -1653,11 +1648,6 @@
                 "title": "Фермерство",
                 "content": "<blue>Стратегия пассивного дохода</blue>, где, разместив утку на насесте на ферме, вы получаете регулярные награды. Размер награды зависит от <magenta>редкости, генов и общего количества</magenta> уток на ферме.<br /><guide>Гид</guide>"
             },
-            "duck_wars": {
-                "title": "Утиные войны",
-                "content": "<blue>Тактическая карточная игра</blue>. <magenta>Редкость, поколение, достижения</magenta> и <magenta>гены</magenta> утки дают игроку разные карты и усиление урона. Утки могут автоматически арендоваться другими игроками.<br /><guide>Гид</guide>",
-                "maximize_reward": "Максимизация награды/мес"
-            },
             "collection": {
                 "title": "Коллекция",
                 "content": "<blue>Стратегия в создании коллекции</blue> редких и уникальных уток, созданных в сотрудничестве с популярными игроками и художниками WavesDucks."
@@ -1734,7 +1724,6 @@
             "marketplace": "Маркетплейс",
             "burned": "Сожжено",
             "hunt": "Охота",
-            "duck_wars": "Войны",
             "farm": "Фермы",
             "craft": "Создание предметов",
             "wallets": "Кошельки",
@@ -1926,9 +1915,10 @@
     },
     "mantle": {
         "select_duck": "Выберите утку",
-        "free_mantle": "Бесплатная мантия",
+        "free_mantle": "Бесплатная мантия для увеличения мощности вашего утенка в фермерстве vEGG",
         "upgrade": "Обновление",
         "mantle": "Мантия",
+        "text": "Поставьте на утку, чтобы усилить вашу утку в фермерстве vEGG",
         "export": "Экспорт",
         "blacklisted": "Заблокировано",
         "max_level": "Макс. ур",
@@ -1937,7 +1927,7 @@
             "current_level": "Текущий уровень:",
             "new_level": "Новый уровень:",
             "selected_level_price": "Цена выбранного уровня:",
-            "upgrade_mantle_warning": "Каждый уровень мантии увеличивает доход утки на 100%, а бойца, использующего утку, на 10%. <br /> Вы можете снять мантию с утки, уровень мантии не исчезнет."
+            "upgrade_mantle_warning": "Каждый уровень мантии увеличивает производство vEGG утки на 1% в фермерстве vEGG. <br /> Вы можете снять мантию с утки, уровень мантии не исчезнет."
         }
     },
     "sidebar": {
@@ -2084,202 +2074,6 @@
         "trade_in": "Торговать в {{farmName}}",
         "tokens": "Долевые токены коллективной фермы"
     },
-    "fight": {
-        "prize": "Prize",
-        "time_left": "Time Left",
-        "your_place": "Your Place",
-        "your_points": "Your Points",
-        "your_draws": "Your Draws",
-        "your_prize_pool_share": "Your Prize Pool Share",
-        "check_rules": "Rules",
-        "rules_title": "Check Rules",
-        "rules_text": "<ul><br/>\t<li>In this version of the game, the combat system is tested and statistics are gathered for further improvements;</li><br/>\t<li>Every 30 minutes, a new \"lap\" with its own prize pool is announced;</li><br/>\t<li>Choose a Collective Farm you want to fight for;</li><br/>\t<li>Win battles to get Share Tokens of the collective farm you chose. There’s no penalty for losing;</li><br/>\t<li>You will automatically receive your tokens every 24 hours, after 13:00 UTC;</li><br/>\t<li>Bring your opponent's health to 0 in order to win;</li><br/>\t<li>In case of a tie, a player with an older jeduck serial number wins;</li><br/>\t<li>The duckling you see on the screen is not an NFT, but only an illustration for the battle.<br/>In each battle, a player chooses a Jeduck that serves as a mentor. Jeduck's set of genes defines the deck of skill cards available to the player.<br/></li></ul>",
-        "leaderboard": "Leaderboard",
-        "play": "Play",
-        "play_in": "Play in {{in}}",
-        "go_back": "Go Back",
-        "matchmaking_title": "Looking for opponent",
-        "next_time": "Better luck next time",
-        "play_one_more": "Play one more",
-        "you_won": "You won",
-        "fight_prize": "Fight Prize",
-        "mantle_level": "Mantle level",
-        "matchmaking_time_left": "Approximate time left",
-        "opponent_found": "Your opponent is found!",
-        "sec": "sec",
-        "overall_stats": "Your Overall Stats",
-        "wins": "Wins",
-        "loses": "Loses",
-        "draws": "Draws",
-        "choose_moves": "Choose your moves",
-        "choose_move": "Choose move",
-        "choose_target_points": "Choose target points",
-        "choose_targets": "Choose targets",
-        "make_your_turn": "Make your turn",
-        "wait_opponent": "Wait for your opponent",
-        "result_title": "Round 1 results",
-        "attack_Furry": "Furry Attack",
-        "attack_Basic": "Basic Attack",
-        "attack_Alt": "Alt Attack",
-        "attack_log_Furry": "You get 2 attack points",
-        "attack_log_Basic": "You get 1 attack points",
-        "attack_log_Alt": "You get 1 attack points",
-        "target_Up": "Up",
-        "target_Mid": "Mid",
-        "target_Down": "Down",
-        "make_turn": "Make Turn",
-        "turn_made": "Wait for opponent",
-        "round_result": "Round {{id}} results",
-        "information": "Information",
-        "round": "Round",
-        "win": "Congratulations!!!<br/>You won!",
-        "lose": "You’ve lost :(<br/>Better luck next time",
-        "draw": "Draw :(",
-        "place": "Your Place",
-        "points": "Your Points",
-        "prize_pool": "Your Prize Pool Share",
-        "back_to_menu": "Back to menu",
-        "defense_points": "Defense points",
-        "attack_points": "Attack points",
-        "next_turn": "Next Turn",
-        "frozen_one": "Frozen for 1 Turn. Make Turn",
-        "frozen_multiple": "Frozen for 2 Turns. Make Turn",
-        "move_log_attack": "Gives {{val}} Attack Point",
-        "move_log_attack_damage": "{{val}} damage",
-        "move_log_heal": "Heal for {{val}} HP",
-        "move_log_self_damage": "Self damage for {{val}} HP",
-        "move_log_defence": "Gives ${action.count} Defense Point",
-        "move_log_heal_enemy": "Heal opponent for {{val}} HP",
-        "result_heal_try": "Tried to heal but HP was full",
-        "result_heal": "Healed for {{val}} HP",
-        "result_healed_try": "Opponent tried to heal you but HP was full",
-        "result_healed": "You healed by opponent for {{val}} HP",
-        "result_heal_enemy_try": "You tried to heal opponent but HP was full",
-        "result_heal_enemy": "Opponent healed for {{val}} HP",
-        "result_opponent_heal_try": "Opponent tried to heal but HP was full",
-        "result_opponent_heal": "Opponent healed for {{val}} HP",
-        "result_attack_try": "Tried to perform damage but your opponent defended",
-        "result_attack": "You performed damage {{val}}",
-        "result_attacked_try": "Opponent tried to perform damage but you defended",
-        "result_attacked": "Opponent performed damage {{val}}",
-        "result_attack_targets": "You tried to attack targets {{val}}",
-        "result_attack_targets_blocked": "but opponent blocked {{val}}",
-        "result_opponent_attack_targets": "Opponent tried to attack targets {{val}}",
-        "result_opponent_attack_targets_blocked": "but you blocked {{val}}",
-        "move_Attack_Move": "Attack",
-        "move_Average": "Average",
-        "move_Defense_Move": "Defense",
-        "move_Heal_Move": "Heal",
-        "move_Swirl": "Swirl",
-        "move_Double-Hit": "Double-Hit",
-        "move_Sniper": "Sniper",
-        "move_Balance_Stance": "Balance Stance",
-        "move_Hit_And_Run": "Hit And Run",
-        "move_Defender": "Defender",
-        "move_Berserk": "Berserk",
-        "move_Stone_Wall": "Stone Wall",
-        "move_Safe_Is_Priority": "Safe Is Priority",
-        "move_Perfect_Balance": "Perfect Balance",
-        "move_Fortress": "Fortress",
-        "move_Love": "Love",
-        "move_Mega_Heal": "Mega Heal",
-        "move_Sharp_Wall": "Sharp Wall",
-        "move_Pioneer": "Pioneer",
-        "move_Last_Train": "LastTrain",
-        "move_Billionaire_Boys_Club": "Billionaire Boys Club",
-        "move_Anniversary_Duck": "Anniversary Duck",
-        "move_Colored_Anniversary": "Colored Anniversary",
-        "move_High_five": "High five!",
-        "move_Rarity_Destroyer": "Rarity Destroyer",
-        "move_One_Step_From_Jackpot": "One Step From Jackpot",
-        "move_DNA_Guard": "DNA Guard",
-        "move_The_first_duck_ever": "The first duck",
-        "move_The_first_duck_its_genotype": "First type",
-        "move_The_first_duck_its_generation": "First Gen",
-        "move_Halloween_Elixir": "Halloween Elixir",
-        "move_Ultimate": "Ultimate",
-        "move_Grown_up": "Grown up",
-        "move_Xmas_rage": "Xmas rage",
-        "move_Xmas_hat": "Xmas hat",
-        "move_Nunchaku": "Nunchaku",
-        "move_Magic_Cape": "Pure Magic",
-        "move_Quacker_Hat": "Quack! Quacker Hat",
-        "move_Snowman": "Snowman",
-        "move_frozen": "❄️ This card is frozen by the snowman ❄️",
-        "move_Reflector": "Reflector",
-        "move_Lady_Power": "Lady Move",
-        "move_Zen_Wisdom": "Zen Wisdom",
-        "move_Craziness": "Craziness",
-        "move_Noise_Cancellation": "Noise Cancellation",
-        "move_Black_Hole": "Black Hole",
-        "move_Nerd_Attack": "Nerd Attack",
-        "promo_fight_title": "Alpha test",
-        "promo_fight_text": "<p>Welcome to the Duck Wars alpha test. Get familiar with the game, try to climb to the top of the leaderboard.</p><br/><br/><p>Soon, we will announce Clash of Farms contest with the prizes. Follow our twitter to not miss exact time of start: <a href=\"https://twitter.com/wavesducks\">@wavesducks</a></p><br/><br/><p>Join our Discord to report feedback: <a href=\"https://discord.gg/QuEkYhbWKx\">https://discord.gg/QuEkYhbWKx</a></p>",
-        "promo_fight_caption": "Every win gives 1 point",
-        "you": "Ты",
-        "matchmaking_not_available_title": "Игра на паузе",
-        "matchmaking_not_available_text": "Игра недоступна несколько минут",
-        "wait_for_opponent_sign": "Дождитесь подписи соперника",
-        "sign_required": "Вы должны подписать игровые данные, чтобы продолжить.",
-        "sign_time_left": "Time left",
-        "online": "Players in fights now",
-        "tournament": "Tournament",
-        "tournament_time_left_until_lap": "Until next lap",
-        "tooltip_tokens_earned": "Earned farm share tokens are automatically sent to participants once a day",
-        "tooltip_until_next_lap": "The battle system is built around laps. Every 6 hours a new lap is announced with its own prize pool",
-        "tooltip_current_fight_prize": "You get rewarded for wining with token of the farm you choose. Reward is decreasing after each battle but is restored when the next lap begins",
-        "tournament_time_left": "Time left until next lap",
-        "tournament_total_prize": "Total Prize",
-        "tournament_round_prize": "Current fight prize",
-        "choose_farm_title": "Choose Collective Farm",
-        "choose_farm_text": "To fight for your collective farm and earn  its tokens",
-        "choose_farm_button": "Choose",
-        "choose_farms_text": "The selected collective farm is fixed until the end of the lap. One lap lasts 6 hours and during this time you can earn an unlimited number of tokens, but not exceeding the number of total remaining tokens of the chosen farm.",
-        "players_count": "Number of players",
-        "claim": "Claim",
-        "wait_for_moves": "Wait for players moves",
-        "moves_skipped": "Players skipped their moves",
-        "opponent": "Opponent",
-        "next_round": "Next round",
-        "total_earned": "Total Earned Amount",
-        "your_wins": "Your Wins",
-        "tournament_text": "Clash Of Farms event will start soon!<br>Join our Discord to report feedback: <a target=\"_blank\" href=\"https://discord.gg/QuEkYhbWKx\">discord.gg/QuEkYhbWKx</a>",
-        "tournament_caption": "Prepare for Battle! You can practice before the event starts.",
-        "farms_ranking": "Farms Ranking",
-        "new_round_coming_title": "Ожидайте следующего раунда",
-        "new_round_coming_text": "Награды предыдущего раунда подсчитываются, новый раунд начнется через несколько минут",
-        "leaderboard_farm_title": "Collective Farms Ranking",
-        "leaderboard_farms_text": "",
-        "tokens_earned": "Tokens Earned",
-        "farm": "Farm",
-        "rarity": "Редкость",
-        "my_ducks": "Мои утки",
-        "total_tokens_earned": "Всего заработано",
-        "total_matches": "Сыграно матчей",
-        "earned_this_match": "Заработано за матч",
-        "earned_total": "Всего заработано",
-        "total_wins_lap": "Всего побед за круг",
-        "total_earned_lap": "Всего заработано за круг",
-        "tournament_tab_Farm": "Коллективная ферма",
-        "tournament_tab_Ducks": "Мои утки",
-        "ducks_tab_CurrentRound": "Текущий раунд",
-        "ducks_tab_Statistics": "Статистика",
-        "ducks_tab_Overall": "Все раунды",
-        "choose_duck_fighter": "Выбери свою утку",
-        "choose_duck_tab_All": "Все утки",
-        "choose_duck_tab_Available": "Коллективная ферма",
-        "choose_duck_tab_My": "Мои утки",
-        "no_ducks": "Нет доступных уток",
-        "matches": "Матчи",
-        "earned": "Заработано",
-        "overall": "Общий",
-        "my_ducks_empty": "Вы можете отправить своих уток в Duck Wars со своей фермы.",
-        "ducks_count": "Ducks count",
-        "auto_farm_select": "Automatically join to this collective farm in the next lap",
-        "locked_in_fight": "Locked in fight",
-        "choose_duck_fighter_text": "You see a list of ducks available for you to fight. Each duck can only be in one battle at a time. Press the refresh button if all the ducks are busy, also, you can choose another collective farm in the next lap, with more Jeducks and fewer players.",
-        "community": "Chat"
-    },
     "swap": {
         "maintenance_in_progress_alert": "Ведутся технические работы по замене токена $EGG. Все функции кроме скрещивания и маркетплейса временно недоступны.",
         "heading_1": "Замена EGG",
@@ -2345,11 +2139,11 @@
                 "mistletoe_title": "Омела",
                 "mistletoe_description": "Дает скидку 10% на насесты всех цветов",
                 "hat_title": "Шапка",
-                "hat_description": "Добавляет новый уникальный ген вашей утке и может сделать ее редкой на 100%. Дает особую карту в Duck Wars.",
+                "hat_description": "Добавляет новый уникальный ген вашей утке и может сделать ее редкой на 100%.",
                 "scarf_title": "Шарф",
                 "scarf_description": "+69% к силе фарма одной утки",
                 "sweater_title": "Свитер",
-                "sweater_description": "Оденьте на утку на насесте, и она сможет одновременно заниматься фермой и участвовать в Duck Wars.",
+                "sweater_description": "",
                 "sock_title": "Носок",
                 "sock_description": "Позволяет делать паузу в кормлении утят на неделю каждый месяц без штрафных санкций",
                 "christmas-tree_title": "Рождественская елка",
@@ -2462,7 +2256,7 @@
             },
             "art_xhat": {
                 "title": "Рождественская шапка",
-                "description": "Одноразовое использование<br/><br/>Добавляет новый уникальный ген вашей утке и может дать ей редкость до 100%. Дает специальную карту в Duck Wars. Утке также присваивается новый номер и обновляются достижения. Может использоваться только на бесплодных утках. Не может использоваться на утках Genesis или Джекпотах."
+                "description": "Одноразовое использование<br/><br/>Добавляет новый уникальный ген вашей утке и может дать ей редкость до 100%. Утке также присваивается новый номер и обновляются достижения. Может использоваться только на бесплодных утках. Не может использоваться на утках Genesis или Джекпотах."
             },
             "art_cape": {
                 "title": "Волшебный плащ",
@@ -2630,7 +2424,7 @@
             },
             "art_xsweater": {
                 "title": "Рождественский свитер",
-                "description": "Наденьте его на утку на ферме, и она сможет одновременно работать и участвовать в Утиных войнах"
+                "description": ""
             },
             "art_blueshirt": {
                 "title": "Голубая рубашка",
@@ -2710,7 +2504,7 @@
             },
             "art_plr_bear": {
                 "title": "Белый медведь",
-                "description": "Увеличивает атаку на 1,5 в Утиных войнах"
+                "description": ""
             },
             "art_xmas_stble": {
                 "title": "Рождественский загон",
@@ -2718,7 +2512,7 @@
             },
             "art_deer": {
                 "title": "Олень",
-                "description": "Добавляет +10 к здоровью в Утиных войнах, при этом эффектные карты оказывают вдвое меньший эффект в первые 3 раунда."
+                "description": ""
             },
             "art_gngr_bread": {
                 "title": "Имбирный пряник",
@@ -3175,12 +2969,7 @@
         "play_and_earn": {
             "title": "Play and Earn",
             "text": "Начните играть бесплатно и получайте награды в многообразных play-and-earn режимах, где главные персонажи — утки ",
-            "items": {
-                "wars": {
-                    "title": "Duck Wars",
-                    "description": "Карточные бои"
-                }
-            }
+            "items": {}
         },
         "raise_duckling": {
             "title": "Выращивайте утенка",
@@ -3292,66 +3081,83 @@
         }
     },
     "duckling_page": {
-        "notification": "Do not forget to feed your duckling on a daily basis!",
-        "laps_ago": "laps ago",
-        "feed": "Feed",
-        "infant": "Infant",
-        "baby": "Baby",
-        "kid": "Kid",
-        "teen": "Teen",
-        "adult": "Adult",
-        "probability_title": "Genesis Duck Probability",
-        "fight": "Go Fight!",
-        "buy_feed": "Накормить",
-        "pay_in": "Pay in",
-        "amount": "Amount",
-        "grow_up": "Grow up",
-        "grow_up_to": "Grow up to",
-        "turn_into_duck": "Turn duckling into a Duck",
-        "turn_into_duck_text": "The duckling will be turned in one of genesis ducks. Process will take about 2 minutes. Fee is 0.005 WAVES.",
+        "notification": "Не забудьте ежедневно кормить своих утят!",
+        "laps_ago": "кругов назад",
+        "feed": "Кормить",
+        "infant": "Младенец",
+        "baby": "Малыш",
+        "kid": "Ребёнок",
+        "teen": "Подросток",
+        "adult": "Взрослый",
+        "probability_title": "Вероятность получения Genesis утки",
+        "fight": "Идти в бой!",
+        "buy_feed": "Кормить",
+        "pay_in": "Оплатить",
+        "amount": "Количество",
+        "grow_up": "Расти",
+        "grow_up_to": "Расти до",
+        "turn_into_duck": "Превратить утёнка в утку",
+        "turn_into_duck_text": "Утёнок превратится в одну из Genesis уток. Процесс займет около 2 минут. Комиссия составляет 0,005 WAVES.",
+        "turn_into_duck_with_freegene": "Превратить утёнка в утку с свободным геном",
+        "turn_into_duck_with_fixgene": "Превратить утёнка в утку с фиксированным геном",
+        "tags": {
+            "genesis": "Genesis",
+            "blacklisted": "В черном списке"
+        },
         "blocks": {
             "free_duckling": {
-                "title": "Free Duckling",
-                "text": "Free duckling which can be used in duck wars and will become NFT after first feed"
+                "title": "Бесплатный утёнок",
+                "text": "Бесплатный утёнок, который станет NFT после первого кормления."
             },
             "feeding_rules": {
-                "title": "Feeding Rules",
+                "title": "Правила кормления",
                 "steps": {
-                    "0": "You need to feed your duckling to raise them into an adult genesis duck.",
-                    "1": "You can buy feed with EGGs up to a certain limit.",
-                    "2": "The available feed is limited by the EGG or Share Tokens amount equivalent to what’s been earned by fighting in the last 48 hours.",
-                    "3": "After you start raising your duckling, you will need to feed it every 48 hours. Otherwise, it will be losing 0.1% of growth every 24 hours."
+                    "0": "Вам нужно кормить утёнка, чтобы вырастить его в взрослую Genesis утку.",
+                    "1": "Вы можете покупать корм за EGGs с определённым лимитом.",
+                    "2": "Доступный корм ограничен количеством EGGs или Share Tokens, эквивалентным заработанному в боях за последние 48 часов.",
+                    "3": "После начала выращивания утёнка его нужно кормить каждые 48 часов. В противном случае он будет терять 0,1% роста каждые 24 часа."
                 },
-                "guide": "Full Guide"
+                "steps_bred": {
+                    "0": "Вам нужно кормить утёнка, чтобы он стал взрослой уткой.",
+                    "1": "Вы можете кормить его SPICEs без ограничений."
+                },
+                "steps_spice": {
+                    "0": "Вам нужно кормить утёнка, чтобы вырастить его в взрослую Genesis утку.",
+                    "1": "Вы можете кормить его SPICEs с определённым лимитом.",
+                    "2": "Доступное кормление ограничено количеством SPICE, эквивалентным заработанному в игре Duck Hunt."
+                },
+                "guide": "Полное руководство"
             },
             "current_level": {
-                "title": "Current level"
+                "title": "Текущий уровень"
             },
             "feed_limit": {
-                "title": "Feed Limit",
-                "action": "Increase",
-                "select_feed": "Выберите ограничение ленты",
-                "use_feed": "Использовать ленту"
+                "title": "Лимит кормления",
+                "action": "Увеличить",
+                "duck_hunt": "Собрать в Hunt",
+                "store": "Купить в магазине",
+                "select_feed": "Выбрать лимит кормления",
+                "use_feed": "Использовать корм"
             }
         },
         "errors": {
-            "should_be_positive": "Invalid amount of EGG, it should be positive",
-            "max": "Invalid amount of EGG, to feed for more than {{maxToFeed}} please earn in the Play To earn section",
-            "no_eggs": "You don't have enough EGG to feed, your current balance is {{eggBalance}}",
-            "invalid_number": "Invalid number, do not feed your duckling more than for 100%, it's very unhealthy"
+            "should_be_positive": "Недопустимое количество EGG, оно должно быть положительным.",
+            "max": "Недопустимое количество EGG, чтобы кормить больше чем {{maxToFeed}}, пожалуйста, заработайте в разделе Play To Earn",
+            "no_eggs": "У вас недостаточно EGG для кормления, ваш текущий баланс {{eggBalance}}",
+            "invalid_number": "Недопустимое число, не кормите утёнка больше чем на 100%, это очень вредно"
         },
         "feed_modal": {
-            "never_feed": "Was never fed and not growing",
-            "fed_last_time": "Fed last time",
-            "text": "A duckling which was fed once should be fed every 4 laps, otherwise it will lose 1% every 4 laps.",
-            "remember": "Remember!",
-            "your_earned_p1": "The number of your earned in",
+            "never_feed": "Никогда не кормился и не рос.",
+            "fed_last_time": "Последний раз кормился",
+            "text": "Утёнок, который был кормлен один раз, должен кормиться каждые 4 круга, иначе он будет терять 1% каждые 4 круга.",
+            "remember": "Помните!",
+            "your_earned_p1": "Количество заработанного вами",
             "your_earned_p2": "",
             "play_to_earn_link_text": "Play To Earn",
-            "egg_balance": "Your EGG balance:",
-            "max_to_feed": "Max EGG to feed:",
-            "current_lvl": "Current level:",
-            "new_lvl": "New level:"
+            "egg_balance": "Ваш баланс EGG:",
+            "max_to_feed": "Максимальное количество EGG для кормления:",
+            "current_lvl": "Текущий уровень:",
+            "new_lvl": "Новый уровень:"
         }
     },
     "guide_page": {
@@ -3408,10 +3214,6 @@
                         "title": "Маркетплейс: как продать утку",
                         "link": "https://waves-ducks-1.gitbook.io/guides/marketplace-how-to-trade-ducks-for-waves"
                     },
-                    "duck_wars": {
-                        "title": "Duck Wars: как отправить утку в битву",
-                        "link": "https://waves-ducks-1.gitbook.io/guides/duck-wars-how-to-get-rewards-for-battles"
-                    },
                     "duck_hunt": {
                         "title": "Duck Hunt: как ловить яйца"
                     }
@@ -3438,9 +3240,8 @@
                         "title": "Duck Paper 2.0",
                         "link": "https://medium.com/wavesprotocol/metaverse-duckpaper-f3e7fc9992b2"
                     },
-                    "how_to_play_duck_wars": {
-                        "title": "Как играть в Duck Wars",
-                        "link": "https://waves-ducks-1.gitbook.io/guides/duck-wars-how-to-get-rewards-for-battles"
+                    "how_to_play_duck_hunt": {
+                        "title": "Как играть в Duck Hunt"
                     }
                 }
             },
@@ -3470,7 +3271,7 @@
                 },
                 "share_token": {
                     "title": "Токены долей коллективных ферм",
-                    "text": "Особый вид токенов, который даёт право на регулярные выплаты в EGG. Их можно получить как награду за победу в Duck Wars или при прямом инвестировании в одну из коллективных ферм."
+                    "text": "Это особый вид токенов, который дает право на регулярные выплаты в EGG. Их можно получить как награду за прямое инвестирование в одну из коллективных ферм."
                 },
                 "vEGG": {
                     "title": "vEGG",
@@ -3513,6 +3314,10 @@
                     "farm": "Ферма"
                 },
                 "info": "APY фермы может со временем изменяться в любую сторону. Некоторые фермы используют долгосрочные стратегии, которые могут влиять на текущие показатели."
+            },
+            "hunt": {
+                "play_hunt": "Отправьте свою утку в Duck Hunt, надев на нее AR-очки. Утки в Duck Hunt будут откладывать золотые яйца.",
+                "catch_eggs": "Когда вы окажетесь достаточно близко, соберите золотые яйца. Яйца принесут вам награды и увеличат ваш охотничий опыт, предоставляя мощные бонусы для улучшения охоты!"
             }
         }
     },

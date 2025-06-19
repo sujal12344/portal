@@ -23,7 +23,6 @@ const getRandomBool = () => Boolean(Math.round(Math.random()));
 
 const getStrategyMocks = () => ({
     collection: getRandomBool(),
-    duckWarsCards: ['average', 'bulletproof', 'oneStep', ...Array(Math.floor(getRandom(0, 10)))],
     payback: Math.floor(getRandom(0, 30)),
     estReward: getRandom(0, 10),
     estpayback: getRandom(0, 30).toFixed(1),

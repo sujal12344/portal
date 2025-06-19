@@ -125,7 +125,8 @@ body {
 }
 
 .hatched-card-placeholder-event {
-    background: conic-gradient(
+    background:
+        conic-gradient(
             from 212.73deg at 50% 47.92%,
             #1e7eb4 -77.33deg,
             #23a5dd 6.19deg,
@@ -225,18 +226,6 @@ body {
     & > h5 {
         opacity: 0.8 !important;
     }
-}
-
-.statistics-wars-table-row-event:hover {
-    background-color: $lightBgColor !important;
-}
-.statistics-wars-dropdown-button-event,
-.statistics-wars-dropdown-menu-event {
-    background-color: $darkBarBgColor !important;
-}
-
-.statistics-wars-dropdown-item-event:hover {
-    background-color: $darkerBgColor !important;
 }
 
 .cfpage-item-event {

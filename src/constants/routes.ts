@@ -52,8 +52,6 @@ const ROUTES = {
     SETTINGS: '/settings/:address',
     AS: '/as/:address/:publicKey?',
 
-    CHOOSE_COLLECTIVE_FARM: '/choose-collective-farm',
-    CHOOSE_DUCK: '/choose-duck',
     DUCK: '/duck/:nftId/:tab?',
     TURTLE: '/turtle/:nftId/:tab?',
     MUTANT: '/mutant/:nftId/:tab?',
@@ -64,7 +62,6 @@ const ROUTES = {
     DUCK_NO_TAB: '/duck/:nftId',
     DUCK_MAIN_TAB: '/duck/:nftId/main',
     DUCK_HUNT_TAB: '/duck/:nftId/hunt',
-    DUCK_WARS_TAB: '/duck/:nftId/wars',
     DUCK_FARMING_TAB: '/duck/:nftId/farming',
     DUCK_VEGG_FARMING_TAB: '/duck/:nftId/vegg-farming',
     DUCK_TRADE_TAB: '/duck/:nftId/trade',
@@ -120,12 +117,6 @@ const ROUTES = {
 
     PLAY_AND_EARN_MODAL: '/play-and-earn',
 
-    FARMS_LEADERBOARD: '/promo/fight/farms/leaderboard',
-    FIGHT: '/promo/fight',
-    VICTORY: '/promo/victory',
-    LOST: '/promo/lost',
-    NO_WINNER: '/promo/no-winners',
-
     HUNT: '/hunt',
     HUNT_LANDING: '/hunt/intro/:lang?',
     HUNT_LANDING_US: '/hunt/intro/us',
@@ -151,9 +142,6 @@ const ROUTES = {
 
     ADMIN_HUNT: '/admin/hunt',
     ADMIN_DUCKLING: '/admin/hunt/duckling',
-    ADMIN_WARS: '/admin/wars/banned',
-    ADMIN_WARS_MATCHES: '/admin/wars/matches',
-    ADMIN_WARS_ROUNDS: '/admin/wars/rounds',
     ADMIN_HUNT_CAUGHT_EGGS: '/admin/hunt/caught-eggs',
     ADMIN_HUNT_DELETED_EGGS: '/admin/hunt/deleted-eggs',
     ADMIN_HUNT_DASHBOARD: '/admin/hunt/dashboard',
@@ -171,8 +159,6 @@ const ROUTES = {
     PRIVACY_POLICY: '/privacy-policy',
 
     STATISTICS: '/statistics/:option?',
-    WARS_STATS_DETAILS: '/wars-stats-details/:lapid',
-    WARS_STATS_PLAYERS_DETAILS: '/wars-stats-players/:lapid',
 
     JACKPOT: '/jackpot-overview',
 } as const;

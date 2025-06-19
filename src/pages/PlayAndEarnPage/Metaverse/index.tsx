@@ -8,7 +8,6 @@ import staticsService from '$/services/statics';
 
 import st from './Metaverse.module.scss';
 
-const warsImg = staticsService.get('PLAY_AND_EARN', 'WARS');
 const huntImg = staticsService.get('PLAY_AND_EARN', 'HUNT');
 const waveslandsImg = staticsService.get('PLAY_AND_EARN', 'WAVESLANDS');
 const roundsImg = staticsService.get('PLAY_AND_EARN', 'ROUNDS');
@@ -17,13 +16,6 @@ const Metaverse: FC = () => (
     <>
         <CardsContainer className={st.cards}>
             <div className={st.cardsWrapper}>
-                <MetaverseCard
-                    id="metaverse.cards.wars"
-                    img={warsImg}
-                    className={st.card}
-                    url={ROUTES.FIGHT}
-                    buttonType="play"
-                />
                 <MetaverseCard
                     id="metaverse.cards.duck_hunt"
                     img={huntImg}

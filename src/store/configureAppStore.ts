@@ -4,7 +4,6 @@ import { isTest } from '$/browser/localStorage';
 
 import authMiddleware from './middlewares/auth.middleware';
 import settingsMiddleware from './middlewares/settings.middleware';
-import warsMiddleware from './middlewares/wars.middleware';
 import { persistedState, saveState } from './persisted.store';
 import reducers from './reducers/reducers';
 
@@ -19,8 +18,7 @@ function configureAppStore(): Store {
                 serializableCheck: isTest(),
             })
                 .concat(settingsMiddleware)
-                .concat(authMiddleware)
-                .concat(warsMiddleware),
+                .concat(authMiddleware),
     });
 
     store.subscribe(() => {

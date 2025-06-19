@@ -1,5 +1,4 @@
 import auth from './auth.middleware';
 import settings from './settings.middleware';
-import warsMiddleware from './wars.middleware';
 
-export default [settings, auth, warsMiddleware];
+export default [settings, auth];

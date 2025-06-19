@@ -9,8 +9,6 @@ import { ONBOARDING } from '$/browser/localStorage';
 
 import Base from '$/components/layout/Base';
 import useLocalStorage from '$/hooks/local-storage';
-import StatisticsStatsDetails from '$/pages/StatisticsStatsDetails';
-import StatsPlayerDetails from '$/pages/StatsPlayersDetails';
 import MarketDucksPage from './pages/DuckHuntNeedADuck/MarketDucksPage';
 import DuckHuntLaunchLanding from './pages/DuckHuntLaunchLanding';
 import DuckHuntLanding from './pages/DuckHuntLanding/index';
@@ -28,9 +26,6 @@ import { QR_HUNT_EVENT } from '$shared/enums';
 import CONFIG from '$/pages/QRHuntingLanding/configs';
 import { PortfolioTabs } from './pages/PortfolioPage/utils/types';
 import MutantPlayground from './pages/MutantsPlayground';
-import Rules from './components/old-pages/Wars/Rules';
-import Leaderboard from './components/old-pages/Wars/Leaderboard';
-import PersonalLeaderboard from './components/old-pages/Wars/PersonalLeaderboard';
 import useFeatureFlag from './hooks/features/useFeatureFlag';
 import DuckHuntProfileSkills from './pages/DuckHuntProfileSkills';
 import DuckHuntLeaderboardPage from './pages/DuckHuntLeaderboardPage';
@@ -61,20 +56,9 @@ const ArtefactPage = lazy(async () => import('./pages/ArtefactPage'));
 const PetePage = lazy(async () => import('./pages/PetePage'));
 const Balance = lazy(async () => import('./pages/BalancePage'));
 const History = lazy(async () => import('./pages/HistoryPage'));
-const WarsPage = lazy(async () => import('./components/old-pages/Wars'));
-const Gameplay = lazy(async () => import('./components/old-pages/Wars/Gameplay'));
 const WelcomePage = lazy(async () => import('./pages/WelcomePage'));
-const ChooseCollectiveFarmPage = lazy(
-    async () => import('./components/old-pages/Wars2/ChooseCollectiveFarm/ChooseCollectiveFarm'),
-);
-const ChooseDuckPage = lazy(async () => import('./components/old-pages/Wars2/ChooseDuck/ChooseDuck'));
-const LostPage = lazy(async () => import('./components/old-pages/Wars2/Lost/Lost'));
-const NoWinnersPage = lazy(async () => import('./components/old-pages/Wars2/NoWinners/NoWinners'));
 const BuyEgg = lazy(async () => import('./pages/BuyEggPage'));
 const AdminBabyDuckCleanPage = lazy(async () => import('./pages/AdminBabyDuckCleanPage'));
-const AdminWarsBanPage = lazy(async () => import('./pages/AdminWarsBanPage'));
-const AdminWarsMatchesPage = lazy(async () => import('./pages/AdminWarsMatchesPage'));
-const AdminWarsRoundsPage = lazy(async () => import('./pages/AdminWarsRoundsPage'));
 const AdminHuntCaughtEggsPage = lazy(async () => import('./pages/AdminHuntCaughtEggsPage'));
 const AdminHuntDeletedEggsPage = lazy(async () => import('./pages/AdminHuntDeletedEggsPage'));
 const AdminHuntDashboardPage = lazy(async () => import('./pages/AdminHuntDashboardPage'));
@@ -114,86 +98,6 @@ const BrowserRoutes = () => {
                 <Route path="*" element={<MainLandingPage />} />
                 <Route path={ROUTES.PRIVACY_POLICY} element={<PrivacyPolicyPage />} />
                 <Route path={ROUTES.AS} element={<OtherUserViewerPage />} />
-                <Route
-                    path={ROUTES.FIGHT}
-                    element={
-                        <Base>
-                            <WarsPage />
-                        </Base>
-                    }
-                />
-                <Route
-                    path="promo/fight/farms"
-                    element={
-                        <Base>
-                            <ChooseCollectiveFarmPage />
-                        </Base>
-                    }
-                />
-                <Route
-                    path="promo/fight/farms/leaderboard"
-                    element={
-                        <Base>
-                            <Leaderboard />
-                        </Base>
-                    }
-                />
-                <Route
-                    path="promo/fight/leaderboard"
-                    element={
-                        <Base>
-                            <PersonalLeaderboard />
-                        </Base>
-                    }
-                />
-                <Route
-                    path="promo/fight/rules"
-                    element={
-                        <Base>
-                            <Rules />
-                        </Base>
-                    }
-                />
-                <Route
-                    path="promo/fight/gameplay/:gameId?"
-                    element={
-                        <Base>
-                            <Gameplay />
-                        </Base>
-                    }
-                />
-                <Route
-                    path={ROUTES.CHOOSE_COLLECTIVE_FARM}
-                    element={
-                        <Base>
-                            <ChooseCollectiveFarmPage />
-                        </Base>
-                    }
-                />
-                <Route
-                    path={ROUTES.CHOOSE_DUCK}
-                    element={
-                        <Base>
-                            <ChooseDuckPage />
-                        </Base>
-                    }
-                />
-                <Route
-                    path={ROUTES.LOST}
-                    element={
-                        <Base>
-                            <LostPage />
-                        </Base>
-                    }
-                />
-                <Route
-                    path={ROUTES.NO_WINNER}
-                    element={
-                        <Base>
-                            <NoWinnersPage />
-                        </Base>
-                    }
-                />
                 <Route
                     path={ROUTES.DUCKLING}
                     element={
@@ -371,15 +275,6 @@ const BrowserRoutes = () => {
                         </Base>
                     }
                 />
-                <Route
-                    path={ROUTES.WARS_STATS_DETAILS}
-                    element={
-                        <Base>
-                            <StatisticsStatsDetails />
-                        </Base>
-                    }
-                />
-                <Route path={ROUTES.WARS_STATS_PLAYERS_DETAILS} element={<StatsPlayerDetails />} />
                 <Route path={ROUTES.BREEDING_CALCULATOR} element={<Calculator />} />
                 <Route
                     path={ROUTES.COLLECTIVE_FARMS}
@@ -567,30 +462,6 @@ const BrowserRoutes = () => {
                     }
                 />
                 <Route
-                    path={ROUTES.ADMIN_WARS}
-                    element={
-                        <Base>
-                            <AdminWarsBanPage />
-                        </Base>
-                    }
-                />
-                <Route
-                    path={ROUTES.ADMIN_WARS_MATCHES}
-                    element={
-                        <Base>
-                            <AdminWarsMatchesPage />
-                        </Base>
-                    }
-                />
-                <Route
-                    path={ROUTES.ADMIN_WARS_ROUNDS}
-                    element={
-                        <Base>
-                            <AdminWarsRoundsPage />
-                        </Base>
-                    }
-                />
-                <Route
                     path={ROUTES.ADMIN_HUNT_CAUGHT_EGGS}
                     element={
                         <Base>
@@ -769,10 +640,6 @@ const BrowserRoutes = () => {
 
                 {/* LandingRoutes */}
                 <Route path={ROUTES.LANDING} element={<MainLandingPage />} />
-
-                {/* DuckWarRoutes  */}
-                <Route path="/w2/promo/fight/farms" element={<ChooseCollectiveFarmPage />} />
-                <Route path="/w2/choose-collective-farm" element={<ChooseCollectiveFarmPage />} />
 
                 {/* EventsRouter  */}
                 <Route path={ROUTES.NFT_NYC} element={<DuckHuntLanding />} />

@@ -22,7 +22,7 @@ const MEGA_DUCK_HOUSE_DAPP_ADDRESS = configService.getValue('MEGA_DUCK_HOUSE_DAP
 const DUCK_HOUSE_DAPP_ADDRESS = configService.getValue('DUCK_HOUSE_DAPP_ADDRESS');
 const RENT_DAPP_ADDRESS = configService.getValue('RENT_DAPP_ADDRESS');
 const NEW_HUNT_DAPP_ADDRESS = configService.getValue('NEW_HUNT_DAPP_ADDRESS');
-const GAME_DAPP_ADDRESS = configService.getValue('GAME_DAPP_ADDRESS');
+const MANTLE_DAPP_ADDRESS = configService.getValue('MANTLE_DAPP_ADDRESS');
 const WEARABLES_DAPP_ADDRESS = configService.getValue('WEARABLES_DAPP_ADDRESS');
 
 const transactionsRepository = {
@@ -186,7 +186,7 @@ const transactionsRepository = {
                                         'invoke.functionName': { $in: ['lockDuck', 'buyAccessItemAndLockDuck'] },
                                     },
                                     {
-                                        'invoke.dApp': GAME_DAPP_ADDRESS,
+                                        'invoke.dApp': MANTLE_DAPP_ADDRESS,
                                         'invoke.functionName': 'putOnArtefact',
                                     },
                                     {
@@ -253,7 +253,7 @@ const transactionsRepository = {
                                         'invoke.functionName': { $in: ['lockDuck', 'buyAccessItemAndLockDuck'] },
                                     },
                                     {
-                                        'invoke.dApp': GAME_DAPP_ADDRESS,
+                                        'invoke.dApp': MANTLE_DAPP_ADDRESS,
                                         'invoke.functionName': 'putOnArtefact',
                                     },
                                     {
@@ -320,7 +320,7 @@ const transactionsRepository = {
                                         'invoke.functionName': { $in: ['lockDuck', 'buyAccessItemAndLockDuck'] },
                                     },
                                     {
-                                        'invoke.dApp': GAME_DAPP_ADDRESS,
+                                        'invoke.dApp': MANTLE_DAPP_ADDRESS,
                                         'invoke.functionName': 'putOnArtefact',
                                     },
                                     {

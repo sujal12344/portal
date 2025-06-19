@@ -1,8 +1,7 @@
 import CommonGameApiService from '$shared/services/game';
-import type { IInGameNumbers, IInGameNumbersData } from '$shared/types';
+import type { IInGameNumbers, IInGameNumbersData } from '$shared/types/games';
 
 import { API_URL } from '$/constants';
-import { AuthDataSignService } from '$/services/authentication';
 
 import helperService from '../helper';
 
@@ -10,27 +9,6 @@ class FrontendGameService extends CommonGameApiService {
     helperService = helperService;
 
     API_URL = API_URL;
-
-    changeCollectiveFarm = async (params: {
-        authType: string;
-        publicKey: string;
-        duckId: string;
-        farmContract: string;
-    }): Promise<null | void | undefined | unknown> => {
-        const { authType, publicKey, duckId, farmContract } = params;
-
-        if (!AuthDataSignService.isAuthDataSigned()) {
-            await AuthDataSignService.sign(authType, publicKey);
-        }
-
-        return this.helperService.http
-            .put(
-                `${this.API_PREFIX}/ducks/selectedFarm/${duckId}/${farmContract}`,
-                {},
-                { params: AuthDataSignService.authParams },
-            )
-            .then(({ data }) => data);
-    };
 
     getInGameNumbersData = async (): Promise<IInGameNumbersData | null> => {
         const { data: inGameNumbersData } = await this.helperService.http.get(

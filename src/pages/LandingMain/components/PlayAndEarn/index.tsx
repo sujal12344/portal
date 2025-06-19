@@ -1,12 +1,5 @@
-import cn from 'classnames';
 import { forwardRef } from 'react';
 import { useTranslation } from 'react-i18next';
-
-import { MetaverseCard } from '$/components/Cards';
-
-import ROUTES from '../../../../constants/routes';
-import commonSt from '../../Landing.module.scss';
-import st from './PlayAndEarn.module.scss';
 
 interface Props {
     id: string;
@@ -15,24 +8,19 @@ interface Props {
 const PlayAndEarn = ({ id }, ref): JSX.Element => {
     const { t } = useTranslation();
 
-    return (
-        <section id={id} ref={ref} className={cn(commonSt.section, 'ui-section', 'js-snap-section')}>
-            <h2 className={commonSt.title}>{t('landing_main.play_and_earn.title')}</h2>
+    return <></>;
+    // Component not deleted as it can be reused again when other modes like farmhand come along
+    // return (
+    //     <section id={id} ref={ref} className={cn(commonSt.section, 'ui-section', 'js-snap-section')}>
+    //         <h2 className={commonSt.title}>{t('landing_main.play_and_earn.title')}</h2>
 
-            <p className={cn(commonSt.text, st.text)}>{t('landing_main.play_and_earn.text')}</p>
+    //         <p className={cn(commonSt.text, st.text)}>{t('landing_main.play_and_earn.text')}</p>
 
-            <div className={st.cardsList}>
-                <MetaverseCard
-                    id="landing_main.play_and_earn.items.wars"
-                    img="/img/metaverse/cards_wars_img.png"
-                    className={st.card}
-                    url={ROUTES.FIGHT}
-                    buttonType="play"
-                    external
-                />
-            </div>
-        </section>
-    );
+    //         <div className={st.cardsList}>
+
+    //         </div>
+    //     </section>
+    // );
 };
 
 export default forwardRef<HTMLDivElement, Props>(PlayAndEarn);

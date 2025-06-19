@@ -41,7 +41,6 @@ export type IMarketPlaceAuctionV2 = Omit<ICachedMarketplaceAuction, 'assetId'>;
 export interface IDuckStrategy {
     collection: boolean;
     payback: number;
-    duckWarsCards: string[];
     estpayback: number;
     estReward: number;
     farming?: {

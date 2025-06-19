@@ -7,7 +7,7 @@ import { StateData } from '../types';
 
 export const mantlesRouter = express.Router();
 const NODE_URL = configService.getValue('NODE_URL');
-const GAME_DAPP_ADDRESS = configService.getValue('GAME_DAPP_ADDRESS');
+const MANTLE_DAPP_ADDRESS = configService.getValue('MANTLE_DAPP_ADDRESS');
 
 mantlesRouter.patch('/', async (req, res) => {
     try {
@@ -15,7 +15,7 @@ mantlesRouter.patch('/', async (req, res) => {
         const allMantles = await ItemPropsModel.find();
         console.info('Amount of Mantles: ', allMantles.length);
 
-        const response = await axios.get(`${NODE_URL}/addresses/data/${GAME_DAPP_ADDRESS}`);
+        const response = await axios.get(`${NODE_URL}/addresses/data/${MANTLE_DAPP_ADDRESS}`);
         const mantleData = response.data;
 
         for (const mantle of allMantles) {

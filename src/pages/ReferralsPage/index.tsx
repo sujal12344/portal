@@ -5,7 +5,6 @@ import { useParams } from 'react-router-dom';
 import Button from '$/components/common/Button';
 import ExternalLink from '$/components/common/ExternalLink';
 import StatsBarItemReferral from '$/components/common/StatsBarItemReferral';
-import styles from '$/components/layout/DuckWarsBase/components/Sidebar/components/GuideLink/GuideLink.module.scss';
 import UserReferenceRankingTable from '$/components/UserReferenceRankingTable';
 import UserReferenceTable from '$/components/UserReferenceTable';
 import { copyToClipboard, showSuccessMessage } from '$/services/utils';
@@ -48,9 +47,7 @@ const ReferralsPage: FC<WithTranslation> = ({ t }) => {
                     {t('referrals.copy_link')}
                 </Button>
                 <br />
-                <ExternalLink className={styles.Link} href={t('referrals.links.guide.href')}>
-                    {t('referrals.links.guide.title')}
-                </ExternalLink>
+                <ExternalLink href={t('referrals.links.guide.href')}>{t('referrals.links.guide.title')}</ExternalLink>
             </div>
             <div className={st.stats}>
                 <h4 className={st.text}>{t('referrals.egg_title')}</h4>

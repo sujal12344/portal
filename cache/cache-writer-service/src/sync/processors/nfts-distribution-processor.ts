@@ -5,7 +5,7 @@ import nftsRepository from '../../repositories/nfts';
 const NODE_URL = configService.getValue('SYNC_NODE_URL');
 
 const HUNT_DAPP_ADDRESS = configService.getValue('NEW_HUNT_DAPP_ADDRESS');
-const GAME_DAPP_ADDRESS = configService.getValue('GAME_DAPP_ADDRESS');
+const MANTLE_DAPP_ADDRESS = configService.getValue('MANTLE_DAPP_ADDRESS');
 const RENT_DAPP_ADDRESS = configService.getValue('RENT_DAPP_ADDRESS');
 const AUCTION_DAPP_ADDRESS = configService.getValue('AUCTION_DAPP_ADDRESS');
 const VEGG_FARMING_DAPP_ADDRESS = configService.getValue('VEGG_FARMING_DAPP_ADDRESS');
@@ -51,7 +51,7 @@ const WRONG_OWNERS = [
     ...FARMING_DAPPS,
     ...HOUSE_DAPPS,
     HUNT_DAPP_ADDRESS,
-    GAME_DAPP_ADDRESS,
+    MANTLE_DAPP_ADDRESS,
     RENT_DAPP_ADDRESS,
     AUCTION_DAPP_ADDRESS,
     ACCOUNT_BOOSTER_DAPP_ADDRESS,
@@ -147,12 +147,12 @@ async function fetchNftDistributionData(nftId: string, nftName: string) {
                 }
             }
 
-            if (owner === GAME_DAPP_ADDRESS) {
+            if (owner === MANTLE_DAPP_ADDRESS) {
                 const url = `${NODE_URL}/addresses/data/${owner}?matches=.%2A(address_.*_duck_${nftId}_artefact_mantle_artefactId_.*_status).%2A`;
                 const response = await axios.get(url);
                 const gameOwner = response.data[0]; // just wars for now i think
                 if (gameOwner) {
-                    await nftsRepository.lock({ assetId: nftId, dApp: GAME_DAPP_ADDRESS });
+                    await nftsRepository.lock({ assetId: nftId, dApp: MANTLE_DAPP_ADDRESS });
 
                     return gameOwner.key.split('_')[1];
                 }

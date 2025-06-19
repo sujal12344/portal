@@ -9,23 +9,15 @@ interface Props {
     farmsRef: RefObject<HTMLDivElement>;
     communityRef: RefObject<HTMLDivElement>;
     duckEmpireRef: RefObject<HTMLDivElement>;
-    playAndEarnRef: RefObject<HTMLDivElement>;
     raiseDucklingRef: RefObject<HTMLDivElement>;
 }
 
-const GradientBackground = ({
-    farmsRef,
-    raiseDucklingRef,
-    duckEmpireRef,
-    communityRef,
-    playAndEarnRef,
-}: Props): JSX.Element => {
+const GradientBackground = ({ farmsRef, raiseDucklingRef, duckEmpireRef, communityRef }: Props): JSX.Element => {
     const activeSection = useGradientObserver({
         farmsRef,
         raiseDucklingRef,
         duckEmpireRef,
         communityRef,
-        playAndEarnRef,
     });
 
     return (

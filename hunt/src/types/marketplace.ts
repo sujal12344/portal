@@ -21,7 +21,6 @@ interface CachedMarketplaceAuction {
 interface DuckStrategy {
     collection: boolean;
     payback: number;
-    duckWarsCards: string[];
     estpayback: number;
     estReward: number;
     farming?: {

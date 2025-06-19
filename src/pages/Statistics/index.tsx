@@ -5,7 +5,6 @@ import { Nav, NavItem } from 'reactstrap';
 
 import st from './Statistics.module.scss';
 import BurnedEggsStatistics from './components/BurnedEggsStatistics';
-import DuckWarsStatistics from './components/DuckWarsStatistics';
 import FarmStatistics from './components/FarmStatsistics';
 import Header from './components/Header';
 import HuntStatistics from './components/HuntStatistics';
@@ -33,7 +32,6 @@ const statisticsTabs = [
     { key: 'marketplace', component: MarketplaceStatistics },
     { key: 'burned', component: BurnedEggsStatistics },
     { key: 'hunt', component: HuntStatistics },
-    { key: 'duck_wars', component: DuckWarsStatistics },
     { key: 'farm', component: FarmStatistics },
     { key: 'craft', component: CraftStatistics },
     { key: 'wallets', component: WalletsStatistics },

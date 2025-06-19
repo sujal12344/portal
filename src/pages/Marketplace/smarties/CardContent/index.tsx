@@ -5,7 +5,6 @@ import { IDuckStrategy } from '$shared/types/marketplaces';
 
 import CardDuckH from '../../components/CardDuckH';
 import CardDuckHunt from '../../components/CardDuckHunt';
-import CardDuckWars from '../../components/CardDuckWars';
 import CardFarming from '../../components/CardFarming';
 import { useFilters } from '../../hooks';
 import { EStrategies } from '../../types';
@@ -17,11 +16,10 @@ interface IProps {
 }
 
 const getComponentsMap = (data: IDuckStrategy) => {
-    const { duckWarsCards, estReward, duckHunt: { total, eggsPerDay } = {} } = data;
+    const { estReward, duckHunt: { total, eggsPerDay } = {} } = data;
 
     return {
         [EStrategies.FARMING]: <CardFarming estReward={estReward} />,
-        [EStrategies.DUCK_WARS]: <CardDuckWars cards={duckWarsCards} />,
         [EStrategies.DUCK_HUNT]: <CardDuckHunt eggsPerDay={eggsPerDay} />,
         [EStrategies.JUST_TO_HAVE]: <CardDuckH total={total} eggsPerDay={eggsPerDay} />,
     };

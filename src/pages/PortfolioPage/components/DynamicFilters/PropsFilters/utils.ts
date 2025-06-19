@@ -53,7 +53,7 @@ export const lockedInItems = (
     },
     'On-Sale': { filterParam: getAddress('AUCTION_DAPP'), urlText: 'on-sale' },
     'In-Duck-Wars': animal === AnimalType.DUCKS && {
-        filterParam: getAddress('GAME_DAPP'),
+        filterParam: getAddress('MANTLE_DAPP'),
         urlText: 'in-wars',
     },
     'In-Duck-Hunt': animal === AnimalType.DUCKS && {
@@ -80,7 +80,7 @@ export const getLockedByUrl = (animal: PortfolioType, tab: string): string | und
         case 'on-sale':
             return getAddress('AUCTION_DAPP');
         case 'in-wars':
-            return getAddress('GAME_DAPP');
+            return getAddress('MANTLE_DAPP');
         case 'in-hunt':
             return getAddress('HUNT_DAPP');
         case 'idle':

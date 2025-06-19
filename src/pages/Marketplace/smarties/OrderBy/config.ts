@@ -61,10 +61,6 @@ const getSortingItems = ({
             return [rarity, price, estpayback];
         }
 
-        if (strategy === EStrategies.DUCK_WARS) {
-            return [rarity, price, estReward];
-        }
-
         if (strategy === EStrategies.COLLECTION) {
             return [price];
         }

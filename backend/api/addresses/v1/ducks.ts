@@ -29,7 +29,6 @@ DuckDetailsRoutes.get('/:address/ducks', async (req, res) => {
         const withParam = parseStringArray(req.query.with);
         const free = withStakedOn.includes('none');
         const onSale = withStakedOn.includes('auction');
-        const inDuckWars = withStakedOn.includes('duckWars');
         const inHunt = withStakedOn.includes('hunt');
         const inRental = withStakedOn.includes('rental');
         const isRented = withStakedOn.includes('rented');
@@ -48,7 +47,6 @@ DuckDetailsRoutes.get('/:address/ducks', async (req, res) => {
             getCanBreedStatus: withBreedStatus,
             getFarmingRewards: withFarmingStats,
             getAchievements: withAchievements,
-            getInWarsDucks: inDuckWars,
             getOnFarming: inFarming,
             getOnVeggFarming: inVeggFarming,
             getOnHunt: inHunt,

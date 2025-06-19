@@ -144,10 +144,6 @@
         "title": "Play&Earn",
         "message": "If you are a game developer and want to integrate with Arkimals Metaverse, write to us hi@wavesducks.com",
         "cards": {
-            "wars": {
-                "title": "Duck Wars",
-                "description": "Tactical card battles"
-            },
             "waveslands": {
                 "title": "WavesLands",
                 "description": "Economic simulator"
@@ -202,12 +198,10 @@
         "mutarium_bought": "Congratulations! You have bought a new mutarium!",
         "sent_to_farming": "You have successfully sent {{duckName}} to farming!",
         "sent_to_duck_hunt": "You have successfully sent {{duckName}} to Duck Hunt!",
-        "sent_to_wars": "You have successfully sent {{duckName}} to Duck Wars!",
         "duck_cloned": "You have successfully cloned {{duckName}}!",
         "duck_dressed": "You have successfully dressed {{duckName}}!",
         "duck_potion": "Farm Power has been reset!",
         "artefact_copied": "You have successfully copied {{artefactName}}!",
-        "no_free_ducks": "There are no free ducks to send to the Duck Wars!",
         "invitation_link_copied": "Invitation link copied to clipboard",
         "successfully_claimed_asset": "You have successfully claimed {{asset}}!",
         "successfully_claimed_vegg": "You have successfully claimed VEGGs!",
@@ -269,7 +263,7 @@
                 "more_items": "Select a {{item}}",
                 "select_duck": "Select a duck",
                 "wear_glasses_description": "A duck wearing AR glasses is ready to play Hunt",
-                "use_mantle_description": "A duck wearing the mantle is ready to play Duck Wars",
+                "use_mantle_description": "A duck wearing the mantle receive a boost to farming vEGG",
                 "use_potion_description": "Choose a duck that has been on farming before to reset its farming power",
                 "select_shake": "Choose a {{item}} to shake",
                 "select_shake_description": "By shaking a {{item}}, you can win various valuable rewards! The more experience, the more items can be gained",
@@ -277,7 +271,7 @@
                 "select_to_wear": "Select a {{item}} to wear",
                 "select_to_wear_description": "By wearing certain items, your animal can farm more",
                 "import_mantle": "Select a mantle to import",
-                "import_mantle_description": "Import a mantle so you can use it to play duck wars"
+                "import_mantle_description": "Import a mantle so you can use it to boost your duck in vEGG farming!"
             }
         },
         "buy_perch": {
@@ -340,7 +334,7 @@
         "buy_a_mantle_btn": "Buy for {{mantlePrice}} $EGG",
         "buy_a_loot_box_btn": "Buy for {{lootBoxPrice}} $EGG",
         "buy_perch_desc": "To put a duck to lay EGG",
-        "buy_mantle_desc": "To send a duck to Duck Wars",
+        "buy_mantle_desc": "To boost a duck in vEGG farming",
         "buy_loot_box_desc": "Get one of the random items and boost your ducks",
         "select_duck_for_farming": "Select a Duck to Put in Farming",
         "select_artefact_to_use": "Select an Artefact to use",
@@ -1073,7 +1067,6 @@
     },
     "duckpage": {
         "send_btn": "Send {{duckName}}",
-        "lock_in_game": "Send to the Duck Wars",
         "upgrade_mantle": "Upgrade mantle",
         "send_text": "Please note that you will lose an access to the NFT",
         "send_placeholder": "Paste recipients' Waves Address",
@@ -1209,7 +1202,6 @@
                 "title": "Use",
                 "farming": "Farming Power <span>{{value}}</span> est: ~{{est}} EGG/mo",
                 "vegg_farming": "Farming $VEGG",
-                "duckWars": "Duck Wars <span>Earn $vEGG</span>",
                 "trade": "Trade <span>est {{price}}</span>",
                 "rent": "Send <span>to rental</span>",
                 "rent_subtitle": "Get rewards by renting a duck",
@@ -1262,19 +1254,6 @@
             "transaction_fee": "Transaction fee {{value}} EGG."
         },
         "wars_tab": {
-            "title": "Send to Duck Wars",
-            "rules": {
-                "title": "Rules",
-                "guide_link": "https://waves-ducks-1.gitbook.io/guides/duck-wars-how-to-get-rewards-for-battles",
-                "text_1": "Duck Wars is a card battle game where <span>players fight each other using the ducks</span> and get rewards for winning.",
-                "text_2": "Players can use their own ducks in battles or rent them from other players. The share of the owner is 50%.",
-                "text_3": "To send a duck into battles, <pink>you need to put on a mantle</pink> worth 0.1 EGG on it and <orange>select a collective farm</orange> for which it will fight.",
-                "text_4": "For winning a battle, both the fighting player and the duck’s owner are <span>rewarded with $vEGG</span>. $vEGG is a virtual egg can be spent as a coupon, allowing you to avoid using EGG. You can, for example, buy perches with it.",
-                "text_5": "The amount of the reward for one battle depends on the current pool size per round (<span>9 $vEGG tokens every 24 hours</span>) and the level of the mantle.",
-                "text_6": "Each force level of the duck’s mantle increases the reward for winning the battle: by 100% for the jeduck and the fighter.",
-                "text_7": "Earned share tokens are automatically sent to participants once a day.",
-                "text_8": "The duck’s win rate and <span>profit are defined by the duck’s genes, rarity and achievements and player skills</span>."
-            },
             "no_mantle_text": "You have no mantles available",
             "buy_mantle": {
                 "title": "Buy mantle",
@@ -1297,15 +1276,7 @@
                 "upgraded_level": "Upgraded level",
                 "increase_in_reward": "Increase in reward by",
                 "months": "{{value}} months"
-            },
-            "collective_farm": {
-                "title": "Choose collective farm",
-                "farm_statistics": "{{players}} players, {{ducks}} ducks, {{apy}}% APY"
-            },
-            "send_btn": "Send to Duck Wars",
-            "send_btn_with_price": "Send to Duck Wars for {{value}} EGG",
-            "automatically_purchase": "Mantle will be purchased automatically.",
-            "transaction_fee": "Transaction fee {{value}} EGG."
+            }
         },
         "send_tab": {
             "title": "Send to other user",
@@ -1850,7 +1821,6 @@
             "marketplace": "Marketplace",
             "burned": "Burned",
             "hunt": "Hunt",
-            "duck_wars": "Wars",
             "farm": "Farms",
             "craft": "Item Crafting",
             "wallets": "Wallets",
@@ -1902,36 +1872,6 @@
         },
         "hunt": {
             "last_payment": "Last Payment"
-        },
-        "wars": {
-            "start_date": "Start date",
-            "end_date": "End date",
-            "actions": "Actions",
-            "lap_id": "Lap id",
-            "wins": "Wins",
-            "details": {
-                "farm": "Farm",
-                "ducks_count": "Ducks count",
-                "earned": "Earned",
-                "players": "Players",
-                "position": "Position",
-                "name": "Name",
-                "no_data_available": "No data available"
-            },
-            "players": {
-                "title": "Player details",
-                "position": "Position",
-                "address": "Address",
-                "farm": "Farm",
-                "calculated_reward": "Calculated Reward",
-                "win_rate": "Win Rate",
-                "wins": "Wins",
-                "loses": "Loses"
-            },
-            "actionsButton": {
-                "details": "Details",
-                "players": "Players"
-            }
         },
         "farm-stats": {
             "title": "NFTs locked in Smart Contracts"
@@ -2223,11 +2163,6 @@
                 "title": "Farming",
                 "content": "<blue>Passive income strategy</blue> where by placing a duck on a perch on a farm you receive regular rewards. Size of reward depends on a duck’s <magenta>rarity, genes and total number</magenta> of ducks in the farming.<br /><guide>Guide</guide>"
             },
-            "duck_wars": {
-                "title": "Duck Wars",
-                "content": "<blue>Tactical card game</blue>. Duck’s <magenta>rarity, generation, achievements</magenta> and <magenta>genes</magenta> give player different cards and damage amplification. Ducks can be automaticly rented to other players.<br /><guide>Guide</guide>",
-                "maximize_reward": "Maximize reward/mo"
-            },
             "collection": {
                 "title": "Collection",
                 "content": "<blue>Strategy in building a collection</blue> of rare and unique ducks made in collaboration with the most popular WavesDucks players and artists."
@@ -2348,10 +2283,10 @@
     },
     "mantle": {
         "select_duck": "Select a Duck",
-        "free_mantle": "Free mantle for Duck Wars",
+        "free_mantle": "Free mantle to boost your duck in vEGG farming",
         "upgrade": "Upgrade",
         "mantle": "Mantle",
-        "text": "Put on a duck to send to Duck Wars",
+        "text": "Put it on a duck to send to boost your duck in vEGG farming",
         "export": "Export",
         "blacklisted": "Blocked",
         "max_level": "Max level",
@@ -2360,7 +2295,7 @@
             "current_level": "Current level:",
             "new_level": "New level:",
             "selected_level_price": "Selected level price:",
-            "upgrade_mantle_warning": "Each mantle level increases the earnings of a duck by 100%, and a fighter using a duck by 10%. <br /> You can remove the mantle from the duck, the level of the mantle will not disappear."
+            "upgrade_mantle_warning": "Each mantle level increases the duck vEGG production by 1% in vEGG farming. <br /> You can remove the mantle from the duck, the mantle level will not disappear."
         }
     },
     "sidebar": {
@@ -2480,8 +2415,7 @@
         "login_to_game": "https://waves-ducks-1.gitbook.io/guides/account-how-to-log-in-to-the-game",
         "details": "Details here",
         "about_ducks_link": "https://waves-ducks-1.gitbook.io/guides/everything-about-ducks/incubator-how-to-hatch-a-duckling-and-grow-adult-nft-duck",
-        "strong_duck_link": "https://waves-ducks-1.gitbook.io/guides/everything-about-ducks/breeding-how-to-create-a-unique-duck",
-        "dw_guide_link": "https://waves-ducks-1.gitbook.io/guides/duck-wars-how-to-get-rewards-for-battles/duck-wars-how-to-fight"
+        "strong_duck_link": "https://waves-ducks-1.gitbook.io/guides/everything-about-ducks/breeding-how-to-create-a-unique-duck"
     },
     "collective_farms": {
         "title": "Collective farms",
@@ -2518,210 +2452,6 @@
         "invest_in": "Invest in {{farmName}}",
         "trade_in": "Trade in {{farmName}}",
         "tokens": "Collective farm share tokens"
-    },
-    "fight": {
-        "guide_link": "How to send a Duck in the Wars Fighting Cards",
-        "prize": "Prize",
-        "time_left": "Time Left",
-        "your_place": "Your Place",
-        "your_points": "Your Points",
-        "your_draws": "Your Draws",
-        "your_prize_pool_share": "Your Prize Pool Share",
-        "check_rules": "Rules",
-        "rules_title": "Check Rules",
-        "rules_text": "<ul><br/>\t<li>In this version of the game, the combat system is tested and statistics are gathered for further improvements;</li><br/>\t<li>Every 30 minutes, a new \"lap\" with its own prize pool is announced;</li><br/>\t<li>Choose a Collective Farm you want to fight for;</li><br/>\t<li>Win battles to get Share Tokens of the collective farm you chose. There’s no penalty for losing;</li><br/>\t<li>You will automatically receive your tokens every 24 hours, after 13:00 UTC;</li><br/>\t<li>Bring your opponent's health to 0 in order to win;</li><br/>\t<li>In case of a tie, a player with an older jeduck serial number wins;</li><br/>\t<li>The duckling you see on the screen is not an NFT, but only an illustration for the battle.<br/>In each battle, a player chooses a Jeduck that serves as a mentor. Jeduck’s set of genes defines the deck of skill cards available to the player.<br/></li></ul>",
-        "leaderboard": "Leaderboard",
-        "play": "Play",
-        "play_in": "Play in {{in}}",
-        "go_back": "Go Back",
-        "matchmaking_title": "Looking for opponent",
-        "next_time": "Better luck next time",
-        "play_one_more": "Play one more",
-        "you_won": "You won",
-        "fight_prize": "Fight Prize",
-        "fight_prize_text": "For winning, players get rewards in tokens of the collective farm they fight for. The amount of reward depends on the number of wins and used jeduck mantles throughout the lap and sent to participants at the end of the lap.",
-        "mantle_level": "Mantle level",
-        "matchmaking_time_left": "Approximate time left",
-        "opponent_found": "Your opponent is found!",
-        "sec": "sec",
-        "overall_stats": "Your Overall Stats",
-        "wins": "Wins",
-        "loses": "Loses",
-        "draws": "Draws",
-        "choose_moves": "Choose your moves",
-        "choose_move": "Choose move",
-        "choose_target_points": "Choose target points",
-        "choose_targets": "Choose targets",
-        "make_your_turn": "Make your turn",
-        "wait_opponent": "Wait for your opponent",
-        "result_title": "Round 1 results",
-        "attack_Furry": "Furry Attack",
-        "attack_Basic": "Basic Attack",
-        "attack_Alt": "Alt Attack",
-        "attack_log_Furry": "You get 2 attack points",
-        "attack_log_Basic": "You get 1 attack points",
-        "attack_log_Alt": "You get 1 attack points",
-        "target_Up": "Up",
-        "target_Mid": "Mid",
-        "target_Down": "Down",
-        "make_turn": "Make Turn",
-        "turn_made": "Wait for opponent",
-        "round_result": "Round {{id}} results",
-        "information": "Information",
-        "round": "Round",
-        "win": "Congratulations!!!<br/>You won!",
-        "lose": "You’ve lost :(<br/>Better luck next time",
-        "draw": "Draw :(",
-        "place": "Your Place",
-        "points": "Your Points",
-        "prize_pool": "Your Prize Pool Share",
-        "back_to_menu": "Back to menu",
-        "defense_points": "Defense points",
-        "attack_points": "Attack points",
-        "next_turn": "Next Turn",
-        "frozen_one": "Frozen for 1 Turn. Make Turn",
-        "frozen_multiple": "Frozen for 2 Turns. Make Turn",
-        "move_log_attack": "Gives {{val}} Attack Point",
-        "move_log_attack_damage": "{{val}} damage",
-        "move_log_heal": "Heal for {{val}} HP",
-        "move_log_self_damage": "Self damage for {{val}} HP",
-        "move_log_defence": "Gives ${action.count} Defense Point",
-        "move_log_heal_enemy": "Heal opponent for {{val}} HP",
-        "result_heal_try": "Tried to heal but HP was full",
-        "result_heal": "Healed for {{val}} HP",
-        "result_healed_try": "Opponent tried to heal you but HP was full",
-        "result_healed": "You healed by opponent for {{val}} HP",
-        "result_heal_enemy_try": "You tried to heal opponent but HP was full",
-        "result_heal_enemy": "Opponent healed for {{val}} HP",
-        "result_opponent_heal_try": "Opponent tried to heal but HP was full",
-        "result_opponent_heal": "Opponent healed for {{val}} HP",
-        "result_attack_try": "Tried to perform damage but your opponent defended",
-        "result_attack": "You performed damage {{val}}",
-        "result_attacked_try": "Opponent tried to perform damage but you defended",
-        "result_attacked": "Opponent performed damage {{val}}",
-        "result_attack_targets": "You tried to attack targets {{val}}",
-        "result_attack_targets_blocked": "but opponent blocked {{val}}",
-        "result_opponent_attack_targets": "Opponent tried to attack targets {{val}}",
-        "result_opponent_attack_targets_blocked": "but you blocked {{val}}",
-        "move_Attack_Move": "Attack",
-        "move_Average": "Average",
-        "move_Defense_Move": "Defense",
-        "move_Heal_Move": "Heal",
-        "move_Swirl": "Swirl",
-        "move_Double-Hit": "Double-Hit",
-        "move_Sniper": "Sniper",
-        "move_Balance_Stance": "Balance Stance",
-        "move_Hit_And_Run": "Hit And Run",
-        "move_Defender": "Defender",
-        "move_Berserk": "Berserk",
-        "move_Stone_Wall": "Stone Wall",
-        "move_Safe_Is_Priority": "Safe Is Priority",
-        "move_Perfect_Balance": "Perfect Balance",
-        "move_Fortress": "Fortress",
-        "move_Love": "Love",
-        "move_Mega_Heal": "Mega Heal",
-        "move_Sharp_Wall": "Sharp Wall",
-        "move_Pioneer": "Pioneer",
-        "move_Last_Train": "LastTrain",
-        "move_Billionaire_Boys_Club": "Billionaire Boys Club",
-        "move_Anniversary_Duck": "Anniversary Duck",
-        "move_Colored_Anniversary": "Colored Anniversary",
-        "move_High_five": "High five!",
-        "move_Rarity_Destroyer": "Rarity Destroyer",
-        "move_One_Step_From_Jackpot": "One Step From Jackpot",
-        "move_DNA_Guard": "DNA Guard",
-        "move_The_first_duck_ever": "The first duck",
-        "move_The_first_duck_its_genotype": "First type",
-        "move_The_first_duck_its_generation": "First Gen",
-        "move_Halloween_Elixir": "Halloween Elixir",
-        "move_Ultimate": "Ultimate",
-        "move_Grown_up": "Grown up",
-        "move_Xmas_rage": "Xmas rage",
-        "move_Xmas_hat": "Xmas hat",
-        "move_Nunchaku": "Nunchaku",
-        "move_Magic_Cape": "Pure Magic",
-        "move_Quacker_Hat": "Quack! Quacker Hat",
-        "move_Snowman": "Snowman",
-        "move_frozen": "❄️ This card is frozen by the snowman ❄️",
-        "move_Reflector": "Reflector",
-        "move_Lady_Power": "Lady Move",
-        "move_Zen_Wisdom": "Zen Wisdom",
-        "move_Craziness": "Craziness",
-        "move_Noise_Cancellation": "Noise Cancellation",
-        "move_Black_Hole": "Black Hole",
-        "move_Nerd_Attack": "Nerd Attack",
-        "promo_fight_title": "Alpha test",
-        "promo_fight_text": "<p>Welcome to the Duck Wars alpha test. Get familiar with the game, try to climb to the top of the leaderboard.</p><br/><br/><p>Soon, we will announce Clash of Farms contest with the prizes. Follow our twitter to not miss exact time of start: <a href=\"https://twitter.com/wavesducks\">@wavesducks</a></p><br/><br/><p>Join our Discord to report feedback: <a href=\"https://discord.gg/QuEkYhbWKx\">https://discord.gg/QuEkYhbWKx</a></p>",
-        "promo_fight_caption": "Every win gives 1 point",
-        "you": "You",
-        "matchmaking_not_available_title": "Game is paused",
-        "matchmaking_not_available_text": "Game is not available for a few minutes",
-        "wait_for_opponent_sign": "Wait for opponent sign",
-        "sign_required": "You have to sign game data to continue.",
-        "sign_time_left": "Time left",
-        "online": "Players in fights now",
-        "tournament": "Tournament",
-        "tournament_time_left_until_lap": "Until next lap",
-        "tooltip_lap_ends_in": "The battle system is built around laps. Every 24 hours, a new lap is announced with its own reward pool.",
-        "tooltip_reward_pool": "Rewards are paid in share tokens of the chosen collective farm. It's a special kind of token that entitles you to payouts in EGG, the main game currency.",
-        "tooltip_tokens_earned": "The amount of reward depends on the number of wins and used jeduck mantles throughout the lap and sent to participants at the end of the lap.",
-        "tooltip_until_next_lap": "The battle system is built around laps. Every 6 hours a new lap is announced with its own prize pool",
-        "tooltip_current_fight_prize": "You get rewarded for wining with token of the farm you choose. Reward is decreasing after each battle but is restored when the next lap begins",
-        "tournament_time_left": "Time left until next lap",
-        "tournament_total_prize": "Total Prize",
-        "tournament_round_prize": "Current fight prize",
-        "tournament_round_pool": "Lap prize",
-        "tokens_earned_estimated": "Est. reward for lap",
-        "choose_farm_title": "Choose Collective Farm",
-        "choose_farm_text": "To fight for your collective farm and earn  its tokens",
-        "choose_farm_button": "Choose",
-        "choose_farms_text": "The selected collective farm is fixed until the end of the lap. One lap lasts 6 hours and during this time you can earn an unlimited number of tokens, but not exceeding the number of total remaining tokens of the chosen farm.",
-        "players_count": "Number of players",
-        "claim": "Claim",
-        "wait_for_moves": "Wait for players moves",
-        "moves_skipped": "Players skipped their moves",
-        "opponent": "Opponent",
-        "next_round": "Next round",
-        "total_earned": "Total Earned Amount",
-        "your_wins": "Your Wins",
-        "tournament_text": "Clash Of Farms event will start soon!<br>Join our Discord to report feedback: <a target=\"_blank\" href=\"https://discord.gg/QuEkYhbWKx\">discord.gg/QuEkYhbWKx</a>",
-        "tournament_caption": "Prepare for Battle! You can practice before the event starts.",
-        "farms_ranking": "Farms Ranking",
-        "new_round_coming_title": "Wait for next round",
-        "new_round_coming_text": "Rewards of previous round are calculating, new round starts in few minutes",
-        "leaderboard_farm_title": "Collective Farms Ranking",
-        "leaderboard_farms_text": "",
-        "tokens_earned": "Tokens Earned",
-        "farm": "Farm",
-        "rarity": "Rarity",
-        "my_ducks": "My Ducks",
-        "total_tokens_earned": "Total tokens earned",
-        "total_matches": "Matches played",
-        "earned_this_match": "Earned this match",
-        "earned_total": "Earned total",
-        "total_wins_lap": "Total wins this lap",
-        "total_earned_lap": "Total earned this lap",
-        "tournament_tab_Farm": "Collective Farm",
-        "tournament_tab_Ducks": "My Ducks",
-        "ducks_tab_CurrentRound": "Current Round",
-        "ducks_tab_Statistics": "Statistics",
-        "ducks_tab_Overall": "All rounds",
-        "choose_duck_fighter": "Choose your Jeduck",
-        "choose_duck_tab_All": "All Ducks",
-        "choose_duck_tab_Available": "Collective farm",
-        "choose_duck_tab_My": "My Ducks",
-        "no_ducks": "There is no ducks",
-        "matches": "Matches",
-        "earned": "Earned",
-        "overall": "Overall",
-        "my_ducks_empty": "You can send your ducks to Duck Wars from your farm",
-        "ducks_count": "Ducks count",
-        "auto_farm_select": "Automatically join to this collective farm in the next lap",
-        "locked_in_fight": "Locked in fight",
-        "choose_duck_fighter_text": "You see a list of ducks available for you to fight. Each duck can only be in one battle at a time. Press the refresh button if all the ducks are busy, also, you can choose another collective farm in the next lap, with more Jeducks and fewer players.",
-        "community": "Chat",
-        "game_server_error_title": "Duck Wars is currently unavailable.",
-        "game_server_error_text": "Please try again later."
     },
     "swap": {
         "maintenance_in_progress_alert": "Maintenance is underway due to the EGG token swap. All functionality is unavailable with the exception of marketplace and breeding.",
@@ -2788,11 +2518,11 @@
                 "mistletoe_title": "Mistletoe",
                 "mistletoe_description": "Gives 10% discount for perches of all colors",
                 "hat_title": "Hat",
-                "hat_description": "Adds new unique gene to your duck and can make it 100% rarity. Gives a special card in the Duck Wars",
+                "hat_description": "Adds new unique gene to your duck and can make it 100% rarity.",
                 "scarf_title": "Scarf",
                 "scarf_description": "+69% to a farming power of one duck",
                 "sweater_title": "Sweater",
-                "sweater_description": "Put on a duck on farming and it will be able to farm and take part in the Duck Wars simultaneously",
+                "sweater_description": "",
                 "sock_title": "Sock",
                 "sock_description": "Allows to make a pause in duckling feeding for a week every month without any penalties",
                 "christmas-tree_title": "Christmas tree",
@@ -2905,7 +2635,7 @@
             },
             "art_xhat": {
                 "title": "X-mas Hat",
-                "description": "Single-use<br/><br/>Adds a new unique gene to your duck and can give it a rarity up to 100%. Gives a special card in Duck Wars. The duck also gets a new number and refreshed achievements. Can be used only on sterile ducks. Cannot be used on Genesis ducks or Jackpots."
+                "description": "Single-use<br/><br/>Adds a new unique gene to your duck and can give it a rarity up to 100%. The duck also gets a new number and refreshed achievements. Can be used only on sterile ducks. Cannot be used on Genesis ducks or Jackpots."
             },
             "art_cape": {
                 "title": "Magic Cape",
@@ -3073,7 +2803,7 @@
             },
             "art_xsweater": {
                 "title": "X-mas Sweater",
-                "description": "Put on a duck on farming and it will be able to farm and take part in the Duck Wars simultaneously"
+                "description": ""
             },
             "art_blueshirt": {
                 "title": "Blue Shirt",
@@ -3153,7 +2883,7 @@
             },
             "art_plr_bear": {
                 "title": "Polar Bear",
-                "description": "Grant +1.5 Attack in duck wars"
+                "description": ""
             },
             "art_xmas_stble": {
                 "title": "XMAS Stable",
@@ -3161,7 +2891,7 @@
             },
             "art_deer": {
                 "title": "Deer",
-                "description": "Grant a +10 health boost in Duck Wars, while effect cards exhibit only half of their usual impact in first 3 rounds."
+                "description": ""
             },
             "art_gngr_bread": {
                 "title": "Gingerbread",
@@ -3173,131 +2903,131 @@
             },
             "art_jersey_braz": {
                 "title": "Brazil Jersey",
-                "description": "Specially made for World Cup 2022 Brazil Jersey. Gives your duck +20% to speed in Metarace"
+                "description": "Specially made for World Cup 2022 Brazil Jersey."
             },
             "art_jersey_fran": {
                 "title": "France Jersey",
-                "description": "Specially made for World Cup 2022 France Jersey. Gives your duck +20% to speed in Metarace"
+                "description": "Specially made for World Cup 2022 France Jersey."
             },
             "art_jersey_arg": {
                 "title": "Argentina Jersey",
-                "description": "Specially made for World Cup 2022 Argentina Jersey. Gives your duck +20% to speed in Metarace"
+                "description": "Specially made for World Cup 2022 Argentina Jersey."
             },
             "art_jersey_eng": {
                 "title": "England Jersey",
-                "description": "Specially made for World Cup 2022 England Jersey. Gives your duck +20% to speed in Metarace"
+                "description": "Specially made for World Cup 2022 England Jersey."
             },
             "art_jersey_spain": {
                 "title": "Spain Jersey",
-                "description": "Specially made for World Cup 2022 Spain Jersey. Gives your duck +20% to speed in Metarace"
+                "description": "Specially made for World Cup 2022 Spain Jersey."
             },
             "art_jersey_germ": {
                 "title": "Germany Jersey",
-                "description": "Specially made for World Cup 2022 Germany Jersey. Gives your duck +20% to speed in Metarace"
+                "description": "Specially made for World Cup 2022 Germany Jersey."
             },
             "art_jersey_neth": {
                 "title": "Netherlands Jersey",
-                "description": "Specially made for World Cup 2022 Netherlands Jersey. Gives your duck +20% to speed in Metarace"
+                "description": "Specially made for World Cup 2022 Netherlands Jersey."
             },
             "art_jersey_port": {
                 "title": "Portugal Jersey",
-                "description": "Specially made for World Cup 2022 Portugal Jersey. Gives your duck +20% to speed in Metarace"
+                "description": "Specially made for World Cup 2022 Portugal Jersey."
             },
             "art_jersey_belg": {
                 "title": "Belgium Jersey",
-                "description": "Specially made for World Cup 2022 Belgium Jersey. Gives your duck +20% to speed in Metarace"
+                "description": "Specially made for World Cup 2022 Belgium Jersey."
             },
             "art_jersey_denm": {
                 "title": "Denmark Jersey",
-                "description": "Specially made for World Cup 2022 Denmark Jersey. Gives your duck +20% to speed in Metarace"
+                "description": "Specially made for World Cup 2022 Denmark Jersey."
             },
             "art_jersey_croat": {
                 "title": "Croatia Jersey",
-                "description": "Specially made for World Cup 2022 Croatia Jersey. Gives your duck +20% to speed in Metarace"
+                "description": "Specially made for World Cup 2022 Croatia Jersey."
             },
             "art_jersey_urug": {
                 "title": "Uruguay Jersey",
-                "description": "Specially made for World Cup 2022 Uruguay Jersey. Gives your duck +20% to speed in Metarace"
+                "description": "Specially made for World Cup 2022 Uruguay Jersey."
             },
             "art_jersey_switz": {
                 "title": "Switzerland Jersey",
-                "description": "Specially made for World Cup 2022 Switzerland Jersey. Gives your duck +20% to speed in Metarace"
+                "description": "Specially made for World Cup 2022 Switzerland Jersey."
             },
             "art_jersey_serb": {
                 "title": "Serbia Jersey",
-                "description": "Specially made for World Cup 2022 Serbia Jersey. Gives your duck +20% to speed in Metarace"
+                "description": "Specially made for World Cup 2022 Serbia Jersey."
             },
             "art_jersey_mexic": {
                 "title": "Mexico Jersey",
-                "description": "Specially made for World Cup 2022 Mexico Jersey. Gives your duck +20% to speed in Metarace"
+                "description": "Specially made for World Cup 2022 Mexico Jersey."
             },
             "art_jersey_wales": {
                 "title": "Wales Jersey",
-                "description": "Specially made for World Cup 2022 Wales Jersey. Gives your duck +20% to speed in Metarace"
+                "description": "Specially made for World Cup 2022 Wales Jersey."
             },
             "art_jersey_usa": {
                 "title": "Usa Jersey",
-                "description": "Specially made for World Cup 2022 Usa Jersey. Gives your duck +20% to speed in Metarace"
+                "description": "Specially made for World Cup 2022 Usa Jersey."
             },
             "art_jersey_pol": {
                 "title": "Poland Jersey",
-                "description": "Specially made for World Cup 2022 Poland Jersey. Gives your duck +20% to speed in Metarace"
+                "description": "Specially made for World Cup 2022 Poland Jersey."
             },
             "art_jersey_seneg": {
                 "title": "Senegal Jersey",
-                "description": "Specially made for World Cup 2022 Senegal Jersey. Gives your duck +20% to speed in Metarace"
+                "description": "Specially made for World Cup 2022 Senegal Jersey."
             },
             "art_jersey_ecuad": {
                 "title": "Ecuador Jersey",
-                "description": "Specially made for World Cup 2022 Ecuador Jersey. Gives your duck +20% to speed in Metarace"
+                "description": "Specially made for World Cup 2022 Ecuador Jersey."
             },
             "art_jersey_moroc": {
                 "title": "Morocco Jersey",
-                "description": "Specially made for World Cup 2022 Morocco Jersey. Gives your duck +20% to speed in Metarace"
+                "description": "Specially made for World Cup 2022 Morocco Jersey."
             },
             "art_jersey_camer": {
                 "title": "Cameroon Jersey",
-                "description": "Specially made for World Cup 2022 Cameroon Jersey. Gives your duck +20% to speed in Metarace"
+                "description": "Specially made for World Cup 2022 Cameroon Jersey."
             },
             "art_jersey_canad": {
                 "title": "Canada Jersey",
-                "description": "Specially made for World Cup 2022 Canada Jersey. Gives your duck +20% to speed in Metarace"
+                "description": "Specially made for World Cup 2022 Canada Jersey."
             },
             "art_jersey_japan": {
                 "title": "Japan Jersey",
-                "description": "Specially made for World Cup 2022 Japan Jersey. Gives your duck +20% to speed in Metarace"
+                "description": "Specially made for World Cup 2022 Japan Jersey."
             },
             "art_jersey_ghana": {
                 "title": "Ghana Jersey",
-                "description": "Specially made for World Cup 2022 Ghana Jersey. Gives your duck +20% to speed in Metarace"
+                "description": "Specially made for World Cup 2022 Ghana Jersey."
             },
             "art_jersey_skor": {
                 "title": "South Korea Jersey",
-                "description": "Specially made for World Cup 2022 South Korea Jersey. Gives your duck +20% to speed in Metarace"
+                "description": "Specially made for World Cup 2022 South Korea Jersey."
             },
             "art_jersey_qatar": {
                 "title": "Qatar Jersey",
-                "description": "Specially made for World Cup 2022 Qatar Jersey. Gives your duck +20% to speed in Metarace"
+                "description": "Specially made for World Cup 2022 Qatar Jersey."
             },
             "art_jersey_iran": {
                 "title": "Iran Jersey",
-                "description": "Specially made for World Cup 2022 Iran Jersey. Gives your duck +20% to speed in Metarace"
+                "description": "Specially made for World Cup 2022 Iran Jersey."
             },
             "art_jersey_saudi": {
                 "title": "Saudi Arabia Jersey",
-                "description": "Specially made for World Cup 2022 Saudi Arabia Jersey. Gives your duck +20% to speed in Metarace"
+                "description": "Specially made for World Cup 2022 Saudi Arabia Jersey."
             },
             "art_jersey_costa": {
                 "title": "Costa Rica Jersey",
-                "description": "Specially made for World Cup 2022 Costa Rica Jersey. Gives your duck +20% to speed in Metarace"
+                "description": "Specially made for World Cup 2022 Costa Rica Jersey."
             },
             "art_jersey_astrl": {
                 "title": "Australia Jersey",
-                "description": "Specially made for World Cup 2022 Australia Jersey. Gives your duck +20% to speed in Metarace"
+                "description": "Specially made for World Cup 2022 Australia Jersey."
             },
             "art_jersey_tunis": {
                 "title": "Tunisia Jersey",
-                "description": "Specially made for World Cup 2022 Tunisia Jersey. Gives your duck +20% to speed in Metarace"
+                "description": "Specially made for World Cup 2022 Tunisia Jersey."
             },
             "art_cat": {
                 "title": "Cat",
@@ -3703,13 +3433,7 @@
         },
         "play_and_earn": {
             "title": "Play and Earn",
-            "text": "Start for free to receive rewards in multiple play-and-earn modes, where ducks are the main сharacters",
-            "items": {
-                "wars": {
-                    "title": "Duck Wars",
-                    "description": "Card battle game"
-                }
-            }
+            "text": "Start for free to receive rewards in multiple play-and-earn modes, where ducks are the main сharacters"
         },
         "raise_duckling": {
             "title": "Raise duckling",
@@ -3840,7 +3564,7 @@
         "blocks": {
             "free_duckling": {
                 "title": "Free Duckling",
-                "text": "Free duckling which can be used in duck wars and will become NFT after first feed"
+                "text": "Free duckling which can will become NFT after first feed"
             },
             "feeding_rules": {
                 "title": "Feeding Rules",
@@ -3959,10 +3683,6 @@
                         "title": "Marketpalce: how to sell a duck",
                         "link": "https://waves-ducks-1.gitbook.io/guides/marketplace-how-to-trade-ducks-for-waves"
                     },
-                    "duck_wars": {
-                        "title": "Duck Wars: How to send your duck into battles",
-                        "link": "https://waves-ducks-1.gitbook.io/guides/duck-wars-how-to-get-rewards-for-battles"
-                    },
                     "duck_hunt": {
                         "title": "Duck Hunt: How to catch eggs"
                     }
@@ -3989,9 +3709,8 @@
                         "title": "Duck Paper 2.0",
                         "link": "https://medium.com/wavesprotocol/metaverse-duckpaper-f3e7fc9992b2"
                     },
-                    "how_to_play_duck_wars": {
-                        "title": "How to play Duck Wars",
-                        "link": "https://waves-ducks-1.gitbook.io/guides/duck-wars-how-to-get-rewards-for-battles"
+                    "how_to_play_duck_hunt": {
+                        "title": "How to play Duck Hunt"
                     }
                 }
             },
@@ -4021,7 +3740,7 @@
                 },
                 "share_token": {
                     "title": "Collective farm share tokens",
-                    "text": "Special kind of tokens that entitles you to regular payouts in EGG. You get them as a reward for winning in Duck Wars or when investing directly in one of the collective farms."
+                    "text": "Special kind of tokens that entitles you to regular payouts in EGG. You get them when investing directly in one of the collective farms."
                 },
                 "vEGG": {
                     "title": "vEGG",
@@ -4064,21 +3783,11 @@
                     "farm": "Farm"
                 },
                 "info": "Farm APY can change trough time in both direction. Some farms can have longterm strategy that possibly affect they current numbers."
-            }
-        }
-    },
-    "duck_wars": {
-        "choose_farms": {
-            "title": "Choose Collective Farm",
-            "content": "Each collective farm has its own ducks in wars and own financial strategy. So, your choice affects which ducks you will play and which farm tokens you will get",
-            "tips": {
-                "tip_1": "The reward will be in collective farm tokens, these tokens will bring you $EGG. So check if you agree with their financial strategy",
-                "tip_2": "Each farm has its own set of ducks that you will play with. Check if these ducks are strong and you know how to win with their cards",
-                "tip_3": "Your reward in a single match depends on mantle levels of ducks. So pay attention to the average mantle level",
-                "tip_4": "The number of players affects how long you have to wait to take a particular duck, so if the number of players is much larger than the number of ducks, the longer you will have to wait",
-                "tip_5": "Remember that you cannot change the collective farm in “X time”"
             },
-            "guide_link": "Full guide"
+            "hunt": {
+                "play_hunt": "Put your duck in Duck Hunt by equipping it with AR glasses. Ducks in Duck Hunt will lay golden eggs.",
+                "catch_eggs": "When you get close enough, grab the golden eggs. The eggs will give you rewards and increase your hunt experience, providing powerful boosts to enhance your hunting!"
+            }
         }
     },
     "welcome": {
@@ -4307,20 +4016,7 @@
                 },
                 "play_and_earn": {
                     "item": {
-                        "title": "2. Play and Earn",
-                        "text": "Earn vEGG by winning battles in Duck Wars. The more you win, the more you earn.",
-                        "buttons": {
-                            "duck_wars": {
-                                "title": "Duck Wars <span>Earn $vEGG</span>",
-                                "description": "Tactical card battles"
-                            }
-                        },
-                        "links": {
-                            "duck_wars": {
-                                "title": "How to play Duck Wars",
-                                "link": "https://waves-ducks-1.gitbook.io/guides/duck-wars-how-to-get-rewards-for-battles"
-                            }
-                        }
+                        "title": "2. Play and Earn"
                     },
                     "content": {
                         "pros": "The more you win, the more you earn. The game is also quite exciting and you can play it with your friends.",

@@ -27,8 +27,7 @@ yarn-error.log*
 /backend/node_modules
 /backend/bundles
 /backend/bundle.js
-/backend/gameServer.js
-/backend/gameWorker.js
+
 .yarn/
 /dev-mongo/data1/diagnostic.data/
 /dev-mongo/data1/

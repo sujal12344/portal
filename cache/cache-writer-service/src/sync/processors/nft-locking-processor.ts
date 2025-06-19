@@ -20,7 +20,7 @@ import type { ParsedTransaction } from '../../types';
 const NEW_HUNT_DAPP_ADDRESS = configService.getValue('NEW_HUNT_DAPP_ADDRESS');
 const RENT_DAPP_ADDRESS = configService.getValue('RENT_DAPP_ADDRESS');
 const PETE_DAPP_ADDRESS = configService.getValue('PETE_DAPP_ADDRESS');
-const GAME_DAPP_ADDRESS = configService.getValue('GAME_DAPP_ADDRESS');
+const MANTLE_DAPP_ADDRESS = configService.getValue('MANTLE_DAPP_ADDRESS');
 const AUCTION_DAPP_ADDRESS = configService.getValue('AUCTION_DAPP_ADDRESS');
 const DUCK_FARMING_DAPP_ADDRESS = configService.getValue('DUCK_FARMING_DAPP_ADDRESS');
 const VEGG_FARMING_DAPP_ADDRESS = configService.getValue('VEGG_FARMING_DAPP_ADDRESS');
@@ -148,11 +148,7 @@ const processNftsLocks = async (transactions: ParsedTransaction[]) => {
             await thirdPartyRentLock(RENT_DAPP_ADDRESS);
             await thirdPartyUnlock(NEW_HUNT_DAPP_ADDRESS, 'ACCESS-HUNT');
 
-            if (hasInvocationOf(GAME_DAPP_ADDRESS).methods('putOnArtefact')) {
-                await lockNft({ intoDApp: GAME_DAPP_ADDRESS, assetId: transaction.invokeMethod.payments[0].assetId });
-            }
-
-            await ifInvokeBy(GAME_DAPP_ADDRESS)
+            await ifInvokeBy(MANTLE_DAPP_ADDRESS)
                 .methods('takeOffArtefact')
                 .then(async ({ args }) => {
                     const [assetId] = nftsTransfers.getTransferredNftIds('DUCK-MANTLE-0');
@@ -160,7 +156,7 @@ const processNftsLocks = async (transactions: ParsedTransaction[]) => {
                     const [duckId] = args;
                     await unlockNft({
                         assetId: duckId.toString(),
-                        dApps: [GAME_DAPP_ADDRESS],
+                        dApps: [MANTLE_DAPP_ADDRESS],
                     });
                 });
 

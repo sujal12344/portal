@@ -27,7 +27,6 @@ import ImageRoutes from './api/images/ImageRoutes';
 import itemsRouter from './api/items';
 import jobsRouter from './api/jobs';
 import IndexRoutes from './api/landing/IndexPage';
-import LapsDataRoutes from './api/laps/LapsDataRoutes';
 import mutantsRouter from './api/mutants';
 import paymentRouter from './api/payment';
 import PaymentLogRoutes from './api/payment-log/PaymentLogRoutes';
@@ -40,10 +39,7 @@ import statisticsRouter from './api/statistics';
 import transactionsRouter from './api/transactions';
 import turtlesRouter from './api/turtles';
 import userAnnouncementsRouter from './api/user-announcements';
-import BullQueues from './game/bullmq/BullQueues';
-import BullBoard from './game/bullmq/monitor/BullBoard';
 import banRequests from './middlewares/ban-requests';
-import connectGameMongoose from './models/game-mongo';
 import eaglesRouter from './api/eagles';
 import allAnimalsRouter from './api/animals';
 
@@ -79,7 +75,6 @@ const startApp = async (): Promise<void> => {
     app.use('/api', itemsRouter);
     app.use('/api', ducklingsRoutes);
     app.use('/api', transactionsRouter);
-    app.use('/api/v1', LapsDataRoutes);
     app.use('/api/v1', CollectiveFarmsRoutes);
     app.use('/api/v1', EggRoutes);
     app.use('/api/v1', ImageRoutes);
@@ -101,60 +96,16 @@ const startApp = async (): Promise<void> => {
 
     if (process.env.NODE_ENV === 'development') {
         console.log('Starting in development mode');
-        const { createServer } = require('http');
-        const { Server } = require('@colyseus/core');
-        const basicAuth = require('express-basic-auth');
-        const { monitor } = require('@colyseus/monitor');
-        const { WebSocketTransport } = require('@colyseus/ws-transport');
-        const FightRoom = require('./game/FightRoom').default;
-        const MatchmakingRoom = require('./game/MatchmakingRoom').default;
-        const GameApiRouter = require('./game/api/index').default;
-        const DuckModel = require('./game/models/duck/index').default;
-
-        const gameServer = new Server({
-            transport: new WebSocketTransport({
-                server: createServer(app),
-            }),
+        app.get('*', IndexRoutes);
+        app.listen(port, () => {
+            console.log(`dev backend at http://localhost:${port}`);
         });
-        const queues = [BullQueues.lapQueue, BullQueues.duckQueue];
-        const bullBoard = BullBoard.getInstance(queues);
-
-        DuckModel.UnlockAll();
-
-        app.use('/api/game', GameApiRouter);
-        app.use('/colyseus/monitor', basicAuth({ users: { monitor: '7Ld64Dyr9pd6kIZq' }, challenge: true }), monitor());
-        console.log(`Colyseus monitor dashboard available at http://localhost:${port}/colyseus/monitor`);
-        app.use(
-            bullBoard.PATH,
-            basicAuth({ users: { monitor: 'MjCh3cc4raokNYmO' }, challenge: true }),
-            bullBoard.serverAdapter.getRouter(),
-        );
-        console.log(`Bull dashboard available at http://localhost:${port}${bullBoard.PATH}`);
-
-        gameServer.define('MatchmakingRoom', MatchmakingRoom);
-        gameServer.define('FightRoom', FightRoom);
-
-        connectGameMongoose().then(
-            () => {
-                app.get('*', IndexRoutes);
-                gameServer.listen(port).then(() => {
-                    console.log(`Ducks backend at http://localhost:${port}`);
-                });
-            },
-            (e) => {
-                throw e;
-            },
-        );
-
-        require('./game/bullmq/index');
-        // balanceTest();
     } else {
         console.log('Starting in production mode');
-        connectGameMongoose().catch(console.error);
         app.get('*', IndexRoutes);
         Sentry.setupExpressErrorHandler(app);
         app.listen(port, () => {
-            console.log(`Ducks backend prd at http://localhost:${port}`);
+            console.log(`Arkimals backend prd at http://localhost:${port}`);
         });
     }
 };

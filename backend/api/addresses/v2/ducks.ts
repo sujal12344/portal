@@ -19,7 +19,7 @@ const addressDucksRouter = express.Router();
 
 const STAKING_CONTRACTS = {
     auction: getAddress('AUCTION_DAPP'),
-    wars: getAddress('GAME_DAPP'),
+    wars: getAddress('MANTLE_DAPP'),
     hunt: getAddress('HUNT_DAPP'),
     veggFarming: getAddress('VEGG_FARMING_DAPP'),
     farming: getAddress('DUCK_FARMING_DAPP'),

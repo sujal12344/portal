@@ -600,8 +600,8 @@
     letter-spacing: 0.5px;
 }
 
-:global(.statistics-wars-table-row-event td:last-child button),
-:global(.statistics-wars-table-row-event td:last-child div[role='button']) {
+:global(td:last-child button),
+:global(td:last-child div[role='button']) {
     background: rgba(126, 87, 194, 0.15);
     border: 1px solid rgba(126, 87, 194, 0.3);
     color: white;

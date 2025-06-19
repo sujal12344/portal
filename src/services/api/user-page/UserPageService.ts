@@ -16,7 +16,7 @@ const OLD_EGG_ASSET_ID = getAssetID('OLD_EGG');
 const AUCTION_DAPP_ADDRESS = getAddress('AUCTION_DAPP');
 const BABY_DUCKS_DAPP_ADDRESS = getAddress('BABY_DUCKS_DAPP');
 const DUCK_FARMING_DAPP_ADDRESS = getAddress('DUCK_FARMING_DAPP');
-const GAME_DAPP_ADDRESS = getAddress('GAME_DAPP');
+const MANTLE_DAPP_ADDRESS = getAddress('MANTLE_DAPP');
 const DUCK_INCUBATOR_DAPP_ADDRESS = getAddress('DUCK_INCUBATOR_DAPP');
 const LOOT_BOXES_DAPP_ADDRESS = getAddress('LOOT_BOXES_DAPP');
 const DUCK_REBIRTH_DAPP_ADDRESS = getAddress('DUCK_REBIRTH_DAPP');
@@ -43,7 +43,7 @@ class UserPageService {
         [LOOT_BOXES_DAPP_ADDRESS]: {
             buyArtefact: 'Bought loot box',
         },
-        [GAME_DAPP_ADDRESS]: {
+        [MANTLE_DAPP_ADDRESS]: {
             buyArtefact: 'Mantle buy',
             upgradeMantle: 'Mantle upgrade',
         },

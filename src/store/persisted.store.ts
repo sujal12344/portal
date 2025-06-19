@@ -1,5 +1,4 @@
 import { updateClasses } from './middlewares/settings.middleware';
-import { initialWarsState } from './reducers/wars.reducer';
 
 const STORAGE_KEY = 'angle-store-key';
 
@@ -20,7 +19,6 @@ export const persistedState = (() => {
         const rawState = localStorage.getItem(STORAGE_KEY);
         if (rawState === null) return undefined;
         const state = JSON.parse(rawState);
-        state.wars = initialWarsState;
         callMiddlewares(state);
         return state;
     } catch (err) {

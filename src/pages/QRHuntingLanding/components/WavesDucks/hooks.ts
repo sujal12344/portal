@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-import { IInGameNumbersData } from '$shared/types';
+import { IInGameNumbersData } from '$shared/types/games';
 
 import gameService from '$/services/api/game';
 

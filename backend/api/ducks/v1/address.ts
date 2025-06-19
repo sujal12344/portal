@@ -26,7 +26,6 @@ ducksOnAddressRoutes.get('/address/:address', async (req, res) => {
             getCanBreedStatus: true,
             getFarmingRewards: true,
             getAchievements: address !== HUNT_DAPP_ADDRESS,
-            getInWarsDucks: true,
             getOnFarming: withFarming,
             getOnVeggFarming: withVeggFarming,
             getOnXmasStble: withOnXmasStble,

@@ -15,18 +15,18 @@ import DucksContent from './components/AnimalsContent';
 import AnimalsItem from './components/AnimalsItem';
 import MonetizationContent from './components/MonetizationContent';
 import MonetizationItem from './components/MonetizationItem';
-import PlayAndEarnContent from './components/PlayAndEarnContent';
 import PlayAndEarnItem from './components/PlayAndEarnItem';
 import TokensContent from './components/TokensContent';
 import TokensItem from './components/TokensItem';
 import GuideEnum from './config';
+import HuntContent from './components/HuntContent';
 
 const content = {
-    [GuideEnum.PLAY_AND_EARN]: <PlayAndEarnContent />,
     [GuideEnum.TOKENS]: <TokensContent />,
     [GuideEnum.ANIMALS]: <DucksContent />,
     [GuideEnum.MONETIZATION]: <MonetizationContent />,
     [GuideEnum.DUCKLINGS]: <DucklingsContent />,
+    [GuideEnum.PLAY_AND_EARN]: <HuntContent />,
     [GuideEnum.COLLECTIVE_FARMS]: <CollectiveFarmsContent />,
 };
 

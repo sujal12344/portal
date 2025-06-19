@@ -1,10 +1,8 @@
-import { useMemo, useRef } from 'react';
+import { useRef } from 'react';
 
 import { CollectiveFarmBalance } from '$shared/services/prices-and-balance';
 
 import { useCollectiveFarmsBalance } from '$/hooks/farms';
-import useWars from '$/hooks/wars/useWars';
-import FarmsStatsService from '$/services/Wars/FarmsStatsService';
 
 export type TFarmsWithStats = CollectiveFarmBalance & {
     warsStatistics?: {
@@ -21,24 +19,10 @@ type TUseCollectiveFarms = {
 const useCollectiveFarmsWithStats = (): TUseCollectiveFarms => {
     const newFarms = useRef<TFarmsWithStats[]>([]);
 
-    const { isLoading: isWarsLoading, data: wars } = useWars();
     const { isLoading: isCollectiveFarmsBalanceLoading, data: farms = [] } = useCollectiveFarmsBalance();
 
-    useMemo(() => {
-        if (wars) {
-            newFarms.current = farms.map((item) => {
-                const { ducksCount, players } = FarmsStatsService.getFarmStats(item.contract, wars);
-
-                return {
-                    ...item,
-                    warsStatistics: { players, ducksCount },
-                };
-            });
-        }
-    }, [farms, wars]);
-
     return {
-        isLoading: isWarsLoading || isCollectiveFarmsBalanceLoading,
+        isLoading: isCollectiveFarmsBalanceLoading,
         farmsWithStats: newFarms.current,
     };
 };

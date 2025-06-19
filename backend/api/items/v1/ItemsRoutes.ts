@@ -4,7 +4,6 @@ import { httpClientErrorHandler } from '$shared/domain/exceptions';
 import { logError } from '$shared/services/log';
 
 import veggFarmingService from '../../../services/VeggFarmingService';
-import warsService from '../../../services/WarsService';
 
 const itemsRoutes = express.Router();
 
@@ -35,18 +34,5 @@ itemsRoutes.get('/:address/perches', async (req, res) => {
     }
 });
 */
-
-itemsRoutes.get('/:address/mantles', async (req, res) => {
-    const { address } = req.params;
-
-    try {
-        const mantlesAvailable = await warsService.getFreeMantles(req.params.address);
-
-        res.json({ available: mantlesAvailable });
-    } catch (e) {
-        logError(e, '[ERROR][GET AVAILABLE MANTLES]', address);
-        httpClientErrorHandler(e, res);
-    }
-});
 
 export default itemsRoutes;

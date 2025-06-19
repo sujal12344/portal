@@ -1,7 +1,7 @@
 import auctionService from '$/services/api/auctions';
 import oracleService from '$/services/api/oracle';
 import pricesAndBalanceService from '$/services/api/prices-and-balance';
-import { EGG_DECIMALS, GENE_SPEC_MOVES, ONE_MINUTE } from '$shared/constants';
+import { EGG_DECIMALS, ONE_MINUTE } from '$shared/constants';
 import { ICachedMarketplace } from '$shared/types';
 import { ICachedMarketplaceDuckV2, IDuckStrategy } from '$shared/types/marketplaces';
 import { useQuery, UseQueryResult } from 'react-query';
@@ -64,18 +64,8 @@ const getDucksMarketplaceStrategy = async (
         paybackWithGlasses = priceWithGlasses / Number(animal.eggProduction);
     }
 
-    const duckWarsCards = Object.entries(GENE_SPEC_MOVES)
-        .filter(([_, value]) => {
-            const hasGeneMatch = Object.keys(value).some((key) => animal.genotype.includes(key));
-            const hasGenerationMatch = value.generation && value.generation === animal.name.split('-')[2][0];
-            const hasAchievementMatch = value.achievement && animal.achievements.includes(value.achievement);
-            return hasGeneMatch || hasGenerationMatch || hasAchievementMatch;
-        })
-        .map(([key]) => key);
-
     return {
         collection: animal.achievements.length > 0 || animal.name.split('-')[2].endsWith('JU'),
-        duckWarsCards,
         estReward: Number(animal.eggProduction),
         payback: Math.ceil(payback),
         estpayback: fixFloat(payback, { maxDecimals: 2 }),

@@ -17,7 +17,7 @@ import rebirthFelineService from '$/services/api/rebirth-feline';
 import shakeItService from '$/services/api/shakeIt';
 import artefactService from '$/services/api/artefact';
 import duckHuntService from '$/services/api/duck-hunt';
-import warsService from '$/services/api/wars';
+import warsService from '$/services/api/mantle';
 import peteService from '$/services/api/pete';
 import farmingService from '$/services/api/farming';
 import turtlesFarmingService from '$/services/api/turtles-farming';

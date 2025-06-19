@@ -1,7 +1,7 @@
 import { useQuery, UseQueryResult } from 'react-query';
 import { useSelector } from 'react-redux';
 
-import warsService from '$/services/api/wars';
+import warsService from '$/services/api/mantle';
 import { authAddressSelector } from '$/store/selectors';
 import { IMantleDetails } from '$shared/types/games';
 

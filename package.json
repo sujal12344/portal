@@ -81,7 +81,6 @@
     "bootstrap": "4.6.0",
     "classnames": "^2.5.1",
     "color": "^4.2.3",
-    "colyseus.js": "^0.14.13",
     "concurrently": "^6.4.0",
     "cross-env": "^7.0.3",
     "date-fns": "^2.27.0",

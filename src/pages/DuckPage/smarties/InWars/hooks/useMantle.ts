@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 import { TUseUpgradeMantle, useUpgradeMantle } from '$/hooks/items';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useAuth from '$/hooks/useAuth';
-import warsService from '$/services/api/wars';
+import warsService from '$/services/api/mantle';
 
 interface IUseUpgradeMantle {
     afterUpgradeMantle?: () => void;

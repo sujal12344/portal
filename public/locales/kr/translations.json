@@ -108,10 +108,6 @@
         "title": "Play 및 Earn",
         "message": "만약 게임 개발자이고 Arkimals Metaverse와 통합하고 싶다면 hi@wavesducks.com으로 메일 보내주세요",
         "cards": {
-            "wars": {
-                "title": "오리 전쟁",
-                "description": "전술 카드 전투"
-            },
             "duck_hunt": {
                 "title": "오리 사냥",
                 "description": "RL 보상이 있는 AR 게임"
