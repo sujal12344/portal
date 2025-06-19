@@ -31,6 +31,7 @@ const DepositModal: FC<Props> = ({ isOpen, setIsOpen, balances, onDeposit }) => 
     const [options, setOptions] = useState<Array<Balance & { available: number }>>([]);
     const [smallerIndexAsset, setSmallerIndexAsset] = useState<Balance & { available: number }>();
     const { data: userBalances } = useUserTokensBalance(userAddress);
+
     useOnEscapePress(isOpen ? closeModal : noop);
 
     const onRangeChange = useEffectiveCallback((e) => {
@@ -71,11 +72,14 @@ const DepositModal: FC<Props> = ({ isOpen, setIsOpen, balances, onDeposit }) => 
     };
 
     useEffect(() => {
-        const totalBalance = options.reduce((acc, { price, available }) => {
-            return acc + (percentage / 100) * available * price;
+        const totalBalance = options.reduce((acc, option) => {
+            const amount = defineAssetAmount(option);
+            return acc + amount * option.price;
         }, 0);
+
         setDepositAmount(totalBalance);
-    }, [percentage, options]);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [percentage, options, smallerIndexAsset, findLowestPriceRange]);
 
     useEffect(() => {
         const updatedOptions = balances.map((balance) => {

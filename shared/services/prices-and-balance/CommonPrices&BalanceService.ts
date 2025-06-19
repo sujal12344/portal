@@ -380,14 +380,16 @@ abstract class CommonPricesBalanceService {
 
         if (assetId === 'WAVES') {
             const {
-                data: { balance },
+                data: { available },
             } = await this.helperService.http.get<{
-                address: addressId;
-                confirmations: integer;
-                balance: wavesint;
-            }>(`${this.helperService.NODE_URL}/addresses/balance/${address}`);
+                address: string;
+                regular: wavesint;
+                generating: wavesint;
+                available: wavesint;
+                effective: wavesint;
+            }>(`${this.helperService.NODE_URL}/addresses/balance/details/${address}`);
 
-            return balance;
+            return available;
         }
 
         const {
