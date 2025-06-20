@@ -9,7 +9,10 @@ import st from './SettingsPage.module.scss';
 
 const getLanguagesItems = Object.entries(AVAILABLE_LANGUAGES).map(([tag, { name, flag }]) => ({
     name: tag,
-    title: `${flag} ${name}`,
+    title: {
+        flag: flag,
+        name: name,
+    },
 }));
 
 type TGetSettingsItems = {
@@ -37,7 +40,7 @@ const getSettingsItems = (data: IGetSettingsItems): TGetSettingsItems[] => {
                 <Dropdown
                     className={st.langControl}
                     current={selectedLanguage}
-                    items={getLanguagesItems}
+                    items={getLanguagesItems as { name: string; title: string | { flag: JSX.Element; name: string } }[]}
                     optionsClassName={st.langOptions}
                     onClick={handleChangeLanguage}
                 />

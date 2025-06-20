@@ -16,10 +16,10 @@ export interface IProps {
     buttonContent?: string;
     className?: string;
     current: string;
-    items: Array<{
+    items: {
         name: string;
-        title: string;
-    }>;
+        title: string | { flag: JSX.Element; name: string };
+    }[];
     hidden?: boolean | boolean[];
     currentClassName?: string;
     arrowClassName?: string;
@@ -48,6 +48,7 @@ const Dropdown: FC<IProps> = ({
     const { isOpen, ref, setOpen } = useToggleOpen(onToggleOpen);
 
     const { title = '' } = items.find(({ name }) => name === current) || {};
+    const withFlagTitle = typeof title === 'object' && title !== null && 'flag' in title && 'name' in title;
 
     const handleButtonClick = useEffectiveCallback(() => setOpen(!isOpen));
 
@@ -59,7 +60,11 @@ const Dropdown: FC<IProps> = ({
     return (
         <div className={cn(st.dropdown, { [st.open]: isOpen }, className)} ref={ref}>
             <button type="button" className={cn(st.button, currentClassName)} onClick={handleButtonClick}>
-                {t(title)}
+                {withFlagTitle ? (
+                    <FlagLabel flag={title.flag} name={title.name} />
+                ) : typeof title === 'string' ? (
+                    t(title)
+                ) : null}
                 {buttonContent}
                 <Icon size="small" item={icoArrowDown} className={cn(st.icoArrowDown, arrowClassName)} />
             </button>
@@ -69,6 +74,8 @@ const Dropdown: FC<IProps> = ({
                     if (hidden && isArray(hidden) && hidden[index]) {
                         return null;
                     }
+                    const withFlag =
+                        typeof option === 'object' && option !== null && 'flag' in option && 'name' in option;
                     return (
                         <button
                             type="button"
@@ -76,10 +83,14 @@ const Dropdown: FC<IProps> = ({
                             disabled={!withoutDisabled && current === name}
                             className={cn(st.option, optionClassName)}
                             name={name}
-                            value={t(option)}
+                            value={withFlag ? option.name : t(option)}
                             onClick={handleOptionClick}
                         >
-                            {t(option)}
+                            {withFlag ? (
+                                <FlagLabel flag={option.flag} name={option.name} />
+                            ) : typeof option === 'string' ? (
+                                t(option)
+                            ) : null}
                         </button>
                     );
                 })}
@@ -89,3 +100,12 @@ const Dropdown: FC<IProps> = ({
 };
 
 export default Dropdown;
+
+function FlagLabel({ flag, name }: { flag: React.ReactNode; name: string }) {
+    return (
+        <span className={st.flagLabel}>
+            {flag}
+            <span>{name}</span>
+        </span>
+    );
+}

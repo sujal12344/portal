@@ -67,6 +67,12 @@
     }
 }
 
+.flagLabel {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
 @keyframes scale {
     0% {
         transform: scale(0);
