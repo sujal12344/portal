@@ -9,7 +9,7 @@ import artefactService from '$/services/api/artefact';
 import { TDuckCardFooter } from '$/types/duck';
 
 import { Card } from '../Card';
-import { getButtonDisabled } from '../Duck/config';
+import { getButtonDisabled } from '../DuckV2/config';
 import st from './Artefact.module.scss';
 import { IArtefactV2 } from '$shared/types/items';
 import { WithUsdAuctionData } from '$/pages/MarketplaceRental/types';

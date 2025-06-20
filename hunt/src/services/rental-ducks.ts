@@ -1,7 +1,12 @@
 import apiService from '../ApiService';
+import { configService } from '../config/ConfigService';
+import { ApiDuckV2 } from '../config/types';
 import { RentalDucks } from '../database/models/rental-ducks';
 import ducksEndpointServices from '../endpoint-services/DucksEndpointServices';
 import rentalDucksRepository from '../repository/rental-ducks';
+import { DuckHuntParams } from '../types';
+
+const RENT_DAPP_ADDRESS = configService.getValue('RENT_DAPP_ADDRESS');
 
 class RentalDucksServices {
     getRentalDuck(duckId): Promise<RentalDucks> {
@@ -12,19 +17,23 @@ class RentalDucksServices {
         return rentalDucksRepository.getAllRentalDucks();
     }
 
-    async getOneDuckHuntProperties(duckId: string): Promise<Partial<RentalDucks>> {
-        const duck = await apiService.getOneDuckDetails(duckId);
-        const duckWithHuntParams = await ducksEndpointServices.injectHuntParams(duck);
+    async getDuckHuntProperties(
+        duckIds: string[],
+    ): Promise<Array<ApiDuckV2 & Partial<DuckHuntParams> & { duckId: string }>> {
+        const ducksOnRent = await apiService.getDucksOnAddressV2(RENT_DAPP_ADDRESS);
 
-        return {
-            duckId,
-            ...duck,
-            ...duckWithHuntParams.hunt,
-        };
-    }
+        const ducksWithHuntParams = ducksOnRent
+            .filter((duck) => duckIds.includes(duck.assetId))
+            .map(async (duck) => {
+                const huntParams = await ducksEndpointServices.injectHuntParams(duck);
+                return {
+                    duckId: duck.assetId,
+                    ...duck,
+                    ...huntParams.hunt,
+                };
+            });
 
-    async getDuckHuntProperties(duckIds: string[]): Promise<Partial<RentalDucks>[]> {
-        return Promise.all(duckIds.map(this.getOneDuckHuntProperties));
+        return Promise.all(ducksWithHuntParams);
     }
 
     async saveDuckHuntProperties(ducks: Partial<RentalDucks>[]) {

@@ -6,10 +6,8 @@ import Swal from 'sweetalert2';
 import withReactContent from 'sweetalert2-react-content';
 
 import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
-import { duckDetailsQueryKey } from '$/hooks/duck/useDuckDetails';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
 import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
 import { authTypeSelector } from '$/store/selectors';
@@ -25,8 +23,6 @@ const useOnFarmingVeggHandlers = (): (() => void) => {
     const { data = {} } = nftId ? useDuckDetailsV2(nftId) : {};
     const { assetId } = data as Partial<Record<string, string>>;
 
-    const invalidateCache = useInvalidateQueryCache(duckDetailsQueryKey(nftId || ''));
-
     const authType = useSelector(authTypeSelector);
     const { data: extraFee } = useOracleStaticValue('extraFee');
 
@@ -40,7 +36,6 @@ const useOnFarmingVeggHandlers = (): (() => void) => {
             );
 
             await waitForTransaction();
-            await invalidateCache();
             const swal = withReactContent(Swal);
             await swal.fire(getSuccessClaimMessage({ transaction, t }));
         } catch (err) {

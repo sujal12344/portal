@@ -2,7 +2,6 @@ import { base58Encode } from '@waves/ts-lib-crypto';
 import dayjs from 'dayjs';
 import type { TransactionMetadata } from 'waves-grpc-services-client';
 
-import apiService from './ApiService';
 import appConfigService from './AppConfigService';
 import { configService } from './config/ConfigService';
 import type { ILeaderboardItem, ILeaderboardParams, ISocialNetwork, IUser, SkillId, SkillValues } from './config/types';
@@ -16,15 +15,49 @@ import userSkillsStorage from './local-storages/user-skills';
 import goldenEggRepository from './repository/golden-eggs';
 import huntSkillsRepository from './repository/hunt-skills';
 import userRepository from './repository/user';
-import gameParamsServices from './services/game-params';
 import huntConfigsService from './services/hunt-configs';
 import { RequestException } from './structures/exceptions';
-import { HuntDuckDetails } from './types';
 import { log } from './utils';
+import apiService from './ApiService';
+import gameParamsServices from './services/game-params';
+import { HuntDuckDetails } from './types';
 
 const HUNT_DAPP_ADDRESS = configService.getValue('HUNT_DAPP');
 
 export class UserService {
+    async getLockedDucks(address: string): Promise<HuntDuckDetails[]> {
+        const [ducks, duckProps] = await Promise.all([
+            apiService.getLockedHuntDucks(address),
+            apiService.getDuckProps({ lockedOn: HUNT_DAPP_ADDRESS }),
+        ]);
+
+        const huntDucks: HuntDuckDetails[] = [];
+
+        for (const duck of ducks) {
+            const duckParams = {
+                assetId: duck.assetId,
+                name: duck.name,
+                issueTimestamp: duck.issueTimestamp,
+                huntPower: duckProps[duck.assetId]?.rarity,
+                canBreed: duckProps[duck.assetId]?.canBreed,
+            };
+
+            const [huntTotalCapacity, huntDailyCapacity] = await Promise.all([
+                gameParamsServices.getDuckTotalCapacity(duckParams),
+                gameParamsServices.getDuckDailyLimit(duckParams),
+            ]);
+
+            huntDucks.push({
+                ...duck,
+                huntTotalCapacity,
+                huntDailyCapacity,
+                huntPower: duckParams.huntPower,
+            });
+        }
+
+        return huntDucks;
+    }
+
     async getStealChance(address: string): Promise<number> {
         const userDucks = ducksStorage.getOwnedByUser(address);
         const bonusses = await wearableContractDataStorage.getTotalBonusFromPets(userDucks);
@@ -185,39 +218,6 @@ export class UserService {
             !!user.livenessVerification &&
             dayjs().diff(user.livenessVerification.lastVerifiedAt, 'hours') < livenessVerificationTime
         );
-    }
-
-    async getLockedDucks(address: string): Promise<HuntDuckDetails[]> {
-        const [ducks, duckProps] = await Promise.all([
-            apiService.getLockedHuntDucks(address),
-            apiService.getDuckProps({ lockedOn: HUNT_DAPP_ADDRESS }),
-        ]);
-
-        const huntDucks: HuntDuckDetails[] = [];
-
-        for (const duck of ducks) {
-            const duckParams = {
-                assetId: duck.assetId,
-                name: duck.name,
-                issueTimestamp: duck.issueTimestamp,
-                huntPower: duckProps[duck.assetId]?.rarity,
-                canBreed: duckProps[duck.assetId]?.canBreed,
-            };
-
-            const [huntTotalCapacity, huntDailyCapacity] = await Promise.all([
-                gameParamsServices.getDuckTotalCapacity(duckParams),
-                gameParamsServices.getDuckDailyLimit(duckParams),
-            ]);
-
-            huntDucks.push({
-                ...duck,
-                huntTotalCapacity,
-                huntDailyCapacity,
-                huntPower: duckParams.huntPower,
-            });
-        }
-
-        return huntDucks;
     }
 
     private getSkillSummary(address: string, type: SkillType): number {

@@ -3,13 +3,12 @@ import cn from 'classnames';
 import { VFC } from 'react';
 import { generatePath } from 'react-router';
 
-import { IBonusses, IDucksDetails, IPets } from '$shared/types/ducks';
+import { IBonusses, IDuckDetailsLocked, IPets } from '$shared/types/ducks';
 
 import HuntDuck from '$/components/Cards/HuntDuck';
 import MobileScrollerContainer from '$/components/common/MobileScrollerContainer';
 import { IMAGES_SERVICE_URL, ROUTES } from '$/constants';
 import useGetPets from '$/hooks/hunt/useGetPets';
-import useLockedDucks from '$/hooks/hunt/useLockedDucks';
 import { PETS_NAMES, Season } from '$/types/pets';
 import IS_IN_SEASON from '$/utils/pets';
 
@@ -17,25 +16,31 @@ import ProfileBlock from '../DuckHuntProfile/components/ProfileBlock';
 import ContentBlock from '../DuckPage/components/ContentBlock';
 import st from './DuckHuntProfilePets.module.scss';
 import { useTranslation } from 'react-i18next';
+import useAuth from '$/hooks/useAuth';
+import useUserPageNfts from '../PortfolioPage/hooks/useUserPageNfts';
+import { AnimalType } from '$shared/types/animals';
 
-interface IDucksWithPets extends IDucksDetails {
+interface IDucksWithPets extends IDuckDetailsLocked {
     pets: IBonusses;
 }
 
 const DuckHuntProfilePets: VFC = () => {
     const { data: pets }: { data?: IPets } = useGetPets();
-    const { data: ducks = [] } = useLockedDucks();
+    const { userAddress } = useAuth();
+    const { data: ducks = [] } = useUserPageNfts(AnimalType.DUCKS, userAddress, { ducksWithHuntData: true });
     const { t } = useTranslation();
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const ducksWithPets: IDucksWithPets[] = ducks.reduce((acc: any, duck) => {
-        const petsForThisDuck = pets?.pets.find((pet) => pet.duckId === duck.assetId);
-        const duckResponse = { ...duck, pets: {} };
-        if (petsForThisDuck) {
-            duckResponse.pets = petsForThisDuck;
-            acc.push(duckResponse);
-        }
-        return acc;
-    }, []);
+
+    const ducksWithPets: IDucksWithPets[] = (ducks as IDuckDetailsLocked[])
+        .filter((duck) => duck.inHunt)
+        .reduce((acc: any, duck) => {
+            const petsForThisDuck = pets?.pets.find((pet) => pet.duckId === duck.assetId);
+            const duckResponse = { ...duck, pets: {} };
+            if (petsForThisDuck) {
+                duckResponse.pets = petsForThisDuck;
+                acc.push(duckResponse);
+            }
+            return acc;
+        }, []);
 
     const totalRange = () =>
         ducksWithPets.reduce(

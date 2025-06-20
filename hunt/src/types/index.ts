@@ -17,11 +17,12 @@ export type {
     WithHuntStats,
     WithPartialHuntParams,
     DuckHuntParams,
-    DuckDetails,
+    IDuckDetailsV2,
     HuntDuckDetails,
     DuckHuntStats,
     DuckProps,
 } from './ducks';
+export type { ITurtleDetailsV2, AnimalConnection } from './turtles';
 export type {
     DeleteContractData,
     ContractData,

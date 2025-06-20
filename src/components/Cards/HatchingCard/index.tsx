@@ -27,7 +27,7 @@ const HatchingCard: FC<IProps> = ({ secondsRemaining, duckClaimedSwalOptions, cl
             }
             footer={{
                 disabled: true,
-                text: <Trans i18nKey="incubator.claim.claim_btn_in_progress" />,
+                text: <Trans i18nKey="duck_incubator.claim.claim_btn_in_progress" />,
                 className: st.footer,
                 buttonClassName: st.btn,
             }}

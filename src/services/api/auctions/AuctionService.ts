@@ -171,9 +171,9 @@ class FrontendAuctionService extends CommonAuctionService {
             glassesPrice: number;
         },
     ): Promise<Partial<ICachedMarketplace>> => {
-        // if (this.marketplaceCache.data) {
-        //     return this.marketplaceCache.data;
-        // }
+        if (this.marketplaceCache.data) {
+            return this.marketplaceCache.data;
+        }
 
         try {
             const { data } = await this.helperService.http.get<ICachedMarketplace>(

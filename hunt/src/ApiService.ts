@@ -6,16 +6,17 @@ import type { ApiDuck, ApiDuckEntity, ApiDuckV2 } from './config/types';
 import { ONE_MINUTE } from './constants';
 import { isPortTaken } from './domain/net';
 import CacheMap from './structures/CacheMap';
-import { BackendException, RequestException } from './structures/exceptions';
-import type { CachedMarketplace, DuckDetails, DuckProps, KnownAddress } from './types';
+import type { CachedMarketplace, IDuckDetailsV2, ITurtleDetailsV2, DuckProps, KnownAddress } from './types';
 import { isDevEnv, log, singleton, toRecord } from './utils';
+import { RequestException, BackendException } from './structures/exceptions';
+import { DuckDetails } from './types/ducks';
 
 const BACKEND_URL = configService.getValue('BACKEND_URL');
 const CACHE_READER_URL = configService.getValue('CACHE_READER_URL');
 const CACHE_WRITER_URL = configService.getValue('CACHE_WRITER_URL');
 
 export class ApiService {
-    protected ducksCache = new CacheMap<string, Promise<ApiDuck>>({ ttl: ONE_MINUTE });
+    protected ducksCache = new CacheMap<string, Promise<ApiDuckV2>>({ ttl: ONE_MINUTE });
 
     protected isBackendRunning = singleton(async (): Promise<boolean> => {
         if (!isDevEnv()) {
@@ -43,17 +44,21 @@ export class ApiService {
         }
     }
 
-    async getDucksOnAddress(address: string): Promise<ApiDuck[]> {
+    async getDucksOnAddressV2(address: string): Promise<ApiDuckV2[]> {
         if (!(await this.isBackendRunning())) {
             return [];
         }
 
         try {
-            const { data } = await axios.get<ApiDuck[]>(`${BACKEND_URL}/api/v1/ducks/address/${address}`, {
-                params: {
-                    with: ['rentedDuck'],
+            const { data: result } = await axios.get<{ data: { data: ApiDuckV2[] } }>(
+                `${BACKEND_URL}/api/v2/ducks/locked-on/${address}`,
+                {
+                    params: {
+                        size: 200_000,
+                    },
                 },
-            });
+            );
+            const data = result.data.data;
 
             data.forEach((duck) => {
                 this.ducksCache.set(duck.assetId, Promise.resolve(duck));
@@ -87,27 +92,6 @@ export class ApiService {
         );
 
         return toRecord(entity, ({ address }) => address);
-    }
-
-    async getOneDuckDetails(duckId: string): Promise<ApiDuck> {
-        if (!(await this.isBackendRunning())) {
-            return null;
-        }
-        return this.ducksCache.getOr(duckId, async () => {
-            try {
-                const { data } = await axios.get<ApiDuck>(`${BACKEND_URL}/api/v1/ducks/nft/${duckId}`);
-                return data;
-            } catch (e) {
-                if (axios.isAxiosError(e)) {
-                    if (e.response?.status === 404) {
-                        throw new RequestException('Not Found', "Can't find a duck", { origin: e.toJSON() });
-                    }
-                    throw new BackendException(e.toJSON());
-                }
-
-                throw new BackendException(e);
-            }
-        });
     }
 
     async getOneDuckDetailsV2(duckId: string): Promise<ApiDuckV2> {
@@ -155,26 +139,7 @@ export class ApiService {
         }
     }
 
-    async getLockedHuntDucks(address: string): Promise<DuckDetails[]> {
-        if (!(await this.isBackendRunning())) {
-            return null;
-        }
-
-        try {
-            const { data } = await axios.get(`${BACKEND_URL}/api/v1/address/${address}/ducks`, {
-                params: {
-                    withStakedOn: ['hunt', 'rented'],
-                    with: ['achievements', 'breedStatus'],
-                },
-            });
-            return data;
-        } catch (e) {
-            log('[ERROR][GET LOCKED DUCKS DATA]', e);
-            return null;
-        }
-    }
-
-    async getHuntDucks(address: string): Promise<DuckDetails[]> {
+    async getHuntDucks(address: string): Promise<IDuckDetailsV2[]> {
         if (!(await this.isBackendRunning())) {
             return null;
         }
@@ -182,8 +147,9 @@ export class ApiService {
         try {
             const { data } = await axios.get(`${BACKEND_URL}/api/v2/addresses/${address}/ducks/locked`, {
                 params: {
-                    withStakedOn: ['hunt'],
+                    on: ['hunt', 'rent'],
                     details: false,
+                    unlocked: false,
                     size: 200_000,
                 },
             });
@@ -195,13 +161,13 @@ export class ApiService {
         }
     }
 
-    async getFarmingTurtles(address: string): Promise<DuckDetails[]> {
+    async getFarmingTurtlesV2(address: string): Promise<ITurtleDetailsV2[]> {
         if (!(await this.isBackendRunning())) {
             return null;
         }
 
         try {
-            const { data } = await axios.get(`${BACKEND_URL}/api/v1/address/${address}/turtles`, {
+            const { data } = await axios.get(`${BACKEND_URL}/api/v2/addresses/${address}/turtles`, {
                 params: {
                     withStakedOn: ['farming'],
                 },
@@ -262,6 +228,96 @@ export class ApiService {
         } catch (e) {
             log('[ERROR][GET USER BOOSTERS]', e);
             return null;
+        }
+    }
+
+    /**
+     * @deprecated
+     * @param duckId
+     */
+    async getOneDuckDetails(duckId: string): Promise<ApiDuck> {
+        if (!(await this.isBackendRunning())) {
+            return null;
+        }
+
+        try {
+            const { data } = await axios.get<ApiDuck>(`${BACKEND_URL}/api/v1/ducks/nft/${duckId}`);
+            return data;
+        } catch (e) {
+            if (axios.isAxiosError(e)) {
+                if (e.response?.status === 404) {
+                    throw new RequestException('Not Found', "Can't find a duck", { origin: e.toJSON() });
+                }
+                throw new BackendException(e.toJSON());
+            }
+
+            throw new BackendException(e);
+        }
+    }
+
+    /**
+     * @deprecated
+     */
+    async getLockedHuntDucks(address: string): Promise<DuckDetails[]> {
+        if (!(await this.isBackendRunning())) {
+            return null;
+        }
+
+        try {
+            const { data } = await axios.get(`${BACKEND_URL}/api/v1/address/${address}/ducks`, {
+                params: {
+                    withStakedOn: ['hunt', 'rented'],
+                    with: ['achievements', 'breedStatus'],
+                },
+            });
+            return data;
+        } catch (e) {
+            log('[ERROR][GET LOCKED DUCKS DATA]', e);
+            return null;
+        }
+    }
+
+    /**
+     * @deprecated
+     */
+    async getFarmingTurtles(address: string): Promise<DuckDetails[]> {
+        if (!(await this.isBackendRunning())) {
+            return null;
+        }
+
+        try {
+            const { data } = await axios.get(`${BACKEND_URL}/api/v1/address/${address}/turtles`, {
+                params: {
+                    withStakedOn: ['farming'],
+                },
+            });
+
+            return data;
+        } catch (e) {
+            log('[ERROR][GET LOCKED DUCKS DATA]', e);
+            return null;
+        }
+    }
+
+    /**
+     * @deprecated
+     */
+    async getDucksOnAddress(address: string): Promise<ApiDuck[]> {
+        if (!(await this.isBackendRunning())) {
+            return [];
+        }
+
+        try {
+            const { data } = await axios.get<ApiDuck[]>(`${BACKEND_URL}/api/v1/ducks/address/${address}`, {
+                params: {
+                    with: ['rentedDuck'],
+                },
+            });
+
+            return data;
+        } catch (e) {
+            log('[ERROR][GET DUCKS ON ADDRESS]', e);
+            return [];
         }
     }
 }

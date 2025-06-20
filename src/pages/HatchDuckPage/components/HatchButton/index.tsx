@@ -44,8 +44,8 @@ const HatchButton: FC<Props> = ({ updatePageData }) => {
                 updatePageData();
 
                 swal(
-                    t('incubator.hatching.hatching_started_title'),
-                    t('incubator.hatching.hatching_started_text'),
+                    t('duck_incubator.hatching.hatching_started_title'),
+                    t('duck_incubator.hatching.hatching_started_text'),
                     'success',
                 );
             } catch (e) {
@@ -56,8 +56,8 @@ const HatchButton: FC<Props> = ({ updatePageData }) => {
             }
         } else {
             swal(
-                t('incubator.hatching.hatching_canceled_title'),
-                t('incubator.hatching.hatching_canceled_text'),
+                t('duck_incubator.hatching.hatching_canceled_title'),
+                t('duck_incubator.hatching.hatching_canceled_text'),
                 'error',
             );
         }

@@ -2,13 +2,10 @@ import { useTranslation } from 'react-i18next';
 
 import { IDuckDetailsLocked } from '$shared/types/ducks';
 
-import { duckDetailsQueryKey } from '$/hooks/duck';
-import { ducksForDuckhouseQueryKey } from '$/hooks/duck/useDucksForDuckhouse';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import { useRouteParams } from '$/hooks/react-router';
 import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
 import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
 import { showSuccessMessage } from '$/services/utils';
@@ -19,9 +16,8 @@ import { duckPageRefetchAtom } from '$/pages/DuckPage/config';
 import { useSetRecoilState } from 'recoil';
 
 const useInvokeUnstake = (duckId: duckId) => {
-    const { authType, userAddress } = useAuth();
+    const { authType } = useAuth();
     const { data: duck } = useDuckDetailsV2(duckId);
-    const invalidateQueryCache = useInvalidateQueryCache(duckDetailsQueryKey(duckId));
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const { locks = [] } = duck as IDuckDetailsLocked;
     const house = ducksService.getDuckHouseByLock(locks);
@@ -38,7 +34,6 @@ const useInvokeUnstake = (duckId: duckId) => {
                 extraFee,
             );
             await waitForTransaction();
-            return invalidateQueryCache(ducksForDuckhouseQueryKey(userAddress));
         }
 
         const { waitForTransaction } = await transactionService.invokeAuthService(
@@ -49,7 +44,6 @@ const useInvokeUnstake = (duckId: duckId) => {
         );
 
         await waitForTransaction();
-        return invalidateQueryCache();
     });
 };
 

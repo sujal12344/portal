@@ -655,13 +655,28 @@
         "start_percentage_description": "The duckling's start percentage is the level it receives after hatching. Start percentages below 10 will be counted as 10"
     },
     "duck_incubator": {
+        "title": "Incubator",
+        "description": "Here you can create a new genesis duck",
         "hatching": {
-            "success_message": "Hooray, you have claimed your Duck!"
+            "success_message": "Hooray, you have claimed your duck!",
+            "hatch_confirmation": "Hatch a duck",
+            "available_balance": "Available balance",
+            "start_hatch_btn": "Yes, hatch please!",
+            "confirmation_text": "You will have to send {{duckPrice}} EGG tokens to hatch a new duck. The hatching process takes 2 blocks (about 2 minutes). Would you like to start hatching?",
+            "hatching_started_title": "Hatching started!",
+            "hatching_started_text": "Hey, a new duck is on the way! Just two minutes and it gonna be ready for claiming.",
+            "hatching_canceled_title": "Cancelled",
+            "hatching_canceled_text": "We got you, you don't need a new duck yet :)",
+            "hatch_btn_text": "Hatch a Duck for {{lastDuckPriceFormatted}} EGG",
+            "loading": "Loading..."
         },
         "claim": {
             "batch_claim_success_title": "Congratulations! You have claimed your Ducks.",
             "claim_btn_ready": "Claim the duck",
-            "claim_btn_in_progress": "Raising a duck..."
+            "claim_btn_empty": "Nothing to claim",
+            "claim_btn_in_progress": "Raising a duck...",
+            "claim_with_free_gene": "Claim with FreeGene",
+            "claim_with_fix_gene": "Claim with FixGene"
         }
     },
     "mutant_incubator": {
@@ -687,7 +702,6 @@
     "turtle_incubator": {
         "title": "Incubator",
         "description": "Here you can create a new genesis turtle",
-        "alert": "You are able to use your EGG tokens to create a genesis NFT-turtle. You can now randomly get one of 4 turtle (Brokie Duck, Vibing Duck, Ō Sensei or Cough Duck) on one of 4 different backgrounds. In the following weeks the next types of genesis turtles will be unlocked.",
         "hatching": {
             "success_message": "Hooray, you have claimed your turtle!",
             "hatch_confirmation": "Hatch a turtle",
@@ -710,7 +724,6 @@
     "canine_incubator": {
         "title": "Incubator",
         "description": "Here you can create a new genesis canine",
-        "alert": "You are able to use your EGG tokens to create a genesis NFT-canine. You can now randomly get one of 4 canine (Brokie Duck, Vibing Duck, Ō Sensei or Cough Duck) on one of 4 different backgrounds. In the following weeks the next types of genesis canines will be unlocked.",
         "hatching": {
             "success_message": "Hooray, you have claimed your canine!",
             "hatch_confirmation": "Hatch a canine",
@@ -733,7 +746,6 @@
     "feline_incubator": {
         "title": "Incubator",
         "description": "Here you can create a new genesis feline",
-        "alert": "You are able to use your EGG tokens to create a genesis NFT-feline. You can now randomly get one of 4 feline (Brokie Duck, Vibing Duck, Ō Sensei or Cough Duck) on one of 4 different backgrounds. In the following weeks the next types of genesis felines will be unlocked.",
         "hatching": {
             "success_message": "Hooray, you have claimed your feline!",
             "hatch_confirmation": "Hatch a feline",
@@ -756,7 +768,6 @@
     "eagle_incubator": {
         "title": "Incubator",
         "description": "Here you can create a new genesis eagle",
-        "alert": "You are able to use your EGG tokens to create a genesis NFT-eagle. You can now randomly get one of 4 eagles (Brokie Duck, Vibing Duck, Ō Sensei or Cough Duck) on one of 4 different backgrounds. In the following weeks the next types of genesis eagles will be unlocked.",
         "hatching": {
             "success_message": "Hooray, you have claimed your eagle!",
             "hatch_confirmation": "Hatch an eagle",
@@ -774,31 +785,6 @@
             "batch_claim_success_title": "Congratulations! You have claimed your Eagles.",
             "claim_btn_ready": "Claim the eagle",
             "claim_btn_in_progress": "Raising an eagle..."
-        }
-    },
-    "incubator": {
-        "title": "Incubator",
-        "description": "Here you can create a new genesis duck",
-        "alert": "You are able to use your EGG tokens to create a genesis NFT-duck. You can now randomly get one of 4 ducks (Brokie Duck, Vibing Duck, Ō Sensei or Cough Duck) on one of 4 different backgrounds. In the following weeks the next types of genesis ducks will be unlocked.",
-        "hatching": {
-            "success_message": "Hooray, you have claimed your duck!",
-            "hatch_confirmation": "Hatch a duck",
-            "available_balance": "Available balance",
-            "start_hatch_btn": "Yes, hatch please!",
-            "confirmation_text": "You will have to send {{duckPrice}} EGG tokens to hatch a new duck. The hatching process takes 2 blocks (about 2 minutes). Would you like to start hatching?",
-            "hatching_started_title": "Hatching started!",
-            "hatching_started_text": "Hey, a new duck is on the way! Just two minutes and it gonna be ready for claiming.",
-            "hatching_canceled_title": "Cancelled",
-            "hatching_canceled_text": "We got you, you don't need a new duck yet :)",
-            "hatch_btn_text": "Hatch a Duck for {{lastDuckPriceFormatted}} EGG",
-            "loading": "Loading..."
-        },
-        "claim": {
-            "claim_btn_ready": "Claim the duck",
-            "claim_btn_empty": "Nothing to claim",
-            "claim_btn_in_progress": "Raising a duck...",
-            "claim_with_free_gene": "Claim with FreeGene",
-            "claim_with_fix_gene": "Claim with FixGene"
         }
     },
     "mutants_breeding": {

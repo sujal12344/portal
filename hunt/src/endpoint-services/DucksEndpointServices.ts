@@ -85,12 +85,6 @@ class DucksEndpointServices {
         };
     }
 
-    getOne = async (duckId: string): Promise<ApiDuck & WithPartialHuntParams> => {
-        const duck = await apiService.getOneDuckDetails(duckId);
-        const duckWithInjectedHuntParams = await this.injectHuntParams(duck);
-        return duckWithInjectedHuntParams;
-    };
-
     getOneV2 = async (duckId: string): Promise<ApiDuckV2 & WithPartialHuntParams> => {
         const duck = await apiService.getOneDuckDetailsV2(duckId);
         if (!duck.huntPower) {
@@ -101,12 +95,33 @@ class DucksEndpointServices {
         return duckWithInjectedHuntParams;
     };
 
+    getOneWithStatsV2 = async (duckId: string): Promise<ApiDuckV2 & WithPartialHuntParams & WithHuntStats> => {
+        const duck = await this.getOneV2(duckId);
+
+        return this.injectHuntStats(duck);
+    };
+
+    /**
+     * @deprecated
+     */
+    getOne = async (duckId: string): Promise<ApiDuck & WithPartialHuntParams> => {
+        const duck = await apiService.getOneDuckDetails(duckId);
+        const duckWithInjectedHuntParams = await this.injectHuntParams(duck);
+        return duckWithInjectedHuntParams;
+    };
+
+    /**
+     * @deprecated
+     */
     getOneWithStats = async (duckId: string): Promise<ApiDuck & WithPartialHuntParams & WithHuntStats> => {
         const duck = await this.getOne(duckId);
 
         return this.injectHuntStats(duck);
     };
 
+    /**
+     * @deprecated
+     */
     getDucksOnAddress = async (address: string): Promise<Array<ApiDuck & WithPartialHuntParams>> => {
         const ducks = await apiService.getDucksOnAddress(address);
 

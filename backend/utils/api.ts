@@ -70,6 +70,14 @@ export const parseDetails = (request: Request): boolean => {
     return true;
 };
 
+export const parseBooleanString = (request: Request, queryString: string): boolean => {
+    const query = request.query[queryString];
+    if (typeof query === 'string') {
+        return query.toLowerCase() == 'true';
+    }
+    return true;
+};
+
 export const parseUnlocked = (request: Request): boolean => {
     const unlocked = request.query.unlocked;
     if (typeof unlocked === 'string') {

@@ -3,7 +3,6 @@ import { useNavigate, useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { useEffect, useState } from 'react';
 import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
-import { useQueryClient } from 'react-query';
 
 import { useRouteParams } from '$/hooks/react-router';
 import Preloader from '$/components/common/Preloader';
@@ -37,20 +36,14 @@ type Props = {
 
 const TabTemplate = ({ userAddress, nftType, authType }: Props): JSX.Element => {
     const { data: extraFee } = useOracleStaticValue('extraFee');
-    const queryClient = useQueryClient();
     const [claimedNftsId, setClaimedNftsId] = useRecoilState(claimedNftsIdAtom);
     const previousNftType = useRecoilValue(previousNftTypeAtom);
     const [claimedPreviousIds, setClaimedPreviousIds] = useState('');
     const setPortfolioIsFetched = useSetRecoilState(isPortfolioFetchedAtom);
-    const { data, isLoading, isFetched, isPreviousData, isError, refetch } = useUserPageNfts(
-        nftType,
-        userAddress,
-        queryClient,
-        {
-            claimedNftsId,
-            claimedPreviousIds,
-        },
-    );
+    const { data, isLoading, isFetched, isPreviousData, isError, refetch } = useUserPageNfts(nftType, userAddress, {
+        claimedNftsId,
+        claimedPreviousIds,
+    });
     const nftTypeToRender = isPreviousData && previousNftType ? previousNftType : nftType;
     const { address, tab, page } = useRouteParams();
     const location = useLocation();
@@ -186,7 +179,7 @@ const TabTemplate = ({ userAddress, nftType, authType }: Props): JSX.Element => 
                     onPageChange={handlePageChange}
                 />
             )}
-            <PortfolioModal queryClient={queryClient} />
+            <PortfolioModal />
         </div>
     );
 };

@@ -82,7 +82,7 @@ const ChanceGetDuck = ({ data }: Props): JSX.Element => {
             <div className="text-center">
                 <img src="/ducks/hatched.svg" alt="hatched" />
                 <div>
-                    <Trans i18nKey="incubator.hatching.loading" />
+                    <Trans i18nKey="duck_incubator.hatching.loading" />
                 </div>
             </div>
         );

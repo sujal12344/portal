@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { ICachedMarketplaceDuck } from '$shared/types';
 import { noop } from '$shared/utils';
 
-import DuckCoverContent from '$/components/Cards/Duck/DuckCoverContent';
+import DuckCoverContent from '$/components/Cards/DuckV2/DuckCoverContent';
 import Button from '$/components/common/Button';
 import Modal from '$/components/common/Modal';
 import Title from '$/components/common/Title';

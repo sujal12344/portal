@@ -18,6 +18,12 @@ import rentalDucksService from './RentalDucksService';
 import scanService from './ScanService';
 import veggFarmingService from './VeggFarmingService';
 
+type HuntDuck = Duck & WithHuntParams;
+type Enriched = EnrichedDuck & veggEnrichedDuck;
+type EnrichedWithHunt = Enriched & WithHuntParams;
+
+type DuckData = Duck[] | HuntDuck[] | Enriched[] | EnrichedWithHunt[];
+
 class BackendDucksService extends CommonDucksService {
     helperService = helperService;
 
@@ -57,9 +63,9 @@ class BackendDucksService extends CommonDucksService {
 
     fetchDucksOnAddress = async (
         address: addressId,
-        filters?: Pagination & UserAnimalsFilters & { details?: boolean },
+        filters?: Pagination & UserAnimalsFilters & { details?: boolean; huntDetails?: boolean },
         sort?: Sort,
-    ): Promise<{ data: EnrichedDuck[] | Duck[] | veggEnrichedDuck[]; pagination: Pagination }> => {
+    ): Promise<{ data: DuckData; pagination: Pagination }> => {
         const { unlocked, on, rentedByMe, size, page, canBreed, generation } = filters ?? {};
         const { data, pagination } = await cacheService.fetchUsersDucks(
             address,
@@ -67,18 +73,41 @@ class BackendDucksService extends CommonDucksService {
             sort,
         );
 
+        let ducksData = data;
+
+        if (filters?.huntDetails) {
+            const ducksWithHuntParams = await Promise.all(
+                data.map(async (duck) => {
+                    const huntData = await this.helperService.http.get<AssetDetails & WithHuntParams>(
+                        `${API_URL}/hunt/v2/ducks/${duck.assetId}`,
+                    );
+                    const huntStats = huntData.data;
+
+                    return {
+                        ...duck,
+                        hunt: huntStats.hunt,
+                        huntPower: huntStats.huntPower,
+                    };
+                }),
+            );
+
+            ducksData = ducksWithHuntParams;
+        }
+
         if (filters?.details && !rentedByMe) {
-            const eggPrdInfo = await this.productionService.addEggProductionAlternate(data);
-            const allInfo = await this.productionService.addVEggProductionAlternate(eggPrdInfo as EnrichedDuck[]);
+            const enriched = await this.productionService.addEggProductionAlternate(ducksData);
+            const fullyEnriched = await this.productionService.addVEggProductionAlternate(
+                enriched as Array<Enriched | EnrichedWithHunt>,
+            );
 
             return {
-                data: allInfo,
+                data: fullyEnriched,
                 pagination,
             };
         }
 
         return {
-            data,
+            data: ducksData,
             pagination,
         };
     };

@@ -629,7 +629,6 @@
     "turtle_incubator": {
         "title": "Incubadora",
         "description": "Aquí puedes crear una nueva tortuga génesis",
-        "alert": "Puede utilizar sus tokens EGG para crear una tortuga NFT génesis. Ahora puedes obtener aleatoriamente una de las 4 tortugas (Brokie Duck, Vibing Duck, Ō Sensei o Cough Duck) en uno de los 4 fondos diferentes. En las próximas semanas se desbloquearán los siguientes tipos de tortugas génesis.",
         "hatching": {
             "success_message": "¡Hurra, has reclamado tu tortuga!",
             "hatch_confirmation": "Incubar una tortuga",
@@ -652,7 +651,6 @@
     "canine_incubator": {
         "title": "Incubadora",
         "description": "Aquí puedes crear una nueva canino génesis",
-        "alert": "Puede utilizar sus tokens EGG para crear una canino NFT génesis. Ahora puedes obtener aleatoriamente una de las 4 caninos (Brokie Duck, Vibing Duck, Ō Sensei o Cough Duck) en uno de los 4 fondos diferentes. En las próximas semanas se desbloquearán los siguientes tipos de caninos génesis.",
         "hatching": {
             "success_message": "¡Hurra, has reclamado tu canino!",
             "hatch_confirmation": "Incubar una canino",
@@ -675,7 +673,6 @@
     "feline_incubator": {
         "title": "Incubadora",
         "description": "Aquí puedes crear una nueva felino génesis",
-        "alert": "Puede utilizar sus tokens EGG para crear una felino NFT génesis. Ahora puedes obtener aleatoriamente una de las 4 felinos (Brokie Duck, Vibing Duck, Ō Sensei o Cough Duck) en uno de los 4 fondos diferentes. En las próximas semanas se desbloquearán los siguientes tipos de felinos génesis.",
         "hatching": {
             "success_message": "¡Hurra, has reclamado tu felino!",
             "hatch_confirmation": "Incubar una felino",
@@ -698,7 +695,6 @@
     "eagle_incubator": {
         "title": "Incubadora",
         "description": "Aquí puedes crear un nuevo águila génesis",
-        "alert": "Puedes usar tus tokens EGG para crear un águila NFT génesis. Ahora puedes obtener aleatoriamente uno de los 4 águilas (Brokie Duck, Vibing Duck, Ō Sensei o Cough Duck) en uno de los 4 fondos diferentes. En las próximas semanas se desbloquearán los siguientes tipos de águilas génesis.",
         "hatching": {
             "success_message": "¡Hurra, has reclamado tu águila!",
             "hatch_confirmation": "Incubar un águila",
@@ -721,7 +717,6 @@
     "incubator": {
         "title": "Incubadora",
         "description": "Aquí puedes crear un nuevo pato génesis.",
-        "alert": "Puede utilizar sus tokens EGG para crear un pato NFT génesis. Ahora puedes obtener aleatoriamente uno de los 4 patos (Brokie Duck, Vibing Duck, Ō Sensei o Cough Duck) en uno de los 4 fondos diferentes. En las próximas semanas se desbloquearán los siguientes tipos de patos génesis.",
         "hatching": {
             "success_message": "¡Hurra, has reclamado tu duck!",
             "hatch_confirmation": "Incubar un pato",

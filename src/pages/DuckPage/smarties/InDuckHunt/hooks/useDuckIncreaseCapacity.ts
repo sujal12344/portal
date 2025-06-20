@@ -7,10 +7,8 @@ import { useLocation } from 'react-router-dom';
 import { DUCK_INCREASE_CAPACITY_LIMIT } from '$shared/constants';
 
 import useDiscountedPrice from '$/hooks/balances/useDiscountedPrice';
-import { duckDetailsQueryKey } from '$/hooks/duck';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
 import useRangeWithInput, { UseRangeWithInputReturnType } from '$/hooks/useRangeWithInput';
 import duckHuntService from '$/services/api/duck-hunt';
 import transactionService from '$/services/api/transaction';
@@ -107,7 +105,6 @@ const useDuckIncreaseCapacity = ({
     const resultRegexPatttern = regexPattern.test(currentPath);
     const authType = useSelector(authTypeSelector);
     const serviceAdd = resultRegexPatttern ? authService.addCapacityToDuck : authService.addCapacityToDuckInHunt;
-    const invalidateQueryCache = useInvalidateQueryCache(duckDetailsQueryKey(duckId));
     const submit = useEffectiveCallback(async () => {
         try {
             const { waitForTransaction } = await transactionService.invokeAuthService(
@@ -119,7 +116,6 @@ const useDuckIncreaseCapacity = ({
                 extraFee,
             );
             await waitForTransaction();
-            await invalidateQueryCache();
             showSuccessMessage(t, 'duckpage.main_tab.in_duck_hunt.modal.capacity_increased');
             closeModal();
         } catch (e) {

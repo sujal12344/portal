@@ -1,4 +1,4 @@
-import { QueryClient, useQuery, UseQueryResult } from 'react-query';
+import { useQuery, useQueryClient, UseQueryResult } from 'react-query';
 
 import { ONE_HOUR } from '$shared/constants';
 import { AllAnimalProps, AnimalType } from '$shared/types/animals';
@@ -9,7 +9,7 @@ import caninesService from '$/services/api/canines';
 import felinesService from '$/services/api/felines';
 import mutantsService from '$/services/api/mutants';
 import babyDuckService from '$/services/api/baby-duck';
-import { PortfolioTabs, PortfolioType } from '$/pages/PortfolioPage/utils/types';
+import { PortfolioTabs, PortfolioType, UseUserPageNftsReturn } from '$/pages/PortfolioPage/utils/types';
 import rebirthService from '$/services/api/rebirth';
 import rebirthTurtleService from '$/services/api/rebirth-turtle';
 import rebirthCanineService from '$/services/api/rebirth-canine';
@@ -37,20 +37,25 @@ export const nftsUserPageQueryKey = (
     const normalizedType = Array.isArray(nftType) ? nftType.slice().sort().join('-') : nftType;
     return ['nfts-user-page', normalizedType, userAddress, claimedNftsId || ''];
 };
-const useUserPageNfts = (
-    nftType: PortfolioType | AnimalType[] | 'ALL-CLASSES',
+
+function useUserPageNfts<
+    T extends PortfolioType | AnimalType[] | 'ALL-CLASSES' | PortfolioTabs.ITEM,
+    H extends boolean = false,
+>(
+    nftType: T,
     userAddress: string,
-    queryClient: QueryClient,
     options: {
         claimedNftsId?: string;
         claimedPreviousIds?: string;
+        ducksWithHuntData?: H;
     },
-): UseQueryResult<unknown[]> => {
-    const { claimedNftsId = '', claimedPreviousIds = '' } = options || {};
+): UseQueryResult<UseUserPageNftsReturn<T, H>> {
+    const queryClient = useQueryClient();
+    const { claimedNftsId = '', claimedPreviousIds = '', ducksWithHuntData } = options || {};
     const fetchNftsByType = async (type: PortfolioType | 'ALL-CLASSES') => {
         switch (type) {
             case AnimalType.DUCKS:
-                return ducksService.fetchUserPageDucksV2(userAddress);
+                return ducksService.fetchUserPageDucksV2(userAddress, { huntDetails: ducksWithHuntData });
             case AnimalType.TURTLES:
                 return turtlesService.fetchUserPageTurtleV2(userAddress);
             case AnimalType.CANINES:
@@ -147,6 +152,6 @@ const useUserPageNfts = (
             return queryData;
         },
     });
-};
+}
 
 export default useUserPageNfts;

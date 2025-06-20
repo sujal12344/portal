@@ -1,12 +1,11 @@
 import SelectAnimalModal from './SelectAnimalModal';
 import MoreArtefactsModal from './MoreArtefactsModal';
-import { QueryClient } from 'react-query';
 
-const PortfolioModal = ({ queryClient }: { queryClient: QueryClient }) => {
+const PortfolioModal = (): JSX.Element => {
     return (
         <>
             <MoreArtefactsModal />
-            <SelectAnimalModal queryClient={queryClient} />
+            <SelectAnimalModal />
         </>
     );
 };

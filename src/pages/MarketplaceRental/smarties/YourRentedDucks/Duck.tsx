@@ -1,7 +1,7 @@
 import { FC } from 'react';
 import { Link } from 'react-router-dom';
 
-import DuckCoverContent from '$/components/Cards/Duck/DuckCoverContent';
+import DuckCoverContent from '$/components/Cards/DuckV2/DuckCoverContent';
 import { ROUTES } from '$/constants';
 import { useDuckParams } from '$/hooks/duck';
 import { EDuckTabs } from '$/types/duck';

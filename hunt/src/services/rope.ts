@@ -10,6 +10,7 @@ import huntDiscountsRepository from '../repository/hunt-discounts';
 import { AuthorizationException } from '../structures/exceptions';
 import goldenEggsServices from './golden-eggs';
 import userLocationsService from './user-locations';
+import { configService } from '../config/ConfigService';
 
 interface RopeOptions {
     ownerLastLocation: TLocation;
@@ -32,6 +33,8 @@ const DEFAULT_ROPE_STATUS_AND_PRICE: RopeStatusAndPrice = {
     distance: 0,
 };
 
+const TURTLES_FARMING_DAPP_ADDRESS = configService.getValue('TURTLES_FARMING_DAPP_ADDRESS');
+
 const isRopeEnabledForUser = async (
     userAddress: string | undefined,
     deviceId?: string | undefined,
@@ -46,7 +49,7 @@ const isRopeEnabledForUser = async (
 const increaseRopeSize = async (address: string): Promise<number> => {
     const petsPromise = PetsService.getPetsInHunt(address);
     const ducksPromise = apiService.getHuntDucks(address);
-    const turtlesPromise = apiService.getFarmingTurtles(address);
+    const turtlesPromise = apiService.getFarmingTurtlesV2(address);
 
     const [pets, ducks, turtles] = await Promise.all([petsPromise, ducksPromise, turtlesPromise]);
 
@@ -55,7 +58,11 @@ const increaseRopeSize = async (address: string): Promise<number> => {
     const findEasterTurtle =
         turtles &&
         turtles.length > 0 &&
-        turtles.some((turtle) => turtle.name === 'TRTL-WWEASTER-JU' && turtle.onFarming);
+        turtles.some(
+            (turtle) =>
+                turtle.name === 'TRTL-WWEASTER-JU' &&
+                turtle.locks.some((lock) => lock.dApp === TURTLES_FARMING_DAPP_ADDRESS),
+        );
 
     if (findEasterDuck || findEasterTurtle) increase += 100;
 

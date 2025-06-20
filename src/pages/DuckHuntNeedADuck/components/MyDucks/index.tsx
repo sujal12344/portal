@@ -6,15 +6,16 @@ import Button from '$/components/common/Button';
 import PageLoader from '$/components/common/PageLoader';
 import Text from '$/components/common/Text';
 import { ROUTES } from '$/constants';
-import useUserDucksOnHunt from '$/hooks/hunt/useUserDucksOnHunt';
 import { authAddressSelector } from '$/store/selectors';
 
 import HuntDuckUserDuck from './HuntDuckUserDuck';
 import st from './MyDucks.module.scss';
+import useUserPageNfts from '$/pages/PortfolioPage/hooks/useUserPageNfts';
+import { AnimalType } from '$shared/types/animals';
 
 const MyDucks: VFC = () => {
     const address = useSelector(authAddressSelector);
-    const { data: ducks = [], isLoading } = useUserDucksOnHunt();
+    const { data: ducks = [], isLoading } = useUserPageNfts(AnimalType.DUCKS, address, { ducksWithHuntData: true });
 
     if (isLoading) {
         return <PageLoader />;

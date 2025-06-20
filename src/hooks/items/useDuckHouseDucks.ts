@@ -17,12 +17,11 @@ const useDuckHouseDucks = (
     useQuery(
         duckHouseQueryCacheKey(duckHouseId),
         async () => {
-            const ducks = await ducksService.fetchUserPageDucksV2(userAddress);
+            const isXstble = artefactService.isXmasStble(type);
+            const ducks = await ducksService.fetchUserPageDucksV2(userAddress, { huntDetails: isXstble });
 
             const results = await Promise.all([
-                artefactService.isXmasStble(type)
-                    ? xmasStbleService.fetchStakedDucksData(duckHouseId)
-                    : Promise.resolve([]),
+                isXstble ? xmasStbleService.fetchStakedDucksData(duckHouseId) : Promise.resolve([]),
                 artefactService.isMegaDuckHouse(type)
                     ? megaDuckHouseService.fetchStakedDucksData(duckHouseId)
                     : Promise.resolve([]),

@@ -6,10 +6,8 @@ import Swal from 'sweetalert2';
 import withReactContent from 'sweetalert2-react-content';
 
 import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
-import { duckDetailsQueryKey } from '$/hooks/duck/useDuckDetails';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
 import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
 import { authTypeSelector } from '$/store/selectors';
@@ -24,7 +22,6 @@ const useOnFarmingHandlers = (): (() => void) => {
 
     const { data: { assetId, locks = [] } = {} } = useDuckDetailsV2(nftId || '');
     const house = ducksService.getDuckHouseByLock(locks);
-    const invalidateCache = useInvalidateQueryCache(duckDetailsQueryKey(nftId || ''));
 
     const authType = useSelector(authTypeSelector);
 
@@ -42,7 +39,6 @@ const useOnFarmingHandlers = (): (() => void) => {
                     extraFee,
                 );
                 await waitForTransaction();
-                await invalidateCache();
                 await swal.fire(getSuccessClaimMessage({ transaction, t }));
             } else {
                 const { transaction, waitForTransaction } = await transactionService.invokeAuthService(
@@ -53,7 +49,6 @@ const useOnFarmingHandlers = (): (() => void) => {
                 );
 
                 await waitForTransaction();
-                await invalidateCache();
                 await swal.fire(getSuccessClaimMessage({ transaction, t }));
             }
         } catch (err) {

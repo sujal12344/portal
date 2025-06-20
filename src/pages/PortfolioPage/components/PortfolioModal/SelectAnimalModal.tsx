@@ -12,7 +12,6 @@ import st from './PortfolioModal.module.scss';
 import PortfolioCardComponent from '../PortfolioCardComponent';
 import useAuth from '$/hooks/useAuth';
 import useUserPageNfts from '../../hooks/useUserPageNfts';
-import { QueryClient } from 'react-query';
 import { ANIMAL_TYPE_BY_PREFIX, INCOMPATIBLE_ITEMS_NON_DUCKS_GROUP, WEARABLE_ITEM_GROUP } from '$shared/constants';
 import { selectTransactionByCode } from '../../utils/transactions';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
@@ -26,14 +25,14 @@ import { ANIMAL_PREFIXES } from '$shared/enums';
 import { IDuckDetailsLocked } from '$shared/types/ducks';
 import useCalculateFPAfterPotion from '../../hooks/useCalculateFPAfterPotion';
 
-const SelectAnimalModal = ({ queryClient }: { queryClient: QueryClient }) => {
+const SelectAnimalModal = (): JSX.Element => {
     const { userAddress, authType } = useAuth();
     const { t } = useTranslation();
     const [open, setOpen] = useRecoilState(portfolioModalAtom);
     const setMoreModalOpen = useSetRecoilState(portfolioMoreModalAtom);
     const setClaimedNftsId = useSetRecoilState(claimedNftsIdAtom);
     const { queryBy, itemProperties, filterAction, itemId } = useRecoilValue(portfolioAnimalModalConfigsAtom);
-    const { data, isFetched, refetch } = useUserPageNfts(queryBy, userAddress, queryClient, {});
+    const { data, isFetched, refetch } = useUserPageNfts(queryBy, userAddress, {});
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const { data: potionFee } = useOracleStaticValue('potionFee');
     const [selectedAnimal, setSelectedAnimal] = useState(AnimalType.DUCKS);

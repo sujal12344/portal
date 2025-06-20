@@ -1,4 +1,8 @@
-import { AnimalType } from '$shared/types/animals';
+import { WithHuntParams, AssetDetails, Duckling, RebirthProps } from '$shared/types';
+import { AllAnimalProps, AnimalType, IAnimalDetailsLocked } from '$shared/types/animals';
+import { IDuckDetailsLocked } from '$shared/types/ducks';
+import { ShakesItProps } from '$shared/types/shakesIt';
+import { ITurtleDetailsLocked } from '$shared/types/turtles';
 
 export enum PortfolioClassRoutesNames {
     DUCKS = 'ducks',
@@ -47,3 +51,38 @@ export enum ModalConfigsFilterActions {
 export type UserHasAnimal = {
     [Key in (typeof PortfolioClassRoutesNames)[keyof typeof PortfolioClassRoutesNames]]: boolean;
 };
+
+// Used for useUserPageNfts hook to define the correct return type.
+export type NftElementType<T, H extends boolean> = T extends AnimalType.DUCKS
+    ? H extends true
+        ? IDuckDetailsLocked & WithHuntParams & AssetDetails
+        : IDuckDetailsLocked
+    : T extends AnimalType.TURTLES
+      ? ITurtleDetailsLocked
+      : T extends AnimalType.CANINES
+        ? IAnimalDetailsLocked
+        : T extends AnimalType.FELINES
+          ? IAnimalDetailsLocked
+          : T extends AnimalType.MUTANTS
+            ? IAnimalDetailsLocked
+            : T extends AnimalType.EAGLES
+              ? IAnimalDetailsLocked
+              : T extends PortfolioTabs.DUCKLING
+                ? Duckling
+                : T extends PortfolioTabs.REBIRTH
+                  ? RebirthProps
+                  : T extends PortfolioTabs.SHAKEIT
+                    ? ShakesItProps
+                    : T extends PortfolioTabs.ITEM
+                      ? unknown
+                      : never;
+
+export type UseUserPageNftsReturn<T, H extends boolean> = T extends AnimalType[]
+    ? NftElementType<T[number], H>[]
+    : T extends AnimalType
+      ? NftElementType<T, H>[]
+      : T extends 'ALL-CLASSES'
+        ? AllAnimalProps[]
+        : T extends PortfolioTabs.ITEM
+          ? unknown[]
+          : never;

@@ -93,7 +93,6 @@
     "incubator": {
         "title": "孵化器",
         "description": "在这里你可以孵化新的创世鸭",
-        "alert": "你可以使用的你EGG代币来创建新的NFT创世鸭。目前你可以随机得到具有4种不同背景颜色的4种鸭子类型（Doge，Bogdanoff，Chad和Harold）之一 。在接下来的几周中，下一个基因型的鸭子将会被解锁。",
         "hatching": {
             "success_message": "哟嚯，你获得新鸭子了！",
             "hatch_confirmation": "孵化鸭子",

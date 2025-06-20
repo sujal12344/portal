@@ -163,7 +163,7 @@ const HatchedAnimalCard: FC<IProps> = ({
                     secondButton:
                         freeGeneItem && isBreedingPage && animalType.toUpperCase() !== AnimalType.MUTANTS
                             ? {
-                                  text: <Trans i18nKey="incubator.claim.claim_with_free_gene" />,
+                                  text: <Trans i18nKey="duck_incubator.claim.claim_with_free_gene" />,
                                   onClick: claimAnimalWithFreeGene,
                                   disabled: isLoadingFreeGene,
                               }
@@ -171,7 +171,7 @@ const HatchedAnimalCard: FC<IProps> = ({
                     bottomButton:
                         fixGeneItem && isBreedingPage && animalType.toUpperCase() !== AnimalType.MUTANTS
                             ? {
-                                  text: <Trans i18nKey="incubator.claim.claim_with_fix_gene" />,
+                                  text: <Trans i18nKey="duck_incubator.claim.claim_with_fix_gene" />,
                                   onClick: claimWithFixGene,
                                   disabled: isLoadingFreeGene,
                               }

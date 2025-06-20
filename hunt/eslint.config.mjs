@@ -39,18 +39,18 @@ export default tseslint.config(
   },
   {
     rules: {
-      'no-console': 'warn',
+      'no-console': ['warn', { allow: ['error', 'warn', 'info'] }],
       'no-debugger': 'warn',
       '@typescript-eslint/no-explicit-any': 'warn',
       "unused-imports/no-unused-imports": "error",
       "unused-imports/no-unused-vars": [
-          "warn",
-          {
-              "vars": "all",
-              "varsIgnorePattern": "^_",
-              "args": "after-used",
-              "argsIgnorePattern": "^_",
-          },
+        "warn",
+        {
+          "vars": "all",
+          "varsIgnorePattern": "^_",
+          "args": "after-used",
+          "argsIgnorePattern": "^_",
+        },
       ]
     }
   });

@@ -18,7 +18,6 @@ import DuckTags from '$/components/duck/DuckTags';
 import { getRarityColor } from '$/components/old-pages/Portfolio/misc';
 import ROUTES from '$/constants/routes';
 
-import useDuckHuntDetailsV2 from '$/hooks/duck/useHuntDetailsV2';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import { EDuckTabs, TDuckCardFooter } from '$/types/duck';
 import { getToClaim } from '$/utils/ducks';
@@ -29,8 +28,8 @@ import { getButtonDisabled, getButtonText, getOnClick, getOnUnstake } from './co
 import st from './Duck.module.scss';
 import DuckCoverContent from './DuckCoverContent';
 import useAnimalParamsV2 from '$/hooks/animals/useAnimalParamsV2';
-import useAuth from '$/hooks/useAuth';
 import AnimalStakedFooter from './StakedFooter';
+import { WithHuntParams } from '$shared/types';
 
 export interface IProps {
     isAuth?: boolean;
@@ -42,7 +41,7 @@ export interface IProps {
     buttonText?: ReactNode;
     buttonSize?: ButtonProps['size'];
     overlay?: ReactNode;
-    params: IDuckDetailsLocked;
+    params: IDuckDetailsLocked | (IDuckDetailsLocked & WithHuntParams);
     onClick?: (params: IDuckDetailsV2) => Promise<void>;
     className?: string;
     to?: string;
@@ -59,7 +58,6 @@ const DuckV2: FC<IProps> = (props) => {
         isAuth,
         disabled,
         withoutGeneration,
-        withoutExtra,
         withoutLink,
         withoutAuth,
         buttonSize,
@@ -82,8 +80,6 @@ const DuckV2: FC<IProps> = (props) => {
             rarity,
             oldRarity,
             inRental,
-            // TODO: do we need this at this level?
-            // status,
             inHunt,
             farmingParams,
             farmingPower,
@@ -97,7 +93,6 @@ const DuckV2: FC<IProps> = (props) => {
         onClick,
         refetch,
     } = props;
-    const { authType, userAddress, requireSignature, publicKey } = useAuth();
     const [cacheTs, setCacheTs] = useState(0);
     const { t } = useTranslation();
 
@@ -105,12 +100,7 @@ const DuckV2: FC<IProps> = (props) => {
 
     const href = to || getUrl(ROUTES.DUCK, { nftId: assetId, tab: EDuckTabs.MAIN });
     const { name: title, image } = data?.animalDetails || {};
-    let huntData;
     const fp = farmingPower || farmingParams?.estimatedFarmingPower;
-    if (!withoutExtra) {
-        const { data } = useDuckHuntDetailsV2(assetId);
-        huntData = data?.hunt;
-    }
     let house: { title: string; value: number; type: string } | null = null;
     const megaHouse = getAddress('MEGA_DUCK_HOUSE_DAPP');
     const duckHouse = getAddress('DUCK_HOUSE_DAPP');
@@ -139,8 +129,8 @@ const DuckV2: FC<IProps> = (props) => {
         rarity: oldRarity,
         rarityColor: getRarityColor(oldRarity),
         withoutGeneration,
-        huntCapacityTotal: huntData ? huntData.totalCapacity : -1,
-        huntCapacityLeft: huntData ? huntData.totalCapacity - huntData.laidEggs : -1,
+        huntCapacityTotal: 'hunt' in params ? params.hunt.totalCapacity : -1,
+        huntCapacityLeft: 'hunt' in params ? params.hunt.totalCapacity - params.hunt.laidEggs : -1,
         huntPower: rarity || -1234,
         farmingPower: fp || 0,
         stakedBefore: Boolean(basePower),

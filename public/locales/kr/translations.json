@@ -334,7 +334,6 @@
     "incubator": {
         "title": "인큐베이터",
         "description": "여기서 새로운 제네시스 오리를 만들 수 있습니다",
-        "alert": "EGG 토큰을 사용하여 제네시스 NFT 오리를 만들 수 있습니다. 이제 4개의 다른 배경 중 하나에서 4개의 오리(Brokie Duck, Vibing Duck, Ō Sensei 또는 Cough Duck) 중 하나를 무작위로 얻을 수 있습니다. 다음 주에 다음 주에 제네시스 오리의 종류가 잠금 해제됩니다.",
         "hatching": {
             "success_message": "만세, 당신은 오리를 클레임했습니다!",
             "hatch_confirmation": "오리 부화",

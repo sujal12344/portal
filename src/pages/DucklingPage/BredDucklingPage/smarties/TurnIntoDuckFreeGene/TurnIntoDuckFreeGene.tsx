@@ -54,7 +54,7 @@ const TurnIntoDuckFreeGene = ({ item }: Props): JSX.Element | null => {
 
         if (animalData) {
             openSwalWrapper(SwalType.Simple, {
-                title: t('incubator.hatching.success_message'),
+                title: t('duck_incubator.hatching.success_message'),
                 html: <DuckPreview name={animalData.name} assetId={animalData.assetId} duckImg={animalImage} />,
                 showCancelButton: false,
                 confirmButtonText: t('common.close'),

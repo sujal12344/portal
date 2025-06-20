@@ -50,7 +50,7 @@ const HatchedCardPlaceholder: FC<IProps> = ({ className, animalType }) => {
             cover={<img src={getImage()} alt="Hatched" className={cn(st.img, getClassNameImg())} />}
             footer={{
                 disabled: true,
-                text: <Trans i18nKey="incubator.claim.claim_btn_empty" />,
+                text: <Trans i18nKey="duck_incubator.claim.claim_btn_empty" />,
                 className: st.footer,
                 buttonClassName: st.btn,
             }}

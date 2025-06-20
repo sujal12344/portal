@@ -26,7 +26,6 @@ import Spinner from '$/components/common/Spinner';
 import { useEffect, useState } from 'react';
 import Button from '$/components/common/Button';
 import useUserPageNfts from '$/pages/PortfolioPage/hooks/useUserPageNfts';
-import { useQueryClient } from 'react-query';
 import { ANIMAL_PREFIXES } from '$shared/enums';
 import useCalculateFPAfterPotion from '$/pages/PortfolioPage/hooks/useCalculateFPAfterPotion';
 
@@ -143,9 +142,8 @@ const filterNfts = (availableAnimals, artefactType, forbiddenCombinationHeadType
 const SelectAnimalModal = (): JSX.Element => {
     const { t } = useTranslation();
     const { userAddress } = useAuth();
-    const queryClient = useQueryClient();
     const [claimedNftsId, setClaimedNftsId] = useState(undefined);
-    const { data = [], isLoading } = useUserPageNfts('ALL-CLASSES', userAddress, queryClient, { claimedNftsId });
+    const { data = [], isLoading } = useUserPageNfts('ALL-CLASSES', userAddress, { claimedNftsId });
     const freeAnimals = (data as AllAnimalProps[]).filter((animal) => animal.locks.length === 0);
     const { artefact } = usePageData();
     const [currentModelType, setCurrentModelType] = useRecoilState(duckListModalTypeAtom);

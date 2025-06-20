@@ -89,6 +89,73 @@ export interface DuckDetails extends Asset {
     startPrice?: number;
     toClaim?: number;
 }
+export interface Nft {
+    assetId: string;
+    issueHeight: number;
+    issuer: string;
+    name: string;
+    originTransactionId: string;
+}
+
+export interface NftLocks {
+    dApp: string;
+    assetId: string;
+    lockedTill: number | null;
+}
+
+export interface DuckConnection {
+    duckId: string;
+    assetId: string;
+    type: string;
+    boostValue: number;
+    item: Nft;
+}
+
+export interface IDuckDetailsV2 {
+    assetId: string;
+    oldRarity: number;
+    rarity: number;
+    canBreed: boolean;
+    offspring: string | null;
+    parents: string[];
+    issueNumber: number;
+    achievements: string[];
+    grownFrom: string | null;
+    // auction?: AuctionData;
+    genotype: string;
+    issueHeight: number;
+    createdAt: string;
+    issuer: string;
+    name: string;
+    originTransactionId: string;
+    type: string;
+    owner: string;
+    exists: boolean;
+    connections: DuckConnection[];
+    locks: NftLocks[];
+    farmingParams?: {
+        withdrawnAmount?: number;
+        estimatedFarmingPower?: number;
+        lastCheckFarmedAmount?: number;
+        globalFarmingPower?: number;
+        stakedBefore?: boolean;
+        toClaim?: number;
+        claimed?: number;
+    };
+    veggFarmingParams?: {
+        globalFarmingPower: number;
+        stakedBefore: boolean;
+        toClaim: number;
+        globalInterest: number;
+        assetInterest: number;
+        claimed: number;
+    };
+    farmingPower?: number;
+    veggFarmingPower?: number;
+    eggProduction?: string;
+    basePower?: number;
+    veggBasePower?: number;
+}
 
 export interface HuntDuckDetails extends DuckDetails {
     huntDailyCapacity: number;

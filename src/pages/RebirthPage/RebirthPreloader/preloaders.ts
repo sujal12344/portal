@@ -29,12 +29,12 @@ const imgGenesisEagleA = artefactService.getItemImage('EAGL-AAAAAAAA-GG');
 
 const ducksPreloaders = [
     perchG,
-    'https://wavesducks.com/api/v1/ducks/WWWWWWWP.svg',
+    'https://images.wavesducks.com/api/images/ducks/WWWWWWWP.svg',
     perchY,
     'https://wavesducks.com/ducks/duckling.svg',
-    'https://wavesducks.com/api/v1/ducks/FFFFFFFF.svg',
-    'https://wavesducks.com/api/v1/ducks/DDDDDDDD.svg',
-    'https://wavesducks.com/api/v1/ducks/EEEEEEEE.svg',
+    'https://images.wavesducks.com/api/images/ducks/FFFFFFFF.svg',
+    'https://images.wavesducks.com/api/images/ducks/DDDDDDDD.svg',
+    'https://images.wavesducks.com/api/images/ducks/EEEEEEEE.svg',
     perchB,
 ];
 

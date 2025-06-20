@@ -8,10 +8,8 @@ import withReactContent from 'sweetalert2-react-content';
 import { AnimalType, IAnimalDetailsLocked } from '$shared/types/animals';
 
 import { useAnimalDetailsV2 } from '$/hooks/animals';
-import { duckDetailsQueryKey } from '$/hooks/duck/useDuckDetails';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
 import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
 import { authTypeSelector } from '$/store/selectors';
@@ -24,8 +22,6 @@ const useOnFarmingHandlers = (refetch?: () => void): (() => void) => {
     const { t } = useTranslation();
     const animalType = useLocation().pathname.split('/')[1].toUpperCase() as AnimalType;
     const { data } = useAnimalDetailsV2(nftId || '', animalType as AnimalType);
-
-    const invalidateCache = useInvalidateQueryCache(duckDetailsQueryKey(nftId || ''));
 
     const authType = useSelector(authTypeSelector);
 
@@ -43,7 +39,6 @@ const useOnFarmingHandlers = (refetch?: () => void): (() => void) => {
             );
 
             await waitForTransaction();
-            await invalidateCache();
             await swal.fire(getSuccessClaimMessage({ transaction, t, animalType }));
             if (refetch) refetch();
         } catch (err) {

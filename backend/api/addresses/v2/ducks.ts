@@ -8,6 +8,7 @@ import addressGuard from '../../../middlewares/address-guard';
 import ducksService from '../../../services/DucksService';
 import {
     parseBoolean,
+    parseBooleanString,
     parseDetails,
     parsePagination,
     parseSort,
@@ -21,6 +22,7 @@ const STAKING_CONTRACTS = {
     auction: getAddress('AUCTION_DAPP'),
     wars: getAddress('MANTLE_DAPP'),
     hunt: getAddress('HUNT_DAPP'),
+    rent: getAddress('RENT_DAPP_ADDRESS'),
     veggFarming: getAddress('VEGG_FARMING_DAPP'),
     farming: getAddress('DUCK_FARMING_DAPP'),
     duckHouse: getAddress('DUCK_HOUSE_DAPP'),
@@ -40,11 +42,16 @@ addressDucksRouter.get('/:address/ducks/locked', addressGuard, async (req, res) 
     const { on } = parseFilters(req);
     const { page, size } = parsePagination(req);
     const details: boolean = parseDetails(req);
+    const huntDetails: boolean = parseBooleanString(req, 'huntDetails');
     const unlocked = parseUnlocked(req);
     const sort = parseSort(req);
 
     try {
-        const ducks = await ducksService.fetchDucksOnAddress(address, { on, page, size, details, unlocked }, sort);
+        const ducks = await ducksService.fetchDucksOnAddress(
+            address,
+            { on, page, size, details, unlocked, huntDetails },
+            sort,
+        );
 
         return res.status(200).json({ data: ducks, error: null });
     } catch (error) {
@@ -58,13 +65,14 @@ addressDucksRouter.get('/:address/ducks', addressGuard, async (req, res) => {
     const { page, size } = parsePagination(req);
     const sort = parseSort(req);
     const details: boolean = parseDetails(req);
+    const huntDetails: boolean = parseBooleanString(req, 'huntDetails');
     const canBreed = parseBoolean(req.query.canBreed);
     const generation = req.query.generation as string | undefined;
 
     try {
         const ducks = await ducksService.fetchDucksOnAddress(
             address,
-            { unlocked: true, page, size, details, canBreed, generation },
+            { unlocked: true, page, size, details, huntDetails, canBreed, generation },
             sort,
         );
 
@@ -79,11 +87,12 @@ addressDucksRouter.get('/:address/ducks/rentedByMe', addressGuard, async (req, r
     const { address } = req.params;
     const { page, size } = parsePagination(req);
     const sort = parseSort(req);
+    const huntDetails: boolean = parseBooleanString(req, 'huntDetails');
 
     try {
         const ducks = await ducksService.fetchDucksOnAddress(
             address,
-            { rentedByMe: true, page, size, details: false },
+            { rentedByMe: true, page, size, details: false, huntDetails },
             sort,
         );
         return res.status(200).json({ data: ducks, error: null });

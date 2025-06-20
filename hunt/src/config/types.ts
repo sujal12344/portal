@@ -38,6 +38,7 @@ export interface ApiDuck {
         owner: string;
     };
 }
+
 export interface ApiDuckV2 {
     assetId: string;
     oldRarity: number;
@@ -51,8 +52,7 @@ export interface ApiDuckV2 {
     issueHeight: number;
     name: string;
     owner: string;
-    //eslint-disable-next-line @typescript-eslint/no-explicit-any
-    locks: any[];
+    locks: NftLocks[];
     huntPower: number | undefined;
     issueTimestamp: number | undefined;
 }
@@ -429,3 +429,9 @@ export type KnownReferrers = {
     address: string;
     trustworthy?: boolean;
 };
+
+export interface NftLocks {
+    dApp: string;
+    assetId: string;
+    lockedTill: number | null;
+}

@@ -1,6 +1,9 @@
+@import '/src/styles/mixins';
+
 .duck {
     margin: 0 auto;
     width: 320px;
+    height: 100%;
 
     & + & {
         margin-top: 12px;
@@ -8,5 +11,21 @@
 
     &:last-child {
         margin-bottom: 20px;
+    }
+}
+
+.mainContainer {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, 320px);
+    gap: 20px;
+    justify-content: center;
+    align-items: start;
+    margin-bottom: 60px;
+}
+
+.pagination {
+    a:first-child {
+        background-color: $color-dark-yellow;
+        color: black;
     }
 }

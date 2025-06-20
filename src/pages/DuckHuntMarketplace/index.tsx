@@ -7,12 +7,12 @@ import Marketplace from '$/components/duck-hunt/Marketplace';
 import st from './DuckHuntMarketplace.module.scss';
 
 const DuckHuntMarketplace: VFC = () => (
-    <Layout withPageHeader title="Marketplace" color="green">
+    <Layout withPageHeader title="Marketplace" color="green" className={st.fullContainer}>
         <div className={st.balance}>
             <EggBalance />
         </div>
 
-        <Marketplace />
+        <Marketplace className={st.marketplace} />
     </Layout>
 );
 

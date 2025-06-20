@@ -20,8 +20,8 @@ interface ModalOptions {
 }
 
 export const getConfirmHatchingModalOptions = (t: WithTranslation['t'], lastDuckPrice: eggint): ModalOptions => ({
-    title: t('incubator.hatching.hatch_confirmation'),
-    text: t('incubator.hatching.confirmation_text', {
+    title: t('duck_incubator.hatching.hatch_confirmation'),
+    text: t('duck_incubator.hatching.confirmation_text', {
         duckPrice: toEggs(lastDuckPrice),
     }),
     buttons: {
@@ -33,7 +33,7 @@ export const getConfirmHatchingModalOptions = (t: WithTranslation['t'], lastDuck
             closeModal: false,
         },
         confirm: {
-            text: t('incubator.hatching.start_hatch_btn'),
+            text: t('duck_incubator.hatching.start_hatch_btn'),
             value: true,
             visible: true,
             className: 'bg-success',

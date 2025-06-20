@@ -38,7 +38,7 @@ class DucksStorage {
     syncWithContract = async () => {
         const { start, logTime } = measureTimeSpent();
         start('[DUCKS STORAGE][SYNC] Getting ducks on hunt DApp...');
-        const ducksOnContract = await apiService.getDucksOnAddress(HUNT_DAPP);
+        const ducksOnContract = await apiService.getDucksOnAddressV2(HUNT_DAPP);
         const ducksOnXmasStable = await apiService.getAllXmasStbleDucks(XMAS_STBLE_DAPP_ADDRESS);
 
         const duckOnXmasStableNormalizedToOldApi = ducksOnXmasStable.map((duck) => {

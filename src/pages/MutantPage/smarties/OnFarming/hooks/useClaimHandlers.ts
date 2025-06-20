@@ -5,11 +5,9 @@ import { useParams } from 'react-router-dom';
 import Swal from 'sweetalert2';
 import withReactContent from 'sweetalert2-react-content';
 
-import { duckDetailsQueryKey } from '$/hooks/duck/useDuckDetails';
 import useMutantDetails from '$/hooks/mutant/useMutantDetailsV2';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
 import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
 import { authTypeSelector } from '$/store/selectors';
@@ -22,7 +20,6 @@ const useClaimHandlers = (): (() => void) => {
     const { t } = useTranslation();
 
     const { data } = useMutantDetails(nftId || '');
-    const invalidateCache = useInvalidateQueryCache(duckDetailsQueryKey(nftId || ''));
 
     const authType = useSelector(authTypeSelector);
 
@@ -38,7 +35,6 @@ const useClaimHandlers = (): (() => void) => {
             );
             const swal = withReactContent(Swal);
             await waitForTransaction();
-            await invalidateCache();
             await swal.fire(getSuccessClaimMessage({ transaction, t }));
         } catch (err) {
             showError(err, t);

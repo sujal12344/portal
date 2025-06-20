@@ -12,7 +12,6 @@ import EggBalance from '$/components/duck-hunt/EggBalance';
 import HuntText from '$/components/duck-hunt/HuntText';
 import Overlay from '$/components/Overlay';
 import { ROUTES } from '$/constants';
-import useLockedDucks from '$/hooks/hunt/useLockedDucks';
 import useAuth from '$/hooks/useAuth';
 import useLogout from '$/hooks/useLogout';
 import shortenString from '$/utils/shortenString';
@@ -21,13 +20,15 @@ import ProfileBlock from './components/ProfileBlock';
 import getLinks from './config';
 import st from './Profile.module.scss';
 import SkillsBlock from './smarties/SkillsBlock';
+import { AnimalType } from '$shared/types/animals';
+import useUserPageNfts from '../PortfolioPage/hooks/useUserPageNfts';
+import { IDuckDetailsLocked } from '$shared/types/ducks';
 
 const DuckHuntProfile: VFC = () => {
     const navigate = useNavigate();
-    const { userAddress: address } = useAuth();
+    const { userAddress } = useAuth();
     const logOut = useLogout();
-    const { data: ducks = [] } = useLockedDucks();
-
+    const { data: ducks = [] } = useUserPageNfts(AnimalType.DUCKS, userAddress, { ducksWithHuntData: true });
     const handleClose = useCallback(() => {
         navigate(-1);
     }, [navigate]);
@@ -37,7 +38,7 @@ const DuckHuntProfile: VFC = () => {
             isShown
             title={
                 <HuntText thin size="h5" className={st.title}>
-                    {shortenString(address, 7)}
+                    {shortenString(userAddress, 7)}
                 </HuntText>
             }
             titleContainerClassName={st.titleContainer}
@@ -68,23 +69,25 @@ const DuckHuntProfile: VFC = () => {
 
                 {Boolean(ducks.length) && (
                     <MobileScrollerContainer contentClassName={st.cards}>
-                        {ducks.map((duck, index) => (
-                            <HuntDuck
-                                isAuth
-                                withoutAuth
-                                withoutGeneration
-                                className={st.duck}
-                                key={duck.assetId + index}
-                                disabled={false}
-                                params={duck}
-                                to={generatePath(ROUTES.HUNT_DUCK, { nftId: duck.assetId })}
-                            />
-                        ))}
+                        {(ducks as IDuckDetailsLocked[])
+                            .filter((duck) => duck.inHunt)
+                            .map((duck, index) => (
+                                <HuntDuck
+                                    isAuth
+                                    withoutAuth
+                                    withoutGeneration
+                                    className={st.duck}
+                                    key={duck.assetId + index}
+                                    disabled={false}
+                                    params={duck}
+                                    to={generatePath(ROUTES.HUNT_DUCK, { nftId: duck.assetId })}
+                                />
+                            ))}
                     </MobileScrollerContainer>
                 )}
             </ProfileBlock>
 
-            {getLinks(address, logOut).map(({ list, type }) => (
+            {getLinks(userAddress, logOut).map(({ list, type }) => (
                 <ProfileBlock key={type}>
                     {list.map(({ external, href, title, onClick }) => (
                         <div key={title} className={st.item}>

@@ -19,9 +19,10 @@ import { authService } from '$/services/authentication';
 import { showErrorMessage } from '$/services/utils';
 
 import st from './MyDucks.module.scss';
+import { IDuckDetailsLocked } from '$shared/types/ducks';
 
 interface Props {
-    duck: AssetDetails & WithHuntParams;
+    duck: IDuckDetailsLocked & AssetDetails & WithHuntParams;
 }
 
 const HuntDuckUserDuck = ({ duck }: Props): JSX.Element => {

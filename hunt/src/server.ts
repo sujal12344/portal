@@ -37,6 +37,7 @@ import huntConfigsService from './services/hunt-configs';
 import marketplaceService from './services/marketplace';
 import ropeService from './services/rope';
 import { checkDBConnection, checkServiceHealth, isDevEnv, isStageEnv, log, parseIntParam } from './utils';
+import apiService from './ApiService';
 import userLocationsRepository from './repository/user-locations';
 
 const server = createServer();
@@ -155,7 +156,6 @@ server.get('/api/v1/address/:address/range', addressGuardMiddleware, async (cont
     try {
         const baseRange = appConfigService.getEggOpeningDistance();
         const range = await appConfigService.getEggOpeningDistanceWithBoosts(address);
-        console.log('[RANGE REQUEST]', address, baseRange, range);
 
         resolve(jsonResponse('200 OK', { baseRange: baseRange, range: range }));
     } catch (e) {
@@ -299,6 +299,9 @@ server.post(
     },
 );
 
+/**
+ * @deprecated
+ */
 server.get('/api/v1/ducks/:duckId', async (context, res, resolve) => {
     const { duckId } = context.params;
 
@@ -307,6 +310,37 @@ server.get('/api/v1/ducks/:duckId', async (context, res, resolve) => {
         resolve(jsonResponse('200 OK', duck));
     } catch (e) {
         log('[ERROR][GET DUCK]', duckId, e);
+        resolve(errorResponse(e));
+    }
+});
+
+/**
+ * @deprecated
+ */
+server.get('/api/v1/ducks/:duckId/stats', async (context, res, resolve) => {
+    const { duckId } = context.params;
+
+    try {
+        const duck = await ducksEndpointServices.getOneWithStats(duckId);
+
+        resolve(jsonResponse('200 OK', duck));
+    } catch (e) {
+        log('[ERROR][GET DUCK STATS]', duckId, e);
+        resolve(errorResponse(e));
+    }
+});
+
+/**
+ * @deprecated
+ */
+server.get('/api/v1/users/:address/ducks', addressGuardMiddleware, async (context, _, resolve) => {
+    const { address } = context.params;
+    try {
+        const data = await userService.getLockedDucks(address);
+
+        resolve(jsonResponse('200 OK', data));
+    } catch (e) {
+        log("[ERROR][GET USER'S LOCKED DUCKS]", address, e);
         resolve(errorResponse(e));
     }
 });
@@ -323,11 +357,11 @@ server.get('/api/v2/ducks/:duckId', async (context, res, resolve) => {
     }
 });
 
-server.get('/api/v1/ducks/:duckId/stats', async (context, res, resolve) => {
+server.get('/api/v2/ducks/:duckId/stats', async (context, res, resolve) => {
     const { duckId } = context.params;
 
     try {
-        const duck = await ducksEndpointServices.getOneWithStats(duckId);
+        const duck = await ducksEndpointServices.getOneWithStatsV2(duckId);
 
         resolve(jsonResponse('200 OK', duck));
     } catch (e) {
@@ -375,7 +409,7 @@ server.post('/api/v1/open', playAbilityMiddleware, jsonBodyParser<TOpenEggReques
 
 server.get('/api/v1/rope/egg/price/:eggId/:address', addressGuardMiddleware, async (context, res, resolve) => {
     const { address, eggId } = context.params;
-    console.log('ROPE EGG REQUEST', address, eggId);
+
     try {
         const { ropePrice, ropeStatus, distance } = await ropeService.getRopePrice(eggId, address);
 
@@ -620,10 +654,10 @@ server.get('/api/v1/marketplace', async (_, __, resolve) => {
     }
 });
 
-server.get('/api/v1/users/:address/ducks', addressGuardMiddleware, async (context, _, resolve) => {
+server.get('/api/v2/users/:address/ducks', addressGuardMiddleware, async (context, _, resolve) => {
     const { address } = context.params;
     try {
-        const data = await userService.getLockedDucks(address);
+        const data = await apiService.getHuntDucks(address);
 
         resolve(jsonResponse('200 OK', data));
     } catch (e) {

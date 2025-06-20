@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { isAddress } from '$shared/domain/guards';
 import CommonDucksService from '$shared/services/ducks';
-import type { IDuckDetails, WithHuntParams } from '$shared/types';
+import type { AssetDetails, IDuckDetails, WithHuntParams } from '$shared/types';
 import { IDuckDetailsLocked, IDuckDetailsV2, IPets } from '$shared/types/ducks';
 import { WithRentalParams } from '$shared/types/hunt';
 import { urlString } from '$shared/utils';
@@ -81,36 +81,11 @@ class FrontendDucksService extends CommonDucksService {
         };
     };
 
-    /** @deprecated */
-    fetchOneDuckDetailsWithoutExtra = async (nftId: string): Promise<IDuckDetails> => {
-        const [duck] = await Promise.all([this.getOneDuckDetails(nftId)]);
-
-        return {
-            ...duck,
-        };
-    };
-
     fetchOneDuckDetailsWithoutExtraV2 = async (nftId: string): Promise<IDuckDetailsV2> => {
         const [duck] = await Promise.all([this.getOneDuckDetailsV2(nftId)]);
 
         return {
             ...duck,
-        };
-    };
-
-    //** @deprecated */
-    fetchOneDuckDetails = async (nftId: string): Promise<IDuckDetails & WithHuntParams & WithRentalParams> => {
-        const [duck, data, rental] = await Promise.all([
-            this.getOneDuckDetails(nftId),
-            this.duckHuntService.fetchStatsOnDuck(nftId),
-            this.rentalDucksService.fetchOneRentalDuck(nftId),
-        ]);
-
-        return {
-            ...duck,
-            hunt: data.hunt,
-            huntPower: data.huntPower,
-            rental,
         };
     };
 
@@ -183,7 +158,11 @@ class FrontendDucksService extends CommonDucksService {
         return result.data;
     };
 
-    fetchUserPageDucksV2 = async (address: addressId, unlocked = false): Promise<IDuckDetailsLocked[]> => {
+    fetchUserPageDucksV2 = async <T extends boolean = false>(
+        address: addressId,
+        options?: { unlocked?: boolean; huntDetails?: T },
+    ): Promise<T extends true ? (IDuckDetailsLocked & WithHuntParams & AssetDetails)[] : IDuckDetailsLocked[]> => {
+        const { unlocked = false, huntDetails = false } = options || {};
         if (!isAddress(address)) {
             return [];
         }
@@ -191,7 +170,7 @@ class FrontendDucksService extends CommonDucksService {
             const { data } = await this.helperService.http.get<any>(
                 urlString(`${API_URL}/v2/addresses/${address}/ducks/locked`),
                 {
-                    params: { size: 200_000, unlocked },
+                    params: { size: 200_000, unlocked, huntDetails },
                 },
             );
             const { data: result } = data;
@@ -217,7 +196,7 @@ class FrontendDucksService extends CommonDucksService {
                 ),
             }));
 
-            return allDucksFromUser;
+            return allDucksFromUser as any[];
         } catch (error: unknown) {
             if (error instanceof AxiosError) {
                 throw new Error(`[ERROR][FETCH USER PAGE DUCKS]: ${error.message}`);

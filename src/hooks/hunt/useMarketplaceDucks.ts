@@ -1,10 +1,9 @@
 import { useQuery, UseQueryResult } from 'react-query';
 
-import { ICachedMarketplaceDuck } from '$shared/types';
-
 import auctionService from '$/services/api/auctions';
+import { ICachedMarketplaceDuckV2 } from '$shared/types/marketplaces';
 
-const useMarketplaceDucks = (): UseQueryResult<ICachedMarketplaceDuck[]> =>
+const useMarketplaceDucks = (): UseQueryResult<ICachedMarketplaceDuckV2[]> =>
     useQuery(
         'duck-hunt-marketplace-ducks',
         async () =>

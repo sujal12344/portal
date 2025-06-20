@@ -1,13 +1,11 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { generatePath, useNavigate } from 'react-router-dom';
+import { generatePath, useLocation, useNavigate } from 'react-router-dom';
 
 import { roundAmount } from '$shared/domain/amounts';
 import DECIMALS from '$shared/domain/decimals';
-import type { ICachedMarketplaceDuck } from '$shared/types';
 import { AnimalType } from '$shared/types/animals';
 
-import HuntDuck from '$/components/Cards/HuntDuck';
 import { ROUTES } from '$/constants';
 import { useEggBalance } from '$/hooks/balances/useBalance';
 import { useEggPrice } from '$/hooks/exchangers/prices';
@@ -15,10 +13,13 @@ import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
-import { formatCurrency, showErrorMessage, showSuccessMessage } from '$/services/utils';
+import { showErrorMessage, showSuccessMessage } from '$/services/utils';
+import { ICachedMarketplaceDuckV2 } from '$shared/types/marketplaces';
+import MarketplaceDuck from '$/components/Cards/DuckMarketplace/DuckMarketplace';
+import getFooterConfig from '$/pages/Marketplace/smarties/TabOffers/config';
 
 interface Props {
-    duck: ICachedMarketplaceDuck;
+    duck: ICachedMarketplaceDuckV2;
     className?: string;
     disabled?: boolean;
 }
@@ -26,22 +27,13 @@ interface Props {
 const HuntDuckOnSale = ({ duck, disabled, className }: Props): JSX.Element => {
     const navigate = useNavigate();
     const { t } = useTranslation();
+    const location = useLocation();
     const { data: eggBalance = 0 } = useEggBalance();
     const { data: eggPrice = 0 } = useEggPrice();
-    const { authType } = useAuth();
+    const { authType, userAddress } = useAuth();
 
     const { instantPrice, auctionId } = duck.auction;
-
-    const amount = useMemo(() => roundAmount(instantPrice / DECIMALS['EGG'], 'EGG'), [instantPrice]);
     const path = useMemo(() => generatePath(ROUTES.HUNT_DUCK, { nftId: duck.assetId }), [duck.assetId]);
-    const price = useMemo(
-        () => ({
-            amount,
-            cryptoType: 'EGG',
-            inDollars: formatCurrency(amount * eggPrice),
-        }),
-        [amount, eggPrice],
-    );
 
     const handleBuy = useEffectiveCallback(async () => {
         try {
@@ -64,6 +56,19 @@ const HuntDuckOnSale = ({ duck, disabled, className }: Props): JSX.Element => {
         }
     });
 
+    const footer = getFooterConfig({
+        isArtefact: false,
+        item: duck,
+        owner: duck.owner,
+        address: userAddress,
+        dealType: 'instant',
+        eggPrice,
+        history: location.state?.history || [],
+        wavesPrice: undefined,
+        animalType: AnimalType.DUCKS,
+        handleInstantBuy: handleBuy,
+    });
+
     const handleClick = useEffectiveCallback(async () => {
         if (instantPrice > eggBalance) {
             navigate(ROUTES.HUNT_GET_EGG, {
@@ -77,7 +82,7 @@ const HuntDuckOnSale = ({ duck, disabled, className }: Props): JSX.Element => {
     });
 
     return (
-        <HuntDuck
+        <MarketplaceDuck
             isAuth
             withoutAuth
             withoutGeneration
@@ -88,7 +93,7 @@ const HuntDuckOnSale = ({ duck, disabled, className }: Props): JSX.Element => {
             to={path}
             onClick={handleClick}
             buttonSize="big"
-            price={price}
+            footer={footer}
         />
     );
 };

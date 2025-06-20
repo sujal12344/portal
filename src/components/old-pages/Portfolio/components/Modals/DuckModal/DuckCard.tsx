@@ -1,13 +1,12 @@
 import { useMemo, VFC } from 'react';
 
-import type { IDuckDetails } from '$shared/types';
-
-import { Duck } from '$/components/Cards';
+import DuckV2 from '$/components/Cards/DuckV2';
+import { IDuckDetailsLocked } from '$shared/types/ducks';
 
 interface Props {
-    duck: IDuckDetails;
+    duck: IDuckDetailsLocked;
     disableForm: boolean;
-    onSelect: (duck: IDuckDetails) => Promise<void>;
+    onSelect: (duck: IDuckDetailsLocked) => Promise<void>;
 }
 
 const DuckCard: VFC<Props> = ({ duck, disableForm, onSelect }) => {
@@ -20,7 +19,7 @@ const DuckCard: VFC<Props> = ({ duck, disableForm, onSelect }) => {
     }, [duck, disableForm, onSelect]);
 
     return (
-        <Duck
+        <DuckV2
             withoutLink
             withoutGeneration
             withoutExtra
