@@ -9,7 +9,7 @@ import Button from '$/components/common/Button';
 import ExternalLink from '$/components/common/ExternalLink';
 import Text from '$/components/common/Text';
 import Title from '$/components/common/Title';
-import { PerchContext, usePerches, usePerchPrice } from '$/hooks/items/UsePerches';
+import { PerchContext, usePerches } from '$/hooks/items/UsePerches';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 
 import BulletList from '../../components/BulletList';
@@ -22,9 +22,11 @@ import ListPerches from '../PerchBlock/ListPerches/listPerches';
 import GUIDE_TEXT from './config';
 import useFarmingHandlers from './hooks';
 import st from './TabFarming.module.scss';
-import pricesAndBalanceService from '$/services/api/prices-and-balance';
-import useAuth from '$/hooks/useAuth';
 import { IDuckDetailsLocked } from '$shared/types/ducks';
+import useMistletoe from '$/pages/AnimalPage/hooks/useMistletoe';
+import useDiscountedPrice from '$/hooks/balances/useDiscountedPrice';
+import pricesAndBalanceService from '$/services/api/prices-and-balance';
+import { selectFarmingButtonText } from '$/pages/AnimalPage/config';
 
 const TabFarming: FC<{ data: IDuckDetailsLocked }> = ({ data }) => {
     const { owner } = data;
@@ -32,34 +34,35 @@ const TabFarming: FC<{ data: IDuckDetailsLocked }> = ({ data }) => {
     const { t } = useTranslation();
     const { userHasPerches, changeNftId, perchColorLetter } = useContext(PerchContext);
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress(owner);
-    const { data: perchPriceInfo } = usePerchPrice();
     const { data: perchPrice } = useOracleStaticValue('perchFee');
+    const { originalPrice = 0, spentCoupons = 0 } = useDiscountedPrice(perchPrice);
     const { handleSend, handleBuyAndSend } = useFarmingHandlers();
-
-    const { userAddress } = useAuth();
+    const { data: isMistleToeStaked } = useMistletoe(owner);
     const [diffrence, setDiffrence] = useState<undefined | string>();
+
+    const totalPrice = isMistleToeStaked ? originalPrice * 0.9 : originalPrice;
+
+    const veggDiscountedPrice = Math.min(spentCoupons, totalPrice);
+    const buyPrice = totalPrice - veggDiscountedPrice;
 
     useEffect(() => {
         const calculateDiffrence = async (_perchPrice: number) => {
-            const balance = await pricesAndBalanceService.getEggsBalance(userAddress);
+            const balance = await pricesAndBalanceService.getEggsBalance(owner);
             const diff = balance - _perchPrice;
             if (diff < 0) setDiffrence(toEggs(diff as integer).toFixed(2));
         };
 
-        if (!userHasPerches && perchPriceInfo && 'perchPriceForUser' in perchPriceInfo) {
-            calculateDiffrence(perchPriceInfo['perchPriceForUser'] as integer);
+        if (!userHasPerches && buyPrice) {
+            calculateDiffrence(buyPrice as integer);
         }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [perchPriceInfo, userHasPerches]);
+    }, [buyPrice, owner, userHasPerches]);
 
     useEffect(() => {
         if (nftId) {
             changeNftId(nftId);
         }
     }, [changeNftId, nftId]);
-    if (!perchPriceInfo || perchPriceInfo['price'] === undefined) {
-        return null;
-    }
+
     return (
         <>
             <Header
@@ -89,14 +92,13 @@ const TabFarming: FC<{ data: IDuckDetailsLocked }> = ({ data }) => {
                             fluid
                             size="big"
                             className={st.btn}
-                            disabled={diffrence !== undefined}
                             onClick={userHasPerches ? handleSend : handleBuyAndSend}
                         >
-                            {userHasPerches || perchPriceInfo['price'] === 0
+                            {userHasPerches
                                 ? t('duckpage.farming_tab.button_free_text')
-                                : t('duckpage.farming_tab.button_text', {
-                                      value: toEggs(perchPriceInfo['perchPriceForUser'] as integer).toFixed(2),
-                                      spentValue: toEggs(perchPriceInfo['saved'] as integer).toFixed(2),
+                                : t(`duckpage.farming_tab.${selectFarmingButtonText(buyPrice, spentCoupons)}`, {
+                                      eggValue: toEggs(buyPrice as integer).toFixed(2),
+                                      vEggsValue: toEggs(veggDiscountedPrice as integer).toFixed(2),
                                   })}
                             {diffrence !== undefined && (
                                 <span className={st.tooltip}>

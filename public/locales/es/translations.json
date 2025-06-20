@@ -546,7 +546,7 @@
         },
         "full_guide": "Guía completa",
         "buy_free": "Compra gratis, ahorra {{ducklingSpentCoupons}} EGG",
-        "buy": "Comprar para {{price}} EGG, ahorra {{ducklingSpentCoupons}} EGG",
+        "buy": "Comprar para {{price}} EGG y {{ducklingSpentCoupons}} vEGG",
         "duckling_overview": "Resumen de Patitos",
         "feed_limit": {
             "title": "Límite de alimentación actual",
@@ -1106,10 +1106,10 @@
         "farming_tab": {
             "title": "Enviar para farming <span>{{value}} EGG/mo</span>",
             "button_free_text": "Enviar para farming",
-            "button_text_discount": "Enviar para farming por {{eggValue}} EGG, ahorraste {{vEggsValue}} EGG",
-            "button_text_vegg": "Enviar para farming por {{eggValue}} vEGG",
+            "button_text_discount": "Enviar para farming por {{eggValue}} EGG y {{vEggsValue}} vEGG",
+            "button_text_vegg": "Enviar para farming por {{vEggsValue}} vEGG",
             "button_text_full_price": "Enviar para farming por {{eggValue}} EGG",
-            "button_text": "Enviar para farming por {{value}} EGG, {{spentValue}} vEGG",
+            "button_text": "Enviar para farming por {{value}} EGG y {{spentValue}} vEGG",
             "button_text_no_saved": "Enviar para farming por {{value}} EGG",
             "insufficient_funds_text": "Necesitas {{value}} EGG.",
             "rules": {
@@ -1261,8 +1261,8 @@
             "title": "Enviar a la granja: <span>{{value}} Poder de cultivo</span>",
             "automatically_purchase": "La playa se comprará automáticamente.",
             "transaction_fee": "Tarifa de transacción {{value}} EGG.",
-            "button_text_discount": "Enviar a la granja por {{eggValue}} vEGG, ahorraste {{vEggsValue}} EGG",
-            "button_text_vegg": "Enviar a la granja por {{eggValue}} vEGG",
+            "button_text_discount": "Enviar a la granja por {{eggValue}} vEGG y {{vEggsValue}} vEGG",
+            "button_text_vegg": "Enviar a la granja por {{vEggsValue}} vEGG",
             "button_text_full_price": "Enviar a la granja por {{eggValue}} EGG",
             "beach": {
                 "with_beach_title": "Tienes una playa disponible.",
@@ -1359,10 +1359,10 @@
             "legacy_title": "Enviar a la granja <span>{{value}} EGG/mes</span>",
             "title": "Enviar a la granja y obtener <span>recompensas</span>",
             "button_free_text": "Enviar a la granja",
-            "button_text_discount": "Enviar para farming por {{eggValue}} EGG, ahorraste {{vEggsValue}} EGG",
-            "button_text_vegg": "Enviar para farming por {{eggValue}} vEGG",
+            "button_text_discount": "Enviar para farming por {{eggValue}} EGG y {{vEggsValue}} vEGG",
+            "button_text_vegg": "Enviar para farming por {{vEggsValue}} vEGG",
             "button_text_full_price": "Enviar para farming por {{eggValue}} EGG",
-            "button_text": "Enviar a la granja por {{value}} EGG, {{spentValue}} vEGG",
+            "button_text": "Enviar a la granja por {{value}} EGG y {{spentValue}} vEGG",
             "button_text_no_saved": "Enviar a la granja por {{value}} EGG",
             "button_text_only_vegg": "Enviar a la agricultura por {{value}} vEGG",
             "insufficient_funds_text": "Necesitas {{value}} EGG.",
@@ -1410,8 +1410,8 @@
         "farming_tab": {
             "title": "Enviar a la granja: <span>{{value}} Poder de Cultivo</span>",
             "button_free_text": "Enviar para farming",
-            "button_text_discount": "Enviar para farming por {{eggValue}} EGG, ahorraste {{vEggsValue}} EGG",
-            "button_text_vegg": "Enviar para farming por {{eggValue}} vEGG",
+            "button_text_discount": "Enviar para farming por {{eggValue}} EGG y  {{vEggsValue}} vEGG",
+            "button_text_vegg": "Enviar para farming por {{vEggsValue}} vEGG",
             "button_text_full_price": "Enviar para farming por {{eggValue}} EGG",
             "rules": {
                 "title": "Reglas",
@@ -1467,8 +1467,8 @@
     "feline_page": {
         "full_guide_link": "Guía Completa",
         "button_free_text": "Enviar para farming",
-        "button_text_discount": "Enviar para farming por {{eggValue}} EGG, ahorraste {{vEggsValue}} EGG",
-        "button_text_vegg": "Enviar para farming por {{eggValue}} vEGG",
+        "button_text_discount": "Enviar para farming por {{eggValue}} EGG y  {{vEggsValue}} vEGG",
+        "button_text_vegg": "Enviar para farming por {{vEggsValue}} vEGG",
         "button_text_full_price": "Enviar para farming por {{eggValue}} EGG",
         "main_tab": {
             "on_farming": {
@@ -1531,8 +1531,8 @@
     "eagle_page": {
         "full_guide_link": "Guía Completa",
         "button_free_text": "Enviar para farming",
-        "button_text_discount": "Enviar para farming por {{eggValue}} EGG, ahorraste {{vEggsValue}} EGG",
-        "button_text_vegg": "Enviar para farming por {{eggValue}} vEGG",
+        "button_text_discount": "Enviar para farming por {{eggValue}} EGG y  {{vEggsValue}} vEGG",
+        "button_text_vegg": "Enviar para farming por {{vEggsValue}} vEGG",
         "button_text_full_price": "Enviar para farming por {{eggValue}} EGG",
         "main_tab": {
             "on_farming": {

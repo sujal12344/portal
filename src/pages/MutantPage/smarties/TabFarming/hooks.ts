@@ -5,7 +5,7 @@ import { useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom';
 
 import { ROUTES } from '$/constants';
-import { MutariumContext, useMutariumPrice } from '$/hooks/items/useMutariums';
+import { MutariumContext } from '$/hooks/items/useMutariums';
 import useMutantDetails from '$/hooks/mutant/useMutantDetailsV2';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
@@ -19,7 +19,7 @@ import showError from '$/utils/showError';
 
 import { useImageCacheReset } from '../../hooks';
 
-const useFarmingHandlers = (): { handleSend: () => void; handleBuyAndSend: () => void } => {
+const useFarmingHandlers = (buyPrice: number): { handleSend: () => void; handleBuyAndSend: () => void } => {
     const navigate = useNavigate();
     const queryClient = useQueryClient();
     const { nftId } = useParams<{ nftId: string }>();
@@ -27,7 +27,6 @@ const useFarmingHandlers = (): { handleSend: () => void; handleBuyAndSend: () =>
     const imageCacheReset = useImageCacheReset();
 
     const { data } = useMutantDetails(nftId || '');
-    const { data: mutariumPrice } = useMutariumPrice();
     const { mutariumColorLetter } = useContext(MutariumContext);
 
     const authType = useSelector(authTypeSelector);
@@ -60,7 +59,7 @@ const useFarmingHandlers = (): { handleSend: () => void; handleBuyAndSend: () =>
     });
 
     const handleBuyAndSend = useEffectiveCallback(async () => {
-        if (mutariumPrice == null) {
+        if (buyPrice == null) {
             return;
         }
 
@@ -69,7 +68,7 @@ const useFarmingHandlers = (): { handleSend: () => void; handleBuyAndSend: () =>
                 authService.buyMutuarium,
                 authType,
                 mutariumColorLetter,
-                mutariumPrice,
+                buyPrice,
                 extraFee,
             );
 

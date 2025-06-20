@@ -83,9 +83,9 @@ export const findRebirthFeeKey = (animalType: AnimalType, newAsset?: 2 | 3): key
 
 export const selectFarmingButtonText = (discountedPrice, spentCoupons) => {
     let buttonTranslation = '';
-    if (discountedPrice === 0 && spentCoupons > 0) {
+    if (discountedPrice <= 0 && spentCoupons > 0) {
         buttonTranslation = 'button_text_vegg';
-    } else if (spentCoupons === 0 && discountedPrice > 0) {
+    } else if (spentCoupons <= 0 && discountedPrice > 0) {
         buttonTranslation = 'button_text_full_price';
     } else {
         buttonTranslation = 'button_text_discount';

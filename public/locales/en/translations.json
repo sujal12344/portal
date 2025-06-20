@@ -214,7 +214,7 @@
         "egg_to_claim": "EGG to claim",
         "waves_to_claim": "WAVES to claim",
         "pete_to_claim": "PETE to claim",
-        "vegg_to_claim": "VEGG to claim",
+        "vegg_to_claim": "vEGG to claim",
         "feed_to_claim": "FEED to claim",
         "puzzle_to_claim": "PUZZLE to claim",
         "ducks_number": "Ducks",
@@ -239,7 +239,7 @@
             "achievements": "Achievements",
             "used_items": "Used Items",
             "on_farming": "On Farming",
-            "on_vegg_farming": "On VEGG Farming",
+            "on_vegg_farming": "On vEGG Farming",
             "on_sale": "On Sale",
             "in_hunt": "In Duck Hunt",
             "in_wars": "In Duck Wars",
@@ -369,10 +369,10 @@
             "waves_to_claim_canines": "Total number of WAVES that can be claimed now from your canines",
             "pete_to_claim_felines": "Total number of PETE that can be claimed now from your felines",
             "puzzle_to_claim_eagles": "Total number of PUZZLE that can be claimed now from your eagles",
-            "vegg_to_claim": "Total number of VEGG that can be claimed now from your ducks",
+            "vegg_to_claim": "Total number of vEGG that can be claimed now from your ducks",
             "spice_to_claim_mutant": "Total number of SPICE that can be claimed now from your mutants",
             "egg_to_claim_mutant": "Total number of EGG that can be claimed now from your mutants",
-            "vegg_to_claim_mutant": "Total number of VEGG that can be claimed now from your mutants",
+            "vegg_to_claim_mutant": "Total number of vEGG that can be claimed now from your mutants",
             "feed_to_claim_mutant": "Total number of FEED that can be claimed now from your mutants",
             "total_feed_needed": "Total feed needed",
             "total_feed_needed_text": "Total amount of spice needed to grow all your ducklings",
@@ -462,9 +462,9 @@
             "in_wars": "In Duck Wars",
             "in_hunt": "In Duck Hunt",
             "on_farming": "On farming",
-            "on_farming_vegg": "On farming VEGG",
+            "on_farming_vegg": "On farming vEGG",
             "claim": "Claim {{claim}} {{asset}}",
-            "claim_vegg": "Claim {{claim}} VEGG",
+            "claim_vegg": "Claim {{claim}} vEGG",
             "stake": "Use",
             "in_rental": "In Rental",
             "rented": "Rented"
@@ -574,7 +574,7 @@
         },
         "full_guide": "Duckling Guide",
         "buy_free": "Get duckling for {{ducklingSpentCoupons}} $vEGG",
-        "buy": "Buy duckling for {{price}} EGG, and {{ducklingSpentCoupons}} vEGG",
+        "buy": "Buy duckling for {{price}} EGG and {{ducklingSpentCoupons}} vEGG",
         "duckling_overview": "Duckling overview",
         "feed_limit": {
             "title": "Current Feed Limit",
@@ -958,7 +958,7 @@
     },
     "vperch": {
         "name": "VPerch",
-        "put_duck": "Put a duck in it to farm VEGG",
+        "put_duck": "Put a duck in it to farm vEGG",
         "select_duck": "Select a Duck",
         "select_duck_alt": "Empty vperch with a color"
     },
@@ -1017,10 +1017,10 @@
             "legacy_title": "Send to farming <span>{{value}} EGG/mo</span>",
             "title": "Send to farming and get <span>rewards</span>",
             "button_free_text": "Send to farming",
-            "button_text_discount": "Send to farming for {{eggValue}} EGG, saved {{vEggsValue}} EGG",
-            "button_text_vegg": "Send to farming for {{eggValue}} VEGG",
+            "button_text_discount": "Send to farming for {{eggValue}} EGG and {{vEggsValue}} EGG",
+            "button_text_vegg": "Send to farming for {{vEggsValue}} vEGG",
             "button_text_full_price": "Send to farming for {{eggValue}} EGG",
-            "button_text": "Send to farming for {{value}} EGG, saved {{spentValue}} EGG",
+            "button_text": "Send to farming for {{value}} EGG and {{spentValue}} vEGG",
             "insufficient_funds_text": "You need {{value}} EGG.",
             "rules": {
                 "title": "Rules",
@@ -1095,7 +1095,7 @@
             "on_farming": {
                 "title": "On farming",
                 "claim_btn": "Claim {{value}} EGG",
-                "claim_btn_vegg": "Claim {{value}} VEGG",
+                "claim_btn_vegg": "Claim {{value}} vEGG",
                 "unstake_btn": "Unstake",
                 "statistics": {
                     "farming_power": "Farming power",
@@ -1273,10 +1273,10 @@
         "farming_tab": {
             "title": "Send to farming <span>{{value}} EGG/mo</span>",
             "button_free_text": "Send to farming",
-            "button_text_discount": "Send to farming for {{eggValue}} EGG, saved {{vEggsValue}} EGG",
-            "button_text_vegg": "Send to farming for {{eggValue}} VEGG",
+            "button_text_discount": "Send to farming for {{eggValue}} EGG and {{vEggsValue}} vEGG",
+            "button_text_vegg": "Send to farming for {{vEggsValue}} vEGG",
             "button_text_full_price": "Send to farming for {{eggValue}} EGG",
-            "button_text": "Send to farming for {{value}} EGG, saved {{spentValue}} EGG",
+            "button_text": "Send to farming for {{value}} EGG and {{spentValue}} vEGG",
             "insufficient_funds_text": "You need {{value}} EGG.",
             "rules": {
                 "title": "Rules",
@@ -1309,7 +1309,7 @@
             }
         },
         "vegg_farming_tab": {
-            "title": "Send to farming $VEGG",
+            "title": "Send to farming $vEGG",
             "important": "The duck is going to be locked forever in the smart contract. It will not be possible to unstake it!",
             "automatically_purchase": "vPerch will be purchased automatically.",
             "rules": {
@@ -1317,7 +1317,7 @@
                 "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs/how-to-produce-veggs",
                 "text_1": "To generate rewards, <span>you need a vPerch of the same color as the background of the duck that costs 2 EGG</span>. The vPerch cannot be sold.",
                 "text_2": "<span>Duck rarity may decrease</span>, due to the appearance of a duck with the same genes, and it's farming power will decrease also.",
-                "text_3": "The $VEGG comes from the spent $VEGG in the ecosystem, which is shared among all the ducks involved in farming.",
+                "text_3": "The $vEGG comes from the spent $vEGG in the ecosystem, which is shared among all the ducks involved in farming.",
                 "text_4": "The <span>share of the duck</span> depends on its rarity and on the total number of ducks in farming.",
                 "text_5": "Duck farming power depreciates by approximately <span>1.1% per day</span>."
             }
@@ -1360,8 +1360,8 @@
         "rebirth_tab": {
             "title": "Rebirth",
             "text": "Burn the duck for a chance to get one of the following rewards. The rebirth cannot be reversed.",
-            "btn_text": "Burn for {{rebirthPrice}} EGG and {{rebirthSpentCoupons}} vEGG",
-            "btn_text_full_price": "Burn for {{rebirthPrice}} EGG",
+            "btn_text": "Burn for {{rebirthPrice}} EGG and {{rebirthSpentCoupuns}} vEGG",
+            "btn_free_text": "Burn for {{rebirthSpentCoupuns}} vEGG",
             "chances": {
                 "phoenix": "Phoenix Jackpot duck",
                 "genesis": "Genesis duck",
@@ -1435,8 +1435,8 @@
             "automatically_purchase": "Beach will be purchased automatically.",
             "transaction_fee": "Transaction fee {{value}} EGG.",
             "button_free_text": "Send to farming",
-            "button_text_discount": "Send to farming for {{eggValue}} EGG, saved {{vEggsValue}} EGG",
-            "button_text_vegg": "Send to farming for {{eggValue}} VEGG",
+            "button_text_discount": "Send to farming for {{eggValue}} EGG and {{vEggsValue}} vEGG",
+            "button_text_vegg": "Send to farming for {{vEggsValue}} vEGG",
             "button_text_full_price": "Send to farming for {{eggValue}} EGG",
             "beach": {
                 "with_beach_title": "You have an available beach.",
@@ -1473,8 +1473,8 @@
             "title": "Rebirth",
             "text": "Burn the Turtle for a chance to get one of the following rewards. The rebirth cannot be reversed.",
             "btn_text": "Burn for {{rebirthPrice}} EGG, {{showWavesPrice}} Waves, {{showSpicePrice}} $SPICE",
-            "btn_discount_text": "Burn for {{rebirthPrice}} EGG, {{showWavesPrice}} Waves, {{showSpicePrice}} $SPICE, saved {{rebirthSpentCoupuns}} EGG",
-            "btn_free_text": "Burn for {{showWavesPrice}} Waves, {{showSpicePrice}} $SPICE, saved {{rebirthSpentCoupuns}} EGG",
+            "btn_discount_text": "Burn for {{rebirthPrice}} EGG, {{showWavesPrice}} Waves, {{showSpicePrice}} $SPICE and {{rebirthSpentCoupuns}} vEGG",
+            "btn_free_text": "Burn for {{showWavesPrice}} WAVES, {{showSpicePrice}} $SPICE and {{rebirthSpentCoupuns}} vEGG",
             "chances": {
                 "phoenix": "Phoenix Jackpot duck",
                 "genesis": "UNIQUE Genesis duck",
@@ -1534,8 +1534,8 @@
         "farming_tab": {
             "title": "Send to farming: <span>{{value}} Farming Power</span>",
             "button_free_text": "Send to farming",
-            "button_text_discount": "Send to farming for {{eggValue}} EGG, saved {{vEggsValue}} EGG",
-            "button_text_vegg": "Send to farming for {{eggValue}} VEGG",
+            "button_text_discount": "Send to farming for {{eggValue}} EGG and {{vEggsValue}} vEGG",
+            "button_text_vegg": "Send to farming for {{vEggsValue}} vEGG",
             "button_text_full_price": "Send to farming for {{eggValue}} EGG",
             "insufficient_funds_text": "You need {{value}} EGG.",
             "rules": {
@@ -1600,8 +1600,8 @@
         "farming_tab": {
             "title": "Send to farming: <span>{{value}} Farming Power</span>",
             "button_free_text": "Send to farming",
-            "button_text_discount": "Send to farming for {{eggValue}} EGG, saved {{vEggsValue}} EGG",
-            "button_text_vegg": "Send to farming for {{eggValue}} VEGG",
+            "button_text_discount": "Send to farming for {{eggValue}} EGG and {{vEggsValue}} vEGG",
+            "button_text_vegg": "Send to farming for {{vEggsValue}} vEGG",
             "button_text_full_price": "Send to farming for {{eggValue}} EGG",
             "rules": {
                 "title": "Rules",
@@ -1665,8 +1665,8 @@
         "farming_tab": {
             "title": "Send to farming: <span>{{value}} Farming Power</span>",
             "button_free_text": "Send to farming",
-            "button_text_discount": "Send to farming for {{eggValue}} EGG, saved {{vEggsValue}} EGG",
-            "button_text_vegg": "Send to farming for {{eggValue}} VEGG",
+            "button_text_discount": "Send to farming for {{eggValue}} EGG and {{vEggsValue}} vEGG",
+            "button_text_vegg": "Send to farming for {{vEggsValue}} vEGG",
             "button_text_full_price": "Send to farming for {{eggValue}} EGG",
             "rules": {
                 "title": "Rules",

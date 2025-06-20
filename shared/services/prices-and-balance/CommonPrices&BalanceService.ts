@@ -598,16 +598,6 @@ abstract class CommonPricesBalanceService {
         return result;
     };
 
-    getMutariumPriceForUser = async (userAddress: addressId, mutariumPrice): Promise<eggint> => {
-        const [discount, coupons] = await Promise.all([
-            this.getPerchDiscount(userAddress),
-            this.couponsService.fetchAvailableCoupons(userAddress),
-        ]);
-        const discountedPrice = roundUp(subtractPercent(mutariumPrice, discount));
-        const result = this.couponsService.calculateDiscountedPrice(discountedPrice, coupons);
-        return result;
-    };
-
     calculateDuckHatchPrice = (lastDuckPrice: eggint, availableCoupons: integer): integer => {
         return this.couponsService.calculateDiscountedPrice(int(lastDuckPrice + 2e6), availableCoupons);
     };

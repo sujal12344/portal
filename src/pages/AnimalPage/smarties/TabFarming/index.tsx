@@ -39,26 +39,22 @@ const TabFarming: FC<TabFarmingProps> = ({ animal, data }: TabFarmingProps) => {
     const { t } = useTranslation();
     const animalName = animal.toLowerCase();
     const { userHasStakingItems, changeNftId } = useContext(StakingItemContext);
-    useEffect(() => {
-        if (nftId) {
-            changeNftId(nftId);
-        }
-    }, [changeNftId, nftId]);
     const { data: price } = useOracleStaticValue(findFarmingFeeKey(animal));
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress(animal);
-    const {
-        discountedPrice = 0,
-        spentCoupons,
-        originalPrice = 0,
-    } = useDiscountedPrice(price as integer | undefined, animal === AnimalType.TURTLES);
+    const { spentCoupons = 0, originalPrice = 0 } = useDiscountedPrice(
+        price as integer | undefined,
+        animal === AnimalType.TURTLES,
+    );
     const { data: isMistleToeStaked } = useMistletoe(userAddress);
 
-    const buyPrice =
-        isMistleToeStaked && animal !== AnimalType.TURTLES ? discountedPrice - originalPrice * 0.1 : discountedPrice;
+    const totalPrice = isMistleToeStaked && animal !== AnimalType.TURTLES ? originalPrice * 0.9 : originalPrice;
+
+    const veggDiscountedPrice = Math.min(spentCoupons, totalPrice);
+    const buyPrice = totalPrice - veggDiscountedPrice;
 
     const { handleSend, handleBuyAndSend } = useFarmingHandlers(animal);
-    const buyPriceFormatting = Number(buyPrice) / 1e8;
-    const priceWithCuppon = Number(spentCoupons) / 1e8;
+    const buyPriceFormatting = buyPrice / 1e8;
+    const priceWithCuppon = veggDiscountedPrice / 1e8;
 
     const [diffrence, setDiffrence] = useState<undefined | string>();
 
@@ -73,6 +69,12 @@ const TabFarming: FC<TabFarmingProps> = ({ animal, data }: TabFarmingProps) => {
             calculateDiffrence(buyPrice as integer);
         }
     }, [buyPrice, userAddress, userHasStakingItems]);
+
+    useEffect(() => {
+        if (nftId) {
+            changeNftId(nftId);
+        }
+    }, [changeNftId, nftId]);
 
     return (
         <>
@@ -94,7 +96,10 @@ const TabFarming: FC<TabFarmingProps> = ({ animal, data }: TabFarmingProps) => {
                     {t(`${animalName}_page.farming_tab.rules.title`)}
                 </Title>
 
-                <BulletList items={guideText(animalName, buyPriceFormatting, priceWithCuppon)} className={st.list} />
+                <BulletList
+                    items={guideText(animalName, Math.max(buyPriceFormatting, 0), Math.max(priceWithCuppon, 0))}
+                    className={st.list}
+                />
 
                 <ExternalLink className={st.link} href={TurtleLinks.FarmingFullGuide}>
                     {t(`${animalName}_page.full_guide_link`)}
@@ -113,13 +118,13 @@ const TabFarming: FC<TabFarmingProps> = ({ animal, data }: TabFarmingProps) => {
                             disabled={diffrence !== undefined}
                             onClick={userHasStakingItems ? handleSend : handleBuyAndSend}
                         >
-                            {userHasStakingItems || buyPrice === 0
-                                ? t(`${animalName}_page.farming_tab.button_free_text`)
+                            {userHasStakingItems
+                                ? t('duckpage.farming_tab.button_free_text')
                                 : t(
                                       `${animalName}_page.farming_tab.${selectFarmingButtonText(buyPrice, spentCoupons)}`,
                                       {
-                                          eggValue: toEggs(buyPrice as integer).toFixed(2),
-                                          vEggsValue: toEggs(spentCoupons as integer).toFixed(2),
+                                          eggValue: buyPriceFormatting.toFixed(2),
+                                          vEggsValue: priceWithCuppon.toFixed(2),
                                       },
                                   )}
                             {diffrence !== undefined && (

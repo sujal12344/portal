@@ -126,7 +126,7 @@
         "waves_to_claim": "WAVES для получения",
         "pete_to_claim": "PETE для получения",
         "puzzle_to_claim": "PUZZLE для получения",
-        "vegg_to_claim": "VEGG для получения",
+        "vegg_to_claim": "vEGG для получения",
         "ducks_number": "Утки",
         "turtles_number": "Черепахи",
         "ducks_price": "Капитализация",
@@ -150,7 +150,7 @@
             "achievements": "Достижения",
             "used_items": "Использованные предметы",
             "on_farming": "На ферме",
-            "on_vegg_farming": "На VEGG ферме",
+            "on_vegg_farming": "На vEGG ферме",
             "on_sale": "На продаже",
             "in_hunt": "В охоте на уток",
             "in_wars": "В утиных войнах",
@@ -263,7 +263,7 @@
             "egg_to_claim": "Общее количество EGG, доступное для получения сейчас от ваших уток",
             "waves_to_claim_canines": "Общее количество WAVES, доступное для получения сейчас от ваших собак",
             "pete_to_claim_felines": "Общее количество PETE, доступное для получения сейчас от ваших кошек",
-            "vegg_to_claim": "Общее количество VEGG, доступное для получения сейчас от ваших уток",
+            "vegg_to_claim": "Общее количество vEGG, доступное для получения сейчас от ваших уток",
             "total_feed_needed": "Необходимое количество корма",
             "total_feed_needed_text": "Общее количество специй, необходимое для эволюции всех ваших утят",
             "number_of_referrals": "Количество рефералов, присоединившихся к Arkimals с использованием вашей ссылки и вылупивших утку или купивших насест",
@@ -801,7 +801,7 @@
         "farming": {
             "removed_from_farming": "Вы убрали утку с фермы.",
             "successfully_claimed_egg": "Вы успешно собрали EGG!",
-            "successfully_claimed_vegg": "Вы успешно собрали VEGG!"
+            "successfully_claimed_vegg": "Вы успешно собрали vEGG!"
         },
         "start_auction": "Начать аукцион",
         "loading_data": "Загрузка данных из блокчейна — это может занять до 30 секунд",
@@ -810,7 +810,7 @@
             "on_farming": {
                 "title": "На ферме",
                 "claim_btn": "Собрать {{value}} EGG",
-                "claim_btn_vegg": "Собрать {{value}} VEGG",
+                "claim_btn_vegg": "Собрать {{value}} vEGG",
                 "unstake_btn": "Отозвать",
                 "statistics": {
                     "farming_power": "Сила фермерства",
@@ -961,13 +961,13 @@
             "button_text": "Отправить для {{value}} ВОЛН"
         },
         "farming_tab": {
-            "title": "Отправить на ферму <span>{{value}} ЯЙЦО/мес</span>",
-            "button_free_text": "Отправить в фермерство",
-            "button_text_discount": "Отправить на ферму за {{eggValue}} ЯЙЦО, сэкономлено {{vEggsValue}} ЯЙЦО",
-            "button_text_vegg": "Отправить на ферму для {{eggValue}} vEGG",
+            "title": "Отправить на ферму <span>{{value}} EGG/мес</span>",
+            "button_free_text": "Отправить на ферму",
+            "button_text_discount": "Отправить на ферму за {{eggValue}} EGG и {{vEggsValue}} vEGG",
+            "button_text_vegg": "Отправить на ферму за {{vEggsValue}} vEGG",
             "button_text_full_price": "Отправить на ферму за {{eggValue}} EGG",
-            "button_text": "Отправить на ферму за {{value}} EGG, сэкономлено {{spentValue}} EGG",
-            "insufficient_funds_text": "Вам нужно {{value}} EGG",
+            "button_text": "Отправить на ферму за {{value}} EGG и {{spentValue}} vEGG",
+            "insufficient_funds_text": "Вам нужно {{value}} EGG.",
             "rules": {
                 "title": "Правила",
                 "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs",
@@ -999,7 +999,7 @@
             }
         },
         "vegg_farming_tab": {
-            "title": "Отправить на ферму $VEGG",
+            "title": "Отправить на ферму $vEGG",
             "important": "Утка будет навсегда заперта в смарт-контракте. Отказаться от стейкинга будет невозможно!",
             "automatically_purchase": "vPerch будет приобретен автоматически.",
             "rules": {
@@ -1007,7 +1007,7 @@
                 "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs/how-to-produce-veggs",
                 "text_1": "Для генерации наград <span>вам нужен vPerch того же цвета, что и фон утки, который стоит 2 EGG</span>. vPerch нельзя продать.",
                 "text_2": "<span>Редкость утки может снизиться</span> из-за появления утки с такими же генами, а ее сельскохозяйственная ценность также снизится.",
-                "text_3": "$VEGG формируется за счет расходов $VEGG в экосистеме, которые распределяются между всеми утками, участвующими в фермерском хозяйстве.",
+                "text_3": "$vEGG формируется за счет расходов $vEGG в экосистеме, которые распределяются между всеми утками, участвующими в фермерском хозяйстве.",
                 "text_4": "<span>Доля утки</span> зависит от ее редкости и от общего поголовья уток в хозяйстве.",
                 "text_5": "Электроэнергия для разведения уток падает примерно на <span>1,1% в день</span>."
             }
@@ -1050,8 +1050,8 @@
         "rebirth_tab": {
             "title": "Возрождение",
             "text": "Сожгите утку, чтобы получить шанс получить одну из следующих наград. Возрождение не может быть отменено.",
-            "btn_text": "Сжигайте за {{rebirthPrice}} EGG, вы сэкономили {{rebirthSpentCoupuns}} EGG",
-            "btn_free_text": "Сжечь, сэкономил {{rebirthSpentCoupuns}} EGG",
+            "btn_text": "Сжечь за {{rebirthPrice}} EGG и {{rebirthSpentCoupuns}} vEGG",
+            "btn_free_text": "Сжечь за {{rebirthSpentCoupuns}} vEGG",
             "chances": {
                 "phoenix": "Утка Феникса с джекпотом",
                 "genesis": "Генезис утка",
@@ -1124,8 +1124,8 @@
             "title": "Отправить на ферму: <span>{{value}} Сила Фермерства</span>",
             "automatically_purchase": "Пляж будет куплен автоматически.",
             "transaction_fee": "Комиссия за транзакцию {{value}} EGG.",
-            "button_text_discount": "Отправить на ферму за {{eggValue}} VEGG, сэкономлено {{vEggsValue}} EGG",
-            "button_text_vegg": "Отправить на ферму за {{eggValue}} VEGG",
+            "button_text_discount": "Отправить на ферму за {{eggValue}} EGG и {{vEggsValue}} vEGG",
+            "button_text_vegg": "Отправить на ферму за {{vEggsValue}} vEGG",
             "button_text_full_price": "Отправить на ферму за {{eggValue}} EGG",
             "beach": {
                 "with_beach_title": "У вас есть доступный пляж.",
@@ -1162,8 +1162,8 @@
             "title": "Перерождение",
             "text": "Сожгите черепаху, чтобы получить шанс на одну из следующих наград. Перерождение нельзя отменить.",
             "btn_text": "Сжечь за {{rebirthPrice}} EGG, {{showWavesPrice}} Waves, {{showSpicePrice}} $SPICE",
-            "btn_discount_text": "Сжечь за {{rebirthPrice}} EGG, {{showWavesPrice}} Waves, {{showSpicePrice}} $SPICE, сэкономлено {{rebirthSpentCoupuns}} EGG",
-            "btn_free_text": "Сжечь за {{showWavesPrice}} Waves, {{showSpicePrice}} $SPICE, сэкономлено {{rebirthSpentCoupuns}} EGG",
+            "btn_discount_text": "Сжечь за {{rebirthPrice}} EGG, {{showWavesPrice}} Waves, {{showSpicePrice}} $SPICE и {{rebirthSpentCoupuns}} vEGG",
+            "btn_free_text": "Сжечь за {{showWavesPrice}} Waves, {{showSpicePrice}} $SPICE и {{rebirthSpentCoupuns}} vEGG",
             "chances": {
                 "phoenix": "Феникс Джекпот утка",
                 "genesis": "УНИКАЛЬНАЯ Генезис утка",
@@ -1222,10 +1222,10 @@
             "legacy_title": "Отправить на ферму <span>{{value}} EGG/мес</span>",
             "title": "Отправить на ферму и получить <span>награды</span>",
             "button_free_text": "Отправить на ферму",
-            "button_text_discount": "Отправить на ферму за {{eggValue}} VEGG, сэкономлено {{vEggsValue}} EGG",
-            "button_text_vegg": "Отправить на ферму за {{eggValue}} VEGG",
+            "button_text_discount": "Отправить на ферму за {{eggValue}} EGG и {{vEggsValue}} vEGG",
+            "button_text_vegg": "Отправить на ферму за {{vEggsValue}} vEGG",
             "button_text_full_price": "Отправить на ферму за {{eggValue}} EGG",
-            "button_text": "Отправить на ферму за {{value}} EGG, сэкономлено {{spentValue}} EGG",
+            "button_text": "Отправить на ферму за {{value}} EGG и {{spentValue}} vEGG",
             "insufficient_funds_text": "Вам нужно {{value}} EGG.",
             "rules": {
                 "title": "Правила",
@@ -1306,8 +1306,8 @@
                 "without_docking_text": "Стоимость платформы {{eggValue}} EGG и {{vEggsValue}} vEGG. Платформу нельзя продать, но можно использовать с другим каниным."
             },
             "button_text": "Отправить на ферму за {{value}} EGG, сэкономлено {{spentValue}} EGG",
-            "button_text_discount": "Отправить на ферму за {{eggValue}} VEGG, сэкономлено {{vEggsValue}} EGG",
-            "button_text_vegg": "Отправить на ферму за {{eggValue}} VEGG",
+            "button_text_discount": "Отправить на ферму за {{eggValue}} EGG и {{vEggsValue}} vEGG",
+            "button_text_vegg": "Отправить на ферму за {{vEggsValue}} vEGG",
             "button_text_full_price": "Отправить на ферму за {{eggValue}} EGG",
             "automatically_purchase": "Комиссия за транзакцию {{value}} EGG.",
             "insufficient_funds_text": "Вам нужно {{value}} EGG."
@@ -1340,8 +1340,8 @@
                 "without_battleground_text": "Стоимость арены составляет {eggValue}} EGG и {{vEggsValue}} vEGG. Арену нельзя продать, но её можно использовать для другого кота."
             },
             "button_text": "Отправить на ферму",
-            "button_text_discount": "Отправить на ферму за {{eggValue}} VEGG, сэкономлено {{vEggsValue}} EGG",
-            "button_text_vegg": "Отправить на ферму за {{eggValue}} VEGG",
+            "button_text_discount": "Отправить на ферму за {{eggValue}} EGG и {{vEggsValue}} vEGG",
+            "button_text_vegg": "Отправить на ферму за {{vEggsValue}} vEGG",
             "button_text_full_price": "Отправить на ферму за {{eggValue}} EGG",
             "automatically_purchase": "Комиссия за транзакцию {{value}} EGG.",
             "insufficient_funds_text": "Вам нужно {{value}} EGG."
@@ -1388,8 +1388,8 @@
         "farming_tab": {
             "title": "Отправить на ферму: <span>{{value}} Мощность фермы</span>",
             "button_free_text": "Отправить на ферму",
-            "button_text_discount": "Отправить на ферму за {{eggValue}} VEGG, сэкономлено {{vEggsValue}} EGG",
-            "button_text_vegg": "Отправить на ферму за {{eggValue}} VEGG",
+            "button_text_discount": "Отправить на ферму за {{eggValue}} EGG и {{vEggsValue}} vEGG",
+            "button_text_vegg": "Отправить на ферму за {{vEggsValue}} vEGG",
             "button_text_full_price": "Отправить на ферму за {{eggValue}} EGG",
             "rules": {
                 "title": "Правила",
@@ -1842,28 +1842,6 @@
         "language": "Язык",
         "other": "Другие настройки",
         "btn": "Перейти на Waves Exchange"
-    },
-    "cosmetic": {
-        "back": "Назад",
-        "head": "Голова",
-        "body": "Тело",
-        "helmet": "Шлем",
-        "mask": "Маска",
-        "left_wing": "Левое крыло",
-        "right_wing": "Правый фланг",
-        "accessory": "Аксессуар",
-        "top": "Верхняя одежда",
-        "tail": "Хвост",
-        "pet": "Домашний питомец",
-        "select": "Выбирать",
-        "remove": "Удалять",
-        "no_item": "Элементы не найдены",
-        "to_marketplace": "Перейти на рынок",
-        "no_roboduck": "У тебя нет Робо-Утки",
-        "burn_item": "Хотите ли вы сжечь и предмет, которым украшена утка?",
-        "remove_price_false": "Удалить за одного РОБОДУКА и {{extraFeeRemoveUi}} WAVES",
-        "remove_price_true": "Удалить для одного РОБОДУКА",
-        "blocked": "Заблокировано"
     },
     "common": {
         "and": "и",

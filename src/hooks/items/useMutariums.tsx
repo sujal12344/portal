@@ -5,12 +5,10 @@ import { useSelector } from 'react-redux';
 import { MUTANT_COLORS } from '$shared/constants/mutants';
 
 import mutantsFarmingService from '$/services/api/mutants-farming';
-import pricesAndBalanceService from '$/services/api/prices-and-balance';
 import { authAddressSelector } from '$/store/selectors';
 
 import useMutantDetailsV2 from '../mutant/useMutantDetailsV2';
 import useMutantParams from '../mutant/useMutantParams';
-import useOracleStaticValue from '../oracle/useOracleStaticValue';
 
 export const useMutarium = (): UseQueryResult<Record<string, number>> => {
     const address = useSelector(authAddressSelector);
@@ -22,26 +20,6 @@ export const useMutarium = (): UseQueryResult<Record<string, number>> => {
         },
         {
             staleTime: Infinity,
-        },
-    );
-};
-
-export const useMutariumPrice = (): UseQueryResult<number> => {
-    const address = useSelector(authAddressSelector);
-    const { data: mutariumPrice } = useOracleStaticValue('mutariumFee');
-
-    return useQuery(
-        ['mutarium-price', address],
-        async () => {
-            if (mutariumPrice === undefined) {
-                throw new Error('mutariumPrice is undefined');
-            }
-            const price = await pricesAndBalanceService.getMutariumPriceForUser(address, mutariumPrice);
-            return price;
-        },
-        {
-            staleTime: Infinity,
-            enabled: !!mutariumPrice,
         },
     );
 };

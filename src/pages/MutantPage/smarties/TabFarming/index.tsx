@@ -9,7 +9,7 @@ import Button from '$/components/common/Button';
 import ExternalLink from '$/components/common/ExternalLink';
 import Text from '$/components/common/Text';
 import Title from '$/components/common/Title';
-import { MutariumContext, useMutariumPrice } from '$/hooks/items/useMutariums';
+import { MutariumContext } from '$/hooks/items/useMutariums';
 import useMutantDetails from '$/hooks/mutant/useMutantDetailsV2';
 
 import BulletList from '../../../DuckPage/components/BulletList';
@@ -23,18 +23,30 @@ import useFarmingHandlers from './hooks';
 import useAuth from '$/hooks/useAuth';
 import pricesAndBalanceService from '$/services/api/prices-and-balance';
 import LockedIfBusy from '../../components/LockedIfBusy';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
+import useDiscountedPrice from '$/hooks/balances/useDiscountedPrice';
+import useMistletoe from '$/pages/AnimalPage/hooks/useMistletoe';
+import { selectFarmingButtonText } from '$/pages/AnimalPage/config';
 
 const TabFarming: FC = () => {
+    const { userAddress } = useAuth();
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
     const { data } = useMutantDetails(nftId || '');
     const { userHasMutariums, changeNftId, mutariumColorLetter } = useContext(MutariumContext);
     const rebirthMutariums = ['D', 'G'];
-    const { data: mutariumPrice } = useMutariumPrice();
-    const { userAddress } = useAuth();
+    const { data: mutariumPrice } = useOracleStaticValue('mutariumFee');
+    const { originalPrice = 0, spentCoupons = 0 } = useDiscountedPrice(mutariumPrice);
+    const { data: isMistleToeStaked } = useMistletoe(userAddress);
     const isOwnedByCurrentAddress = userAddress === data?.owner;
-    const { handleSend, handleBuyAndSend } = useFarmingHandlers();
     const [diffrence, setDiffrence] = useState<undefined | string>();
+
+    const totalPrice = isMistleToeStaked ? originalPrice * 0.9 : originalPrice;
+
+    const veggDiscountedPrice = Math.min(spentCoupons, totalPrice);
+    const buyPrice = totalPrice - veggDiscountedPrice;
+
+    const { handleSend, handleBuyAndSend } = useFarmingHandlers(buyPrice);
 
     useEffect(() => {
         const calculateDiffrence = async (_perchPrice: number) => {
@@ -93,11 +105,15 @@ const TabFarming: FC = () => {
                                         diffrence !== undefined
                                     }
                                 >
-                                    {userHasMutariums || mutariumPrice === 0
+                                    {userHasMutariums
                                         ? t('mutantpage.farming_tab.button_free_text')
-                                        : t('mutantpage.farming_tab.button_text', {
-                                              value: toEggs(mutariumPrice as integer).toFixed(),
-                                          })}
+                                        : t(
+                                              `mutantpage.farming_tab.${selectFarmingButtonText(buyPrice, veggDiscountedPrice)}`,
+                                              {
+                                                  eggValue: toEggs(buyPrice as integer).toFixed(2),
+                                                  vEggsValue: toEggs(veggDiscountedPrice as integer).toFixed(2),
+                                              },
+                                          )}
                                     {diffrence !== undefined && (
                                         <span className={st.tooltip}>
                                             {t('mutantpage.farming_tab.insufficient_funds_text', {
