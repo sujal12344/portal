@@ -19,6 +19,9 @@ const DECIMALS: Record<keyof Assets, number> = {
     EGGPOINT: 1e8,
     DUXPLORER: 1e8,
     PUZZLE: 1e8,
+    UNIT0: 1e8,
+    TRANSITUM: 1e8,
+    TN: 1e8,
 };
 
 export default DECIMALS;

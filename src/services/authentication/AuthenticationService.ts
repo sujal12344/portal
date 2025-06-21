@@ -1,7 +1,6 @@
 /* eslint-disable */
 import { ProviderCloud as ExchangeCloud } from '@waves.exchange/provider-cloud';
 import { ProviderWeb as ExchangeWeb } from '@waves.exchange/provider-web';
-import { ProviderMetamask } from '@waves/provider-metamask';
 import { ProviderTelegram } from 'waves-provider-telegram';
 import { Signer, UserData } from '@waves/signer';
 import { base58Encode, base64Encode, stringToBytes } from '@waves/ts-lib-crypto';
@@ -35,6 +34,7 @@ import AuthDataSignStore from './AuthDataSignStore';
 import typeHouse from './utils/utils';
 import { ProviderKeeper } from '@waves/provider-keeper';
 import ducksService from '../api/ducks';
+import { auth } from '@waves/waves-transactions';
 
 const PETE_ASSET_ID = getAssetID('PETE');
 const WAVES_ASSET_ID = null;
@@ -84,6 +84,8 @@ const PETE_DAPP_ADDRESS = getAddress('PETE_DAPP_ADDRESS');
 const MUTANT_BREEDER_DAPP_ADDRESS = getAddress('MUTANTS_BREEDER_DAPP');
 const LEASE_DAPP_ADDRESS = getAddress('LEASING_ADDRESS');
 const CANINE_NODE_ADDRESS = getAddress('CANINE_NODE_DAPP');
+const BRIDGE_CHAIN_CONTRACT = getAddress('BRIDGE_CHAIN_CONTRACT');
+const ARKIMALS_BRIDGE_DAPP = getAddress('ARKIMALS_BRIDGE_DAPP');
 
 const payment = (
     payments: Array<{
@@ -215,6 +217,8 @@ class AuthenticationService {
         }
         if (authType === MM_LOGIN && !(MM_LOGIN in this.signer)) {
             this.signer[MM_LOGIN] = new Signer({ NODE_URL });
+            const { ProviderMetamask } = await import('@waves/provider-metamask');
+
             await this.signer[MM_LOGIN].setProvider(new ProviderMetamask());
             return;
         }
@@ -1326,6 +1330,59 @@ class AuthenticationService {
                     amount: breedPrice,
                 },
             ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    withdrawSignedTx = async (authType, args: any) => {
+        const txOptions = {
+            dApp: BRIDGE_CHAIN_CONTRACT,
+            call: {
+                function: 'withdraw',
+
+                args: args,
+            },
+            payment: [],
+        };
+        return this.doSign(authType, txOptions);
+    };
+
+    withdrawTokenSignedTx = async (authType, args: any) => {
+        const txOptions = {
+            dApp: BRIDGE_CHAIN_CONTRACT,
+            call: {
+                function: 'withdrawAsset',
+
+                args: args,
+            },
+            payment: [],
+        };
+        return this.doSign(authType, txOptions);
+    };
+
+    lockAndTransfer = async (authType: string, ethAddress: string, assetId: string, amount: number) => {
+        const txOptions = {
+            dApp: ARKIMALS_BRIDGE_DAPP,
+            call: {
+                function: 'arkimalsBridge',
+                args: [
+                    {
+                        type: 'string',
+                        value: ethAddress,
+                    },
+                ],
+            },
+            payment: [
+                {
+                    assetId,
+                    amount: amount,
+                },
+                {
+                    assetId: null,
+                    amount: 1e7,
+                },
+            ],
         };
 
         return this.doSign(authType, txOptions);

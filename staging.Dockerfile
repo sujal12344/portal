@@ -15,9 +15,9 @@ COPY ./*.js /app/
 COPY ./.env.development /app/
 COPY ./.env.development /app/.env
 COPY index.html /app/
-RUN export NODE_OPTIONS="--max-old-space-size=12000"
-RUN export VITE_NODE_ENV="DEVELOPMENT"
-RUN yarn build:staging
+ENV VITE_NODE_ENV="DEVELOPMENT"
+RUN NODE_OPTIONS=--max-old-space-size=16384 yarn build:staging
+
 
 
 FROM node:20-slim AS build-stage-20

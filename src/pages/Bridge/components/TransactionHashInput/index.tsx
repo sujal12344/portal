@@ -1,0 +1,36 @@
+import React from 'react';
+import { useTranslation } from 'react-i18next';
+import Button from '$/components/common/Button';
+import st from './TransactionHashInput.module.scss';
+import mainClass from '../../UnitSwap.module.scss';
+
+interface TransactionHashInputProps {
+    txHash: string;
+    setTxHash: (hash: string) => void;
+    isLoading: boolean;
+    onSubmit: () => void;
+}
+
+const TransactionHashInput: React.FC<TransactionHashInputProps> = ({ txHash, setTxHash, isLoading, onSubmit }) => {
+    const { t } = useTranslation();
+
+    return (
+        <div className={mainClass.container}>
+            <h1 className={st.errorTitle}>{t('bridge.tx_input.title')}</h1>
+            <p className={st.errorDescription}>{t('bridge.tx_input.description')}</p>
+            <div className={st.txInput}>
+                <input
+                    className={st.txHashInput}
+                    value={txHash}
+                    onChange={(e) => setTxHash(e.target.value)}
+                    placeholder={t('bridge.tx_input.placeholder')}
+                />
+                <Button shape="rounded" disabled={isLoading} onClick={onSubmit} className={st.submitButton}>
+                    {isLoading ? t('bridge.tx_input.button.processing') : t('bridge.tx_input.button.text')}
+                </Button>
+            </div>
+        </div>
+    );
+};
+
+export default TransactionHashInput;

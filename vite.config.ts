@@ -3,13 +3,21 @@ import react from '@vitejs/plugin-react';
 import viteTsconfigPaths from 'vite-tsconfig-paths';
 import { config } from 'dotenv';
 import eslintPlugin from 'vite-plugin-eslint';
+import { nodePolyfills } from 'vite-plugin-node-polyfills';
+import { visualizer } from 'rollup-plugin-visualizer';
 
 config();
 
 export default defineConfig({
     // depending on your application, base can also be "/"
     base: '',
-    plugins: [react(), viteTsconfigPaths(), eslintPlugin()],
+    plugins: [
+        react(),
+        viteTsconfigPaths(),
+        eslintPlugin(),
+        visualizer({ open: true }),
+        nodePolyfills({ include: ['buffer', 'crypto'] }),
+    ],
     resolve: {
         alias: {
             '@': '/src',
@@ -20,7 +28,7 @@ export default defineConfig({
         'process.env': process.env,
     },
     optimizeDeps: {
-        exclude: ['chunk-CZHYHOZ6'], // Exclude the problematic dependency
+        exclude: ['chunk-CZHYHOZ6', 'web3'], // Exclude the problematic dependency
     },
     build: {
         outDir: 'build',

@@ -1,0 +1,63 @@
+.errorTitle {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    color: #ff7b72;
+}
+
+.errorDescription {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    color: #d1d5db;
+}
+
+.txInput {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    gap: 2rem;
+}
+
+.txInput input {
+    width: 100%;
+    padding: 1rem;
+    border-radius: 5px;
+    outline: none;
+    background-color: #3d445c;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: semibold;
+    border-radius: 50px;
+}
+
+.txHashInput {
+    flex: 1;
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid hsl(0, 0%, 70%);
+    outline: none;
+    background-color: #3d445c;
+    color: white;
+    font-size: 1.2rem;
+    transition: border 0.2s ease-in-out;
+}
+
+.txHashInput:focus {
+    border-color: #9ca3af;
+}
+
+.submitButton {
+    border-radius: 50px;
+    padding: 0 30px;
+}
+
+@media (max-width: 768px) {
+    .container {
+        width: 100%;
+    }
+
+    .txInput {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+}

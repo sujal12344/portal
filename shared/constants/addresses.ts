@@ -54,7 +54,14 @@ export type Addresses = {
     CANINES_FARMING_DAPP: string;
     FELINES_FARMING_DAPP: string;
     CANINE_NODE_DAPP: string;
+    BRIDGE_CHAIN_CONTRACT: string;
+    ARKIMALS_BRIDGE_DAPP: string;
     PUZZLE_ORACLE: string;
+};
+
+export type UnitsAddresses = {
+    UNIT0_NATIVE_BRIDGE: string;
+    UNIT0_TOKEN_BRIDGE: string;
 };
 
 const ADDRESS: RecordByEnv<Addresses> = {
@@ -110,6 +117,8 @@ const ADDRESS: RecordByEnv<Addresses> = {
         LEASING_ADDRESS: '3Mx9X6Dpj3thXL2So77C4DG9AmBM4WX8Mvw',
         COLLECTIVE_FARMS_MASTER: '3N6hCjxTRqj7PpGbaiUn8XjUoUMFVX8Coaz',
         CANINE_NODE_DAPP: '3N84hPmiD3t3TzXyWLSEPNiV9zBUUPjhknA',
+        BRIDGE_CHAIN_CONTRACT: '3Msx4Aq69zWUKy4d1wyKnQ4ofzEDAfv5Ngf',
+        ARKIMALS_BRIDGE_DAPP: '3NCZnDTfoEy8mGCetUacaX9kAwKJhc6TSqt',
         PUZZLE_ORACLE: '3P8d1E1BLKoD52y3bQJ1bDTd2TD1gpaLn9t', // used in a hardcoded fetch call with production node.
     },
     PRODUCTION: {
@@ -166,6 +175,8 @@ const ADDRESS: RecordByEnv<Addresses> = {
         CF_AMM_DAPP: '3P2A54fWwUktfGVDpNdGaDPdgGbfA3LR1aV',
         LEASING_ADDRESS: '3PA1KvFfq9VuJjg45p2ytGgaNjrgnLSgf4r',
         CANINE_NODE_DAPP: '3PGZMJGVbWM8taptaK8sbxE2Ja7k54HKUJS',
+        BRIDGE_CHAIN_CONTRACT: '3PKgN8rfmvF7hK7RWJbpvkh59e1pQkUzero',
+        ARKIMALS_BRIDGE_DAPP: '3PP8RGEf3cX45NcvRbZ6z9VPc9gASsHn2WV',
         PUZZLE_ORACLE: '3P8d1E1BLKoD52y3bQJ1bDTd2TD1gpaLn9t',
     },
     TEST: {
@@ -220,7 +231,24 @@ const ADDRESS: RecordByEnv<Addresses> = {
         PETE_DAPP_ADDRESS: '3N2PjXqef29HexCE7PeGZa9eRjS2jVeaFe4',
         COLLECTIVE_FARMS_MASTER: '3N6hCjxTRqj7PpGbaiUn8XjUoUMFVX8Coaz',
         CANINE_NODE_DAPP: '3N84hPmiD3t3TzXyWLSEPNiV9zBUUPjhknA',
+        BRIDGE_CHAIN_CONTRACT: '3Msx4Aq69zWUKy4d1wyKnQ4ofzEDAfv5Ngf',
+        ARKIMALS_BRIDGE_DAPP: '3NCZnDTfoEy8mGCetUacaX9kAwKJhc6TSqt',
         PUZZLE_ORACLE: '3P8d1E1BLKoD52y3bQJ1bDTd2TD1gpaLn9t', // used in a hardcoded fetch call with production node.
+    },
+};
+
+export const UNITS_ADDRESS: RecordByEnv<UnitsAddresses> = {
+    DEVELOPMENT: {
+        UNIT0_NATIVE_BRIDGE: '0x0000000000000000000000000000000000006A7e',
+        UNIT0_TOKEN_BRIDGE: '0x2EE5715961C45bd16EB5c2739397B8E871A46F9f',
+    },
+    PRODUCTION: {
+        UNIT0_NATIVE_BRIDGE: '0x0000000000000000000000000000000000006A7e',
+        UNIT0_TOKEN_BRIDGE: '0x2EE5715961C45bd16EB5c2739397B8E871A46F9f',
+    },
+    TEST: {
+        UNIT0_NATIVE_BRIDGE: '0x0000000000000000000000000000000000006A7e',
+        UNIT0_TOKEN_BRIDGE: '0x2EE5715961C45bd16EB5c2739397B8E871A46F9f',
     },
 };
 

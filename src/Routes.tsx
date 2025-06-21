@@ -76,6 +76,7 @@ const OtherUserViewerPage = lazy(async () => import('./pages/OtherUserViewerPage
 const MainLandingPage = lazy(async () => import('./pages/LandingMain'));
 const PrivacyPolicyPage = lazy(async () => import('./pages/PrivacyPolicyPage'));
 const JackpotPage = lazy(async () => import('./pages/JackpotPage'));
+const Bridge = lazy(async () => import('./pages/Bridge'));
 
 const BrowserRoutes = () => {
     const location = useLocation();
@@ -536,6 +537,15 @@ const BrowserRoutes = () => {
                 <Route path={ROUTES.HUNT_DUCK} element={<DuckPage withoutHeader={true} />} />
                 <Route path={ROUTES.HUNT_MAP} element={<DuckHuntMapPage />} />
                 <Route path={ROUTES.HUNT} element={<DuckHuntLandingRedirect />} />
+
+                <Route
+                    path={ROUTES.BRIDGE}
+                    element={
+                        <Base>
+                            <Bridge />
+                        </Base>
+                    }
+                />
 
                 <Route
                     path="/hunt/*"

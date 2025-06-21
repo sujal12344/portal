@@ -161,6 +161,7 @@ const ROUTES = {
     STATISTICS: '/statistics/:option?',
 
     JACKPOT: '/jackpot-overview',
+    BRIDGE: '/bridge',
 } as const;
 
 export default ROUTES;

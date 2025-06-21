@@ -1,0 +1,88 @@
+.mainContainer {
+    display: flex;
+    flex-direction: column;
+}
+
+.subContainer {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.progressStatus {
+    display: grid;
+    place-items: center;
+    width: 25px;
+    height: 25px;
+    text-align: center;
+    border-radius: 50%;
+}
+
+.progressContainer {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    position: absolute;
+    left: 50%;
+    translate: -50%;
+}
+
+.pendingProcess {
+    border: 1px solid red;
+}
+
+.completedProcess {
+    border: 1px solid green;
+}
+
+.currentProcess {
+    animation: swapBackground 0.5s infinite alternate;
+
+    @keyframes swapBackground {
+        0% {
+            border: 1px solid red;
+        }
+
+        100% {
+            border: 1px solid green;
+        }
+    }
+}
+
+.dootContainer {
+    display: flex;
+    gap: 10px;
+}
+
+.completedProcessDoot {
+    color: green;
+}
+
+.dootAnimation {
+    & > span {
+        animation: blinkGreen 1s infinite;
+    }
+
+    @keyframes blinkGreen {
+        0%,
+        100% {
+            background-color: transparent;
+        }
+
+        50% {
+            color: green;
+        }
+    }
+
+    & > *:nth-child(1) {
+        animation-delay: 0s;
+    }
+
+    & > *:nth-child(2) {
+        animation-delay: 0.2s;
+    }
+
+    & > *:nth-child(3) {
+        animation-delay: 0.4s;
+    }
+}

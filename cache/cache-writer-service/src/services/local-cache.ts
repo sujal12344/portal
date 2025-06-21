@@ -75,6 +75,7 @@ class LocalCache {
         configService.getValue('HUNT_MULTIPLIERS_DAPP_ADDRESS'),
         configService.getValue('PETE_DAPP_ADDRESS'),
         configService.getValue('BURN_DAPP_ADDRESS'),
+        configService.getValue('BRIDGE_CHAIN_CONTRACT'),
     ];
 
     issuingDApps = [

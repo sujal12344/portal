@@ -12,6 +12,7 @@ import SidebarNavItem from './SidebarNavItem';
 import icoBreeding from './img/breeding.svg';
 import icoBuyEgg from './img/buy-egg.svg';
 import icoCollectiveFarms from './img/collective-farms.svg';
+import icoBridge from './img/bridge.png';
 import icoGuide from './img/guide.svg';
 import icoIncubator from './img/incubator.svg';
 import icoMarketplace from './img/marketplace.svg';
@@ -59,15 +60,12 @@ const SidebarNav: FC<IProps> = ({ className }) => {
                     internal
                 />
             )}
-            <SidebarNavItem path={ROUTES.HATCH_DUCK} textKey="sidebar.nav.hatch_duck" icon={icoIncubator} isNew />
-            {isAuth && (
-                <SidebarNavItem path={ROUTES.BREEDING} textKey="sidebar.nav.breeding" icon={icoBreeding} isNew />
-            )}
+            <SidebarNavItem path={ROUTES.HATCH_DUCK} textKey="sidebar.nav.hatch_duck" icon={icoIncubator} />
+            {isAuth && <SidebarNavItem path={ROUTES.BREEDING} textKey="sidebar.nav.breeding" icon={icoBreeding} />}
             <SidebarNavItem
                 path={ROUTES.ITEM_CRAFTING}
                 textKey="header.item_crafting"
                 icon={IcoCrafting}
-                isNew
                 imageClassName={st.craftingIcon}
             />
             {isPoolEnabled && <SidebarNavItem path={ROUTES.POOL} textKey="sidebar.nav.pool" icon={icoPool} />}
@@ -83,7 +81,13 @@ const SidebarNav: FC<IProps> = ({ className }) => {
             />
             <SidebarNavItem path={ROUTES.GUIDE} textKey="sidebar.nav.guide" icon={icoGuide} />
             <SidebarNavItem path={ROUTES.BUY_EGG} textKey="sidebar.nav.buy_egg" icon={icoBuyEgg} />
-
+            <SidebarNavItem
+                path={ROUTES.BRIDGE}
+                textKey="bridge.title"
+                icon={icoBridge}
+                imageClassName={st.bridge}
+                isNew
+            />
             {!isTablet && <MetaVerseBtn />}
         </nav>
     );

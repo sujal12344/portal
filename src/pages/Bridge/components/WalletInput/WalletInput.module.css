@@ -1,0 +1,27 @@
+.walletInput {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.walletInput input {
+    width: 100%;
+    padding: 1rem;
+    padding-left: 48px;
+    border-radius: 50px;
+    outline: none;
+    font-size: 1.1rem;
+    font-weight: semibold;
+    background-color: #3d445c;
+    color: white;
+    padding-right: 40px;
+}
+
+.logo {
+    position: absolute;
+    left: 16px;
+    cursor: pointer;
+    width: 24px;
+    height: 24px;
+}

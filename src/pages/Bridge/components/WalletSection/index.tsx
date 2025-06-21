@@ -1,0 +1,42 @@
+import React from 'react';
+import Button from '$/components/common/Button';
+import { useTranslation } from 'react-i18next';
+import WalletInput from '../WalletInput';
+import st from './WalletSection.module.scss';
+
+interface WalletSectionProps {
+    from: {
+        logo: string;
+        address: string;
+        name: string;
+    };
+    to: {
+        logo: string;
+        address: string;
+        name: string;
+    };
+    isLoading: boolean;
+    onSwitchWallets: () => void;
+}
+
+const WalletSection: React.FC<WalletSectionProps> = ({ from, to, isLoading, onSwitchWallets }) => {
+    const { t } = useTranslation();
+
+    return (
+        <div className={st.wallets}>
+            <div className={st.inputContainer}>
+                <p>{t('bridge.from')}</p>
+                <WalletInput logo={from.logo} value={from.address} />
+            </div>
+            <div className={st.inputContainer}>
+                <p>{t('bridge.to')}</p>
+                <WalletInput logo={to.logo} value={to.address} />
+            </div>
+            <Button onClick={onSwitchWallets} shape="rounded" disabled={isLoading}>
+                {t('bridge.switch')}
+            </Button>
+        </div>
+    );
+};
+
+export default WalletSection;

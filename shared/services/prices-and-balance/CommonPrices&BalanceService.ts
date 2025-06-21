@@ -39,6 +39,9 @@ const LATAM_ASSET_ID = getAssetID('LATAM');
 const EGGPOINT_ASSET_ID = getAssetID('EGGPOINT');
 const DUXPLORER_ASSET_ID = getAssetID('DUXPLORER');
 const PUZZLE_ASSET_ID = getAssetID('PUZZLE');
+const UNIT0_ASSET_ID = getAssetID('UNIT0');
+const TRANSITUM_ASSET_ID = getAssetID('TRANSITUM');
+const TN_ASSET_ID = getAssetID('TN');
 
 export const TOKEN_INFO: Record<Exclude<keyof Assets, 'USDT'>, TokenInfo> = {
     WAVES: {
@@ -143,6 +146,24 @@ export const TOKEN_INFO: Record<Exclude<keyof Assets, 'USDT'>, TokenInfo> = {
         title: 'PUZZLE',
         cover: '/static/img/token/puzzle.png',
     },
+    UNIT0: {
+        assetId: UNIT0_ASSET_ID,
+        decimals: DECIMALS.UNIT0,
+        title: 'UNIT0',
+        cover: '/static/img/token/unit0.png',
+    },
+    TRANSITUM: {
+        assetId: TRANSITUM_ASSET_ID,
+        decimals: DECIMALS.TRANSITUM,
+        title: 'TRANSITUM',
+        cover: '/static/img/token/transitum.png',
+    },
+    TN: {
+        assetId: TN_ASSET_ID,
+        decimals: DECIMALS.TRANSITUM,
+        title: 'TN',
+        cover: '/static/img/token/TN.png',
+    },
 };
 
 const createTokenBalance =
@@ -171,6 +192,9 @@ const TOKEN_BALANCE: Record<Exclude<keyof Assets, 'USDT'>, (balance: integer, pr
     EGGPOINT: createTokenBalance('EGGPOINT'),
     DUXPLORER: createTokenBalance('DUXPLORER'),
     PUZZLE: createTokenBalance('PUZZLE'),
+    UNIT0: createTokenBalance('UNIT0'),
+    TRANSITUM: createTokenBalance('TRANSITUM'),
+    TN: createTokenBalance('TN'),
 };
 
 abstract class CommonPricesBalanceService {

@@ -1,0 +1,57 @@
+.mainPage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: fit-content;
+    margin-top: 3rem;
+    gap: 2rem;
+    margin-bottom: 2rem;
+
+    & > div,
+    input,
+    button:has(div) {
+        border: 1px solid hsla(0, 0%, 56%, 0.28);
+    }
+
+    div ~ input {
+        border: 1px solid hsla(0, 0%, 56%, 0.28);
+        border-left: none;
+    }
+}
+
+.container {
+    display: flex;
+    color: white;
+    flex-direction: column;
+    padding: 3rem;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 1024px;
+    height: 90%;
+    background-color: #242c3d;
+    border: 1px solid hsl(0, 0%, 50%);
+}
+
+.top {
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+    align-items: center;
+}
+
+.disabled {
+    cursor: not-allowed;
+    background-color: #242c3d !important;
+}
+
+@media (max-width: 768px) {
+    .top {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .mainPage {
+        margin: 1rem;
+    }
+}

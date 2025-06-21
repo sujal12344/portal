@@ -33,15 +33,19 @@ const userTokenBalanceQueryKey = (currency: keyof Assets, authAddress: addressId
     authAddress,
 ];
 
-export const useBalance = (assetName: keyof Assets) => {
+export const useBalance = (assetName: keyof Assets, prop?: { withoutPrice: boolean }) => {
     const { userAddress } = useAuth();
 
     return useQuery(
         userTokenBalanceQueryKey(assetName, userAddress),
         async () => {
             const tokenBalance = await pricesBalanceService.getTokenBalance(assetName, userAddress);
-            const { price, decimals } = await pricesBalanceService.getAssetPrice(assetName);
 
+            if (prop?.withoutPrice) {
+                return { ...tokenBalance, price: 0 };
+            }
+
+            const { price, decimals } = await pricesBalanceService.getAssetPrice(assetName);
             return { ...tokenBalance, price: price / decimals };
         },
         {

@@ -10,6 +10,18 @@ export interface StateData {
     value: string | number | boolean | Long;
 }
 
+export interface ReissueChange {
+    assetId: string;
+    quantity: number | string | Long;
+    isReissuable: boolean;
+}
+
+export interface TransferChange {
+    address: string;
+    assetId: string | null;
+    amount: number | string | Long;
+}
+
 interface Amount {
     assetId: string | null;
     amount: number | string | Long;
@@ -73,6 +85,8 @@ export interface ParsedStateUpdate {
     assets: AssetStateUpdate[];
     balances: BalanceUpdate[];
     dataEntries: DataEntryUpdate[];
+    transfers?: TransferChange[];
+    reissues?: ReissueChange[];
 }
 
 export interface Token {

@@ -96,6 +96,18 @@ class FrontendUrlRecord extends CommonUrlRecord {
             (isDevOnlyEnv() ? `http://${this.DOMAIN_HOST}:8010` : `https://images.${this.DOMAIN_HOST}`)
         );
     }
+
+    get RPC_URL() {
+        return isDevEnv() ? 'https://rpc-testnet.w8.io' : 'https://rpc.w8.io';
+    }
+
+    get UNIT0_RPC_URL() {
+        return isDevEnv() ? 'https://rpc-testnet.unit0.dev' : 'https://rpc.unit0.dev';
+    }
+
+    get UNIT0_BLOCK_EXPLORER_URL() {
+        return isDevEnv() ? 'https://explorer-testnet.unit0.dev' : '';
+    }
 }
 
 export const {
@@ -117,4 +129,6 @@ export const {
     IMAGES_SERVICE_URL,
     STATICS_URL,
     CACHE_READER_URL,
+    RPC_URL,
+    UNIT0_RPC_URL,
 } = new FrontendUrlRecord();

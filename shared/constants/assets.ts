@@ -20,6 +20,9 @@ export type Assets = {
     EGGPOINT: string;
     DUXPLORER: string;
     PUZZLE: string;
+    UNIT0: string;
+    TRANSITUM: string;
+    TN: string;
 };
 
 export const ASSET: RecordByEnv<Assets> = {
@@ -42,6 +45,9 @@ export const ASSET: RecordByEnv<Assets> = {
         EGGPOINT: 'FNMf6j59bWuJVbeG3ScygjncusccrCcAEbXYtB7C9Rth',
         DUXPLORER: '45CYij99p2V8sdiRszj9oq5Z2E8GqbFmQ8MakUbaJ8Nw',
         PUZZLE: 'Cca5C1DNTnJaPCEJFViGxGFATXtaRsSAUNRtVcgSEuEt',
+        UNIT0: 'DLNEWNp84wJuPMgKk1hQGLHxgormoukJJNjFRoV5n1j6',
+        TRANSITUM: 'AyEHTerzp6LVDRB7Gj7wJDsGxRx3DDUqNA7LokCf564z',
+        TN: 'DDbgwqvbAyiWTahPXcPECiYwAyw7wHy5FaK5Dg4PbDjN',
     },
     PRODUCTION: {
         OLD_EGG: 'JCGDtrVy64cCJ1wCKfCaiNQMnyYwii71TbE5QeAHfxgF',
@@ -62,6 +68,9 @@ export const ASSET: RecordByEnv<Assets> = {
         EGGPOINT: '6pHc1PyBcXyS74eBEo95V3ecQvhAypL9RfsUUKtHDUq2',
         DUXPLORER: 'usUeJwSpvghP5FR6jE9X4fUJbgXyxXnAezSgbzoMA8K',
         PUZZLE: 'HEB8Qaw9xrWpWs8tHsiATYGBWDBtP2S7kcPALrMu43AS',
+        UNIT0: 'GjwAHMjqWzYR4LgoNy91CxUKAGJN79h2hseZoae4nU8t',
+        TRANSITUM: '5me6hu9NNYKG6MckfQPPEtqByMSPcWbvbKgMWC8Uejrm',
+        TN: 'bPWkA3MNyEr1TuDchWgdpqJZhGhfPXj7dJdr3qiW2kD',
     },
     TEST: {
         OLD_EGG: '53bLXGQhnMxAoiWnza2SJQRp7hNQZVHnyrRziLmwdVjb',
@@ -82,6 +91,45 @@ export const ASSET: RecordByEnv<Assets> = {
         EGGPOINT: 'FNMf6j59bWuJVbeG3ScygjncusccrCcAEbXYtB7C9Rth',
         DUXPLORER: '45CYij99p2V8sdiRszj9oq5Z2E8GqbFmQ8MakUbaJ8Nw',
         PUZZLE: 'Cca5C1DNTnJaPCEJFViGxGFATXtaRsSAUNRtVcgSEuEt',
+        UNIT0: 'DLNEWNp84wJuPMgKk1hQGLHxgormoukJJNjFRoV5n1j6',
+        TRANSITUM: 'AyEHTerzp6LVDRB7Gj7wJDsGxRx3DDUqNA7LokCf564z',
+        TN: 'DDbgwqvbAyiWTahPXcPECiYwAyw7wHy5FaK5Dg4PbDjN',
+    },
+};
+
+export type EthereumAssets = {
+    EGG: string;
+    SPICE: string;
+    UNIT0: string;
+    WAVES: string;
+    TRANSITUM: string;
+    TN: string;
+};
+
+export const ETHEREUM_ASSETS: RecordByEnv<EthereumAssets> = {
+    DEVELOPMENT: {
+        EGG: '0x4800a3f84D36cba8bBAC898aCF12eAf7E63000b0',
+        SPICE: '0x36BFBF4e1975268e9f8DD26089e74cB38d77334E',
+        UNIT0: '',
+        WAVES: '0x2c8b6bbE3e110282508036Dd5782776De98A84AB',
+        TRANSITUM: '0x8A279E60B79C0B9b9b0d81c08fb7C46a121d9CB8',
+        TN: '0x424C9777475946E7672D83414070B6415C200c1E',
+    },
+    PRODUCTION: {
+        EGG: '0x3f496696aa4A55acc3b2EEaa433912d11b74452E',
+        SPICE: '0x6E9C81Dc479Ef3a69B336F72a78f7427945Cc50b',
+        UNIT0: '0x86962661059B0eee859f2869CBB1a780ee1a74E8',
+        WAVES: '0x2c8b6bbe3e110282508036dd5782776de98a84ab',
+        TRANSITUM: '',
+        TN: '0x86962661059B0eee859f2869CBB1a780ee1a74E8',
+    },
+    TEST: {
+        EGG: '0x4800a3f84D36cba8bBAC898aCF12eAf7E63000b0',
+        SPICE: '0x36BFBF4e1975268e9f8DD26089e74cB38d77334E',
+        UNIT0: '',
+        WAVES: '0x2c8b6bbE3e110282508036Dd5782776De98A84AB',
+        TRANSITUM: '0x8A279E60B79C0B9b9b0d81c08fb7C46a121d9CB8',
+        TN: '0x424C9777475946E7672D83414070B6415C200c1E',
     },
 };
 
@@ -104,4 +152,18 @@ export const DECIMAL: Record<keyof Assets, integer> = {
     EGGPOINT: 1e8 as integer,
     DUXPLORER: 1e8 as integer,
     PUZZLE: 1e8 as integer,
+    UNIT0: 1e8 as integer,
+    TRANSITUM: 1e8 as integer,
+    TN: 1e8 as integer,
 };
+
+export const ETH_DECIMALS: Record<keyof EthereumAssets, integer> = {
+    EGG: 18 as integer,
+    SPICE: 18 as integer,
+    UNIT0: 18 as integer,
+    WAVES: 8 as integer,
+    TRANSITUM: 18 as integer,
+    TN: 18 as integer,
+};
+
+export const PRD_ONLY_ETH_ASSETS = ['SPICE', 'UNIT0', 'WAVES'];

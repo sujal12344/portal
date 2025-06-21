@@ -1,5 +1,5 @@
 export { default as ADDRESS, type Addresses } from './addresses';
-export { ASSET, DECIMAL, type Assets } from './assets';
+export { ASSET, DECIMAL, type Assets, ETHEREUM_ASSETS, type EthereumAssets } from './assets';
 export { default as ETHEREUM_VARS, type EthereumVars } from './ethereum';
 export { default as FEATURE, type FeatureKey, type FeatureID } from './features';
 export * from './items';

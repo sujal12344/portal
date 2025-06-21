@@ -7,15 +7,17 @@ import type { ParsedTransaction } from '../../types';
 const OLD_EGG_ASSET_ID = configService.getValue('OLD_EGG_ASSET_ID');
 const EGG_ASSET_ID = configService.getValue('EGG_ASSET_ID');
 const SPICE_ASSET_ID = configService.getValue('SPICE_ASSET_ID');
+const UNIT0_ASSET_ID = configService.getValue('UNIT0_ASSET_ID');
 
 const MAIN_ASSETS = [OLD_EGG_ASSET_ID, EGG_ASSET_ID, SPICE_ASSET_ID];
 
 const isDesiredAsset = (assetId?: string): boolean => {
     return (
-        assetId &&
-        (MAIN_ASSETS.includes(assetId) ||
-            localCache.isKnownNft(assetId) ||
-            assetId in localCache.collectiveFarmByShareAssetId)
+        (assetId &&
+            (MAIN_ASSETS.includes(assetId) ||
+                localCache.isKnownNft(assetId) ||
+                assetId in localCache.collectiveFarmByShareAssetId)) ||
+        assetId === UNIT0_ASSET_ID
     );
 };
 
@@ -34,11 +36,14 @@ const processTransactionsDetails = async (transactions: ParsedTransaction[]): Pr
             isKnownAddress(address),
         );
 
+        const reissueId: null | string = transaction.stateUpdates.reissues?.[0]?.assetId;
+
         if (
             invokedKnownDapp ||
             hasDesiredAssetUpdate ||
             hasDesiredChangesInBalanceUpdate ||
-            hasDataUpdateOfKnownAddress
+            hasDataUpdateOfKnownAddress ||
+            reissueId
         ) {
             await transactionsRepository.upsertDetails(transaction);
         }
