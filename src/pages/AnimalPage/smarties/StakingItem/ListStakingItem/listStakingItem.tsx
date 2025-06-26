@@ -10,21 +10,20 @@ import { singularize } from '$shared/utils';
 
 import Title from '$/components/common/Title';
 import { useAnimalDetailsV2 } from '$/hooks/animals';
-import useDiscountedPrice from '$/hooks/balances/useDiscountedPrice';
-import { StakingItemContext, useStakingItem, useStakingItemPrice } from '$/hooks/items/UseStakingItem';
-import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
+import { StakingItemContext, useStakingItem } from '$/hooks/items/UseStakingItem';
 import ContentBlock from '$/pages/DuckPage/components/ContentBlock';
 
 import SelectedButton from '../SelectButton/SelectButton';
 import ShowStakingItem from '../ShowStakingItem';
 import st from './listStakingItem.module.scss';
-import { findFarmingFeeKey } from '$/pages/AnimalPage/config';
 
 type ListStakingItemsProps = {
     animalType: AnimalType;
+    price: number;
+    coupons: number;
 };
 
-const ListStakingItems: FC<ListStakingItemsProps> = ({ animalType }: ListStakingItemsProps) => {
+const ListStakingItems: FC<ListStakingItemsProps> = ({ animalType, price, coupons }: ListStakingItemsProps) => {
     const { nftId } = useParams<{ nftId: string }>();
     const { data: animalDetails } = useAnimalDetailsV2(nftId || '', animalType);
     const { t } = useTranslation();
@@ -42,11 +41,8 @@ const ListStakingItems: FC<ListStakingItemsProps> = ({ animalType }: ListStaking
     const { data: stakingitem } = useStakingItem(animalType);
     const [availableStakingItem, setAvailableStakingItem] = useState<string[]>([]);
     const [selectedValue, setSelectedValue] = useState('');
-    const { data: price } = useOracleStaticValue(findFarmingFeeKey(animalType));
-    const { data: stakingItemPrice } = useStakingItemPrice(Number(price));
-    const discountedPrice = useDiscountedPrice(price as integer, animalType === AnimalType.TURTLES);
     const animalProps = ANIMAL_PROPERTIES.find((prop) => prop.animalType === animalType);
-
+    const singleAssetText = coupons > 0 && price > 0 ? '' : '_single';
     if (!animalDetails?.name) throw Error(`missing ${animalType}`);
 
     useEffect(() => {
@@ -97,10 +93,12 @@ const ListStakingItems: FC<ListStakingItemsProps> = ({ animalType }: ListStaking
                 {!userHasStakingItems && (
                     <p>
                         {t(
-                            `${animalName}_page.farming_tab.${stakingItemTranslation}.without_${stakingItemTranslation}_text`,
+                            `${animalName}_page.farming_tab.${stakingItemTranslation}.without_${stakingItemTranslation}_text${singleAssetText}`,
                             {
-                                eggValue: Number(stakingItemPrice) / 1e8,
-                                vEggsValue: Number(discountedPrice?.spentCoupons ?? 0) / 1e8,
+                                eggValue: price,
+                                vEggsValue: coupons,
+                                value: Math.max(price, coupons),
+                                asset: price > 0 ? 'EGG' : 'vEGG',
                             },
                         )}
                     </p>
@@ -126,10 +124,12 @@ const ListStakingItems: FC<ListStakingItemsProps> = ({ animalType }: ListStaking
             {!userHasStakingItems && (
                 <p>
                     {t(
-                        `${animalName}_page.farming_tab.${stakingItemTranslation}.without_${stakingItemTranslation}_text`,
+                        `${animalName}_page.farming_tab.${stakingItemTranslation}.without_${stakingItemTranslation}_text${singleAssetText}`,
                         {
-                            eggValue: Number(stakingItemPrice) / 1e8,
-                            vEggsValue: Number(discountedPrice?.spentCoupons ?? 0) / 1e8,
+                            eggValue: price,
+                            vEggsValue: coupons,
+                            value: Math.max(price, coupons),
+                            asset: price > 0 ? 'EGG' : 'vEGG',
                         },
                     )}
                 </p>

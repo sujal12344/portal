@@ -28,6 +28,7 @@ const ListMutariums: FC = () => {
     const { data: mutarium } = useMutarium();
     const [availableMutarium, setAvailableMutarium] = useState<string[]>([]);
     const [selectedValue, setSelectedValue] = useState('');
+    const rebirthMutariums = ['D', 'G'];
 
     if (!data?.name) throw Error('missing mutant');
     useEffect(() => {
@@ -86,7 +87,9 @@ const ListMutariums: FC = () => {
                     : t('mutantpage.farming_tab.mutarium.without_mutarium_title')}
             </Title>
 
-            {!userHasMutariums && <p>{t('mutantpage.farming_tab.mutarium.without_mutarium_text')}</p>}
+            {!userHasMutariums && !rebirthMutariums.includes(mutariumColorLetter) && (
+                <p>{t('mutantpage.farming_tab.mutarium.without_mutarium_text')}</p>
+            )}
         </ContentBlock>
     );
 };

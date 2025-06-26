@@ -635,7 +635,8 @@
         "modal_empty_animal": "У вас нет животного для разведения",
         "select_animal_modal": {
             "mutant_title": "Выберите упрямого Аркимала для разведения",
-            "title": "Выберите {{animalType}} для разведения",
+            "title": "Выбрать {{animalType}} для разведения",
+            "title_2": "Выберите {{animalType}} для разведения",
             "card_button": {
                 "title": "Выберите {{animalType}}",
                 "mutant_title": "Выберите аркмала"
@@ -990,12 +991,6 @@
                 "with_vperch_title": "У вас есть доступный vPerch.",
                 "without_vperch_title": "У вас нет vPerch.",
                 "without_vperch_text": "Стоимость vPerch составляет {{eggValue}} EGG. vPerch не может быть продан"
-            },
-            "beach": {
-                "with_beach_select": "Выберите тип пляжа:",
-                "with_beach_title": "У вас есть свободный пляж.",
-                "without_beach_title": "У вас нет пляжа.",
-                "without_beach_text": "Стоимость пляжа — {{eggValue}} EGG. Пляж нельзя продать, но можно использовать на другой черепахе."
             }
         },
         "vegg_farming_tab": {
@@ -1050,8 +1045,8 @@
         "rebirth_tab": {
             "title": "Возрождение",
             "text": "Сожгите утку, чтобы получить шанс получить одну из следующих наград. Возрождение не может быть отменено.",
-            "btn_text": "Сжечь за {{rebirthPrice}} EGG и {{rebirthSpentCoupuns}} vEGG",
-            "btn_free_text": "Сжечь за {{rebirthSpentCoupuns}} vEGG",
+            "btn_text": "Сжечь за {{rebirthPrice}} EGG и {{rebirthSpentCoupons}} vEGG",
+            "btn_text_full_price": "Сжечь за {{rebirthPrice}} EGG",
             "chances": {
                 "phoenix": "Утка Феникса с джекпотом",
                 "genesis": "Генезис утка",
@@ -1128,10 +1123,11 @@
             "button_text_vegg": "Отправить на ферму за {{vEggsValue}} vEGG",
             "button_text_full_price": "Отправить на ферму за {{eggValue}} EGG",
             "beach": {
-                "with_beach_title": "У вас есть доступный пляж.",
-                "with_perch_select": "Выберите цвет пляжа: ",
+                "with_beach_select": "Выберите тип пляжа:",
+                "with_beach_title": "У вас есть свободный пляж.",
                 "without_beach_title": "У вас нет пляжа.",
-                "without_beach_text": "Стоимость пляжа составляет 2 EGG. Пляж нельзя продать, но его можно использовать с другой черепахой."
+                "without_beach_text": "Стоимость пляжа — {{eggValue}} EGG и {{vEggsValue}} vEGG. Пляж нельзя продать, но можно использовать на другой черепахе.",
+                "without_beach_text_single": "Стоимость пляжа — {{value}} {{asset}}. Пляж нельзя продать, но можно использовать на другой черепахе."
             },
             "rules": {
                 "title": "Правила",
@@ -1260,50 +1256,24 @@
         "full_guide_link": "Полное руководство",
         "farming_tab": {
             "title": "Отправить на ферму: <span>{{value}} Сила Фермерства</span>",
-            "rules": {
-                "title": "Правила",
-                "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs",
-                "text_1": "Для получения наград <span>вам нужна платформа того же цвета, что и фон канина, стоимостью {{dockingValue}} EGG и {{vEggsValue}} vEGG</span>. Платформу нельзя продать, но можно использовать с другим каниным.",
-                "text_2": "<span>Сила Фермерства зависит от времени первого отправления на ферму, а также от количества уникальных генов и редкости.</span>",
-                "text_3": "<span>50%</span> от всех потраченных <span>WAVES</span> используется как награда за стекинг для канинов.",
-                "text_4": "<span>Доля канина</span> зависит от его силы фермерства.",
-                "text_5": "Вы можете забрать <span>WAVES</span> в любое время."
-            },
-            "rebirth_tab": {
-                "text": "Сожгите Собаку, чтобы получить шанс на один из следующих призов. Перерождение нельзя отменить.",
-                "chances": {
-                    "docking_a": "Докинг A",
-                    "docking_b": "Докинг B",
-                    "docking_c": "Докинг C",
-                    "docking_d": "Докинг D",
-                    "genesis_duck": "Гениальное Утка",
-                    "genesis_turtle": "Гениальная Черепаха",
-                    "genesis_feline": "Гениальная Кошачий",
-                    "genesis_canine": "Гениальная Собака",
-                    "duckling": "{{ level }} $SPICE Утенок",
-                    "feed_5": "+5 Лимит кормления Артефакт",
-                    "feed_10": "+10 Лимит кормления Артефакт",
-                    "feed_15": "+15 Лимит кормления Артефакт",
-                    "feed_20": "+20 Лимит кормления Артефакт",
-                    "feed_25": "+25 Лимит кормления Артефакт",
-                    "feed_50": "+50 Лимит кормления Артефакт",
-                    "feed_100": "+100 Лимит кормления Артефакт",
-                    "feed_500": "+500 Лимит кормления Артефакт",
-                    "art_mutarium_d": "Мутариум D",
-                    "art_mutarium_g": "Мутариум G",
-                    "art_free_gene": "Артефакт Свободный ген",
-                    "art_fix_gene": "Артефакт Исправить ген"
-                },
-                "btn_text": "Сжечь за {{showWavesPrice}} Waves"
-            },
             "farming": {
                 "removed_from_farming": "Вы удалили собаку с фермы."
             },
+            "rules": {
+                "title": "Правила",
+                "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs",
+                "text_1": "Чтобы получать награды, <span>вам нужна стыковка того же цвета, что и фон псового, стоимостью {{dockingValue}} EGG</span>. Стыковку нельзя продать, но можно использовать с другим псовым.",
+                "text_2": "<span>Сила фермы зависит от времени первого отправления на ферму, а также от количества уникальных генов и редкости.</span>",
+                "text_3": "<span>50%</span> от всех потраченных <span>WAVES</span> используется как награда за стекинг для псовых.",
+                "text_4": "<span>Доля псового</span> зависит от его силы фермы.",
+                "text_5": "Вы можете забрать <span>WAVES</span> в любое время."
+            },
             "docking": {
-                "with_docking_title": "У вас есть доступная платформа.",
-                "with_docking_select": "Выберите цвет платформы: ",
-                "without_docking_title": "У вас нет платформы.",
-                "without_docking_text": "Стоимость платформы {{eggValue}} EGG и {{vEggsValue}} vEGG. Платформу нельзя продать, но можно использовать с другим каниным."
+                "with_docking_title": "У вас есть доступная стыковка.",
+                "with_docking_select": "Выберите цвет стыковки: ",
+                "without_docking_title": "У вас нет стыковки.",
+                "without_docking_text": "Стоимость стыковки {{eggValue}} EGG и {{vEggsValue}} vEGG. Стыковку нельзя продать, но можно использовать с другим псовым.",
+                "without_docking_text_single": "Стоимость стыковки {{value}} {{asset}}. Стыковку нельзя продать, но можно использовать с другим псовым."
             },
             "button_text": "Отправить на ферму за {{value}} EGG, сэкономлено {{spentValue}} EGG",
             "button_text_discount": "Отправить на ферму за {{eggValue}} EGG и {{vEggsValue}} vEGG",
@@ -1311,6 +1281,33 @@
             "button_text_full_price": "Отправить на ферму за {{eggValue}} EGG",
             "automatically_purchase": "Комиссия за транзакцию {{value}} EGG.",
             "insufficient_funds_text": "Вам нужно {{value}} EGG."
+        },
+        "rebirth_tab": {
+            "text": "Сожгите Собаку, чтобы получить шанс на один из следующих призов. Перерождение нельзя отменить.",
+            "chances": {
+                "docking_a": "Докинг A",
+                "docking_b": "Докинг B",
+                "docking_c": "Докинг C",
+                "docking_d": "Докинг D",
+                "genesis_duck": "Гениальное Утка",
+                "genesis_turtle": "Гениальная Черепаха",
+                "genesis_feline": "Гениальная Кошачий",
+                "genesis_canine": "Гениальная Собака",
+                "duckling": "{{ level }} $SPICE Утенок",
+                "feed_5": "+5 Лимит кормления Артефакт",
+                "feed_10": "+10 Лимит кормления Артефакт",
+                "feed_15": "+15 Лимит кормления Артефакт",
+                "feed_20": "+20 Лимит кормления Артефакт",
+                "feed_25": "+25 Лимит кормления Артефакт",
+                "feed_50": "+50 Лимит кормления Артефакт",
+                "feed_100": "+100 Лимит кормления Артефакт",
+                "feed_500": "+500 Лимит кормления Артефакт",
+                "art_mutarium_d": "Мутариум D",
+                "art_mutarium_g": "Мутариум G",
+                "art_free_gene": "Артефакт Свободный ген",
+                "art_fix_gene": "Артефакт Исправить ген"
+            },
+            "btn_text": "Сжечь за {{showWavesPrice}} Waves"
         }
     },
     "feline_page": {
@@ -1327,17 +1324,18 @@
             "rules": {
                 "title": "Правила",
                 "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs",
-                "text_1": "Для получения наград <span>вам нужна платформа того же цвета, что и фон фелина, стоимостью 2 EGG</span>. Платформу нельзя продать, но можно использовать с другим фелином.",
-                "text_2": "<span>Сила Фермерства зависит от времени первого отправления на ферму, а также от количества уникальных генов и редкости.</span>",
-                "text_3": "<span>50%</span> от всех потраченных <span>PETE</span> используется как награда за стекинг для фелинов.",
-                "text_4": "<span>Доля фелина</span> зависит от его силы фермерства.",
+                "text_1": "Чтобы получать награды, <span>вам нужна арена того же цвета, что и фон кошки, стоимостью {{dockingValue}} EGG</span>. Арену нельзя продать, но её можно использовать с другой кошкой.",
+                "text_2": "<span>Сила фермы зависит от времени первого отправления на ферму, а также от количества уникальных генов и редкости.</span>",
+                "text_3": "<span>50%</span> от всех потраченных <span>PETE</span> используется как награда за стекинг для кошек.",
+                "text_4": "<span>Доля кошки</span> зависит от её силы фермы.",
                 "text_5": "Вы можете забрать <span>PETE</span> в любое время."
             },
             "battleground": {
-                "with_battleground_title": "У вас доступна арена.",
+                "with_battleground_title": "У вас есть доступная арена.",
                 "with_battleground_select": "Выберите цвет арены: ",
                 "without_battleground_title": "У вас нет арены.",
-                "without_battleground_text": "Стоимость арены составляет {eggValue}} EGG и {{vEggsValue}} vEGG. Арену нельзя продать, но её можно использовать для другого кота."
+                "without_battleground_text": "Стоимость арены составляет {{eggValue}} EGG и {{vEggsValue}} vEGG. Арену нельзя продать, но её можно использовать для другой кошки.",
+                "without_battleground_text_single": "Стоимость арены составляет {{value}} {{asset}}. Арену нельзя продать, но её можно использовать для другой кошки."
             },
             "button_text": "Отправить на ферму",
             "button_text_discount": "Отправить на ферму за {{eggValue}} EGG и {{vEggsValue}} vEGG",
@@ -1394,17 +1392,18 @@
             "rules": {
                 "title": "Правила",
                 "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs",
-                "text_1": "Чтобы получать награды, <span>вам нужен гараж того же цвета, что и фон орла, который стоит {{dockingValue}} EGG и {{vEggsValue}} vEGG</span>. Гараж нельзя продать, но его можно использовать с другим животным.",
-                "text_2": "<span>Мощность орлиной фермы фиксирована</span>, она зависит от количества уникальных генов.",
-                "text_3": "<span>50%</span> всех затраченных <span>PUZZLE</span> используется как награда за стейкинг для орлов.",
+                "text_1": "Чтобы получать награды, <span>вам нужен гараж того же цвета, что и фон орла, который стоит {{dockingValue}} EGG</span>. Гараж нельзя продать, но его можно использовать с другим орлом.",
+                "text_2": "<span>Мощность фермы орла фиксирована</span> и зависит от количества уникальных генов.",
+                "text_3": "<span>50%</span> всех потраченных <span>PUZZLE</span> используется как награда за стекинг для орлов.",
                 "text_4": "<span>Доля орла</span> зависит от его мощности на ферме.",
-                "text_5": "Вы можете получить <span>PUZZLE</span> в любое время."
+                "text_5": "Вы можете забрать <span>PUZZLE</span> в любое время."
             },
             "garage": {
                 "with_garage_title": "У вас есть доступный гараж.",
                 "with_garage_select": "Выберите цвет гаража:",
                 "without_garage_title": "У вас нет гаража.",
-                "without_garage_text": "Стоимость гаража составляет {{eggValue}} EGG и {{vEggsValue}} vEGG. Гараж нельзя продать, но его можно использовать с другим животным."
+                "without_garage_text": "Стоимость гаража составляет {{eggValue}} EGG и {{vEggsValue}} vEGG. Гараж нельзя продать, но его можно использовать с другим орлом.",
+                "without_garage_text_single": "Стоимость гаража составляет {{value}} {{asset}}. Гараж нельзя продать, но его можно использовать с другим орлом."
             },
             "button_text": "Отправить на ферму",
             "automatically_purchase": "Комиссия за транзакцию {{value}} EGG.",

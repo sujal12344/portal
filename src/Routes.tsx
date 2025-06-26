@@ -276,7 +276,14 @@ const BrowserRoutes = () => {
                         </Base>
                     }
                 />
-                <Route path={ROUTES.BREEDING_CALCULATOR} element={<Calculator />} />
+                <Route
+                    path={ROUTES.BREEDING_CALCULATOR}
+                    element={
+                        <Base>
+                            <Calculator />
+                        </Base>
+                    }
+                />
                 <Route
                     path={ROUTES.COLLECTIVE_FARMS}
                     element={

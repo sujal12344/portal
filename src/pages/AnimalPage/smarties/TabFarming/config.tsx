@@ -2,11 +2,11 @@ import { Trans } from 'react-i18next';
 
 import Text from '$/components/common/Text';
 
-const GUIDE_TEXT = (animal: string, dockingPrice: number, duckingPriceWithCuppon: number): JSX.Element[] => [
+const GUIDE_TEXT = (animal: string, dockingPrice: number): JSX.Element[] => [
     <Trans
         key="1"
         i18nKey={`${animal}_page.farming_tab.rules.text_1`}
-        values={{ dockingValue: dockingPrice, vEggsValue: duckingPriceWithCuppon }}
+        values={{ dockingValue: dockingPrice }}
         components={{ span: <Text color="lightBlue" /> }}
     />,
     <Trans key="2" i18nKey={`${animal}_page.farming_tab.rules.text_2`} components={{ span: <Text color="white" /> }} />,

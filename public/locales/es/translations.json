@@ -743,6 +743,7 @@
         "select_animal_modal": {
             "mutant_title": "Selecciona un Arkimal Obstinado para criar",
             "title": "Selecciona un {{animalType}} para criar",
+            "title_2": "Selecciona una {{animalType}} para criar",
             "card_button": {
                 "title": "Seleccione un {{animalType}}",
                 "mutant_title": "Selecciona un Arkimal"
@@ -1134,12 +1135,6 @@
                 "with_vperch_title": "Tienes una vPerch disponible.",
                 "without_vperch_title": "No tienes vPerch.",
                 "without_vperch_text": "El costo de la vPerch es {{eggValue}} EGG. El vPerch no se puede vender"
-            },
-            "beach": {
-                "with_beach_select": "Selecciona tipo de playa :",
-                "with_beach_title": "Tienes una playa disponible.",
-                "without_beach_title": "No tienes playa.",
-                "without_beach_text": "El costo de la playa es {{eggValue}} EGG. La playa no se puede vender, pero se puede utilizar con otra tortuga."
             }
         },
         "vegg_farming_tab": {
@@ -1265,10 +1260,11 @@
             "button_text_vegg": "Enviar a la granja por {{vEggsValue}} vEGG",
             "button_text_full_price": "Enviar a la granja por {{eggValue}} EGG",
             "beach": {
+                "with_beach_select": "Selecciona tipo de playa:",
                 "with_beach_title": "Tienes una playa disponible.",
-                "with_perch_select": "Selecciona el color de la playa: ",
-                "without_beach_title": "No tienes una playa.",
-                "without_beach_text": "El costo de la playa es 2 EGG. No se puede vender, pero se puede usar con otra tortuga."
+                "without_beach_title": "No tienes playa.",
+                "without_beach_text": "El costo de la playa es {{eggValue}} EGG y {{vEggsValue}} vEGG. La playa no se puede vender, pero se puede usar con otra tortuga.",
+                "without_beach_text_single": "El costo de la playa es {{value}} {{asset}}. La playa no se puede vender, pero se puede usar con otra tortuga."
             },
             "rules": {
                 "title": "Reglas",
@@ -1416,38 +1412,11 @@
             "rules": {
                 "title": "Reglas",
                 "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs",
-                "text_1": "Para generar recompensas, <span>necesitas una dockinga del mismo color que el fondo del canino que cuesta {{dockingValue}} EGG y {{vEggsValue}} vEGG</span>. La dockinga no se puede vender, pero se puede usar con otro canino.",
+                "text_1": "Para generar recompensas, <span>necesitas una dockinga del mismo color que el fondo del canino que cuesta {{dockingValue}} EGG</span>. La dockinga no se puede vender, pero se puede usar con otro canino.",
                 "text_2": "<span>El Poder de Cultivo depende de cuándo los envíes a Farming por primera vez, así como de la cantidad de genes únicos y rareza.</span>",
                 "text_3": "<span>50%</span> de todo el <span>WAVES</span> gastado se usa como recompensa de staking para los caninos.",
                 "text_4": "La <span>participación del canino</span> depende de su poder de cultivo.",
                 "text_5": "Puedes reclamar <span>WAVES</span> en cualquier momento."
-            },
-            "rebirth_tab": {
-                "text": "Quema el Canino para tener la oportunidad de obtener una de las siguientes recompensas. El renacimiento no se puede revertir.",
-                "chances": {
-                    "docking_a": "Dockinga A",
-                    "docking_b": "Dockinga B",
-                    "docking_c": "Dockinga C",
-                    "docking_d": "Dockinga D",
-                    "genesis_duck": "Pato Génesis",
-                    "genesis_turtle": "Tortuga Génesis",
-                    "genesis_feline": "Felino Génesis",
-                    "genesis_canine": "Canino Génesis",
-                    "duckling": "{{ level }} $SPICE Patito",
-                    "feed_5": "Artefacto de límite de alimentación +5",
-                    "feed_10": "Artefacto de límite de alimentación +10",
-                    "feed_15": "Artefacto de límite de alimentación +15",
-                    "feed_20": "Artefacto de límite de alimentación +20",
-                    "feed_25": "Artefacto de límite de alimentación +25",
-                    "feed_50": "Artefacto de límite de alimentación +50",
-                    "feed_100": "Artefacto de límite de alimentación +100",
-                    "art_mutarium_d": "Mutarium D",
-                    "art_mutarium_g": "Mutarium G",
-                    "art_free_gene": "Artefacto de gen libre",
-                    "art_fix_gene": "Artefacto de gen fijo",
-                    "art_potion": "Poción"
-                },
-                "btn_text": "Quemar por {{showWavesPrice}} Waves"
             },
             "farming": {
                 "removed_from_farming": "Has quitado el canino del farming."
@@ -1456,12 +1425,40 @@
                 "with_docking_title": "Tienes una dockinga disponible.",
                 "with_docking_select": "Selecciona el color de la dockinga: ",
                 "without_docking_title": "No tienes dockinga.",
-                "without_docking_text": "El costo de la dockinga es de {{eggValue}} EGG y {{vEggsValue}} vEGG. La dockinga no se puede vender, pero se puede usar en otro canino."
+                "without_docking_text": "El costo de la dockinga es de {{eggValue}} EGG y {{vEggsValue}} vEGG. La dockinga no se puede vender, pero se puede usar en otro canino.",
+                "without_docking_text_single": "El costo de la dockinga es de {{value}} {{asset}}. La dockinga no se puede vender, pero se puede usar en otro canino."
             },
             "transaction_fee": "Tarifa de transacción {{value}} EGG.",
             "button_text": "Enviar a la Granja",
             "automatically_purchase": "Tarifa de transacción {{value}} EGG.",
             "insufficient_funds_text": "Necesitas {{value}} EGG."
+        },
+        "rebirth_tab": {
+            "text": "Quema el Canino para tener la oportunidad de obtener una de las siguientes recompensas. El renacimiento no se puede revertir.",
+            "chances": {
+                "docking_a": "Dockinga A",
+                "docking_b": "Dockinga B",
+                "docking_c": "Dockinga C",
+                "docking_d": "Dockinga D",
+                "genesis_duck": "Pato Génesis",
+                "genesis_turtle": "Tortuga Génesis",
+                "genesis_feline": "Felino Génesis",
+                "genesis_canine": "Canino Génesis",
+                "duckling": "{{ level }} $SPICE Patito",
+                "feed_5": "Artefacto de límite de alimentación +5",
+                "feed_10": "Artefacto de límite de alimentación +10",
+                "feed_15": "Artefacto de límite de alimentación +15",
+                "feed_20": "Artefacto de límite de alimentación +20",
+                "feed_25": "Artefacto de límite de alimentación +25",
+                "feed_50": "Artefacto de límite de alimentación +50",
+                "feed_100": "Artefacto de límite de alimentación +100",
+                "art_mutarium_d": "Mutarium D",
+                "art_mutarium_g": "Mutarium G",
+                "art_free_gene": "Artefacto de gen libre",
+                "art_fix_gene": "Artefacto de gen fijo",
+                "art_potion": "Poción"
+            },
+            "btn_text": "Quemar por {{showWavesPrice}} Waves"
         }
     },
     "feline_page": {
@@ -1485,9 +1482,9 @@
             "rules": {
                 "title": "Reglas",
                 "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs",
-                "text_1": "Para generar recompensas, <span>necesitas una dockinga del mismo color que el fondo del felino que cuesta {{dockingValue}} EGG y {{vEggsValue}} vEGG</span>. La dockinga no se puede vender, pero se puede usar con otro felino.",
+                "text_1": "Para generar recompensas, <span>necesitas un campo de batalla del mismo color que el fondo del felino que cuesta {{dockingValue}} EGG</span>. El campo de batalla no se puede vender, pero se puede usar con otro felino.",
                 "text_2": "<span>El Poder de Cultivo depende de cuándo los envíes a Farming por primera vez, así como de la cantidad de genes únicos y rareza.</span>",
-                "text_3": "<span>50%</span> de todo el <span>PETE</span> gastado se usa como recompensa de staking para los felinos.",
+                "text_3": "<span>El 50%</span> de todo el <span>PETE</span> gastado se usa como recompensa de staking para los felinos.",
                 "text_4": "La <span>participación del felino</span> depende de su poder de cultivo.",
                 "text_5": "Puedes reclamar <span>PETE</span> en cualquier momento."
             },
@@ -1495,7 +1492,8 @@
                 "with_battleground_title": "Tienes un campo de batalla disponible.",
                 "with_battleground_select": "Selecciona el color del campo de batalla: ",
                 "without_battleground_title": "No tienes campo de batalla.",
-                "without_battleground_text": "El costo de la campo de batalla es de {{eggValue}} EGG y {{vEggsValue}} vEGG. El campo de batalla no se puede vender, pero se puede usar en otro felino."
+                "without_battleground_text": "El costo del campo de batalla es de {{eggValue}} EGG y {{vEggsValue}} vEGG. El campo de batalla no se puede vender, pero se puede usar en otro felino.",
+                "without_battleground_text_single": "El costo del campo de batalla es de {{value}} {{asset}}. El campo de batalla no se puede vender, pero se puede usar en otro felino."
             },
             "button_text": "Enviar a la Granja",
             "automatically_purchase": "Tarifa de transacción {{value}} EGG.",
@@ -1549,17 +1547,18 @@
             "rules": {
                 "title": "Reglas",
                 "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs",
-                "text_1": "Para generar recompensas, <span>necesitas una cochera del mismo color que el fondo del águila que cuesta {{dockingValue}} EGG y {{vEggsValue}} vEGG</span>. La dockinga no se puede vender, pero se puede usar con otra águila.",
+                "text_1": "Para generar recompensas, <span>necesitas una cochera del mismo color que el fondo del águila que cuesta {{dockingValue}} EGG</span>. La cochera no se puede vender, pero se puede usar con otra águila.",
                 "text_2": "<span>El Poder de Cultivo del Águila es fijo</span>, dependiendo de la cantidad de genes únicos.",
-                "text_3": "<span>50%</span> de todo el <span>PUZZLE</span> gastado se usa como recompensa de staking para los águila.",
+                "text_3": "<span>50%</span> de todo el <span>PUZZLE</span> gastado se usa como recompensa de staking para las águilas.",
                 "text_4": "La <span>participación del águila</span> depende de su poder de cultivo.",
                 "text_5": "Puedes reclamar <span>PUZZLE</span> en cualquier momento."
             },
             "garage": {
-                "with_garage_title": "Tienes un cochera disponible.",
+                "with_garage_title": "Tienes una cochera disponible.",
                 "with_garage_select": "Selecciona el color de la cochera: ",
                 "without_garage_title": "No tienes cochera.",
-                "without_garage_text": "El costo de la cochera es de {{eggValue}} EGG y {{vEggsValue}} vEGG. El cochera no se puede vender, pero se puede usar en otra águila."
+                "without_garage_text": "El costo de la cochera es de {{eggValue}} EGG y {{vEggsValue}} vEGG. La cochera no se puede vender, pero se puede usar en otra águila.",
+                "without_garage_text_single": "El costo de la cochera es de {{value}} {{asset}}. La cochera no se puede vender, pero se puede usar en otra águila."
             },
             "button_text": "Enviar a la Granja",
             "automatically_purchase": "Tarifa de transacción {{value}} EGG.",

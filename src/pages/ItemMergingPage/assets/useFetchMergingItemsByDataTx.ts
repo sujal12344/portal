@@ -1,20 +1,13 @@
 import { useQuery } from 'react-query';
 
-import { getAddress } from '$shared/domain/constants';
-
-import helperService from '$/services/api/helper';
-import { BLOCKCHAIN_URL } from '$/constants';
-
 import { PropsType, RecipeDataProps, SmartContractDataProps } from './types';
+import artefactService from '$/services/api/artefact';
 
 const useFetchMergingItemsByDataTx = (): { data: RecipeDataProps[] | []; isFetched: boolean } => {
-    const { data, isFetched } = useQuery(['merging-items', 'available'], async () =>
-        helperService.http.get(`${BLOCKCHAIN_URL}/addresses/data/${getAddress('LOOT_BOXES_DAPP')}`, {
-            params: { matches: '.*(merge_).*' },
-        }),
+    const { data = [], isFetched } = useQuery(['merging-items', 'available'], async () =>
+        artefactService.fetchDataMatch('.*(merge_).*'),
     );
 
-    if (!data) return { data: [], isFetched };
     const relevantKeys = new Set<keyof PropsType>([
         'baseItem',
         'price',
@@ -29,7 +22,7 @@ const useFetchMergingItemsByDataTx = (): { data: RecipeDataProps[] | []; isFetch
 
     const newData: Record<string, Partial<PropsType>> = {};
 
-    (data.data as SmartContractDataProps[]).forEach(({ key, value }) => {
+    (data as SmartContractDataProps[]).forEach(({ key, value }) => {
         const keySuffix = key.split('_').pop() as keyof PropsType;
         if (relevantKeys.has(keySuffix)) {
             const [, name, subKey] = key.split('_');
@@ -40,7 +33,6 @@ const useFetchMergingItemsByDataTx = (): { data: RecipeDataProps[] | []; isFetch
         }
     });
 
-    // Criar `recipeData` com os dados transformados
     const recipeData = Object.entries(newData).map(([name, props]) => {
         const defaultData = {
             name,

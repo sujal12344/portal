@@ -70,6 +70,11 @@ const SelectAnimalModal = ({ path }: { path: string }): JSX.Element => {
         case 'mutants':
             headerTitle = t(`breeding.select_animal_modal.mutant_title`);
             break;
+        case 'eagles':
+            headerTitle = t(`breeding.select_animal_modal.title_2`, {
+                animalType: singularize(t(`animals.${path}`)).toLocaleLowerCase(),
+            });
+            break;
         default:
             headerTitle = t(`breeding.select_animal_modal.title`, {
                 animalType: singularize(t(`animals.${path}`)).toLocaleLowerCase(),

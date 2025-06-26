@@ -150,7 +150,7 @@ const UnitTokenSwap: React.FC = () => {
             setEthAddress(data.userAddress);
             metamaskService.saveTransactionData(data);
             await runPastTransaction(data);
-        } catch (err) {
+        } catch {
             showErrorMessage(t, 'bridge.messages.transaction_data_error');
         }
     };
@@ -167,7 +167,6 @@ const UnitTokenSwap: React.FC = () => {
 
         setTxHash('');
         if (to.name === 'Metamask') {
-            // setProcessAmount(2); no needed it's too fast.
             await sendToM(ethAddress, to.address, amountInput, token, authType, setIsLoading, setMessage, t);
         } else if (to.name === 'Keeper' && token === 'UNIT0') {
             setProcessAmount(3);

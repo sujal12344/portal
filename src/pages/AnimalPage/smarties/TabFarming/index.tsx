@@ -96,10 +96,7 @@ const TabFarming: FC<TabFarmingProps> = ({ animal, data }: TabFarmingProps) => {
                     {t(`${animalName}_page.farming_tab.rules.title`)}
                 </Title>
 
-                <BulletList
-                    items={guideText(animalName, Math.max(buyPriceFormatting, 0), Math.max(priceWithCuppon, 0))}
-                    className={st.list}
-                />
+                <BulletList items={guideText(animalName, originalPrice / 1e8)} className={st.list} />
 
                 <ExternalLink className={st.link} href={TurtleLinks.FarmingFullGuide}>
                     {t(`${animalName}_page.full_guide_link`)}
@@ -108,7 +105,7 @@ const TabFarming: FC<TabFarmingProps> = ({ animal, data }: TabFarmingProps) => {
 
             {isOwnedByCurrentAddress && (
                 <LockedIfBusy animalType={animal}>
-                    <ListStakingItems animalType={animal} />
+                    <ListStakingItems animalType={animal} price={buyPriceFormatting} coupons={priceWithCuppon} />
 
                     {buyPrice != null && (
                         <Button
