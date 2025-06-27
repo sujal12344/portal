@@ -43,6 +43,7 @@ const TabTemplate = ({ userAddress, nftType, authType }: Props): JSX.Element => 
     const { data, isLoading, isFetched, isPreviousData, isError, refetch } = useUserPageNfts(nftType, userAddress, {
         claimedNftsId,
         claimedPreviousIds,
+        ducksWithHuntData: true,
     });
     const nftTypeToRender = isPreviousData && previousNftType ? previousNftType : nftType;
     const { address, tab, page } = useRouteParams();

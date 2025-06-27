@@ -66,8 +66,8 @@ class DucksStorage {
                 assetId: duck.assetId,
                 name: duck.name,
                 owner: duck.rentalDuck?.rentedBy || duck.owner,
-                rarity: duck.rarity,
-                huntPower: duck.huntPower,
+                rarity: duck.oldRarity,
+                huntPower: duck.rarity,
                 canBreed: duck.canBreed,
                 assetOwner: duck.rentalDuck?.owner,
             });
