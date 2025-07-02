@@ -50,12 +50,12 @@ const Footer: FC<Props> = ({
         <div className={classes.footer}>
             <div className={cn(classes.footerItem, priceImpact >= DANGER_PRICE_IMPACT && classes.dangerColor)}>
                 <div className={classes.footerItemLabel}>
-                    <Trans i18nKey="pool.trade_modal.price_impact" />
+                    <Trans ns="PoolPage" i18nKey="trade_modal.price_impact" />
                     <TooltipItem
                         defaultOpen
                         id="tooltip_trade"
                         placement="right"
-                        content={<Trans i18nKey="pool.trade_modal.price_impact_tooltip" />}
+                        content={<Trans ns="PoolPage" i18nKey="trade_modal.price_impact_tooltip" />}
                     >
                         <span className={classes.footerItemTooltip}>
                             <Icon className={classes.tooltipIcon} item={icoTooltip} />
@@ -67,7 +67,7 @@ const Footer: FC<Props> = ({
 
             <div className={classes.footerItem}>
                 <div className={classes.footerItemLabel}>
-                    <Trans i18nKey="pool.trade_modal.minimum_to_receive" />
+                    <Trans ns="PoolPage" i18nKey="trade_modal.minimum_to_receive" />
                     <Button
                         className={cn([
                             classes.percentageButton,

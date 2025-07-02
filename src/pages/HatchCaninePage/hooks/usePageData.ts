@@ -17,7 +17,7 @@ interface PageData {
 }
 
 const usePageData = (): PageData => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('HatchPage');
 
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const { authType } = useAuth();
@@ -41,7 +41,7 @@ const usePageData = (): PageData => {
             );
             const { tx } = await waitForTransaction();
             setClaimedNftsId(tx);
-            showSuccessMessage(t, 'canines.hatch_success');
+            showSuccessMessage(t, 'hatch_canine.hatch_success');
         } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
         }

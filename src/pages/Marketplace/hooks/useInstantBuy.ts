@@ -20,7 +20,7 @@ type InstantBuyParams = {
 };
 
 const useInstantBuy = (): { instantBuy: (params: InstantBuyParams) => void } => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('MarketplacePage');
 
     const { authType, needAuth } = useAuth();
 
@@ -46,7 +46,7 @@ const useInstantBuy = (): { instantBuy: (params: InstantBuyParams) => void } => 
                 await waitForTransaction();
                 await invalidateQueryCache();
 
-                toast(t('duckpage.auction.bought_instantly'), {
+                toast(t('auction.bought_instantly'), {
                     type: 'success',
                     position: 'top-right',
                 });

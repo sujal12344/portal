@@ -39,9 +39,6 @@ const fireTail = artefactService.getItemImage('ART-FIRE_TAIL');
 const mirror = artefactService.getItemImage('ART-MIRROR');
 const imgGenesis = staticsService.get('REBIRTH_OUTCOMES', 'GENESIS'); // genesis ducks
 const imgGenesisTurtle = staticsService.get('REBIRTH_OUTCOMES', 'GENESIS_TURTLE');
-const eastSword = artefactService.getItemImage('ART-EAST_SWORD');
-const eastTail = artefactService.getItemImage('ART-EAST_TAIL');
-const eastArmour = artefactService.getItemImage('ART-EAST_ARMOUR');
 const vPerchR = artefactService.getStakingItemImage('vperches', 'R');
 const vPerchG = artefactService.getStakingItemImage('vperches', 'G');
 const vPerchB = artefactService.getStakingItemImage('vperches', 'B');
@@ -84,12 +81,12 @@ const rebirthOutcomesDucks: OutcomesProps[] = [
         chance: '5%',
     },
     {
-        title: 'art_freegene',
+        title: 'art_free_gene',
         img: freeGene,
         chance: '2%',
     },
     {
-        title: 'art_fixgene',
+        title: 'art_fix_gene',
         img: fixGene,
         chance: '2%',
     },
@@ -188,7 +185,7 @@ const rebirthOutcomesTurtles: OutcomesProps[] = [
         chance: '6%',
     },
     {
-        title: 'art_freegene',
+        title: 'art_free_gene',
         img: freeGene,
         chance: '2%',
     },
@@ -255,12 +252,12 @@ const rebirthOutcomesCanines: OutcomesProps[] = [
         chance: '5%',
     },
     {
-        title: 'art_freegene',
+        title: 'art_free_gene',
         img: freeGene,
         chance: '2%',
     },
     {
-        title: 'art_fixgene',
+        title: 'art_fix_gene',
         img: fixGene,
         chance: '2%',
     },
@@ -345,12 +342,12 @@ const rebirthOutcomesFelines: OutcomesProps[] = [
         chance: '5%',
     },
     {
-        title: 'art_freegene',
+        title: 'art_free_gene',
         img: freeGene,
         chance: '2%',
     },
     {
-        title: 'art_fixgene',
+        title: 'art_fix_gene',
         img: fixGene,
         chance: '2%',
     },
@@ -447,12 +444,12 @@ const rebirthOutcomesEagles: OutcomesProps[] = [
         chance: '5%',
     },
     {
-        title: 'art_fixgene',
+        title: 'art_fix_gene',
         img: fixGene,
         chance: '4%',
     },
     {
-        title: 'art_freegene',
+        title: 'art_free_gene',
         img: freeGene,
         chance: '4%',
     },

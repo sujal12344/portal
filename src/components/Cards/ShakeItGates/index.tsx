@@ -14,7 +14,7 @@ interface IProps {
 }
 
 const ShakeItGates: FC<IProps> = ({ assetId, type }) => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('ShakeItPage');
     const shakeableItemImg = artefactService.getItemImage(type);
     let background = st.defaultBackground;
 
@@ -29,11 +29,11 @@ const ShakeItGates: FC<IProps> = ({ assetId, type }) => {
 
     return (
         <Card
-            cover={<img src={shakeableItemImg} alt={t('shakeIt.globe')} />}
+            cover={<img src={shakeableItemImg} alt={t('globe')} />}
             coverClassName={st.imageContainer}
             className={background}
             to={generatePath(ROUTES.SHAKEIT, { nftId: assetId })}
-            footer={{ text: t('shakeIt.progress'), className: st.footerContainer }}
+            footer={{ text: t('progress'), className: st.footerContainer }}
         />
     );
 };

@@ -1,0 +1,143 @@
+{
+    "global": {
+        "RARITY": "RAREZA",
+        "round": "ronda"
+    },
+    "intro": {
+        "intro__textBlock--first": "Sociedad de NFT secreta , que le otorga acceso a experiencias únicas",
+        "intro__textBlock--second": "Cada pato es un objeto coleccionable, una fuente de recompensas y un personaje poderoso en la extensa red de juegos online y offline.",
+        "btn": {
+            "start": "Unirse",
+            "watch": "Mirar un video"
+        },
+        "button": "Entrar"
+    },
+    "duck_empire": {
+        "title": "Haz crecer tu imperio de patos",
+        "text": "Conozca las complejidades de la economía de los ducks, adquiera, evolucione y monetice sus patos utilizando diversas estrategias.",
+        "items": {
+            "farming": {
+                "title": "Enviar al Farming",
+                "yellow": "hasta {{eggProduction}} EGG/mes",
+                "text": "Compre o críe ducks, colóquelos en nidos y cree un flujo de ingresos estable para su farm"
+            },
+            "metaverse": {
+                "title": "Alquiler en el Metaverso",
+                "yellow": "hasta 10.8 CF/mes",
+                "text": "Deja que otros jugadores usen tu pato en uno de los juegos del Metaverso y obtén tu parte después de que ganen."
+            },
+            "breed": {
+                "title": "Criar&Intercambiar",
+                "yellow": "hasta 140 EGG",
+                "text": "Domina la cría, consigue patos fuertes y véndelos en el mercado."
+            }
+        },
+        "button": "Prueba tu ingenio económico"
+    },
+    "play_and_earn": {
+        "title": "Juega y gana",
+        "text": "Comienza gratis para recibir recompensas en múltiples modos play-to-earn, donde los patos son los personajes principales.",
+        "items": {}
+    },
+    "raise_duckling": {
+        "title": "Crecimiento de patitos",
+        "text": "Gasta lo que ganes jugando sabiamente: alimenta al patitos y haz que se convierta en un pato adulto en pleno derecho.",
+        "items": {
+            "amount": {
+                "text": "Cantidad necesaria para convertir un patitos en pato"
+            },
+            "price": {
+                "text": "Precio medio de un pato génesis en el mercado."
+            },
+            "speed": {
+                "title": "6 semanas",
+                "text": "Récord de velocidad ade crecimiento desde el 0%"
+            }
+        },
+        "button": "Empezar a crecer"
+    },
+    "farms": {
+        "title": "Granjas colectivas",
+        "text": "¿No tienes tiempo para entrar en detalles? Confíe su capital a una de las granjas colectivas y reciba dividendos regulares",
+        "apy": "Porcentaje de rendimiento anual",
+        "button": "Invierte en Granjas Colectivas"
+    },
+    "economy": {
+        "title": "Economía de propiedades del jugador",
+        "marketplace": "Mercado de Ark",
+        "desc": "Los patos y los items de Arkimals están representados por tokens no fungibles, conocidos como NFT. Es por eso que usted es realmente es dueño de sus activos digitales. Como jugador, puedes comprarlos y venderlos libremente en el mercado."
+    },
+    "in_game": {
+        "title": "Números del juego",
+        "c1": "El duck<br/>más caro",
+        "c2": "Ventas mensuales<br/>volumen",
+        "c3": "EGG a<br/>tasa en USD",
+        "c4": "Tetal de inversores<br/>en grtanjas colectivas",
+        "c5": "Batallas PVP<br/>mensuales",
+        "c6": "Número total<br/>de jugadores"
+    },
+    "community": {
+        "title": "Comunidad",
+        "text": "Los jugadores, creadores de comunidades, streamers, grupos y más, pueden ser recompensados por contribuir al éxito de Arkimals. Muestre su amor y manténgase activo para ganar más $EGG.",
+        "button": "Participar en rondas",
+        "cards": {
+            "mantles": {
+                "name": "Mantos y Poder de Heroes",
+                "link": "https://t.me/wavesducksrounds/284"
+            },
+            "duckskuid": {
+                "name": "Torneo de Duckskuid<br/>",
+                "link": "https://t.me/wavesducksrounds/282"
+            },
+            "creation": {
+                "name": "Granjas Colectivas: Promoción a través de la creación",
+                "link": "https://t.me/wavesducksrounds/214"
+            },
+            "galore": {
+                "name": "Granjas Colectivas: Lluvia de Regalos<br/>",
+                "link": "https://t.me/wavesducksrounds/155"
+            },
+            "moon": {
+                "name": "Ducks a la luna<br/>",
+                "link": "https://t.me/wavesducksrounds/118"
+            },
+            "perch": {
+                "name": "Ronda de nidos<br/>",
+                "link": "https://t.me/wavesducksrounds/70"
+            },
+            "quacklympic": {
+                "name": "Juegos de<br/>Quackolimpiadas",
+                "link": "https://t.me/wavesducksrounds/87"
+            },
+            "crack": {
+                "name": "Quack Crack<br/>",
+                "link": "https://t.me/wavesducksrounds/27"
+            }
+        }
+    },
+    "updates": {
+        "title": "Ultimas actualizaciones"
+    },
+    "socials": {
+        "tel_chat": {
+            "title": "Chat de Telegram",
+            "desc": "Línea directa con los desarrolladores."
+        },
+        "tel_channel": {
+            "title": "Canal de Telegram",
+            "desc": "Detalles de las Rondas"
+        },
+        "medium": {
+            "title": "Medium",
+            "desc": "Ultimas actualizaciones"
+        },
+        "twitter": {
+            "title": "Twitter",
+            "desc": "Anuncios"
+        },
+        "guide": "Guía",
+        "powered": "Desarrollado por Waves Technology",
+        "privacy_policy": "Politica de privacidad",
+        "terms_of_use": "Terminos de uso"
+    }
+}

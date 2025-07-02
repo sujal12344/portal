@@ -42,7 +42,7 @@ interface Props {
 }
 
 const HatchingCard: FC<Props> = ({ animal, setClaimedNftsId }) => {
-    const { t } = useTranslation();
+    const { t } = useTranslation(['HatchPage', 'IncubatorComponent', 'translations'], { nsMode: 'fallback' });
     const authType = useSelector(authTypeSelector);
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const [state, setState] = useState<State>({
@@ -87,7 +87,9 @@ const HatchingCard: FC<Props> = ({ animal, setClaimedNftsId }) => {
 
             if (animalData) {
                 openSwalWrapper(SwalType.Simple, {
-                    title: t(`${animalName}_incubator.hatching.success_message`),
+                    title: t(`hatching.success_message`, {
+                        animalType: t(`animals.${animalName}`, { ns: 'translations' }).toLowerCase(),
+                    }),
                     html: (
                         <AnimalPreview
                             name={animalData.name}

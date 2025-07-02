@@ -1,10 +1,10 @@
 import cn from 'classnames';
-import { FC } from 'react';
+import { FC, ReactNode } from 'react';
 
 import st from './Total.module.scss';
 
 type Props = {
-    title: string;
+    title: ReactNode;
     value: string;
     className?: string;
     onClick?: () => void;

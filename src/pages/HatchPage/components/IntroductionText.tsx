@@ -11,7 +11,7 @@ type IntroductionTextProps = {
 };
 
 const IntroductionText = ({ Texts, links, Buttons }: IntroductionTextProps): JSX.Element => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('HatchPage');
 
     return (
         <>

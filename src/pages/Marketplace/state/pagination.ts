@@ -5,7 +5,7 @@ export type Pagination = {
 };
 
 const paginationAtom = atom<Pagination>({
-    key: 'marketplace.pagination',
+    key: 'pagination',
     default: { page: 1 },
 });
 

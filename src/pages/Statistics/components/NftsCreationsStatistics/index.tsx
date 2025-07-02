@@ -14,7 +14,7 @@ import { filterByDatePeriod, filteredAndSortedDapps, formatDappTitle, timePeriod
 import Pagination from '../Pagination';
 
 const NftsCreationsStatistics: FC = () => {
-    const { t } = useTranslation();
+    const { t } = useTranslation(['StatisticsPage', 'translations'], { nsMode: 'fallback' });
     const { data: nftsCreationData } = useNftsCreations();
     const NODE_ENV = getEnv();
     const [currentPage, setCurrentPage] = useState(1);
@@ -59,7 +59,7 @@ const NftsCreationsStatistics: FC = () => {
                 placeholder="Search dApps or Methods"
                 filterByTimePeriod
             />
-            <p className={st.infoText}>{t('statistics.hint.nfts_creations')}</p>
+            <p className={st.infoText}>{t('hint.nfts_creations')}</p>
             <h2 className={st.label}>{title}</h2>
             <div className={st.totals}>
                 {paginatedDapps.map(([dAppKey, items]) => (

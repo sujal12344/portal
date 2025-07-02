@@ -36,7 +36,7 @@ const UnlockModal: FC<IProps> = ({ collectiveFarmBalance }) => {
     return (
         <Modal isShown={isOpen} className={classes.modal} onClose={closeModal}>
             <Title as="h3" className={classes.title}>
-                {t('balance.unlock_modal.title')}
+                {t('unlock_modal.title')}
             </Title>
 
             <p className={classes.farmName}>
@@ -66,7 +66,7 @@ const UnlockModal: FC<IProps> = ({ collectiveFarmBalance }) => {
             />
 
             <Button fluid size="big" onClick={unlock}>
-                {t('balance.unlock_modal.button')}
+                {t('unlock_modal.button')}
             </Button>
         </Modal>
     );

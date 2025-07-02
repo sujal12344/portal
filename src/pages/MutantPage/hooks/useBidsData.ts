@@ -17,7 +17,7 @@ import useBids from './useBids';
 const useBidsData = (): { bids: IAuctionBidForAsset[]; cancelBid: (auctionId: string, bidId: string) => void } => {
     const queryClient = useQueryClient();
     const { nftId } = useParams<{ nftId: string }>();
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalPage');
 
     const { bids } = useBids();
 
@@ -36,7 +36,7 @@ const useBidsData = (): { bids: IAuctionBidForAsset[]; cancelBid: (auctionId: st
             await queryClient.invalidateQueries(['duck-details', nftId]);
             await queryClient.invalidateQueries(['bids-for-asset', nftId]);
 
-            showSuccessMessage(t, 'duckpage.auction.canceled_bid');
+            showSuccessMessage(t, 'auction.canceled_bid');
         } catch (err) {
             showError(err, t);
         }

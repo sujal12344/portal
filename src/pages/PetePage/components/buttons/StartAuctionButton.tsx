@@ -26,7 +26,7 @@ import { disabledFormAtom } from '../../state/view-states';
 import ActionButton from './ActionButton';
 
 const StartAuctionButton = (): JSX.Element => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('MarketplacePage');
     const { authType, userAddress } = useAuth();
     const { pete: item } = usePageData();
     const initialPrice = useRecoilValue(initialPriceAtom);
@@ -90,7 +90,7 @@ const StartAuctionButton = (): JSX.Element => {
                 userWavesBalanceQueryKey(userAddress),
                 userEGGBalanceQueryKey(userAddress),
             );
-            showSuccessMessage(t, 'duckpage.auction.started');
+            showSuccessMessage(t, 'auction.started');
         } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
         }

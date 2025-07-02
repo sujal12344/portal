@@ -93,11 +93,11 @@ function LoginPage(props: {
         }
     }, [startWXWebLogin]);
 
-    const TEXT = 'login.when_register';
+    const TEXT = 'when_register';
     const LOGIN_ROUTE = '/login';
     const wavesKeeper = window.WavesKeeper;
     const mobileKeeper = isMobile;
-    const { t } = useTranslation();
+    const { t } = useTranslation(['LoginPage', 'translations'], { nsMode: 'fallback' });
 
     useEffect(() => {
         if (auth && auth.address) {
@@ -156,9 +156,9 @@ function LoginPage(props: {
                                     className="img-icon-svg"
                                     src={keepermobileImg}
                                     alt="Use_Metamask"
-                                    title={t('login.mobile_keeper_link')}
+                                    title={t('mobile_keeper_link')}
                                 />
-                                <p> {t('login.mobile_keeper_link')}</p>
+                                <p> {t('mobile_keeper_link')}</p>
                             </button>
                         ) : (
                             <a className="m-keeper" href="https://keeper-wallet.app/">
@@ -176,17 +176,17 @@ function LoginPage(props: {
                             className="img-icon-svg"
                             src={wavesKeeper ? keeperImg : notInstalledKeeperImg}
                             alt="Use_Metamask"
-                            title={t('login.keeper_link')}
+                            title={t('keeper_link')}
                         />
-                        <p> {t('login.keeper_link')}</p>
+                        <p> {t('keeper_link')}</p>
                     </button>
                     <button className="meta-mask" onClick={startMMLogin}>
-                        <img className="img-icon-svg" src={metaMaskImg} alt="Use_Metamask" title={t('login.MM_link')} />
-                        {t('login.MM_link')}
+                        <img className="img-icon-svg" src={metaMaskImg} alt="Use_Metamask" title={t('MM_link')} />
+                        {t('MM_link')}
                     </button>
                     <button className="telegram" onClick={startTelegramLogin}>
-                        <img className="img-icon-svg" src={telegramImg} alt="Use_Metamask" title={t('login.MM_link')} />
-                        {t('login.telegram_link')}
+                        <img className="img-icon-svg" src={telegramImg} alt="Use_Metamask" title={t('MM_link')} />
+                        {t('telegram_link')}
                     </button>
                 </div>
                 <div>

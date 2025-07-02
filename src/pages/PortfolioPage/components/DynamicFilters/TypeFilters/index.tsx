@@ -12,7 +12,7 @@ import { PortfolioItemsRoutesNames, PortfolioClassRoutesNames } from '../../../u
 import useUserHasAnimals from '$/pages/PortfolioPage/hooks/useUserHasAnimals';
 
 const TypeFilters = ({ isDesktop }: { isDesktop?: boolean }): JSX.Element => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('PortfolioPage');
     const location = useLocation();
     const navigate = useNavigate();
     const { address } = useRouteParams();
@@ -46,7 +46,7 @@ const TypeFilters = ({ isDesktop }: { isDesktop?: boolean }): JSX.Element => {
                     onClick={() => updateTypePath(item)}
                     className={cn({ [st.isActiveYellow]: pathname[3] === item })}
                 >
-                    {t(`portfolio.tabs.${item.replace('-', '_')}`)}
+                    {t(`tabs.${item.replace('-', '_')}`)}
                 </button>
             ))}
         </div>

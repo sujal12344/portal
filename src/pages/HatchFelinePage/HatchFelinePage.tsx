@@ -13,7 +13,7 @@ import usePageData from './hooks/usePageData';
 import useArtefactUserV2 from '$/hooks/items/useArtefactUserV2';
 
 const HatchFelinePage = (): JSX.Element => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('HatchPage');
     const { buyFeline } = usePageData();
     const felineHatchPrice = useFelineHatchPrice();
     const felineHatchCouponImage = artefactService.getItemImage('ART-FELCPN');

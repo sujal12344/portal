@@ -1,0 +1,12 @@
+{
+    "title": "Mutants Playground",
+    "subtitle": "Создайте своих собственных мутантов",
+    "buttons": {
+        "clear": "Очистить",
+        "random": "Случайно",
+        "generate": "Сгенерировать"
+    },
+    "item_select": {
+        "title": "Выберите предметы"
+    }
+}

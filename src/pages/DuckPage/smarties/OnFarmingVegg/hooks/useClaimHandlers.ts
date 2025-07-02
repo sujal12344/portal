@@ -17,7 +17,7 @@ import { getSuccessClaimMessage } from '../config';
 
 const useOnFarmingVeggHandlers = (): (() => void) => {
     const { nftId } = useParams<{ nftId: string }>();
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalPage');
 
     // Ensure 'data' is always destructurable
     const { data = {} } = nftId ? useDuckDetailsV2(nftId) : {};

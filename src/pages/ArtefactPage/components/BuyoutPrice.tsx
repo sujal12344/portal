@@ -21,7 +21,7 @@ const BuyoutPrice = (): JSX.Element => {
         [itemInstantPrice, item?.auction?.currency],
     );
 
-    return <PriceLabel label={<Trans i18nKey="duckpage.auction.buyout_price" />}>{buyoutPrice}</PriceLabel>;
+    return <PriceLabel label={<Trans ns="AnimalPage" i18nKey="auction.buyout_price" />}>{buyoutPrice}</PriceLabel>;
 };
 
 export default BuyoutPrice;

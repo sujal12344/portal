@@ -32,7 +32,7 @@ const MainActionButton = ({ title, href, external, onClick }: Props): JSX.Elemen
         href={href}
         onClick={onClick}
     >
-        <Trans i18nKey={title} />
+        <Trans i18nKey={title} ns="BalancePage" />
     </Button>
 );
 

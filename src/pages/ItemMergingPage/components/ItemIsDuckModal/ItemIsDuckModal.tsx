@@ -4,8 +4,9 @@ import { Dispatch, SetStateAction } from 'react';
 
 import { IDuckDetailsV2 } from '$shared/types/ducks';
 
-import DuckSelectItem from '../DuckSelectItem/duckSelectItem';
 import st from './ItemIsDuckModal.module.scss';
+import Button from '$/components/common/Button';
+import DuckV2 from '$/components/Cards/DuckV2';
 
 type ItemIsDuckModalProps = {
     duckArray: IDuckDetailsV2[];
@@ -42,24 +43,35 @@ const ItemIsDuckModal = ({
     return (
         <Modal isOpen={isOpen} toggle={closeModal} className={st.selectDuckModal}>
             <ModalHeader>
-                <h3>{t('item_crafting.select_duck')}</h3>
+                <h3>{t('select_duck')}</h3>
             </ModalHeader>
-            <span>{t('item_crafting.select_duck_description')}</span>
+            <span>{t('select_duck_description')}</span>
             <ModalBody className={st.modalBody}>
-                {(duckArray as IDuckDetailsV2[]).map((duck) => (
-                    <DuckSelectItem
-                        isSelected={!!selectedDucks.find((item) => item.assetId === duck.assetId)}
-                        duck={duck}
-                        disableButton={
-                            typeof sumDucksGeneration === 'undefined' ||
-                            (!selectedDucks.find((item) => item.assetId === duck.assetId) &&
-                                sumDucksGeneration >= (genValue as number))
-                        }
-                        onSelect={() => handleDucks(duck)}
-                        key={duck.assetId}
-                        t={t}
-                    />
-                ))}
+                {(duckArray as IDuckDetailsV2[]).map((duck) => {
+                    const isSelected = !!selectedDucks.find((item) => item.assetId === duck.assetId);
+                    const disableButton =
+                        typeof sumDucksGeneration === 'undefined' ||
+                        (!isSelected && sumDucksGeneration >= (genValue as number));
+
+                    return (
+                        <DuckV2
+                            withoutLink
+                            withoutExtra
+                            key={duck.assetId}
+                            footerEl={
+                                <Button
+                                    disabled={disableButton}
+                                    className={isSelected ? st.btnSelected : st.btn}
+                                    onClick={() => handleDucks(duck)}
+                                >
+                                    {t('cosmetic.select')}
+                                </Button>
+                            }
+                            buttonText="Select"
+                            params={duck}
+                        />
+                    );
+                })}
             </ModalBody>
         </Modal>
     );

@@ -13,7 +13,7 @@ import ContentBlock from '../ContentBlock';
 import st from './Bids.module.scss';
 
 const Bids: FC = () => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalPage');
 
     const { bids = [], cancelBid } = useBidsData();
 
@@ -28,7 +28,7 @@ const Bids: FC = () => {
     return (
         <ContentBlock>
             <Title as="p" size="h3" className={st.title}>
-                {t('duckpage.main_tab.on_sale.bids.title')}
+                {t('main_tab.on_sale.bids.title')}
             </Title>
 
             {bids.map(({ author, auctionId, amount, bidId, eggSell, status }) => (
@@ -43,7 +43,7 @@ const Bids: FC = () => {
                             className={st.cancelBtn}
                             onClick={handleCancelBid(auctionId, bidId)}
                         >
-                            {t('duckpage.cancel_btn')}
+                            {t('cancel_btn')}
                         </Button>
                     )}
                 </div>

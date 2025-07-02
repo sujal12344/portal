@@ -1,0 +1,225 @@
+{
+    "skills": {
+        "magnetism": {
+            "title": "Magnetism",
+            "tooltip": "Magnetism is a bonus effect that will spawn your Golden Eggs closer to you",
+            "bonus": "{{value}}m closer"
+        },
+        "hatching": {
+            "title": "Additional Hatching",
+            "tooltip": "Hatching increases the number of eggs you can hatch without adding new ducks to the game",
+            "bonus": "{{value}} eggs"
+        },
+        "stealing": {
+            "title": "Stealing",
+            "tooltip": "Stealing increases your chance of stealing a reward from someone else's egg",
+            "bonus": "{{value}}% chance"
+        }
+    },
+    "boosters": {
+        "ART-SNOWBALL": {
+            "title": "Snowball",
+            "tooltip": "Snowballs, freeze all eggs in 5km range around",
+            "bonus": "Freeze all eggs in 5km range around"
+        },
+        "ART-GNGR_BREAD": {
+            "title": "Gingerbread",
+            "tooltip": "Gingerbread, makes all your ducks fly in a 1km range around you",
+            "bonus": "Makes all your ducks fly in a 1km range around you"
+        },
+        "ART-TINSEL": {
+            "title": "Tinsel",
+            "tooltip": "Tinsels, makes all your ducks instant lay an egg.",
+            "bonus": "Makes all your ducks instant lay an egg."
+        },
+        "ART-STINSEL": {
+            "title": "Super Tinsel",
+            "tooltip": "Super Tinsels, makes all your ducks instant lay multiple eggs.",
+            "bonus": "Makes all your ducks instant lay multiple eggs."
+        },
+        "ART-XTINSEL": {
+            "title": "Extreme Tinsel",
+            "tooltip": "Extreme Tinsels, makes all your ducks instant lay many eggs.",
+            "bonus": "Makes all your ducks instant lay many eggs."
+        }
+    },
+    "dialog": {
+        "stealing": {
+            "title": "Stealing",
+            "description": "Increases your chance of stealing a reward from someone else`s egg",
+            "bonus": "+{{bonus}}%"
+        },
+        "magnetism": {
+            "title": "Magnetism",
+            "description": "Bonus effect that will spawn your Golden Eggs closer to you",
+            "bonus": "+{{bonus}}m closer"
+        },
+        "hatching": {
+            "title": "Hatching",
+            "description": "It increases the number of eggs you can hatch without ducks",
+            "bonus": "+{{bonus}} eggs per day"
+        }
+    },
+    "map": {
+        "notifications": {
+            "duck_shown": "Your Ducks are now visible for all other players!"
+        }
+    },
+    "skillTree": {
+        "btn": "Skill Tree",
+        "points": "({{count}} point)",
+        "points_plural": "({{count}} points)"
+    },
+    "notifications": {
+        "skills_reset_success": "You have succesfully reset your skills",
+        "skills_reset_failure": "Something went wrong. Please contact customer support for details",
+        "level_up_success": "You have succesfully bought a new level",
+        "level_up_failure": "Something went wrong. Please contact customer support for details"
+    },
+    "pets": {
+        "bonuses": {
+            "additional_limit": "Additional Limit",
+            "additional_capacity": "Additional Capacity",
+            "additional_range_pinguin": "Additional Range Penguin",
+            "additional_range_sledge": "Additional Range Sledge",
+            "additional_range_bunny": "Additional Range Bunny",
+            "additional_steal": "Additional Steal",
+            "easter_egg_catch_bonus": "Easter Egg Catch Bonus",
+            "no_bonus": "No Pet Bonuses",
+            "increase_size_rope": "Increase Size of Rope",
+            "full_range": "Full Range"
+        }
+    },
+    "footer": {
+        "visible_eggs": {
+            "button_text": "Visible Eggs",
+            "modal_title": "Number of Displayed Eggs",
+            "golden_eggs_range": "Golden Eggs",
+            "purple_eggs_range": "Purple Eggs"
+        }
+    },
+    "join": "Join",
+    "login": "Login",
+    "intro": {
+        "timer_caption": "Release in",
+        "caption": "Hunt for rewards hidden all around you in augmented reality"
+    },
+    "description": {
+        "text": "TOTALLY NEW<br/>EXPERIENCE BLENDING<br/><g>PLAY2EARN GAMING,</g><br/><p>BLOCKCHAIN,</p> <b>NFTS,</b><br/><y>AND AR TECHNOLOGY</y>",
+        "link": "LEARN HOW<br/>TO START"
+    },
+    "first_step": {
+        "title": "Start for free",
+        "description": "You’re the center of the action. Open the game and hunt with your phone to find golden eggs hidden all around you. Your goal is to hunt them down before the time runs out. As a new player you get 3 golden eggs for free to start. If you've already had a duck you can catch 7 eggs per day."
+    },
+    "second_step": {
+        "title": "Get rewards",
+        "description": "Every golden egg you find could bring you various NFT Ducks such as: sterile duck, or a duck born in collaboration with Mundo Crypto, or NFT duck, specific for your region. You can also get SPICE token or inventory item you can use in the Arkimals Metaverse to supercharge rewards or sell on the Marketplace.",
+        "cards": {
+            "token": {
+                "title": "$SPICE",
+                "subtitle": "new reward token"
+            },
+            "local_legend": {
+                "title": "Local Legend",
+                "subtitle": "your region-only duck"
+            },
+            "unique": {
+                "title": "Zoe Duck",
+                "subtitle": "collaboration with artist"
+            },
+            "genesis": {
+                "title": "Duck NFT",
+                "subtitle": "genesis ducks"
+            },
+            "duckling": {
+                "title": "Duckling NFT",
+                "subtitle": "20% duckling"
+            },
+            "earn": {
+                "title": "APY up to 300%",
+                "subtitle": "in $SPICE"
+            }
+        }
+    },
+    "about_spice": {
+        "caption": "What is",
+        "title": "SPICE token",
+        "description": "<p>Introducing new reward token. Catch and hatch golden EGGs and receive valuable $SPICE. Use token to feed your ducklings into powerful ducks.</p><p>Token will be released with a limited emission of 1 000 000 $SPICE.</p>",
+        "link": "Find out more"
+    },
+    "third_step": {
+        "title": "Get a duck",
+        "description": "To continue to hunt, you will need WAVES Duck NFT. Buy one from the marketplace.",
+        "subsection": {
+            "title": "APY up to 300% $spice",
+            "description": "Annual percentage yield is the real rate of return earned on an investment, based on the duck market price"
+        }
+    },
+    "metaverse": {
+        "title": "Repeat and explore metaverse",
+        "description": "You hunt to enter the Arkimals Metaverse, an online world of play2earn games. You can use your rewards in the games to fight, race, or breed NFT ducks and build your own duck empire.",
+        "link": "Learn more"
+    },
+    "common": {
+        "card": {
+            "reward": "Reward:",
+            "keys": {
+                "difficulty": "Difficulty:",
+                "kitNeeded": "Kit needed:",
+                "time": "Time:"
+            }
+        }
+    },
+    "header": {
+        "buttons": {
+            "submit": "Submit"
+        }
+    },
+    "step_1": {
+        "title": "Want to earn $EGG and be featured in the WAVES Duck Hunt App launch campaign?",
+        "text": "Submit a video for your chance to win.",
+        "buttons": {
+            "submit": "Submit"
+        }
+    },
+    "step_2": {
+        "title": "Are you a Duck Hunter who loves Arkimals and wants to tell the world? We want your help!",
+        "text": "You can earn up to $40 in $EGG if your video is featured in the campaign to launch our new mobile app.",
+        "cards": {
+            "easy": {
+                "title": "Template 1. Testimonial",
+                "values": {
+                    "difficulty": "Easy",
+                    "kitNeeded": "Just Your Phone",
+                    "time": "30 Seconds"
+                },
+                "text": "Just set up your phone in landscape mode and shoot a video telling the world about:",
+                "item_1": "How much you love Arkimals",
+                "item_2": "Any funny situations you got into while playing the game",
+                "item_3": "Any good strategies for hunting"
+            },
+            "hard": {
+                "title": "Template 2. Active Gameplay",
+                "values": {
+                    "difficulty": "Hard",
+                    "kitNeeded": "Your phone, a video camera and a camera holder",
+                    "time": "1 Hour"
+                },
+                "text": "We want to see you out in the world playing the game, shoot a short video of the different stages to catching an egg and getting your rewards"
+            }
+        }
+    },
+    "step_3": {
+        "title": "Help us launch the new WAVES Duck Hunt Mobile App",
+        "text": "The world’s first augmented reality play-2-earn mobile application",
+        "buttons": {
+            "submit": "Submit your video now for a chance to be featured and win!"
+        }
+    },
+    "socials": {
+        "community": "Community",
+        "twitter": "Twitter",
+        "telegram": "Telegram"
+    }
+}

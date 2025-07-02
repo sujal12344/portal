@@ -1,6 +1,6 @@
 import cn from 'classnames';
 import { FC, useEffect, useMemo, useState } from 'react';
-import { Trans } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 
 import { Balance } from '$shared/services/AMM-pool';
 import { noop } from '$shared/utils';
@@ -24,6 +24,7 @@ type Props = {
 };
 
 const DepositModal: FC<Props> = ({ isOpen, setIsOpen, balances, onDeposit }) => {
+    const { t } = useTranslation('PoolPage');
     const { userAddress } = useAuth();
     const closeModal = useEffectiveCallback(() => setIsOpen(false));
     const [percentage, setPercentage] = useState(50);
@@ -129,14 +130,10 @@ const DepositModal: FC<Props> = ({ isOpen, setIsOpen, balances, onDeposit }) => 
 
     return (
         <Modal isShown={isOpen} onClose={closeModal} className={classes.content} overlayClassName={classes.overlay}>
-            <Title className={classes.title}>
-                <Trans i18nKey="pool.deposit_modal.title" />
-            </Title>
+            <Title className={classes.title}>{t('deposit_modal.title')}</Title>
 
             <div className={classes.label}>
-                <div className={classes.labelInfo}>
-                    <Trans i18nKey="pool.deposit_modal.input_label" />
-                </div>
+                <div className={classes.labelInfo}>{t('deposit_modal.input_label')}</div>
                 <div className={classes.percentage}>
                     {percentage}% <span className={classes.depositAmount}>($ {depositAmount.toFixed(4)})</span>
                 </div>
@@ -160,31 +157,21 @@ const DepositModal: FC<Props> = ({ isOpen, setIsOpen, balances, onDeposit }) => 
                             <div>
                                 <div className={classes.assetName}>{option.title}</div>
                                 <div className={classes.assetWeight}>
-                                    <Trans
-                                        i18nKey="pool.deposit_modal.share"
-                                        values={{ share: option.weight.toFixed(2) || '0.00' }}
-                                    />
+                                    {t('deposit_modal.share', { share: option.weight.toFixed(2) || '0.00' })}
                                 </div>
                             </div>
                         </div>
                         <div className={cn(classes.col, classes.amount)}>
                             <div> {defineAssetAmount(option).toFixed(4)}</div>
                             <div className={classes.available}>
-                                <Trans
-                                    i18nKey="pool.deposit_modal.available"
-                                    values={{ available: option.available.toFixed(4) }}
-                                />
+                                {t('deposit_modal.available', { available: option.available.toFixed(4) })}
                             </div>
                         </div>
                     </div>
                 ))}
             </div>
 
-            {priceIsBroken && (
-                <h6 className={classes.priceError}>
-                    <Trans i18nKey="marketplace.exchange_error" />
-                </h6>
-            )}
+            {priceIsBroken && <h6 className={classes.priceError}>{t('marketplace.exchange_error')}</h6>}
 
             <Button
                 className={cn(classes.button, { [classes.smallText]: priceIsBroken })}
@@ -194,10 +181,10 @@ const DepositModal: FC<Props> = ({ isOpen, setIsOpen, balances, onDeposit }) => 
                 disabled={disabled}
             >
                 {!priceIsBroken ? (
-                    <Trans i18nKey="pool.deposit_modal.submit" values={{ depositAmount: depositAmount.toFixed(4) }} />
+                    t('deposit_modal.submit', { depositAmount: depositAmount.toFixed(4) })
                 ) : (
                     <>
-                        <Trans i18nKey="pool.deposit_modal.submit" />
+                        {t('deposit_modal.submit')}
                         <span> {assetValuesText}</span>
                     </>
                 )}

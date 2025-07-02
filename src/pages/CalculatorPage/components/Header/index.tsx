@@ -9,10 +9,9 @@ import styles from './styles.module.scss';
 
 const Header = (): JSX.Element => {
     const { animal, setAnimal, setIsRotated, isRotated } = useContext(breedingContext);
-    const { t } = useTranslation();
+    const { t } = useTranslation(['AnimalBreedingPage', 'translations'], { nsMode: 'fallback' });
 
-    const buttonsTitle = (() =>
-        Object.values(AnimalType).map((type) => t(`breeding_calculator.${type.toLowerCase()}s`)))();
+    const buttonsTitle = (() => Object.values(AnimalType).map((type) => t(`${type.toLowerCase()}s`)))();
 
     const handleChangeCalculator = (animal: AnimalType) => {
         setIsRotated(animal);

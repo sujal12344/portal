@@ -29,7 +29,7 @@ interface PropsTabMain {
 
 const TabMain: FC<PropsTabMain> = ({ animal, refetchParameters }) => {
     const { nftId } = useRouteParams();
-    const { t, i18n } = useTranslation();
+    const { t, i18n } = useTranslation('AnimalPage');
     const [ts, setTs] = useRecoilState(animalPageRefetchAtom);
     const { data, data: { onFarming, onSale } = {}, refetch } = useAnimalDetailsV2(nftId, animal, ts);
     const parameters = useAnimalParams(data, animal);
@@ -57,7 +57,7 @@ const TabMain: FC<PropsTabMain> = ({ animal, refetchParameters }) => {
 
             <div className={st.buttonsContainer}>
                 <Title as="h2" size="h3" className={st.title}>
-                    {t('duckpage.main_tab.actions.title')}
+                    {t('main_tab.actions.title')}
                 </Title>
 
                 {!onFarming &&

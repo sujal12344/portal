@@ -51,7 +51,7 @@ interface Props {
 }
 
 const HatchingBreedingAnimal: FC<Props> = ({ animal, animalType, setClaimedNftsId }) => {
-    const { t } = useTranslation();
+    const { t } = useTranslation(['AnimalBreedingPage', 'translations'], { nsMode: 'fallback' });
     const animalName = singularize(animalType).toUpperCase();
     const authType = useSelector(authTypeSelector);
     const { data: extraFee } = useOracleStaticValue('extraFee');
@@ -141,8 +141,8 @@ const HatchingBreedingAnimal: FC<Props> = ({ animal, animalType, setClaimedNftsI
 
             if (animalData) {
                 openSwalWrapper(SwalType.Simple, {
-                    title: t('breeding.hatching_success_message', {
-                        animalType: singularize(t(`animals.${animalType}`)),
+                    title: t('hatching_success_message', {
+                        animalType: singularize(t(`animals.${animalType}`, { ns: 'translations' })).toLowerCase(),
                     }),
                     html: (
                         <AnimalPreview

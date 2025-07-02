@@ -16,6 +16,6 @@ const StakeButton = ({ contract }: Props): JSX.Element => {
         isPeteStake(true);
     }, [changeModalVisibility, isPeteStake]);
 
-    return <ActionButton title="balance.buttons.stake" onClick={openModal} />;
+    return <ActionButton title="buttons.stake" onClick={openModal} />;
 };
 export default StakeButton;

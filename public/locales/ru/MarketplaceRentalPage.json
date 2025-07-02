@@ -1,0 +1,39 @@
+{
+    "how_rent_duck": "Как арендовать утку",
+    "description": "Арендуйте утку, чтобы сразу начать играть",
+    "reward_ratio": "Коэффициент награды <yellow>{{from}}</yellow> до <yellow>{{to}}</yellow> %",
+    "productivity": "Продуктивность <yellow>{{from}}</yellow> до <yellow>{{to}}</yellow> SPICE",
+    "capacity": "Вместимость <yellow>{{from}}</yellow> до <yellow>{{to}}</yellow>",
+    "lock_time_in_days": "Время блокировки в днях",
+    "your_rented_ducks": "Ваши арендованные утки",
+    "card_button": {
+        "reward_you_get": "Ваши награды",
+        "lock_time": "Время блокировки",
+        "rent": "Арендовать",
+        "claim_back": "Вернуть",
+        "rented": "Арендовано",
+        "rentedUntil": "В аренде до {{rentedUntil}}"
+    },
+    "card_content": {
+        "productivity": "Продуктивность",
+        "daily": "Ежедневно",
+        "capacity": "Вместимость"
+    },
+    "order_by": {
+        "reward_ratio": "Коэффициент награды",
+        "capacity": "Вместимость",
+        "lockDuration": "Время блокировки",
+        "productivity": "Продуктивность"
+    },
+    "rent_duck_success": "Утка успешно арендована",
+    "claim_duck_buck_success": "Утка успешно возвращена",
+    "send_duck_buck_success": "Утка успешно отправлена обратно",
+    "modal": {
+        "title": "Гарантия аренды",
+        "description1": "Для защиты от мошенников, чтобы арендовать утку, необходимо оставить депозит в размере {{fee}} EGG.",
+        "description2": "Этот депозит будет возвращён вам по окончании аренды, если ваш аккаунт не будет уличён в мошенничестве.",
+        "submit": "Внести {{fee}} EGG",
+        "continue": "Продолжить",
+        "success_title": "Утка арендована!"
+    }
+}

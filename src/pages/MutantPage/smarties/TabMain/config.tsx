@@ -53,7 +53,8 @@ export const getActions = ({ isOwnedByCurrentAddress, data, nftId, t, marketPric
             icon: iconFarming,
             title: (
                 <Trans
-                    i18nKey="mutantpage.main_tab.actions.farming"
+                    ns="AnimalPage"
+                    i18nKey="main_tab.actions.farming_mutants"
                     components={{ span: <Text color="yellow" className={st.btnAdditionalInfo} /> }}
                 />
             ),
@@ -67,7 +68,8 @@ export const getActions = ({ isOwnedByCurrentAddress, data, nftId, t, marketPric
             mod: st.btnTrade,
             title: (
                 <Trans
-                    i18nKey="duckpage.main_tab.actions.trade"
+                    ns="AnimalPage"
+                    i18nKey="main_tab.actions.trade"
                     components={{ span: <Text color="yellow" className={st.btnAdditionalInfo} /> }}
                     values={{ price: getPrice(marketPrice, false) }}
                 />
@@ -79,7 +81,7 @@ export const getActions = ({ isOwnedByCurrentAddress, data, nftId, t, marketPric
             href: getUrl(ROUTES.MUTANT, { nftId, tab: EMutantTabs.SEND }),
             icon: iconSend,
             mod: st.btnSend,
-            title: t('duckpage.main_tab.actions.send'),
+            title: t('main_tab.actions.send'),
         },
     ];
 };
@@ -95,7 +97,7 @@ export const getStatistics = ({ data, t, i18n: { language } }: IGetStatistics): 
 
     return [
         {
-            title: t('duckpage.main_tab.stats.owner'),
+            title: t('main_tab.stats.owner'),
             value: (
                 <ExternalLink
                     className={st.link}
@@ -106,11 +108,11 @@ export const getStatistics = ({ data, t, i18n: { language } }: IGetStatistics): 
             ),
         },
         {
-            title: t('duckpage.main_tab.stats.hatchDate'),
+            title: t('main_tab.stats.hatchDate'),
             value: dayjs(createdAt).locale(language).format('lll'),
         },
         {
-            title: t('duckpage.main_tab.stats.genotype'),
+            title: t('main_tab.stats.genotype'),
             value: name,
         },
     ];

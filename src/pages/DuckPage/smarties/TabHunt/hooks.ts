@@ -22,7 +22,7 @@ const useHuntHandlers = (): { handleSend: () => void; handleBuyAndSend: () => vo
     const navigate = useNavigate();
     const { data: glassesPrice } = useDappStatic(duckHuntService, 'accessItemPrice');
     const { nftId } = useParams<{ nftId: string }>();
-    const { t } = useTranslation();
+    const { t } = useTranslation(['AnimalPage', 'PortfolioPage'], { nsMode: 'fallback' });
     const setTs = useSetRecoilState(duckPageRefetchAtom);
     const { data: { assetId, name } = { assetId: '' } } = useDuckDetailsV2(nftId || '');
 
@@ -42,7 +42,7 @@ const useHuntHandlers = (): { handleSend: () => void; handleBuyAndSend: () => vo
             setTs(Date.now());
             navigate(generatePath(ROUTES.DUCK, { nftId: nftId ?? null, tab: EDuckTabs.MAIN }), { replace: true });
 
-            showSuccessMessage(t, 'portfolio.sent_to_duck_hunt', { duckName: name });
+            showSuccessMessage(t, 'sent_to_duck_hunt', { animalName: name });
         } catch (err) {
             showError(err, t);
         }
@@ -66,7 +66,7 @@ const useHuntHandlers = (): { handleSend: () => void; handleBuyAndSend: () => vo
             setTs(Date.now());
             navigate(generatePath(ROUTES.DUCK, { nftId: nftId ?? null, tab: EDuckTabs.MAIN }), { replace: true });
 
-            showSuccessMessage(t, 'portfolio.you_bought_glasses');
+            showSuccessMessage(t, 'you_bought_glasses');
         } catch (err) {
             showError(err, t);
         }

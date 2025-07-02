@@ -9,7 +9,7 @@ interface Props {
 }
 
 const MonetizationItem = ({ imgSrc, type, price }: Props): JSX.Element => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('GuidePage');
 
     return (
         <div key={imgSrc} className={st.item}>
@@ -18,10 +18,10 @@ const MonetizationItem = ({ imgSrc, type, price }: Props): JSX.Element => {
             </div>
 
             <div className={st.content}>
-                <p className={st.title}>{t(`guide_page.content.monetization.${type}.title`)}</p>
-                <p className={st.value}>{t(`guide_page.content.monetization.${type}.value`, { price })}</p>
+                <p className={st.title}>{t(`content.monetization.${type}.title`)}</p>
+                <p className={st.value}>{t(`content.monetization.${type}.value`, { price })}</p>
 
-                {t(`guide_page.content.monetization.${type}.text`)}
+                {t(`content.monetization.${type}.text`)}
             </div>
         </div>
     );

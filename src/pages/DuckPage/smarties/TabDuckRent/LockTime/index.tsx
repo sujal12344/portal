@@ -11,7 +11,7 @@ import st from './LockTime.module.css';
 import lockButtons from './lockButtons';
 
 const LockTime: FC = () => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalPage');
 
     const { setLockTime } = useDuckRentHandlers();
 
@@ -31,10 +31,10 @@ const LockTime: FC = () => {
     return (
         <ContentBlock>
             <Title as="h3" size="h3" className={st.title}>
-                {t('duckpage.rent_tab.lock_time.title')}
+                {t('rent_tab.lock_time.title')}
             </Title>
             <Title as="h4" size="h4" className={st.subtitle}>
-                {t('duckpage.rent_tab.lock_time.subtitle')}
+                {t('rent_tab.lock_time.subtitle')}
             </Title>
 
             <ButtonGroup roundMode buttons={buttonGroupData} selectBtn={selectBtn} />

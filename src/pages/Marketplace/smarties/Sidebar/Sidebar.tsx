@@ -46,7 +46,7 @@ interface IProps {
 }
 
 const Sidebar: FC<IProps> = ({ className }) => {
-    const { t } = useTranslation();
+    const { t } = useTranslation(['ArtefactsTypes', 'MarketplacePage'], { nsMode: 'fallback' });
 
     const { currentParam } = useFilters('itemType');
     const [isOpened, setOpen] = useState(false);
@@ -76,7 +76,7 @@ const Sidebar: FC<IProps> = ({ className }) => {
         const uniqueItems = [...uniqueItemsMap.values()];
         return uniqueItems.map((item) => ({
             name: item.name,
-            title: t(`artefacts.types.${item.name.replaceAll('-', '_').toLocaleLowerCase()}.title`),
+            title: t(`${item.name.replaceAll('-', '_').toLocaleLowerCase()}.title`),
         }));
     }, [allItems, t]);
     const isItems = [EItemTypes.ITEMS, EItemTypes.STORE].includes(currentParam);
@@ -84,7 +84,7 @@ const Sidebar: FC<IProps> = ({ className }) => {
         () =>
             getItemGroups().map((name) => ({
                 name,
-                title: `marketplace.connection_type.${name.toLowerCase()}`,
+                title: `connection_type.${name.toLowerCase()}`,
             })),
         [],
     );
@@ -113,11 +113,11 @@ const Sidebar: FC<IProps> = ({ className }) => {
     return (
         <div className={cn(st.sidebar, { [st.opened]: isOpened }, 'marketplace-sidebar-event', className)}>
             <div className={st.textContainer}>
-                <p>{t('marketplace.description')}</p>
+                <p>{t('description')}</p>
 
-                <ExternalLink href={t('marketplace.trading_chat_link')}>{t('marketplace.trading_chat')}</ExternalLink>
+                <ExternalLink href={t('trading_chat_link')}>{t('trading_chat')}</ExternalLink>
                 <br />
-                <Link to={ROUTES.MARKETPLACE_STATISTICS}>{t('marketplace.statistics')}</Link>
+                <Link to={ROUTES.MARKETPLACE_STATISTICS}>{t('statistics')}</Link>
             </div>
             {currentParam !== EItemTypes.STORE && (
                 <div className={st.sortingContainer}>
@@ -158,7 +158,7 @@ const Sidebar: FC<IProps> = ({ className }) => {
                     <CheckboxesSection
                         className={st.section}
                         paramName="artefactTypes"
-                        title={t('marketplace.artefactTypes')}
+                        title={t('artefactTypes')}
                         items={artefactTypes}
                     />
                 )}
@@ -167,7 +167,7 @@ const Sidebar: FC<IProps> = ({ className }) => {
                     <CheckboxesSection
                         className={st.section}
                         paramName="cataloguePlacement"
-                        title={t('marketplace.cataloguePlacement')}
+                        title={t('cataloguePlacement')}
                         items={itemsGroups}
                     />
                 )}
@@ -184,7 +184,7 @@ const Sidebar: FC<IProps> = ({ className }) => {
                             <CheckboxesSection
                                 className={st.section}
                                 paramName="colors"
-                                title={t('marketplace.color')}
+                                title={t('color')}
                                 items={colorsItemsBackground()}
                             />
 
@@ -193,14 +193,14 @@ const Sidebar: FC<IProps> = ({ className }) => {
                                     <CheckboxesSection
                                         className={st.section}
                                         paramName="generations"
-                                        title={t('marketplace.generations')}
+                                        title={t('generations')}
                                         items={GENERATIONS_ITEMS}
                                     />
 
                                     <CheckboxesSection
                                         className={st.section}
                                         paramName="breeding"
-                                        title={t('marketplace.breeding')}
+                                        title={t('breeding')}
                                         items={BREEDING_ITEMS}
                                     />
                                 </>
@@ -209,14 +209,14 @@ const Sidebar: FC<IProps> = ({ className }) => {
                             <CheckboxesSection
                                 className={st.section}
                                 paramName="price"
-                                title={t('marketplace.price')}
+                                title={t('price')}
                                 items={PRICE_ITEMS}
                             />
 
                             <CheckboxesSection
                                 className={st.section}
                                 paramName="selectedGenes"
-                                title={t('marketplace.has_genes.title')}
+                                title={t('has_genes.title')}
                                 items={selectGeneTypeAnimal(currentParam)}
                             />
 
@@ -224,7 +224,7 @@ const Sidebar: FC<IProps> = ({ className }) => {
                                 <CheckboxesSection
                                     className={st.section}
                                     paramName="hasAchievements"
-                                    title={t('marketplace.has_achievements.title')}
+                                    title={t('has_achievements.title')}
                                     items={ACHIEVEMENTS_ITEMS}
                                 />
                             )}
@@ -233,7 +233,7 @@ const Sidebar: FC<IProps> = ({ className }) => {
                         <CheckboxesSection
                             className={st.section}
                             paramName="uniqueGenes"
-                            title={t('marketplace.uniqueGenes')}
+                            title={t('uniqueGenes')}
                             items={uniqueGenes}
                         />
                     </>

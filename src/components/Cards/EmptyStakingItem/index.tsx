@@ -41,8 +41,8 @@ const EmptyStakingItem: FC<IProps> = ({
         ? singularize(animalProperties?.stakingItem as string, singularizeOpt)
         : animalProperties?.stakingItem;
 
-    const itemName = t(`${stakingItem === 'garag' ? 'garages' : stakingItem}.name`);
-    const itemDescription = t(`${stakingItem === 'garag' ? 'garages' : stakingItem}.put_${animalName}`);
+    const itemName = t(`${stakingItem}.name`);
+    const itemDescription = t(`${stakingItem}.put_${animalName}`);
 
     const bgColor = animalProperties?.colors[color];
 

@@ -3,8 +3,7 @@ import { IMutantDetails, ITurtleDetailsV2 } from '$shared/types';
 import { IAnimalDetailsV2 } from '$shared/types/animals';
 import { IDuckDetailsV2 } from '$shared/types/ducks';
 
-import ChanceGetDuck from '$/components/ChanceGetDuck';
-import ChanceGetMutant from '$/components/ChanceGetMutant';
+import ChanceGetAnimal from '$/components/ChanceGetDuck';
 import useChanceToGetAnimal from '$/hooks/animals/useChanceToGetAnimal';
 import useChanceToGetMutant from '$/hooks/mutant/useChanceToGetMutant';
 
@@ -18,10 +17,10 @@ const Probability = ({ firstAnimal, secondAnimal }: Props): JSX.Element | null =
     const { data: possibleMutants = [] } = useChanceToGetMutant(firstAnimal?.name, secondAnimal?.name);
 
     if (firstAnimal.name.includes(ANIMAL_PREFIXES.DUCK) && secondAnimal.name.includes(ANIMAL_PREFIXES.TURTLE)) {
-        return <ChanceGetMutant data={possibleMutants} />;
+        return <ChanceGetAnimal data={possibleMutants} />;
     }
 
-    return <ChanceGetDuck data={possibleAnimals} />;
+    return <ChanceGetAnimal data={possibleAnimals} />;
 };
 
 export default Probability;

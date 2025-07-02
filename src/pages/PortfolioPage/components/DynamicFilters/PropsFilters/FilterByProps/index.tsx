@@ -15,7 +15,7 @@ const FilterByProps = ({
     updateUrl: (params) => void;
 }): JSX.Element | null => {
     const { search } = useLocation();
-    const { t } = useTranslation();
+    const { t } = useTranslation('PortfolioPage');
     const animal = singularize(itemType).toUpperCase() as AnimalType;
 
     const onHandleFilters = (e, filterKey: string) => {
@@ -39,7 +39,7 @@ const FilterByProps = ({
 
     return (
         <div className={st.filterByContainer}>
-            <h5 className={st.filterHeaders}>{t('portfolio.filters.filter_by')}:</h5>
+            <h5 className={st.filterHeaders}>{t('filters.filter_by')}:</h5>
             {Object.entries(filterItemsDefault).map(([key, value]) => {
                 if (key === 'canBreed' && animal === AnimalType.MUTANTS) return null;
                 return (

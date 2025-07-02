@@ -13,7 +13,7 @@ import useDailyMarketplaceStatistics from '../../hooks/useDailyMarketplaceStatis
 import Chart from './Chart';
 
 const Statistics: FC = () => {
-    const { t } = useTranslation();
+    const { t } = useTranslation(['StatisticsPage', 'translations'], { nsMode: 'fallback' });
     const { data: auctionsStatistics } = useMarketplaceStatistics();
     const { data: dailyAuctionsStatistics = [] } = useDailyMarketplaceStatistics();
     const title = timePeriodTitle(t);
@@ -41,9 +41,9 @@ const Statistics: FC = () => {
             <h2 className={st.label}>{title}</h2>
             <div className={st.totals}>
                 <div>
-                    <h6 className={st.h6}>{t('statistics.marketplace.total')}</h6>
+                    <h6 className={st.h6}>{t('marketplace.total')}</h6>
                     {Object.entries(totalItemByTime).map(([key, value]) => (
-                        <TotalItem key={key} title={t(`statistics.marketplace.${key}`)} value={String(value)} />
+                        <TotalItem key={key} title={t(`marketplace.${key}`)} value={String(value)} />
                     ))}
                 </div>
                 {itemListByTime.map((item) => {
@@ -53,7 +53,7 @@ const Statistics: FC = () => {
                     let itemName = t(itemKey);
 
                     if (itemKey === itemName) {
-                        itemName = t(`statistics.marketplace.${tKey}`);
+                        itemName = t(`marketplace.${tKey}`);
                     }
 
                     return (
@@ -62,7 +62,7 @@ const Statistics: FC = () => {
                             {Object.entries(item.stats).map(([key, value]) => (
                                 <TotalItem
                                     key={`${item.type}-${key}`}
-                                    title={t(`statistics.marketplace.${key}`)}
+                                    title={t(`marketplace.${key}`)}
                                     value={String(value)}
                                 />
                             ))}

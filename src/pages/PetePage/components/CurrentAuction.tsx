@@ -22,7 +22,7 @@ const CurrentAuction = (): JSX.Element => {
     if (currentAuctionBids.length === 0) {
         return (
             <Alert color="warning text-center" style={{ fontSize: '16px' }}>
-                <Trans i18nKey="duckpage.auction.no_bids_yet" />
+                <Trans ns="AnimalPage" i18nKey="auction.no_bids_yet" />
             </Alert>
         );
     }
@@ -30,7 +30,7 @@ const CurrentAuction = (): JSX.Element => {
     return (
         <>
             <div className="bids__section-caption">
-                <Trans i18nKey="duckpage.auction.current_auction" />
+                <Trans ns="AnimalPage" i18nKey="auction.current_auction" />
             </div>
 
             {currentAuctionBids.length > 0 && (

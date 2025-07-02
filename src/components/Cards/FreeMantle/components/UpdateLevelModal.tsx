@@ -65,7 +65,10 @@ const UpgradeMantleBody: FC<IBodyProps> = (props) => {
                     style={{ marginBottom: '10px' }}
                 >{`${t('mantle.update_level_modal.selected_level_price')} ${selectedLevelPrice}`}</p>
                 <p className="muted">
-                    <Trans i18nKey="mantle.update_level_modal.upgrade_mantle_warning" components={{ br: <br /> }} />{' '}
+                    <Trans
+                        i18nKey="mantle.update_level_modal.upgrade_mantle_warning"
+                        components={{ br: <br /> }}
+                    />{' '}
                 </p>
             </div>
         </div>
@@ -95,7 +98,7 @@ export const fireUpgradeMantleModal = async ({
     setToPay();
 
     const result = await SwalWithReact.fire({
-        title: t(`artefacts.upgrade_level`),
+        title: t(`mantle.update_level_modal.upgrade_level`),
         html: (
             <UpgradeMantleBody
                 onChangeSliderValue={(val: number) => {
@@ -110,7 +113,7 @@ export const fireUpgradeMantleModal = async ({
             />
         ),
         showCloseButton: true,
-        confirmButtonText: t(`duckpage.upgrade_mantle`),
+        confirmButtonText: t(`mantle.update_level_modal.upgrade_mantle`),
         showLoaderOnConfirm: true,
         customClass: {
             container: 'swal-modal-footer-blue-center',

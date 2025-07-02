@@ -34,7 +34,7 @@ const useDuckRentHandlers = (): {
     successModalOpened: boolean;
     closeSuccessModal: () => void;
 } => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('MarketplaceRentalPage');
     const { isAuth } = useAuth();
     const navigate = useNavigate();
 
@@ -70,7 +70,7 @@ const useDuckRentHandlers = (): {
             await waitForTransaction();
             setSuccessModalOpened(true);
             invalidateQueryCache();
-            showSuccessMessage(t, 'marketplace_rental.rent_duck_success');
+            showSuccessMessage(t, 'rent_duck_success');
         } catch (err) {
             showError(err, t);
         }
@@ -92,7 +92,7 @@ const useDuckRentHandlers = (): {
             );
             await waitForTransaction();
             invalidateQueryCache();
-            showSuccessMessage(t, 'marketplace_rental.claim_duck_buck_success');
+            showSuccessMessage(t, 'claim_duck_buck_success');
         } catch (err) {
             showError(err, t);
         }
@@ -111,7 +111,7 @@ const useDuckRentHandlers = (): {
             );
             await waitForTransaction();
             invalidateQueryCache();
-            showSuccessMessage(t, 'marketplace_rental.send_duck_buck_success');
+            showSuccessMessage(t, 'send_duck_buck_success');
         } catch (err) {
             showError(err, t);
         }

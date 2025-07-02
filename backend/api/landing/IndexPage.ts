@@ -12,7 +12,7 @@ import caninesService from '../../services/CaninesService';
 import eaglesService from '../../services/EaglesService';
 import felinesService from '../../services/FelinesService';
 import cacheService from '../../services/CacheService';
-import { engLanguageFile } from '../images/utils/importFiles';
+import { engLanguageCustomFile, engLanguageFile } from '../images/utils/importFiles';
 
 const indexPath = path.resolve(__dirname, '../build/index.html');
 const indexFileContent = fs.readFileSync(indexPath, { encoding: 'utf8' });
@@ -129,12 +129,12 @@ const sendIndex = async (req, res) => {
                         const item = await cacheService.fetchItem(parameter);
                         _pageParams = {
                             title: getNestedValue(
-                                engLanguageFile,
-                                `artefacts.types.${item.name.replace(/\-/g, '_').toLowerCase()}.title`,
+                                engLanguageCustomFile('ArtefactsTypes'),
+                                `${item.name.replace(/\-/g, '_').toLowerCase()}.title`,
                             ),
                             description: getNestedValue(
-                                engLanguageFile,
-                                `artefacts.types.${item.name.replace(/\-/g, '_').toLowerCase()}.description`,
+                                engLanguageCustomFile('ArtefactsTypes'),
+                                `${item.name.replace(/\-/g, '_').toLowerCase()}.description`,
                             ),
                             cacheId: defaultPageParams.cacheId,
                             preview_image: `${getDomain()}/api/v1/preview/item/${parameter}.png?t=${Date.now()}${cacheIdString}${auctionIdString}`,

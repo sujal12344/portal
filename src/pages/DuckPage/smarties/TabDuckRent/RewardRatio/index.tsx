@@ -10,7 +10,7 @@ import st from './RewardRatio.module.css';
 import useRewardRatio from './useRewardRatio';
 
 const RewardRatio: FC = () => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalPage');
     const { amount, setToMe, setToPlayer, onBlur } = useRewardRatio();
     const { setRatio } = useDuckRentHandlers();
 
@@ -21,10 +21,10 @@ const RewardRatio: FC = () => {
     return (
         <ContentBlock>
             <Title as="h3" size="h3" className={st.title}>
-                {t('duckpage.rent_tab.ratio.title')}
+                {t('rent_tab.ratio.title')}
             </Title>
             <Title as="h4" size="h4" className={st.subtitle}>
-                {t('duckpage.rent_tab.ratio.subtitle')}
+                {t('rent_tab.ratio.subtitle')}
             </Title>
 
             <div className={st.inputs}>
@@ -43,7 +43,7 @@ const RewardRatio: FC = () => {
                     min={1}
                     max={99}
                 />
-                <span className={st.toMe}>{t('duckpage.rent_tab.ratio.to_me')}</span>
+                <span className={st.toMe}>{t('rent_tab.ratio.to_me')}</span>
                 <Input
                     containerClassName={st.inputContainer}
                     className={st.input}
@@ -59,7 +59,7 @@ const RewardRatio: FC = () => {
                     min={1}
                     max={99}
                 />
-                <span>{t('duckpage.rent_tab.ratio.to_player')}</span>
+                <span>{t('rent_tab.ratio.to_player')}</span>
             </div>
         </ContentBlock>
     );

@@ -23,7 +23,7 @@ const GuaranteeModal = ({
     submit: () => void;
     generation?: string;
 }): JSX.Element => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('MarketplaceRentalPage');
     const { depositSteps } = useRentalStaticKeys();
 
     useOnEscapePress(isOpen ? closeModal : noop);
@@ -32,12 +32,12 @@ const GuaranteeModal = ({
 
     return (
         <Modal isShown={isOpen} onClose={closeModal} className={classes.content}>
-            <Title className={classes.title}>{t('marketplace_rental.modal.title')}</Title>
-            <p className={classes.description}>{t('marketplace_rental.modal.description1', { fee })}</p>
-            <p className={classes.description}>{t('marketplace_rental.modal.description2')}</p>
+            <Title className={classes.title}>{t('modal.title')}</Title>
+            <p className={classes.description}>{t('modal.description1', { fee })}</p>
+            <p className={classes.description}>{t('modal.description2')}</p>
             <div className={classes.button}>
                 <Button fluid color="yellow" onClick={submit}>
-                    {t('marketplace_rental.modal.submit', { fee })}
+                    {t('modal.submit', { fee })}
                 </Button>
             </div>
         </Modal>

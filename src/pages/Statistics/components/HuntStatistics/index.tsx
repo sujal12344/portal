@@ -10,7 +10,7 @@ import Chart from './Chart';
 import st from '../../Statistics.module.scss';
 
 const HuntStatistics: FC = () => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('StatisticsPage');
     const { data: huntOpenedEggs = [] } = useHuntOpenedEggs();
 
     const thirtyDaysAgo = new Date();
@@ -38,11 +38,11 @@ const HuntStatistics: FC = () => {
     });
     return (
         <div className={st.container}>
-            <h2 className={st.label}>{t('statistics.total_item.hunt_opened_eggs')}</h2>
+            <h2 className={st.label}>{t('total_item.hunt_opened_eggs')}</h2>
             <div className={st.totals}>
-                <TotalItem title={t('statistics.all_time')} value={allTimeCount.toFixed(0)} />
-                <TotalItem title={t('statistics.last_month')} value={lastMonthCount.toFixed(0)} />
-                <TotalItem title={t('statistics.hunt.last_payment')} value={String(lastPayment)} />
+                <TotalItem title={t('all_time')} value={allTimeCount.toFixed(0)} />
+                <TotalItem title={t('last_month')} value={lastMonthCount.toFixed(0)} />
+                <TotalItem title={t('hunt.last_payment')} value={String(lastPayment)} />
             </div>
             <div className={st.main}>
                 <Chart huntOpenedEggs={dataForChart} />

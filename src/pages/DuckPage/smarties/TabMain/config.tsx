@@ -67,7 +67,8 @@ export const getActions = ({ isOwnedByCurrentAddress, data, marketPrice, nftId, 
             mod: st.btnHunt,
             title: (
                 <Trans
-                    i18nKey="duckpage.main_tab.actions.hunt"
+                    ns="AnimalPage"
+                    i18nKey="main_tab.actions.hunt"
                     components={{ span: <Text color="yellow" className={st.btnAdditionalInfo} /> }}
                 />
             ),
@@ -80,7 +81,8 @@ export const getActions = ({ isOwnedByCurrentAddress, data, marketPrice, nftId, 
             icon: icoFarming,
             title: (
                 <Trans
-                    i18nKey="duckpage.main_tab.actions.farming"
+                    ns="AnimalPage"
+                    i18nKey="main_tab.actions.farming_egg"
                     components={{ span: <Text color="yellow" className={st.btnAdditionalInfo} /> }}
                     values={{ value: farmingParams?.estimatedFarmingPower?.toFixed(0), est: eggProduction }}
                 />
@@ -94,24 +96,13 @@ export const getActions = ({ isOwnedByCurrentAddress, data, marketPrice, nftId, 
             icon: icoVeggFarming,
             title: (
                 <Trans
-                    i18nKey="duckpage.main_tab.actions.vegg_farming"
+                    ns="AnimalPage"
+                    i18nKey="main_tab.actions.farming"
+                    values={{ asset: '$vEGG' }}
                     components={{ span: <Text color="pink" className={st.btnAdditionalInfo} /> }}
                 />
             ),
         },
-        // {
-        //     id: 'duckWars',
-        //     hidden: inWars,
-        //     href: getUrl(ROUTES.DUCK, { nftId, tab: EDuckTabs.WARS }),
-        //     icon: icoDuckWars,
-        //     mod: st.btnDuckWars,
-        //     title: (
-        //         <Trans
-        //             i18nKey="duckpage.main_tab.actions.duckWars"
-        //             components={{ span: <Text color="yellow" className={st.btnAdditionalInfo} /> }}
-        //         />
-        //     ),
-        // },
         {
             id: 'trade',
             hidden: !isOwnedByCurrentAddress || onSale,
@@ -120,7 +111,8 @@ export const getActions = ({ isOwnedByCurrentAddress, data, marketPrice, nftId, 
             mod: st.btnTrade,
             title: (
                 <Trans
-                    i18nKey="duckpage.main_tab.actions.trade"
+                    ns="AnimalPage"
+                    i18nKey="main_tab.actions.trade"
                     components={{ span: <Text color="yellow" className={st.btnAdditionalInfo} /> }}
                     values={{ price: getPrice(marketPrice, false) }}
                 />
@@ -135,14 +127,16 @@ export const getActions = ({ isOwnedByCurrentAddress, data, marketPrice, nftId, 
             iconClassName: st.btnRentIcon,
             title: (
                 <Trans
-                    i18nKey="duckpage.main_tab.actions.rent"
+                    ns="AnimalPage"
+                    i18nKey="main_tab.actions.rent"
                     components={{ span: <Text color="yellow" className={st.btnAdditionalInfo} /> }}
                     values={{ price: getPrice(marketPrice, true) }}
                 />
             ),
             subtitle: (
                 <Trans
-                    i18nKey="duckpage.main_tab.actions.rent_subtitle"
+                    ns="AnimalPage"
+                    i18nKey="main_tab.actions.rent_subtitle"
                     components={{ span: <Text className={st.btnAdditionalInfo} /> }}
                 />
             ),
@@ -153,7 +147,7 @@ export const getActions = ({ isOwnedByCurrentAddress, data, marketPrice, nftId, 
             href: getUrl(ROUTES.DUCK, { nftId, tab: EDuckTabs.REBIRTH }),
             icon: icoRebirth,
             mod: st.btnRebirth,
-            title: t('duckpage.main_tab.actions.rebirth'),
+            title: t('main_tab.actions.rebirth'),
         },
         {
             id: 'send',
@@ -161,7 +155,7 @@ export const getActions = ({ isOwnedByCurrentAddress, data, marketPrice, nftId, 
             href: getUrl(ROUTES.DUCK, { nftId, tab: EDuckTabs.SEND }),
             icon: icoSend,
             mod: st.btnSend,
-            title: t('duckpage.main_tab.actions.send'),
+            title: t('main_tab.actions.send'),
         },
     ];
 };
@@ -178,18 +172,18 @@ export const getStatistics = ({ data, t, i18n: { language } }: IGetStatistics): 
 
     const statistics: Array<{ title: string; value: ReactNode }> = [
         {
-            title: t('duckpage.main_tab.stats.hatchDate'),
+            title: t('main_tab.stats.hatchDate'),
             value: dayjs(createdDate).locale(language).format('lll'),
         },
         {
-            title: t('duckpage.main_tab.stats.genotype'),
+            title: t('main_tab.stats.genotype'),
             value: name,
         },
     ];
 
     if (owner !== undefined) {
         statistics.unshift({
-            title: t('duckpage.main_tab.stats.owner'),
+            title: t('main_tab.stats.owner'),
             value: (
                 <ExternalLink
                     className={st.link}

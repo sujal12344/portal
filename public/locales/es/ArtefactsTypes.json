@@ -1,0 +1,583 @@
+{
+    "art_lake": {
+        "title": "Lago",
+        "description": "+2% a la productividad de todos los patos en la granja. Se puede activar o desactivar."
+    },
+    "art_house": {
+        "title": "Casa de Patos",
+        "description": "Este artefacto te permite aumentar la productividad de 4 patos seleccionados en un 30%."
+    },
+    "art_bighouse": {
+        "title": "Mega Casa de Patos",
+        "description": "Este artefacto no solo aumenta la productividad de 10 patos en un 15%, sino que también sirve como 10 perchas gratis."
+    },
+    "art_fixgene": {
+        "title": "Gen Fijo",
+        "description": "Te permite seleccionar manualmente qué gen de los padres se seleccionará para un rasgo al criar. De un solo uso."
+    },
+    "art_freegene": {
+        "title": "Gen Libre",
+        "description": "Al criar, añade un gen aleatorio de un pato génesis que ya no puede ser incubado. De un solo uso."
+    },
+    "art_bone": {
+        "title": "Hueso",
+        "description": "Usado en muchas recetas de Halloween."
+    },
+    "art_skelhead": {
+        "title": "Cabeza de Calavera",
+        "description": "Fúndela para devolver la vida a los muertos."
+    },
+    "art_skeleton": {
+        "title": "Perro Esqueleto",
+        "description": ""
+    },
+    "art_hwerase": {
+        "title": "Renacimiento de Brujería",
+        "description": "Elimina una posible recompensa del renacimiento."
+    },
+    "art_hwrescue": {
+        "title": "Protección de Brujería",
+        "description": "Obtén un 50% de probabilidad de no perder tu NFT renacido."
+    },
+    "art_mirror": {
+        "title": "Espejo Divisor",
+        "description": "De un solo uso<br/><br/>Crea una copia exacta de cualquier pato mayor que la generación Génesis. Obtiene un nuevo número, logros renovados y pierde la rareza inicial. No se puede usar en patos Génesis ni Jackpots."
+    },
+    "art_customduck": {
+        "title": "Pato Jackpot Personalizado",
+        "description": "Diseñaremos un pato según tu retrato u otras referencias proporcionadas. Tu pato personalizado tendrá estado de jackpot y 100% de rareza."
+    },
+    "art_xmistl": {
+        "title": "Muérdago",
+        "description": "Reutilizable<br/><br/>Da un 10% de descuento en perchas de todos los colores."
+    },
+    "art_xsock": {
+        "title": "Calcetín Navideño",
+        "description": "Los límites de comida otorgan un 20% más de alimento."
+    },
+    "art_xtree": {
+        "title": "Árbol de Navidad",
+        "description": "+3% a la productividad de todos los patos en la granja. Se puede activar o desactivar."
+    },
+    "art_pomp": {
+        "title": "Pompadour",
+        "description": "De un solo uso<br/><br/>Reemplaza un gen de cabello de un pato elegido y puede darle hasta un 100% de rareza. El pato obtiene un nuevo número y logros renovados. Solo se puede usar en patos estériles. No se puede usar en patos Génesis ni Jackpots.",
+        "warning": "Aplicar este objeto eliminará este pato junto con todos sus objetos y creará uno nuevo. ¿Continuar?"
+    },
+    "art_xhat": {
+        "title": "Gorro Navideño",
+        "description": "De un solo uso<br/><br/>Añade un nuevo gen único a tu pato y puede darle una rareza de hasta el 100%. El pato también obtiene un nuevo número y logros renovados. Solo se puede usar en patos estériles. No se puede usar en patos Génesis ni Jackpots."
+    },
+    "art_cape": {
+        "title": "Capa Mágica",
+        "description": "Puede ser usada por un pato. Parece encantada pero no tiene poderes mágicos."
+    },
+    "art_hat": {
+        "title": "Sombrero Quacker",
+        "description": "Puede ser usado por un pato. La vida del conductor es dura, pero al menos tienes un pato elegante."
+    },
+    "art_feed5": {
+        "title": "Límite de comida +5",
+        "description": "Agrega +5 a tu límite de comida."
+    },
+    "art_feed10": {
+        "title": "Límite de comida +10",
+        "description": "Agrega +10 a tu límite de comida."
+    },
+    "art_feed15": {
+        "title": "Límite de comida +15",
+        "description": "Agrega +15 a tu límite de comida."
+    },
+    "art_feed20": {
+        "title": "Límite de comida +20",
+        "description": "Agrega +20 a tu límite de comida."
+    },
+    "art_feed25": {
+        "title": "Límite de comida +25",
+        "description": "Agrega +25 a tu límite de comida."
+    },
+    "art_feed50": {
+        "title": "Límite de comida +50",
+        "description": "Agrega +50 a tu límite de comida."
+    },
+    "art_feed100": {
+        "title": "Límite de comida +100",
+        "description": "Agrega +100 a tu límite de comida."
+    },
+    "art_feed500": {
+        "title": "Límite de comida +500",
+        "description": "Agrega +500 a tu límite de comida."
+    },
+    "art_cure": {
+        "title": "Poción de cura",
+        "description": "Cura la enfermedad del pato."
+    },
+    "art_item_dupli": {
+        "title": "Duplicador de objetos",
+        "description": "De un solo uso.<br/><br/>Crea una copia exacta de cualquier objeto."
+    },
+    "art_tinsel": {
+        "title": "Guirnalda navideña",
+        "description": "Convence a tus patos de poner huevos de oro al instante."
+    },
+    "art_xtinsel": {
+        "title": "Guirnalda navideña extrema",
+        "description": "Convence a tus patos de poner huevos de oro al instante."
+    },
+    "art_stinsel": {
+        "title": "Guirnalda navideña súper",
+        "description": "Convence a tus patos de poner huevos de oro al instante."
+    },
+    "art_snowball": {
+        "title": "Bola de nieve",
+        "description": "¡Vamos a una pelea de bolas de nieve!"
+    },
+    "art_cust_cosm": {
+        "title": "Cosmético personalizado",
+        "description": "Diseñaremos un objeto según tu diseño deseado u otras referencias proporcionadas."
+    },
+    "art_gift_doubl": {
+        "title": "Doble Regalo",
+        "description": "Todo se duplica del renacimiento, excepto los jackpots, gafas AR y el nivel de los patitos, que es doble en SPICE alimentado pero no en el número de patitos. Usarás Doble Regalo al reclamar la recompensa."
+    },
+    "art_tophat": {
+        "title": "Sombrero de copa",
+        "description": ""
+    },
+    "art_crown": {
+        "title": "Corona",
+        "description": ""
+    },
+    "art_jesterhat": {
+        "title": "Sombrero de bufón",
+        "description": ""
+    },
+    "art_panamahat": {
+        "title": "Sombrero Panamá",
+        "description": ""
+    },
+    "art_pepehat": {
+        "title": "Sombrero Pepe",
+        "description": ""
+    },
+    "art_sombrero": {
+        "title": "Sombrero",
+        "description": ""
+    },
+    "art_mafiahat": {
+        "title": "Sombrero de mafia",
+        "description": ""
+    },
+    "art_pilgrimhat": {
+        "title": "Sombrero de peregrino",
+        "description": ""
+    },
+    "art_pumpkin": {
+        "title": "Cabeza de calabaza",
+        "description": ""
+    },
+    "art_fawkesmask": {
+        "title": "Máscara Guy Fawkes",
+        "description": ""
+    },
+    "art_xscarf": {
+        "title": "Bufanda Navideña",
+        "description": "+69% al poder de granja de un pato."
+    },
+    "art_icecream": {
+        "title": "Helado",
+        "description": ""
+    },
+    "art_orb": {
+        "title": "Orbe",
+        "description": ""
+    },
+    "art_tommygun": {
+        "title": "Ametralladora Tommy",
+        "description": ""
+    },
+    "art_umbrella": {
+        "title": "Paraguas",
+        "description": ""
+    },
+    "art_katana": {
+        "title": "Katana",
+        "description": ""
+    },
+    "art_saber_grn": {
+        "title": "Sable de luz verde",
+        "description": "Elección de los Guardianes Jedi."
+    },
+    "art_saber_red": {
+        "title": "Sable de luz rojo",
+        "description": "Elección de los más incomprendidos."
+    },
+    "art_saber_yel": {
+        "title": "Sable de luz amarillo",
+        "description": "Elección de los Centinelas Jedi."
+    },
+    "art_saber_pur": {
+        "title": "Sable de luz púrpura",
+        "description": "Quizás consigas púrpura."
+    },
+    "art_saber_blu": {
+        "title": "Sable de luz azul",
+        "description": "Elección de los Jedi Consulares."
+    },
+    "art_scepter": {
+        "title": "Cetro",
+        "description": ""
+    },
+    "art_shopbag": {
+        "title": "Bolsa de compras",
+        "description": ""
+    },
+    "art_xsweater": {
+        "title": "Suéter Navideño",
+        "description": ""
+    },
+    "art_blueshirt": {
+        "title": "Camisa azul",
+        "description": ""
+    },
+    "art_builtbody": {
+        "title": "Cuerpo musculoso",
+        "description": ""
+    },
+    "art_fredysweater": {
+        "title": "Suéter de Freddy",
+        "description": ""
+    },
+    "art_guardsuit": {
+        "title": "Traje de guardia",
+        "description": ""
+    },
+    "art_leatherjcket": {
+        "title": "Chaqueta de cuero",
+        "description": ""
+    },
+    "art_pepeshirt": {
+        "title": "Camisa Pepe",
+        "description": ""
+    },
+    "art_royalcoat": {
+        "title": "Abrigo real",
+        "description": ""
+    },
+    "art_tanktop": {
+        "title": "Camiseta sin mangas",
+        "description": ""
+    },
+    "art_trenchcoat": {
+        "title": "Gabardina",
+        "description": ""
+    },
+    "art_tuxedo": {
+        "title": "Esmoquin",
+        "description": ""
+    },
+    "art_wassermanvst": {
+        "title": "Chaleco Wasserman",
+        "description": ""
+    },
+    "art_snowman": {
+        "title": "Muñeco de nieve",
+        "description": ""
+    },
+    "art_borzoi": {
+        "title": "Borzoi",
+        "description": "Déjame hacerlo por ti."
+    },
+    "art_lamb": {
+        "title": "Cordero",
+        "description": ""
+    },
+    "art_bunny": {
+        "title": "Conejo",
+        "description": ""
+    },
+    "art_sledge": {
+        "title": "Trineo",
+        "description": "Aumenta el rango de captura del usuario durante el invierno."
+    },
+    "art_cndy_sword": {
+        "title": "Espada de caramelo",
+        "description": ""
+    },
+    "art_snw_glbes": {
+        "title": "Bola de nieve",
+        "description": ""
+    },
+    "art_pinguin": {
+        "title": "Pingüino",
+        "description": "Aumenta el rango de caza."
+    },
+    "art_plr_bear": {
+        "title": "Oso polar",
+        "description": ""
+    },
+    "art_xmas_stble": {
+        "title": "Establo Navideño",
+        "description": "El pato en el Establo Navideño está cultivando y cazando al mismo tiempo. Necesitas una percha para ponerlo en el Establo Navideño."
+    },
+    "art_deer": {
+        "title": "Ciervo",
+        "description": ""
+    },
+    "art_gngr_bread": {
+        "title": "Pan de jengibre",
+        "description": "Atrae a tus patos a volar dentro de un radio de 1 km a tu alrededor."
+    },
+    "art_cracker": {
+        "title": "Cascanueces",
+        "description": "Los huevos de pascua del jugador serán mucho más grandes durante el invierno."
+    },
+    "art_jersey_braz": {
+        "title": "Camiseta de Brasil",
+        "description": "Especialmente hecha para la Copa Mundial 2022, camiseta de Brasil."
+    },
+    "art_jersey_fran": {
+        "title": "Camiseta de Francia",
+        "description": "Especialmente hecha para la Copa Mundial 2022, camiseta de Francia."
+    },
+    "art_jersey_arg": {
+        "title": "Camiseta de Argentina",
+        "description": "Especialmente hecha para la Copa Mundial 2022, camiseta de Argentina."
+    },
+    "art_jersey_eng": {
+        "title": "Camiseta de Inglaterra",
+        "description": "Especialmente hecha para la Copa Mundial 2022, camiseta de Inglaterra."
+    },
+    "art_jersey_spain": {
+        "title": "Camiseta de España",
+        "description": "Especialmente hecha para la Copa Mundial 2022, camiseta de España."
+    },
+    "art_jersey_germ": {
+        "title": "Camiseta de Alemania",
+        "description": "Especialmente hecha para la Copa Mundial 2022, camiseta de Alemania."
+    },
+    "art_jersey_neth": {
+        "title": "Camiseta de Países Bajos",
+        "description": "Especialmente hecha para la Copa Mundial 2022, camiseta de Países Bajos."
+    },
+    "art_jersey_port": {
+        "title": "Camiseta de Portugal",
+        "description": "Especialmente hecha para la Copa Mundial 2022, camiseta de Portugal."
+    },
+    "art_jersey_belg": {
+        "title": "Camiseta de Bélgica",
+        "description": "Especialmente hecha para la Copa Mundial 2022, camiseta de Bélgica."
+    },
+    "art_jersey_denm": {
+        "title": "Camiseta de Dinamarca",
+        "description": "Especialmente hecha para la Copa Mundial 2022, camiseta de Dinamarca."
+    },
+    "art_jersey_croat": {
+        "title": "Camiseta de Croacia",
+        "description": "Especialmente hecha para la Copa Mundial 2022, camiseta de Croacia."
+    },
+    "art_jersey_urug": {
+        "title": "Camiseta de Uruguay",
+        "description": "Especialmente hecha para la Copa Mundial 2022, camiseta de Uruguay."
+    },
+    "art_jersey_switz": {
+        "title": "Camiseta de Suiza",
+        "description": "Especialmente hecha para la Copa Mundial 2022, camiseta de Suiza."
+    },
+    "art_jersey_serb": {
+        "title": "Camiseta de Serbia",
+        "description": "Especialmente hecha para la Copa Mundial 2022, camiseta de Serbia."
+    },
+    "art_jersey_mexic": {
+        "title": "Camiseta de México",
+        "description": "Especialmente hecha para la Copa Mundial 2022, camiseta de México."
+    },
+    "art_jersey_wales": {
+        "title": "Camiseta de Gales",
+        "description": "Especialmente hecha para la Copa Mundial 2022, camiseta de Gales."
+    },
+    "art_jersey_usa": {
+        "title": "Camiseta de EE.UU.",
+        "description": "Especialmente hecha para la Copa Mundial 2022, camiseta de EE.UU."
+    },
+    "art_jersey_pol": {
+        "title": "Camiseta de Polonia",
+        "description": "Especialmente hecha para la Copa Mundial 2022, camiseta de Polonia."
+    },
+    "art_jersey_seneg": {
+        "title": "Camiseta de Senegal",
+        "description": "Especialmente hecha para la Copa Mundial 2022, camiseta de Senegal."
+    },
+    "art_jersey_ecuad": {
+        "title": "Camiseta de Ecuador",
+        "description": "Especialmente hecha para la Copa Mundial 2022, camiseta de Ecuador."
+    },
+    "art_jersey_moroc": {
+        "title": "Camiseta de Marruecos",
+        "description": "Especialmente hecha para la Copa Mundial 2022, camiseta de Marruecos."
+    },
+    "art_jersey_camer": {
+        "title": "Camiseta de Camerún",
+        "description": "Especialmente hecha para la Copa Mundial 2022, camiseta de Camerún."
+    },
+    "art_jersey_canad": {
+        "title": "Camiseta de Canadá",
+        "description": "Especialmente hecha para la Copa Mundial 2022, camiseta de Canadá."
+    },
+    "art_jersey_japan": {
+        "title": "Camiseta de Japón",
+        "description": "Especialmente hecha para la Copa Mundial 2022, camiseta de Japón."
+    },
+    "art_jersey_ghana": {
+        "title": "Camiseta de Ghana",
+        "description": "Especialmente hecha para la Copa Mundial 2022, camiseta de Ghana."
+    },
+    "art_jersey_skor": {
+        "title": "Camiseta de Corea del Sur",
+        "description": "Especialmente hecha para la Copa Mundial 2022, camiseta de Corea del Sur."
+    },
+    "art_jersey_qatar": {
+        "title": "Camiseta de Catar",
+        "description": "Especialmente hecha para la Copa Mundial 2022, camiseta de Catar."
+    },
+    "art_jersey_iran": {
+        "title": "Camiseta de Irán",
+        "description": "Especialmente hecha para la Copa Mundial 2022, camiseta de Irán."
+    },
+    "art_jersey_saudi": {
+        "title": "Camiseta de Arabia Saudita",
+        "description": "Especialmente hecha para la Copa Mundial 2022, camiseta de Arabia Saudita."
+    },
+    "art_jersey_costa": {
+        "title": "Camiseta de Costa Rica",
+        "description": "Especialmente hecha para la Copa Mundial 2022, camiseta de Costa Rica."
+    },
+    "art_jersey_astrl": {
+        "title": "Camiseta de Australia",
+        "description": "Especialmente hecha para la Copa Mundial 2022, camiseta de Australia."
+    },
+    "art_jersey_tunis": {
+        "title": "Camiseta de Túnez",
+        "description": "Especialmente hecha para la Copa Mundial 2022, camiseta de Túnez."
+    },
+    "art_cat": {
+        "title": "Gato",
+        "description": ""
+    },
+    "art_hamster": {
+        "title": "Hámster",
+        "description": ""
+    },
+    "art_pug": {
+        "title": "Pug",
+        "description": ""
+    },
+    "art_snake": {
+        "title": "Serpiente",
+        "description": ""
+    },
+    "art_roboduck": {
+        "title": "Pato Robot",
+        "description": ""
+    },
+    "art_turtle": {
+        "title": "Tortuga",
+        "description": ""
+    },
+    "art_cupid": {
+        "title": "Cupido",
+        "description": "Cuidado con su gran poder."
+    },
+    "art_peacocktail": {
+        "title": "Cola de pavo real",
+        "description": "Hermosa cola con un secreto enigmático."
+    },
+    "art_fire_armour": {
+        "title": "Armadura de Fuego",
+        "description": "Combina esto con otras 4 partes para dar a tu pato un bono de caza único."
+    },
+    "art_fire_helmet": {
+        "title": "Casco de Fuego",
+        "description": "Combina esto con otras 4 partes para dar a tu pato un bono de caza único."
+    },
+    "art_fire_shield": {
+        "title": "Escudo de Fuego",
+        "description": "Combina esto con otras 4 partes para dar a tu pato un bono de caza único."
+    },
+    "art_fire_sword": {
+        "title": "Espada de Fuego",
+        "description": "Combina esto con otras 4 partes para dar a tu pato un bono de caza único."
+    },
+    "art_fire_tail": {
+        "title": "Cola de Fuego",
+        "description": "Combina esto con otras 4 partes para dar a tu pato un bono de caza único."
+    },
+    "art_mutarium_g": {
+        "title": "Mutarium G",
+        "description": "Este NFT puede canjearse por un mutarium."
+    },
+    "art_mutarium_d": {
+        "title": "Mutarium D",
+        "description": "Este NFT puede canjearse por un mutarium."
+    },
+    "art_potion": {
+        "title": "Poción",
+        "description": "Úsala en un pato inactivo para reiniciar su poder de granja."
+    },
+    "art_cndy": {
+        "title": "Caramelo",
+        "description": ""
+    },
+    "art_gftw": {
+        "title": "Regalo Blanco",
+        "description": ""
+    },
+    "art_gftr": {
+        "title": "Regalo Rojo",
+        "description": ""
+    },
+    "art_xmaskrmps": {
+        "title": "Krampus",
+        "description": ""
+    },
+    "art_xmasfox": {
+        "title": "Zorro Ártico",
+        "description": ""
+    },
+    "art_felcpn": {
+        "title": "Cupón de eclosión felina",
+        "description": "Eclosión felina más barata."
+    },
+    "art_cancpn": {
+        "title": "Cupón de eclosión canina",
+        "description": "Eclosión canina más barata."
+    },
+    "art_east_helmet": {
+        "title": "Casco de Pascua",
+        "description": "Combina esto con otras 4 partes para dar a tu arkimal un bono único de poder de granja."
+    },
+    "art_east_armour": {
+        "title": "Armadura de Pascua",
+        "description": "Combina esto con otras 4 partes para dar a tu arkimal un bono único de poder de granja."
+    },
+    "art_east_sword": {
+        "title": "Espada de Pascua",
+        "description": "Combina esto con otras 4 partes para dar a tu arkimal un bono único de poder de granja."
+    },
+    "art_east_shield": {
+        "title": "Escudo de Pascua",
+        "description": "Combina esto con otras 4 partes para dar a tu arkimal un bono único de poder de granja."
+    },
+    "art_east_tail": {
+        "title": "Cola de Pascua",
+        "description": "Combina esto con otras 4 partes para dar a tu arkimal un bono único de poder de granja."
+    },
+    "pete": {
+        "title": "Pete NFT",
+        "description": "NFT de terceros."
+    },
+    "duck_mantle_0": {
+        "title": "Manto Exportado",
+        "description": "Nivel {{level}}"
+    }
+}

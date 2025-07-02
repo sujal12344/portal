@@ -14,7 +14,7 @@ import st from './EmptyIssue.module.scss';
 const EmptyIssue: FC = () => {
     const navigate = useNavigate();
     const { pathname } = useLocation();
-    const { t } = useTranslation();
+    const { t } = useTranslation(['MarketplacePage', 'translations'], { nsMode: 'fallback' });
 
     const setFilters = useSetRecoilState(filtersAtom);
     const { minRewardPercentage, maxRewardPercentage } = useRentalStaticKeys();
@@ -27,13 +27,13 @@ const EmptyIssue: FC = () => {
     return (
         <div className={st.emptyIssue}>
             <Title className={st.text}>
-                {t('marketplace.empty_issue')}
+                {t('empty_issue')}
                 <br />
-                {t('marketplace.reset_filters_text')}
+                {t('reset_filters_text')}
             </Title>
 
             <Button fluid size="big" onClick={handleResetFilters}>
-                {t('marketplace.reset_filters')}
+                {t('reset_filters')}
             </Button>
         </div>
     );

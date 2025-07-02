@@ -1,5 +1,5 @@
 import React from 'react';
-import { Trans } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 
 import { IAnimalDetailsV2 } from '$shared/types/animals';
 import { IDuckDetailsV2 } from '$shared/types/ducks';
@@ -15,18 +15,19 @@ interface IAnimalModalBody {
 const AnimalModalBody: React.FC<IAnimalModalBody> = ({
     selectableAnimal,
     selectAnimal,
-}: IAnimalModalBody): JSX.Element => (
-    <>
-        {selectableAnimal && selectableAnimal.length > 0 ? (
-            selectableAnimal.map((animal) => (
-                <AnimalCard key={animal.assetId} animal={animal} selectAnimal={selectAnimal} />
-            ))
-        ) : (
-            <p>
-                <Trans i18nKey="breeding.modal_empty_animal" />
-            </p>
-        )}
-    </>
-);
+}: IAnimalModalBody): JSX.Element => {
+    const { t } = useTranslation('AnimalBreedingPage');
+    return (
+        <>
+            {selectableAnimal && selectableAnimal.length > 0 ? (
+                selectableAnimal.map((animal) => (
+                    <AnimalCard key={animal.assetId} animal={animal} selectAnimal={selectAnimal} />
+                ))
+            ) : (
+                <p>{t('modal_empty_animal')}</p>
+            )}
+        </>
+    );
+};
 
 export default AnimalModalBody;

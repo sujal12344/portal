@@ -31,7 +31,7 @@ const Budget: FC<IProps> = ({ className }) => {
         <div className={className}>
             <Title as="p" size="h3" className={st.title}>
                 <Trans
-                    i18nKey="marketplace.budget"
+                    i18nKey="budget"
                     components={{ yellow: <Text color="yellow" /> }}
                     values={{
                         from: separateThousands(budgetFrom),

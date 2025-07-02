@@ -19,13 +19,16 @@ import { fixFloatRoundUp } from '$/utils/formatNumber';
 import st from './HatchDuckPage.module.scss';
 
 const BuyDuckling = (): JSX.Element => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('HatchPage');
     const { authType, userAddress } = useAuth();
     const { data: ducklingInitialPrice } = useOracleStaticValue('ducklingPrice');
-    const { discountedPrice: ducklingPrice, spentCoupons } = useDiscountedPrice(ducklingInitialPrice);
+    const { discountedPrice: ducklingPrice = 0, spentCoupons = 0 } = useDiscountedPrice(ducklingInitialPrice);
     const ducklingSpentCoupons = toEggs(spentCoupons as integer);
     const navigate = useNavigate();
     const { data: extraFee } = useOracleStaticValue('extraFee');
+
+    const priceText = fixFloatRoundUp(toEggs(ducklingPrice), { maxDecimals: 4 });
+    const couponsText = fixFloatRoundUp(ducklingSpentCoupons, { maxDecimals: 4 });
 
     const buyDuckling = useEffectiveCallback(async () => {
         if (ducklingPrice == null) {
@@ -41,7 +44,7 @@ const BuyDuckling = (): JSX.Element => {
                 extraFee,
             );
             await waitForTransaction();
-            showSuccessMessage(t, 'ducklings.hatch_success');
+            showSuccessMessage(t, 'hatch_duck.hatch_success');
             navigate(generatePath(ROUTES.DUCKLINGS, { address: userAddress, tab: 'all', page: '1' }), {
                 replace: true,
             });
@@ -62,11 +65,14 @@ const BuyDuckling = (): JSX.Element => {
                     startIcon={<img src={ducklingIcon} alt="duckling" className={st.icon} />}
                 >
                     <span className={st.textButton} style={ducklingPrice !== 0 ? { fontSize: 15 } : {}}>
-                        {ducklingPrice === 0
-                            ? t('hatch_duckling.buy_free', { ducklingSpentCoupons })
-                            : t('hatch_duckling.buy', {
-                                  price: fixFloatRoundUp(toEggs(ducklingPrice), { maxDecimals: 4 }),
-                                  ducklingSpentCoupons: fixFloatRoundUp(ducklingSpentCoupons, { maxDecimals: 4 }),
+                        {ducklingPrice === 0 || spentCoupons === 0
+                            ? t('hatch_duck.buttons.buy_single_payment', {
+                                  price: Math.max(priceText, couponsText),
+                                  asset: priceText > 0 ? 'EGG' : 'vEGG',
+                              })
+                            : t('hatch_duck.buttons.buy_two_payments', {
+                                  price: priceText,
+                                  ducklingSpentCoupons: couponsText,
                               })}
                     </span>
                 </Button>
@@ -78,7 +84,7 @@ const BuyDuckling = (): JSX.Element => {
                 color="darkGray"
                 onClick={() => navigate(`/portfolio/${userAddress}/ducklings/all/1`, { replace: true })}
             >
-                {t('hatch_duckling.duckling_overview')}
+                {t('hatch_duck.duckling_overview')}
             </Button>
         </div>
     );

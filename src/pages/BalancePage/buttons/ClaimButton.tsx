@@ -10,7 +10,7 @@ interface Props {
 const ClaimButton = ({ collectiveFarmBalance }: Props): JSX.Element => {
     const claimReward = useClaimReward(collectiveFarmBalance);
 
-    return <ActionButton title="balance.buttons.claim" onClick={claimReward} />;
+    return <ActionButton title="buttons.claim" onClick={claimReward} />;
 };
 
 export default ClaimButton;

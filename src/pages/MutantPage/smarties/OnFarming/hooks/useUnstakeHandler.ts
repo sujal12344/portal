@@ -37,7 +37,7 @@ const useInvokeUnstake = (mutantId: string) => {
 
 const useOnFarmingHandlers = (): (() => Promise<void>) => {
     const { nftId } = useRouteParams();
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalPage');
     const invokeUnstake = useInvokeUnstake(nftId);
     const imageCacheReset = useImageCacheReset();
 
@@ -46,7 +46,9 @@ const useOnFarmingHandlers = (): (() => Promise<void>) => {
             await invokeUnstake();
             imageCacheReset();
 
-            showSuccessMessage(t, 'mutantpage.farming.removed_from_farming');
+            showSuccessMessage(t, `main_tab.on_farming.removed_from_farming`, {
+                animalType: t(`animals.mutant`, { ns: 'translations' }).toLowerCase(),
+            });
         } catch (err) {
             showError(err, t);
         }

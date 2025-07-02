@@ -1,5 +1,5 @@
 import { ReactNode } from 'react';
-import { Trans } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 
 import st from './SimpleCardsList.module.scss';
 
@@ -11,17 +11,14 @@ interface Props {
 
 const Card = (props: Props): JSX.Element => {
     const { children, className, i18nKey } = props;
+    const { t } = useTranslation('DuckHunt');
 
     return (
         <article className={className}>
             <div className={st.cover}>{children}</div>
 
-            <h3 className={st.cardTitle}>
-                <Trans i18nKey={`duck_hunt_landing.second_step.cards.${i18nKey}.title`} />
-            </h3>
-            <span className={st.cardSubtitle}>
-                <Trans i18nKey={`duck_hunt_landing.second_step.cards.${i18nKey}.subtitle`} />
-            </span>
+            <h3 className={st.cardTitle}>{t(`second_step.cards.${i18nKey}.title`)}</h3>
+            <span className={st.cardSubtitle}>{t(`second_step.cards.${i18nKey}.subtitle`)}</span>
         </article>
     );
 };

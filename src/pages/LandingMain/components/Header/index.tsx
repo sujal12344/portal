@@ -74,12 +74,12 @@ const Header = (): JSX.Element => {
                 <div className="header__social">
                     <div className="header__social-item">
                         <a href={TELEGRAM_LINK} target="_blank" rel="noreferrer noopener nofollow">
-                            {t('landing_main.socials.tel_chat.title')}
+                            {t('socials.tel_chat.title')}
                         </a>
                     </div>
                     <div className="header__social-item">
                         <a href={COMMUNITY_LINK} target="_blank" rel="noreferrer noopener nofollow">
-                            {t('landing_main.socials.tel_channel.title')}
+                            {t('socials.tel_channel.title')}
                         </a>
                     </div>
                     <div className="header__social-item">
@@ -88,12 +88,12 @@ const Header = (): JSX.Element => {
                             target="_blank"
                             rel="noreferrer noopener nofollow"
                         >
-                            {t('landing_main.socials.medium.title')}
+                            {t('socials.medium.title')}
                         </a>
                     </div>
                     <div className="header__social-item">
                         <a href={TWITTER_LINK} target="_blank" rel="noreferrer noopener nofollow">
-                            {t('landing_main.socials.twitter.title')}
+                            {t('socials.twitter.title')}
                         </a>
                     </div>
                 </div>

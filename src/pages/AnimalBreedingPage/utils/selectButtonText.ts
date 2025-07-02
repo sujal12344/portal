@@ -21,14 +21,14 @@ const selectButtonText = (
             (discountedPrice === originalPrice ||
                 (typeof spentCoupons !== 'undefined' && spentCoupons === originalPrice))
         ) {
-            buttonText = t('breeding.breed_button.two_payments', {
-                firstPayment: fixFloatRoundUp(Math.max(discountedPrice, spentCoupons) as integer, { maxDecimals: 4 }),
+            buttonText = t('components.breed_button.two_payments', {
+                firstPayment: fixFloatRoundUp(discountedPrice as integer, { maxDecimals: 4 }),
                 secondPayment: fixFloatRoundUp(secondPayment as integer, { maxDecimals: 4 }),
                 assetType,
                 secondAssetType: 'SPICE',
             });
         } else {
-            buttonText = t('breeding.breed_button.three_payments', {
+            buttonText = t('components.breed_button.three_payments', {
                 firstPayment: fixFloatRoundUp(discountedPrice as integer, { maxDecimals: 4 }),
                 secondPayment: fixFloatRoundUp(spentCoupons as integer, { maxDecimals: 4 }),
                 assetType,
@@ -38,12 +38,12 @@ const selectButtonText = (
             });
         }
     } else if (discountedPrice === 0 || (typeof spentCoupons !== 'undefined' && spentCoupons === 0)) {
-        buttonText = t('breeding.breed_button.single_payment', {
+        buttonText = t('components.breed_button.single_payment', {
             payment: fixFloatRoundUp(singlePaymentType, { maxDecimals: 4 }),
             assetType,
         });
     } else {
-        buttonText = t('breeding.breed_button.two_payments', {
+        buttonText = t('components.breed_button.two_payments', {
             firstPayment: fixFloatRoundUp(discountedPrice as integer, { maxDecimals: 4 }),
             secondPayment: fixFloatRoundUp(spentCoupons as integer, { maxDecimals: 4 }),
             assetType,

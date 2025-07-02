@@ -30,7 +30,7 @@ const GenericItem = ({
     targetId,
     isMobile,
 }: GenericItemProps): JSX.Element => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('ArtefactsTypes');
 
     return (
         <div

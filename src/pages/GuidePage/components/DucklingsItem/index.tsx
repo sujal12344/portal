@@ -1,6 +1,6 @@
 import cn from 'classnames';
 import { FC } from 'react';
-import { Trans, useTranslation } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 
 import { GuideLinks } from '$shared/utils/links';
 
@@ -20,16 +20,16 @@ interface Props {
 }
 
 const DucklingsItem: FC<Props> = ({ activeId, onClick }) => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('GuidePage');
 
     return (
         <GuideAccordionSummary
             id={GuideEnum.DUCKLINGS}
-            title={t('guide_page.accordion.ducklings.title')}
+            title={t('accordion.ducklings.title')}
             activeId={activeId}
             onClick={onClick}
         >
-            <Trans i18nKey="guide_page.accordion.ducklings.text" />
+            {t('accordion.ducklings.text')}
 
             <Button
                 fluid
@@ -40,12 +40,12 @@ const DucklingsItem: FC<Props> = ({ activeId, onClick }) => {
                 startIcon={<img src={ducklingIcon} alt="" className={cn(st.icon, st.iconBtnImg)} />}
                 href={ROUTES.HATCH_DUCK}
             >
-                <Trans i18nKey="guide_page.accordion.ducklings.buttons.hatch" />
+                {t('accordion.ducklings.buttons.hatch')}
             </Button>
 
             <div className={st.links}>
                 <ExternalLink href={GuideLinks.HowGrowDuck_4}>
-                    <Trans i18nKey="guide_page.accordion.ducklings.links.grow_duck.title" />
+                    {t('accordion.ducklings.links.grow_duck.title')}
                 </ExternalLink>
             </div>
         </GuideAccordionSummary>

@@ -1,6 +1,6 @@
 import cn from 'classnames';
 import { FC, useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import { Trans, useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 
 import { DUCK_COLORS } from '$shared/constants';
@@ -24,7 +24,7 @@ import st from './perchList.module.scss';
 const PerchList: FC = () => {
     const authType = useSelector(authTypeSelector);
     const [selectedValue, setSelectedValue] = useState('');
-    const { t } = useTranslation();
+    const { t } = useTranslation(['PortfolioPage', 'translations'], { nsMode: 'fallback' });
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const handleButtonClick = (value: string) => {
         setSelectedValue(value);
@@ -48,13 +48,14 @@ const PerchList: FC = () => {
 
             await waitForTransaction();
 
-            showSuccessMessage(t, 'portfolio.stakeItem_bought', { stakeItem: t('stake_items.perch') });
+            showSuccessMessage(t, 'farming_tab.stakeItem_bought', {
+                stakeItem: t('stake_items.perch', { ns: 'translations' }).toLowerCase(),
+            });
         } catch (err) {
             showError(err, t);
         }
     });
 
-    const titleBuyPerchText = t('duckpage.farming_tab.perch.with_perch_select');
     const mappedPerchItems = () =>
         availablePerch.map((index) => {
             const perchColor = `#${DUCK_COLORS[index]}`;
@@ -72,10 +73,12 @@ const PerchList: FC = () => {
     return (
         <ContentBlock className={st.perches}>
             <Title as="p" size="h2" className={cn(st.perchTitle)}>
-                {titleBuyPerchText}
+                <Trans i18nKey="farming_tab.perch.with_perch_select" ns="AnimalPage" />
             </Title>
             <div className={st.listPerches}>{mappedPerchItems()}</div>
-            <Button onClick={handleBuy}>{t(`artefact.buy_perch`)}</Button>
+            <Button onClick={handleBuy}>
+                <Trans i18nKey="artefact.buy_perch" />
+            </Button>
         </ContentBlock>
     );
 };

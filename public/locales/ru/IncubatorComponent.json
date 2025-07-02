@@ -1,0 +1,18 @@
+{
+    "title": "Инкубатор",
+    "description": "Здесь вы можете создать новый генезис {{animalType}}",
+    "hatching": {
+        "success_message": "Ура, вы получили своего {{animalType}}!",
+        "confirmation_text_single_payment": "Вам нужно отправить {{price}} токенов {{asset}}, чтобы вывести нового {{animalType}}. Процесс выведения занимает 2 блока (примерно 2 минуты). Хотите начать выведение?",
+        "confirmation_text_two_payments": "Вам нужно отправить {{price1}} токенов {{asset1}} и {{price2}} токенов {{asset2}}, чтобы вывести нового {{animalType}}. Процесс выведения занимает 2 блока (примерно 2 минуты). Хотите начать выведение?",
+        "loading": "Загрузка..."
+    },
+    "claim": {
+        "batch_claim_success_title": "Поздравляем! Вы получили своего {{animalType}}.",
+        "claim_btn_ready": "Забрать {{animalType}}",
+        "claim_btn_empty": "Нечего забирать",
+        "claim_btn_in_progress": "Выращивается {{animalType}}...",
+        "claim_with_free_gene": "Забрать с FreeGene",
+        "claim_with_fix_gene": "Забрать с FixGene"
+    }
+}

@@ -1,0 +1,100 @@
+{
+    "all_time": "Todo el tiempo",
+    "last_month": "El mes pasado",
+    "last_24_hours": "Últimas 24 horas",
+    "title": {
+        "nft": "NFT",
+        "marketplace": "Mercado",
+        "burned": "Quemados",
+        "hunt": "Caza",
+        "farm": "Granjas",
+        "craft": "Creación de Ítems",
+        "wallets": "Carteras",
+        "dapps_list": "Dapps",
+        "ranking": "Clasificación",
+        "staked": "Tesorería",
+        "nfts_creation": "Creaciones de NFTs",
+        "interactions": "Interacciones"
+    },
+    "hint": {
+        "nfts_creations": "Número de billeteras únicas que realizaron una transacción en un período de tiempo determinado."
+    },
+    "burned": {
+        "eggs_burned_daily": "EGGs quemados diariamente",
+        "date": "Fecha",
+        "burned_eggs": "EGGs quemados"
+    },
+    "filters": {
+        "all_types": "Todos los Tipos",
+        "incubator": "Incubadora",
+        "breeder": "Criador",
+        "rebirth": "Renacimiento",
+        "farming": "Farming",
+        "name": "Nombre",
+        "amount": "Cantidad",
+        "address": "Dirección"
+    },
+    "total_item": {
+        "rebirths": "Renacimientos",
+        "hatches": "Eclosiones",
+        "breeding": "Crianza",
+        "circulating_eggs": "Huevos en circulación",
+        "total_circulating_eggs": "Total de huevos en circulación",
+        "max_eggs_supply": "Suministro máximo de huevos",
+        "hunt_opened_eggs": "Huevos abiertos"
+    },
+    "marketplace": {
+        "items": "Ítems",
+        "mantles": "Mantos",
+        "petes": "Pete NFTs",
+        "total": "Total",
+        "created": "Creado",
+        "open": "Abierto",
+        "cancelled": "Cancelado",
+        "finished": "Finalizado",
+        "chart_title": "Subastas creadas por tipo"
+    },
+    "hunt": {
+        "last_payment": "Último Pago"
+    },
+    "farm-stats": {
+        "title": "NFTs bloqueados en contratos inteligentes"
+    },
+    "craft": {
+        "total_crafted": "Total Creado",
+        "total_burned": "Total Quemado",
+        "last_month_crafted": "Creado el mes pasado",
+        "last_month_burned": "Quemado el mes pasado",
+        "last_24_crafted": "Creado en las últimas 24 horas",
+        "last_24_burned": "Quemado en las últimas 24 horas",
+        "items_crafted": "NFTs Creados",
+        "items_burned": "NFTs Quemados"
+    },
+    "wallets": {
+        "users_with_nft": "Número de usuarios que poseen NFTs"
+    },
+    "experience_ranking": {
+        "title": "Experiencia de los Jugadores",
+        "error": "Error al cargar los datos del ranking, intente nuevamente más tarde"
+    },
+    "staked": {
+        "canine": {
+            "locked": "WAVES bloqueados en Tesorería",
+            "locked_fp": "WAVES / 1000 FP"
+        },
+        "feline": {
+            "locked": "PETE bloqueados en Tesorería",
+            "locked_fp": "PETE / 1000 FP"
+        },
+        "eagle": {
+            "locked": "PUZZLE bloqueados en Tesorería",
+            "locked_fp": "PUZZLE / 1000 FP"
+        },
+        "buttons": {
+            "transfer": "Mover recompensa de WAVES a Staking SC",
+            "claim_pete": "Mover Pete a Staking SC",
+            "claim_and_liquidate": "Vender recompensa no-WAVES y mover a Staking SC",
+            "claim_puzzle": "Reclamar Puzzle"
+        }
+    }
+}

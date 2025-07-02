@@ -49,7 +49,7 @@ const useInvokeUnstake = (duckId: duckId) => {
 
 const useOnFarmingHandlers = (): (() => Promise<void>) => {
     const { nftId } = useRouteParams();
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalPage');
     const invokeUnstake = useInvokeUnstake(nftId);
     const setTs = useSetRecoilState(duckPageRefetchAtom);
 
@@ -57,7 +57,9 @@ const useOnFarmingHandlers = (): (() => Promise<void>) => {
         try {
             await invokeUnstake();
             setTs(Date.now());
-            showSuccessMessage(t, 'duckpage.farming.removed_from_farming');
+            showSuccessMessage(t, `main_tab.on_farming.removed_from_farming`, {
+                animalType: t(`animals.duck`, { ns: 'translations' }).toLowerCase(),
+            });
         } catch (err) {
             showError(err, t);
         }

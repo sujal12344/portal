@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 
 const SortByProps = ({ itemType, updateUrl }: { itemType: string; updateUrl: (params) => void }) => {
     const params = new URLSearchParams(window.location.search);
-    const { t } = useTranslation();
+    const { t } = useTranslation('PortfolioPage');
     const { search } = useLocation();
     const initialSortedBy = params.get('sortBy') || '';
     const [sortedBy, setSortedBy] = useState(initialSortedBy);
@@ -64,7 +64,7 @@ const SortByProps = ({ itemType, updateUrl }: { itemType: string; updateUrl: (pa
 
     return (
         <div className={st.sortByContainer}>
-            <h5 className={st.filterHeaders}>{t('portfolio.filters.sort_by')}:</h5>
+            <h5 className={st.filterHeaders}>{t('filters.sort_by')}:</h5>
             <label htmlFor={st.sortOrderBy} className={cn(st.orderByLabel, { [st.isHidden]: !sortedBy })}>
                 <input
                     type="checkbox"
@@ -72,7 +72,7 @@ const SortByProps = ({ itemType, updateUrl }: { itemType: string; updateUrl: (pa
                     onChange={(e) => selectSortedBy(undefined, e)}
                     checked={checkedSortOrder}
                 />
-                {checkedSortOrder ? t('portfolio.filters.ascending_order') : t('portfolio.filters.descending_order')}
+                {checkedSortOrder ? t('filters.ascending_order') : t('filters.descending_order')}
             </label>
 
             {Object.entries(sortItems).map(([key, value]) => (

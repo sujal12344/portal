@@ -28,18 +28,19 @@ const DuckFooter = ({ activeTab, item, onRent, onClaimBack }: DuckFooterProps): 
             if (status === RentalDuckStatus.RENTED) {
                 return (
                     <Trans
-                        i18nKey="marketplace_rental.card_button.rentedUntil"
+                        ns="MarketplaceRentalPage"
+                        i18nKey="card_button.rentedUntil"
                         values={{
                             rentedUntil: dayjs(rentedAt).add(lockDuration, 'milliseconds').format(DATE_EUROPE),
                         }}
                     />
                 );
             }
-            return <Trans i18nKey="marketplace_rental.card_button.claim_back" />;
+            return <Trans ns="MarketplaceRentalPage" i18nKey="card_button.claim_back" />;
         }
 
         if (activeTab === RentalplaceView.OFFERS) {
-            return <Trans i18nKey="marketplace_rental.card_button.rent" />;
+            return <Trans ns="MarketplaceRentalPage" i18nKey="card_button.rent" />;
         }
     };
 
@@ -53,7 +54,7 @@ const DuckFooter = ({ activeTab, item, onRent, onClaimBack }: DuckFooterProps): 
                 topTextClassName={st.duckHuntTopText}
                 topText={
                     <span className={st.duckHuntTotal}>
-                        <Trans i18nKey="marketplace_rental.card_button.reward_you_get" />
+                        <Trans ns="MarketplaceRentalPage" i18nKey="card_button.reward_you_get" />
                     </span>
                 }
             >
@@ -63,7 +64,10 @@ const DuckFooter = ({ activeTab, item, onRent, onClaimBack }: DuckFooterProps): 
         secondButton: {
             to,
             text: (
-                <CardFooterButton leftText topText={<Trans i18nKey="marketplace_rental.card_button.lock_time" />}>
+                <CardFooterButton
+                    leftText
+                    topText={<Trans ns="MarketplaceRentalPage" i18nKey="card_button.lock_time" />}
+                >
                     {lockDuration / ONE_DAY} Days
                 </CardFooterButton>
             ),

@@ -14,7 +14,7 @@ import { useTranslation } from 'react-i18next';
 
 const ClassLockedFilter = ({ itemType }: { itemType: string }): JSX.Element | null => {
     const nfts = useRecoilValue(nftsAtom) as AllAnimalProps[];
-    const { t } = useTranslation();
+    const { t } = useTranslation('PortfolioPage');
     const { address, tab } = useRouteParams();
     const animal = singularize(itemType).toUpperCase() as AnimalType;
     const { search } = useLocation();
@@ -50,9 +50,9 @@ const ClassLockedFilter = ({ itemType }: { itemType: string }): JSX.Element | nu
                         key={key}
                         className={cn({ [st.selectedFilter]: urlText === tab })}
                     >
-                        {t(`portfolio.filters.${value.urlText.replaceAll('-', '_')}`) + ' '}
+                        {t(`filters.${value.urlText.replaceAll('-', '_')}`) + ' '}
 
-                        {value.urlText === 'all' && t(`portfolio.tabs.${animal.toLowerCase()}s`)}
+                        {value.urlText === 'all' && t(`tabs.${animal.toLowerCase()}s`)}
                     </Link>
                 );
             })}

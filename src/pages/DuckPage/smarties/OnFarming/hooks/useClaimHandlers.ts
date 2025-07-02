@@ -18,7 +18,7 @@ import { getSuccessClaimMessage } from '../config';
 
 const useOnFarmingHandlers = (): (() => void) => {
     const { nftId } = useParams<{ nftId: string }>();
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalPage');
 
     const { data: { assetId, locks = [] } = {} } = useDuckDetailsV2(nftId || '');
     const house = ducksService.getDuckHouseByLock(locks);

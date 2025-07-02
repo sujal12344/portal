@@ -5,36 +5,36 @@ import { AllAnimalProps, AnimalType } from '$shared/types/animals';
 import { pluralize } from '$shared/utils';
 
 export const filterItemsDefault = {
-    canBreed: 'portfolio.filters.can_breed',
-    achievements: 'portfolio.filters.achievements',
-    connections: 'portfolio.filters.used_items',
-    sterile: 'portfolio.filters.sterile',
+    canBreed: 'filters.can_breed',
+    achievements: 'filters.achievements',
+    connections: 'filters.used_items',
+    sterile: 'filters.sterile',
 };
 
-export const lockedInDefault = ['portfolio.filters.on_farming', 'portfolio.filters.on_sale', 'portfolio.filters.idle'];
+export const lockedInDefault = ['filters.on_farming', 'filters.on_sale', 'filters.idle'];
 
 export const sortItemsDefault = {
-    genes: 'portfolio.filters.genes',
-    generation: 'portfolio.filters.generation',
-    fp: 'portfolio.filters.fp',
-    issueNumber: 'portfolio.filters.issue_number',
-    // createdAt: 'portfolio.filters.hatch_date',
-    rarity: 'portfolio.filters.rarity',
-    bg: 'portfolio.filters.bg',
+    genes: 'filters.genes',
+    generation: 'filters.generation',
+    fp: 'filters.fp',
+    issueNumber: 'filters.issue_number',
+    // createdAt: 'filters.hatch_date',
+    rarity: 'filters.rarity',
+    bg: 'filters.bg',
 };
 
 export const sortItemsDuck = {
-    eggProduction: 'portfolio.filters.egg_production',
+    eggProduction: 'filters.egg_production',
     ...sortItemsDefault,
-    rarity: 'portfolio.filters.hunt_rarity',
-    oldRarity: 'portfolio.filters.rarity',
+    rarity: 'filters.hunt_rarity',
+    oldRarity: 'filters.rarity',
 };
 
 export const sortItemsTurtle = (({ rarity, ...rest }) => rest)(sortItemsDefault);
 
 export const sortItemsDucklings = {
-    // generation: 'portfolio.filters.generation',
-    level: 'portfolio.filters.level',
+    // generation: 'filters.generation',
+    level: 'filters.level',
 };
 
 export const lockedInItems = (

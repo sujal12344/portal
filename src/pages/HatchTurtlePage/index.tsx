@@ -13,7 +13,7 @@ import { cardsData } from './config';
 import { usePageData } from './hooks';
 
 const HatchTurtlePage: FC = () => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('HatchPage');
     const { buyTurtle } = usePageData();
     const turtleHatchPrice = useTurtleHatchPrice();
 

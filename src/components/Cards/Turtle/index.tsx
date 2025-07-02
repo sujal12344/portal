@@ -67,7 +67,7 @@ const Turtle: FC<IProps> = (props) => {
     } = props;
 
     const [cacheTs, setCacheTs] = useState(0);
-    const { t } = useTranslation();
+    const { t } = useTranslation('PortfolioPage');
 
     const { data } = useAnimalParamsV2(params, AnimalType.TURTLES, { cacheTs }) || {};
     const href = to || getUrl(ROUTES.TURTLE, { nftId: assetId, tab: ETurtleTabs.MAIN });

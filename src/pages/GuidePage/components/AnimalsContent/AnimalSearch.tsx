@@ -16,7 +16,7 @@ import turtlesService from '$/services/api/turtles';
 const ANIMAL_PARTS = ['hair', 'eyes', 'eyebrows', 'face', 'body', 'right_wing', 'left_wing', 'tail'];
 
 const AnimalSearch: FC<{ selectedAnimal: AnimalType }> = ({ selectedAnimal }) => {
-    const { t } = useTranslation();
+    const { t } = useTranslation(['GuidePage', 'translations'], { nsMode: 'fallback' });
     const [genotype, setGenotype] = useState(getRandomGenotype(selectedAnimal));
     const [hoveredPart, setHoveredPart] = useState<string | null>(null);
     const handleMouseOver = useCallback((part: string) => {

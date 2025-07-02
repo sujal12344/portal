@@ -54,7 +54,8 @@ const Capacity: FC<IProps> = ({ className }) => {
         <div className={className}>
             <Title as="p" size="h3" className={st.title}>
                 <Trans
-                    i18nKey="marketplace_rental.capacity"
+                    ns="MarketplaceRentalPage"
+                    i18nKey="capacity"
                     components={{ yellow: <Text color="yellow" /> }}
                     values={{
                         from: capacityFrom,

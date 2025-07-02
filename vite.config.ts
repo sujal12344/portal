@@ -28,7 +28,7 @@ export default defineConfig({
         'process.env': process.env,
     },
     optimizeDeps: {
-        exclude: ['chunk-CZHYHOZ6', 'web3'], // Exclude the problematic dependency
+        exclude: ['chunk-CZHYHOZ6', 'chunk-UFEKIKTX', 'chunk-UN47OXYE', 'web3'], // Exclude the problematic dependency
     },
     build: {
         outDir: 'build',

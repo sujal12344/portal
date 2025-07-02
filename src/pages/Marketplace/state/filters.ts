@@ -52,7 +52,7 @@ export const DEFAULT_FILTERS = {
 };
 
 const filtersAtom = atom<Filters>({
-    key: 'marketplace.filters',
+    key: 'filters',
     default: DEFAULT_FILTERS,
 });
 

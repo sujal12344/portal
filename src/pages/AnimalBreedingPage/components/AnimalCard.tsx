@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { ANIMAL_PROPERTIES, ANIMAL_TYPE_BY_PREFIX } from '$shared/constants';
 import { AnimalColorsProps, AnimalType, IAnimalDetailsV2 } from '$shared/types/animals';
 
@@ -22,6 +23,7 @@ type AnimalCardProps = {
 };
 
 const AnimalCard = ({ animal, selectAnimal, text }: AnimalCardProps): JSX.Element => {
+    const { t } = useTranslation('AnimalBreedingPage');
     const animalProps = ANIMAL_PROPERTIES.find(
         ({ animalType: type }) => ANIMAL_TYPE_BY_PREFIX[animal.type] === type,
     ) as AnimalColorsProps;
@@ -68,7 +70,7 @@ const AnimalCard = ({ animal, selectAnimal, text }: AnimalCardProps): JSX.Elemen
 
     const bg = data?.color ? `#${animalProps.colors[data.color]}` : '';
 
-    const buttonText = { text: text ?? 'Select' };
+    const buttonText = { text: text ?? t('components.animal_card.select') };
 
     return (
         <Card

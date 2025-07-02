@@ -9,7 +9,7 @@ import st from './InWars.module.scss';
 import { useWarsTabHandlers } from './hooks';
 
 const InWars: FC = () => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalPage');
 
     const { handleUnstake } = useWarsTabHandlers();
 
@@ -17,14 +17,14 @@ const InWars: FC = () => {
         <div className={st.content}>
             <ContentBlock id="statisticsBlock">
                 <Title as="p" size="h3" className={st.title}>
-                    {t('duckpage.main_tab.in_wars.title')}
+                    {t('main_tab.in_wars.title')}
                 </Title>
 
                 <h4>Duck Wars no longer available, please unstake your Duck.</h4>
             </ContentBlock>
 
             <Button fluid size="big" className={st.field} color="darkGray" onClick={handleUnstake}>
-                {t('duckpage.main_tab.in_wars.unstake_btn')}
+                {t('main_tab.in_wars.unstake_btn')}
             </Button>
         </div>
     );

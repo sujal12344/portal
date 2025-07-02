@@ -139,7 +139,7 @@ const HweraseModal = ({ isOpen, onClose, animalType, hweraseId, finishRebirth }:
 
                 {availablePrizesNames.length === 0 && (
                     <Alert color="warning text-center">
-                        <Trans i18nKey="portfolio.no_proper_artefact" />
+                        <Trans i18nKey="no_proper_artefact" ns="PortfolioPage" />
                     </Alert>
                 )}
             </ModalBody>

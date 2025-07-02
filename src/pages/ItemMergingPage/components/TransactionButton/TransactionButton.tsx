@@ -1,4 +1,4 @@
-import { TFunction } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 
 import { Duckling } from '$shared/types';
 import { IDuckDetailsV2 } from '$shared/types/ducks';
@@ -29,7 +29,6 @@ type TransactionButtonProps = {
     ducklingPercentage: number | undefined;
     onResetSummedValue: () => void;
     refetch;
-    t: TFunction<'translation'>;
     disabled;
     refreshSelectedDucks: () => void;
 };
@@ -47,12 +46,11 @@ const TransactionButton = ({
     summedSelectedBabyDucksValue,
     ducklingPercentage,
     onResetSummedValue,
-    t,
     disabled,
     refreshSelectedDucks,
 }: TransactionButtonProps): JSX.Element => {
     const { userAddress, authType } = useAuth();
-    // const { data: extraFee } = useOracleStaticValue('extraFee');
+    const { t } = useTranslation(['ItemCraftingPage', 'ArtefactTypes', 'translations'], { nsMode: 'fallback' });
     const invalidateQueryCache = useInvalidateQueryCache(maxToFeedWithSignatureQueryKey(userAddress));
 
     const isSelectedDuckRecipe = JSON.stringify(ducksSelectedRecipe || {}) === JSON.stringify(item);
@@ -80,7 +78,7 @@ const TransactionButton = ({
         const balance = await pricesAndBalanceService.getAssetBalance(assetId, userAddress);
 
         if (balance < assetValue) {
-            showErrorMessage(t, 'item_crafting.non_sufficient_funds');
+            showErrorMessage(t, 'non_sufficient_funds');
             onResetSummedValue();
             return;
         }
@@ -90,7 +88,7 @@ const TransactionButton = ({
             (ducklingPercentage !== undefined && ducklingPercentage > summedSelectedBabyDucksValue) ||
             (!!item.genValue && (ducks?.length || 0) < 1)
         ) {
-            showErrorMessage(t, 'item_crafting.check_ducks');
+            showErrorMessage(t, 'check_ducks');
             onResetSummedValue();
             return;
         }
@@ -109,7 +107,7 @@ const TransactionButton = ({
             await waitForTransaction();
             await invalidateQueryCache();
             await refetch();
-            showSuccessMessage(t, 'item_crafting.modal_success_text', { item: t(prize) });
+            showSuccessMessage(t, 'modal_success_text', { item: t(prize, { ns: 'ArtefactsTypes' }) });
             refreshSelectedDucks();
         } catch (error) {
             transactionService.handleException(error, ({ message }) => showErrorMessage(t, message, error));
@@ -120,7 +118,7 @@ const TransactionButton = ({
 
     return (
         <button type="button" className={st.button} onClick={onCraftItem} disabled={isDisabled}>
-            {t('item_crafting.craft_btn')}
+            {t('craft_btn')}
         </button>
     );
 };

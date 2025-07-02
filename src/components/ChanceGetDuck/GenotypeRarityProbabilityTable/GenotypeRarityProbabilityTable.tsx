@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { TFunction } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 
 import type { WithRarityParams } from '$shared/types';
 import { PossibleAnimal } from '$shared/types/animals';
@@ -9,10 +9,10 @@ import Pagination from './Pagination';
 
 interface Props {
     data: Array<PossibleAnimal & WithRarityParams>;
-    t: TFunction;
 }
 
-const GenotypeRarityProbabilityTable = ({ data, t }: Props): JSX.Element => {
+const GenotypeRarityProbabilityTable = ({ data }: Props): JSX.Element => {
+    const { t } = useTranslation();
     const [currentPage, setCurrentPage] = useState(0);
     const trOnPage = 7;
     const numberOfPages: number = Math.ceil(data.length / trOnPage);

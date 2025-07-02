@@ -26,7 +26,7 @@ import { useSetRecoilState } from 'recoil';
 
 const TabMain: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
     const { nftId } = useRouteParams();
-    const { t, i18n } = useTranslation();
+    const { t, i18n } = useTranslation('AnimalPage');
 
     const { inRental, onFarming, onSale, onFarmingVegg, inWars, farmingParams, inHunt, owner } = data;
     const parameters = useDuckParams(data);
@@ -57,7 +57,7 @@ const TabMain: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
             {!inRental && !onFarming && !onFarmingVegg && !onSale && !inWars && !inHunt && (
                 <div className={st.buttonsContainer}>
                     <Title as="h2" size="h3" className={st.title}>
-                        {t('duckpage.main_tab.actions.title')}
+                        {t('main_tab.actions.title')}
                     </Title>
                     {getActions({ isOwnedByCurrentAddress, data, marketPrice, nftId, t }).map((item) => {
                         const {

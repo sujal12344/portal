@@ -150,52 +150,52 @@ export const CURRENT_GENESIS = ['MMMMMMMM', 'NNNNNNNN', 'OOOOOOOO', 'PPPPPPPP'];
 
 export const genesisDucks = {
     A: {
-        languageTag: 'marketplace.has_genes.elon',
+        languageTag: 'has_genes.elon',
     },
     B: {
-        languageTag: 'marketplace.has_genes.satoshi',
+        languageTag: 'has_genes.satoshi',
     },
     C: {
-        languageTag: 'marketplace.has_genes.doge',
+        languageTag: 'has_genes.doge',
     },
     D: {
-        languageTag: 'marketplace.has_genes.bogdanoff',
+        languageTag: 'has_genes.bogdanoff',
     },
     E: {
-        languageTag: 'marketplace.has_genes.chad',
+        languageTag: 'has_genes.chad',
     },
     F: {
-        languageTag: 'marketplace.has_genes.harold',
+        languageTag: 'has_genes.harold',
     },
     G: {
-        languageTag: 'marketplace.has_genes.pepe',
+        languageTag: 'has_genes.pepe',
     },
     H: {
-        languageTag: 'marketplace.has_genes.el_risitas',
+        languageTag: 'has_genes.el_risitas',
     },
     I: {
-        languageTag: 'marketplace.has_genes.druck',
+        languageTag: 'has_genes.druck',
     },
     K: {
-        languageTag: 'marketplace.has_genes.drama_queen',
+        languageTag: 'has_genes.drama_queen',
     },
     L: {
-        languageTag: 'marketplace.has_genes.o_sensei',
+        languageTag: 'has_genes.o_sensei',
     },
     M: {
-        languageTag: 'marketplace.has_genes.puking_cat',
+        languageTag: 'has_genes.puking_cat',
     },
     N: {
-        languageTag: 'marketplace.has_genes.vibing',
+        languageTag: 'has_genes.vibing',
     },
     O: {
-        languageTag: 'marketplace.has_genes.brokie',
+        languageTag: 'has_genes.brokie',
     },
     P: {
-        languageTag: 'marketplace.has_genes.gym',
+        languageTag: 'has_genes.gym',
     },
     Z: {
-        languageTag: 'marketplace.has_genes.duxplorer',
+        languageTag: 'has_genes.duxplorer',
     },
 };
 

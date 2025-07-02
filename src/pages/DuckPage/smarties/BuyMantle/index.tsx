@@ -1,5 +1,5 @@
 import { FC } from 'react';
-import { useTranslation } from 'react-i18next';
+import { Trans, useTranslation } from 'react-i18next';
 
 import Button from '$/components/common/Button';
 
@@ -15,7 +15,7 @@ interface IProps {
 }
 
 const BuyMantle: FC<IProps> = ({ active, onClose }) => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalPage');
 
     const { mantlePrice, handleBuyMantle } = useBuyMantle({ afterBuyMantle: onClose });
 
@@ -27,13 +27,13 @@ const BuyMantle: FC<IProps> = ({ active, onClose }) => {
                 currentLevel={1}
                 className={st.buyMantle}
                 min={1}
-                title={t('duckpage.wars_tab.buy_mantle.title')}
+                title={t('wars_tab.buy_mantle.title')}
                 selectedLevel={1}
             />
 
             <div className={st.buttons}>
                 <Button fluid onClick={handleBuyMantle}>
-                    {t('portfolio.buy_a_mantle_btn', { mantlePrice })}
+                    <Trans i18nKey="buy_a_mantle_btn" ns="PortfolioPage" values={{ mantlePrice }} />
                 </Button>
 
                 {onClose && <CancelBtn className={st.cancelBtn} onClick={onClose} />}

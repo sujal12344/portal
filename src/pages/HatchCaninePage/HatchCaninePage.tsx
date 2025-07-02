@@ -14,7 +14,7 @@ import usePageData from './hooks/usePageData';
 import useArtefactUserV2 from '$/hooks/items/useArtefactUserV2';
 
 const HatchCaninePage = (): JSX.Element => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('HatchPage');
     const { buyCanine } = usePageData();
     const canineHatchPrice = useCanineHatchPrice();
     const canineHatchCouponImage = artefactService.getItemImage('ART-CANCPN');

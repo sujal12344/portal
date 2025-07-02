@@ -1,6 +1,6 @@
-import { TFunction } from 'react-i18next';
+import { TFunction, Trans } from 'react-i18next';
 
-import { AllAnimalProps, AnimalType } from '$shared/types/animals';
+import { AllAnimalProps, AnimalCalls, AnimalType } from '$shared/types/animals';
 
 import { ITransactions } from '$/types';
 import { TSwalOptions } from '$/types/swal';
@@ -13,7 +13,7 @@ export const getStatistics = ({ data, t }: { data: AllAnimalProps; t: TFunction 
 
     return [
         {
-            title: t('duckpage.main_tab.on_farming.statistics.farming_power'),
+            title: t('main_tab.on_farming.statistics.farming_power'),
             value: `${farmingPower}`,
         },
     ];
@@ -26,15 +26,14 @@ interface IGetSuccessClaimMessage {
 }
 
 export const getSuccessClaimMessage = ({ transaction, t, animalType }: IGetSuccessClaimMessage): TSwalOptions => {
-    const animalName = animalType.toLowerCase();
     return {
         title: `Hooray!`,
         html: (
             <div>
-                {t(`${animalName}_page.main_tab.on_farming.successfully_claimed_asset`)}
+                {t('main_tab.on_farming.successfully_claimed', { asset: AnimalCalls[animalType].farmingAsset })}
                 <br />
                 <a href={getWavesExplorerLink(transaction.id)} target="_blank" rel="noreferrer">
-                    {t('portfolio.transaction_link')}
+                    <Trans i18nKey="transaction_link" ns="PortfolioPage" />
                 </a>
             </div>
         ),

@@ -23,22 +23,22 @@ export const getButtonText = (data: IGetButtonText): ReactNode => {
         }
 
         case onSale: {
-            return t('portfolio.cards.on_sale');
+            return t('cards.on_sale');
         }
 
         case onFarming: {
             if (checkTooLittleToClaim(claim)) {
-                return t('portfolio.cards.on_farming');
+                return t('cards.on_farming');
             }
 
-            return t('portfolio.cards.claim', {
+            return t('cards.claim', {
                 claim: claim.toFixed(4),
                 asset: AnimalCalls[AnimalType.TURTLES].farmingAsset,
             });
         }
 
         default: {
-            return t('portfolio.cards.stake');
+            return t('cards.stake');
         }
     }
 };

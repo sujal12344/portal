@@ -20,16 +20,16 @@ interface Props {
 }
 
 const ChanceGetDuck = ({ data }: Props): JSX.Element => {
-    const { t } = useTranslation();
+    const { t } = useTranslation(['MarketplacePage', 'translations']);
     const [buttonGroupData, setButtonGroupData] = useState([
         {
             id: 1,
-            text: t('marketplace.order_by.rarity'),
+            text: t('order_by.rarity'),
             checked: true,
         },
         {
             id: 3,
-            text: t('duck.genotype'),
+            text: t('duck.genotype', { ns: 'translations' }),
             checked: false,
         },
     ]);
@@ -82,7 +82,7 @@ const ChanceGetDuck = ({ data }: Props): JSX.Element => {
             <div className="text-center">
                 <img src="/ducks/hatched.svg" alt="hatched" />
                 <div>
-                    <Trans i18nKey="duck_incubator.hatching.loading" />
+                    <Trans ns="IncubatorComponent" i18nKey="hatching.loading" />
                 </div>
             </div>
         );
@@ -178,7 +178,7 @@ const ChanceGetDuck = ({ data }: Props): JSX.Element => {
 
             {buttonGroupData[1].checked && (
                 <div className="chance-get-duck__genotype-rarity_probability_table">
-                    <GenotypeRarityProbabilityTable data={data} t={t} />
+                    <GenotypeRarityProbabilityTable data={data} />
                 </div>
             )}
         </div>

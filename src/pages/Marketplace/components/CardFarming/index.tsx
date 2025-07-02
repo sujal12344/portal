@@ -10,14 +10,14 @@ interface IProps {
 }
 
 const CardFarming: FC<IProps> = ({ estReward }) => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('MarketplacePage');
 
     return (
         <p className={st.farming}>
-            <span className={st.title}>{t('marketplace.card_content.farming.title')}</span>
+            <span className={st.title}>{t('card_content.farming.title')}</span>
 
             <Title as="span" size="h3">
-                {t('marketplace.card_content.farming.value', { value: estReward })}
+                {t('card_content.farming.value', { value: estReward })}
             </Title>
         </p>
     );

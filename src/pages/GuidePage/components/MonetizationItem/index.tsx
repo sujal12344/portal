@@ -1,5 +1,5 @@
 import { FC } from 'react';
-import { Trans, useTranslation } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 
 import { GuideLinks } from '$shared/utils/links';
 
@@ -16,28 +16,28 @@ interface Props {
 }
 
 const MonetizationItem: FC<Props> = ({ activeId, onClick }) => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('GuidePage');
 
     return (
         <GuideAccordionSummary
             id={GuideEnum.MONETIZATION}
-            title={t('guide_page.accordion.monetization.title')}
+            title={t('accordion.monetization.title')}
             activeId={activeId}
             onClick={onClick}
         >
-            <Trans i18nKey="guide_page.accordion.monetization.text" />
+            {t('accordion.monetization.text')}
 
             <div className={st.links}>
                 <ExternalLink href={GuideLinks.Farming_3}>
-                    <Trans i18nKey="guide_page.accordion.monetization.links.produce_eggs.title" />
+                    {t('accordion.monetization.links.produce_eggs.title')}
                 </ExternalLink>
 
                 <ExternalLink href={GuideLinks.Marketplace_3}>
-                    <Trans i18nKey="guide_page.accordion.monetization.links.sell_duck.title" />
+                    {t('accordion.monetization.links.sell_duck.title')}
                 </ExternalLink>
 
                 <ExternalLink href={GuideLinks.DuckHuntNdRentalIMO_3}>
-                    <Trans i18nKey="guide_page.accordion.monetization.links.duck_hunt.title" />
+                    {t('accordion.monetization.links.duck_hunt.title')}
                 </ExternalLink>
             </div>
         </GuideAccordionSummary>

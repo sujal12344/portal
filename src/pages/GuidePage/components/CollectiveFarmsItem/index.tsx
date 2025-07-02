@@ -1,6 +1,6 @@
 import cn from 'classnames';
 import { FC } from 'react';
-import { Trans, useTranslation } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 
 import { GuideLinks } from '$shared/utils/links';
 
@@ -20,16 +20,16 @@ interface Props {
 }
 
 const CollectiveFarmsItem: FC<Props> = ({ activeId, onClick }) => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('GuidePage');
 
     return (
         <GuideAccordionSummary
             id={GuideEnum.COLLECTIVE_FARMS}
-            title={t('guide_page.accordion.collective_farms.title')}
+            title={t('accordion.collective_farms.title')}
             activeId={activeId}
             onClick={onClick}
         >
-            <Trans i18nKey="guide_page.accordion.collective_farms.text" />
+            {t('accordion.collective_farms.text')}
 
             <Button
                 fluid
@@ -40,12 +40,12 @@ const CollectiveFarmsItem: FC<Props> = ({ activeId, onClick }) => {
                 startIcon={<img src={eggIcon} alt="" className={cn(st.icon, st.iconBtnImg, st.iconEgg)} />}
                 href={ROUTES.COLLECTIVE_FARMS}
             >
-                <Trans i18nKey="guide_page.accordion.collective_farms.buttons.invest" />
+                {t('accordion.collective_farms.buttons.invest')}
             </Button>
 
             <div className={st.links}>
                 <ExternalLink href={GuideLinks.HowToInvest_6}>
-                    <Trans i18nKey="guide_page.accordion.collective_farms.links.invest.title" />
+                    {t('accordion.collective_farms.links.invest.title')}
                 </ExternalLink>
             </div>
         </GuideAccordionSummary>

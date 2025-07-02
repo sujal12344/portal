@@ -10,7 +10,7 @@ const useClaim = (): {
     claim: (amm: string) => void;
 } => {
     const { authType } = useAuth();
-    const { t } = useTranslation();
+    const { t } = useTranslation('PoolPage');
 
     const claim = useEffectiveCallback(async (amm) => {
         try {

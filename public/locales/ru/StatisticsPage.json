@@ -1,0 +1,100 @@
+{
+    "all_time": "За всё время",
+    "last_month": "За последний месяц",
+    "last_24_hours": "За последние 24 часа",
+    "title": {
+        "nft": "NFT",
+        "marketplace": "Маркетплейс",
+        "burned": "Сожжено",
+        "hunt": "Охота",
+        "farm": "Фермы",
+        "craft": "Создание предметов",
+        "wallets": "Кошельки",
+        "dapps_list": "Даппы",
+        "ranking": "Рейтинг",
+        "staked": "Казна",
+        "nfts_creation": "Создание NFT",
+        "interactions": "Взаимодействия"
+    },
+    "hint": {
+        "nfts_creations": "Количество уникальных кошельков, совершивших транзакцию за выбранный период."
+    },
+    "burned": {
+        "eggs_burned_daily": "Сожжённые EGGs за день",
+        "date": "Дата",
+        "burned_eggs": "Сожжённые яйца"
+    },
+    "filters": {
+        "all_types": "Все типы",
+        "incubator": "Инкубатор",
+        "breeder": "Разводчик",
+        "rebirth": "Перерождение",
+        "farming": "Фарминг",
+        "name": "Имя",
+        "amount": "Количество",
+        "address": "Адрес"
+    },
+    "total_item": {
+        "rebirths": "Перерождения",
+        "hatches": "Вылупления",
+        "breeding": "Разведение",
+        "circulating_eggs": "В обращении яиц",
+        "total_circulating_eggs": "Всего яиц в обращении",
+        "max_eggs_supply": "макс. предложение яиц",
+        "hunt_opened_eggs": "Открытые яйца"
+    },
+    "marketplace": {
+        "items": "Предметы",
+        "mantles": "Мантии",
+        "petes": "NFT Pete",
+        "total": "Всего",
+        "created": "Создано",
+        "open": "Открыто",
+        "cancelled": "Отменено",
+        "finished": "Завершено",
+        "chart_title": "Созданные аукционы по типу"
+    },
+    "hunt": {
+        "last_payment": "Последний платёж"
+    },
+    "farm-stats": {
+        "title": "NFT, заблокированные в смарт-контрактах"
+    },
+    "craft": {
+        "total_crafted": "Всего создано",
+        "total_burned": "Всего сожжено",
+        "last_month_crafted": "Создано за последний месяц",
+        "last_month_burned": "Сожжено за последний месяц",
+        "last_24_crafted": "Создано за 24 часа",
+        "last_24_burned": "Сожжено за 24 часа",
+        "items_crafted": "Созданные NFT",
+        "items_burned": "Сожжённые NFT"
+    },
+    "wallets": {
+        "users_with_nft": "Количество пользователей, владеющих NFT"
+    },
+    "experience_ranking": {
+        "title": "Опыт игроков",
+        "error": "Ошибка при загрузке данных рейтинга, попробуйте позже"
+    },
+    "staked": {
+        "canine": {
+            "locked": "WAVES заблокировано в казне",
+            "locked_fp": "WAVES / 1000 FP"
+        },
+        "feline": {
+            "locked": "PETE заблокировано в казне",
+            "locked_fp": "PETE / 1000 FP"
+        },
+        "eagle": {
+            "locked": "PUZZLE заблокировано в казне",
+            "locked_fp": "PUZZLE / 1000 FP"
+        },
+        "buttons": {
+            "transfer": "Перевести WAVES награду в Staking SC",
+            "claim_pete": "Перевести Pete в Staking SC",
+            "claim_and_liquidate": "Продать не-WAVES награду и перевести в Staking SC",
+            "claim_puzzle": "Получить Puzzle"
+        }
+    }
+}

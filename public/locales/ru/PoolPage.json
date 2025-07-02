@@ -1,0 +1,57 @@
+{
+    "header": {
+        "trade": "Обмен",
+        "select": "Выберите пул"
+    },
+    "trade_modal": {
+        "title": "Обмен",
+        "submit": "Обменять",
+        "price_impact": "Влияние на цену",
+        "minimum_to_receive": "Минимум к получению",
+        "price_impact_tooltip": "Разница между ценой обменника и расчетной ценой из-за объема сделки",
+        "fromLabel": "Продать",
+        "toLabel": "Купить"
+    },
+    "deposit_modal": {
+        "title": "Депозит",
+        "submit": "Внести $ {{depositAmount}}",
+        "input_label": "Выберите процент ваших активов",
+        "share": "Доля: {{share}} %",
+        "available": "Доступно: {{available}}"
+    },
+    "withdraw_modal": {
+        "title": "Вывод ликвидности",
+        "submit": "Вывести $ {{withdrawAmount}}",
+        "input_label": "Выберите процент активов для вывода из пула",
+        "share": "Доля: {{share}} %",
+        "in_usd": "$ {{available}}"
+    },
+    "total_item": {
+        "liquidity": "Ликвидность",
+        "volume": "Объем - Сегодня",
+        "fees": "Комиссии - Сегодня",
+        "APY": "Годовая доходность (APY)"
+    },
+    "main": {
+        "my_pool_balance": {
+            "title": "Мой баланс пула",
+            "total_value": "Общая стоимость",
+            "share_of_pool": "Доля в пуле",
+            "withdraw": "Вывести",
+            "deposit": "Внести"
+        },
+        "pool_composition": {
+            "title": "Состав пула",
+            "asset": "Актив",
+            "weight": "Вес",
+            "balance": "Баланс",
+            "value": "Стоимость"
+        },
+        "lp_reward": {
+            "title": "Награда LP",
+            "claimed": "Получено",
+            "available": "Доступно к получению",
+            "claim": "Получить"
+        }
+    }
+}

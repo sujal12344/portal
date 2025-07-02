@@ -1,0 +1,80 @@
+{
+    "go_to_calendar": "Ir al calendario",
+    "blocked_users": "Usuarios bloqueados -",
+    "showing": "Mostrando",
+    "entries": "entradas",
+    "buttons": {
+        "submit": "Enviar",
+        "block": "Bloquear",
+        "unblock": "Desbloquear",
+        "pay": "Pagar"
+    },
+    "address": "Dirección",
+    "is_submitted_cheater": "Es tramposo enviado",
+    "opened_eggs": "Huevos abiertos",
+    "not_paid_eggs": "Huevos no pagados",
+    "paid_reward": "Recompensa pagada",
+    "remove_from_cheats": "Eliminar de tramposos",
+    "pay_unpaid_rewards": "Pagar todas las recompensas no pagadas",
+    "date": "Fecha",
+    "eggs_count": "Cantidad de huevos",
+    "reward": "Recompensa",
+    "calendar": {
+        "calendar_footer": {
+            "initial": "Inicial",
+            "pending": "Pendiente",
+            "submitted": "Enviado",
+            "paying": "Pagando",
+            "paid": "Pagado",
+            "failed_to_pay": "Error al pagar"
+        }
+    },
+    "hunt_caught_eggs_search": {
+        "placeholder": "Dirección de cuenta o ID de dispositivo"
+    },
+    "block_user_modal": {
+        "block_user": "Bloquear usuario",
+        "user_address": "Dirección del usuario",
+        "reward_amount": "Cantidad de recompensa",
+        "block_reason": "Razón del bloqueo",
+        "close": "Cerrar",
+        "block": "Bloquear"
+    },
+    "submit_reward_modal": {
+        "blocked_users": "Usuarios bloqueados",
+        "submit": "Enviar"
+    },
+    "pay_reward_modal": {
+        "will_be_paid": "Será pagado",
+        "users": "usuarios",
+        "total_reward": "Recompensa total",
+        "warning": "*Los usuarios sin Patos en la caza no serán pagados",
+        "pay": "Pagar"
+    },
+    "hunt_caught_eggs_table": {
+        "number": "Número",
+        "egg_on_map": "Huevo en el mapa",
+        "screenshot": "Captura de pantalla",
+        "created_opened": "Creado/Abierto",
+        "rope": "Cuerda",
+        "received": "Recibido",
+        "paid": "Pagado",
+        "reward": "Recompensa",
+        "receiver": "Receptor",
+        "no_data_found": "No se encontraron datos"
+    },
+    "hunt_daily_caught_eggs_table": {
+        "hide_submitted_cheats": "Ocultar tramposos enviados",
+        "hide_trustworthy": "Ocultar confiables",
+        "show_referrer_buttons": "Mostrar botones de referente",
+        "number": "Número",
+        "user_address": "Dirección del usuario",
+        "eggs": "Huevos",
+        "total_reward": "Recompensa total",
+        "ducks_in_hunt": "Patos en la caza",
+        "cheats": "Trampas",
+        "referrer": "Referente",
+        "approve_referrer": "Aprobar referente",
+        "no_data_found": "No se encontraron datos"
+    }
+}

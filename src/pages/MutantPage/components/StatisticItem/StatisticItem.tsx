@@ -13,7 +13,7 @@ interface Props {
 }
 
 const StatisticItem = ({ title, value, className }: Props): JSX.Element => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalPage');
 
     return (
         <div className={cn(classes.statistics, className)}>

@@ -44,9 +44,7 @@ interface IGetFooterConfig {
     }) => void;
 }
 
-const getEstpaybackText = (estpayback) => (
-    <Trans i18nKey="marketplace.card_button.payback" values={{ value: estpayback }} />
-);
+const getEstpaybackText = (estpayback) => <Trans i18nKey="card_button.payback" values={{ value: estpayback }} />;
 
 const getFooterConfig = ({
     isArtefact,
@@ -86,8 +84,8 @@ const getFooterConfig = ({
                     disabled,
                     className: st.btn,
                     text: (
-                        <CardFooterButton leftText topText={<Trans i18nKey="marketplace.card_button.farming.title" />}>
-                            <Trans i18nKey="marketplace.card_button.farming.value" values={{ value: payback }} />
+                        <CardFooterButton leftText topText={<Trans i18nKey="card_button.farming.title" />}>
+                            <Trans i18nKey="card_button.farming.value" values={{ value: payback }} />
                         </CardFooterButton>
                     ),
                     secondButton: {
@@ -98,14 +96,14 @@ const getFooterConfig = ({
                                 topText={
                                     userHasCurrentColorPerch ? (
                                         <p className={st.priceWithPerchContainer}>
-                                            <Trans i18nKey="marketplace.card_button.farming.duck" />
+                                            <Trans i18nKey="card_button.farming.duck" />
                                             <span className={st.priceWithPerch}>
                                                 {`${priceWithPerch?.toFixed(1)} ${item.auction.currency === 'WAVES' ? item.auction.currency : 'EGG'}` ||
                                                     '—'}
                                             </span>
                                         </p>
                                     ) : (
-                                        <Trans i18nKey="marketplace.card_button.farming.duck_with_perch" />
+                                        <Trans i18nKey="card_button.farming.duck_with_perch" />
                                     )
                                 }
                                 bottomText={
@@ -140,7 +138,7 @@ const getFooterConfig = ({
                                     <img src={icoEgg} alt="" className={st.duckHuntEgg} />
 
                                     <span className={st.duckHuntTotal}>
-                                        <Trans i18nKey="marketplace.card_button.duck_hunt.total" />
+                                        <Trans i18nKey="card_button.duck_hunt.total" />
                                     </span>
                                 </>
                             }
@@ -155,9 +153,9 @@ const getFooterConfig = ({
                                 leftText
                                 topText={
                                     userHasAvailableGlasses ? (
-                                        <Trans i18nKey="marketplace.card_button.farming.duck" />
+                                        <Trans i18nKey="card_button.farming.duck" />
                                     ) : (
-                                        <Trans i18nKey="marketplace.card_button.duck_hunt.duck_with_glasses" />
+                                        <Trans i18nKey="card_button.duck_hunt.duck_with_glasses" />
                                     )
                                 }
                                 bottomText={
@@ -199,7 +197,7 @@ const getFooterConfig = ({
         text: (
             <CardFooterButton
                 leftText
-                topText={<Trans i18nKey="marketplace.initial_price" />}
+                topText={<Trans i18nKey="initial_price" ns="MarketplacePage" />}
                 topTextClassName={cn({ [st.whiteText]: isWhiteText })}
                 bottomText={formatCurrency(startPriceReal * assetPriceInUsd)}
                 bottomTextClassName={cn({ [st.whiteText]: isWhiteText })}
@@ -219,7 +217,7 @@ const getFooterConfig = ({
             text: (
                 <CardFooterButton
                     leftText
-                    topText={<Trans i18nKey="marketplace.buyout_price" />}
+                    topText={<Trans i18nKey="buyout_price" ns="MarketplacePage" />}
                     topTextClassName={cn({ [st.whiteText]: isWhiteText })}
                     bottomText={instantPriceDollarsText}
                     bottomTextClassName={cn({ [st.whiteText]: isWhiteText })}

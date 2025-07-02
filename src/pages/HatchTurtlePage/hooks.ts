@@ -15,7 +15,7 @@ interface PageData {
 }
 
 export const usePageData = (): PageData => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('HatchPage');
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const { authType } = useAuth();
     const turtleHatchPrice = useTurtleHatchPrice();
@@ -35,7 +35,7 @@ export const usePageData = (): PageData => {
             );
             const { tx } = await waitForTransaction();
             setClaimedNftsId(tx);
-            showSuccessMessage(t, 'turtles.hatch_success');
+            showSuccessMessage(t, 'hatch_turtle.hatch_success');
         } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
         }

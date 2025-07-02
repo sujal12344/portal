@@ -66,7 +66,7 @@ const GenesisDucklingPage = (): JSX.Element => {
                             blacklisted={blacklisted}
                             tags={
                                 <Tag size="medium" theme="yellow">
-                                    <Trans i18nKey="duckling_page.tags.genesis" />
+                                    <Trans i18nKey="tags.genesis" ns="DucklingPage" />
                                 </Tag>
                             }
                         />
@@ -74,9 +74,9 @@ const GenesisDucklingPage = (): JSX.Element => {
                     <div className="col-lg-5 genesis-duckling__right">
                         <Header nftId={nftId} />
                         <FeedingRules>
-                            <FeedingRule i18nKey="duckling_page.blocks.feeding_rules.steps_spice.0" />
-                            <FeedingRule i18nKey="duckling_page.blocks.feeding_rules.steps_spice.1" />
-                            <FeedingRule i18nKey="duckling_page.blocks.feeding_rules.steps_spice.2" />
+                            <FeedingRule i18nKey="blocks.feeding_rules.steps_spice.0" />
+                            <FeedingRule i18nKey="blocks.feeding_rules.steps_spice.1" />
+                            <FeedingRule i18nKey="blocks.feeding_rules.steps_spice.2" />
                         </FeedingRules>
                         <LevelBlock growth={growth} feedNeeded={feedNeeded} />
                         {isOwner && (

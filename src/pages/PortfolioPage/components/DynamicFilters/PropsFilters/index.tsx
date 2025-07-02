@@ -17,7 +17,7 @@ const PropsFilters = ({ isDesktop }: { isDesktop: boolean }): JSX.Element | null
     const navigate = useNavigate();
     const { pathname } = useLocation();
     const itemType = pathname.split('/')[3];
-    const { t } = useTranslation();
+    const { t } = useTranslation('PortfolioPage');
     const nfts = useRecoilValue(nftsAtom);
 
     const updateUrl = (params) => {
@@ -34,7 +34,7 @@ const PropsFilters = ({ isDesktop }: { isDesktop: boolean }): JSX.Element | null
                 className={cn(st.propsFiltersButton, { [st.isActiveYellow]: toggleFilters })}
                 onClick={() => setToggleFilters(!toggleFilters)}
             >
-                {t('portfolio.filters.open_filters_btn')}
+                {t('filters.open_filters_btn')}
             </button>
             {/* <SearchGenes/>  future content */}
 

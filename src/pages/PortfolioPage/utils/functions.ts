@@ -84,9 +84,9 @@ export const getBoosters = ({ accountBoosters, tab }) => {
     const boosters = accountBoosters
         ? accountBoosters.map((booster) => ({
               isVisible: (!!booster && isMistletoed && isActiveBooster.includes(booster)) || (!!booster && showDefault),
-              tooltipText: `portfolio.tooltips.boosters.${booster.toLowerCase().replace('-', '_')}.description`,
+              tooltipText: `tooltips.boosters.${booster.toLowerCase().replace('-', '_')}.description`,
               icon: artefactService.getItemImage(booster),
-              title: `artefacts.types.${booster.toLowerCase().replace('-', '_')}.title`,
+              title: `${booster.toLowerCase().replace('-', '_')}.title`,
               tooltipValues: '',
           }))
         : [];
@@ -142,48 +142,48 @@ export const selectModalTexts = (
     const stakingItemName = singularize(stakingItem, true);
     const artefactName = artefact?.name.toLowerCase().replaceAll('-', '_');
     if (configAction === ModalConfigsFilterActions.FARMING) {
-        header = t(`portfolio.modals.select.put_on_farming`, {
+        header = t(`modals.select.put_on_farming`, {
             item: t(`farmingItems.${stakingItemName}`),
         });
     }
     if (configAction === ModalConfigsFilterActions.FEED) {
-        header = t(`portfolio.modals.select.use_feed`);
-        description = t(`portfolio.modals.select.use_feed_description`);
+        header = t(`modals.select.use_feed`);
+        description = t(`modals.select.use_feed_description`);
     }
     if (configAction === ModalConfigsFilterActions.GLASSES) {
-        header = t(`portfolio.modals.select.select_duck`);
-        description = t(`portfolio.modals.select.wear_glasses_description`);
+        header = t(`modals.select.select_duck`);
+        description = t(`modals.select.wear_glasses_description`);
     }
     if (configAction === ModalConfigsFilterActions.MANTLE) {
-        header = t(`portfolio.modals.select.select_duck`);
-        description = t(`portfolio.modals.select.use_mantle_description`);
+        header = t(`modals.select.select_duck`);
+        description = t(`modals.select.use_mantle_description`);
     }
 
     if (configAction === ModalConfigsFilterActions.MORE) {
-        header = t(`portfolio.modals.select.more_items`, { item: t(`artefacts.types.${artefactName}.title`) });
+        header = t(`modals.select.more_items`, { item: t(`${artefactName}.title`, { ns: 'ArtefactsTypes' }) });
 
         if (artefact?.name === 'ART-SNW_GLBES') {
             // If include dog here maybe this can break UI (not sure).
-            header = t(`portfolio.modals.select.select_shake`, { item: t(`artefacts.types.${artefactName}.title`) });
-            description = t(`portfolio.modals.select.select_shake_description`);
+            header = t(`modals.select.select_shake`, { item: t(`${artefactName}.title`, { ns: 'ArtefactsTypes' }) });
+            description = t(`modals.select.select_shake_description`);
         }
         if (artefact && STAKEABLE_ITEMS.includes(artefact.name)) {
-            header = t(`portfolio.modals.select.stake_item`, { item: t(`artefacts.types.${artefactName}.title`) });
+            header = t(`modals.select.stake_item`, { item: t(`${artefactName}.title`, { ns: 'ArtefactsTypes' }) });
         }
         if (artefact && WEARABLE_ITEM_GROUP[artefact.name]) {
-            header = t(`portfolio.modals.select.select_to_wear`, { item: t(`artefacts.types.${artefactName}.title`) });
-            description = t(`portfolio.modals.select.select_to_wear_description`, {
-                item: t(`artefacts.types.${artefactName}.title`),
+            header = t(`modals.select.select_to_wear`, { item: t(`${artefactName}.title`, { ns: 'ArtefactsTypes' }) });
+            description = t(`modals.select.select_to_wear_description`, {
+                item: t(`${artefactName}.title`),
             });
         }
         if (artefact?.name === 'DUCK-MANTLE-0') {
-            header = t(`portfolio.modals.select.import_mantle`);
-            description = t(`portfolio.modals.select.import_mantle_description`);
+            header = t(`modals.select.import_mantle`);
+            description = t(`modals.select.import_mantle_description`);
         }
     }
     if (configAction === ModalConfigsFilterActions.POTION) {
-        header = t(`portfolio.modals.select.select_duck`);
-        description = t(`portfolio.modals.select.use_potion_description`);
+        header = t(`modals.select.select_duck`);
+        description = t(`modals.select.use_potion_description`);
     }
     if (configAction === ModalConfigsFilterActions.MIRROR) {
         header = t(`artefact.modal.select_animal_to_copy.title`, {

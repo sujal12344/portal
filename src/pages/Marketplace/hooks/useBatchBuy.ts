@@ -18,7 +18,7 @@ import showError from '$/utils/showError';
 import { cosmeticItemsUpdatingAtom } from '../state/updates';
 
 const useBatchBuy = (itemType: ArtefactType, itemAmount: integer): (() => void) => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('MarketplacePage');
     const { price, assetId: priceAssetId } = useDirectMarketItemPrice(itemType);
     const { authType, needAuth } = useAuth();
     const [isUpdating, setIsUpdating] = useRecoilState(cosmeticItemsUpdatingAtom);
@@ -49,7 +49,7 @@ const useBatchBuy = (itemType: ArtefactType, itemAmount: integer): (() => void) 
             await waitForTransaction();
             await invalidateQueryCache();
 
-            toast(t('duckpage.auction.bought_instantly'), {
+            toast(t('auction.bought_instantly'), {
                 type: 'success',
                 position: 'top-right',
             });

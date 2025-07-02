@@ -1,7 +1,8 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { FormGroup, Label } from 'reactstrap';
 
-import { CheatReasonsEnum } from '$shared/types/hunt';
+import { CheatReasonsEnum, CheatReasonsEsEnum, CheatReasonsRuEnum } from '$shared/types/hunt';
 import { noop } from '$shared/utils';
 
 import Dropdown from '$/components/Dropdown';
@@ -14,9 +15,21 @@ import { AdminUserWithEggs } from '$/types/duck';
 
 import classes from './BlockUserModal.module.scss';
 
-const reasons = Object.keys(CheatReasonsEnum).map((key) => ({
-    title: key,
-    name: CheatReasonsEnum[key],
+const lang = localStorage.getItem('i18nextLng') || 'en';
+
+let selectedEnum: typeof CheatReasonsEnum | typeof CheatReasonsRuEnum | typeof CheatReasonsEsEnum;
+
+if (lang === 'es') {
+    selectedEnum = CheatReasonsEsEnum;
+} else if (lang === 'ru') {
+    selectedEnum = CheatReasonsRuEnum;
+} else {
+    selectedEnum = CheatReasonsEnum;
+}
+
+const reasons = Object.values(selectedEnum).map((value) => ({
+    name: String(value),
+    title: String(value),
 }));
 
 const BlockUserModal = ({
@@ -28,10 +41,19 @@ const BlockUserModal = ({
     isOpen: boolean;
     setIsOpen: (boolean) => void;
     user: AdminUserWithEggs | null;
-    submit: ({ reason, user }: { reason: CheatReasonsEnum; user: AdminUserWithEggs }) => void;
+    submit: ({
+        reason,
+        user,
+    }: {
+        reason: CheatReasonsEnum | CheatReasonsEsEnum | CheatReasonsRuEnum;
+        user: AdminUserWithEggs;
+    }) => void;
 }): JSX.Element => {
-    const [reason, setReason] = useState<CheatReasonsEnum>(CheatReasonsEnum.FakeLocation);
+    const [reason, setReason] = useState<CheatReasonsEnum | CheatReasonsEsEnum | CheatReasonsRuEnum>(
+        selectedEnum?.FakeLocation,
+    );
     const closeModal = useEffectiveCallback(() => setIsOpen(false));
+    const { t } = useTranslation('AdminPages');
 
     useOnEscapePress(isOpen ? closeModal : noop);
 
@@ -40,18 +62,18 @@ const BlockUserModal = ({
 
     return (
         <Modal isShown={isOpen} onClose={closeModal} className={classes.content}>
-            <Title className={classes.title}>Block User</Title>
+            <Title className={classes.title}>{t('block_user_modal.block_user')}</Title>
             <div>
-                <Label>User Address</Label>
+                <Label>{t('block_user_modal.user_address')}</Label>
                 {user?.userAddress}
             </div>
             <div>
-                <Label>Reward Amount </Label>
+                <Label>{t('block_user_modal.reward_amount')} </Label>
                 {'  '}
                 {user?.reward}$
             </div>
             <FormGroup>
-                <Label>Block Reason</Label>
+                <Label>{t('block_user_modal.block_reason')}</Label>
                 <Dropdown
                     className={classes.dropdown}
                     currentClassName={classes.current}
@@ -63,10 +85,10 @@ const BlockUserModal = ({
             </FormGroup>
             <div className={classes.buttons}>
                 <Button color="black" onClick={closeModal}>
-                    Close
+                    {t('block_user_modal.close')}
                 </Button>
                 <Button color="default" onClick={onSubmit}>
-                    Block
+                    {t('block_user_modal.block')}
                 </Button>
             </div>
         </Modal>

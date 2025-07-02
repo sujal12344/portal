@@ -16,19 +16,19 @@ export const FELINE_CURRENT_GENESIS = ['BBBBBBBB', 'CCCCCCCC', 'DDDDDDDD', 'EEEE
 
 export const genesisFelines = {
     A: {
-        languageTag: 'marketplace.has_genes.caracol',
+        languageTag: 'has_genes.caracol',
     },
     B: {
-        languageTag: 'marketplace.has_genes.lynx',
+        languageTag: 'has_genes.lynx',
     },
     C: {
-        languageTag: 'marketplace.has_genes.cat',
+        languageTag: 'has_genes.cat',
     },
     D: {
-        languageTag: 'marketplace.has_genes.tiger',
+        languageTag: 'has_genes.tiger',
     },
     E: {
-        languageTag: 'marketplace.has_genes.lion',
+        languageTag: 'has_genes.lion',
     },
 };
 

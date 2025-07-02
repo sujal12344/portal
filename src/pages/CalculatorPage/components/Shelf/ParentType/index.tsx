@@ -20,7 +20,7 @@ const renderAnimal = (
     shadow: string,
 ) => (
     <>
-        <h4>{animal ? animal.animalDetails?.name : `${t(`breeding_calculator.${type}`)} ${shelf}`}</h4>
+        <h4>{animal ? animal.animalDetails?.name : `${t(`animals.${type}`)} ${shelf}`}</h4>
         <img
             src={animal ? animal.animalDetails?.image : shadow}
             alt={`${shelf === 1 ? 'first' : 'second'} ${type}`}

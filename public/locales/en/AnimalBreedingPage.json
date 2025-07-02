@@ -1,0 +1,52 @@
+{
+    "about_animal_description": "Want know more about {{animalType}}? Check:",
+    "breeding": "Breeding",
+    "breeding_calculator": {
+        "duck_description": "Select 2 ducks to check your probability of getting a new unique duck.",
+        "turtle_description": "Select 2 turtles to check your probability of getting a new unique turtle.",
+        "mutant_description": "Select 1 turtle, select 1 duck to check your probability of getting a new unique mutant.",
+        "canine_description": "Select 2 canines to check your probability of getting a new unique canine.",
+        "feline_description": "Select 2 felines to check your probability of getting a new unique feline.",
+        "eagle_description": "Select 2 eagles to check your probability of getting a new unique eagle."
+    },
+    "common": {
+        "loading": "Loading"
+    },
+    "components": {
+        "animal_card": {
+            "select": "Select"
+        },
+        "breed_button": {
+            "single_payment": "Breed for {{payment}} {{assetType}}",
+            "two_payments": "Breed for {{firstPayment}} {{assetType}} and {{secondPayment}} {{secondAssetType}}",
+            "three_payments": "Breed for {{firstPayment}} {{assetType}} and {{secondPayment}} {{secondAssetType}} and {{thirdPayment}} {{thirdAssetType}}"
+        },
+        "born_duckling_modal": {
+            "title": "A duckling has been born!"
+        },
+        "select_animal_modal": {
+            "title": "Select a {{animalType}} for breeding",
+            "title_2": "Selecciona una {{animalType}} para criar",
+            "mutant_title": "Select a Obstinate Arkimal for breeding",
+            "card_button": {
+                "title": "Select a {{animalType}}",
+                "mutant_title": "Select an Arkimal"
+            }
+        }
+    },
+    "description": "Select 2 {{animalType}} to breed and get a new unique one. <br/> As a result of breeding, parent {{animalType}} will become sterile and won't be able to breed anymore.",
+    "description_mutant": "Select one animal obstinate of each type to breed and get a Mutant. <br/>As a result of breeding, parent will become sterile and won't be able to breed anymore. If the mutant takes 8 genes from only one parent, it will die.<br/><span>Also, while breeding, each parent has a 10% chance of dying.</span>",
+    "empty": {
+        "title_no_ducks": "You have no ducks yet.<br />You need at least 2 ducks to breed them",
+        "title_not_enough_ducks": "You have not enough ducks.<br />You need at least 2 ducks to breed them",
+        "buy": "Buy a duck",
+        "hatch": "Hatch a duck",
+        "raise": "Raise a duckling",
+        "metaverse": "Explore the Metaverse",
+        "guide": "How to Breed",
+        "calculator": "Breeding calculator"
+    },
+    "hatching_success_message": "Hooray, you have claimed your {{animalType}}!",
+    "modal_empty_animal": "You don't have an animal to breed",
+    "fix_gene_apply": "Apply and claim the {{animalType}}"
+}

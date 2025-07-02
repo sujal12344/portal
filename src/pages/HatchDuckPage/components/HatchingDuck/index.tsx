@@ -32,7 +32,7 @@ interface Props {
 }
 
 const HatchingDuck: FC<Props> = ({ duck, updatePageData, lastBlock }) => {
-    const { t } = useTranslation();
+    const { t } = useTranslation(['HatchPage', 'translations'], { nsMode: 'fallback' });
     const authType = useSelector(authTypeSelector);
     const intervalPointer = useRef<number>();
     const { data: extraFee } = useOracleStaticValue('extraFee');
@@ -61,7 +61,7 @@ const HatchingDuck: FC<Props> = ({ duck, updatePageData, lastBlock }) => {
 
             if (duckData) {
                 openSwalWrapper(SwalType.Simple, {
-                    title: t('incubator.hatching.success_message'),
+                    title: t('incubator.hatching.success_message', { animalType: t('animals.duck') }),
                     html: <DuckPreview name={duckData.name} assetId={duckData.assetId} duckImg={duckImage} />,
                 });
             }

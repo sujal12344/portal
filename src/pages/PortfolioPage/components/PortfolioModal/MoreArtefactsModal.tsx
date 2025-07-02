@@ -10,7 +10,7 @@ import { selectModalTexts } from '../../utils/functions';
 import { ModalConfigsFilterActions } from '../../utils/types';
 
 const MoreArtefactsModal = () => {
-    const { t } = useTranslation();
+    const { t } = useTranslation(['PortfolioPage', 'translations'], { nsMode: 'fallback' });
     const [moreModalOpen, setMoreModalOpen] = useRecoilState(portfolioMoreModalAtom);
     const { itemProperties, filterAction } = useRecoilValue(portfolioAnimalModalConfigsAtom);
     const nfts = useRecoilValue(nftsAtom) as { artefacts: IArtefactV2[] };

@@ -1,6 +1,6 @@
 import cn from 'classnames';
 import { FC } from 'react';
-import { Trans } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 
 import turtleShadow from '$/assets/svg/turtles/turtle-shadow.svg';
 import canineShadow from '$/assets/svg/canine-shadow.svg';
@@ -17,6 +17,7 @@ interface IProps {
 }
 
 const HatchedCardPlaceholder: FC<IProps> = ({ className, animalType }) => {
+    const { t } = useTranslation(['IncubatorComponent']);
     const getImage = () => {
         const questionMark = '/img/svgIcons/question-mark.svg';
         if (!animalType) return questionMark;
@@ -50,7 +51,7 @@ const HatchedCardPlaceholder: FC<IProps> = ({ className, animalType }) => {
             cover={<img src={getImage()} alt="Hatched" className={cn(st.img, getClassNameImg())} />}
             footer={{
                 disabled: true,
-                text: <Trans i18nKey="duck_incubator.claim.claim_btn_empty" />,
+                text: t('claim.claim_btn_empty'),
                 className: st.footer,
                 buttonClassName: st.btn,
             }}

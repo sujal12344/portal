@@ -1,5 +1,6 @@
 import cn from 'classnames';
 import { ChangeEvent, useCallback, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import st from './Search.module.scss';
 
@@ -10,6 +11,7 @@ interface Props {
 
 const Search = ({ className, onChange }: Props): JSX.Element => {
     const [value, setValue] = useState('');
+    const { t } = useTranslation('AdminPages');
 
     const handleChange = useCallback(
         (e) => {
@@ -25,7 +27,7 @@ const Search = ({ className, onChange }: Props): JSX.Element => {
             value={value}
             onChange={handleChange}
             type="search"
-            placeholder="Account address or Device ID"
+            placeholder={t('hunt_caught_eggs_search.placeholder')}
         />
     );
 };

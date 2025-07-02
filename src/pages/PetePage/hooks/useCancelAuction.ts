@@ -21,7 +21,7 @@ const useCancelAuction = (): {
     cancelAuction: () => Promise<void>;
     tryCancelAuction: () => Promise<void>;
 } => {
-    const { t } = useTranslation();
+    const { t } = useTranslation(['AnimalPage', 'translations'], { nsMode: 'fallback' });
 
     const { authType, userAddress } = useAuth();
     const { pete: item } = usePageData();
@@ -47,7 +47,7 @@ const useCancelAuction = (): {
                 userWavesBalanceQueryKey(userAddress),
             );
 
-            showSuccessMessage(t, 'duckpage.auction.canceled_auction');
+            showSuccessMessage(t, 'auction.canceled_auction');
         } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
         }
@@ -58,11 +58,11 @@ const useCancelAuction = (): {
         const swal = withReactContent(Swal);
         const res = await swal.fire({
             title: t('common.are_you_sure'),
-            text: t('duckpage.confirm_auction_cancel'),
+            text: t('confirm_auction_cancel'),
             icon: 'info',
             showCancelButton: true,
             cancelButtonText: t('common.cancel'),
-            confirmButtonText: t('duckpage.confirm_auction_cancel_btn'),
+            confirmButtonText: t('confirm_auction_cancel_btn'),
             customClass: {
                 confirmButton: 'bg-success',
                 cancelButton: '',
@@ -72,7 +72,7 @@ const useCancelAuction = (): {
         if (res.isConfirmed) {
             await cancelAuction();
             swal.fire({
-                text: t('duckpage.auction.canceled'),
+                text: t('auction.canceled'),
                 showCancelButton: true,
                 cancelButtonText: t('common.cancel'),
             });

@@ -39,7 +39,7 @@ export const selectTransactionByCode = async ({
         if (!transactionCode) throw new Error('No code was sent');
         const artefactName =
             itemName?.toLowerCase().replaceAll('-', '_') ?? artefact?.name.toLowerCase().replaceAll('-', '_');
-        const artefactTranslation = t(`artefacts.types.${artefactName}.title`);
+        const artefactTranslation = t(`${artefactName}.title`, { ns: 'ArtefactsTypes' });
 
         if (transactionCode === ModalConfigsFilterActions.GLASSES && animalId) {
             const { waitForTransaction } = await transactionService.invokeAuthService(
@@ -49,8 +49,8 @@ export const selectTransactionByCode = async ({
                 extraFee,
             );
             await waitForTransaction();
-            showSuccessMessage(t, 'portfolio.sent_to_duck_hunt', {
-                duckName: itemName,
+            showSuccessMessage(t, 'sent_to_duck_hunt', {
+                animalName: itemName,
             });
         } else if (transactionCode === ModalConfigsFilterActions.MANTLE) {
             const { waitForTransaction } = await transactionService.invokeAuthService(
@@ -62,8 +62,8 @@ export const selectTransactionByCode = async ({
             );
 
             await waitForTransaction();
-            showSuccessMessage(t, 'portfolio.sent_to_wars', {
-                duckName: itemName,
+            showSuccessMessage(t, 'sent_to_wars', {
+                animalName: itemName,
             });
         } else if (transactionCode === ModalConfigsFilterActions.FARMING && animalId) {
             const animalType = ANIMAL_TYPE_BY_PREFIX[nftType as AnimalType];
@@ -98,8 +98,8 @@ export const selectTransactionByCode = async ({
 
                 await waitForTransaction();
 
-                showSuccessMessage(t, 'portfolio.sent_to_farming', {
-                    duckName: itemName,
+                showSuccessMessage(t, 'farming_tab.sent_to_farming', {
+                    animalName: itemName,
                 });
             }
         } else if (transactionCode === ModalConfigsFilterActions.VEGG_FARMING && animalId) {
@@ -112,8 +112,8 @@ export const selectTransactionByCode = async ({
             );
 
             await waitForTransaction();
-            showSuccessMessage(t, 'portfolio.sent_to_farming', {
-                duckName: itemName,
+            showSuccessMessage(t, 'farming_tab.sent_to_farming', {
+                animalName: itemName,
             });
         } else if (transactionCode === ModalConfigsFilterActions.WEAR && artefact && animalId) {
             const { waitForTransaction } = await transactionService.invokeAuthService(
@@ -125,8 +125,8 @@ export const selectTransactionByCode = async ({
             );
 
             await waitForTransaction();
-            showSuccessMessage(t, 'portfolio.duck_dressed', {
-                duckName: itemName,
+            showSuccessMessage(t, 'animal_dressed', {
+                animalName: itemName,
             });
         } else if (transactionCode === ModalConfigsFilterActions.POTION && artefact && animalId) {
             const { waitForTransaction } = await transactionService.invokeAuthService(
@@ -138,7 +138,7 @@ export const selectTransactionByCode = async ({
                 extraFee,
             );
             await waitForTransaction();
-            showSuccessMessage(t, 'portfolio.duck_potion');
+            showSuccessMessage(t, 'duck_potion');
         } else if (transactionCode === ModalConfigsFilterActions.FEED && artefact) {
             const { waitForTransaction } = await transactionService.invokeAuthService(
                 authService.oneTimeUseFeed,
@@ -147,7 +147,7 @@ export const selectTransactionByCode = async ({
                 extraFee,
             );
             await waitForTransaction();
-            showSuccessMessage(t, 'portfolio.feed_used');
+            showSuccessMessage(t, 'feed_used');
         } else if (transactionCode === ModalConfigsFilterActions.SHAKE && artefact) {
             const { waitForTransaction } = await transactionService.invokeAuthService(
                 authService.startShakeIt,
@@ -156,7 +156,7 @@ export const selectTransactionByCode = async ({
                 extraFee,
             );
             await waitForTransaction();
-            showSuccessMessage(t, 'portfolio.you_shaked_it', { itemName: artefactTranslation });
+            showSuccessMessage(t, 'you_shaked_it', { itemName: artefactTranslation });
         } else if (transactionCode === ModalConfigsFilterActions.STAKE_ITEM && artefact) {
             if (artefact.lockedIn && artefact.name !== 'ART-XSOCK') {
                 const { waitForTransaction } = await transactionService.invokeAuthService(
@@ -166,7 +166,7 @@ export const selectTransactionByCode = async ({
                     extraFee,
                 );
                 await waitForTransaction();
-                showSuccessMessage(t, 'portfolio.unstaked_successfully', { itemName: artefactTranslation });
+                showSuccessMessage(t, 'unstaked_successfully', { itemName: artefactTranslation });
             } else {
                 const { waitForTransaction } = await transactionService.invokeAuthService(
                     authService.stakeItem,
@@ -175,7 +175,7 @@ export const selectTransactionByCode = async ({
                     extraFee,
                 );
                 await waitForTransaction();
-                showSuccessMessage(t, 'portfolio.stake_sucessfully', { itemName: artefactTranslation });
+                showSuccessMessage(t, 'stake_sucessfully', { itemName: artefactTranslation });
             }
         } else if (transactionCode === ModalConfigsFilterActions.REDEEM_MUTARIUM && artefact) {
             const { waitForTransaction } = await transactionService.invokeAuthService(
@@ -186,7 +186,7 @@ export const selectTransactionByCode = async ({
             );
             await waitForTransaction();
 
-            showSuccessMessage(t, 'portfolio.mutarium_activated');
+            showSuccessMessage(t, 'mutarium_activated');
         } else if (transactionCode === ModalConfigsFilterActions.HOUSE && artefact) {
             if (!artefact.lockedIn) {
                 const { waitForTransaction } = await transactionService.invokeAuthService(
@@ -197,7 +197,7 @@ export const selectTransactionByCode = async ({
                     extraFee,
                 );
                 await waitForTransaction();
-                showSuccessMessage(t, 'portfolio.stake_sucessfully', { itemName: artefactTranslation });
+                showSuccessMessage(t, 'stake_sucessfully', { itemName: artefactTranslation });
             }
         } else if (transactionCode === ModalConfigsFilterActions.MIRROR && artefact) {
             if (nftType === ANIMAL_PREFIXES.DUCK) {
@@ -220,7 +220,7 @@ export const selectTransactionByCode = async ({
                 );
                 await waitForTransaction();
             }
-            showSuccessMessage(t, 'portfolio.duck_cloned', { duckName: itemName });
+            showSuccessMessage(t, 'animal_cloned', { animalName: itemName });
         } else if (transactionCode === ModalConfigsFilterActions.IMPORT_MANTLE && artefact) {
             const { waitForTransaction } = await transactionService.invokeAuthService(
                 authService.importMantle,
@@ -230,7 +230,7 @@ export const selectTransactionByCode = async ({
                 extraFee,
             );
             await waitForTransaction();
-            showSuccessMessage(t, 'portfolio.mantle_imported', { duckName: itemName });
+            showSuccessMessage(t, 'mantle_imported', { animalName: itemName });
         }
     } catch (err) {
         transactionService.handleException(err, ({ message }) => showErrorMessage(t, message, err));

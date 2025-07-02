@@ -32,9 +32,8 @@ type TabRebirthProps = {
 const TabRebirth: FC<TabRebirthProps> = ({ animal }: { animal: AnimalType }) => {
     const navigate = useNavigate();
     const { nftId } = useParams<{ nftId: string }>();
-    const { t } = useTranslation();
+    const { t } = useTranslation(['AnimalPage', 'translations'], { nsMode: 'fallback' });
     const { authType } = useAuth();
-    const animalName = animal.toLowerCase();
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress(animal);
     const { data: { assetId } = {} } = useAnimalDetailsV2(nftId || '', animal);
 
@@ -44,8 +43,15 @@ const TabRebirth: FC<TabRebirthProps> = ({ animal }: { animal: AnimalType }) => 
     const { data: secondRebirthPrice = 0 } = useOracleStaticValue(findRebirthFeeKey(animal, 2));
     const { data: thirdRebirthPrice = 0 } = useOracleStaticValue(findRebirthFeeKey(animal, 3));
     const { discountedPrice, spentCoupons } = useDiscountedPrice(thirdRebirthPrice as integer);
-
     const showWavesPrice = ((firstRebirthPrice as integer) || 0) / 1e8;
+
+    const rebirthButtonText = `rebirth_tab.buttons.${selectRebirthButtonText(animal, { discountedPrice, spentCoupons })}`;
+    const rebirthButtonParams = {
+        showWavesPrice,
+        rebirthPrice: toEggs(discountedPrice),
+        showSpicePrice: toEggs(secondRebirthPrice as integer),
+        rebirthSpentCoupons: toEggs(spentCoupons),
+    };
 
     const handleReborn = useEffectiveCallback(async () => {
         if (!assetId) {
@@ -54,9 +60,7 @@ const TabRebirth: FC<TabRebirthProps> = ({ animal }: { animal: AnimalType }) => 
         const confirmed = await Swal.fire({
             title: t('common.are_you_sure'),
             icon: 'info',
-            confirmButtonText: t(`${animalName}_page.rebirth_tab.btn_text`, {
-                showWavesPrice,
-            }),
+            confirmButtonText: t(rebirthButtonText, rebirthButtonParams),
             showCancelButton: true,
             cancelButtonText: t('common.cancel'),
             customClass: {
@@ -92,24 +96,16 @@ const TabRebirth: FC<TabRebirthProps> = ({ animal }: { animal: AnimalType }) => 
 
     return (
         <>
-            <Header title={t('turtle_page.rebirth_tab.title')} className={st.title} />
+            <Header title={t('rebirth_tab.title')} className={st.title} />
 
-            <p className={st.text}>{t(`${animalName}_page.rebirth_tab.text`)}</p>
+            <p className={st.text}>{t('rebirth_tab.text')}</p>
 
             <RebirthOutcomes animal={animal} />
             <div className={st.burnBtn}>
                 {isOwnedByCurrentAddress && (
                     <LockedIfBusy animalType={animal}>
                         <Button fluid size="medium" onClick={handleReborn}>
-                            {t(
-                                `${animalName}_page.rebirth_tab.${selectRebirthButtonText(animal, { discountedPrice, spentCoupons })}`,
-                                {
-                                    showWavesPrice,
-                                    rebirthPrice: toEggs(discountedPrice),
-                                    showSpicePrice: toEggs(secondRebirthPrice as integer),
-                                    rebirthSpentCoupons: toEggs(spentCoupons),
-                                },
-                            )}
+                            {t(rebirthButtonText, rebirthButtonParams)}
                         </Button>
                     </LockedIfBusy>
                 )}

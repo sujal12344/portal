@@ -27,7 +27,7 @@ const useMakeABidHandlers = ({
     const navigate = useNavigate();
     const queryClient = useQueryClient();
     const { nftId } = useParams<{ nftId: string }>();
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalPage');
     const { data } = useAuctionData(nftId!);
 
     const authType = useSelector(authTypeSelector);
@@ -56,7 +56,7 @@ const useMakeABidHandlers = ({
 
             navigate(getUrl(ROUTES[animalType], { nftId, tab: EDuckTabs.MAIN }));
 
-            showSuccessMessage(t, 'duckpage.auction.bid_placed');
+            showSuccessMessage(t, 'auction.bid_placed');
         } catch (err) {
             showError(err, t);
         }

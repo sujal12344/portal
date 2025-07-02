@@ -27,7 +27,7 @@ import useDiscountedPrice from '$/hooks/balances/useDiscountedPrice';
 
 const TabRebirth: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
     const navigate = useNavigate();
-    const { t } = useTranslation();
+    const { t } = useTranslation(['AnimalPage', 'translations'], { nsMode: 'fallback' });
     const { authType } = useAuth();
     const { data: duckRebirthPrice } = useOracleStaticValue('duckRebirthAmount');
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress(data.owner);
@@ -45,8 +45,8 @@ const TabRebirth: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
             icon: 'info',
             confirmButtonText:
                 rebirthSpentCoupons === 0
-                    ? t('duckpage.rebirth_tab.btn_text_full_price', { rebirthPrice })
-                    : t('duckpage.rebirth_tab.btn_text', { rebirthPrice, rebirthSpentCoupons }),
+                    ? t('rebirth_tab.buttons.duck.btn_text_full_price', { rebirthPrice })
+                    : t('rebirth_tab.buttons.duck.btn_text', { rebirthPrice, rebirthSpentCoupons }),
             showCancelButton: true,
             cancelButtonText: t('common.cancel'),
             customClass: {
@@ -81,9 +81,9 @@ const TabRebirth: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
 
     return (
         <>
-            <Header title={t('duckpage.rebirth_tab.title')} className={st.title} />
+            <Header title={t('rebirth_tab.title')} className={st.title} />
 
-            <p className={st.text}>{t('duckpage.rebirth_tab.text')}</p>
+            <p className={st.text}>{t('rebirth_tab.text')}</p>
 
             <RebirthOutcomes />
             <div className={st.burnBtn}>
@@ -91,8 +91,8 @@ const TabRebirth: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
                     <LockedIfBusy data={data}>
                         <Button fluid size="medium" onClick={handleReborn}>
                             {rebirthSpentCoupons === 0
-                                ? t('duckpage.rebirth_tab.btn_text_full_price', { rebirthPrice })
-                                : t('duckpage.rebirth_tab.btn_text', { rebirthPrice, rebirthSpentCoupons })}
+                                ? t('rebirth_tab.buttons.duck.btn_text_full_price', { rebirthPrice })
+                                : t('rebirth_tab.buttons.duck.btn_text', { rebirthPrice, rebirthSpentCoupons })}
                         </Button>
                     </LockedIfBusy>
                 )}

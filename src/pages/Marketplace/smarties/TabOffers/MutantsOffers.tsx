@@ -25,7 +25,7 @@ const MutantsOffers = (): JSX.Element => {
     const { userAddress } = useAuth();
     const navigate = useNavigate();
     const location = useLocation();
-    const { t } = useTranslation();
+    const { t } = useTranslation('MarketplacePage');
     const { currentParam: dealType } = useFilters('dealType');
 
     const { price: eggPrice, error: eggError } = usePrice('EGG/USDT');
@@ -78,7 +78,7 @@ const MutantsOffers = (): JSX.Element => {
     return (
         <>
             {(wavesError || eggError || !wavesPrice || !eggPrice) && (
-                <span style={{ margin: '10px' }}>{t('marketplace.exchange_error')}</span>
+                <span style={{ margin: '10px' }}>{t('exchange_error')}</span>
             )}
             <CardsContainer className={st.cardsContainer}>
                 {offersOnPage.map((item) => {

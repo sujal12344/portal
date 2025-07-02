@@ -32,15 +32,15 @@ export const EagleColorNames = {
 
 export const genesisEagles = {
     A: {
-        languageTag: 'marketplace.has_genes.ratty',
+        languageTag: 'has_genes.ratty',
     },
     B: {
-        languageTag: 'marketplace.has_genes.blackie',
+        languageTag: 'has_genes.blackie',
     },
     C: {
-        languageTag: 'marketplace.has_genes.wild',
+        languageTag: 'has_genes.wild',
     },
     D: {
-        languageTag: 'marketplace.has_genes.chip',
+        languageTag: 'has_genes.chip',
     },
 };

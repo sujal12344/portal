@@ -23,7 +23,7 @@ export interface IProps {
     owner: string;
 }
 const OnFarming: FC<IProps> = ({ data, toClaim, owner }) => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalPage');
     const handleClaim = useClaimHandler();
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress(owner);
     const handleUnstake = useUnstakeHandler();
@@ -35,7 +35,7 @@ const OnFarming: FC<IProps> = ({ data, toClaim, owner }) => {
         <div className={st.content}>
             <ContentBlock>
                 <Title as="h3" size="h3" className={st.title}>
-                    {t('duckpage.main_tab.on_farming.title')}
+                    {t('main_tab.on_farming.title')}
                 </Title>
 
                 <Statistics items={getStatistics({ data, t })} />
@@ -50,12 +50,12 @@ const OnFarming: FC<IProps> = ({ data, toClaim, owner }) => {
                         size="big"
                         onClick={handleClaim}
                     >
-                        {t('duckpage.main_tab.on_farming.claim_btn', {
+                        {t('main_tab.on_farming.claim_btn', {
                             value: (getToClaim(toClaim) / 1e6).toFixed(4),
                         })}
                     </Button>
                     <Button fluid className={st.btn} color="darkGray" size="big" onClick={handleUnstake}>
-                        {t('duckpage.main_tab.on_farming.unstake_btn')}
+                        {t('main_tab.on_farming.unstake_btn')}
                     </Button>
                 </>
             )}

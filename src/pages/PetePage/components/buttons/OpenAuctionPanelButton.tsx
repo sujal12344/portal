@@ -8,7 +8,7 @@ const OpenAuctionPanelButton = (): JSX.Element => {
 
     return (
         <ActionButton onClick={toggleStartAuction}>
-            <Trans i18nKey="duckpage.start_auction" />
+            <Trans ns="AnimalPage" i18nKey="start_auction" />
         </ActionButton>
     );
 };

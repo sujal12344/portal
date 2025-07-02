@@ -15,7 +15,7 @@ import st from './DockingBlock.module.scss';
 import ShowDocking from './ShowStakingItem';
 
 const StakingItemBlock = ({ animalType }: { animalType: AnimalType }): JSX.Element => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalPage');
     const animalName = animalType.toLowerCase();
     const {
         userHasStakingItems,
@@ -36,20 +36,15 @@ const StakingItemBlock = ({ animalType }: { animalType: AnimalType }): JSX.Eleme
 
             <Title as="p" size="h2" className={cn(st.perchTitle, { [st.noPerchText]: !userHasStakingItems })}>
                 {userHasStakingItems
-                    ? t(`${animalName}_page.farming_tab.${stakingItemTranslation}.with_${stakingItemTranslation}_title`)
-                    : t(
-                          `${animalName}_page.farming_tab.${stakingItemTranslation}.without_${stakingItemTranslation}_title`,
-                      )}
+                    ? t(`farming_tab.${stakingItemTranslation}.with_${stakingItemTranslation}_title`)
+                    : t(`farming_tab.${stakingItemTranslation}.without_${stakingItemTranslation}_title`)}
             </Title>
 
             {!userHasStakingItems && (
                 <p>
-                    {t(
-                        `${animalName}_page.farming_tab.${stakingItemTranslation}.without_${stakingItemTranslation}_text`,
-                        {
-                            eggValue: Number(dockingPrice) / 1e8,
-                        },
-                    )}
+                    {t(`farming_tab.${stakingItemTranslation}.without_${stakingItemTranslation}_text`, {
+                        eggValue: Number(dockingPrice) / 1e8,
+                    })}
                 </p>
             )}
         </ContentBlock>

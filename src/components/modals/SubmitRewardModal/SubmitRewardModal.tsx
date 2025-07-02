@@ -2,6 +2,7 @@ import dayjs from 'dayjs';
 import { Label } from 'reactstrap';
 
 import { noop } from '$shared/utils';
+import { useTranslation } from 'react-i18next';
 
 import Button from '$/components/common/Button';
 import Modal from '$/components/common/Modal';
@@ -25,6 +26,7 @@ const SubmitRewardModal = ({
     submit: () => void;
 }): JSX.Element => {
     const closeModal = useEffectiveCallback(() => setIsOpen(false));
+    const { t } = useTranslation('AdminPages');
 
     useOnEscapePress(isOpen ? closeModal : noop);
 
@@ -32,16 +34,16 @@ const SubmitRewardModal = ({
         <Modal isShown={isOpen} onClose={closeModal} className={classes.content}>
             <Title className={classes.title}>{dayjs(eggReward?.date).format(DATE)}</Title>
             <div>
-                <Label>Blocked users</Label>
+                <Label>{t('submit_reward_modal.blocked_users')}</Label>
                 {'  '}
                 {eggReward?.cheats.length ?? 0}
             </div>
             <div className={classes.buttons}>
                 <Button color="black" onClick={closeModal}>
-                    Close
+                    {t('block_user_modal.close')}
                 </Button>
                 <Button color="default" onClick={submit}>
-                    Submit
+                    {t('submit_reward_modal.submit')}
                 </Button>
             </div>
         </Modal>

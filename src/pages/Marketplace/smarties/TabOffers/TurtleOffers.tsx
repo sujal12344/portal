@@ -25,7 +25,7 @@ const TurtleOffers = (): JSX.Element => {
     const { userAddress } = useAuth();
     const navigate = useNavigate();
     const location = useLocation();
-    const { t } = useTranslation();
+    const { t } = useTranslation('MarketplacePage');
     const searchParams = new URLSearchParams(location.search);
     const animalType = searchParams.get('itemType') as string;
 
@@ -78,7 +78,7 @@ const TurtleOffers = (): JSX.Element => {
     return (
         <>
             {((wavesError && !wavesPrice) || (!eggPrice && eggError)) && (
-                <span style={{ margin: '10px' }}>{t('marketplace.exchange_error')}</span>
+                <span style={{ margin: '10px' }}>{t('exchange_error')}</span>
             )}
             <CardsContainer className={st.cardsContainer}>
                 {offersOnPage.map((item) => {

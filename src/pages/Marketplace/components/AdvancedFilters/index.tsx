@@ -14,7 +14,7 @@ interface IProps {
 }
 
 const AdvancedFilters: FC<IProps> = ({ className, children }) => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('MarketplacePage');
 
     const [isOpen, setOpen] = useState(true);
 
@@ -24,7 +24,7 @@ const AdvancedFilters: FC<IProps> = ({ className, children }) => {
         <div className={className}>
             <button type="button" onClick={handleClick} className={cn(st.btn, { [st.opened]: isOpen })}>
                 <Title as="span" size="h3">
-                    {t('marketplace.advanced_filters')}
+                    {t('advanced_filters')}
                     <Icon item={icoArrow} className={st.icoArrow} />
                 </Title>
             </button>

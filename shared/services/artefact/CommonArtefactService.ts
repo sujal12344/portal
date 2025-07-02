@@ -343,8 +343,8 @@ abstract class CommonArtefactService extends AbstractDataFetcher {
             ...assetDetails,
             id: assetDetails.assetId,
             type: assetDetails.name,
-            title: `artefacts.types.${lowerCaseName}.title`,
-            description: `artefacts.types.${lowerCaseName}.description`,
+            title: `${lowerCaseName}.title`,
+            description: `${lowerCaseName}.description`,
             onSale,
             isStaked,
             cooldown,
@@ -363,10 +363,9 @@ abstract class CommonArtefactService extends AbstractDataFetcher {
     getStakingItemImage = <T extends keyof ItemMap>(item: T, name: ItemName<T>): string =>
         `${this.helperService.API_URL}/v1/${item}/${getUrlToSVGWithTimeStamp(name)}`;
 
-    getItemTitle = (name: string): string => `artefacts.types.${name.replace('-', '_').toLowerCase()}.title`;
+    getItemTitle = (name: string): string => `${name.replace('-', '_').toLowerCase()}.title`;
 
-    getItemDescription = (name: string): string =>
-        `artefacts.types.${name.replace('-', '_').toLowerCase()}.description`;
+    getItemDescription = (name: string): string => `${name.replace('-', '_').toLowerCase()}.description`;
 
     fetchDirectMarketItems = async (): Promise<CosmeticItemData[]> => {
         return this.fetchDataMatch<CosmeticItemData>('direct_cosmetic_.*?');

@@ -27,7 +27,8 @@ import useCalculateFPAfterPotion from '../../hooks/useCalculateFPAfterPotion';
 
 const SelectAnimalModal = (): JSX.Element => {
     const { userAddress, authType } = useAuth();
-    const { t } = useTranslation();
+    const { t } = useTranslation(['ArtefactsTypes', 'PortfolioPage', 'translations'], { nsMode: 'fallback' });
+
     const [open, setOpen] = useRecoilState(portfolioModalAtom);
     const setMoreModalOpen = useSetRecoilState(portfolioMoreModalAtom);
     const setClaimedNftsId = useSetRecoilState(claimedNftsIdAtom);
@@ -207,7 +208,7 @@ const SelectAnimalModal = (): JSX.Element => {
                             >
                                 {animal.farmingParams && 'estimatedBasePowerFromHeight' in animal?.farmingParams && (
                                     <span className={st.potionCalculation}>
-                                        {t('portfolio.expected_fp_potion_text', {
+                                        {t('expected_fp_potion_text', {
                                             farmingPower: animal.farmingParams.estimatedBasePowerFromHeight,
                                         })}
                                     </span>
@@ -220,7 +221,7 @@ const SelectAnimalModal = (): JSX.Element => {
 
                 {filteredNfts?.length === 0 && isFetched && (
                     <Alert color="warning text-center">
-                        <Trans i18nKey="portfolio.no_proper_arkimal" />
+                        <Trans i18nKey="no_proper_arkimal" />
                     </Alert>
                 )}
             </ModalBody>

@@ -17,7 +17,7 @@ import usePageData from './usePageData';
 const useInstantBuy = (): {
     instantBuy: () => Promise<void>;
 } => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalPage');
 
     const { pete: item } = usePageData();
 
@@ -48,7 +48,7 @@ const useInstantBuy = (): {
                 userEGGBalanceQueryKey(userAddress),
                 userWavesBalanceQueryKey(userAddress),
             );
-            showSuccessMessage(t, 'duckpage.auction.bought_instantly');
+            showSuccessMessage(t, 'auction.bought_instantly');
         } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
         }

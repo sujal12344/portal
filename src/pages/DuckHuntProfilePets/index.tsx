@@ -28,7 +28,7 @@ const DuckHuntProfilePets: VFC = () => {
     const { data: pets }: { data?: IPets } = useGetPets();
     const { userAddress } = useAuth();
     const { data: ducks = [] } = useUserPageNfts(AnimalType.DUCKS, userAddress, { ducksWithHuntData: true });
-    const { t } = useTranslation();
+    const { t } = useTranslation('DuckHunt');
 
     const ducksWithPets: IDucksWithPets[] = (ducks as IDuckDetailsLocked[])
         .filter((duck) => duck.inHunt)
@@ -98,12 +98,12 @@ const DuckHuntProfilePets: VFC = () => {
                         <table className={st.table}>
                             <thead>
                                 <tr>
-                                    <th className={cn(st.td, st.th)}>Additional Limit</th>
-                                    <th className={cn(st.td, st.th)}>Additional Capacity</th>
-                                    <th className={cn(st.td, st.th)}>Full Range</th>
-                                    <th className={cn(st.td, st.th)}>Additional Steal</th>
-                                    <th className={cn(st.td, st.th)}>Easter Egg Catch Bonus</th>
-                                    <th className={cn(st.td, st.th)}>Increase Size of Rope</th>
+                                    <th className={cn(st.td, st.th)}>{t('pets.bonuses.additional_limit')}</th>
+                                    <th className={cn(st.td, st.th)}>{t('pets.bonuses.additional_capacity')}</th>
+                                    <th className={cn(st.td, st.th)}>{t('pets.bonuses.full_range')}</th>
+                                    <th className={cn(st.td, st.th)}>{t('pets.bonuses.additional_steal')}</th>
+                                    <th className={cn(st.td, st.th)}>{t('pets.bonuses.easter_egg_catch_bonus')}</th>
+                                    <th className={cn(st.td, st.th)}>{t('pets.bonuses.increase_size_rope')}</th>
                                 </tr>
                             </thead>
 
@@ -144,31 +144,31 @@ const DuckHuntProfilePets: VFC = () => {
                                                 </li>
                                                 {[
                                                     {
-                                                        label: t('duck_hunt.pets.bonuses.additional_limit'),
+                                                        label: t('pets.bonuses.additional_limit'),
                                                         value: pet.additionalLimit,
                                                     },
                                                     {
-                                                        label: t('duck_hunt.pets.bonuses.additional_capacity'),
+                                                        label: t('pets.bonuses.additional_capacity'),
                                                         value: pet.additionalCapacity,
                                                     },
                                                     {
-                                                        label: t('duck_hunt.pets.bonuses.additional_range_pinguin'),
+                                                        label: t('pets.bonuses.additional_range_pinguin'),
                                                         value: pet.additionalRangePinguin,
                                                     },
                                                     {
-                                                        label: t('duck_hunt.pets.bonuses.additional_range_sledge'),
+                                                        label: t('pets.bonuses.additional_range_sledge'),
                                                         value: seasonBonus('ART-SLEDGE', pet),
                                                     },
                                                     {
-                                                        label: t('duck_hunt.pets.bonuses.additional_range_bunny'),
+                                                        label: t('pets.bonuses.additional_range_bunny'),
                                                         value: seasonBonus('ART-BUNNY', pet),
                                                     },
                                                     {
-                                                        label: t('duck_hunt.pets.bonuses.additional_steal'),
+                                                        label: t('pets.bonuses.additional_steal'),
                                                         value: pet.additionalSteal,
                                                     },
                                                     {
-                                                        label: t('duck_hunt.pets.bonuses.easter_egg_catch_bonus'),
+                                                        label: t('pets.bonuses.easter_egg_catch_bonus'),
                                                         value: pet.easterEggCatchBonus,
                                                     },
                                                 ]
@@ -209,33 +209,33 @@ const DuckHuntProfilePets: VFC = () => {
                                                 {(() => {
                                                     const petBonuses = [
                                                         {
-                                                            label: t('duck_hunt.pets.bonuses.additional_limit'),
+                                                            label: t('pets.bonuses.additional_limit'),
                                                             value: duck.pets.additionalLimit,
                                                         },
                                                         {
-                                                            label: t('duck_hunt.pets.bonuses.additional_capacity'),
+                                                            label: t('pets.bonuses.additional_capacity'),
                                                             value: duck.pets.additionalCapacity,
                                                         },
                                                         {
-                                                            label: t('duck_hunt.pets.bonuses.additional_range_pinguin'),
+                                                            label: t('pets.bonuses.additional_range_pinguin'),
                                                             value: duck.pets.additionalRangePinguin,
                                                         },
                                                         {
-                                                            label: t('duck_hunt.pets.bonuses.additional_range_sledge'),
+                                                            label: t('pets.bonuses.additional_range_sledge'),
                                                             value: duck.pets.additionalRangeSledge,
                                                         },
                                                         {
-                                                            label: t('duck_hunt.pets.bonuses.additional_steal'),
+                                                            label: t('pets.bonuses.additional_steal'),
                                                             value: duck.pets.additionalSteal,
                                                         },
                                                         {
-                                                            label: t('duck_hunt.pets.bonuses.easter_egg_catch_bonus'),
+                                                            label: t('pets.bonuses.easter_egg_catch_bonus'),
                                                             value: duck.pets.easterEggCatchBonus,
                                                         },
                                                     ];
 
                                                     if (petBonuses.every(({ value }) => value === 0)) {
-                                                        return <li>{t('duck_hunt.pets.bonuses.no_bonus')}</li>;
+                                                        return <li>{t('pets.bonuses.no_bonus')}</li>;
                                                     }
 
                                                     return petBonuses

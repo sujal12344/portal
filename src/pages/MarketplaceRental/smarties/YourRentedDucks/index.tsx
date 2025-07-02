@@ -24,7 +24,8 @@ const YourRentedDucks: FC<IProps> = ({ className }) => {
         <div className={className}>
             <Title as="p" size="h3">
                 <Trans
-                    i18nKey="marketplace_rental.your_rented_ducks"
+                    ns="MarketplaceRentalPage"
+                    i18nKey="your_rented_ducks"
                     components={{ yellow: <Text color="yellow" /> }}
                 />
             </Title>

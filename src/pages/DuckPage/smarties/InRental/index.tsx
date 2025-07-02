@@ -27,7 +27,7 @@ interface IProps {
 }
 
 const InRental: FC<IProps> = ({ data }) => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalPage');
     const { nftId } = useParams<{ nftId: duckId }>();
     const { userAddress } = useAuth();
     const setTs = useSetRecoilState(duckPageRefetchAtom);
@@ -71,27 +71,24 @@ const InRental: FC<IProps> = ({ data }) => {
         <div className={st.container}>
             <ContentBlock>
                 <Title as="p" size="h3" className={st.title}>
-                    {t('duckpage.main_tab.in_rental.title')}
+                    {t('main_tab.in_rental.title')}
                 </Title>
                 {status === RentalDuckStatus.IDLE ? (
-                    <>{t('duckpage.main_tab.in_rental.no_renter')}</>
+                    <>{t('main_tab.in_rental.no_renter')}</>
                 ) : (
                     <>
                         <StatisticItem
-                            title="duckpage.main_tab.in_rental.statistics.rented_by"
+                            title="main_tab.in_rental.statistics.rented_by"
                             value={
                                 <Link to={`/portfolio/${rentedBy}`} className={st.link}>
                                     {`${rentedBy.slice(0, 12)}...${rentedBy.slice(-8)}`}
                                 </Link>
                             }
                         />
-                        <StatisticItem title="duckpage.main_tab.in_rental.statistics.time_left" value={timeLeft} />
+                        <StatisticItem title="main_tab.in_rental.statistics.time_left" value={timeLeft} />
+                        <StatisticItem title="main_tab.in_rental.statistics.reward_ratio" value={`${rewardRatio}%`} />
                         <StatisticItem
-                            title="duckpage.main_tab.in_rental.statistics.reward_ratio"
-                            value={`${rewardRatio}%`}
-                        />
-                        <StatisticItem
-                            title="duckpage.main_tab.in_rental.statistics.duck_deposit"
+                            title="main_tab.in_rental.statistics.duck_deposit"
                             value={`${deposit / EGG_DECIMALS} EGG`}
                         />
                     </>
@@ -100,15 +97,15 @@ const InRental: FC<IProps> = ({ data }) => {
 
             <ContentBlock>
                 <Title as="p" size="h3" className={st.title}>
-                    {t('duckpage.main_tab.in_rental.duck_hunt_stats')}
+                    {t('main_tab.in_rental.duck_hunt_stats')}
                 </Title>
 
                 <StatisticItem
-                    title="duckpage.main_tab.in_duck_hunt.statistics.radius"
-                    value={t('duckpage.main_tab.in_duck_hunt.statistics.km', { value: (maxRadius / 1000).toFixed(2) })}
+                    title="main_tab.in_duck_hunt.statistics.radius"
+                    value={t('main_tab.in_duck_hunt.statistics.km', { value: (maxRadius / 1000).toFixed(2) })}
                 />
-                <StatisticItem title="duckpage.main_tab.in_duck_hunt.statistics.eggs_per_day" value={dailyLimit} />
-                <StatisticItem title="duckpage.main_tab.in_duck_hunt.statistics.eggs_capacity" value={eggsCapacity} />
+                <StatisticItem title="main_tab.in_duck_hunt.statistics.eggs_per_day" value={dailyLimit} />
+                <StatisticItem title="main_tab.in_duck_hunt.statistics.eggs_capacity" value={eggsCapacity} />
             </ContentBlock>
 
             {isOwner && (status === RentalDuckStatus.RENTED || status === RentalDuckStatus.IDLE) && (
@@ -120,7 +117,7 @@ const InRental: FC<IProps> = ({ data }) => {
                     color="default"
                     onClick={handleOnClaimBack}
                 >
-                    {t('duckpage.main_tab.in_rental.unstake_btn')}
+                    {t('main_tab.in_rental.unstake_btn')}
                 </Button>
             )}
 
@@ -133,7 +130,7 @@ const InRental: FC<IProps> = ({ data }) => {
                     color="default"
                     onClick={handleOnSendBack}
                 >
-                    {t('duckpage.main_tab.in_rental.send_duck_back')}
+                    {t('main_tab.in_rental.send_duck_back')}
                 </Button>
             )}
         </div>

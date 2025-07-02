@@ -30,7 +30,7 @@ interface IProps {
 }
 
 const FreeMantle: FC<IProps> = ({ artefact, onMantleUpgraded, onClick, num, updateState }) => {
-    const { t } = useTranslation();
+    const { t } = useTranslation(['PortfolioPage', 'translations'], { nsMode: 'fallback' });
 
     const { authType, userAddress } = useAuth();
     const { id, level, eggInvested, blacklisted } = artefact;
@@ -84,7 +84,7 @@ const FreeMantle: FC<IProps> = ({ artefact, onMantleUpgraded, onClick, num, upda
             if (updateState) {
                 updateState(`${id}${level}`);
             }
-            showSuccessMessage(t, 'portfolio.start_mantle_trade_success', { level });
+            showSuccessMessage(t, 'start_mantle_trade_success', { level });
         } catch (err) {
             console.error(err);
         }

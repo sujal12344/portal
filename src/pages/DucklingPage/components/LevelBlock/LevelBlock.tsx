@@ -8,11 +8,11 @@ interface Props {
 }
 
 const LevelBlock = ({ growth, feedNeeded }: Props): JSX.Element => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('DucklingPage');
 
     return (
         <LinearBlock
-            title={t('duckling_page.blocks.current_level.title')}
+            title={t('blocks.current_level.title')}
             bgColor="#569C3A"
             paintPercentage={Math.min((growth / feedNeeded) * 100, 100)}
         >

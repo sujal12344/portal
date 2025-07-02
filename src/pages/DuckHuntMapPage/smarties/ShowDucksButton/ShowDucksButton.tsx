@@ -10,7 +10,7 @@ import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import { showSuccessMessage } from '$/services/utils';
 
 const ShowDucksButton = (): JSX.Element => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('DuckHunt');
     const { data: { showMyDucks } = {}, isFetching } = useHuntUserSettings();
     const { value: theme } = useHuntTheme();
     const { mutateAsync: changeUserSetting, isLoading: isMutating } = useChangeHuntUserSetting();
@@ -19,7 +19,7 @@ const ShowDucksButton = (): JSX.Element => {
     const toggle = useEffectiveCallback(async () => {
         await changeUserSetting({ showMyDucks: !showMyDucks });
         if (!showMyDucks) {
-            showSuccessMessage(t, 'duck_hunt.map.notifications.duck_shown');
+            showSuccessMessage(t, 'map.notifications.duck_shown');
         }
     });
     const vampire = showMyDucks ? '🧛' : '🧛🏻';

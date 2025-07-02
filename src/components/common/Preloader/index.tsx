@@ -1,6 +1,6 @@
 import cn from 'classnames';
 import { FC } from 'react';
-import { useTranslation } from 'react-i18next';
+import { Trans } from 'react-i18next';
 
 import st from './Preloader.module.scss';
 // import ArkimalsSVG from './ArkimalsSVG';
@@ -13,20 +13,27 @@ interface IProps {
     svgClass?: string;
     textClass?: string;
     className?: string;
+    ns?: string;
 }
 
-const Preloader: FC<IProps> = ({ isFullSize, topText, subText, svgClass, textClass, className }) => {
-    const { t } = useTranslation();
-
+const Preloader: FC<IProps> = ({ isFullSize, topText, subText, svgClass, textClass, className, ns }) => {
     return (
         <div className={cn(st.preloader, 'preloader-event', { [st.fullPage]: isFullSize }, className)}>
-            {topText && <p className={cn('top-text', textClass)}>{t(topText)}</p>}
+            {topText && (
+                <p className={cn('top-text', textClass)}>
+                    <Trans i18nKey={topText} ns={ns} />
+                </p>
+            )}
 
             <div className={svgClass}>
                 <IconSVG className={st.svg} />
             </div>
 
-            {subText && <p className={textClass}>{t(subText)}</p>}
+            {subText && (
+                <p className={textClass}>
+                    <Trans i18nKey={subText} ns={ns} />
+                </p>
+            )}
         </div>
     );
 };

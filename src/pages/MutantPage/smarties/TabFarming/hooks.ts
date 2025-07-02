@@ -23,7 +23,7 @@ const useFarmingHandlers = (buyPrice: number): { handleSend: () => void; handleB
     const navigate = useNavigate();
     const queryClient = useQueryClient();
     const { nftId } = useParams<{ nftId: string }>();
-    const { t } = useTranslation();
+    const { t } = useTranslation(['AnimalPage', 'translations'], { nsMode: 'fallback' });
     const imageCacheReset = useImageCacheReset();
 
     const { data } = useMutantDetails(nftId || '');
@@ -52,7 +52,7 @@ const useFarmingHandlers = (buyPrice: number): { handleSend: () => void; handleB
 
             navigate(getUrl(ROUTES.MUTANT, { nftId, tab: EMutantTabs.MAIN }));
 
-            showSuccessMessage(t, 'portfolio.sent_to_farming', { mutantName: data.name });
+            showSuccessMessage(t, 'farming_tab.sent_to_farming', { animalName: data.name });
         } catch (err) {
             showError(err, t);
         }
@@ -75,7 +75,7 @@ const useFarmingHandlers = (buyPrice: number): { handleSend: () => void; handleB
             await waitForTransaction();
             await handleSend();
 
-            showSuccessMessage(t, 'portfolio.mutarium_bought');
+            showSuccessMessage(t, 'popups.stake_item_bought', { stakeItem: t('stake_items.mutarium').toLowerCase() });
         } catch (err) {
             showError(err, t);
         }

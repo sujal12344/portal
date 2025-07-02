@@ -33,7 +33,7 @@ const useDuckRentHandlers = (): {
     const navigate = useNavigate();
     const { data: glassesPrice } = useDappStatic(duckHuntService, 'accessItemPrice');
     const { nftId } = useParams<{ nftId: string }>();
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalPage');
     const setTs = useSetRecoilState(duckPageRefetchAtom);
     const [loading, setLoading] = useState(false);
 
@@ -57,7 +57,7 @@ const useDuckRentHandlers = (): {
             setTs(Date.now());
 
             navigate(generatePath(ROUTES.DUCK, { nftId: nftId ?? null, tab: EDuckTabs.MAIN }), { replace: true });
-            showSuccessMessage(t, 'duckpage.rent_tab.sent_to_rental', { duckName: name });
+            showSuccessMessage(t, 'rent_tab.sent_to_rental', { duckName: name });
         } catch (err) {
             showError(err, t);
         } finally {
@@ -86,7 +86,7 @@ const useDuckRentHandlers = (): {
             setTs(Date.now());
             navigate(generatePath(ROUTES.DUCK, { nftId: nftId ?? null, tab: EDuckTabs.MAIN }), { replace: true });
 
-            showSuccessMessage(t, 'duckpage.rent_tab.sent_to_rental');
+            showSuccessMessage(t, 'rent_tab.sent_to_rental');
         } catch (err) {
             showError(err, t);
         } finally {

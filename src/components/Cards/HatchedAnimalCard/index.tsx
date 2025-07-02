@@ -1,11 +1,10 @@
 import cn from 'classnames';
 import { Dispatch, FC, SetStateAction, useContext } from 'react';
-import { Trans, useTranslation } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 import { generatePath, useLocation } from 'react-router';
 
 import { ANIMAL_PROPERTIES } from '$shared/constants';
 import { AnimalColorsProps, AnimalType, HatchingAnimalsParams } from '$shared/types/animals';
-import { singularize } from '$shared/utils';
 
 import turtleShadow from '$/assets/svg/turtles/turtle-shadow.svg';
 import canineShadow from '$/assets/svg/canine-shadow.svg';
@@ -50,7 +49,7 @@ const HatchedAnimalCard: FC<IProps> = ({
 }) => {
     const { userAddress } = useAuth();
     const { setAnimal } = useContext(claimContext);
-    const { t } = useTranslation();
+    const { t } = useTranslation(['AnimalBreedingPage', 'IncubatorComponent', 'translations'], { nsMode: 'fallback' });
     const { data: items } = useArtefactUserV2(userAddress);
     const { setOpenFixGeneModal } = useContext(claimContext);
     const freeGeneItem = items === undefined ? ({} as IArtefactV2) : items.find((item) => item.name === 'ART-FREEGENE');
@@ -75,7 +74,9 @@ const HatchedAnimalCard: FC<IProps> = ({
 
         if (animalData && animalProps) {
             openSwalWrapper(SwalType.Simple, {
-                title: t('breeding.hatching_success_message', { animalType: singularize(t(`animals.${animalType}s`)) }),
+                title: t('hatching_success_message', {
+                    animalType: t(`animals.${animalType}`, { ns: 'translations' }).toLowerCase(),
+                }),
                 html: (
                     <AnimalPreview
                         name={animalData.name}
@@ -101,8 +102,8 @@ const HatchedAnimalCard: FC<IProps> = ({
                 }
             });
 
-            showSuccessMessage(t, 'breeding.hatching_success_message', {
-                animalType: singularize(t(`animals.${animalType}s`)),
+            showSuccessMessage(t, 'hatching_success_message', {
+                animalType: t(`animals.${animalType}`, { ns: 'translations' }).toLowerCase(),
             });
         }
 
@@ -156,14 +157,16 @@ const HatchedAnimalCard: FC<IProps> = ({
                 className={cn(st.card, className)}
                 cover={ImageCover[animalTypeUpper] || ImageCover.default}
                 footer={{
-                    text: <Trans i18nKey={`${animalType}_incubator.claim.claim_btn_ready`} />,
+                    text: t('claim.claim_btn_ready', {
+                        animalType: t(`animals.${animalType}`).toLowerCase(),
+                    }),
                     className: st.footer,
                     buttonClassName: st.btn,
                     disabled: isLoadingFreeGene,
                     secondButton:
                         freeGeneItem && isBreedingPage && animalType.toUpperCase() !== AnimalType.MUTANTS
                             ? {
-                                  text: <Trans i18nKey="duck_incubator.claim.claim_with_free_gene" />,
+                                  text: t('claim.claim_with_free_gene'),
                                   onClick: claimAnimalWithFreeGene,
                                   disabled: isLoadingFreeGene,
                               }
@@ -171,7 +174,7 @@ const HatchedAnimalCard: FC<IProps> = ({
                     bottomButton:
                         fixGeneItem && isBreedingPage && animalType.toUpperCase() !== AnimalType.MUTANTS
                             ? {
-                                  text: <Trans i18nKey="duck_incubator.claim.claim_with_fix_gene" />,
+                                  text: t('claim.claim_with_fix_gene'),
                                   onClick: claimWithFixGene,
                                   disabled: isLoadingFreeGene,
                               }

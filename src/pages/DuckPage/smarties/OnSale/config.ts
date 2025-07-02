@@ -19,15 +19,15 @@ export const getStatistics = (params: IGetStatistics): StatisticsProps['items'] 
     const { data, highestBidValue, t } = params;
     return [
         {
-            title: t('duckpage.main_tab.on_sale.statistics.initial_price'),
+            title: t('main_tab.on_sale.statistics.initial_price'),
             value: getPrice(data?.startPrice, data?.eggSell),
         },
         {
-            title: t('duckpage.main_tab.on_sale.statistics.buyout_price'),
+            title: t('main_tab.on_sale.statistics.buyout_price'),
             value: getPrice(data?.instantPrice, data?.eggSell),
         },
         {
-            title: t('duckpage.main_tab.on_sale.statistics.highest_bid'),
+            title: t('main_tab.on_sale.statistics.highest_bid'),
             value: highestBidValue,
         },
     ];
@@ -35,11 +35,11 @@ export const getStatistics = (params: IGetStatistics): StatisticsProps['items'] 
 
 export const getCancelOptions = (t: TFunction): TSwalOptions => ({
     title: t('common.are_you_sure'),
-    text: t('duckpage.confirm_auction_cancel'),
+    text: t('auction.confirm_auction_cancel'),
     icon: 'info',
     showCancelButton: true,
     cancelButtonText: t('common.cancel'),
-    confirmButtonText: t('duckpage.confirm_auction_cancel_btn'),
+    confirmButtonText: t('auction.confirm_auction_cancel_btn'),
     customClass: {
         confirmButton: 'bg-success',
         cancelButton: 'bg-danger',
@@ -47,6 +47,6 @@ export const getCancelOptions = (t: TFunction): TSwalOptions => ({
 });
 
 export const getCanceledOptions = (t: TFunction): TSwalOptions => ({
-    text: t('duckpage.auction.canceled'),
+    text: t('auction.canceled'),
     cancelButtonText: t('common.cancel'),
 });

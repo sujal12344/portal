@@ -31,7 +31,7 @@ import { selectFarmingButtonText } from '$/pages/AnimalPage/config';
 const TabFarming: FC = () => {
     const { userAddress } = useAuth();
     const { nftId } = useParams<{ nftId: string }>();
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalPage');
     const { data } = useMutantDetails(nftId || '');
     const { userHasMutariums, changeNftId, mutariumColorLetter } = useContext(MutariumContext);
     const rebirthMutariums = ['D', 'G'];
@@ -69,7 +69,8 @@ const TabFarming: FC = () => {
             <Header
                 title={
                     <Trans
-                        i18nKey="turtle_page.farming_tab.title"
+                        ns="AnimalPage"
+                        i18nKey="farming_tab.title"
                         components={{ span: <Text className={st.transparentBlack} /> }}
                         values={{ value: data?.farmingPower?.toFixed(0) }}
                     />
@@ -79,13 +80,13 @@ const TabFarming: FC = () => {
 
             <ContentBlock>
                 <Title as="h3" size="h3" className={st.title}>
-                    {t('mutantpage.farming_tab.rules.title')}
+                    {t('farming_tab.rules.title')}
                 </Title>
 
                 <BulletList items={GUIDE_TEXT} className={st.list} />
 
                 <ExternalLink className={st.link} href={MutantLinks.FarmingFullGuide}>
-                    {t('mutantpage.full_guide_link')}
+                    {t('full_guide_link')}
                 </ExternalLink>
             </ContentBlock>
 
@@ -106,17 +107,14 @@ const TabFarming: FC = () => {
                                     }
                                 >
                                     {userHasMutariums
-                                        ? t('mutantpage.farming_tab.button_free_text')
-                                        : t(
-                                              `mutantpage.farming_tab.${selectFarmingButtonText(buyPrice, veggDiscountedPrice)}`,
-                                              {
-                                                  eggValue: toEggs(buyPrice as integer).toFixed(2),
-                                                  vEggsValue: toEggs(veggDiscountedPrice as integer).toFixed(2),
-                                              },
-                                          )}
+                                        ? t('farming_tab.button_free_text')
+                                        : t(`farming_tab.${selectFarmingButtonText(buyPrice, veggDiscountedPrice)}`, {
+                                              eggValue: toEggs(buyPrice as integer).toFixed(2),
+                                              vEggsValue: toEggs(veggDiscountedPrice as integer).toFixed(2),
+                                          })}
                                     {diffrence !== undefined && (
                                         <span className={st.tooltip}>
-                                            {t('mutantpage.farming_tab.insufficient_funds_text', {
+                                            {t('farming_tab.insufficient_funds_text', {
                                                 value: Math.abs(Number(diffrence)).toFixed(2),
                                             })}
                                         </span>
@@ -125,11 +123,9 @@ const TabFarming: FC = () => {
                             )}
 
                             <Text transparent as="p" align="center" size="small" className={st.warningText}>
-                                {!userHasMutariums && t('mutantpage.farming_tab.automatically_purchase')}
+                                {!userHasMutariums && t('farming_tab.automatically_purchase')}
 
-                                <Text block>
-                                    {t('mutantpage.farming_tab.transaction_fee', { value: TRANSACTION_FEE })}
-                                </Text>
+                                <Text block>{t('farming_tab.transaction_fee', { value: TRANSACTION_FEE })}</Text>
                             </Text>
                         </>
                     )}

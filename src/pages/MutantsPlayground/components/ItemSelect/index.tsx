@@ -10,7 +10,7 @@ const ItemSelect: FC<{ setSelectedCosmetics: (cosmetic: string[]) => void; selec
     setSelectedCosmetics,
     selectedCosmetics,
 }) => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('MutantsPlaygroundPage');
     const [isShown, setShown] = useState<boolean>(false);
     const itemList = getCosmetics();
     const handleSelect = (item: string) => {
@@ -22,14 +22,14 @@ const ItemSelect: FC<{ setSelectedCosmetics: (cosmetic: string[]) => void; selec
     return (
         <div className={st.itemSelect}>
             <Modal isShown={isShown} onClose={() => setShown(false)} className={st.modal}>
-                <h1>{t('mutants_playground.item_select.title')}</h1>
+                <h1>{t('item_select.title')}</h1>
                 <div className={st.items}>
                     {itemList.map((item) => (
                         <img onClick={() => handleSelect(item)} key={item} src={getCosmeticImages(item)} />
                     ))}
                 </div>
             </Modal>
-            <Button onClick={() => setShown(true)}>{t('mutants_playground.item_select.title')}</Button>
+            <Button onClick={() => setShown(true)}>{t('item_select.title')}</Button>
         </div>
     );
 };

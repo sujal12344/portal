@@ -1,0 +1,80 @@
+{
+    "go_to_calendar": "Go to calendar",
+    "blocked_users": "Blocked users -",
+    "showing": "Showing",
+    "entries": "entries",
+    "buttons": {
+        "submit": "Submit",
+        "block": "Block",
+        "unblock": "Unblock",
+        "pay": "Pay"
+    },
+    "address": "Address",
+    "is_submitted_cheater": "Is Submitted Cheater",
+    "opened_eggs": "Opened Eggs",
+    "not_paid_eggs": "Not Paid Eggs",
+    "paid_reward": "Paid Reward",
+    "remove_from_cheats": "Remove from Cheats",
+    "pay_unpaid_rewards": "Pay all Unpaid Rewards",
+    "date": "Date",
+    "eggs_count": "Eggs Count",
+    "reward": "Reward",
+    "calendar": {
+        "calendar_footer": {
+            "initial": "Initial",
+            "pending": "Pending",
+            "submitted": "Submitted",
+            "paying": "Paying",
+            "paid": "Paid",
+            "failed_to_pay": "Failed to Pay"
+        }
+    },
+    "hunt_caught_eggs_search": {
+        "placeholder": "Account address or Device ID"
+    },
+    "block_user_modal": {
+        "block_user": "Block User",
+        "user_address": "User Address",
+        "reward_amount": "Reward Amount",
+        "block_reason": "Block Reason",
+        "close": "Close",
+        "block": "Block"
+    },
+    "submit_reward_modal": {
+        "blocked_users": "Blocked users",
+        "submit": "Submit"
+    },
+    "pay_reward_modal": {
+        "will_be_paid": "Will be paid",
+        "users": "users",
+        "total_reward": "Total Reward",
+        "warning": "*Users without Ducks In Hunt will not be paid",
+        "pay": "Pay"
+    },
+    "hunt_caught_eggs_table": {
+        "number": "Number",
+        "egg_on_map": "Egg on Map",
+        "screenshot": "Screenshot",
+        "created_opened": "Created/Opened",
+        "rope": "Rope",
+        "received": "Received",
+        "paid": "Paid",
+        "reward": "Reward",
+        "receiver": "Receiver",
+        "no_data_found": "No data found"
+    },
+    "hunt_daily_caught_eggs_table": {
+        "hide_submitted_cheats": "Hide Submitted Cheats",
+        "hide_trustworthy": "Hide Trustworthy",
+        "show_referrer_buttons": "Show Referrer Buttons",
+        "number": "Number",
+        "user_address": "User Address",
+        "eggs": "Eggs",
+        "total_reward": "Total Reward",
+        "ducks_in_hunt": "Ducks in Hunt",
+        "cheats": "Cheats",
+        "referrer": "Referrer",
+        "approve_referrer": "Approve Referrer",
+        "no_data_found": "No data found"
+    }
+}

@@ -8,7 +8,7 @@ import classes from './RebirthOutcomes.module.css';
 import rebirthOutcomes from './config';
 
 const RebirthOutcomes = ({ animal }: { animal: AnimalType }): JSX.Element => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalPage');
     // const translationType = animal.toLowerCase();
 
     return (
@@ -16,10 +16,7 @@ const RebirthOutcomes = ({ animal }: { animal: AnimalType }): JSX.Element => {
             {rebirthOutcomes[animal].map((item) => (
                 <RebirthOutcomeWrapper key={`${item.title}-${item.chance}-${animal}`}>
                     <RebirthOutcome
-                        title={t(
-                            `rebirth.rebirth_tab.chances.${item.title}`,
-                            item.level ? { level: item.level } : null,
-                        )}
+                        title={t(`rebirth_tab.chances.${item.title}`, item.level ? { level: item.level } : null)}
                         img={item.img}
                         chance={item.chance ?? ''}
                         newChance={item.newChance}

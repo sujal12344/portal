@@ -1,5 +1,4 @@
-import ChanceGetDuck from '$/components/ChanceGetDuck';
-import ChanceGetMutant from '$/components/ChanceGetMutant';
+import ChanceGetAnimal from '$/components/ChanceGetDuck';
 import useChanceToGetAnimal from '$/hooks/animals/useChanceToGetAnimal';
 import useChanceToGetMutant from '$/hooks/mutant/useChanceToGetMutant';
 
@@ -11,14 +10,14 @@ const Breedability = ({ genotypes }: { genotypes: string[] }): JSX.Element => {
     if (genotypes[0].includes('MTNT') && genotypes[1].includes('MTNT')) {
         return (
             <div className={styles.breedabilityContaianer}>
-                <ChanceGetMutant data={possibleMutants} />
+                <ChanceGetAnimal data={possibleMutants} />
             </div>
         );
     }
 
     return (
         <div className={styles.breedabilityContaianer}>
-            <ChanceGetDuck data={possibleAnimals} />
+            <ChanceGetAnimal data={possibleAnimals} />
         </div>
     );
 };

@@ -1,5 +1,5 @@
 import { FC } from 'react';
-import { Trans, useTranslation } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 
 import { GuideLinks } from '$shared/utils/links';
 
@@ -16,20 +16,20 @@ interface Props {
 }
 
 const TokensItem: FC<Props> = ({ activeId, onClick }) => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('GuidePage');
 
     return (
         <GuideAccordionSummary
             id={GuideEnum.TOKENS}
-            title={t('guide_page.accordion.tokens.title')}
+            title={t('accordion.tokens.title')}
             activeId={activeId}
             onClick={onClick}
         >
-            <Trans i18nKey="guide_page.accordion.tokens.text" />
+            {t('accordion.tokens.text')}
 
             <div className={st.links}>
                 <ExternalLink href={GuideLinks.ExchangeTokens_2}>
-                    <Trans i18nKey="guide_page.accordion.tokens.links.get_or_exchange_tokens.title" />
+                    {t('accordion.tokens.links.get_or_exchange_tokens.title')}
                 </ExternalLink>
             </div>
         </GuideAccordionSummary>

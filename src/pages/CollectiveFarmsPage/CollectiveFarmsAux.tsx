@@ -42,7 +42,7 @@ const CollectiveFarmAux: FC<IProps> = ({
     setUpdatePageData,
 }) => {
     const { trade } = useTrade();
-    const { t } = useTranslation();
+    const { t } = useTranslation('CollectiveFarmsPage');
     const { authType, userAddress } = useAuth();
     const { tradeData, setTradeData } = useBuyWithCrypto();
     const [currentFarm, setFarm] = useState<ICollectiveFarms | null>(null);
@@ -161,8 +161,8 @@ const CollectiveFarmAux: FC<IProps> = ({
             showSuccessMessage(t, 'Trade successfully!');
 
             openSwalWrapper(SwalType.Simple, {
-                title: t(`collective_farms.invested_title`),
-                text: t(`collective_farms.invested_text`, {
+                title: t(`invested_title`),
+                text: t(`invested_text`, {
                     farmName,
                     amount: Math.ceil(tradeData.fromCount * DECIMALS[tradeData.cryptoFrom]) / 1e8,
                 }),
@@ -218,8 +218,8 @@ const CollectiveFarmAux: FC<IProps> = ({
                 <ModalHeader toggle={() => setFarm(null)}>
                     <Title>
                         {executeInvest && shouldInvest
-                            ? t(`collective_farms.invest_in`, { farmName: currentFarm?.title })
-                            : t(`collective_farms.trade_in`, { farmName: currentFarm?.title })}
+                            ? t(`invest_in`, { farmName: currentFarm?.title })
+                            : t(`trade_in`, { farmName: currentFarm?.title })}
                     </Title>
                 </ModalHeader>
                 <ModalBody className={modal.body}>
@@ -234,7 +234,7 @@ const CollectiveFarmAux: FC<IProps> = ({
                     <input
                         type="text"
                         className={modal.input}
-                        placeholder={t(`collective_farms.invest_modal_placeholder`)}
+                        placeholder={t(`invest_modal_placeholder`)}
                         maxLength={10}
                         value={eggValue}
                         onInput={(event: React.FormEvent<HTMLInputElement>) => {
@@ -263,7 +263,7 @@ const CollectiveFarmAux: FC<IProps> = ({
                         }}
                     />
                     <Button onClick={selectTransactionType} className={modal.button}>
-                        {executeInvest && shouldInvest ? t(`collective_farms.invest`) : t(`collective_farms.trade`)}
+                        {executeInvest && shouldInvest ? t(`invest`) : t(`trade`)}
                     </Button>
                 </ModalBody>
             </Modal>

@@ -27,7 +27,7 @@ const useTrade = (): {
     trade: (assetOut: string, minimum: number, amount: number, assetIn: string, amm: string) => void;
 } => {
     const { authType, userAddress } = useAuth();
-    const { t } = useTranslation();
+    const { t } = useTranslation('PoolPage');
     const invalidateQueryCache = useInvalidateQueryCache(
         AMMStatsQueryKey(),
         userWavesBalanceQueryKey(userAddress),

@@ -44,7 +44,7 @@ const Dropdown: FC<IProps> = ({
     onClick,
     onToggleOpen,
 }) => {
-    const { t } = useTranslation();
+    const { t } = useTranslation(['MarketplaceRentalPage', 'MarketplacePage'], { nsMode: 'fallback' });
     const { isOpen, ref, setOpen } = useToggleOpen(onToggleOpen);
 
     const { title = '' } = items.find(({ name }) => name === current) || {};

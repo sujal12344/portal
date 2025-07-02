@@ -21,7 +21,7 @@ import TotalItem from './TotalItem';
 
 const Statistics: FC = () => {
     const { selectedPool, detailsAssets } = useContext(BuyWithCryptoContext);
-    const { t } = useTranslation();
+    const { t } = useTranslation('PoolPage');
     const { isAuth } = useAuth();
 
     const {
@@ -74,11 +74,11 @@ const Statistics: FC = () => {
     return (
         <div className={st.container}>
             <div className={st.totals}>
-                <TotalItem title={t('pool.total_item.liquidity')} value={`$ ${liquidity.toFixed(2)}`} />
-                <TotalItem title={t('pool.total_item.volume')} value={`$ ${dailyVolume.toFixed(2)}`} />
-                <TotalItem title={t('pool.total_item.fees')} value={`$ ${dailyRevenue.toFixed(2)}`} />
+                <TotalItem title={t('total_item.liquidity')} value={`$ ${liquidity.toFixed(2)}`} />
+                <TotalItem title={t('total_item.volume')} value={`$ ${dailyVolume.toFixed(2)}`} />
+                <TotalItem title={t('total_item.fees')} value={`$ ${dailyRevenue.toFixed(2)}`} />
                 <TotalItem
-                    title={t('pool.total_item.APY')}
+                    title={t('total_item.APY')}
                     value={`${((dailyRevenue / liquidity) * 365 * 100).toFixed(2)}%`}
                 />
             </div>

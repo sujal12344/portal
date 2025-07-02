@@ -6,15 +6,15 @@ import TotalItem from '../TotalItem';
 import st from '../../Statistics.module.scss';
 
 const WalletsStatistics = (): JSX.Element => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('StatisticsPage');
     const { data: owners } = useOwnerData();
 
     return (
         <div className={st.container}>
-            <h2 className={st.label}>{t('statistics.all_time')}</h2>
+            <h2 className={st.label}>{t('all_time')}</h2>
             <div className={st.totals}>
                 <TotalItem
-                    title={t('statistics.wallets.users_with_nft')}
+                    title={t('wallets.users_with_nft')}
                     value={String(owners?.ownersAmount ? owners.ownersAmount : 0)}
                 />
             </div>

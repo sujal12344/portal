@@ -12,7 +12,7 @@ const ContentTextBox = (props: Props): JSX.Element => (
         {props.img && <img src={props.img} className="text-box__img" alt="text-box" />}
         {props.text && (
             <div className="text-box__text">
-                <Trans i18nKey={props.text} />
+                <Trans i18nKey={props.text} ns="LoginPage" />
             </div>
         )}
     </>

@@ -8,7 +8,7 @@ import Probability from './Probability';
 const Probabilities = (): JSX.Element => (
     <div className={classes.genesisDuckling__probability}>
         <div className={classes.genesisDuckling__probability__title}>
-            <Trans i18nKey="duckling_page.probability_title" />
+            <Trans i18nKey="probability_title" ns="DucklingPage" />
         </div>
         <div className={classes.genesisDuckling__probability__icons}>
             {CURRENT_GENESIS.map((genes) => (

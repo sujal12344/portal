@@ -40,7 +40,7 @@ const Converter = ({
     activeFromOption,
     activeToOption,
 }: Props): JSX.Element => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('PoolPage');
     const [fromCount, setFromCount] = useState<string | number>(currentValue.fromCount || 0);
 
     const handleChange = useCallback(
@@ -107,7 +107,7 @@ const Converter = ({
                 <CryptoInput
                     isEditable
                     isSelectOnClick
-                    label={t('pool.trade_modal.fromLabel')}
+                    label={t('trade_modal.fromLabel')}
                     count={fromCount}
                     onChange={handleChange}
                     className={st.input}
@@ -136,7 +136,7 @@ const Converter = ({
             <div className={st.lineWrapper}>
                 <CryptoInput
                     className={st.input}
-                    label={t('pool.trade_modal.toLabel')}
+                    label={t('trade_modal.toLabel')}
                     count={currentValue.toCount.toFixed(4)}
                 />
 

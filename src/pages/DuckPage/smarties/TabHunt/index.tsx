@@ -29,7 +29,7 @@ import RULES from './config';
 import useHuntHandlers from './hooks';
 
 const TabHunt: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalPage');
 
     const { data: glassesPrice } = useDappStatic(duckHuntService, 'accessItemPrice');
     const isHuntDisabled = useFeatureFlag('HUNT_DISABLED');
@@ -45,18 +45,18 @@ const TabHunt: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
     const eggsCapacity = `${Math.max(totalCapacity - laidEggs, 0)}/${totalCapacity}`;
     return (
         <>
-            <Header className={st.block} titleClassName={st.container} title={t('duckpage.hunt_tab.title')}>
+            <Header className={st.block} titleClassName={st.container} title={t('hunt_tab.title')}>
                 <ContentBlock>
                     <Title as="p" size="h3" className={st.container}>
-                        {t('duckpage.hunt_tab.rules.title')}
+                        {t('hunt_tab.rules.title')}
                     </Title>
 
                     <div className={st.textBlock}>
                         <BulletList items={RULES} className={st.container} />
                     </div>
 
-                    <ExternalLink className={st.link} href={t('duckpage.hunt_tab.rules.links.landing.href')}>
-                        {t('duckpage.hunt_tab.rules.links.landing.title')}
+                    <ExternalLink className={st.link} href={t('hunt_tab.rules.links.landing.href')}>
+                        {t('hunt_tab.rules.links.landing.title')}
                     </ExternalLink>
                 </ContentBlock>
             </Header>
@@ -74,13 +74,13 @@ const TabHunt: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
                                 setIsOpen={setIsOpen}
                             >
                                 <StatisticItem
-                                    title="duckpage.main_tab.in_duck_hunt.statistics.eggs_capacity"
+                                    title="main_tab.in_duck_hunt.statistics.eggs_capacity"
                                     value={eggsCapacity}
                                 />
                             </DuckEggCapacityModal>
                         )}
                         <Button fluid size="big" className={st.btnAddCapacity} onClick={openModal}>
-                            {t('duckpage.hunt_tab.btnAddCapacity')}
+                            {t('hunt_tab.btnAddCapacity')}
                         </Button>
 
                         <GlassesBlock />
@@ -92,15 +92,15 @@ const TabHunt: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
                         className={st.btn}
                         onClick={userHasGlasses ? handleSend : handleBuyAndSend}
                     >
-                        {t(`duckpage.hunt_tab.button_${userHasGlasses ? 'with' : 'without'}_glasses_text`, {
+                        {t(`hunt_tab.button_${userHasGlasses ? 'with' : 'without'}_glasses_text`, {
                             price: glassesPriceTitle,
                         })}
                     </Button>
 
                     <Text transparent as="p" align="center" size="small" className={st.warningText}>
-                        {!userHasGlasses && t('duckpage.hunt_tab.automatically_purchase')}
+                        {!userHasGlasses && t('hunt_tab.automatically_purchase')}
 
-                        <Text block>{t('duckpage.hunt_tab.transaction_fee', { value: TRANSACTION_FEE })}</Text>
+                        <Text block>{t('hunt_tab.transaction_fee', { value: TRANSACTION_FEE })}</Text>
                     </Text>
                 </LockedIfBusy>
             )}

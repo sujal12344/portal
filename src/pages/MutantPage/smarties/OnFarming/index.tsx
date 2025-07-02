@@ -29,7 +29,7 @@ const farmingData = (typeReward: string, claimed: number, toClaim: number) => {
 
 const OnFarming: FC = () => {
     const { nftId } = useRouteParams();
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalPage');
     const { data } = useMutantDetailsV2(nftId);
     const handleUnstake = useUnstakeHandler();
     const handleClaim = useClaimHandlers();
@@ -46,7 +46,7 @@ const OnFarming: FC = () => {
         <div className={st.content}>
             <ContentBlock>
                 <Title as="h3" size="h3" className={st.title}>
-                    {t('duckpage.main_tab.on_farming.title')}
+                    {t('main_tab.on_farming.title')}
                 </Title>
                 {Object.entries(data.farmingParams)?.map((item) => {
                     if (item[0] === 'stakedBefore') return null;
@@ -58,10 +58,10 @@ const OnFarming: FC = () => {
             {isOwnedByCurrentAddress && (
                 <>
                     <Button fluid className={st.btn} size="big" onClick={handleClaim} disabled={disabled}>
-                        {t('mutantpage.main_tab.on_farming.claim_btn')}
+                        {t('main_tab.on_farming.claim_btn')}
                     </Button>
                     <Button fluid className={st.btn} color="darkGray" size="big" onClick={handleUnstake}>
-                        {t('duckpage.main_tab.on_farming.unstake_btn')}
+                        {t('main_tab.on_farming.unstake_btn')}
                     </Button>
                 </>
             )}

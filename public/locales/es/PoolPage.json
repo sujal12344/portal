@@ -1,0 +1,57 @@
+{
+    "header": {
+        "trade": "Comercio",
+        "select": "Selecciona un pool"
+    },
+    "trade_modal": {
+        "title": "Comercio",
+        "submit": "Comerciar",
+        "price_impact": "Impacto en el precio",
+        "minimum_to_receive": "Mínimo para recibir",
+        "price_impact_tooltip": "La diferencia entre el precio del intercambio y el precio estimado debido al tamaño del comercio",
+        "fromLabel": "Vender",
+        "toLabel": "Comprar"
+    },
+    "deposit_modal": {
+        "títle": "Depósito",
+        "submit": "Depositar $ {{depositAmount}}",
+        "input_label": "Selecciona el porcentaje de tus activos",
+        "share": "Compartir: {{share}} %",
+        "available": "Disponible: {{available}}"
+    },
+    "withdraw_modal": {
+        "title": "Retirar liquidez",
+        "submit": "Retirar $ {{withdrawAmount}}",
+        "input_label": "Selecciona el porcentaje de activos que deseas retirar del pool",
+        "share": "Compartir: {{share}} %",
+        "in_usd": "$ {{available}}"
+    },
+    "total_item": {
+        "liquidity": "Liquidez",
+        "volume": "Volumen",
+        "fees": "Tarifas",
+        "APY": "APY"
+    },
+    "main": {
+        "my_pool_balance": {
+            "title": "Mi balance del pool",
+            "total_value": "Valor total",
+            "share_of_pool": "Participación del pool",
+            "withdraw": "Retirar",
+            "deposit": "Depósito"
+        },
+        "pool_composition": {
+            "title": "Composición del pool",
+            "asset": "Activo",
+            "weight": "Peso",
+            "balance": "Saldo",
+            "value": "Valor"
+        },
+        "lp_reward": {
+            "title": "Recompensa LP",
+            "claimed": "Reclamado",
+            "available": "Disponible para reclamar",
+            "claim": "Reclamar"
+        }
+    }
+}

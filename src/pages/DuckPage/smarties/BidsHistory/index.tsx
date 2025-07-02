@@ -19,7 +19,7 @@ interface IProps {
 }
 
 const BidsHistory: FC<IProps> = ({ className }) => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalPage');
 
     const { cancelBid } = useBidsData();
     const { previousAuctionBids } = useBids();
@@ -31,7 +31,7 @@ const BidsHistory: FC<IProps> = ({ className }) => {
     return (
         <div className={className}>
             <Text as="p" size="small" className={st.title}>
-                {t('duckpage.main_tab.bids_history')}
+                {t('main_tab.bids_history')}
             </Text>
 
             {previousAuctionBids.map(({ author, amount, auctionId, bidId, eggSell, status }) => (
@@ -49,7 +49,7 @@ const BidsHistory: FC<IProps> = ({ className }) => {
                             className={st.cancelBtn}
                             onClick={handleCancelBid(auctionId, bidId)}
                         >
-                            {t('duckpage.cancel_btn')}
+                            {t('cancel_btn')}
                         </Button>
                     )}
                 </div>

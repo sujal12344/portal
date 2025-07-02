@@ -34,7 +34,7 @@ const PetePage = (): JSX.Element => {
         return (
             <div className="duck-page night-theme">
                 <ContentWrapper>
-                    <Preloader topText="" isFullSize subText="duckpage.loading_data" textClass="mt-4" svgClass="mt-5" />
+                    <Preloader topText="" isFullSize subText="common.loading_data" textClass="mt-4" svgClass="mt-5" />
                 </ContentWrapper>
             </div>
         );

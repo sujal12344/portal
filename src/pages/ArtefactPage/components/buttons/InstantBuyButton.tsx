@@ -11,7 +11,7 @@ const InstantBuyButton = (): JSX.Element => {
 
     return (
         <ActionButton color="secondary" onClick={instantBuy} disabled={disabledInstantBuyBtn}>
-            <Trans i18nKey="duckpage.auction.buy_now" />
+            <Trans ns="AnimalPage" i18nKey="auction.buy_now" />
         </ActionButton>
     );
 };

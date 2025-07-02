@@ -1,6 +1,6 @@
 import cn from 'classnames';
 import { VFC } from 'react';
-import { Trans } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 import { useRecoilState } from 'recoil';
 
 import Button from '$/components/common/Button';
@@ -21,6 +21,7 @@ const Intro: VFC = () => {
     const deadline = useAppConfig('DUCK_HUNT', 'LAUNCH_DATE');
     const [isTimerFinished, setIsFinished] = useRecoilState(timerIsFinishedAtom);
     const finishTimer = useEffectiveCallback(() => setIsFinished(true));
+    const { t } = useTranslation('DuckHunt');
 
     return (
         <section className={st.container}>
@@ -29,7 +30,7 @@ const Intro: VFC = () => {
                     {isTimerFinished ? (
                         <div className={st.timerBlock}>
                             <Text size="small" uppercase>
-                                <Trans i18nKey="duck_hunt_landing.intro.timer_caption" />
+                                {t('intro.timer_caption')}
                             </Text>
 
                             <HuntText as="p" size="h5" color="black">
@@ -39,7 +40,7 @@ const Intro: VFC = () => {
                     ) : (
                         <>
                             <Button fluid size="medium" className={st.button} href={ROUTES.HUNT_MAP}>
-                                <Trans i18nKey="duck_hunt_landing.join" />
+                                {t('join')}
                             </Button>
 
                             {!isAuth && (
@@ -49,7 +50,7 @@ const Intro: VFC = () => {
                                     className={cn(st.button, st.transparent)}
                                     href={`${ROUTES.LOGIN}?returnUrl=${window.location.href}`}
                                 >
-                                    <Trans i18nKey="duck_hunt_landing.login" />
+                                    {t('login')}
                                 </Button>
                             )}
                         </>

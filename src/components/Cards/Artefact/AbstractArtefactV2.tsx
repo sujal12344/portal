@@ -43,7 +43,7 @@ const AbstractArtefact: FC<IProps> = ({
     isPageWithNoParams,
 }) => {
     const { assetId, name, boostValue } = artefact ?? {};
-    const { t } = useTranslation();
+    const { t } = useTranslation(['ArtefactsTypes', 'translations'], { nsMode: 'fallback' });
     const tags = useMemo(() => artefactService.getArtefactTags(artefact), [artefact]);
     const { userAddress } = useAuth();
     const { data: accountBoosters } = useFetchAccountBoosters(userAddress || '');
@@ -73,12 +73,13 @@ const AbstractArtefact: FC<IProps> = ({
         imgName = imgIndex === 0 ? imgName : imgName + imgIndex;
     }
 
-    const itemTitleKey = `artefacts.types.${name?.replaceAll('-', '_')?.toLowerCase()}.title`;
+    const itemTitleKey = `${name?.replaceAll('-', '_')?.toLowerCase()}.title`;
     const itemTitle = t(itemTitleKey);
     let itemDescription = (
         <Trans
-            i18nKey={`artefacts.types.${name?.replaceAll('-', '_')?.toLowerCase()}.description`}
+            i18nKey={`${name?.replaceAll('-', '_')?.toLowerCase()}.description`}
             values={artefact?.level ? { level: artefact.level } : {}}
+            ns="ArtefactsTypes"
         />
     );
 
@@ -127,7 +128,11 @@ const AbstractArtefact: FC<IProps> = ({
             <p className={st.text}>{itemDescription}</p>
             {!!boostValue && (
                 <p className={st.boosterValueText}>
-                    {t(`portfolio.artefact_boost_text`, { boostValue: `${boostValue / 10}%` })}
+                    <Trans
+                        ns="PortfolioPage"
+                        i18nKey={`artefact_boost_text`}
+                        values={{ boostValue: `${boostValue / 10}%` }}
+                    />
                 </p>
             )}
         </Card>

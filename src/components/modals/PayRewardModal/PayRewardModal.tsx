@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import dayjs from 'dayjs';
 import { Label } from 'reactstrap';
 
@@ -29,6 +30,7 @@ const PayRewardModal = ({
     totalReward: number;
     submit: () => void;
 }): JSX.Element => {
+    const { t } = useTranslation('AdminPages');
     const closeModal = useEffectiveCallback(() => setIsOpen(false));
 
     useOnEscapePress(isOpen ? closeModal : noop);
@@ -37,22 +39,22 @@ const PayRewardModal = ({
         <Modal isShown={isOpen} onClose={closeModal} className={classes.content}>
             <Title className={classes.title}>{dayjs(eggReward?.date).format(DATE)}</Title>
             <div>
-                <Label>Will be paid</Label>
+                <Label>{t('pay_reward_modal.will_be_paid')}</Label>
                 {'  '}
-                {usersCount ?? 0} users
+                {usersCount ?? 0} {t('pay_reward_modal.users')}
             </div>
             <div>
-                <Label>Total reward</Label>
+                <Label>{t('pay_reward_modal.total_reward')}</Label>
                 {'  '}
                 {totalReward / DECIMAL.SPICE} $SPICE
             </div>
-            <div className={classes.info}>*users without Ducks In Hunt will not be paid</div>
+            <div className={classes.info}>{t('pay_reward_modal.warning')}</div>
             <div className={classes.buttons}>
                 <Button color="black" onClick={closeModal}>
-                    Close
+                    {t('block_user_modal.close')}
                 </Button>
                 <Button color="rose" onClick={submit}>
-                    Pay
+                    {t('pay_reward_modal.pay')}
                 </Button>
             </div>
         </Modal>

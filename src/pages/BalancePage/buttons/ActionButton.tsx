@@ -12,7 +12,7 @@ interface Props {
 
 const ActionButton = ({ title, onClick }: Props): JSX.Element => (
     <Button fluid size="small" color="black" className={classes.btn} onClick={onClick}>
-        <Trans i18nKey={title} />
+        <Trans i18nKey={title} ns="BalancePage" />
     </Button>
 );
 

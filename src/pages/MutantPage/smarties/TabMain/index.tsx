@@ -21,7 +21,7 @@ import { getActions, getStatistics } from './config';
 
 const TabMain: FC = () => {
     const { nftId } = useRouteParams();
-    const { t, i18n } = useTranslation();
+    const { t, i18n } = useTranslation('AnimalPage');
 
     const { data } = useMutantDetailsV2(nftId);
     const parameters = useMutantParams(data);
@@ -43,7 +43,7 @@ const TabMain: FC = () => {
 
             <div className={st.buttonsContainer}>
                 <Title as="h2" size="h3" className={st.title}>
-                    {t('duckpage.main_tab.actions.title')}
+                    {t('main_tab.actions.title')}
                 </Title>
 
                 {getActions({ isOwnedByCurrentAddress, data, marketPrice, nftId, t }).map((item) => {

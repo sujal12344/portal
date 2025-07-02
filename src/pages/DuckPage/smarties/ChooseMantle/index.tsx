@@ -20,7 +20,7 @@ interface IProps {
 }
 
 const ChooseMantle: FC<IProps> = ({ mantles, selectedLevel, selectedMantleId, setUpgradeData }) => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalPage');
 
     const { isOpen: isBuyMantle, setOpen: setBuyMantle } = useToggleOpen();
 
@@ -51,7 +51,7 @@ const ChooseMantle: FC<IProps> = ({ mantles, selectedLevel, selectedMantleId, se
     return (
         <>
             <Title as="h3" size="h3" className={st.title}>
-                {t('duckpage.wars_tab.choose_mantle.title')}
+                {t('wars_tab.choose_mantle.title')}
             </Title>
 
             <div className={st.container}>
@@ -72,7 +72,7 @@ const ChooseMantle: FC<IProps> = ({ mantles, selectedLevel, selectedMantleId, se
             <div className={st.container}>
                 {!isBuyMantle && (
                     <Button fluid size="big" color="darkGray" onClick={handleShowBuyMantle}>
-                        {t('duckpage.wars_tab.choose_mantle.buy_btn')}
+                        {t('wars_tab.choose_mantle.buy_btn')}
                     </Button>
                 )}
 

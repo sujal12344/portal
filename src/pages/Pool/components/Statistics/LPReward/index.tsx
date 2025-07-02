@@ -29,7 +29,7 @@ const LPReward: FC<Props> = ({
     availableToClaimByAsset,
     onClaim,
 }) => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('PoolPage');
     const { isAuth } = useAuth();
 
     const handleClaimButtonClick = useEffectiveCallback(() => {
@@ -38,7 +38,7 @@ const LPReward: FC<Props> = ({
 
     return (
         <div className={cn(st.container, 'pool-item-event', { [st.disabled]: disabled })}>
-            <div className={st.title}>{t('pool.main.lp_reward.title')}</div>
+            <div className={st.title}>{t('main.lp_reward.title')}</div>
 
             <div className={st.info}>
                 <Tooltip
@@ -47,7 +47,7 @@ const LPReward: FC<Props> = ({
                         <div className={st.infoItem}>
                             <div className={st.infoLabel}>
                                 <Icon className={st.icon} item={arrow} />
-                                {t('pool.main.lp_reward.claimed')}
+                                {t('main.lp_reward.claimed')}
                             </div>
                             <div className={st.infoValue}>${alreadyClaimed.toFixed(2)}</div>
                         </div>
@@ -68,7 +68,7 @@ const LPReward: FC<Props> = ({
                         <div className={st.infoItem}>
                             <div className={st.infoLabel}>
                                 <Icon className={st.icon} item={check} />
-                                {t('pool.main.lp_reward.available')}
+                                {t('main.lp_reward.available')}
                             </div>
                             <div className={cn(st.infoValue, st.available)}>${availableToClaim.toFixed(2)}</div>
                         </div>
@@ -86,7 +86,7 @@ const LPReward: FC<Props> = ({
 
             <div className={st.actionButton}>
                 <Button className={st.button} fluid color="white" onClick={handleClaimButtonClick} disabled={!isAuth}>
-                    <Trans i18nKey="pool.main.lp_reward.claim" />
+                    <Trans ns="PoolPage" i18nKey="main.lp_reward.claim" />
                 </Button>
             </div>
         </div>

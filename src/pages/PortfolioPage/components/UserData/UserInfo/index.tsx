@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 
 const UserInfo = ({ userAddress }: { userAddress: string }): JSX.Element => {
     const [tooltipOpen, setTooltipOpen] = useState(false);
-    const { t } = useTranslation();
+    const { t } = useTranslation('PortfolioPage');
     useEffect(() => {
         if (tooltipOpen) {
             const timer = setTimeout(() => {
@@ -34,7 +34,7 @@ const UserInfo = ({ userAddress }: { userAddress: string }): JSX.Element => {
                 {userAddress}
             </button>
             <Tooltip target="address-button" isOpen={tooltipOpen}>
-                {t('portfolio.tooltips.address_copied')}
+                {t('tooltips.address_copied')}
             </Tooltip>
             <UserExperience />
             <div className={st.userInfoActionsContainer}>

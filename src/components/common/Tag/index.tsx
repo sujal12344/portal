@@ -19,7 +19,7 @@ export interface IProps {
 }
 
 const Tag: FC<IProps> = ({ children, title, className, size = 'small', theme = '', tooltipText, isMutant = false }) => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('PortfolioPage');
     const tag = (
         <Text className={cn(st.tag, st[size], st[theme], className)} color="white" size="small">
             {title || children}
@@ -30,7 +30,7 @@ const Tag: FC<IProps> = ({ children, title, className, size = 'small', theme = '
         const tText = tooltipText.split('\n');
         const geneClass = tText[0];
         const genes = tText[1];
-        let genePairs: string[] = [];
+        const genePairs: string[] = [];
 
         for (let i = 0; i < genes.length; i++) {
             genePairs.push(`${geneClass[i]}${genes[i]}${[i]}`);
@@ -40,8 +40,8 @@ const Tag: FC<IProps> = ({ children, title, className, size = 'small', theme = '
             <Tooltip position="top" target={tag}>
                 <div className={st.geneContainer}>
                     <div className={st.geneTitle}>
-                        <p>{t('portfolio.tooltips.mutant_gene.gene_class')}</p>
-                        <p>{t('portfolio.tooltips.mutant_gene.gene')}</p>
+                        <p>{t('tooltips.mutant_gene.gene_class')}</p>
+                        <p>{t('tooltips.mutant_gene.gene')}</p>
                     </div>
                     <div className={st.geneContainer}>
                         {genePairs.map((gene) => {

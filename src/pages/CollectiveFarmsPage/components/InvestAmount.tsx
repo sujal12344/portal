@@ -7,11 +7,11 @@ interface IProps {
 }
 
 const InvestAmount: FC<IProps> = ({ errorInAmount }) => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('CollectiveFarmsPage');
     return (
         <div>
             <label htmlFor="#investment-amount" className="mb-2">
-                {t(`collective_farms.invest_modal_text`)}
+                {t(`invest_modal_text`)}
             </label>
             {errorInAmount && <Alert>{errorInAmount}</Alert>}
         </div>

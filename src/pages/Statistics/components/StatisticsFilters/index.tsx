@@ -1,7 +1,7 @@
 import { ChangeEvent } from 'react';
 import st from '../../Statistics.module.scss';
 import { useSearchParams } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
+import { useTranslation, Trans } from 'react-i18next';
 
 const StatisticsFilters = ({
     sortOptArr,
@@ -15,7 +15,7 @@ const StatisticsFilters = ({
     filterByTimePeriod?: boolean;
 }) => {
     const [searchParams, setSearchParams] = useSearchParams();
-    const { t } = useTranslation();
+    const { t } = useTranslation('StatisticsPage');
 
     const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLSelectElement>, param: string) => {
         const newParams = new URLSearchParams(searchParams);
@@ -45,13 +45,13 @@ const StatisticsFilters = ({
                         onChange={(e) => handleChange(e, 'time')}
                     >
                         <option key={'allTime'} value={'allTime'}>
-                            {t('statistics.all_time')}
+                            {t('all_time')}
                         </option>
                         <option key={'lastMonth'} value={'lastMonth'}>
-                            {t('statistics.last_month')}
+                            {t('last_month')}
                         </option>
                         <option key={'last24h'} value={'last24h'}>
-                            {t('statistics.last_24_hours')}
+                            {t('last_24_hours')}
                         </option>
                     </select>
                 )}
@@ -64,7 +64,7 @@ const StatisticsFilters = ({
                     >
                         {sortOptArr.map((option) => (
                             <option key={option} value={option.toLowerCase()}>
-                                {t('portfolio.filters.sort_by')} {t(`statistics.filters.${option}`)}
+                                <Trans i18nKey="filters.sort_by" ns="PortfolioPage" /> {t(`filters.${option}`)}
                             </option>
                         ))}
                     </select>
@@ -79,7 +79,7 @@ const StatisticsFilters = ({
                         <option value="all">All Types</option>
                         {filterOptArr.map((option) => (
                             <option key={option} value={option.toLowerCase()}>
-                                {t(`statistics.filters.${option}`)}
+                                {t(`filters.${option}`)}
                             </option>
                         ))}
                     </select>

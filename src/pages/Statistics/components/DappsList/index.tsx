@@ -8,13 +8,12 @@ import Pagination from '../Pagination';
 import StatisticsFilters from '../StatisticsFilters';
 import { useLocation } from 'react-router-dom';
 import { filteredAndSortedDapps, formatDappTitle } from '../../utils';
-import { useTranslation } from 'react-i18next';
+import { Trans } from 'react-i18next';
 import { Tooltip } from 'reactstrap';
 import React from 'react';
 
 const DappsList: FC = () => {
     const { data: dapps = {} } = useDappsList();
-    const { t } = useTranslation();
     const [currentPage, setCurrentPage] = useState(1);
     const location = useLocation();
     const [tooltipOpen, setTooltipOpen] = useState(false);
@@ -63,7 +62,7 @@ const DappsList: FC = () => {
                                 }}
                             />
                             <Tooltip target="address-item" isOpen={tooltipOpen}>
-                                {t('portfolio.tooltips.address_copied')}
+                                <Trans i18nKey="tooltips.address_copied" ns="PortfolioPage" />
                             </Tooltip>
                         </React.Fragment>
                     ))}

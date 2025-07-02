@@ -19,7 +19,7 @@ const AcceptHighestBidButton = (): JSX.Element => {
 
     return (
         <ActionButton onClick={acceptHighestBid} disabled={currentAuctionOpenBids.length === 0}>
-            <Trans i18nKey="duckpage.auction.accept_highest" />
+            <Trans ns="AnimalPage" i18nKey="auction.accept_highest" />
         </ActionButton>
     );
 };

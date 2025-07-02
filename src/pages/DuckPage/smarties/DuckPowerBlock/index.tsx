@@ -10,7 +10,7 @@ import st from './DuckPowerBlock.module.scss';
 import DuckPowerItem from './DuckPowerItem';
 
 const DuckPowerBlock: FC = () => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalPage');
     const { nftId } = useParams<{ nftId: duckId }>();
     const {
         data,
@@ -21,19 +21,19 @@ const DuckPowerBlock: FC = () => {
     return (
         <ContentBlock noPadding>
             <Title as="p" size="h3" className={st.container}>
-                {t('duckpage.hunt_tab.power.title')}
+                {t('hunt_tab.power.title')}
             </Title>
 
             <div className={st.data}>
-                <DuckPowerItem title="duckpage.hunt_tab.power.perDay" value={dailyLimit} withBrilliant />
+                <DuckPowerItem title="hunt_tab.power.perDay" value={dailyLimit} withBrilliant />
                 <DuckPowerItem
-                    title="duckpage.hunt_tab.power.total"
+                    title="hunt_tab.power.total"
                     value={`${Math.max(totalCapacity - laidEggs, 0)}/${totalCapacity}`}
                     withBrilliant
                 />
                 <DuckPowerItem
-                    title="duckpage.hunt_tab.power.radius"
-                    value={t('duckpage.hunt_tab.power.km', { value: (maxRadius / 1000).toFixed(2) })}
+                    title="hunt_tab.power.radius"
+                    value={t('hunt_tab.power.km', { value: (maxRadius / 1000).toFixed(2) })}
                 />
             </div>
         </ContentBlock>

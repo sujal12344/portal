@@ -43,7 +43,7 @@ const statisticsTabs = [
 ];
 
 const Pool: FC = () => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('StatisticsPage');
     const { option } = useParams<IParams>();
     const navigate = useNavigate();
     const { data: eggsData } = useEggsData();
@@ -64,14 +64,14 @@ const Pool: FC = () => {
         <div className={st.pool}>
             <Header />
             <div className={st.containerCent}>
-                <h2 className={st.label}>{t('statistics.total_item.circulating_eggs')}</h2>
+                <h2 className={st.label}>{t('total_item.circulating_eggs')}</h2>
                 <div className={st.totalsCent}>
                     <TotalItem
-                        title={t('statistics.total_item.total_circulating_eggs')}
+                        title={t('total_item.total_circulating_eggs')}
                         value={String(eggsData ? eggsData.totalCirculatingEggs.toFixed(4) : 0)}
                     />
                     <TotalItem
-                        title={t('statistics.total_item.max_eggs_supply')}
+                        title={t('total_item.max_eggs_supply')}
                         value={String(eggsData?.maxEggsSupply.toFixed(4) || 600_000)}
                     />
                 </div>
@@ -87,7 +87,7 @@ const Pool: FC = () => {
                         onClick={() => handleTabChange(key)}
                         disabled={false}
                     >
-                        {t(`statistics.title.${key}`)}
+                        {t(`title.${key}`)}
                     </NavItem>
                 ))}
             </Nav>

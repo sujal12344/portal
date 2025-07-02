@@ -55,11 +55,11 @@ const Header: FC = () => {
                 </div>
 
                 <Button className={st.button} color="yellow" onClick={handleSelectButtonClick} disabled={!isAuth}>
-                    <Trans i18nKey="pool.header.select" />
+                    <Trans ns="PoolPage" i18nKey="header.select" />
                 </Button>
 
                 <Button className={st.button} color="yellow" onClick={handleTradeButtonClick} disabled={!isAuth}>
-                    <Trans i18nKey="pool.header.trade" />
+                    <Trans ns="PoolPage" i18nKey="header.trade" />
                 </Button>
             </div>
             <TradeModal isOpen={isTradeModalOpen} setIsOpen={setIsTradeModalOpen} />

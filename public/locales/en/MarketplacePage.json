@@ -1,0 +1,242 @@
+{
+    "statistics": "Statistics",
+    "sort_by": "Sort by:",
+    "background_color": "Background Color",
+    "select_all": "Select all",
+    "unselect_all": "Unselect all",
+    "generations": "Generations",
+    "artefactTypes": "Types",
+    "eggs": "EGGs",
+    "waves": "WAVES",
+    "breeding": "Breeding",
+    "can_breed": "Can breed",
+    "sterile": "Sterile",
+    "color": "Color",
+    "exchange_error": "Unable to load dollar values, try again later",
+    "you_bought_mantle": "Congratulations, you have successfully bought a new mantle!",
+    "duck_item": {
+        "sell_for": "Sell for",
+        "initial_price": "Initial price",
+        "initial_price_description": "Initial price set a minimum amount of WAVES to make a bid",
+        "buyout_price": "Buyout price",
+        "ducks_with_same_genes": "Ducks with same genes",
+        "same_by_gene_and_color": "Same ducks by gene (and color)",
+        "egg_production": "EGG production (per month)",
+        "highest_bid": "Highest bid",
+        "your_bid": "Your bid",
+        "place_bid": "Place a bid",
+        "buy_now": "Buy now"
+    },
+    "background_colors": {
+        "yellow": "Yellow",
+        "blue": "Blue",
+        "red": "Red",
+        "green": "Green",
+        "jackpot": "Jackpot",
+        "universal": "Universal",
+        "rock": "Rock",
+        "grass": "Grass",
+        "sand": "Sand",
+        "dirt": "Dirt",
+        "radioactive": "A",
+        "break_yard": "B",
+        "cyber": "C",
+        "damask": "D",
+        "galact": "G",
+        "purple": "Purple"
+    },
+    "tab_names": {
+        "ducks": "Ducks",
+        "items": "Items",
+        "my_bids": "My bids",
+        "all_offers": "All offers"
+    },
+    "no_ducks_by_filters": "There are no ducks with selected filter properties",
+    "has_genes": {
+        "title": "Has Genes",
+        "elon": "A (Elon)",
+        "satoshi": "B (Satoshi)",
+        "doge": "C (Doge)",
+        "bogdanoff": "D (Bogdanoff)",
+        "chad": "E (Chad)",
+        "harold": "F (Harold)",
+        "pepe": "G (Pepe)",
+        "el_risitas": "H (El Risitas)",
+        "druck": "I (Druck)",
+        "drama_queen": "K (Drama Queen)",
+        "o_sensei": "L (Ō Sensei)",
+        "puking_cat": "M (Cough Duck)",
+        "vibing": "N (Vibing Duck)",
+        "brokie": "O (Brokie Duck)",
+        "gym": "P (Gym Duck)",
+        "duxplorer": "Z (Duxplorer Nerd)",
+        "earth": "A (Earthshield Protector)",
+        "aqua": "B (Aquaflow Sentinel)",
+        "lunar": "I (Lunar Turturem)",
+        "flame": "C (Flameheart Guardian)",
+        "wind": "D (Windwhisper Warden)",
+        "wood": "E (Arbor Shell Defender)",
+        "gold": "F (Aurelian Tortoisescale)",
+        "ice": "G (Glaciradiantus)",
+        "radiation": "H (Plutortoise)",
+        "caracol": "A (Caracol Knight)",
+        "lynx": "B (Lynx Squire)",
+        "cat": "C (Cat Peasant)",
+        "tiger": "D (Tiger Baron)",
+        "lion": "E (Lion Lord)",
+        "bulldog": "A (Bulldog Encryptor)",
+        "shepherd": "B (Shepherd Prototype)",
+        "shiba": "C (Shiba Machina)",
+        "chihuahua": "D (Chihuahua Cyclotron)",
+        "beaglebyte": "E (Beaglebyte Prime)",
+        "dalmatian": "F (Quantum Dalmatian)",
+        "ratty": "A (Ratty Rocky)",
+        "blackie": "B (Blackie Beaks)",
+        "wild": "C (Wild Birdie)",
+        "chip": "D (Chip Feathers)"
+    },
+    "has_achievements": {
+        "title": "Has Achievements",
+        "yes": "Yes",
+        "no": "No"
+    },
+    "bids": "Bids",
+    "description": "All the Arkimals and items for sale are displayed here.",
+    "trading_chat": "Traders chat in Telegram",
+    "trading_chat_link": "https://t.me/ducks_market?ref=wavesducks.com",
+    "tabs": {
+        "offers": "Offers",
+        "bids": "My bids"
+    },
+    "order_by": {
+        "rarity": "Rarity",
+        "highest_bid": "Highest bid",
+        "price": "Price",
+        "buyout_price": "Buyout price",
+        "initial_price": "Initial price",
+        "est_payback": "Estimated payback",
+        "est_reward": "Estimated Reward",
+        "speed": "Speed",
+        "weight": "Weight",
+        "control": "Control",
+        "eggs_per_day": "EGGs per day",
+        "egg_production": "EGG production",
+        "generation": "Generation",
+        "color": "Background color",
+        "name": "Name",
+        "genes": "Genes",
+        "hatch_date": "Hatch date",
+        "farm_power": "Farm Power"
+    },
+    "things": {
+        "ducks": "Ducks",
+        "canines": "Canines",
+        "felines": "Felines",
+        "eagles": "Eagles",
+        "items": "Items",
+        "store": "Store",
+        "turtles": "Turtles",
+        "mutants": "Mutants"
+    },
+    "budget": "Budget <yellow>{{from}}</yellow> to <yellow>{{to}}</yellow> WAVES",
+    "farmPower": "Farm Power <yellow>{{from}}</yellow> to <yellow>{{to}}</yellow>",
+    "rarity": "Rarity <yellow>{{from}}</yellow> to <yellow>{{to}}</yellow>",
+    "strategy": "Strategy",
+    "strategies": {
+        "just_to_have": {
+            "title": "Just to have",
+            "content": "<blue>Ducks at their core</blue>, selected according to your budget and preferences. Find out more about games and strategies in our <guide>Guide</guide>"
+        },
+        "farming": {
+            "title": "Farming",
+            "content": "<blue>Passive income strategy</blue> where by placing a duck on a perch on a farm you receive regular rewards. Size of reward depends on a duck’s <magenta>rarity, genes and total number</magenta> of ducks in the farming.<br /><guide>Guide</guide>"
+        },
+        "collection": {
+            "title": "Collection",
+            "content": "<blue>Strategy in building a collection</blue> of rare and unique ducks made in collaboration with the most popular Arkimals players and artists."
+        },
+        "duck_hunt": {
+            "title": "Duck Hunt",
+            "content": "<blue>Hunt for rewards</blue> hidden all around you in AR. You will need a mobile device with GPS to <magenta>locate and capture Golden Eggs</magenta>, which appear as if they are in your real-world location.<br /><guide>Guide</guide>"
+        }
+    },
+    "deal_type": {
+        "title": "Deal type",
+        "instant": "Instant",
+        "auction": "Auction"
+    },
+    "advanced_filters": "Advanced Filters",
+    "buyout_price": "Buyout Price",
+    "initial_price": "Initial Price",
+    "price": "Price",
+    "empty_issue": "No ducks were found matching selected parameters.",
+    "empty_issue_animals": "No {{animalType}} were found matching selected parameters.",
+    "reset_filters_text": "Reset filters and try again",
+    "reset_filters": "Reset filters",
+    "card_content": {
+        "farming": {
+            "title": "Farming power",
+            "value": "{{value}} EGG/mo"
+        },
+        "duckhunt": {
+            "per_day": "Per day"
+        }
+    },
+    "card_button": {
+        "farming": {
+            "title": "Est. payback",
+            "value": "{{value}} months",
+            "duck": "Duck",
+            "duck_with_perch": "Duck + Perch",
+            "unused_perch": "You have an unused perch of this color, so you will need less investments",
+            "unused_suit": "You have an unused suite, so you will need less investments",
+            "glasses": "AR Glasses for sending Duck to a game included in the price "
+        },
+        "est_reward": "Est. Reward/mo",
+        "earning_token": "Earning token",
+        "duck_hunt": {
+            "total": "Total",
+            "duck_with_glasses": "Duck + Glasses"
+        },
+        "payback": "Est. payback in {{value}} mo"
+    },
+    "connection_type": {
+        "back": "Back",
+        "head": "Head",
+        "helmet": "Helmet",
+        "mask": "Mask",
+        "accessory": "Accessory",
+        "left_wing": "Left Wing",
+        "right_wing": "Right Wing",
+        "house": "House",
+        "top": "Outerwear",
+        "tail": "Tail",
+        "pet": "Pet",
+        "consumable": "Consumable",
+        "mantle": "Mantle"
+    },
+    "cataloguePlacement": "Catalogue",
+    "uniqueGenes": "Unique Genes",
+    "auction": {
+        "confirm_auction_cancel": "Are you sure you want to cancel current auction? You won't be able to accept any bids.",
+        "confirm_auction_cancel_btn": "Yes, cancel auction!",
+        "started": "An auction has successfully started!",
+        "canceled": "An auction has successfully canceled!",
+        "bid_placed": "Your bid was successfully placed!",
+        "bought_instantly": "You have successfully bought the NFT. Congratulations!",
+        "canceled_auction": "You have successfully canceled the auction!",
+        "canceled_bid": "You have canceled the bid!",
+        "accept_highest": "Accept the highest",
+        "previous_auctions": "Previous Auctions",
+        "current_auction": "Current Auction",
+        "buyout_price": "Buyout Price",
+        "buy_now": "Buy Now",
+        "no_bids_yet": "There are no bids yet...",
+        "fee_warning": "{{ feeAmount }}% of a deal will be taken as a fee by the smart contract according to the ",
+        "bid_accepted": "You have successfully accepted the bid!",
+        "initial_price_description": "This is the minimum amount of a bid",
+        "buyout_price_description": "User who pays this price can get this duck instantly without your approvement",
+        "comment_label": "Comment (optional)",
+        "comment_description": "Tell something important to your potential buyers"
+    }
+}

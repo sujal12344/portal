@@ -50,8 +50,8 @@ const Remove: FC<IProps> = ({ name }) => {
     return (
         <IsolatedScroll className={st.selection}>
             <label className={st.removeTitle}>{t('cosmetic.burn_item')}</label>
-            <input type="radio" value="true" name="burn-item" onClick={handleRadioClick} /> True
-            <input type="radio" value="false" name="burn-item" onClick={handleRadioClick} /> False
+            <input type="radio" value="true" name="burn-item" onClick={handleRadioClick} /> {t('true')}
+            <input type="radio" value="false" name="burn-item" onClick={handleRadioClick} /> {t('false')}
             <RemoveItem userChoice={userChoice} roboDuckId={roboDuckId} nameItem={nameItem} closeButton={closeButton} />
         </IsolatedScroll>
     );

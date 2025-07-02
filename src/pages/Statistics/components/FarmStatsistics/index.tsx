@@ -7,11 +7,11 @@ import st from '../../Statistics.module.scss';
 import TotalItem from '../TotalItem';
 
 const FarmStatistics: FC = () => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('StatisticsPage');
     const { data: farmStatsList = [] } = useFarmStats();
     return (
         <div className={st.container}>
-            <h2 className={st.label}>{t('statistics.farm-stats.title')}</h2>
+            <h2 className={st.label}>{t('farm-stats.title')}</h2>
             <div className={st.totals}>
                 {farmStatsList.map((farmStats, i) => (
                     <div key={`${farmStats.getId()}_${i + 1}`}>

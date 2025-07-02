@@ -31,7 +31,7 @@ import { ANIMAL_TYPE_BY_PREFIX } from '$shared/constants';
 import { ANIMAL_PREFIXES } from '$shared/enums';
 
 const BreedingButton = ({ path }: { path: string }): JSX.Element => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalBreedingPage');
     const { selectedShelf } = useContext(breedingContext);
     const animalName = singularize(path).toUpperCase() as AnimalType;
     const [isLoading, setIsLoading] = useState(false);
@@ -162,7 +162,7 @@ const BreedingButton = ({ path }: { path: string }): JSX.Element => {
         toEggs(duckSpiceNeeded) as integer,
     );
 
-    const buttonTextMutants = t('breeding.breed_button.two_payments', {
+    const buttonTextMutants = t('components.breed_button.two_payments', {
         firstPayment: fixFloatRoundUp(mutantEggPrice as integer, { maxDecimals: 4 }),
         secondPayment: fixFloatRoundUp(mutantSpicePrice as integer, { maxDecimals: 4 }),
         assetType: 'EGG',

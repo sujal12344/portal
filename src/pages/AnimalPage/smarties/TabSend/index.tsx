@@ -34,7 +34,7 @@ const TabSend: FC<PropsTabSend> = ({ animal }) => {
     const navigate = useNavigate();
     const queryClient = useQueryClient();
     const { nftId = '' } = useParams<{ nftId: string }>();
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalPage');
 
     const [recipient, setRecipient] = useState('');
 
@@ -60,7 +60,7 @@ const TabSend: FC<PropsTabSend> = ({ animal }) => {
 
                 navigate(getUrl(ROUTES[animal], { nftId, tab: ETurtleTabs.MAIN }));
 
-                showSuccessMessage(t, 'duckpage.token_sent');
+                showSuccessMessage(t, 'token_sent');
             } catch (err) {
                 showError(err, t);
             }
@@ -75,23 +75,23 @@ const TabSend: FC<PropsTabSend> = ({ animal }) => {
 
     return (
         <>
-            <Header title={t('duckpage.send_tab.title')} titleClassName={st.title} />
+            <Header title={t('send_tab.title')} titleClassName={st.title} />
 
             <LockedIfBusy className={st.lockedContainer} animalType={animal}>
                 <Text as="p" className={st.warning}>
-                    {t('duckpage.send_tab.warning')}
+                    {t('send_tab.warning')}
                 </Text>
 
                 <Input
                     containerClassName={st.input}
                     name="address"
                     value={recipient}
-                    label={t('duckpage.send_tab.field_placeholder')}
+                    label={t('send_tab.field_placeholder')}
                     onChange={handleChangeRecipient}
                 />
 
                 <Button fluid size="big" onClick={handleSend}>
-                    {t('duckpage.send_tab.button_text', { value: 0.001 })}
+                    {t('send_tab.button_text', { value: 0.001 })}
                 </Button>
             </LockedIfBusy>
         </>

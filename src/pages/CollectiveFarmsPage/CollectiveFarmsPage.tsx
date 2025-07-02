@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { Trans, useTranslation } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { Alert, CardColumns } from 'reactstrap';
 import Swal from 'sweetalert2';
@@ -27,7 +27,7 @@ import transactionService from '$/services/api/transaction';
 const SwalWithReact = withReactContent(Swal);
 
 const CollectiveFarmsPage: React.FC = () => {
-    const { t } = useTranslation('translations');
+    const { t } = useTranslation(['CollectiveFarmsPage', 'translations'], { nsMode: 'fallback' });
     const { userAddress, authType } = useAuth();
     const navigate = useNavigate();
     const { data: collectiveFarms = [] } = useCollectiveFarmList();
@@ -42,11 +42,11 @@ const CollectiveFarmsPage: React.FC = () => {
         (amount: string) => {
             const amountFloat = parseFloat(amount.replace(',', '.'));
             if (Number.isNaN(amountFloat)) {
-                return { valid: false, value: 0, error: t('collective_farms.error_invalid_number') };
+                return { valid: false, value: 0, error: t('error_invalid_number') };
             }
             const amountInt = Math.trunc(amountFloat * 1e8);
             if (amountInt < 1e6) {
-                return { valid: false, value: 0, error: t('collective_farms.error_minimum', { min: '0.01' }) };
+                return { valid: false, value: 0, error: t('error_minimum', { min: '0.01' }) };
             }
             setAmountToInvestState(amountInt);
             setErrorInAmount(null);
@@ -62,11 +62,11 @@ const CollectiveFarmsPage: React.FC = () => {
                 const farmName = farm ? farm.title : '';
 
                 SwalWithReact.fire({
-                    title: t('collective_farms.invest_in', { farmName }),
+                    title: t('invest_in', { farmName }),
                     html: (
                         <div>
                             <label htmlFor="investment-amount" className="mb-2">
-                                {t('collective_farms.invest_modal_text')}
+                                {t('invest_modal_text')}
                             </label>
                             {errorInAmount && <Alert>{errorInAmount}</Alert>}
                         </div>
@@ -74,11 +74,11 @@ const CollectiveFarmsPage: React.FC = () => {
                     input: 'number',
                     inputAttributes: {
                         autocapitalize: 'off',
-                        placeholder: t('collective_farms.invest_modal_placeholder'),
+                        placeholder: t('invest_modal_placeholder'),
                         step: '0.01',
                     },
                     showCloseButton: true,
-                    confirmButtonText: t('collective_farms.invest'),
+                    confirmButtonText: t('invest'),
                     showLoaderOnConfirm: true,
                     customClass: { container: 'swal-modal-footer-blue-center', popup: 'pl-2 pr-2 pt-2 pb-4' },
                     preConfirm: (amount: string) => {
@@ -100,8 +100,8 @@ const CollectiveFarmsPage: React.FC = () => {
 
                             await waitForTransaction();
                             Swal.fire({
-                                title: t('collective_farms.invested_title'),
-                                text: t('collective_farms.invested_text', {
+                                title: t('invested_title'),
+                                text: t('invested_text', {
                                     farmName,
                                     amount: (amountToInvest / 1e8).toFixed(8),
                                 }),
@@ -216,19 +216,17 @@ const CollectiveFarmsPage: React.FC = () => {
                             target="_blank"
                             href={CollectiveFarmsLinks.HowGetIncome}
                         >
-                            <Trans i18nKey="guide.income_text" />
+                            {t('guide.income_text')}
                         </a>
                     </div>
                     <div className="col-12 col-sm-6">
-                        <small>
-                            <Trans i18nKey="collective_farms.description" />
-                        </small>
+                        <small>{t('description')}</small>
                     </div>
                     <div className="col-12 col-md-4 col-sm-6 pt-4 pb-4 mt-4 no-eggs-tip text-center cfpage-item-event">
-                        <Trans i18nKey="collective_farms.no_eggs_tip" />
+                        {t('no_eggs_tip')}
                         <div className="card-footer">
                             <a href={ROUTES.POOL} className="card__button mb-2 btn btn-secondary">
-                                <Trans i18nKey="collective_farms.buy_egg_in_pool" />
+                                {t('buy_egg_in_pool')}
                             </a>
                             <div className="card-actions__button-container ml-0 mr-0">
                                 <a
@@ -237,7 +235,7 @@ const CollectiveFarmsPage: React.FC = () => {
                                     className="card__button card__button-gray mr-2 link-unstyled text-white btn-rounds cfpage-button-event"
                                     rel="noreferrer"
                                 >
-                                    <Trans i18nKey="collective_farms.rounds" />
+                                    {t('rounds')}
                                 </a>
                                 <a
                                     href="https://swop.fi/exchange/3PEeJQRJT4v4XvSUBPmxhdWKz439nae7KtQ?from=WAVES&to=59muEkmqg3qLUkrwSD7L7ZYhVuoDuqkeono4FvDFHv84"

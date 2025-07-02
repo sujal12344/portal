@@ -1,4 +1,4 @@
-import { TFunction } from 'react-i18next';
+import { TFunction, Trans } from 'react-i18next';
 
 import { ITurtlesDetails } from '$shared/types';
 
@@ -13,7 +13,7 @@ export const getStatistics = ({ data, t }: { data: ITurtlesDetails; t: TFunction
 
     return [
         {
-            title: t('duckpage.main_tab.on_farming.statistics.farming_power'),
+            title: t('main_tab.on_farming.statistics.farming_power'),
             value: `${farmingPower}`,
         },
     ];
@@ -28,10 +28,10 @@ export const getSuccessClaimMessage = ({ transaction, t }: IGetSuccessClaimMessa
     title: `Hooray!`,
     html: (
         <div>
-            {t('mutantpage.farming.successfully_claimed_rewards')}
+            {t('main_tab.on_farming.successfully_claimed_rewards')}
             <br />
             <a href={getWavesExplorerLink(transaction.id)} target="_blank" rel="noreferrer">
-                {t('portfolio.transaction_link')}
+                <Trans i18nKey="transaction_link" ns="PortfolioPage" />
             </a>
         </div>
     ),

@@ -36,7 +36,7 @@ type TabFarmingProps = {
 const TabFarming: FC<TabFarmingProps> = ({ animal, data }: TabFarmingProps) => {
     const { nftId } = useParams<{ nftId: string }>();
     const { userAddress } = useAuth();
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalPage');
     const animalName = animal.toLowerCase();
     const { userHasStakingItems, changeNftId } = useContext(StakingItemContext);
     const { data: price } = useOracleStaticValue(findFarmingFeeKey(animal));
@@ -81,11 +81,12 @@ const TabFarming: FC<TabFarmingProps> = ({ animal, data }: TabFarmingProps) => {
             <Header
                 title={
                     <Trans
-                        i18nKey={`${animalName}_page.farming_tab.title`}
+                        i18nKey={`farming_tab.title`}
                         components={{ span: <Text className={st.transparentBlack} /> }}
                         values={{
                             value: data?.farmingPower ?? data?.farmingParams?.estimatedFarmingPower,
                         }}
+                        ns="AnimalPage"
                     />
                 }
                 titleClassName={st.title}
@@ -93,13 +94,13 @@ const TabFarming: FC<TabFarmingProps> = ({ animal, data }: TabFarmingProps) => {
 
             <ContentBlock>
                 <Title as="h3" size="h3" className={st.title}>
-                    {t(`${animalName}_page.farming_tab.rules.title`)}
+                    {t(`farming_tab.rules.title`)}
                 </Title>
 
                 <BulletList items={guideText(animalName, originalPrice / 1e8)} className={st.list} />
 
                 <ExternalLink className={st.link} href={TurtleLinks.FarmingFullGuide}>
-                    {t(`${animalName}_page.full_guide_link`)}
+                    {t(`full_guide_link`)}
                 </ExternalLink>
             </ContentBlock>
 
@@ -116,17 +117,14 @@ const TabFarming: FC<TabFarmingProps> = ({ animal, data }: TabFarmingProps) => {
                             onClick={userHasStakingItems ? handleSend : handleBuyAndSend}
                         >
                             {userHasStakingItems
-                                ? t('duckpage.farming_tab.button_free_text')
-                                : t(
-                                      `${animalName}_page.farming_tab.${selectFarmingButtonText(buyPrice, spentCoupons)}`,
-                                      {
-                                          eggValue: buyPriceFormatting.toFixed(2),
-                                          vEggsValue: priceWithCuppon.toFixed(2),
-                                      },
-                                  )}
+                                ? t('farming_tab.button_free_text')
+                                : t(`farming_tab.${selectFarmingButtonText(buyPrice, spentCoupons)}`, {
+                                      eggValue: buyPriceFormatting.toFixed(2),
+                                      vEggsValue: priceWithCuppon.toFixed(2),
+                                  })}
                             {diffrence !== undefined && (
                                 <span className={st.tooltip}>
-                                    {t('duckpage.farming_tab.insufficient_funds_text', {
+                                    {t('farming_tab.insufficient_funds_text', {
                                         value: Math.abs(Number(diffrence)).toFixed(2),
                                     })}
                                 </span>
@@ -135,11 +133,9 @@ const TabFarming: FC<TabFarmingProps> = ({ animal, data }: TabFarmingProps) => {
                     )}
 
                     <Text transparent as="p" align="center" size="small" className={st.warningText}>
-                        {!userHasStakingItems && t(`${animalName}_page.farming_tab.automatically_purchase`)}
+                        {!userHasStakingItems && t(`farming_tab.automatically_purchase`)}
 
-                        <Text block>
-                            {t(`${animalName}_page.farming_tab.transaction_fee`, { value: TRANSACTION_FEE })}
-                        </Text>
+                        <Text block>{t(`farming_tab.transaction_fee`, { value: TRANSACTION_FEE })}</Text>
                     </Text>
                 </LockedIfBusy>
             )}

@@ -1,4 +1,4 @@
-import { Trans, useTranslation } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 import { Alert } from 'reactstrap';
 
 import { useEggPrice, useWavesPrice } from '$/hooks/exchangers/prices';
@@ -16,7 +16,7 @@ const CurrentAuction = ({ auctionData }: { auctionData?: AuctionData }): JSX.Ele
     const { userAddress } = useAuth();
     const { owner } = useItemOwnership();
     const currentAuctionBids = useCurrentAuctionBids();
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalPage');
     const { cancelBid, acceptBid } = useBidHandlers();
 
     const { data: wavesPrice = 0 } = useWavesPrice();
@@ -25,27 +25,25 @@ const CurrentAuction = ({ auctionData }: { auctionData?: AuctionData }): JSX.Ele
     if (currentAuctionBids.length === 0) {
         return (
             <Alert color="warning text-center" style={{ fontSize: '16px' }}>
-                <Trans i18nKey="duckpage.auction.no_bids_yet" />
+                {t('auction.no_bids_yet')}
             </Alert>
         );
     }
 
     return (
         <>
-            <div className="bids__section-caption">
-                <Trans i18nKey="duckpage.auction.current_auction" />
-            </div>
+            <div className="bids__section-caption">{t('auction.current_auction')}</div>
 
             {currentAuctionBids.length > 0 && (
                 <div className="bids__section-items">
                     {auctionData && (
                         <div className={st.auctionPrices}>
                             <span>
-                                {t('duckpage.main_tab.on_sale.statistics.initial_price')}{' '}
+                                {t('main_tab.on_sale.statistics.initial_price')}{' '}
                                 {getPrice(auctionData.startPrice, auctionData.currency !== 'WAVES')}
                             </span>
                             <span>
-                                {t('duckpage.main_tab.on_sale.statistics.buyout_price')}{' '}
+                                {t('main_tab.on_sale.statistics.buyout_price')}{' '}
                                 {getPrice(auctionData.instantPrice, auctionData.currency !== 'WAVES')}
                             </span>
                         </div>

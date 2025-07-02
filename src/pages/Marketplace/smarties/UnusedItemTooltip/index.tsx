@@ -14,7 +14,7 @@ import st from './UnusedItemTooltip.module.scss';
 const UnusedItemTooltip: FC<IDuckStrategy> = (strategy) => {
     const { farming: { userHasCurrentColorPerch } = {}, duckHunt: { userHasAvailableGlasses } = {} } = strategy;
 
-    const { t } = useTranslation();
+    const { t } = useTranslation('MarketplacePage');
 
     const { currentParam } = useFilters('strategy');
 
@@ -26,7 +26,7 @@ const UnusedItemTooltip: FC<IDuckStrategy> = (strategy) => {
                 position="top"
                 target={<img src={imgPerch} alt="Perch" className={st.img} />}
             >
-                {t('marketplace.card_button.farming.unused_perch')}
+                {t('card_button.farming.unused_perch')}
             </Tooltip>
         );
     }
@@ -39,7 +39,7 @@ const UnusedItemTooltip: FC<IDuckStrategy> = (strategy) => {
                 position="top"
                 target={<img src={imgGlasses} alt="Glasses" className={st.img} />}
             >
-                {t('marketplace.card_button.farming.glasses')}
+                {t('card_button.farming.glasses')}
             </Tooltip>
         );
     }

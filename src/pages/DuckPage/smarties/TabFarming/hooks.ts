@@ -23,9 +23,8 @@ import { singularize } from '$shared/utils';
 
 const useFarmingHandlers = (): { handleSend: () => void; handleBuyAndSend: () => void } => {
     const navigate = useNavigate();
-    // const queryClient = useQueryClient();
     const { nftId } = useParams<{ nftId: string }>();
-    const { t } = useTranslation();
+    const { t } = useTranslation(['AnimalPage', 'PortfolioPage', 'translations'], { nsMode: 'fallback' });
     const setTs = useSetRecoilState(duckPageRefetchAtom);
     const { data, data: { assetId, name } = {} } = useDuckDetailsV2(nftId || '');
     const { data: perchPriceInfo } = usePerchPrice();
@@ -62,7 +61,7 @@ const useFarmingHandlers = (): { handleSend: () => void; handleBuyAndSend: () =>
             } else {
                 navigate(getUrl(ROUTES.TURTLE, { nftId, tab: ETurtleTabs.MAIN }));
             }
-            showSuccessMessage(t, 'portfolio.sent_to_farming', { duckName: name });
+            showSuccessMessage(t, 'farming_tab.sent_to_farming', { animalName: name });
         } catch (err) {
             showError(err, t);
         }
@@ -86,8 +85,8 @@ const useFarmingHandlers = (): { handleSend: () => void; handleBuyAndSend: () =>
             await handleSend();
 
             const stakeItem = AnimalCalls[AnimalType.DUCKS].stakeItem;
-            showSuccessMessage(t, 'portfolio.stakeItem_bought', {
-                stakeItem: t(`stake_items.${singularize(stakeItem, true)}`),
+            showSuccessMessage(t, 'farming_tab.stakeItem_bought', {
+                stakeItem: t(`stake_items.${singularize(stakeItem, true)}`, { ns: 'translations' }).toLowerCase(),
             });
         } catch (err) {
             showError(err, t);

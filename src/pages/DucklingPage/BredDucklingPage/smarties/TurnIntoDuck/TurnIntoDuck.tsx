@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Trans, useTranslation } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 
 import Button from '$/components/common/Button';
 import Spinner from '$/components/common/Spinner';
@@ -24,7 +24,7 @@ import classes from './TurnIntoDuck.module.css';
 const TurnIntoDuck = (): JSX.Element => {
     const [isLoading, setIsLoading] = useState(false);
     const { nftId } = useRouteParams();
-    const { t } = useTranslation();
+    const { t } = useTranslation('DucklingPage');
     const { authType, userAddress } = useAuth();
     const { data: duckling } = useBabyDuckDetails(nftId);
     const { data: activeBreedingList } = useActiveBreedingList();
@@ -70,17 +70,15 @@ const TurnIntoDuck = (): JSX.Element => {
             return timer;
         }
 
-        return <Trans i18nKey="duckling_page.turn_into_duck" />;
-    }, [cooldownIsLoading, isLoading, timer, timerIsFinished]);
+        return t('turn_into_duck');
+    }, [cooldownIsLoading, isLoading, t, timer, timerIsFinished]);
 
     return (
         <div className={classes.wrapper}>
             <Button fluid onClick={turnIntoDuck} disabled={isLoading || cooldownIsLoading || !timerIsFinished}>
                 {buttonContent}
             </Button>
-            <div className="mt-3 text-center font-size-13">
-                <Trans i18nKey="duckling_page.turn_into_duck_text" />
-            </div>
+            <div className="mt-3 text-center font-size-13">{t('turn_into_duck_text')}</div>
         </div>
     );
 };

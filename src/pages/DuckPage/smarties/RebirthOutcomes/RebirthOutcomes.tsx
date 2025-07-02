@@ -33,7 +33,7 @@ const imgMutariumG = artefactService.getItemImage('ART-MUTARIUM-G');
 const builtbodyArtefactImg = staticsService.get('REBIRTH_OUTCOMES', 'BUILT_BODY');
 
 const RebirthOutcomes = (): JSX.Element => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalPage');
     const { nftId } = useRouteParams();
     const { data: { oldRarity = 0 } = {} } = useDuckDetailsV2(nftId);
 
@@ -41,126 +41,90 @@ const RebirthOutcomes = (): JSX.Element => {
     return (
         <div className={classes.items}>
             <RebirthOutcomeWrapper>
-                <RebirthOutcome title={t('duckpage.rebirth_tab.chances.phoenix')} img={imgPhoenix} chance="0.1%" />
+                <RebirthOutcome title={t('rebirth_tab.chances.phoenix')} img={imgPhoenix} chance="0.1%" />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>
-                <RebirthOutcome
-                    title={t('duckpage.rebirth_tab.chances.gene_artefact')}
-                    img={imgGeneArtefact}
-                    chance={'0.9%'}
-                />
+                <RebirthOutcome title={t('rebirth_tab.chances.gene_artefact')} img={imgGeneArtefact} chance={'0.9%'} />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>
-                <RebirthOutcome title={t('duckpage.rebirth_tab.chances.glasses')} img={imgGlasses} chance="11.6%" />
+                <RebirthOutcome title={t('rebirth_tab.chances.glasses')} img={imgGlasses} chance="11.6%" />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>
-                <RebirthOutcome
-                    title={t('duckpage.rebirth_tab.chances.art_fire_armour')}
-                    img={fireArmour}
-                    chance="6%"
-                />
+                <RebirthOutcome title={t('rebirth_tab.chances.art_fire_armour')} img={fireArmour} chance="6%" />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>
-                <RebirthOutcome title={t('duckpage.rebirth_tab.chances.feed_5')} img={feedLimit5Img} chance="2%" />
+                <RebirthOutcome title={t('rebirth_tab.chances.feed_5')} img={feedLimit5Img} chance="2%" />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>
-                <RebirthOutcome title={t('duckpage.rebirth_tab.chances.feed_10')} img={feedLimit10Img} chance="2%" />
+                <RebirthOutcome title={t('rebirth_tab.chances.feed_10')} img={feedLimit10Img} chance="2%" />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>
-                <RebirthOutcome title={t('duckpage.rebirth_tab.chances.feed_15')} img={feedLimit15Img} chance="2%" />
+                <RebirthOutcome title={t('rebirth_tab.chances.feed_15')} img={feedLimit15Img} chance="2%" />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>
-                <RebirthOutcome title={t('duckpage.rebirth_tab.chances.feed_20')} img={feedLimit20Img} chance="2%" />
+                <RebirthOutcome title={t('rebirth_tab.chances.feed_20')} img={feedLimit20Img} chance="2%" />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>
-                <RebirthOutcome title={t('duckpage.rebirth_tab.chances.feed_25')} img={feedLimit25Img} chance="2%" />
+                <RebirthOutcome title={t('rebirth_tab.chances.feed_25')} img={feedLimit25Img} chance="2%" />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>
-                <RebirthOutcome title={t('duckpage.rebirth_tab.chances.feed_50')} img={feedLimit50Img} chance="1%" />
+                <RebirthOutcome title={t('rebirth_tab.chances.feed_50')} img={feedLimit50Img} chance="1%" />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>
-                <RebirthOutcome
-                    title={t('duckpage.rebirth_tab.chances.feed_100')}
-                    img={feedLimit100Img}
-                    chance="0.4%"
-                />
+                <RebirthOutcome title={t('rebirth_tab.chances.feed_100')} img={feedLimit100Img} chance="0.4%" />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>
-                <RebirthOutcome
-                    title={t('duckpage.rebirth_tab.chances.art_crown')}
-                    img={crownArtefactImg}
-                    chance="1%"
-                />
+                <RebirthOutcome title={t('rebirth_tab.chances.art_crown')} img={crownArtefactImg} chance="1%" />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>
-                <RebirthOutcome title={t('duckpage.rebirth_tab.chances.genesis')} img={imgGenesis} chance="4%" />
+                <RebirthOutcome title={t('rebirth_tab.chances.genesis')} img={imgGenesis} chance="4%" />
             </RebirthOutcomeWrapper>
             {oldRarity <= 50 && (
                 <RebirthOutcomeWrapper>
                     <RebirthOutcome
-                        title={t('duckpage.rebirth_tab.chances.art_builtbody')}
+                        title={t('rebirth_tab.chances.art_builtbody')}
                         img={builtbodyArtefactImg}
                         chance="11%"
                     />
                 </RebirthOutcomeWrapper>
             )}
             <RebirthOutcomeWrapper>
-                <RebirthOutcome
-                    title={t('duckpage.rebirth_tab.chances.art_snake')}
-                    img={snakeArtefactImg}
-                    chance="2%"
-                />
+                <RebirthOutcome title={t('rebirth_tab.chances.art_snake')} img={snakeArtefactImg} chance="2%" />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>
-                <RebirthOutcome
-                    title={t('duckpage.rebirth_tab.chances.art_roboduck')}
-                    img={roboduckArtefactImg}
-                    chance="3%"
-                />
+                <RebirthOutcome title={t('rebirth_tab.chances.art_roboduck')} img={roboduckArtefactImg} chance="3%" />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>
-                <RebirthOutcome
-                    title={t('duckpage.rebirth_tab.chances.art_katana')}
-                    img={katanaArtefactImg}
-                    chance="9%"
-                />
+                <RebirthOutcome title={t('rebirth_tab.chances.art_katana')} img={katanaArtefactImg} chance="9%" />
             </RebirthOutcomeWrapper>
             {oldRarity <= 50 && (
                 <RebirthOutcomeWrapper>
-                    <RebirthOutcome
-                        title={t('duckpage.rebirth_tab.chances.art_scepter')}
-                        img={scepterArtefactImg}
-                        chance="5%"
-                    />
+                    <RebirthOutcome title={t('rebirth_tab.chances.art_scepter')} img={scepterArtefactImg} chance="5%" />
                 </RebirthOutcomeWrapper>
             )}
             <RebirthOutcomeWrapper>
                 <RebirthOutcome
-                    title={t('duckpage.rebirth_tab.chances.art_mutarium_d')}
+                    title={t('rebirth_tab.chances.art_mutarium_d')}
                     img={imgMutariumD}
                     chance={MUTARIUM_D_OUTCOMES_BY_RARITY}
                 />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>
-                <RebirthOutcome
-                    title={t('duckpage.rebirth_tab.chances.art_mutarium_g')}
-                    img={imgMutariumG}
-                    chance="1%"
-                />
+                <RebirthOutcome title={t('rebirth_tab.chances.art_mutarium_g')} img={imgMutariumG} chance="1%" />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper row>
                 <RebirthOutcome
-                    title={t('duckpage.rebirth_tab.chances.duckling', { level: 10 })}
+                    title={t('rebirth_tab.chances.duckling', { level: 10 })}
                     img="ducks/ducklings/duckling-1.svg"
                     chance="17%"
                 />
                 <RebirthOutcome
-                    title={t('duckpage.rebirth_tab.chances.duckling', { level: 20 })}
+                    title={t('rebirth_tab.chances.duckling', { level: 20 })}
                     img="ducks/ducklings/duckling-2.svg"
                     chance="7%"
                 />
                 <RebirthOutcome
-                    title={t('duckpage.rebirth_tab.chances.duckling', { level: 40 })}
+                    title={t('rebirth_tab.chances.duckling', { level: 40 })}
                     img="ducks/ducklings/duckling-3.svg"
                     chance="4%"
                 />

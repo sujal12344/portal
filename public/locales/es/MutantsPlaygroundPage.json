@@ -1,0 +1,12 @@
+{
+    "title": "Mutants Playground",
+    "subtitle": "Construye tu propio Mutante personalizado",
+    "buttons": {
+        "clear": "Borrar",
+        "random": "Aleatorio",
+        "generate": "Generar"
+    },
+    "item_select": {
+        "title": "Seleccionar elementos"
+    }
+}

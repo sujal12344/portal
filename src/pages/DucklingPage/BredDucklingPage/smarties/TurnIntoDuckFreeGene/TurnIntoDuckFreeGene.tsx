@@ -25,7 +25,7 @@ interface Props {
     item: IArtefactV2;
 }
 const TurnIntoDuckFreeGene = ({ item }: Props): JSX.Element | null => {
-    const { t } = useTranslation();
+    const { t } = useTranslation(['DucklingPage', 'translations'], { nsMode: 'fallback' });
     const { nftId } = useRouteParams();
     const { data: duckling } = useBabyDuckDetails(nftId);
     const { data: activeBreedingList } = useActiveBreedingList();
@@ -41,8 +41,8 @@ const TurnIntoDuckFreeGene = ({ item }: Props): JSX.Element | null => {
             return timer;
         }
 
-        return <Trans i18nKey="duckling_page.turn_into_duck_with_freegene" />;
-    }, [cooldownIsLoading, isLoading, timer, timerIsFinished]);
+        return t('turn_into_duck_with_freegene');
+    }, [cooldownIsLoading, isLoading, t, timer, timerIsFinished]);
 
     const turnDucklingIntoDuckFreeGene = useEffectiveCallback(async () => {
         if (txId == null || blacklisted || !timerIsFinished) {
@@ -54,7 +54,13 @@ const TurnIntoDuckFreeGene = ({ item }: Props): JSX.Element | null => {
 
         if (animalData) {
             openSwalWrapper(SwalType.Simple, {
-                title: t('duck_incubator.hatching.success_message'),
+                title: (
+                    <Trans
+                        i18nKey={'hatching.success_message'}
+                        values={{ animalType: t('animals.duck') }}
+                        ns="IncubatorComponent"
+                    />
+                ),
                 html: <DuckPreview name={animalData.name} assetId={animalData.assetId} duckImg={animalImage} />,
                 showCancelButton: false,
                 confirmButtonText: t('common.close'),

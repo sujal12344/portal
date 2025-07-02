@@ -22,7 +22,7 @@ const HatchedTurtleCard: FC<IProps> = ({ turtleClaimedSwalOptions, onClick, clas
             className={cn(st.card, className)}
             cover={<img src={turtleShadow} alt="Hatched turtle" className={cn(st.img, imgClassName)} />}
             footer={{
-                text: <Trans i18nKey="turtle_incubator.claim.claim_btn_ready" />,
+                text: <Trans ns="IncubatorComponent" i18nKey="claim.claim_btn_ready" />,
                 className: st.footer,
                 buttonClassName: st.btn,
             }}

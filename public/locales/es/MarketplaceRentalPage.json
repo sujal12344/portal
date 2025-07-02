@@ -1,0 +1,39 @@
+{
+    "how_rent_duck": "Cómo alquilar un pato",
+    "description": "Alquila un pato para empezar a jugar instantáneamente",
+    "reward_ratio": "Proporción de recompensa <yellow>{{from}}</yellow> a <yellow>{{to}}</yellow> %",
+    "productivity": "Productividad <yellow>{{from}}</yellow> a <yellow>{{to}}</yellow> SPICE",
+    "capacity": "Capacidad <yellow>{{de}}</yellow> a <yellow>{{to}}</yellow>",
+    "lock_time_in_days": "Tiempo de bloqueo en días",
+    "your_rented_ducks": "Tus patos alquilados",
+    "card_button": {
+        "reward_you_get": "Recompensas que obtienes",
+        "lock_time": "Tiempo de bloqueo",
+        "rent": "Alquiler",
+        "claim_back": "Anular envío",
+        "rented": "Alquilado",
+        "rentedUntil": "En alquiler hasta {{rentedUntil}}"
+    },
+    "card_content": {
+        "productivity": "Productividad",
+        "daily": "Diario",
+        "capacity": "Capacidad"
+    },
+    "order_by": {
+        "reward_ratio": "Proporción de recompensa",
+        "capacity": "Capacidad",
+        "lockDuration": "Tiempo de bloqueo",
+        "productivity": "Productividad"
+    },
+    "rent_duck_success": "Pato alquilado exitosamente",
+    "claim_duck_buck_success": "Pato reclamado exitosamente",
+    "send_duck_buck_success": "El pato se devolvió exitosamente",
+    "modal": {
+        "title": "Garantía de alquiler",
+        "description1": "Para protegerte contra los tramposos, para alquilar un duck, debes dejar un depósito de {{fee}} EGG.",
+        "description2": "Este depósito le será devuelto al final del contrato de arrendamiento, a menos que se descubra que su cuenta está haciendo trampa.",
+        "submit": "Depositar {{fee}} EGG",
+        "continue": "Continuar",
+        "success_title": "¡Duck alquilado!"
+    }
+}

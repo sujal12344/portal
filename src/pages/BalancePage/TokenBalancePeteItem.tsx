@@ -23,7 +23,7 @@ interface Props {
 
 const EGG_ASSET_ID = getAssetID('EGG');
 const TokenBalancePeteItem = ({ assetName }: Props): JSX.Element => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('BalancePage');
     const { userAddress } = useAuth();
     const { data, isFetching } = useBalance(assetName);
     const { balance, title, price, assetId } = data ?? { title: '', balance: 0, price: 0 };
@@ -47,7 +47,7 @@ const TokenBalancePeteItem = ({ assetName }: Props): JSX.Element => {
             className={classes.icoPete}
         >
             <div className={classes.row}>
-                <Detail id="staked" title={t('balance.details.staked')} tooltip={t('balance.tooltips.staked')}>
+                <Detail id="staked" title={t('details.staked')} tooltip={t('tooltips.staked')}>
                     {typeof staked === 'number' ? toFixed8(staked / 1e8) : toFixed8(0)}
                 </Detail>
 

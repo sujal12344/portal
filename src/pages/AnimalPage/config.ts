@@ -96,15 +96,15 @@ export const selectFarmingButtonText = (discountedPrice, spentCoupons) => {
 type priceProps = { discountedPrice; spentCoupons };
 
 export const selectRebirthButtonText = (animalType: AnimalType, thirdPrice?: priceProps) => {
-    let buttonTranslation = 'btn_text';
+    let buttonTranslation = 'single_asset.btn_text';
 
     if (animalType === AnimalType.TURTLES && thirdPrice) {
         if (thirdPrice.discountedPrice === 0 && thirdPrice.spentCoupons > 0) {
-            buttonTranslation = 'btn_free_text';
+            buttonTranslation = 'turtle.btn_free_text';
         } else if (thirdPrice.spentCoupons === 0 && thirdPrice.discountedPrice > 0) {
-            buttonTranslation = 'btn_text';
+            buttonTranslation = 'turtle.btn_text';
         } else if (thirdPrice.discountedPrice > 0 && thirdPrice.spentCoupons > 0) {
-            buttonTranslation = 'btn_discount_text';
+            buttonTranslation = 'turtle.btn_discount_text';
         }
     }
 

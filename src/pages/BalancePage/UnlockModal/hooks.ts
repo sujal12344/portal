@@ -39,8 +39,8 @@ const useUnlockFarmTokens = (
             );
             await waitForTransaction();
             sweetSuccess({
-                title: t('balance.unlock_success_modal.title'),
-                text: t('balance.unlock_success_modal.text', {
+                title: t('unlock_success_modal.title'),
+                text: t('unlock_success_modal.text', {
                     amount: omitZeros(unlockAmount),
                     farmTitle: title,
                 }),

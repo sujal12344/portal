@@ -17,29 +17,38 @@ const NoAnimals = (): JSX.Element => {
     // const BREEDING_GUIDE_LINK = useAppConfig('GUIDE_LINK', 'BREEDING');
     const { data: userDucks = [] } = useDucksForBreeding(address);
 
-    const transKey = userDucks.length ? 'breeding.empty.title_not_enough_ducks' : 'breeding.empty.title_no_ducks';
+    const transKey = userDucks.length ? 'empty.title_not_enough_ducks' : 'empty.title_no_ducks';
 
     return (
-        <WelcomeContent title={<Trans i18nKey={transKey} />}>
+        <WelcomeContent title={<Trans i18nKey={transKey} ns="AnimalBreedingPage" />}>
             <WelcomeLink
                 color="violet"
                 href={BreedingLinks.HowToBreed}
-                title="breeding.empty.guide"
+                title="empty.guide"
+                ns="PortfolioPage"
                 icon={guideIcon}
                 external
             />
             <WelcomeLink
                 color="pink"
                 href={generatePath(ROUTES.MARKETPLACE_OFFERS)}
-                title="breeding.empty.buy"
+                title="empty.buy"
                 icon={marketplaceIcon}
+                ns="PortfolioPage"
             />
-            <WelcomeLink color="yellow" href={ROUTES.HATCH_DUCK} title="breeding.empty.hatch" icon={eggsIcon} />
+            <WelcomeLink
+                color="yellow"
+                href={ROUTES.HATCH_DUCK}
+                title="empty.hatch"
+                icon={eggsIcon}
+                ns="PortfolioPage"
+            />
             <WelcomeLink
                 color="pink"
                 href={ROUTES.BREEDING_CALCULATOR}
-                title="breeding.empty.calculator"
+                title="empty.calculator"
                 icon={eggsIcon}
+                ns="PortfolioPage"
             />
         </WelcomeContent>
     );

@@ -15,7 +15,7 @@ const PeteStakeButton = ({ isStake }: Props): JSX.Element => {
         changeModalVisibility(true);
         if (isStake) isPeteStake(true);
     }, [changeModalVisibility, isPeteStake, isStake]);
-    const title = `balance.buttons.${isStake ? 'stake' : 'unstake'}`;
+    const title = `buttons.${isStake ? 'stake' : 'unstake'}`;
     return <ActionButton title={title} onClick={openModal} />;
 };
 

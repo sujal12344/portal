@@ -14,16 +14,16 @@ interface Props {
 }
 
 const CollectiveFarms = forwardRef<HTMLDivElement, Props>(({ id }, ref): JSX.Element => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('LandingMainPage');
     const { farms, minAPY, maxAPY } = useData();
 
     return (
         <section id={id} ref={ref} className={cn(commonSt.section, 'ui-section', 'js-snap-section')}>
-            <h2 className={commonSt.title}>{t('landing_main.farms.title')}</h2>
+            <h2 className={commonSt.title}>{t('farms.title')}</h2>
 
-            <p className={cn(commonSt.text, st.text)}>{t('landing_main.farms.text')}</p>
+            <p className={cn(commonSt.text, st.text)}>{t('farms.text')}</p>
 
-            <p className={st.percentageDesc}>{t('landing_main.farms.apy')}</p>
+            <p className={st.percentageDesc}>{t('farms.apy')}</p>
 
             <p className={st.percentage}>
                 {minAPY}...{maxAPY}%
@@ -36,7 +36,7 @@ const CollectiveFarms = forwardRef<HTMLDivElement, Props>(({ id }, ref): JSX.Ele
             </ul>
 
             <Button external size="big" className={cn(commonSt.button, st.button)} href={ROUTES.COLLECTIVE_FARMS}>
-                {t('landing_main.farms.button')}
+                {t('farms.button')}
             </Button>
         </section>
     );

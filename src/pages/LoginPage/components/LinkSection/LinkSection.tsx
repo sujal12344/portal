@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Trans, useTranslation } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 
 import keeperImg from '../../static/keeper.svg';
 import telegramImg from '../../static/telegram.svg';
@@ -36,7 +36,7 @@ const LinkSection = ({
     const handleClick = () => setExpand(!isExpand);
     const { t } = useTranslation();
     const WAVES_SVG = '/img/svgIcons/waves.svg';
-    const TEXT = 'login.when_register';
+    const TEXT = 'when_register';
     return (
         <section>
             <button type="button" onClick={handleClick} className="expand-button">
@@ -45,7 +45,7 @@ const LinkSection = ({
                 ) : (
                     <span className="material-symbols-outlined clicked-icon">expand_less</span>
                 )}
-                <Trans i18nKey="login.more_options" />
+                {t('more_options')}
             </button>
             {isExpand ? (
                 <div className="links-section">
@@ -55,7 +55,7 @@ const LinkSection = ({
                                 href={LOGIN_ROUTE}
                                 className="login-page__authorization_method login-page__authorization_method_first_line"
                             >
-                                <span className="material-symbols-outlined" title={t('login.wx_email_name')}>
+                                <span className="material-symbols-outlined" title={t('wx_email_name')}>
                                     outbox_alt
                                 </span>
                             </a>
@@ -67,7 +67,7 @@ const LinkSection = ({
                                 href={`${LOGIN_ROUTE}/seed${returnUrl ? `?returnUrl=${returnUrl}` : ''}`}
                                 onClick={doLogin}
                             >
-                                <span className="material-symbols-outlined" title={t('login.wx_seed_name')}>
+                                <span className="material-symbols-outlined" title={t('wx_seed_name')}>
                                     login
                                 </span>
                             </a>
@@ -83,12 +83,7 @@ const LinkSection = ({
                         </a>
 
                         <a id="metamask-a" href="#" onClick={startMMLogin}>
-                            <img
-                                className="img-icon-svg"
-                                src={metaMaskImg}
-                                alt="Use_Metamask"
-                                title={t('login.MM_link')}
-                            />
+                            <img className="img-icon-svg" src={metaMaskImg} alt="Use_Metamask" title={t('MM_link')} />
                         </a>
 
                         <a
@@ -106,7 +101,7 @@ const LinkSection = ({
                                     href="#"
                                     className="login-page__authorization_method"
                                     onClick={startMobileKeeperLogin}
-                                    title={t('login.mobile_keeper_link')}
+                                    title={t('mobile_keeper_link')}
                                 >
                                     <img
                                         id="mobile-keeper-img"

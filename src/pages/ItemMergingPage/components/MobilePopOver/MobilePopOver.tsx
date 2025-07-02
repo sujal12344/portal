@@ -1,4 +1,4 @@
-import { TFunction } from 'react-i18next';
+import { Trans, useTranslation } from 'react-i18next';
 import { Popover, PopoverBody, PopoverHeader } from 'reactstrap';
 
 import { Duckling } from '$shared/types';
@@ -26,7 +26,6 @@ interface Props {
     assetId: string;
     assetValue: number;
     refetch;
-    t: TFunction<'translation'>;
     disabled;
     ducks?: IDuckDetailsV2[];
     ducklings?: Duckling[];
@@ -41,7 +40,6 @@ const MobilePopOver = ({
     toggle,
     target,
     item,
-    t,
     disabled,
     assetId,
     assetValue,
@@ -55,84 +53,87 @@ const MobilePopOver = ({
     ducksSelectedRecipe,
     ducks,
     SelectDuckButton,
-}: Props): JSX.Element => (
-    <Popover flip target={target} isOpen={isOpen} toggle={toggle} className={st.popover} placement="left">
-        <PopoverHeader className={st.pHeader}>{t('item_crafting.popover_header')}</PopoverHeader>
-        <PopoverBody className={st.pBody}>
-            <GenericItem
-                itemImage={item.url}
-                amountNeeded={item.amountNeeded}
-                itemName={item.name}
-                amountOwned={item.quantityOwned}
-                isMobile
-            />
-            {item.secondaryItem && (
+}: Props): JSX.Element => {
+    const { t } = useTranslation(['ItemCraftingPage', 'translations'], { nsMode: 'fallback' });
+
+    return (
+        <Popover flip target={target} isOpen={isOpen} toggle={toggle} className={st.popover} placement="left">
+            <PopoverHeader className={st.pHeader}>{t('popover_header')}</PopoverHeader>
+            <PopoverBody className={st.pBody}>
                 <GenericItem
-                    itemImage={item.secondUrl}
-                    amountNeeded={item.secondaryItemAmount}
-                    itemName={item.secondaryItem}
-                    amountOwned={item.quantityOwnedSecondary}
+                    itemImage={item.url}
+                    amountNeeded={item.amountNeeded}
+                    itemName={item.name}
+                    amountOwned={item.quantityOwned}
                     isMobile
                 />
-            )}
-            {!item.secondaryItem && (item.ducklingsPercent || item.genValue) && (
-                <>
-                    {!item.genValue ? (
-                        <GenericItem
-                            itemImage={DucklingImage}
-                            amountNeeded={item.ducklingsPercent}
-                            isDuckling
-                            amountOwned={summedSelectedBabyDucksValue}
-                            customAlt="duckling"
-                            classNames={st.itemImage}
-                            isMobile
-                        >
-                            {SelectDuckButton}
-                        </GenericItem>
-                    ) : (
-                        <GenericItem
-                            itemImage={DuckImage}
-                            amountNeeded={1}
-                            amountOwned={ducks ? ducks.length : 0}
-                            classNames={st.imageDuck}
-                            customAlt="duck"
-                            isMobile
-                        >
-                            {SelectDuckButton}
-                        </GenericItem>
-                    )}
-                </>
-            )}
-
-            {!disabled && (
-                <>
-                    <TransactionButton
-                        item={buttonData}
-                        prize={prize}
-                        ducksSelectedRecipe={ducksSelectedRecipe}
-                        ducks={ducks}
-                        artefacts={artefacts}
-                        assetId={assetId}
-                        assetValue={assetValue}
-                        refetch={refetch}
-                        t={t}
-                        disabled={disabled}
-                        ducklings={ducklings}
-                        summedSelectedBabyDucksValue={summedSelectedBabyDucksValue}
-                        ducklingPercentage={item.ducklingsPercent}
-                        onResetSummedValue={onResetSummedValue}
-                        refreshSelectedDucks={onResetSummedValue}
+                {item.secondaryItem && (
+                    <GenericItem
+                        itemImage={item.secondUrl}
+                        amountNeeded={item.secondaryItemAmount}
+                        itemName={item.secondaryItem}
+                        amountOwned={item.quantityOwnedSecondary}
+                        isMobile
                     />
-                    {assetValue > 0 && (
-                        <span>
-                            {t('common.cost')} {toAsset(assetValue, getAssetNameById(assetId) as keyof Assets)}{' '}
-                            {getAssetNameById(assetId)}{' '}
-                        </span>
-                    )}
-                </>
-            )}
-        </PopoverBody>
-    </Popover>
-);
+                )}
+                {!item.secondaryItem && (item.ducklingsPercent || item.genValue) && (
+                    <>
+                        {!item.genValue ? (
+                            <GenericItem
+                                itemImage={DucklingImage}
+                                amountNeeded={item.ducklingsPercent}
+                                isDuckling
+                                amountOwned={summedSelectedBabyDucksValue}
+                                customAlt="duckling"
+                                classNames={st.itemImage}
+                                isMobile
+                            >
+                                {SelectDuckButton}
+                            </GenericItem>
+                        ) : (
+                            <GenericItem
+                                itemImage={DuckImage}
+                                amountNeeded={1}
+                                amountOwned={ducks ? ducks.length : 0}
+                                classNames={st.imageDuck}
+                                customAlt="duck"
+                                isMobile
+                            >
+                                {SelectDuckButton}
+                            </GenericItem>
+                        )}
+                    </>
+                )}
 
+                {!disabled && (
+                    <>
+                        <TransactionButton
+                            item={buttonData}
+                            prize={prize}
+                            ducksSelectedRecipe={ducksSelectedRecipe}
+                            ducks={ducks}
+                            artefacts={artefacts}
+                            assetId={assetId}
+                            assetValue={assetValue}
+                            refetch={refetch}
+                            disabled={disabled}
+                            ducklings={ducklings}
+                            summedSelectedBabyDucksValue={summedSelectedBabyDucksValue}
+                            ducklingPercentage={item.ducklingsPercent}
+                            onResetSummedValue={onResetSummedValue}
+                            refreshSelectedDucks={onResetSummedValue}
+                        />
+                        {assetValue > 0 && (
+                            <span>
+                                <Trans i18nKey="common.cost" />{' '}
+                                {toAsset(assetValue, getAssetNameById(assetId) as keyof Assets)}{' '}
+                                {getAssetNameById(assetId)}{' '}
+                            </span>
+                        )}
+                    </>
+                )}
+            </PopoverBody>
+        </Popover>
+    );
+};
 export default MobilePopOver;

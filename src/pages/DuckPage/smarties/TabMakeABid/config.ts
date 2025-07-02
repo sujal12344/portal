@@ -1,8 +1,5 @@
 import { TFunction } from 'react-i18next';
 
-// import { IDuckDetails, ITurtlesDetails } from '$shared/types';
-// import { IAnimalDetails } from '$shared/types/animals';
-
 import { getPrice } from '$/utils/ducks';
 
 import { IProps as StatisticsProps } from '../../components/Statistics';
@@ -22,15 +19,15 @@ const getStatisticsItems = (params: IGetStatisticsItems): StatisticsProps['items
 
     return [
         {
-            title: t('duckpage.main_tab.on_sale.statistics.highest_bid'),
+            title: t('main_tab.on_sale.statistics.highest_bid'),
             value: highestBidValue,
         },
         {
-            title: t('duckpage.main_tab.on_sale.statistics.initial_price'),
+            title: t('main_tab.on_sale.statistics.initial_price'),
             value: getPrice(startPrice, eggSell),
         },
         {
-            title: t('portfolio.buy_perch.your_balance'),
+            title: t('buy_perch.your_balance', { ns: 'PortfolioPage' }),
             value: getPrice(eggSell ? eggBalance : wavesBalance, eggSell),
         },
         {

@@ -1,6 +1,6 @@
 import cn from 'classnames';
 import { useState } from 'react';
-import { Trans, useTranslation } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 import { useRecoilValue } from 'recoil';
 
 import DECIMALS from '$shared/domain/decimals';
@@ -25,7 +25,7 @@ interface Props {
 const SCALE = 1e12;
 
 const Feeding = ({ tokenName, feedLimit, calculateNewLevel, isHidden, onFeed }: Props): JSX.Element => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('DucklingPage');
     const [intValue, setIntValue] = useState(0);
     const isFeeding = useRecoilValue(isFeedingAtom);
     const { data: balanceWithDecimals = 0 } = useSpiceBalance();
@@ -51,15 +51,11 @@ const Feeding = ({ tokenName, feedLimit, calculateNewLevel, isHidden, onFeed }: 
     });
 
     const formDisabled = feedLimit === 0;
-    const buttonText = paymentValue
-        ? `${t('duckling_page.grow_up_to')} ${calculateNewLevel(paymentValue)}`
-        : t('duckling_page.grow_up');
+    const buttonText = paymentValue ? `${t('grow_up_to')} ${calculateNewLevel(paymentValue)}` : t('grow_up');
 
     return (
         <div className={cn(classes.feedBlock, { [classes.feedDisabled]: formDisabled })} hidden={isHidden}>
-            <div className={classes.title}>
-                <Trans i18nKey="duckling_page.buy_feed" />
-            </div>
+            <div className={classes.title}>{t('buy_feed')}</div>
 
             <div className={classes.group}>
                 <div className={classes.inputBlock}>

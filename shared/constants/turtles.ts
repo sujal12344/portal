@@ -24,31 +24,31 @@ export const Turtles = {
 
 export const genesisTurtles = {
     A: {
-        languageTag: 'marketplace.has_genes.earth',
+        languageTag: 'has_genes.earth',
     },
     B: {
-        languageTag: 'marketplace.has_genes.aqua',
+        languageTag: 'has_genes.aqua',
     },
     C: {
-        languageTag: 'marketplace.has_genes.flame',
+        languageTag: 'has_genes.flame',
     },
     D: {
-        languageTag: 'marketplace.has_genes.wind',
+        languageTag: 'has_genes.wind',
     },
     E: {
-        languageTag: 'marketplace.has_genes.wood',
+        languageTag: 'has_genes.wood',
     },
     F: {
-        languageTag: 'marketplace.has_genes.gold',
+        languageTag: 'has_genes.gold',
     },
     G: {
-        languageTag: 'marketplace.has_genes.ice',
+        languageTag: 'has_genes.ice',
     },
     H: {
-        languageTag: 'marketplace.has_genes.radiation',
+        languageTag: 'has_genes.radiation',
     },
     I: {
-        languageTag: 'marketplace.has_genes.lunar',
+        languageTag: 'has_genes.lunar',
     },
 };
 

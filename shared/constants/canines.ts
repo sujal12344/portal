@@ -17,22 +17,22 @@ export const Canines = {
 
 export const genesisCanines = {
     A: {
-        languageTag: 'marketplace.has_genes.bulldog',
+        languageTag: 'has_genes.bulldog',
     },
     B: {
-        languageTag: 'marketplace.has_genes.shepherd',
+        languageTag: 'has_genes.shepherd',
     },
     C: {
-        languageTag: 'marketplace.has_genes.shiba',
+        languageTag: 'has_genes.shiba',
     },
     D: {
-        languageTag: 'marketplace.has_genes.chihuahua',
+        languageTag: 'has_genes.chihuahua',
     },
     E: {
-        languageTag: 'marketplace.has_genes.beaglebyte',
+        languageTag: 'has_genes.beaglebyte',
     },
     F: {
-        languageTag: 'marketplace.has_genes.dalmatian',
+        languageTag: 'has_genes.dalmatian',
     },
 };
 

@@ -1,0 +1,480 @@
+{
+    "start_auction": "Iniciar subasta",
+    "rebirth": "Renacimiento",
+    "upgrade_mantle": "Mejorar manto",
+    "send_text": "Tenga en cuenta que perderá el acceso al NFT",
+    "send_placeholder": "Pegue la dirección WAVES del destinatario",
+    "token_sent": "El token se transfirió correctamente",
+    "place_a_bid": "Hacer una oferta",
+    "highest_bid": "Oferta más alta",
+    "no_bids": "Sin ofertas",
+    "full_guide_link": "Guía completa",
+    "cancel_btn": "Cancelar",
+    "transaction_link": "Aquí está la transacción",
+    "popups": {
+        "stake_item_bought": "¡Has comprado exitosamente un {{stakeItem}}!"
+    },
+    "auction": {
+        "confirm_auction_cancel": "¿Está seguro de que desea cancelar la subasta actual? No podrá aceptar ninguna oferta.",
+        "confirm_auction_cancel_btn": "¡Sí, cancelar subasta!",
+        "started": "¡La subasta ha comenzado exitosamente!",
+        "canceled": "¡La subasta ha sido cancelada exitosamente!",
+        "bid_placed": "¡Su oferta se ha realizado correctamente!",
+        "bought_instantly": "Has comprado el NFT exitosamente. ¡Felicidades!",
+        "canceled_auction": "¡Has cancelado la subasta exitosamente!",
+        "canceled_bid": "¡Has cancelado la oferta!",
+        "accept_highest": "Aceptar la más alta",
+        "previous_auctions": "Subastas anteriores",
+        "current_auction": "Subasta actual",
+        "buyout_price": "Precio de compra inmediata",
+        "buy_now": "Comprar ahora",
+        "no_bids_yet": "Aún no hay ofertas...",
+        "fee_warning": "{{ feeAmount }}% de la transacción será cobrado como comisión por el contrato inteligente según la ",
+        "bid_accepted": "¡Has aceptado la oferta exitosamente!",
+        "initial_price_description": "Esta es la cantidad mínima de una oferta",
+        "buyout_price_description": "El usuario que pague este precio puede obtener este pato instantáneamente sin tu aprobación",
+        "comment_label": "Comentario (opcional)",
+        "comment_description": "Dile algo importante a tus posibles compradores"
+    },
+    "main_tab": {
+        "on_farming": {
+            "title": "En farming",
+            "removed_from_farming": "Has retirado el/la {{animalType}} del farming.",
+            "successfully_claimed": "¡Has reclamado exitosamente {{asset}}!",
+            "successfully_claimed_rewards": "¡Has reclamado exitosamente tus recompensas!",
+            "claim_btn": "Reclamar {{value}} {{asset}}",
+            "claim_btn_mutants": "Reclamar recompensas",
+            "unstake_btn": "Desbloquear",
+            "statistics": {
+                "farming_power": "Poder de farming",
+                "total_claimed": "Total reclamado",
+                "to_be_claimed": "Por reclamar",
+                "estimated_earning": "Ganancia estimada"
+            }
+        },
+        "on_sale": {
+            "title": "En venta",
+            "remove_btn": "Quitar del mercado",
+            "accept_bid_btn": "Aceptar la oferta más alta",
+            "make_a_bid_btn": "Hacer una oferta",
+            "buy_now_btn": "Comprar ahora",
+            "statistics": {
+                "initial_price": "Precio inicial",
+                "buyout_price": "Precio de compra inmediata",
+                "highest_bid": "Oferta más alta"
+            },
+            "bids": {
+                "title": "Ofertas"
+            }
+        },
+        "in_wars": {
+            "title": "En Duck Wars",
+            "statistics": {
+                "collective_farm": "Granja colectiva",
+                "next_collective_farm": "Próxima granja colectiva",
+                "mantle": "Manto",
+                "winrate": "Tasa de victoria",
+                "last_round_reward": "Recompensa de la última ronda",
+                "last_round_matches": "Partidas de la última ronda",
+                "total_reward": "Recompensa total",
+                "total_matches": "Partidas totales"
+            },
+            "change_farm": {
+                "title": "Cambiar granja colectiva",
+                "disclaimer": "La granja cambiará después de las 13 UTC del día siguiente"
+            },
+            "upgrade_btn": "Mejorar manto",
+            "change_cf_btn": "Cambiar CF",
+            "play_btn": "Jugar",
+            "save_btn": "Guardar",
+            "save_mantle_btn": "Mejorar por {{upgradePrice}} EGG",
+            "unstake_btn": "Desbloquear"
+        },
+        "in_duck_hunt": {
+            "title": "En Duck Hunt",
+            "statistics": {
+                "eggs_per_day": "Huevos dorados / límite diario",
+                "hunt_power": "Poder de caza",
+                "eggs_capacity": "Huevos dorados / capacidad",
+                "radius": "Radio",
+                "recharge_daily_limits": "Recargar límites diarios",
+                "recharge_capacity_limit": "Recargar límite de capacidad",
+                "can_be_unlocked": "Se puede desbloquear en",
+                "can_be_requested_to_unlock": "Se puede solicitar desbloqueo en",
+                "now": "Ahora",
+                "earned": "Est. ganado",
+                "km": "{{value}}km"
+            },
+            "daily_limit_btn": "⚡️ límite diario por 0.1 EGG",
+            "total_capacity_btn": "⚡️ capacidad total",
+            "play_btn": "Jugar",
+            "unstake_btn": "Desbloquear",
+            "request_unstake_btn": "Solicitar desbloqueo",
+            "request_to_unstake_success": "Desbloqueo solicitado correctamente",
+            "open_on_mobile": "Para jugar abre el enlace en un dispositivo móvil",
+            "modal": {
+                "increase_capacity": "Aumentar capacidad",
+                "eggs_capacity": "Capacidad de huevos",
+                "close": "Cerrar",
+                "capacity_increased": "Capacidad aumentada correctamente"
+            }
+        },
+        "in_rental": {
+            "title": "En alquiler",
+            "statistics": {
+                "rented_by": "Alquilado por",
+                "time_left": "Tiempo restante",
+                "reward_ratio": "Proporción de recompensa",
+                "duck_deposit": "Depósito del pato"
+            },
+            "no_renter": "Por el momento, nadie ha alquilado este pato",
+            "duck_hunt_stats": "Estadísticas de Duck Hunt",
+            "unstake_btn": "Recuperar el pato",
+            "send_duck_back": "Devolver el pato"
+        },
+        "actions": {
+            "title": "Usar",
+            "farming_egg": "Poder de farming <span>{{value}}</span> est: ~{{est}} EGG/mes",
+            "farming": "Farming {{asset}}",
+            "farming_mutants": "Recompensas de farming",
+            "trade": "Comerciar <span>est {{price}}</span>",
+            "rent": "Enviar <span>a alquiler</span>",
+            "rent_subtitle": "Obtén recompensas alquilando un pato",
+            "rebirth": "Renacimiento",
+            "send": "Enviar a otro usuario",
+            "hunt": "Duck Hunt <span>Gana $SPICE y NFT</span>"
+        },
+        "stats": {
+            "owner": "Propietario",
+            "hatchDate": "Fecha de eclosión",
+            "genotype": "Genotipo"
+        },
+        "bids_history": "Historial de ofertas"
+    },
+    "hunt_tab": {
+        "title": "Enviar a Duck Hunt",
+        "btnAddCapacity": "Agregar capacidad al pato",
+        "sent_to_duck_hunt": "Has enviado correctamente {{duckName}} a Duck Hunt!",
+        "rules": {
+            "title": "Caza AR por huevos dorados con recompensas de valor real",
+            "text_1": "Concepto. El pato vuela constantemente alrededor de la última ubicación conocida del dueño y <span>pone huevos dorados con recompensas dentro.</span> Tu objetivo es cazarlos antes de que se acabe el tiempo.",
+            "text_2": "Requisitos. <span>Necesitas un pato</span> para empezar a jugar y un <span>par de gafas AR</span> para enviar el pato al juego. Después de enviarlo, puedes desbloquearlo después de 7 días.",
+            "text_3": "Recompensas. Cada huevo dorado que encuentres puede darte un <span>NFT, token o ítem de inventario</span> que puedes usar en el Metaverso Arkimals para potenciar recompensas o vender en el Marketplace.",
+            "text_4": "Parámetros. <span>La distancia máxima de aparición</span>, <span>cantidad de huevos por día</span> y <span>capacidad total de huevos</span> dependen de los genes y rareza del pato. Los límites pueden restablecerse por una tarifa adicional hasta 5 veces.",
+            "links": {
+                "landing": {
+                    "title": "Landing",
+                    "href": "https://wavesducks.com/hunt"
+                },
+                "formulas": {
+                    "title": "Guía completa con fórmulas",
+                    "href": ""
+                }
+            }
+        },
+        "power": {
+            "title": "Poderes del pato",
+            "perDay": "Por día",
+            "total": "Total",
+            "radius": "Radio hasta",
+            "km": "{{value}}km"
+        },
+        "glasses": {
+            "with_glasses_title": "Tienes gafas disponibles",
+            "without_glasses_title": "No tienes gafas",
+            "without_glasses_text": "El costo es {{price}} EGG. No se puede vender, pero se puede usar en otro pato."
+        },
+        "automatically_purchase": "El ítem se comprará automáticamente.",
+        "button_with_glasses_text": "Enviar a Duck Hunt",
+        "button_without_glasses_text": "Enviar a Duck Hunt por {{price}} EGG",
+        "transaction_fee": "Comisión de transacción {{value}} EGG."
+    },
+    "send_tab": {
+        "title": "Enviar a otro usuario",
+        "warning": "Perderás el control del NFT",
+        "field_placeholder": "Dirección WAVES del destinatario",
+        "button_text": "Enviar por {{value}} WAVES"
+    },
+    "vegg_farming_tab": {
+        "title": "Enviar a farming $vEGG",
+        "important": "El pato quedará bloqueado para siempre en el contrato inteligente. ¡No será posible desbloquearlo!",
+        "automatically_purchase": "vPerch se comprará automáticamente.",
+        "rules": {
+            "title": "Reglas",
+            "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs/how-to-produce-veggs",
+            "text_1": "Para generar recompensas, <span>necesitas un vPerch del mismo color que el fondo del pato que cuesta 2 EGG</span>. El vPerch no se puede vender.",
+            "text_2": "<span>La rareza del pato puede disminuir</span>, debido a la aparición de un pato con los mismos genes, y su poder de farming también disminuirá.",
+            "text_3": "El $vEGG proviene del $vEGG gastado en el ecosistema, que se reparte entre todos los patos en farming.",
+            "text_4": "La <span>participación del pato</span> depende de su rareza y del número total de patos en farming.",
+            "text_5": "El poder de farming del pato se deprecia aproximadamente <span>1.1% por día</span>."
+        }
+    },
+    "rent_tab": {
+        "title": "Enviar a alquiler",
+        "rules": {
+            "title": "Alquiler",
+            "subtitle": "Al alquilar un pato, permites que otros jugadores jueguen con él y dividan sus ingresos entre ambos.",
+            "text_1": "Tú eliges qué porcentaje de la recompensa será tuyo y cuál del jugador.",
+            "text_2": "Eliges el periodo durante el cual el pato estará bloqueado en el alquiler.",
+            "text_3": "No puedes recuperar el pato antes de que termine el periodo de alquiler.",
+            "text_4": "El pato permanece en tu granja y se mostrará al jugador como alquilado.",
+            "text_5": "El pato debe tener la capacidad máxima de huevos dorados llena.",
+            "text_6": "Necesitas tener gafas libres para enviar un pato a alquiler.",
+            "text_7": "Si envías el pato sin pagar las gafas, tendrás que pagar al reclamar el pato de vuelta."
+        },
+        "ratio": {
+            "title": "Proporción de recompensa",
+            "subtitle": "Elige la proporción de recompensas para ti y para el jugador. El jugador no puede recibir menos del 10% de la recompensa.",
+            "to_me": "para mí,",
+            "to_player": "para el jugador."
+        },
+        "lock_time": {
+            "title": "Tiempo de bloqueo",
+            "subtitle": "Selecciona el tiempo durante el cual el pato estará alquilado. Hasta el final de este periodo, no podrás recuperar el pato.",
+            "30_days": "30 días",
+            "90_days": "90 días",
+            "180_days": "180 días",
+            "360_days": "360 días"
+        },
+        "button": "Enviar a alquiler por 1 EGG",
+        "button_with_glasses_text": "Enviar a alquiler",
+        "button_without_glasses_text": "Enviar a alquiler por {{price}} EGG",
+        "sent_to_rental": "¡Has enviado exitosamente {{duckName}} a alquiler!",
+        "rent_a_duck": {
+            "title": "Cómo alquilar un pato"
+        }
+    },
+    "trade_tab": {
+        "title": "Comerciar",
+        "marketplace": {
+            "tab_label": "Mercado",
+            "instruction": {
+                "text_1": "Precio inicial: cantidad mínima para hacer una oferta",
+                "text_2": "Precio de compra inmediata: el usuario que pague este precio puede obtener este pato instantáneamente sin tu aprobación",
+                "text_3": "{{ feeAmount }}% de la transacción será cobrado como comisión por el contrato inteligente según la EGGnomics."
+            },
+            "initial_price": "Precio inicial",
+            "buyout_price": "Precio de compra inmediata",
+            "optional_comment": "Comentario opcional",
+            "btn_text": "Iniciar subasta"
+        }
+    },
+    "wars_tab": {
+        "no_mantle_text": "No tienes mantos disponibles",
+        "buy_mantle": {
+            "title": "Comprar manto",
+            "mantle_level": "Nivel de manto",
+            "est_reward": "Recompensa estimada",
+            "est_payback": "Retorno estimado",
+            "payback_value": "{{value}} meses"
+        },
+        "choose_mantle": {
+            "title": "Elegir manto",
+            "level": "Nivel {{value}}",
+            "basic_mantle": "Manto básico",
+            "reward_booster": "+{{value}}% potenciador de recompensa",
+            "buy_btn": "Comprar otro"
+        },
+        "upgrade_mantle": {
+            "title": "Mejorar manto",
+            "current_level": "Nivel actual",
+            "lvl": "{{value}} nivel",
+            "upgraded_level": "Nivel mejorado",
+            "increase_in_reward": "Aumento de recompensa en",
+            "months": "{{value}} meses"
+        }
+    },
+    "rebirth_tab": {
+        "title": "Renacimiento",
+        "text": "Quema el/la {{animalName}} para tener la oportunidad de obtener una de las siguientes recompensas. El renacimiento no se puede revertir.",
+        "buttons": {
+            "duck": {
+                "btn_text": "Quemar por {{rebirthPrice}} EGG y {{rebirthSpentCoupuns}} vEGG",
+                "btn_text_full_price": "Quemar por {{rebirthPrice}} EGG"
+            },
+            "turtle": {
+                "btn_text": "Quemar por {{rebirthPrice}} EGG, {{showWavesPrice}} WAVES, {{showSpicePrice}} $SPICE",
+                "btn_discount_text": "Quemar por {{rebirthPrice}} EGG, {{showWavesPrice}} WAVES, {{showSpicePrice}} $SPICE y {{rebirthSpentCoupuns}} vEGG",
+                "btn_free_text": "Quemar por {{showWavesPrice}} WAVES, {{showSpicePrice}} $SPICE y {{rebirthSpentCoupuns}} vEGG"
+            },
+            "single_asset": {
+                "btn_text": "Quemar por {{rebirthPrice}} {{asset}}"
+            }
+        },
+        "chances": {
+            "phoenix": "Pato Phoenix Jackpot",
+            "genesis": "Pato Genesis",
+            "gene_artefact": "Artefacto de gen gratis",
+            "feed_5": "Artefacto de límite de alimentación +5",
+            "feed_10": "Artefacto de límite de alimentación +10",
+            "feed_15": "Artefacto de límite de alimentación +15",
+            "feed_20": "Artefacto de límite de alimentación +20",
+            "feed_25": "Artefacto de límite de alimentación +25",
+            "feed_50": "Artefacto de límite de alimentación +50",
+            "feed_100": "Artefacto de límite de alimentación +100",
+            "feed_500": "Artefacto de límite de alimentación +500",
+            "art_snake": "Mascota serpiente",
+            "art_roboduck": "Mascota robopato",
+            "art_crown": "Corona",
+            "art_katana": "Katana",
+            "art_scepter": "Cetro",
+            "art_builtbody": "Cuerpo musculoso",
+            "glasses": "Gafas AR",
+            "duckling": "Patito $SPICE de nivel {{ level }}",
+            "duckling_one": "Patito 20%",
+            "duckling_two": "Patito 40%",
+            "duckling_three": "Patito 80%",
+            "perch": "Percha",
+            "art_fire_armour": "Armadura de fuego",
+            "art_sledge": "Trineo",
+            "art_item_dupli": "Duplicador de ítems",
+            "art_gngr_bread": "Pan de jengibre",
+            "art_snowball": "Bola de nieve",
+            "art_xmas_stble": "Establo de Navidad",
+            "xmas_duck_23": "Pato Navidad 2023",
+            "art_mutarium_d": "Mutarium D",
+            "art_mutarium_g": "Mutarium G",
+            "art_east_helmet": "Casco de Pascua",
+            "art_fire_shield": "Escudo de fuego",
+            "art_fire_tail": "Cola de fuego",
+            "beach": "Playa",
+            "beach_d": "Playa D",
+            "beach_s": "Playa S",
+            "beach_r": "Playa R",
+            "beach_g": "Playa G",
+            "turtle_genesis": "Tortuga Genesis",
+            "art_cracker": "Cascanueces",
+            "xmas_turtle_23": "Tortuga Navidad 2023",
+            "acoplamiento": "Acoplamiento",
+            "acoplamiento_a": "Acoplamiento A",
+            "acoplamiento_b": "Acoplamiento B",
+            "acoplamiento_c": "Acoplamiento C",
+            "acoplamiento_d": "Acoplamiento D",
+            "genesis_duck": "Pato Genesis",
+            "genesis_turtle": "Tortuga Genesis",
+            "genesis_feline": "Felino Genesis",
+            "genesis_canine": "Canino Genesis",
+            "art_free_gene": "Artefacto de gen gratis",
+            "art_fix_gene": "Artefacto de gen fijo",
+            "art_potion": "Poción",
+            "battleground": "Campo de batalla",
+            "battleground_a": "Campo de batalla A",
+            "battleground_b": "Campo de batalla B",
+            "battleground_c": "Campo de batalla C",
+            "battleground_d": "Campo de batalla D"
+        }
+    },
+    "farming_tab": {
+        "title": "Enviar a farming: <span>{{value}} Poder de Farming</span>",
+        "title_mutant": "Enviar a farming y obtener <span>recompensas</span>",
+        "button_free_text": "Enviar a farming",
+        "button_text_discount": "Enviar a farming por {{eggValue}} EGG y {{vEggsValue}} vEGG",
+        "button_text_vegg": "Enviar a farming por {{vEggsValue}} vEGG",
+        "button_text_full_price": "Enviar a farming por {{eggValue}} EGG",
+        "button_text": "Enviar a farming",
+        "transaction_fee": "Comisión de transacción {{value}} EGG.",
+        "automatically_purchase": "Comisión de transacción {{value}} EGG.",
+        "insufficient_funds_text": "Necesitas {{value}} EGG.",
+        "sent_to_farming": "Has enviado correctamente {{animalName}} al farming!",
+        "stakeItem_bought": "¡Felicidades! ¡Has comprado una nueva {{stakeItem}}!",
+        "perch": {
+            "with_perch_select": "Selecciona color de percha:",
+            "with_perch_title": "Tienes una percha disponible.",
+            "without_perch_title": "No tienes percha.",
+            "without_perch_text": "El costo de la percha es {{eggValue}} EGG. No se puede vender, pero se puede usar en otro pato."
+        },
+        "vperch": {
+            "with_vperch_select": "Selecciona color de vPerch:",
+            "with_vperch_title": "Tienes un vPerch disponible.",
+            "without_vperch_title": "No tienes vPerch.",
+            "without_vperch_text": "El costo del vPerch es {{eggValue}} EGG. El vPerch no se puede vender"
+        },
+        "beach": {
+            "with_beach_title": "Tienes una playa disponible.",
+            "with_beach_select": "Selecciona color de playa: ",
+            "without_beach_title": "No tienes playa.",
+            "without_beach_text": "El costo de la playa es {{eggValue}} EGG y {{vEggsValue}} vEGG. La playa no se puede vender, pero se puede usar en otra tortuga.",
+            "without_beach_text_single": "El costo de la playa es {{value}} {{asset}}. La playa no se puede vender, pero se puede usar en otra tortuga."
+        },
+        "docking": {
+            "with_docking_title": "Tienes un acoplamiento disponible.",
+            "with_docking_select": "Selecciona color de acoplamiento: ",
+            "without_docking_title": "No tienes acoplamiento.",
+            "without_docking_text": "El costo del acoplamiento es {{eggValue}} EGG y {{vEggsValue}} vEGG. El acoplamiento no se puede vender, pero se puede usar en otro canino.",
+            "without_docking_text_single": "El costo del acoplamiento es {{value}} {{asset}}. El acoplamiento no se puede vender, pero se puede usar en otro canino."
+        },
+        "battleground": {
+            "with_battleground_title": "Tienes un campo de batalla disponible.",
+            "with_battleground_select": "Selecciona color de campo de batalla: ",
+            "without_battleground_title": "No tienes campo de batalla.",
+            "without_battleground_text": "El costo del campo de batalla es {{eggValue}} EGG y {{vEggsValue}} vEGG. El campo de batalla no se puede vender, pero se puede usar en otro felino.",
+            "without_battleground_text_single": "El costo del campo de batalla es {{value}} {{asset}}. El campo de batalla no se puede vender, pero se puede usar en otro felino."
+        },
+        "garage": {
+            "with_garage_title": "Tienes un garaje disponible.",
+            "with_garage_select": "Selecciona color de garaje: ",
+            "without_garage_title": "No tienes garaje.",
+            "without_garage_text": "El costo del garaje es {{eggValue}} EGG y {{vEggsValue}} vEGG. El garaje no se puede vender, pero se puede usar en otra águila.",
+            "without_garage_text_single": "El costo del garaje es {{value}} {{asset}}. El garaje no se puede vender, pero se puede usar en otra águila."
+        },
+        "mutarium": {
+            "with_mutarium_select": "Selecciona color de mutarium:",
+            "with_mutarium_title": "Tienes un mutarium disponible.",
+            "without_mutarium_title": "No tienes mutarium.",
+            "without_mutarium_text": "El costo del mutarium es 4 EGG. No se puede vender, pero se puede usar en otro mutante."
+        },
+        "rules": {
+            "title": "Reglas",
+            "duck": {
+                "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs",
+                "text_1": "Para generar recompensas, <span>necesitas una percha del mismo color que el fondo del pato que cuesta 2 EGG</span>. La percha no se puede vender.",
+                "text_2": "<span>La rareza del pato puede disminuir</span>, debido a la aparición de un pato con los mismos genes, y su poder de farming también disminuirá.",
+                "text_3": "El $EGG proviene del $vEGG gastado en el ecosistema, que se reparte entre todos los patos en farming.",
+                "text_4": "La <span>participación del pato</span> depende de su rareza y del número total de patos en farming.",
+                "text_5": "El poder de farming del pato se deprecia aproximadamente <span>1.1% por día</span>."
+            },
+            "turtle": {
+                "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs",
+                "text_1": "Para generar recompensas, <span>necesitas una playa del mismo color que el fondo de la tortuga que cuesta 2 EGG</span>. La playa no se puede vender, pero se puede usar con otra tortuga.",
+                "text_2": "<span>El poder de la granja de la tortuga es fijo</span>, dependiendo de la cantidad de genes únicos.",
+                "text_3": "<span>50%</span> de todo el <span>SPICE</span> gastado se usa como recompensa de staking para tortugas.",
+                "text_4": "La <span>participación de la tortuga</span> depende de su poder de farming.",
+                "text_5": "Puedes reclamar <span>SPICE</span> en cualquier momento."
+            },
+            "canine": {
+                "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs",
+                "text_1": "Para generar recompensas, <span>necesitas un acoplamiento del mismo color que el fondo del canino que cuesta {{dockingValue}} EGG</span>. El acoplamiento no se puede vender, pero se puede usar con otro canino.",
+                "text_2": "<span>El poder de la granja depende de cuándo los envíes a farming por primera vez, así como del número de genes únicos y rareza.</span>",
+                "text_3": "<span>50%</span> de todo el <span>WAVES</span> gastado se usa como recompensa de staking para caninos.",
+                "text_4": "La <span>participación del canino</span> depende de su poder de farming.",
+                "text_5": "Puedes reclamar <span>WAVES</span> en cualquier momento."
+            },
+            "feline": {
+                "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs",
+                "text_1": "Para generar recompensas, <span>necesitas un campo de batalla del mismo color que el fondo del felino que cuesta {{dockingValue}} EGG</span>. El campo de batalla no se puede vender, pero se puede usar con otro felino.",
+                "text_2": "<span>El poder de la granja depende de cuándo los envíes a farming por primera vez, así como del número de genes únicos y rareza.</span>",
+                "text_3": "<span>50%</span> de todo el <span>PETE</span> gastado se usa como recompensa de staking para felinos.",
+                "text_4": "La <span>participación del felino</span> depende de su poder de farming.",
+                "text_5": "Puedes reclamar <span>PETE</span> en cualquier momento."
+            },
+            "eagle": {
+                "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs",
+                "text_1": "Para generar recompensas, <span>necesitas un garaje del mismo color que el fondo del águila que cuesta {{dockingValue}} EGG</span>. El garaje no se puede vender, pero se puede usar con otra águila.",
+                "text_2": "<span>El poder de la granja del águila es fijo</span>, dependiendo de la cantidad de genes únicos.",
+                "text_3": "<span>50%</span> de todo el <span>PUZZLE</span> gastado se usa como recompensa de staking para águilas.",
+                "text_4": "La <span>participación del águila</span> depende de su poder de farming.",
+                "text_5": "Puedes reclamar <span>PUZZLE</span> en cualquier momento."
+            },
+            "mutant": {
+                "guide_link": "https://waves-ducks-1.gitbook.io/guides/mutants#mutants-farming",
+                "text_1": "Para generar recompensas, <span>necesitas un mutarium del mismo color que el fondo del mutante que cuesta 4 EGG</span>. El mutarium no se puede vender, pero se puede usar con otro mutante.",
+                "text_2": "La fórmula de FarmPower del mutante es la misma que en Ducks Farms V2.",
+                "text_3": "Los mutantes generan <span>$EGG/$SPICE</span> del pool AMM no burning según su FarmPower.",
+                "text_4": "<span>10% del $SPICE </span> alimentado a patitos Genesis va a los mutantes.",
+                "text_5": "<span>15% de vEGG</span> gastado por todos los usuarios va a farming de mutantes.",
+                "text_6": "<span>50% del límite de alimentación potenciado</span> por cualquier usuario se asigna a mutantes.",
+                "text_7": "<span>¡Los Mutarium Rojo y Dorado no se pueden comprar!</span> Solo puedes obtenerlos mediante renacimiento o comprándolos en el mercado."
+            }
+        }
+    }
+}

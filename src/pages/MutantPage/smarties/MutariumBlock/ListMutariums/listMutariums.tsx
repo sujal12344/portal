@@ -18,7 +18,7 @@ import st from './listMutariums.module.scss';
 const ListMutariums: FC = () => {
     const { nftId } = useParams<{ nftId: string }>();
     const { data } = useMutantDetails(nftId || '');
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalPage');
     const {
         userHasMutariums,
         mutariumColor: backgroundColor,
@@ -62,15 +62,15 @@ const ListMutariums: FC = () => {
         return (
             <ContentBlock className={st.perches}>
                 <Title as="p" size="h2" className={cn(st.perchTitle)}>
-                    {t('mutantpage.farming_tab.mutarium.with_mutarium_select')}
+                    {t('farming_tab.mutarium.with_mutarium_select')}
                 </Title>
                 <div className={st.listPerches}>{mappedPerchItems()}</div>
                 <Title as="p" size="h2" className={cn(st.perchTitle, { [st.noPerchText]: !userHasMutariums })}>
                     {userHasMutariums
-                        ? t('mutantpage.farming_tab.mutarium.with_mutarium_title')
-                        : t('mutantpage.farming_tab.mutarium.without_mutarium_title')}
+                        ? t('farming_tab.mutarium.with_mutarium_title')
+                        : t('farming_tab.mutarium.without_mutarium_title')}
                 </Title>
-                {!userHasMutariums && <p>{t('mutantpage.farming_tab.mutarium.without_mutarium_text')}</p>}
+                {!userHasMutariums && <p>{t('farming_tab.mutarium.without_mutarium_text')}</p>}
             </ContentBlock>
         );
     }
@@ -83,12 +83,12 @@ const ListMutariums: FC = () => {
 
             <Title as="p" size="h2" className={cn(st.perchTitle, { [st.noPerchText]: !userHasMutariums })}>
                 {userHasMutariums
-                    ? t('mutantpage.farming_tab.mutarium.with_mutarium_title')
-                    : t('mutantpage.farming_tab.mutarium.without_mutarium_title')}
+                    ? t('farming_tab.mutarium.with_mutarium_title')
+                    : t('farming_tab.mutarium.without_mutarium_title')}
             </Title>
 
             {!userHasMutariums && !rebirthMutariums.includes(mutariumColorLetter) && (
-                <p>{t('mutantpage.farming_tab.mutarium.without_mutarium_text')}</p>
+                <p>{t('farming_tab.mutarium.without_mutarium_text')}</p>
             )}
         </ContentBlock>
     );

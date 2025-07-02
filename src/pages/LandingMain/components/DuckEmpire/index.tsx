@@ -21,7 +21,7 @@ interface Props {
 }
 
 const DuckEmpire = ({ id, className }: Props, ref: ForwardedRef<HTMLDivElement>): JSX.Element => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('LandingMainPage');
     const { userAddress } = useAuth();
     const eggProduction = use100RarityEggProduction();
     const strategiesRef = useRef<HTMLDivElement>(null);
@@ -29,9 +29,9 @@ const DuckEmpire = ({ id, className }: Props, ref: ForwardedRef<HTMLDivElement>)
 
     return (
         <section id={id} ref={ref} className={cn(commonSt.section, 'ui-section', 'js-snap-section', className)}>
-            <h2 className={commonSt.title}>{t('landing_main.duck_empire.title')}</h2>
+            <h2 className={commonSt.title}>{t('duck_empire.title')}</h2>
 
-            <p className={cn(commonSt.text, st.text)}>{t('landing_main.duck_empire.text')}</p>
+            <p className={cn(commonSt.text, st.text)}>{t('duck_empire.text')}</p>
 
             <div ref={strategiesRef} className={cn(st.itemsList, { [st.showItemsList]: isIntoView })}>
                 {getItems(t, eggProduction).map(({ imgSrc, title, yellow, text }) => (
@@ -61,7 +61,7 @@ const DuckEmpire = ({ id, className }: Props, ref: ForwardedRef<HTMLDivElement>)
                         : ROUTES.WELCOME
                 }
             >
-                {t('landing_main.duck_empire.button')}
+                {t('duck_empire.button')}
             </Button>
         </section>
     );

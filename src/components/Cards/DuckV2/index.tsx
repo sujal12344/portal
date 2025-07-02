@@ -94,7 +94,7 @@ const DuckV2: FC<IProps> = (props) => {
         refetch,
     } = props;
     const [cacheTs, setCacheTs] = useState(0);
-    const { t } = useTranslation();
+    const { t } = useTranslation('PortfolioPage');
 
     const { data } = useAnimalParamsV2(params, AnimalType.DUCKS, { cacheTs }) || {};
 
@@ -217,7 +217,7 @@ const DuckV2: FC<IProps> = (props) => {
                     {overlay}
                 </>
             }
-            footerEl={footerEl}
+            footerEl={isStaked ? stakedFooter : footerEl}
             footer={footer || defaultFooter}
             {...{
                 secondSection:

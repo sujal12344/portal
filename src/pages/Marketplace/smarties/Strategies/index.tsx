@@ -17,19 +17,20 @@ interface IProps {
 }
 
 const Strategies: FC<IProps> = ({ className }) => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('MarketplacePage');
 
     const [maximizeReward, setMaximizeReward] = useState(false);
 
     return (
         <div className={className}>
             <Title size="h3" className={st.title}>
-                <span>{t('marketplace.strategy')}</span>
+                <span>{t('strategy')}</span>
             </Title>
 
             <StrategyItem type={EStrategies.JUST_TO_HAVE}>
                 <Trans
-                    i18nKey="marketplace.strategies.just_to_have.content"
+                    ns={'MarketplacePage'}
+                    i18nKey="strategies.just_to_have.content"
                     components={{
                         blue: <Text color="blue" />,
                         guide: (
@@ -44,7 +45,8 @@ const Strategies: FC<IProps> = ({ className }) => {
 
             <StrategyItem type={EStrategies.FARMING}>
                 <Trans
-                    i18nKey="marketplace.strategies.farming.content"
+                    ns={'MarketplacePage'}
+                    i18nKey="strategies.farming.content"
                     components={{
                         blue: <Text color="blue" />,
                         magenta: <Text color="magenta" />,
@@ -61,7 +63,8 @@ const Strategies: FC<IProps> = ({ className }) => {
 
             <StrategyItem type={EStrategies.DUCK_HUNT}>
                 <Trans
-                    i18nKey="marketplace.strategies.duck_hunt.content"
+                    ns={'MarketplacePage'}
+                    i18nKey="strategies.duck_hunt.content"
                     components={{
                         blue: <Text color="blue" />,
                         magenta: <Text color="magenta" />,
@@ -78,7 +81,8 @@ const Strategies: FC<IProps> = ({ className }) => {
 
             <StrategyItem type={EStrategies.COLLECTION}>
                 <Trans
-                    i18nKey="marketplace.strategies.collection.content"
+                    ns={'MarketplacePage'}
+                    i18nKey="strategies.collection.content"
                     components={{ blue: <Text color="blue" /> }}
                 />
             </StrategyItem>

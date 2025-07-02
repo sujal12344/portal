@@ -1,0 +1,16 @@
+{
+    "subtitle": "Select a item to be crafted",
+    "how_crafting_text": "If you collect enough items you will be able to craft a new powerful item!",
+    "how_crafting_text_mobile": "Check the quantity needed by clicking on the desired item",
+    "you_craft": "You craft",
+    "you_craft_mobile": "Select an item to craft",
+    "you_need": "You need",
+    "craft_btn": "Craft Item",
+    "popover_header": "You need to have:",
+    "modal_success_text": "You got an {{ item }} and 1 exp!",
+    "check_ducks": "Please check if the selection of the ducks is correct.",
+    "non_sufficient_funds": "Insufficient funds. Please ensure you have enough balance before proceeding with the transaction.",
+    "select_ducklings": "Select Ducklings",
+    "select_duck": "Select Duck",
+    "select_duck_description": "Select a non-genesis duck. The sum of the generations of your ducks needs to be at least 12"
+}

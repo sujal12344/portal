@@ -144,13 +144,12 @@ const getTags = (params: IGetTags): TGetTags[] => {
         },
         {
             isRender: !!houseType,
-            content: t(`portfolio.tooltips.duck.art_${houseType?.title.replaceAll(' ', '_').toLowerCase()}.title`),
+            content: t(`tooltips.duck.art_${houseType?.title.replaceAll(' ', '_').toLowerCase()}.title`),
             id: `house_type_${assetId}`,
             theme: 'green',
-            tooltipText: t(
-                `portfolio.tooltips.duck.art_${houseType?.title.replaceAll(' ', '_').toLowerCase()}.description`,
-                { value: houseType?.value ?? '' },
-            ),
+            tooltipText: t(`tooltips.duck.art_${houseType?.title.replaceAll(' ', '_').toLowerCase()}.description`, {
+                value: houseType?.value ?? '',
+            }),
         },
     ];
 };

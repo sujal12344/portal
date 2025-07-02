@@ -32,7 +32,7 @@ const PortfolioItemCard = ({
     isForModal?: boolean;
     onClick?;
 }) => {
-    const { t } = useTranslation();
+    const { t } = useTranslation(['ArtefactsTypes', 'PortfolioPage', 'translations'], { nsMode: 'fallback' });
     const { authType } = useAuth();
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const setOpenModal = useSetRecoilState(portfolioModalAtom);

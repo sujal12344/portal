@@ -39,9 +39,11 @@ const SidePanel = (): JSX.Element | null => {
 
     const { assetId, onSale, auction, name, boostValue } = item;
 
-    const itemTitleKey = `artefacts.types.${name?.replaceAll('-', '_')?.toLowerCase()}.title`;
-    const itemDescriptionKey = `artefacts.types.${name?.replaceAll('-', '_')?.toLowerCase()}.description`;
-    let itemDescription = <Trans i18nKey={itemDescriptionKey} values={item.level ? { level: item.level } : {}} />;
+    const itemTitleKey = `${name?.replaceAll('-', '_')?.toLowerCase()}.title`;
+    const itemDescriptionKey = `${name?.replaceAll('-', '_')?.toLowerCase()}.description`;
+    let itemDescription = (
+        <Trans i18nKey={itemDescriptionKey} values={item.level ? { level: item.level } : {}} ns="ArtefactsTypes" />
+    );
 
     if (item?.name.includes('ART-FEED') && accountBoosters?.some((boost) => boost === 'ART-XSOCK')) {
         const feedNumber = Number(item.name.match(/\d+/)?.[0]);
@@ -69,7 +71,7 @@ const SidePanel = (): JSX.Element | null => {
             <div className="main-info main-info-double-footer">
                 <div className="main-info__header">
                     <h2 className="main-info__title">
-                        <Trans i18nKey={itemTitleKey} />
+                        <Trans i18nKey={itemTitleKey} ns="ArtefactsTypes" />
                     </h2>
                 </div>
 
@@ -83,9 +85,9 @@ const SidePanel = (): JSX.Element | null => {
                     >
                         {
                             <>
-                                <Trans i18nKey={'artefacts.types.art_xsock.title'} />
+                                <Trans i18nKey={'art_xsock.title'} ns="ArtefactsTypes" />
                                 {': '}
-                                <Trans i18nKey={'artefacts.types.art_xsock.description'} />
+                                <Trans i18nKey={'art_xsock.description'} ns="ArtefactsTypes" />
                             </>
                         }
                     </Tooltip>
@@ -103,7 +105,11 @@ const SidePanel = (): JSX.Element | null => {
                 </div>
 
                 {boostValue && (
-                    <Trans i18nKey={`portfolio.artefact_boost_text`} values={{ boostValue: `${boostValue / 10}%` }} />
+                    <Trans
+                        i18nKey="artefact_boost_text"
+                        values={{ boostValue: `${boostValue / 10}%` }}
+                        ns="PortfolioPage"
+                    />
                 )}
 
                 {auction && <div className="main-info__description">{auction.description}</div>}

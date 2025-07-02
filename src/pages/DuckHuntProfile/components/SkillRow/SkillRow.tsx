@@ -21,15 +21,15 @@ const SkillRow = ({ type, value }: Props): JSX.Element => (
                 position="bottom"
                 target={
                     <Text color="white" size="small">
-                        <Trans i18nKey={`duck_hunt.skills.${type}.title`} />
+                        <Trans i18nKey={`skills.${type}.title`} ns="DuckHunt" />
                     </Text>
                 }
                 theme="golden"
             >
-                <Trans i18nKey={`duck_hunt.skills.${type}.tooltip`} />
+                <Trans i18nKey={`skills.${type}.tooltip`} ns="DuckHunt" />
             </Tooltip>
             <Text color="yellow" size="medium">
-                {value ? <Trans i18nKey={`duck_hunt.skills.${type}.bonus`} values={{ value }} /> : 0}
+                {value ? <Trans i18nKey={`skills.${type}.bonus`} ns="DuckHunt" values={{ value }} /> : 0}
             </Text>
         </div>
     </div>

@@ -18,7 +18,7 @@ interface Props {
 
 const BidItemButton = ({ auction, animalType }: Props): JSX.Element => {
     const { bids, auctionId } = auction;
-    const { t } = useTranslation();
+    const { t } = useTranslation('MarketplacePage');
     const { authType, userAddress } = useAuth();
     const invalidateQueryCache = useInvalidateQueryCache(useUserBidsQueryKey(userAddress));
     const [disabled, setDisabled] = useState(false);
@@ -45,7 +45,7 @@ const BidItemButton = ({ auction, animalType }: Props): JSX.Element => {
                 await waitForTransaction();
             }
             await invalidateQueryCache();
-            showSuccessMessage(t, 'duckpage.auction.canceled_bid');
+            showSuccessMessage(t, 'auction.canceled_bid');
         } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
         }

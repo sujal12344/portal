@@ -1,12 +1,12 @@
 /* eslint-disable react/no-array-index-key */
 import { memo, useEffect, useMemo, useState } from 'react';
-import { Trans, useTranslation } from 'react-i18next';
+import { WithTranslation } from 'react-i18next';
 import { generatePath } from 'react-router';
 
 import { ANIMAL_PROPERTIES } from '$shared/constants';
 import { ANIMAL_PREFIXES } from '$shared/enums';
 import { AnimalColorsProps, AnimalType } from '$shared/types/animals';
-import { singularize, split } from '$shared/utils';
+import { split } from '$shared/utils';
 
 import Button from '$/components/common/Button';
 import Modal from '$/components/common/Modal';
@@ -43,6 +43,7 @@ interface Props {
     fixGeneItem: IArtefactV2 | undefined;
     animalType: AnimalType;
     animalHatchedId?: string;
+    t: WithTranslation['t'];
 }
 
 type Genes = {
@@ -55,6 +56,7 @@ const ApplyFixGeneModalContent = ({
     animalHatchedId,
     fixGeneItem,
     animalType,
+    t,
 }: Props): JSX.Element => {
     const { authType, userAddress } = useAuth();
     const [isLoading, setIsLoading] = useState(false);
@@ -66,7 +68,7 @@ const ApplyFixGeneModalContent = ({
     const [fromParent, setFromParent] = useState<number>(0);
     const [fixedGenePosition, setFixedGenePosition] = useState<number>();
     const [arrayGenes, setArrayGenes] = useState<Genes[]>([]);
-    const { t } = useTranslation();
+    // const { t } = useTranslation(['ArtefactsTypes','AnimalBreedingPage', 'translations'], { nsMode: 'fallback' });
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const arrayEmpty = Array.from({ length: 8 }, () => ({ parent: 0, genes: '-' })) as Genes[];
     const animalTypeTranslation = animalType.toLowerCase();
@@ -185,8 +187,8 @@ const ApplyFixGeneModalContent = ({
             }
 
             setIsLoading(false);
-            showSuccessMessage(t, 'breeding.hatching_success_message', {
-                animalType: singularize(t(`animals.${animalType}s`)),
+            showSuccessMessage(t, 'hatching_success_message', {
+                animalType: t(`animals.${animalType}`, { ns: 'translations' }).toLowerCase(),
             });
         } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
@@ -231,8 +233,10 @@ const ApplyFixGeneModalContent = ({
         return (
             <div className={classes.successModalAnimalPreview}>
                 <Title as="h3" size="h2">
-                    {t('breeding.hatching_success_message', {
-                        animalType: singularize(t(`animals.${animalTypeTranslation}s`).toLowerCase()),
+                    {t('hatching_success_message', {
+                        animalType: t(`animals.${animalTypeTranslation}`.toLowerCase(), {
+                            ns: 'translations',
+                        }).toLowerCase(),
                     })}
                 </Title>
                 <AnimalPreview
@@ -242,7 +246,7 @@ const ApplyFixGeneModalContent = ({
                     color={animalProps.colors}
                 />
                 <Button fluid size="big" onClick={exitClick}>
-                    <Trans i18nKey="breeding.breeding_vaccine.close" />
+                    {t('common.close')}
                 </Button>
             </div>
         );
@@ -254,11 +258,9 @@ const ApplyFixGeneModalContent = ({
         <div className={classes.body}>
             <div className={classes.content}>
                 <Title as="h3" size="h2" className={classes.title}>
-                    <Trans i18nKey="breeding.breeding_vaccine.title" />
+                    {t('art_fixgene.title')}
                 </Title>
-                <Text as="p">
-                    <Trans i18nKey="breeding.breeding_vaccine.description" />
-                </Text>
+                <Text as="p">{t('art_fixgene.description')}</Text>
                 <div className={classes.genes}>
                     {resultAnimalGenes
                         .map(({ genes, parent }, position) => ({
@@ -290,7 +292,7 @@ const ApplyFixGeneModalContent = ({
                         setIsShown(true);
                     }}
                 >
-                    {t('breeding.breeding_vaccine.apply', { animalType: animalType.toLowerCase() })}
+                    {t('fix_gene_apply', { animalType: animalType.toLowerCase() })}
                 </Button>
                 <div className="modal show" style={{ display: 'block', position: 'initial', zIndex: 9999 }}>
                     <Modal isShown={isShown} onClose={onClose} overlayClassName={classes.modal}>

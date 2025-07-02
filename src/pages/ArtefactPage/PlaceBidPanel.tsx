@@ -35,20 +35,20 @@ const PlaceBidPanel = (): JSX.Element => {
         [setBidPrice, setBidPriceInvalid],
     );
 
-    const itemTitleKey = `artefacts.types.${item?.name.replaceAll('-', '_')?.toLowerCase()}.title`;
+    const itemTitleKey = `${item?.name.replaceAll('-', '_')?.toLowerCase()}.title`;
     return (
         <div className="main-info">
             <div className="main-info__header">
                 <h2 className="main-info__title">
-                    <Trans i18nKey="marketplace.duck_item.place_bid" />
+                    <Trans ns="MarketplacePage" i18nKey="duck_item.place_bid" />
                 </h2>
             </div>
             <div className="main-info__address">
-                <Trans i18nKey="common.for" /> <Trans i18nKey={itemTitleKey} />
+                <Trans i18nKey="common.for" /> <Trans i18nKey={itemTitleKey} ns="ArtefactsTypes" />
             </div>
             <div className="send-block">
                 <label htmlFor="bid">
-                    <Trans i18nKey="marketplace.duck_item.your_bid" />
+                    <Trans ns="MarketplacePage" i18nKey="duck_item.your_bid" />
                 </label>
                 <div className="input-group">
                     <input
@@ -73,7 +73,8 @@ const PlaceBidPanel = (): JSX.Element => {
                 </div>
 
                 <Labeled
-                    i18nKey="marketplace.duck_item.highest_bid"
+                    ns="MarketplacePage"
+                    i18nKey="duck_item.highest_bid"
                     value={
                         getHighestBidAmount(
                             currentAuctionOpenBids,
@@ -82,13 +83,18 @@ const PlaceBidPanel = (): JSX.Element => {
                     }
                 />
                 <Labeled
-                    i18nKey="marketplace.duck_item.initial_price"
+                    ns="MarketplacePage"
+                    i18nKey="duck_item.initial_price"
                     value={fixedCurrency(
                         toEggs(startPrice),
                         (item?.auction?.currency as CryptoCurrencyType | undefined) ?? 'WAVES',
                     )}
                 />
-                <Labeled i18nKey="portfolio.buy_perch.your_balance" value={fixedCurrency(toEggs(eggBalance), 'EGG')} />
+                <Labeled
+                    i18nKey="buy_perch.your_balance"
+                    ns="PortfolioPage"
+                    value={fixedCurrency(toEggs(eggBalance), 'EGG')}
+                />
                 <Labeled i18nKey="common.transaction_fee" value={fixedCurrency(0.005, 'WAVES')} />
             </div>
         </div>

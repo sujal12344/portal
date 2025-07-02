@@ -1,4 +1,4 @@
-import { Trans } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 
 import ExternalLink from '$/components/common/ExternalLink';
 import Text from '$/components/common/Text';
@@ -7,31 +7,31 @@ import { ROUTES } from '$/constants';
 
 import st from './AboutSpice.module.css';
 
-const AboutSpice = (): JSX.Element => (
-    <div className={st.container}>
-        <Text size="small" className={st.text}>
-            <Trans i18nKey="duck_hunt_landing.about_spice.caption" />
-        </Text>
+const AboutSpice = (): JSX.Element => {
+    const { t } = useTranslation('DuckHunt');
+    return (
+        <div className={st.container}>
+            <Text size="small" className={st.text}>
+                {t('about_spice.caption')}
+            </Text>
 
-        <HuntText thin as="h2" size="h3" color="blue">
-            <Trans i18nKey="duck_hunt_landing.about_spice.title" />
-        </HuntText>
+            <HuntText thin as="h2" size="h3" color="blue">
+                {t('about_spice.title')}
+            </HuntText>
 
-        <Trans
-            i18nKey="duck_hunt_landing.about_spice.description"
-            components={{
-                p: <Text as="p" size="medium" className={st.text} />,
-            }}
-        />
+            <Text as="p" size="medium" className={st.text}>
+                {t('about_spice.description')}
+            </Text>
 
-        <ExternalLink className={st.link} href={ROUTES.HOME}>
-            <Trans i18nKey="duck_hunt_landing.about_spice.link" />
-        </ExternalLink>
+            <ExternalLink className={st.link} href={ROUTES.HOME}>
+                {t('about_spice.link')}
+            </ExternalLink>
 
-        <div className={st.spiceImage}>
-            <img width={90} alt="SPICE token" src="/static/img/token/spice.svg" />
+            <div className={st.spiceImage}>
+                <img width={90} alt="SPICE token" src="/static/img/token/spice.svg" />
+            </div>
         </div>
-    </div>
-);
+    );
+};
 
 export default AboutSpice;

@@ -13,7 +13,7 @@ import classes from './Reward.module.css';
 import RewardFooter from './RewardFooter';
 
 const Reward = (): JSX.Element | null => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('ArtefactsTypes');
     const reward = useRecoilValue(rewardAtom);
     const stealingChance = useUserStealingChance();
 

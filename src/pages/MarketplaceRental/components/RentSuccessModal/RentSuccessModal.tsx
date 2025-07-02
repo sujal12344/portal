@@ -21,7 +21,7 @@ const RentSuccessModal = ({
     closeModal: () => void;
     duck: ICachedMarketplaceDuck;
 }): JSX.Element => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('MarketplaceRentalPage');
 
     useOnEscapePress(isOpen ? closeModal : noop);
 
@@ -30,14 +30,14 @@ const RentSuccessModal = ({
 
     return (
         <Modal isShown={isOpen} onClose={closeModal} className={classes.content}>
-            <Title className={classes.title}>{t('marketplace_rental.modal.success_title')}</Title>
+            <Title className={classes.title}>{t('modal.success_title')}</Title>
             <div>
                 <DuckCoverContent genoType={genoType} image={image} title={title} />
             </div>
             <p className={classes.name}>{title}</p>
             <div className={classes.button}>
                 <Button fluid color="yellow" onClick={closeModal}>
-                    {t('marketplace_rental.modal.continue')}
+                    {t('modal.continue')}
                 </Button>
             </div>
         </Modal>

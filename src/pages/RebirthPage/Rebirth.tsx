@@ -247,7 +247,7 @@ const RebirthPage = (): JSX.Element => {
     }
 
     if (!loaded || !animal) {
-        return <Preloader isFullSize subText="duckpage.loading_data" textClass="mt-4" svgClass="mt-5" />;
+        return <Preloader isFullSize subText="common.loading_data" textClass="mt-4" svgClass="mt-5" />;
     }
 
     const { duckDetails, color } = ducksService.getDuckParametersFromGenotype(animal.name);
@@ -329,7 +329,8 @@ const RebirthPage = (): JSX.Element => {
                                 <Button className="finish-rebirth-btn" onClick={() => setOpenHweraseModal(true)}>
                                     <Trans i18nKey="rebirth.claim_using" />
                                     <Trans
-                                        i18nKey={`artefacts.types.${artHwerase?.name.replace('-', '_').toLowerCase()}.title`}
+                                        ns="ArtefactsTypes"
+                                        i18nKey={`${artHwerase?.name.replace('-', '_').toLowerCase()}.title`}
                                     />
                                 </Button>
                             )}
@@ -340,7 +341,8 @@ const RebirthPage = (): JSX.Element => {
                                 >
                                     <Trans i18nKey="rebirth.claim_using" />
                                     <Trans
-                                        i18nKey={`artefacts.types.${artHwrescue?.name.replace('-', '_').toLowerCase()}.title`}
+                                        ns="ArtefactsTypes"
+                                        i18nKey={`${artHwrescue?.name.replace('-', '_').toLowerCase()}.title`}
                                     />
                                 </Button>
                             )}
@@ -351,7 +353,8 @@ const RebirthPage = (): JSX.Element => {
                                 >
                                     <Trans i18nKey="rebirth.claim_using" />
                                     <Trans
-                                        i18nKey={`artefacts.types.${artDouble?.name.replace('-', '_').toLowerCase()}.title`}
+                                        ns="ArtefactsTypes"
+                                        i18nKey={`${artDouble?.name.replace('-', '_').toLowerCase()}.title`}
                                     />
                                 </Button>
                             )}

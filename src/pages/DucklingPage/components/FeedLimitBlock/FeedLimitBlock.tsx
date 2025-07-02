@@ -27,7 +27,7 @@ interface Props {
 }
 
 const FeedLimitBlock = ({ maxToFeed, growth, feedNeeded, onFeedUsed }: Props): JSX.Element => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('DucklingPage');
     const { authType, userAddress } = useAuth();
     const { data } = useArtefactUserV2(userAddress);
     const [selectFeedLimit, setSelectedFeedLimit] = useState<string | undefined>();
@@ -174,20 +174,18 @@ const FeedLimitBlock = ({ maxToFeed, growth, feedNeeded, onFeedUsed }: Props): J
     return (
         <LinearBlock
             hidden={growth >= feedNeeded}
-            title={t('duckling_page.blocks.feed_limit.title')}
+            title={t('blocks.feed_limit.title')}
             classNames={classes.withQuickMenu}
         >
             <div className={classes.defaultBlock}>
                 <span>{maxToFeedState}</span>
                 <span className="yellow-color">
                     <Link to="/hunt" className={classes.increaseLink}>
-                        <Trans i18nKey="duckling_page.blocks.feed_limit.duck_hunt" />
+                        {t('blocks.feed_limit.duck_hunt')}
                     </Link>
                 </span>
                 <span className={classes.store_link}>
-                    <Link to={ROUTES.MARKETPLACE_OFFERS_STORE}>
-                        <Trans i18nKey="duckling_page.blocks.feed_limit.store" />
-                    </Link>
+                    <Link to={ROUTES.MARKETPLACE_OFFERS_STORE}>{t('blocks.feed_limit.store')}</Link>
                 </span>
             </div>
 
@@ -201,11 +199,14 @@ const FeedLimitBlock = ({ maxToFeed, growth, feedNeeded, onFeedUsed }: Props): J
                                 setInputValue('1');
                             }}
                         >
-                            <option value="">{t('duckling_page.blocks.feed_limit.select_feed')}</option>
+                            <option value="">{t('blocks.feed_limit.select_feed')}</option>
                             {userFeedLimits.map((feedLimit, ind) => (
                                 <option key={feedLimit.assetId} value={feedLimit.assetId}>
-                                    {t('common.available')} {amountOfEachFeed[ind].count} -{' '}
-                                    {t(`artefacts.types.${feedLimit.name.toLowerCase().replace('-', '_')}.title`)}
+                                    <Trans i18nKey="common.available" /> {amountOfEachFeed[ind].count} -{' '}
+                                    <Trans
+                                        ns="ArtefactsTypes"
+                                        i18nKey={`${feedLimit.name.toLowerCase().replace('-', '_')}.title`}
+                                    />
                                 </option>
                             ))}
                         </select>
@@ -230,7 +231,7 @@ const FeedLimitBlock = ({ maxToFeed, growth, feedNeeded, onFeedUsed }: Props): J
                         )}
 
                         <Button size="small" onClick={useFeed}>
-                            {t('duckling_page.blocks.feed_limit.use_feed')}
+                            {t('blocks.feed_limit.use_feed')}
                         </Button>
                     </>
                 )}

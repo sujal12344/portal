@@ -1,0 +1,583 @@
+{
+    "art_lake": {
+        "title": "Lake",
+        "description": "+2% to the productivity of all ducks on the farm. Can be toggled on or off."
+    },
+    "art_house": {
+        "title": "Duck House",
+        "description": "This artefact allows you to boost the productivity of 4 selected ducks by 30%"
+    },
+    "art_bighouse": {
+        "title": "Mega Duck House",
+        "description": "This artefact not only will boost the productivity of 10 ducks by 15% but will also serve as 10 free perches."
+    },
+    "art_fixgene": {
+        "title": "Fix Gene",
+        "description": "Allows you to manually select which parent's gene will be selected for a given trait when breeding. Single-use."
+    },
+    "art_freegene": {
+        "title": "Free Gene",
+        "description": "When breeding, add a random gene of a genesis duck that can no longer be hatched. Single-use."
+    },
+    "art_bone": {
+        "title": "Bone",
+        "description": "Used in many Halloween recipes."
+    },
+    "art_skelhead": {
+        "title": "Skull Head",
+        "description": "Fuse it together to bring the dead to life."
+    },
+    "art_skeleton": {
+        "title": "Skeleton Dog",
+        "description": ""
+    },
+    "art_hwerase": {
+        "title": "Witchcraft Rebirth",
+        "description": "Remove a possible reward from rebirth."
+    },
+    "art_hwrescue": {
+        "title": "Witchcraft Protection",
+        "description": "Gain 50% chance to not lose your rebirthed NFT."
+    },
+    "art_mirror": {
+        "title": "Splitting Mirror",
+        "description": "Single-use<br/><br/>Create an exact copy of any duck older than the Genesis generation. It gets a new number, refreshed achievements and drops the initial rarity. Cannot be used on Genesis ducks or Jackpots."
+    },
+    "art_customduck": {
+        "title": "Custom Jackpot Duck",
+        "description": "We will design a duck according to your portrait or other provided references. Your custom duck will have a status of jackpot and a 100% rarity."
+    },
+    "art_xmistl": {
+        "title": "Mistletoe",
+        "description": "Reusable<br/><br/>Gives 10% discount on perches of all colors."
+    },
+    "art_xsock": {
+        "title": "X-mas Sock",
+        "description": "Feed limits give 20% more feed"
+    },
+    "art_xtree": {
+        "title": "X-mas Tree",
+        "description": "+3% to the productivity of all ducks on the farm. Can be toggled on or off."
+    },
+    "art_pomp": {
+        "title": "Pompadour",
+        "description": "Single-use<br/><br/>Replaces a hair gene of a chosen duck and can give it up to 100% rarity. The duck gets a new number and refreshed achievements. Can be used only on sterile ducks. Cannot be used on Genesis ducks or Jackpots.",
+        "warning": "Applying this item will delete this duck alongside all its items and make a new one. Continue?"
+    },
+    "art_xhat": {
+        "title": "X-mas Hat",
+        "description": "Single-use<br/><br/>Adds a new unique gene to your duck and can give it a rarity up to 100%. The duck also gets a new number and refreshed achievements. Can be used only on sterile ducks. Cannot be used on Genesis ducks or Jackpots."
+    },
+    "art_cape": {
+        "title": "Magic Cape",
+        "description": "Can be worn by a duck. Looks enchanted but has no magic powers."
+    },
+    "art_hat": {
+        "title": "Quacker Hat",
+        "description": "Can be worn by a duck. Driver’s life is a harsh one but at least you’ve got a fancy duck."
+    },
+    "art_feed5": {
+        "title": "Feed limit +5",
+        "description": "Adds +5 to your feed limit"
+    },
+    "art_feed10": {
+        "title": "Feed limit +10",
+        "description": "Adds +10 to your feed limit"
+    },
+    "art_feed15": {
+        "title": "Feed limit +15",
+        "description": "Adds +15 to your feed limit"
+    },
+    "art_feed20": {
+        "title": "Feed limit +20",
+        "description": "Adds +20 to your feed limit"
+    },
+    "art_feed25": {
+        "title": "Feed limit +25",
+        "description": "Adds +25 to your feed limit"
+    },
+    "art_feed50": {
+        "title": "Feed limit +50",
+        "description": "Adds +50 to your feed limit"
+    },
+    "art_feed100": {
+        "title": "Feed limit +100",
+        "description": "Adds +100 to your feed limit"
+    },
+    "art_feed500": {
+        "title": "Feed limit +500",
+        "description": "Adds +500 to your feed limit"
+    },
+    "art_cure": {
+        "title": "Cure potion",
+        "description": "Cures duck's sickness"
+    },
+    "art_item_dupli": {
+        "title": "Item Duplicator",
+        "description": "Single-use.<br/><br/>Create an exact copy of any Item."
+    },
+    "art_tinsel": {
+        "title": "Xmas tinsel",
+        "description": "Convince your ducks to instantly lay golden eggs"
+    },
+    "art_xtinsel": {
+        "title": "Xmas extreme tinsel",
+        "description": "Convince your ducks to instantly lay golden eggs"
+    },
+    "art_stinsel": {
+        "title": "Xmas super tinsel",
+        "description": "Convince your ducks to instantly lay golden eggs"
+    },
+    "art_snowball": {
+        "title": "Snowball",
+        "description": "Let's have a snowball fight!"
+    },
+    "art_cust_cosm": {
+        "title": "Custom cosmetic",
+        "description": "We will design an item according to your desired design or other provided references"
+    },
+    "art_gift_doubl": {
+        "title": "Gift Double",
+        "description": "Everything is doubled from rebirth, except for jackpots, AR glasses, and the level from ducklings, which is double in SPICE fed but not in the number of ducklings. You are going to use Gift Double when claiming the reward."
+    },
+    "art_tophat": {
+        "title": "Top Hat",
+        "description": ""
+    },
+    "art_crown": {
+        "title": "Crown",
+        "description": ""
+    },
+    "art_jesterhat": {
+        "title": "Jester Hat",
+        "description": ""
+    },
+    "art_panamahat": {
+        "title": "Panama Hat",
+        "description": ""
+    },
+    "art_pepehat": {
+        "title": "Pepe Hat",
+        "description": ""
+    },
+    "art_sombrero": {
+        "title": "Sombrero",
+        "description": ""
+    },
+    "art_mafiahat": {
+        "title": "Mafia Hat",
+        "description": ""
+    },
+    "art_pilgrimhat": {
+        "title": "Pilgrim Hat",
+        "description": ""
+    },
+    "art_pumpkin": {
+        "title": "Pumpkin head",
+        "description": ""
+    },
+    "art_fawkesmask": {
+        "title": "Guy Fawkes mask",
+        "description": ""
+    },
+    "art_xscarf": {
+        "title": "X-mas Scarf",
+        "description": "+69% to a farming power of one duck"
+    },
+    "art_icecream": {
+        "title": "Icecream",
+        "description": ""
+    },
+    "art_orb": {
+        "title": "Orb",
+        "description": ""
+    },
+    "art_tommygun": {
+        "title": "Tommy Gun",
+        "description": ""
+    },
+    "art_umbrella": {
+        "title": "Umbrella",
+        "description": ""
+    },
+    "art_katana": {
+        "title": "Katana",
+        "description": ""
+    },
+    "art_saber_grn": {
+        "title": "Green lightsaber",
+        "description": "Jedi Guardians choice"
+    },
+    "art_saber_red": {
+        "title": "Red lightsaber",
+        "description": "Choice of mostly misunderstood guys"
+    },
+    "art_saber_yel": {
+        "title": "Yellow lightsaber",
+        "description": "Jedi Sentinels choice"
+    },
+    "art_saber_pur": {
+        "title": "Purple lightsaber",
+        "description": "You might get purple"
+    },
+    "art_saber_blu": {
+        "title": "Blue lightsaber",
+        "description": "Jedi Consulars choice"
+    },
+    "art_scepter": {
+        "title": "Scepter",
+        "description": ""
+    },
+    "art_shopbag": {
+        "title": "Shop bag",
+        "description": ""
+    },
+    "art_xsweater": {
+        "title": "X-mas Sweater",
+        "description": ""
+    },
+    "art_blueshirt": {
+        "title": "Blue Shirt",
+        "description": ""
+    },
+    "art_builtbody": {
+        "title": "Built Body",
+        "description": ""
+    },
+    "art_fredysweater": {
+        "title": "Freddy Sweater",
+        "description": ""
+    },
+    "art_guardsuit": {
+        "title": "Guard Suit",
+        "description": ""
+    },
+    "art_leatherjcket": {
+        "title": "Leather Jacket",
+        "description": ""
+    },
+    "art_pepeshirt": {
+        "title": "Pepe Shirt",
+        "description": ""
+    },
+    "art_royalcoat": {
+        "title": "Royal Coat",
+        "description": ""
+    },
+    "art_tanktop": {
+        "title": "Tank Top",
+        "description": ""
+    },
+    "art_trenchcoat": {
+        "title": "Trench Coat",
+        "description": ""
+    },
+    "art_tuxedo": {
+        "title": "Tuxedo",
+        "description": ""
+    },
+    "art_wassermanvst": {
+        "title": "Wasserman Vest",
+        "description": ""
+    },
+    "art_snowman": {
+        "title": "Snowman",
+        "description": ""
+    },
+    "art_borzoi": {
+        "title": "Borzoi",
+        "description": "Let me do it for you"
+    },
+    "art_lamb": {
+        "title": "Lamb",
+        "description": ""
+    },
+    "art_bunny": {
+        "title": "Bunny",
+        "description": ""
+    },
+    "art_sledge": {
+        "title": "Sledge",
+        "description": "Increase user catch range during wintertime"
+    },
+    "art_cndy_sword": {
+        "title": "Candy Sword",
+        "description": ""
+    },
+    "art_snw_glbes": {
+        "title": "Snow Globe",
+        "description": ""
+    },
+    "art_pinguin": {
+        "title": "Penguin",
+        "description": "Increases hunt range"
+    },
+    "art_plr_bear": {
+        "title": "Polar Bear",
+        "description": ""
+    },
+    "art_xmas_stble": {
+        "title": "XMAS Stable",
+        "description": "Duck on Xmas Stable is farming and hunting at the same time.  You need a perch to put it in the Xmas Stable"
+    },
+    "art_deer": {
+        "title": "Deer",
+        "description": ""
+    },
+    "art_gngr_bread": {
+        "title": "Gingerbread",
+        "description": "Attracts your ducks to fly within a 1 km radius around you."
+    },
+    "art_cracker": {
+        "title": "Nutcracker",
+        "description": "The player his easter eggs will be lots bigger during wintertime."
+    },
+    "art_jersey_braz": {
+        "title": "Brazil Jersey",
+        "description": "Specially made for World Cup 2022 Brazil Jersey."
+    },
+    "art_jersey_fran": {
+        "title": "France Jersey",
+        "description": "Specially made for World Cup 2022 France Jersey."
+    },
+    "art_jersey_arg": {
+        "title": "Argentina Jersey",
+        "description": "Specially made for World Cup 2022 Argentina Jersey."
+    },
+    "art_jersey_eng": {
+        "title": "England Jersey",
+        "description": "Specially made for World Cup 2022 England Jersey."
+    },
+    "art_jersey_spain": {
+        "title": "Spain Jersey",
+        "description": "Specially made for World Cup 2022 Spain Jersey."
+    },
+    "art_jersey_germ": {
+        "title": "Germany Jersey",
+        "description": "Specially made for World Cup 2022 Germany Jersey."
+    },
+    "art_jersey_neth": {
+        "title": "Netherlands Jersey",
+        "description": "Specially made for World Cup 2022 Netherlands Jersey."
+    },
+    "art_jersey_port": {
+        "title": "Portugal Jersey",
+        "description": "Specially made for World Cup 2022 Portugal Jersey."
+    },
+    "art_jersey_belg": {
+        "title": "Belgium Jersey",
+        "description": "Specially made for World Cup 2022 Belgium Jersey."
+    },
+    "art_jersey_denm": {
+        "title": "Denmark Jersey",
+        "description": "Specially made for World Cup 2022 Denmark Jersey."
+    },
+    "art_jersey_croat": {
+        "title": "Croatia Jersey",
+        "description": "Specially made for World Cup 2022 Croatia Jersey."
+    },
+    "art_jersey_urug": {
+        "title": "Uruguay Jersey",
+        "description": "Specially made for World Cup 2022 Uruguay Jersey."
+    },
+    "art_jersey_switz": {
+        "title": "Switzerland Jersey",
+        "description": "Specially made for World Cup 2022 Switzerland Jersey."
+    },
+    "art_jersey_serb": {
+        "title": "Serbia Jersey",
+        "description": "Specially made for World Cup 2022 Serbia Jersey."
+    },
+    "art_jersey_mexic": {
+        "title": "Mexico Jersey",
+        "description": "Specially made for World Cup 2022 Mexico Jersey."
+    },
+    "art_jersey_wales": {
+        "title": "Wales Jersey",
+        "description": "Specially made for World Cup 2022 Wales Jersey."
+    },
+    "art_jersey_usa": {
+        "title": "Usa Jersey",
+        "description": "Specially made for World Cup 2022 Usa Jersey."
+    },
+    "art_jersey_pol": {
+        "title": "Poland Jersey",
+        "description": "Specially made for World Cup 2022 Poland Jersey."
+    },
+    "art_jersey_seneg": {
+        "title": "Senegal Jersey",
+        "description": "Specially made for World Cup 2022 Senegal Jersey."
+    },
+    "art_jersey_ecuad": {
+        "title": "Ecuador Jersey",
+        "description": "Specially made for World Cup 2022 Ecuador Jersey."
+    },
+    "art_jersey_moroc": {
+        "title": "Morocco Jersey",
+        "description": "Specially made for World Cup 2022 Morocco Jersey."
+    },
+    "art_jersey_camer": {
+        "title": "Cameroon Jersey",
+        "description": "Specially made for World Cup 2022 Cameroon Jersey."
+    },
+    "art_jersey_canad": {
+        "title": "Canada Jersey",
+        "description": "Specially made for World Cup 2022 Canada Jersey."
+    },
+    "art_jersey_japan": {
+        "title": "Japan Jersey",
+        "description": "Specially made for World Cup 2022 Japan Jersey."
+    },
+    "art_jersey_ghana": {
+        "title": "Ghana Jersey",
+        "description": "Specially made for World Cup 2022 Ghana Jersey."
+    },
+    "art_jersey_skor": {
+        "title": "South Korea Jersey",
+        "description": "Specially made for World Cup 2022 South Korea Jersey."
+    },
+    "art_jersey_qatar": {
+        "title": "Qatar Jersey",
+        "description": "Specially made for World Cup 2022 Qatar Jersey."
+    },
+    "art_jersey_iran": {
+        "title": "Iran Jersey",
+        "description": "Specially made for World Cup 2022 Iran Jersey."
+    },
+    "art_jersey_saudi": {
+        "title": "Saudi Arabia Jersey",
+        "description": "Specially made for World Cup 2022 Saudi Arabia Jersey."
+    },
+    "art_jersey_costa": {
+        "title": "Costa Rica Jersey",
+        "description": "Specially made for World Cup 2022 Costa Rica Jersey."
+    },
+    "art_jersey_astrl": {
+        "title": "Australia Jersey",
+        "description": "Specially made for World Cup 2022 Australia Jersey."
+    },
+    "art_jersey_tunis": {
+        "title": "Tunisia Jersey",
+        "description": "Specially made for World Cup 2022 Tunisia Jersey."
+    },
+    "art_cat": {
+        "title": "Cat",
+        "description": ""
+    },
+    "art_hamster": {
+        "title": "Hamster",
+        "description": ""
+    },
+    "art_pug": {
+        "title": "Pug",
+        "description": ""
+    },
+    "art_snake": {
+        "title": "Snake",
+        "description": ""
+    },
+    "art_roboduck": {
+        "title": "Robo Duck",
+        "description": ""
+    },
+    "art_turtle": {
+        "title": "Turtle",
+        "description": ""
+    },
+    "art_cupid": {
+        "title": "Cupid",
+        "description": "Beware of his mighty power"
+    },
+    "art_peacocktail": {
+        "title": "Peacocktail",
+        "description": "Beautiful tail with enigmatic secret"
+    },
+    "art_fire_armour": {
+        "title": "Fire Suit Armour",
+        "description": "Combine this with 4 other parts to give your duck a unique hunt bonus"
+    },
+    "art_fire_helmet": {
+        "title": "Fire Suit Helmet",
+        "description": "Combine this with 4 other parts to give your duck a unique hunt bonus"
+    },
+    "art_fire_shield": {
+        "title": "Fire Suit Shield",
+        "description": "Combine this with 4 other parts to give your duck a unique hunt bonus"
+    },
+    "art_fire_sword": {
+        "title": "Fire Suit Sword",
+        "description": "Combine this with 4 other parts to give your duck a unique hunt bonus"
+    },
+    "art_fire_tail": {
+        "title": "Fire Suit Tail",
+        "description": "Combine this with 4 other parts to give your duck a unique hunt bonus"
+    },
+    "art_mutarium_g": {
+        "title": "Mutarium G",
+        "description": "This nft can be redeemed into a mutarium"
+    },
+    "art_mutarium_d": {
+        "title": "Mutarium D",
+        "description": "This nft can be redeemed into a mutarium"
+    },
+    "art_potion": {
+        "title": "Potion",
+        "description": "Use this on an idle duck to reset their Farm Power"
+    },
+    "art_cndy": {
+        "title": "Candy",
+        "description": ""
+    },
+    "art_gftw": {
+        "title": "White Gift",
+        "description": ""
+    },
+    "art_gftr": {
+        "title": "Red Gift",
+        "description": ""
+    },
+    "art_xmaskrmps": {
+        "title": "Krampus",
+        "description": ""
+    },
+    "art_xmasfox": {
+        "title": "Arctic Fox",
+        "description": ""
+    },
+    "art_felcpn": {
+        "title": "Feline Hatch Coupon",
+        "description": "Cheaper feline hatching"
+    },
+    "art_cancpn": {
+        "title": "Canine Hatch Coupon",
+        "description": "Cheaper canine hatching"
+    },
+    "art_east_helmet": {
+        "title": "Easter Helmet",
+        "description": "Combine this with 4 other parts to give your arkimal a unique farm power bonus"
+    },
+    "art_east_armour": {
+        "title": "Easter Armour",
+        "description": "Combine this with 4 other parts to give your arkimal a unique farm power bonus"
+    },
+    "art_east_sword": {
+        "title": "Easter Sword",
+        "description": "Combine this with 4 other parts to give your arkimal a unique farm power bonus"
+    },
+    "art_east_shield": {
+        "title": "Easter Shield",
+        "description": "Combine this with 4 other parts to give your arkimal a unique farm power bonus"
+    },
+    "art_east_tail": {
+        "title": "Easter Tail",
+        "description": "Combine this with 4 other parts to give your arkimal a unique farm power bonus"
+    },
+    "pete": {
+        "title": "Pete nft",
+        "description": "Third party NFT"
+    },
+    "duck_mantle_0": {
+        "title": "Exported Mantle",
+        "description": "Level {{level}}"
+    }
+}

@@ -1,0 +1,241 @@
+{
+    "statistics": "Estadísticas",
+    "sort_by": "Ordenar por:",
+    "background_color": "Color de fondo",
+    "select_all": "Seleccionar todo",
+    "unselect_all": "Anular selección de todo",
+    "generations": "Generaciones",
+    "artefactTypes": "Tipos",
+    "eggs": "EGGs",
+    "waves": "WAVES",
+    "breeding": "Cría",
+    "can_breed": "Puede reproducirse",
+    "esterile": "Estéril",
+    "colour": "Color",
+    "exchange_error": "No se pueden cargar los valores en dólares, intente nuevamente más tarde",
+    "you_bought_mantle": "¡Felicidades, has comprado exitosamente un nuevo manto!",
+    "duck_item": {
+        "sell_for": "Vender por",
+        "initial_price": "Precio inicial",
+        "initial_price_description": "El precio inicial establece una cantidad mínima de WAVES para realizar una oferta",
+        "buyout_price": "Precio de compra",
+        "ducks_with_same_genes": "Ducks con los mismos genes",
+        "same_by_gene_and_color": "Los mismos patos por gen (y color)",
+        "egg_production": "Producción de EGGs (por mes)",
+        "highest_bid": "Oferta más alta",
+        "your_bid": "Su oferta",
+        "place_bid": "Hacer una oferta",
+        "buy_now": "Comprar ahora"
+    },
+    "background_colors": {
+        "yellow": "Amarillo",
+        "blue": "Azul",
+        "red": "Rojo",
+        "green": "Verde",
+        "jackpot": "Jackpot",
+        "universal": "Universal",
+        "rock": "Roca",
+        "grass": "Pasto",
+        "sand": "Arena",
+        "dirt": "Suciedad",
+        "purple": "Púrpura",
+        "radioactive": "A",
+        "break_yard": "B",
+        "cyber": "C",
+        "damask": "D",
+        "galact": "G"
+    },
+    "tab_names": {
+        "ducks": "Ducks",
+        "items": "Artículos",
+        "my_bids": "Mis ofertas",
+        "all_offers": "Todas las ofertas"
+    },
+    "no_ducks_by_filters": "No hay patos con propiedades de filtro seleccionadas",
+    "has_genes": {
+        "title": "Tiene Genes",
+        "elon": "A (Elon)",
+        "satoshi": "B (Satoshi)",
+        "doge": "C (Doge)",
+        "bogdanoff": "D (Bogdanoff)",
+        "chad": "E (Chad)",
+        "harold": "F (Harold)",
+        "pepe": "G (Pepe)",
+        "el_risitas": "H (El Risitas)",
+        "druck": "I (Druck)",
+        "drama_queen": "K (Reina del Drama)",
+        "o_sensei": "L (Ō Sensei)",
+        "puking_cat": "M (Pato Tosiendo)",
+        "vibing": "N (Pato Vibra)",
+        "brokie": "O (Pato Quebrado)",
+        "gym": "P (Pato Maromba)",
+        "duxplorer": "Z (Nerd Duxplorador)",
+        "earth": "A (Protector de Escudo Terrestre)",
+        "aqua": "B (Centinela de Flujo Acuático)",
+        "flame": "C (Guardián de Corazón de Llama)",
+        "wind": "D (Guardián de Susurros del Viento)",
+        "wood": "E (Defensor de Caparazón de Árbol)",
+        "gold": "F (Escama de Tortuga Aurelia)",
+        "ice": "G (Glacirradiante)",
+        "radiation": "H (Plutortuga)",
+        "caracol": "A (Caballero Caracol)",
+        "lynx": "B (Escudero Lince)",
+        "cat": "C (Aldeano Gato)",
+        "tiger": "D (Barón Tigre)",
+        "lion": "E (Señor León)",
+        "bulldog": "A (Encriptador Bulldog)",
+        "shepherd": "B (Prototipo Pastor)",
+        "shiba": "C (Shiba Machina)",
+        "chihuahua": "D (Ciclotrón Chihuahua)",
+        "beaglebyte": "E (Beaglebyte Prime)",
+        "dalmatian": "F (Dálmata Cuántico)",
+        "ratty": "A (Ratty Rocoso)",
+        "blackie": "B (Blackie Picos)",
+        "wild": "C (Pájaro Salvaje)",
+        "chip": "D (Plumas de Chip)"
+    },
+    "has_achievements": {
+        "title": "Tiene logros",
+        "yes": "Sí",
+        "no": "No"
+    },
+    "bids": "Ofertas",
+    "description": "Todos los Arkimals y artículos en venta se muestran aquí.",
+    "trading_chat": "Chat de comerciantes en Telegram",
+    "trading_chat_link": "https://t.me/ducks_market?ref=wavesducks.com",
+    "tabs": {
+        "offers": "Ofertas",
+        "bids": "Mis ofertas"
+    },
+    "order_by": {
+        "rarity": "Rareza",
+        "highest_bid": "Oferta más alta",
+        "price": "Precio",
+        "buyout_price": "Precio de compra",
+        "initial_price": "Precio inicial",
+        "est_payback": "Recompra estimada",
+        "est_reward": "Recompensa estimada",
+        "speed": "Velocidad",
+        "weight": "Peso",
+        "control": "Control",
+        "eggs_per_day": "Huevos por día",
+        "egg_production": "Producción de huevos",
+        "generation": "Generación",
+        "color": "Color de fondo",
+        "name": "Nombre",
+        "genes": "Genes",
+        "hatch_date": "Fecha de eclosión",
+        "farm_power": "Poder agrícola"
+    },
+    "things": {
+        "ducks": "Patos",
+        "canines": "Caninos",
+        "felines": "Felinos",
+        "eagles": "Águilas",
+        "items": "Artículos",
+        "store": "Tienda",
+        "turtles": "Tortugas",
+        "mutants": "Mutantes"
+    },
+    "budget": "Presupuesto <yellow>{{from}}</yellow> a <yellow>{{to}}</yellow> WAVES",
+    "farmPower": "Poder agrícola <yellow>{{from}}</yellow> a <yellow>{{to}}</yellow>",
+    "rarity": "Rareza <yellow>{{from}}</yellow> a <yellow>{{to}}</yellow>",
+    "strategy": "Estrategia",
+    "strategies": {
+        "just_to_have": {
+            "title": "Solo para tener",
+            "content": "<blue>Patos en su esencia</blue>, seleccionados según tu presupuesto y preferencias. Descubre más sobre juegos y estrategias en nuestra <guide>Guía</guide>"
+        },
+        "farming": {
+            "title": "Agricultura",
+            "content": "<blue>Estrategia de ingresos pasivos</blue> donde, colocando un pato en un posadero en una granja, recibes recompensas regulares. El tamaño de la recompensa depende de la <magenta>rareza, los genes y el número total</magenta> de patos en la granja.<br /><guide>Guía</guide>"
+        },
+        "collection": {
+            "title": "Colección",
+            "content": "<blue>Estrategia en crear una colección</blue> de patos raros y únicos hechos en colaboración con los jugadores y artistas más populares de Arkimals."
+        },
+        "duck_hunt": {
+            "title": "Caza de Patos",
+            "content": "<blue>Caza de recompensas</blue> ocultas a tu alrededor en AR. Necesitarás un dispositivo móvil con GPS para <magenta>localizar y capturar Huevos Dorados</magenta>, que aparecen como si estuvieran en tu ubicación real.<br /><guide>Guía</guide>"
+        }
+    },
+    "deal_type": {
+        "title": "Tipo de trato",
+        "instant": "Instantáneo",
+        "auction": "Subasta"
+    },
+    "advanced_filters": "Filtros avanzados",
+    "buyout_price": "Precio de compra",
+    "initial_price": "Precio inicial",
+    "price": "Precio",
+    "empty_issue": "No se encontraron patos que coincidan con los parámetros seleccionados.",
+    "empty_issue_animals": "No se encontraron {{animalType}} que coincidan con los parámetros seleccionados.",
+    "reset_filters_text": "Restablece los filtros e inténtalo de nuevo",
+    "reset_filters": "Restablecer filtros",
+    "card_content": {
+        "farming": {
+            "title": "Poder agrícola",
+            "value": "{{value}} HUEVO/mes"
+        },
+        "duckhunt": {
+            "per_day": "Por día"
+        }
+    },
+    "card_button": {
+        "farming": {
+            "title": "Recompra estimada",
+            "value": "{{value}} meses",
+            "duck": "Pato",
+            "duck_with_perch": "Pato + Posadero",
+            "unused_perch": "Tienes un posadero sin usar de este color, por lo que necesitarás menos inversiones",
+            "unused_suit": "Tienes un traje sin usar, por lo que necesitarás menos inversiones",
+            "glasses": "Gafas AR para enviar el pato a un juego incluidas en el precio"
+        },
+        "est_reward": "Recompensa estimada/mes",
+        "earning_token": "Token de ganancia",
+        "duck_hunt": {
+            "total": "Total",
+            "duck_with_glasses": "Pato + Gafas"
+        },
+        "payback": "Recompra estimada en {{value}} meses"
+    },
+    "connection_type": {
+        "back": "Espalda",
+        "head": "Cabeza",
+        "helmet": "Casco",
+        "mask": "Máscara",
+        "accessory": "Accesorio",
+        "left_wing": "Ala izquierda",
+        "right_wing": "Ala derecha",
+        "house": "Casa",
+        "top": "Ropa exterior",
+        "tail": "Cola",
+        "pet": "Mascota",
+        "consumable": "Consumible",
+        "mantle": "Manto"
+    },
+    "cataloguePlacement": "Catálogo",
+    "uniqueGenes": "Genes únicos",
+    "auction": {
+        "confirm_auction_cancel": "¿Está seguro de que desea cancelar la subasta actual? No podrá aceptar ninguna oferta.",
+        "confirm_auction_cancel_btn": "¡Sí, cancelar subasta!",
+        "started": "¡La subasta ha comenzado exitosamente!",
+        "canceled": "¡La subasta ha sido cancelada exitosamente!",
+        "bid_placed": "¡Su oferta se ha realizado correctamente!",
+        "bought_instantly": "Has comprado el NFT exitosamente. ¡Felicidades!",
+        "canceled_auction": "¡Has cancelado la subasta exitosamente!",
+        "canceled_bid": "¡Has cancelado la oferta!",
+        "accept_highest": "Aceptar la más alta",
+        "previous_auctions": "Subastas anteriores",
+        "current_auction": "Subasta actual",
+        "buyout_price": "Precio de compra inmediata",
+        "buy_now": "Comprar ahora",
+        "no_bids_yet": "Aún no hay ofertas...",
+        "fee_warning": "{{ feeAmount }}% de la transacción será cobrado como comisión por el contrato inteligente según la ",
+        "bid_accepted": "¡Has aceptado la oferta exitosamente!",
+        "initial_price_description": "Esta es la cantidad mínima de una oferta",
+        "buyout_price_description": "El usuario que pague este precio puede obtener este pato instantáneamente sin tu aprobación",
+        "comment_label": "Comentario (opcional)",
+        "comment_description": "Dile algo importante a tus posibles compradores"
+    }
+}

@@ -48,45 +48,45 @@ export const getButtonText = (data: IGetButtonText): ReactNode => {
         }
 
         case inRental: {
-            return t('portfolio.cards.in_rental');
+            return t('cards.in_rental');
         }
 
         case status === RentalDuckStatus.RENTED: {
-            return t('portfolio.cards.rented');
+            return t('cards.rented');
         }
 
         case onSale: {
-            return t('portfolio.cards.on_sale');
+            return t('cards.on_sale');
         }
 
         case inWars: {
-            return t('portfolio.cards.in_wars');
+            return t('cards.in_wars');
         }
 
         case onFarming: {
             if (checkTooLittleToClaim(claim)) {
-                return t('portfolio.cards.on_farming');
+                return t('cards.on_farming');
             }
 
-            return t('portfolio.cards.claim', { claim: claim.toFixed(4) });
+            return t('cards.claim', { claim: claim.toFixed(4) });
         }
 
         case inHunt: {
-            return t('portfolio.cards.in_hunt');
+            return t('cards.in_hunt');
         }
 
         // TODO; do some maths in the backend to fix this!
 
         case onFarmingVegg: {
             if (checkTooLittleToClaim(claim || veggClaim)) {
-                return t('portfolio.cards.on_farming_vegg');
+                return t('cards.on_farming_vegg');
             }
 
-            return t('portfolio.cards.claim_vegg', { claim: (veggClaim / 1e8 || claim / 1e6).toFixed(4) });
+            return t('cards.claim_vegg', { claim: (veggClaim / 1e8 || claim / 1e6).toFixed(4) });
         }
 
         default: {
-            return t('portfolio.cards.stake');
+            return t('cards.stake');
         }
     }
 };

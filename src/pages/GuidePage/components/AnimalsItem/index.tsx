@@ -1,5 +1,5 @@
 import { FC } from 'react';
-import { Trans, useTranslation } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 
 import { GuideLinks } from '$shared/utils/links';
 
@@ -16,32 +16,32 @@ interface Props {
 }
 
 const AnimalsItem: FC<Props> = ({ activeId, onClick }) => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('GuidePage');
 
     return (
         <GuideAccordionSummary
             id={GuideEnum.ANIMALS}
-            title={t('guide_page.accordion.animals.title')}
+            title={t('accordion.animals.title')}
             activeId={activeId}
             onClick={onClick}
         >
-            <Trans i18nKey="guide_page.accordion.animals.text" />
+            {t('accordion.animals.text')}
 
             <div className={st.links}>
                 <ExternalLink href={GuideLinks.EverythingAboutDucks_1}>
-                    <Trans i18nKey="guide_page.accordion.animals.links.about_ducks.title" />
+                    {t('accordion.animals.links.about_ducks.title')}
                 </ExternalLink>
                 <ExternalLink href={GuideLinks.EverythingAboutTurtles_1}>
-                    <Trans i18nKey="guide_page.accordion.animals.links.about_turtles.title" />
+                    {t('accordion.animals.links.about_turtles.title')}
                 </ExternalLink>
                 <ExternalLink href={GuideLinks.EverythingAboutCanines_1}>
-                    <Trans i18nKey="guide_page.accordion.animals.links.about_canines.title" />
+                    {t('accordion.animals.links.about_canines.title')}
                 </ExternalLink>
                 <ExternalLink href={GuideLinks.EverythingAboutFelines_1}>
-                    <Trans i18nKey="guide_page.accordion.animals.links.about_felines.title" />
+                    {t('accordion.animals.links.about_felines.title')}
                 </ExternalLink>
                 <ExternalLink href={GuideLinks.EverythingAboutEagles_1}>
-                    <Trans i18nKey="guide_page.accordion.animals.links.about_eagles.title" />
+                    {t('accordion.animals.links.about_eagles.title')}
                 </ExternalLink>
             </div>
         </GuideAccordionSummary>

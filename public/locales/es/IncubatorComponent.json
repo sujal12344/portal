@@ -1,0 +1,18 @@
+{
+    "title": "Incubadora",
+    "description": "Aquí puedes crear un nuevo génesis de {{animalType}}",
+    "hatching": {
+        "success_message": "¡Hurra, has reclamado tu {{animalType}}!",
+        "confirmation_text_single_payment": "Tendrás que enviar {{price}} tokens de {{asset}} para incubar un nuevo {{animalType}}. El proceso de incubación toma 2 bloques (aproximadamente 2 minutos). ¿Te gustaría comenzar la incubación?",
+        "confirmation_text_two_payments": "Tendrás que enviar {{price1}} {{asset1}} y {{price2}} {{asset2}} tokens para incubar un nuevo {{animalType}}. El proceso de incubación toma 2 bloques (aproximadamente 2 minutos). ¿Te gustaría comenzar la incubación?",
+        "loading": "Cargando..."
+    },
+    "claim": {
+        "batch_claim_success_title": "¡Felicidades! Has reclamado tu {{animalType}}.",
+        "claim_btn_ready": "Reclamar el {{animalType}}",
+        "claim_btn_empty": "Nada para reclamar",
+        "claim_btn_in_progress": "Criando un {{animalType}}...",
+        "claim_with_free_gene": "Reclamar con FreeGene",
+        "claim_with_fix_gene": "Reclamar con FixGene"
+    }
+}

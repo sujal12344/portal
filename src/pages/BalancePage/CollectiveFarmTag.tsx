@@ -19,7 +19,7 @@ const CollectiveFarmTag = ({ balance, staked }: Props): JSX.Element | null => {
     if (staked === 0) {
         return (
             <Tag className={classes.tag} theme="red">
-                {t('balance.tags.unstaked')}
+                {t('tags.unstaked')}
             </Tag>
         );
     }
@@ -27,7 +27,7 @@ const CollectiveFarmTag = ({ balance, staked }: Props): JSX.Element | null => {
     if (staked === balance) {
         return (
             <Tag className={classes.tag} theme="green">
-                {t('balance.tags.all_staked')}
+                {t('tags.all_staked')}
             </Tag>
         );
     }
@@ -35,7 +35,7 @@ const CollectiveFarmTag = ({ balance, staked }: Props): JSX.Element | null => {
     if (staked < balance) {
         return (
             <Tag className={classes.tag} theme="yellow">
-                {t('balance.tags.partially_staked')}
+                {t('tags.partially_staked')}
             </Tag>
         );
     }

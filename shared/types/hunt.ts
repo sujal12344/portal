@@ -145,18 +145,34 @@ export enum RopeStatusEnum {
 }
 
 export enum CheatReasonsEnum {
-    BigSpeed = 'bigSpeed',
-    NoPhotos = 'noPhotos',
-    TooMuchTime = 'tooMuchTime',
-    ZeroCoordinates = 'zeroCoordinates',
-    FakeLocation = 'fakeLocation',
+    BigSpeed = 'Big Speed',
+    NoPhotos = 'No Photos',
+    TooMuchTime = 'Too Much Time',
+    ZeroCoordinates = 'Zero Coordinates',
+    FakeLocation = 'Fake Location',
+}
+
+export enum CheatReasonsRuEnum {
+    BigSpeed = 'большая скорость',
+    NoPhotos = 'Нет фотографий',
+    TooMuchTime = 'Слишком много времени',
+    ZeroCoordinates = 'Нулевые координаты',
+    FakeLocation = 'Поддельное местоположение',
+}
+
+export enum CheatReasonsEsEnum {
+    BigSpeed = 'Gran velocidad',
+    NoPhotos = 'Sin fotos',
+    TooMuchTime = 'Demasiado tiempo',
+    ZeroCoordinates = 'Coordenadas cero',
+    FakeLocation = 'Ubicación falsa',
 }
 
 export interface ICheat {
     _id?: string;
     userAddress?: string;
     deviceId?: string;
-    reason: CheatReasonsEnum;
+    reason: CheatReasonsEnum | CheatReasonsEsEnum | CheatReasonsRuEnum;
     meta: any;
     submitted?: boolean;
 }

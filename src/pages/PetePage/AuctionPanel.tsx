@@ -7,7 +7,6 @@ import { convertMarketplaceFee } from '$shared/domain/marketplace';
 
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 
-import Labeled from './components/Labeled';
 import usePageData from './hooks/usePageData';
 import {
     commentAtom,
@@ -18,6 +17,7 @@ import {
 } from './state/form-elements';
 import { disabledFormAtom, sellForEggAtom } from './state/view-states';
 import { fixedCurrency } from './utils';
+import Labeled from '../ArtefactPage/components/Labeled';
 
 const AuctionPanel = (): JSX.Element | null => {
     const { pete: item } = usePageData();
@@ -67,7 +67,7 @@ const AuctionPanel = (): JSX.Element | null => {
         <div className="main-info">
             <div className="main-info__header">
                 <h2 className="main-info__title">
-                    <Trans i18nKey="duckpage.start_auction" />
+                    <Trans ns="AnimalPage" i18nKey="start_auction" />
                 </h2>
             </div>
             <div className="main-info__address">
@@ -79,7 +79,7 @@ const AuctionPanel = (): JSX.Element | null => {
                 </Alert>
 
                 <label htmlFor="initial-price">
-                    <Trans i18nKey="marketplace.duck_item.initial_price" />
+                    <Trans i18nKey="duck_item.initial_price" ns="MarketplacePage" />
                 </label>
                 <div className="input-group ">
                     <input
@@ -102,11 +102,11 @@ const AuctionPanel = (): JSX.Element | null => {
                     </div>
                 </div>
                 <small id="initial-price-helper" className="form-text send-block__note">
-                    <Trans i18nKey="marketplace.duck_item.initial_price_description" />
+                    <Trans i18nKey="duck_item.initial_price_description" ns="MarketplacePage" />
                 </small>
 
                 <label htmlFor="instant-price" style={{ marginTop: '24px' }}>
-                    <Trans i18nKey="duckpage.auction.buyout_price" />
+                    <Trans ns="AnimalPage" i18nKey="auction.buyout_price" />
                 </label>
                 <div className="input-group ">
                     <input
@@ -129,11 +129,11 @@ const AuctionPanel = (): JSX.Element | null => {
                     </div>
                 </div>
                 <small id="instant-price-helper" className="form-text send-block__note">
-                    <Trans i18nKey="duckpage.auction.buyout_price_description" />
+                    <Trans ns="AnimalPage" i18nKey="auction.buyout_price_description" />
                 </small>
 
                 <label htmlFor="instant-price" style={{ paddingTop: '24px' }}>
-                    <Trans i18nKey="duckpage.auction.comment_label" />
+                    <Trans ns="AnimalPage" i18nKey="auction.comment_label" />
                 </label>
                 <textarea
                     disabled={disabledForm}
@@ -143,7 +143,7 @@ const AuctionPanel = (): JSX.Element | null => {
                     name="comment"
                 />
                 <span className="form-text send-block__note">
-                    <Trans i18nKey="duckpage.auction.comment_description" />
+                    <Trans ns="AnimalPage" i18nKey="auction.comment_description" />
                 </span>
 
                 <Labeled i18nKey="common.transaction_fee" value={fixedCurrency(0.005, 'WAVES')} />

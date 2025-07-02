@@ -39,14 +39,16 @@ const useInvokeUnstake = (animalId: animalId, animalType: AnimalType) => {
 
 const useOnFarmingHandlers = (animalType: AnimalType, refetch: () => void): (() => Promise<void>) => {
     const { nftId } = useRouteParams();
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalPage');
     const invokeUnstake = useInvokeUnstake(nftId, animalType);
 
     return useEffectiveCallback(async () => {
         try {
             await invokeUnstake();
             refetch();
-            showSuccessMessage(t, `${animalType.toLowerCase()}_page.main_tab.on_farming.removed_from_farming`);
+            showSuccessMessage(t, `main_tab.on_farming.removed_from_farming`, {
+                animalType: t(`animals.${animalType.toLowerCase()}`, { ns: 'translations' }).toLowerCase(),
+            });
         } catch (err) {
             showError(err, t);
         }

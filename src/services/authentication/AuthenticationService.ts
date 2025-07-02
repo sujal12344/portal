@@ -2931,7 +2931,7 @@ class AuthenticationService {
         return this.signer[authType].batch(txOptions).broadcast();
     };
 
-    buyDuckling = async (authType, ducklingPrice: integer, extraFee) => {
+    buyDuckling = async (authType, ducklingPrice: number, extraFee) => {
         const txOptions = {
             dApp: BABY_DUCKS_DAPP_ADDRESS,
             call: {

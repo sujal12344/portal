@@ -8,7 +8,7 @@ export type Sorts = {
 };
 
 const sortsAtom = atom<Sorts>({
-    key: 'marketplace.sorts',
+    key: 'sorts',
     default: {
         orderBy: EMarketplaceSorting.HIGHEST_BID,
         orderByAsc: true,

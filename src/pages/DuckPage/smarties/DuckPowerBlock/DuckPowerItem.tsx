@@ -12,7 +12,7 @@ interface Props {
 }
 
 const DuckPowerItem = (props: Props): JSX.Element => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalPage');
     const { title, withBrilliant, value } = props;
 
     return (

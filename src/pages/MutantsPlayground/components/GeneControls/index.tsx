@@ -12,7 +12,7 @@ const GeneControls: FC<{
     setGene: (gene: string) => void;
     cosmetics: { selectedCosmetics: string[]; setSelectedCosmetics: (cosmetic: string[]) => void };
 }> = ({ gene, setGene, cosmetics: { selectedCosmetics, setSelectedCosmetics } }) => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('MutantsPlaygroundPage');
     const animalButtons = Object.values(AnimalType).filter((item) => item !== AnimalType.MUTANTS);
     const [selectedAnimal, setSelectedAnimal] = useState<string>('DUCK');
     const [currentSelection, setCurrentSelection] = useState<string>(gene);
@@ -42,8 +42,8 @@ const GeneControls: FC<{
     return (
         <div className={st.mainContainer}>
             <div className={st.title}>
-                <p>{t('mutants_playground.title')}</p>
-                <p className={st.description}>{t('mutants_playground.subtitle')}</p>
+                <p>{t('title')}</p>
+                <p className={st.description}>{t('subtitle')}</p>
             </div>
 
             <div className={st.geneContainer}>
@@ -58,16 +58,16 @@ const GeneControls: FC<{
                     />
                     <div className={st.buttonSection}>
                         <Button color="darkGray" onClick={() => onButtonClick('clear')}>
-                            {t('mutants_playground.buttons.clear')}
+                            {t('buttons.clear')}
                         </Button>
                         <Button color="darkGray" onClick={() => onButtonClick('random')}>
-                            {t('mutants_playground.buttons.random')}
+                            {t('buttons.random')}
                         </Button>
                         <Button
                             disabled={currentSelection.length !== GENE_LENGTH}
                             onClick={() => onButtonClick('generate')}
                         >
-                            {t('mutants_playground.buttons.generate')}
+                            {t('buttons.generate')}
                         </Button>
                     </div>
                 </div>

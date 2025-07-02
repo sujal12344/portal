@@ -1,0 +1,161 @@
+{
+    "accordion": {
+        "animals": {
+            "title": "1. Animales",
+            "text": "El Metaverso de Arkimals presenta animales NFT únicos: Patos, Tortugas, Caninos y Felinos. Los patos son los personajes principales, valorados por su rareza, poder de farming y habilidades. Las tortugas son adorables mascotas que generan tokens SPICE. Los caninos y felinos sirven como coleccionables, ofreciendo ingresos tanto pasivos como activos a través de su poder de farming.",
+            "links": {
+                "about_ducks": {
+                    "title": "Todo sobre los patos",
+                    "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-ducks"
+                },
+                "about_turtles": {
+                    "title": "Todo sobre las tortugas",
+                    "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-turtles"
+                },
+                "about_canines": {
+                    "title": "Todo sobre los caninos",
+                    "link": "https://waves-ducks-1.gitbook.io/guides/canines"
+                },
+                "about_felines": {
+                    "title": "Todo sobre los felinos",
+                    "link": "https://waves-ducks-1.gitbook.io/guides/felines"
+                },
+                "about_eagles": {
+                    "title": "Todo sobre las águilas",
+                    "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-eagles"
+                }
+            }
+        },
+        "tokens": {
+            "title": "2. Tokens",
+            "text": "Arkimals es un mundo con su propia economía. Tenemos varios tipos de tokens aquí.",
+            "links": {
+                "get_or_exchange_tokens": {
+                    "title": "Cómo obtener o intercambiar tokens",
+                    "link": "https://help.wavesducks.com/en/articles/6171773-how-to-get-or-exchange-tokens"
+                },
+                "eggnomics": {
+                    "title": "EGGnomics",
+                    "link": "https://medium.com/wavesprotocol/the-future-of-the-egg-token-6b5a152f1755"
+                }
+            }
+        },
+        "monetization": {
+            "title": "3. Estrategias de Monetización",
+            "text": "Once you get yourself a strong duck, you will have several monetization strategies.",
+            "links": {
+                "produce_eggs": {
+                    "title": "Farming: cómo producir EGGs",
+                    "link": "https://help.wavesducks.com/en/articles/5824780-farming-how-to-produce-eggs"
+                },
+                "sell_duck": {
+                    "title": "Mercado: Cómo vender un pato",
+                    "link": "https://waves-ducks-1.gitbook.io/guides/marketplace-how-to-trade-ducks-for-waves"
+                },
+                "duck_hunt": {
+                    "title": "Duck Hunt: Cómo atrapar huevos"
+                }
+            }
+        },
+        "ducklings": {
+            "title": "4. Patitos",
+            "text": "Un patitos te permite crear un valioso pato NFT con menos EGG que mediante la compra directa. También necesitarás el duckling para participar en algunos juegos. Lo obtienes gratis, pero una vez iniciado, el duckling debe ser alimentado cada 48 horas. Puedes comprar alimento equivalente a los tokens que ganaste mientras jugabas.",
+            "buttons": {
+                "hatch": "Incubar un Patito"
+            },
+            "links": {
+                "grow_duck": {
+                    "title": "Cómo hacer crecer un pato a partir de un patito.",
+                    "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-ducks/incubator-how-to-hatch-a-duckling-and-grow-adult-nft-duck"
+                }
+            }
+        },
+        "playAndEarn": {
+            "title": "5. Juega y gana",
+            "text": "Arkimals Metaverse es una red en expansión de mundos virtuales basada en una colección NFT única de imágenes originales de Duck. Adquiere, desarrolla y monetiza tus personajes de pato de diferentes maneras o comienza de forma totalmente gratuita para recibir recompensas reales en múltiples modos play-to-earn.",
+            "links": {
+                "duck_paper": {
+                    "title": "Duck Paper 2.0",
+                    "link": "https://medium.com/wavesprotocol/metaverse-duckpaper-f3e7fc9992b2"
+                },
+                "how_to_play_duck_hunt": {
+                    "title": "Cómo jugar Duck Hunt"
+                }
+            }
+        },
+        "collective_farms": {
+            "title": "6. Granjas Colectivas",
+            "text": "Una estrategia adicional para aquellos que no quieran profundizar en la mecánica del juego. Invierta en una de las granjas colectivas y reciba dividendos.",
+            "buttons": {
+                "invest": "Invierte en Granjas Colectivas"
+            },
+            "links": {
+                "invest": {
+                    "title": "Cómo invertir",
+                    "link": "https://help.wavesducks.com/en/articles/5824814-collective-farms-how-to-get-rewards-even-if-you-don-t-have-a-duck-yet"
+                }
+            }
+        }
+    },
+    "content": {
+        "metaverse": {
+            "main_token": {
+                "title": "EGG / Token principal",
+                "text": "Lo necesita para incubar o comprar ducks, items o invertir en granjas colectivas. EGG, se puede comprar con una tarjeta bancaria o criptomonedas, también se puede adquirir como recompensa en Metaverse o durante rondas de marketing."
+            },
+            "transaction_token": {
+                "title": "WAVES / Token de transacción",
+                "text": "Las tarifas de transacción se pueden pagar en WAVES o EGG. Puede seleccionar el activo de la tarifa antes de firmar una transacción."
+            },
+            "share_token": {
+                "title": "Tokens de participación en granjas colectivas",
+                "text": "Es un tipo especial de tokens que le dan derecho a pagos regulares en EGG. Los obtienes como recompensa al invertir directamente en una de las granjas colectivas."
+            },
+            "vEGG": {
+                "title": "vEGG",
+                "text": "vEGG es una versión en el juego de los tokens EGG. No es un activo comercializable, pero se puede usar para cubrir la mayoría de los gastos en el juego."
+            },
+            "SPICE": {
+                "title": "SPICE",
+                "text": "Las tortugas tienen la ventaja única de ganar SPICE. Este SPICE se puede usar para alimentar a los patitos o comerciar en el mercado libre. SPICE también se puede ganar en la Caza AR."
+            },
+            "PETE": {
+                "title": "PETE",
+                "text": "PETE es un meme-token que alimenta nuestra agricultura de felinos a través del staking."
+            },
+            "PUZZLE": {
+                "title": "PUZZLE",
+                "text": "PUZZLE es un meme-token que alimenta nuestra agricultura de águilas a través del staking."
+            }
+        },
+        "monetization": {
+            "farming": {
+                "title": "Farming",
+                "value": "hasta {{price}} EGG/mes",
+                "text": "Coloca el pato en un nido y consigue EGGs. El coste del nido es de 1 EGG. El poder de farming depende de la rareza."
+            },
+            "metaverse": {
+                "title": "Metaverse",
+                "value": "hasta {{price}} CF/mes",
+                "text": "Alquila o juega con tu pato como personaje principal en uno de los juegos del Metaverso y obtén recompensas."
+            },
+            "trade": {
+                "title": "Comercia",
+                "value": "hasta 140 EGG",
+                "text": "El precio y la demanda de un pato dependen de sus genes, rareza, capacidad de reproducción y logros desbloqueados."
+            }
+        },
+        "collective_farms": {
+            "table": {
+                "apy": "APY",
+                "reward": "Recompensas",
+                "farm": "Farm"
+            },
+            "info": "El APY del farm puede cambiar a lo largo del tiempo en ambas direcciones. Algunas farms pueden tener una estrategia a largo plazo que posiblemente afecte las cifras actuales."
+        },
+        "hunt": {
+            "play_hunt": "Pon tu pato en Duck Hunt equipándolo con gafas AR. Los patos en Duck Hunt pondrán huevos dorados.",
+            "catch_eggs": "Cuando te acerques lo suficiente, recoge los huevos dorados. Los huevos te darán recompensas y aumentarán tu experiencia de caza, proporcionando potentes mejoras para potenciar tu caza."
+        }
+    }
+}

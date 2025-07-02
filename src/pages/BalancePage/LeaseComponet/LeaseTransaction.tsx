@@ -23,7 +23,7 @@ const LeaseTransaction = ({ balance, cover }: LeaseTransactionProps): JSX.Elemen
     const [isLease, setIsLease] = useState(true);
     const [amountLease, setAmountLease] = useState<string>('');
     const [leases, setLeases] = useState<ILease[]>([]);
-    const { t } = useTranslation();
+    const { t } = useTranslation('BalancePage');
 
     const getLeases = async () => {
         const address = authService.getAccountAddress();
@@ -35,7 +35,7 @@ const LeaseTransaction = ({ balance, cover }: LeaseTransactionProps): JSX.Elemen
         try {
             await transactionService.invokeAuthService(authService.leaseWaves, authType, Number(amountLease));
 
-            showSuccessMessage(t, 'balance.leasing.success_leasing');
+            showSuccessMessage(t, 'leasing.success_leasing');
             setAmountLease('');
             await getLeases();
         } catch (err) {
@@ -48,7 +48,7 @@ const LeaseTransaction = ({ balance, cover }: LeaseTransactionProps): JSX.Elemen
         try {
             await transactionService.invokeAuthService(authService.cancelLease, authType, leaseId);
 
-            showSuccessMessage(t, 'balance.leasing.succes_cancel_leasing');
+            showSuccessMessage(t, 'leasing.succes_cancel_leasing');
             await getLeases();
         } catch (err) {
             const error = err as Error;
@@ -79,7 +79,7 @@ const LeaseTransaction = ({ balance, cover }: LeaseTransactionProps): JSX.Elemen
     return (
         <section className={`${styles.sectionMain} balance-page-lease-container-event`}>
             <div className={styles.containerLease}>
-                <h4>{t('balance.leasing.title')}</h4>
+                <h4>{t('leasing.title')}</h4>
                 <div className={`${styles.containerButtonsLease}  balance-page-lease-button-container-event`}>
                     <button
                         type="button"
@@ -87,7 +87,7 @@ const LeaseTransaction = ({ balance, cover }: LeaseTransactionProps): JSX.Elemen
                         onClick={handleLease}
                         className={`${styles.buttonLease} ${isLease ? 'balance-page-lease-button-event' : ''}`}
                     >
-                        {t('balance.leasing.button_lease')}
+                        {t('leasing.button_lease')}
                     </button>
                     <button
                         type="button"
@@ -95,7 +95,7 @@ const LeaseTransaction = ({ balance, cover }: LeaseTransactionProps): JSX.Elemen
                         className={`${styles.buttonCancelLease} ${!isLease ? 'balance-page-lease-button-event' : ''}`}
                         onClick={handleCancelLease}
                     >
-                        {t('balance.leasing.button_my_leases')}
+                        {t('leasing.button_my_leases')}
                     </button>
                 </div>
 
@@ -115,11 +115,11 @@ const LeaseTransaction = ({ balance, cover }: LeaseTransactionProps): JSX.Elemen
                                     />
                                 </div>
                                 <button type="button" onClick={lease}>
-                                    {t('balance.leasing.button_lease_now')}
+                                    {t('leasing.button_lease_now')}
                                 </button>
                             </div>
                             <span>
-                                {t('balance.leasing.text_fee')} <b>0.001 WAVES</b>
+                                {t('leasing.text_fee')} <b>0.001 WAVES</b>
                             </span>
                         </div>
                     ) : (
@@ -136,7 +136,7 @@ const LeaseTransaction = ({ balance, cover }: LeaseTransactionProps): JSX.Elemen
                                         </div>
                                     </div>
                                     <button onClick={async () => cancelLease(lease.id)} type="button">
-                                        {t('balance.leasing.button_cancel')}
+                                        {t('leasing.button_cancel')}
                                     </button>
                                 </div>
                             ))}

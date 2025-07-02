@@ -32,7 +32,7 @@ const Mantle: FC<IProps> = (props) => {
     const { active, alwaysOpened, className, currentLevel, id, min, title, selectedLevel, onClick, onSelectedLevel } =
         props;
 
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalPage');
 
     const { isOpen, ref, setOpen } = useToggleOpen();
 
@@ -60,13 +60,13 @@ const Mantle: FC<IProps> = (props) => {
 
                     <Text align="left" className={st.btnContent}>
                         <Title as="span" size="h3" className={st.title}>
-                            {t('duckpage.wars_tab.choose_mantle.level', { value: currentLevel })}
+                            {t('wars_tab.choose_mantle.level', { value: currentLevel })}
                         </Title>
 
                         <Text transparent block size="small" className={st.statistics}>
                             {currentLevel === 1
-                                ? t('duckpage.wars_tab.choose_mantle.basic_mantle')
-                                : t('duckpage.wars_tab.choose_mantle.reward_booster', {
+                                ? t('wars_tab.choose_mantle.basic_mantle')
+                                : t('wars_tab.choose_mantle.reward_booster', {
                                       value: separateThousands(currentLevel * 100),
                                   })}
                         </Text>
@@ -80,7 +80,7 @@ const Mantle: FC<IProps> = (props) => {
 
             <div className={st.content}>
                 <Title as="p" size="h2" className={st.title}>
-                    {title || t('duckpage.wars_tab.upgrade_mantle.title')}
+                    {title || t('wars_tab.upgrade_mantle.title')}
                 </Title>
 
                 {onSelectedLevel && (

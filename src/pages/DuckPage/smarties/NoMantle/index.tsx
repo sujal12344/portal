@@ -11,11 +11,11 @@ interface IProps {
 }
 
 const NoMantle: FC<IProps> = () => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalPage');
 
     return (
         <Title as="p" size="h3" className={st.noMantle}>
-            {t('duckpage.wars_tab.no_mantle_text')}
+            {t('wars_tab.no_mantle_text')}
             <BuyMantle active />
         </Title>
     );

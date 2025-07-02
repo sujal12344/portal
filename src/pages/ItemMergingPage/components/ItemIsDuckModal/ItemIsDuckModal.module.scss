@@ -1,3 +1,5 @@
+@import 'src/styles/mixins';
+
 .selectDuckModal {
     .modalBody {
         display: grid;
@@ -12,5 +14,52 @@
         font-size: 14px;
         font-weight: 400;
         margin-top: 10px;
+    }
+}
+
+.btnSelected {
+    border-top: 1px solid transparentize($color-black, 0.8);
+    background-color: #15b92b !important;
+    border-radius: 0;
+    background-color: transparent;
+    color: inherit;
+    height: auto;
+    min-height: 60px;
+
+    &:not(:disabled):hover {
+        opacity: 1;
+        background-color: $color-blue;
+
+        &.asLink {
+            background-color: transparent;
+            color: inherit;
+        }
+    }
+
+    & + & {
+        border-left: 1px solid transparentize($color-black, 0.8);
+    }
+}
+
+.btn {
+    border-top: 1px solid transparentize($color-black, 0.8);
+    border-radius: 0;
+    background-color: transparent;
+    color: inherit;
+    height: auto;
+    min-height: 60px;
+
+    &:not(:disabled):hover {
+        opacity: 1;
+        background-color: $color-blue;
+
+        &.asLink {
+            background-color: transparent;
+            color: inherit;
+        }
+    }
+
+    & + & {
+        border-left: 1px solid transparentize($color-black, 0.8);
     }
 }

@@ -24,7 +24,7 @@ import { EAnimalTabs } from '$/types/animal';
 const OnSale: FC<{ owner: string; setTs: SetterOrUpdater<number | undefined> }> = ({ owner, setTs }) => {
     const { nftId } = useParams<{ nftId: string }>();
     const { userAddress } = useAuth();
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalPage');
 
     const { pathname } = useLocation();
     const animalType = pathname.split('/')[1].toUpperCase() as AnimalType;
@@ -37,7 +37,7 @@ const OnSale: FC<{ owner: string; setTs: SetterOrUpdater<number | undefined> }> 
     return (
         <div className={st.content}>
             <Title as="h3" size="h3" className={st.title}>
-                {t('duckpage.main_tab.on_sale.title')}
+                {t('main_tab.on_sale.title')}
             </Title>
 
             <ContentBlock>
@@ -52,7 +52,7 @@ const OnSale: FC<{ owner: string; setTs: SetterOrUpdater<number | undefined> }> 
                 <>
                     {isBids && (
                         <Button fluid className={st.btn} size="big" onClick={handleAcceptHighestBid}>
-                            {t('duckpage.main_tab.on_sale.accept_bid_btn')}
+                            {t('main_tab.on_sale.accept_bid_btn')}
                         </Button>
                     )}
 
@@ -63,7 +63,7 @@ const OnSale: FC<{ owner: string; setTs: SetterOrUpdater<number | undefined> }> 
                         color={isBids ? 'darkGray' : 'default'}
                         onClick={handleRemove}
                     >
-                        {t('duckpage.main_tab.on_sale.remove_btn')}
+                        {t('main_tab.on_sale.remove_btn')}
                     </Button>
                 </>
             )}
@@ -78,11 +78,11 @@ const OnSale: FC<{ owner: string; setTs: SetterOrUpdater<number | undefined> }> 
                         size="big"
                         href={getUrl(ROUTES[animalType], { nftId, tab: EAnimalTabs.MAKE_A_BID })}
                     >
-                        {t('duckpage.main_tab.on_sale.make_a_bid_btn')}
+                        {t('main_tab.on_sale.make_a_bid_btn')}
                     </Button>
 
                     <Button fluid className={st.btn} size="big" onClick={handleInstantBuy}>
-                        {t('duckpage.main_tab.on_sale.buy_now_btn')}
+                        {t('main_tab.on_sale.buy_now_btn')}
                     </Button>
                 </>
             )}

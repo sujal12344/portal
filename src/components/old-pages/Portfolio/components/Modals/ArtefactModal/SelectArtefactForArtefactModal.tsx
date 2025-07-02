@@ -45,12 +45,12 @@ const SelectArtefactForArtefactModal = ({
     return (
         <Modal isOpen={isOpen} size="xl" toggle={onClose}>
             <ModalHeader toggle={onClose}>
-                <Trans i18nKey={`artefacts.types.${lowerCaseType}.title`} />
+                <Trans ns="ArtefactsTypes" i18nKey={`${lowerCaseType}.title`} />
             </ModalHeader>
 
             <ModalBody>
                 <span className={classes.description}>
-                    <Trans i18nKey={`artefacts.types.${lowerCaseType}.description`} />
+                    <Trans ns="ArtefactsTypes" i18nKey={`${lowerCaseType}.description`} />
                 </span>
                 <span className={classes.choseTheDuck}>
                     <Trans i18nKey="common.choose_artefact" />
@@ -69,7 +69,7 @@ const SelectArtefactForArtefactModal = ({
 
                 {arrayArtifacts.length === 0 && (
                     <Alert color="warning text-center">
-                        <Trans i18nKey="portfolio.no_proper_artefact" />
+                        <Trans ns="PortfolioPage" i18nKey="no_proper_artefact" />
                     </Alert>
                 )}
             </ModalBody>

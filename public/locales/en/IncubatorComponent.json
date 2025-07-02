@@ -1,0 +1,18 @@
+{
+    "title": "Incubator",
+    "description": "Here you can create a new genesis {{animalType}}",
+    "hatching": {
+        "success_message": "Hooray, you have claimed your {{animalType}}!",
+        "confirmation_text_single_payment": "You will have to send {{price}} {{asset}} tokens to hatch a new {{animalType}}. The hatching process takes 2 blocks (about 2 minutes). Would you like to start hatching?",
+        "confirmation_text_two_payments": "You will have to send {{price1}} {{asset1}} and {{price2}} {{asset2}} tokens to hatch a new {{animalType}}. The hatching process takes 2 blocks (about 2 minutes). Would you like to start hatching?",
+        "loading": "Loading..."
+    },
+    "claim": {
+        "batch_claim_success_title": "Congratulations! You have claimed your {{animalType}}.",
+        "claim_btn_ready": "Claim the {{animalType}}",
+        "claim_btn_empty": "Nothing to claim",
+        "claim_btn_in_progress": "Raising a {{animalType}}...",
+        "claim_with_free_gene": "Claim with FreeGene",
+        "claim_with_fix_gene": "Claim with FixGene"
+    }
+}

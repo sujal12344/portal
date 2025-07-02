@@ -26,7 +26,7 @@ import useMarketplaceOffersV2 from '$/hooks/marketplace/useMarketplaceOffersV2';
 const DuckOffers = (): JSX.Element => {
     const { userAddress } = useAuth();
     const navigate = useNavigate();
-    const { t } = useTranslation();
+    const { t } = useTranslation('MarketplacePage');
 
     const location = useLocation();
     const searchParams = new URLSearchParams(location.search);
@@ -120,7 +120,7 @@ const DuckOffers = (): JSX.Element => {
     return (
         <>
             {((wavesError && !wavesPrice) || (!eggPrice && eggError)) && (
-                <span style={{ margin: '10px' }}>{t('marketplace.exchange_error')}</span>
+                <span style={{ margin: '10px' }}>{t('exchange_error')}</span>
             )}
             <CardsContainer className={st.cardsContainer}>
                 {offersOnPageWithUsdPrice.map(({ item, footer }) => {

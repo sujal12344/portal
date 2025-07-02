@@ -1,5 +1,5 @@
 import { FC, useState } from 'react';
-import { Trans, useTranslation } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 import { generatePath, useLocation } from 'react-router';
 import { Navigate, useParams } from 'react-router-dom';
 
@@ -24,7 +24,7 @@ import { IDuckDetailsLocked } from '$shared/types/ducks';
 
 const TabTrade: FC<{ data: IDuckDetailsLocked }> = ({ data }) => {
     const { nftId } = useParams<{ nftId: string }>();
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalPage');
     const { pathname } = useLocation();
     const { owner } = data;
     const isDuck = pathname.includes('duck');
@@ -49,7 +49,7 @@ const TabTrade: FC<{ data: IDuckDetailsLocked }> = ({ data }) => {
 
     return (
         <>
-            <Header title={t('duckpage.trade_tab.title')} titleClassName={st.mainTitle}>
+            <Header title={t('trade_tab.title')} titleClassName={st.mainTitle}>
                 <TabsMenu
                     className={st.tabs}
                     tabClassName={st.tab}
@@ -60,18 +60,10 @@ const TabTrade: FC<{ data: IDuckDetailsLocked }> = ({ data }) => {
             </Header>
 
             <ul className={st.list}>
+                <BulletListItem>{t(`trade_tab.${currentTab}.instruction.text_1`)}</BulletListItem>
+                <BulletListItem>{t(`trade_tab.${currentTab}.instruction.text_2`)}</BulletListItem>
                 <BulletListItem>
-                    <Trans key="1" i18nKey={`duckpage.trade_tab.${currentTab}.instruction.text_1`} />
-                </BulletListItem>
-                <BulletListItem>
-                    <Trans key="1" i18nKey={`duckpage.trade_tab.${currentTab}.instruction.text_2`} />
-                </BulletListItem>
-                <BulletListItem>
-                    <Trans
-                        key="1"
-                        i18nKey={`duckpage.trade_tab.${currentTab}.instruction.text_3`}
-                        values={{ feeAmount: convertMarketplaceFee(feeAmount) }}
-                    />
+                    {t(`trade_tab.${currentTab}.instruction.text_3`, { feeAmount: convertMarketplaceFee(feeAmount) })}
                 </BulletListItem>
             </ul>
 

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import { Trans, useTranslation } from 'react-i18next';
 
 import { Duckling } from '$shared/types';
 import { IDuckDetailsV2 } from '$shared/types/ducks';
@@ -35,7 +35,7 @@ const ItemCraftPage = (): JSX.Element => {
     const [openPopOver, setOpenPopOver] = useState<string | null>(null);
     const [babyDucks, setBabyDucks] = useState([] as Duckling[]);
     const [isMobile, setIsMobile] = useState(false);
-    const { t } = useTranslation();
+    const { t } = useTranslation(['ItemCraftingPage', 'translations'], { nsMode: 'fallback' });
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [selectedModal, setSelectedModal] = useState<number | null>(null);
     const [selectedBabyDucks, setSelectedBabyDucks] = useState([] as Duckling[]);
@@ -199,15 +199,13 @@ const ItemCraftPage = (): JSX.Element => {
     return (
         <div className={st.mainContainer}>
             <div className={st.headerContent}>
-                <h5>{t('item_crafting.subtitle')}</h5>
-                <p>{t('item_crafting.how_crafting_text')}</p>
-                {isMobile && <p>{t('item_crafting.how_crafting_text_mobile')}</p>}
+                <h5>{t('subtitle')}</h5>
+                <p>{t('how_crafting_text')}</p>
+                {isMobile && <p>{t('how_crafting_text_mobile')}</p>}
             </div>
             <div className={st.craftingContainer}>
-                <span className={st.youNeed}>{t('item_crafting.you_need')}</span>
-                <span className={st.youCraft}>
-                    {isMobile ? t('item_crafting.you_craft_mobile') : t('item_crafting.you_craft')}
-                </span>
+                <span className={st.youNeed}>{t('you_need')}</span>
+                <span className={st.youCraft}>{isMobile ? t('you_craft_mobile') : t('you_craft')}</span>
                 {mergeableItems?.map(({ prize, item, assetId, assetValue }, ind) => (
                     <div
                         key={`crafting-${prize.name}-${item.itemUsed}-${item.secondaryItem || 'single'}`}
@@ -232,7 +230,6 @@ const ItemCraftPage = (): JSX.Element => {
                                 assetValue={assetValue}
                                 refetch={refetch}
                                 refreshSelectedDucks={handleResetSummedValue}
-                                t={t}
                                 disabled={
                                     item.amountNeeded > item.quantityOwned ||
                                     (item.secondaryItemAmount
@@ -250,7 +247,8 @@ const ItemCraftPage = (): JSX.Element => {
                             />
                             {assetValue > 0 && (
                                 <span>
-                                    {t('common.cost')} {toAsset(assetValue, getAssetNameById(assetId) as keyof Assets)}{' '}
+                                    <Trans i18nKey="common.cost" />{' '}
+                                    {toAsset(assetValue, getAssetNameById(assetId) as keyof Assets)}{' '}
                                     {getAssetNameById(assetId)}{' '}
                                 </span>
                             )}
@@ -305,7 +303,6 @@ const ItemCraftPage = (): JSX.Element => {
                             isOpen={openPopOver === prize.name}
                             toggle={() => handlePopOver(prize.name)}
                             target={`${item.itemUsed}_${item.amountNeeded}`}
-                            t={t}
                             item={item}
                             prize={prize.name}
                             buttonData={recipes[ind]}

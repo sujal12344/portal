@@ -1,0 +1,78 @@
+{
+    "leasing": {
+        "title": "Leasing",
+        "button_lease": "Lease",
+        "button_my_leases": "My Leases",
+        "button_cancel": "Cancel Lease",
+        "button_lease_now": "Lease Now",
+        "text_fee": "*Transaction fee",
+        "success_leasing": "Successfully Leasing",
+        "succes_cancel_leasing": "Successfully Cancel Leasing"
+    },
+    "buttons": {
+        "buy_with_card": "Buy with bank card",
+        "buy_with_crypto": "Buy with crypto",
+        "buy_in_pool": "Buy in Pool",
+        "claim": "Claim",
+        "deposit": "Buy with crypto",
+        "invest": "Invest",
+        "stake": "Stake",
+        "unstake": "Unstake",
+        "unlock": "Unlock"
+    },
+    "details": {
+        "APY": "APY",
+        "available": "Available to claim",
+        "claimed": "Total claimed",
+        "estimated_reward": "Est. dividends per year",
+        "staked": "Staked",
+        "unstaked": "Unstaked"
+    },
+    "tags": {
+        "all_staked": "All staked",
+        "partially_staked": "Partially staked",
+        "unstaked": "Unstaked"
+    },
+    "tooltips": {
+        "APY": "The current annual percentage yield of the collective farm",
+        "available": "Reward in EGG that you can claim now (updated once a day)",
+        "claimed": "Reward in EGG that you have claimed for all time",
+        "estimated": "Estimated amount of EGG that your staked share tokens can bring",
+        "staked": "Amount of the farm's share token that is staked and bring you rewards in EGG",
+        "unstaked": "Amount of the farm's share token that is still idling in your wallet"
+    },
+    "stake_modal": {
+        "title": "Stake tokens",
+        "text": "Lock your CF tokens and get EGGs in return. Unlock at any time",
+        "button": "Stake",
+        "staking": "Est. reward for staking per year"
+    },
+    "pete_stake_modal": {
+        "title": "Stake Petes",
+        "text": "Lock your Pete. Unlock at any time",
+        "button": "Stake",
+        "staking": ""
+    },
+    "pete_unstake_modal": {
+        "title": "Unstake Petes",
+        "text": "Unlock your Pete",
+        "button": "Unstake",
+        "staking": ""
+    },
+    "unlock_modal": {
+        "title": "Unlock tokens",
+        "button": "Unlock"
+    },
+    "stake_success_modal": {
+        "title": "Success",
+        "text": "You have successfully staked {{amount}} amount of \"{{farmTitle}}\" tokens"
+    },
+    "unlock_success_modal": {
+        "title": "Success",
+        "text": "You have successfully unlocked {{amount}} amount of \"{{farmTitle}}\" tokens"
+    },
+    "claim_reward_success_modal": {
+        "title": "Success",
+        "text": "You have successfully claimed your reward from \"{{farmTitle}}\""
+    }
+}

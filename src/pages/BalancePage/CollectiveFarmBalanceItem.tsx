@@ -34,7 +34,7 @@ const CollectiveFarmBalanceItem = ({ collectiveFarmBalance }: Props): JSX.Elemen
 
     const unstaked = getUnstaked(collectiveFarmBalance);
 
-    const { t } = useTranslation();
+    const { t } = useTranslation(['BalancePage', 'translations'], { nsMode: 'fallback' });
     const isMobile = useIsMobile();
 
     const mainControls = (
@@ -53,11 +53,11 @@ const CollectiveFarmBalanceItem = ({ collectiveFarmBalance }: Props): JSX.Elemen
             tags={<CollectiveFarmTag balance={balance} staked={staked} />}
         >
             <div className={classes.row}>
-                <Detail id="staked" title={t('balance.details.staked')} tooltip={t('balance.tooltips.staked')}>
+                <Detail id="staked" title={t('details.staked')} tooltip={t('tooltips.staked')}>
                     {toFixed8(staked)}
                 </Detail>
 
-                <Detail id="unstaked" title={t('balance.details.unstaked')} tooltip={t('balance.tooltips.unstaked')}>
+                <Detail id="unstaked" title={t('details.unstaked')} tooltip={t('tooltips.unstaked')}>
                     {toFixed8(unstaked)}
                 </Detail>
 
@@ -70,7 +70,7 @@ const CollectiveFarmBalanceItem = ({ collectiveFarmBalance }: Props): JSX.Elemen
             </div>
 
             <div className={classes.row}>
-                <Detail id="apy" title={t('balance.details.APY')} tooltip={t('balance.tooltips.APY')}>
+                <Detail id="apy" title={t('details.APY')} tooltip={t('tooltips.APY')}>
                     {apy && apy.toFixed(0)}%
                 </Detail>
 
@@ -78,29 +78,19 @@ const CollectiveFarmBalanceItem = ({ collectiveFarmBalance }: Props): JSX.Elemen
                     withIcon
                     hidden={!estimatedReward}
                     id="estimated"
-                    title={t('balance.details.estimated_reward')}
-                    tooltip={t('balance.tooltips.estimated')}
+                    title={t('details.estimated_reward')}
+                    tooltip={t('tooltips.estimated')}
                 >
                     {toFixed8(estimatedReward)}
                 </Detail>
             </div>
 
             <div className={classes.row}>
-                <Detail
-                    withIcon
-                    id="claimed"
-                    title={t('balance.details.claimed')}
-                    tooltip={t('balance.tooltips.claimed')}
-                >
+                <Detail withIcon id="claimed" title={t('details.claimed')} tooltip={t('tooltips.claimed')}>
                     {toFixed8(claimed)}
                 </Detail>
 
-                <Detail
-                    withIcon
-                    id="available"
-                    title={t('balance.details.available')}
-                    tooltip={t('balance.tooltips.available')}
-                >
+                <Detail withIcon id="available" title={t('details.available')} tooltip={t('tooltips.available')}>
                     {omitZeros(availableToClaim)}
                 </Detail>
 

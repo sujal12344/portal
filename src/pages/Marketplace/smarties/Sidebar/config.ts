@@ -13,84 +13,84 @@ import { EItemTypes } from '../../types';
 export const COLORS_ITEMS = [
     {
         name: 'Y',
-        title: 'marketplace.background_colors.yellow',
+        title: 'background_colors.yellow',
     },
     {
         name: 'B',
-        title: 'marketplace.background_colors.blue',
+        title: 'background_colors.blue',
     },
     {
         name: 'R',
-        title: 'marketplace.background_colors.red',
+        title: 'background_colors.red',
     },
     {
         name: 'G',
-        title: 'marketplace.background_colors.green',
+        title: 'background_colors.green',
     },
     {
         name: 'U',
-        title: 'marketplace.background_colors.universal',
+        title: 'background_colors.universal',
     },
 ];
 
 export const ANIMAL_COLORS_ITEMS = [
     {
         name: 'A',
-        title: 'marketplace.background_colors.red',
+        title: 'background_colors.red',
     },
     {
         name: 'B',
-        title: 'marketplace.background_colors.purple',
+        title: 'background_colors.purple',
     },
     {
         name: 'C',
-        title: 'marketplace.background_colors.green',
+        title: 'background_colors.green',
     },
     {
         name: 'D',
-        title: 'marketplace.background_colors.blue',
+        title: 'background_colors.blue',
     },
 ];
 
 export const TURTLE_COLORS_ITEMS = [
     {
         name: 'R',
-        title: 'marketplace.background_colors.rock',
+        title: 'background_colors.rock',
     },
     {
         name: 'S',
-        title: 'marketplace.background_colors.sand',
+        title: 'background_colors.sand',
     },
     {
         name: 'G',
-        title: 'marketplace.background_colors.grass',
+        title: 'background_colors.grass',
     },
     {
         name: 'D',
-        title: 'marketplace.background_colors.dirt',
+        title: 'background_colors.dirt',
     },
 ];
 
 export const MUTANT_COLORS_ITEMS = [
     {
         name: 'A',
-        title: 'marketplace.background_colors.radioactive',
+        title: 'background_colors.radioactive',
     },
     {
         name: 'B',
-        title: 'marketplace.background_colors.break_yard',
+        title: 'background_colors.break_yard',
     },
     {
         name: 'C',
-        title: 'marketplace.background_colors.cyber',
+        title: 'background_colors.cyber',
     },
     {
         name: 'D',
-        title: 'marketplace.background_colors.damask',
+        title: 'background_colors.damask',
     },
     {
         name: 'G',
-        title: 'marketplace.background_colors.galact',
+        title: 'background_colors.galact',
     },
 ];
 
@@ -101,21 +101,21 @@ export const GENERATIONS_ITEMS = Object.entries(ANIMAL_GENERATION_NAMES)
 export const BREEDING_ITEMS = [
     {
         name: 'canBreed',
-        title: 'marketplace.can_breed',
+        title: 'can_breed',
     },
     {
         name: 'sterile',
-        title: 'marketplace.sterile',
+        title: 'sterile',
     },
 ];
 export const PRICE_ITEMS = [
     {
         name: 'egg',
-        title: 'marketplace.eggs',
+        title: 'eggs',
     },
     {
         name: 'waves',
-        title: 'marketplace.waves',
+        title: 'waves',
     },
 ];
 
@@ -146,11 +146,11 @@ export const EAGLE_GENES_ITEMS = Object.entries(genesisEagles).map(([name, { lan
 export const ACHIEVEMENTS_ITEMS = [
     {
         name: 'yes',
-        title: 'marketplace.has_achievements.yes',
+        title: 'has_achievements.yes',
     },
     {
         name: 'no',
-        title: 'marketplace.has_achievements.no',
+        title: 'has_achievements.no',
     },
 ];
 
@@ -158,5 +158,5 @@ export const ARTEFACT_ITEMS = Object.values(ARTEFACT_TYPE)
     .sort()
     .map((name) => ({
         name,
-        title: `artefacts.types.${name.replace('-', '_').toLowerCase()}.title`,
+        title: `${name.replace('-', '_').toLowerCase()}.title`,
     }));

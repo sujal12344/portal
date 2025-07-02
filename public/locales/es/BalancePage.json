@@ -1,0 +1,78 @@
+{
+    "leasing": {
+        "title": "Arrendamiento",
+        "button_lease": "Arrendar",
+        "button_my_leases": "Mis Arrendamientos",
+        "button_cancel": "Cancelar Arrendamiento",
+        "button_lease_now": "Arrendar Ahora",
+        "text_fee": "*Tarifa de transacción",
+        "success_leasing": "Arrendamiento exitoso",
+        "succes_cancel_leasing": "Arrendamiento cancelado exitosamente"
+    },
+    "buttons": {
+        "buy_with_card": "Comprar con tarjeta bancaria",
+        "buy_with_crypto": "Comprar con cripto",
+        "buy_in_pool": "Comprar en el Pool",
+        "claim": "Reclamar",
+        "deposit": "Comprar con cripto",
+        "invest": "Invertir",
+        "stake": "Apostar",
+        "unstake": "Desapostar",
+        "unlock": "Desbloquear"
+    },
+    "details": {
+        "APY": "APY",
+        "available": "Disponible para reclamar",
+        "claimed": "Total reclamado",
+        "estimated_reward": "Div. estimados por año",
+        "staked": "Apostado",
+        "unstaked": "No apostado"
+    },
+    "tags": {
+        "all_staked": "Todo apostado",
+        "partially_staked": "Parcialmente apostado",
+        "unstaked": "No apostado"
+    },
+    "tooltips": {
+        "APY": "El rendimiento porcentual anual actual de la granja colectiva",
+        "available": "Recompensa en EGG que puedes reclamar ahora (actualizado una vez al día)",
+        "claimed": "Recompensa en EGG que has reclamado en todo el tiempo",
+        "estimated": "Cantidad estimada de EGG que tus tokens apostados pueden generar",
+        "staked": "Cantidad del token de participación de la granja que está apostado y te da recompensas en EGG",
+        "unstaked": "Cantidad del token de participación de la granja que sigue inactivo en tu billetera"
+    },
+    "stake_modal": {
+        "title": "Apostar tokens",
+        "text": "Bloquea tus tokens CF y recibe EGGs a cambio. Desbloquea en cualquier momento",
+        "button": "Apostar",
+        "staking": "Recompensa estimada por apostar por año"
+    },
+    "pete_stake_modal": {
+        "title": "Apostar Petes",
+        "text": "Bloquea tu Pete. Desbloquea en cualquier momento",
+        "button": "Apostar",
+        "staking": ""
+    },
+    "pete_unstake_modal": {
+        "title": "Desapostar Petes",
+        "text": "Desbloquea tu Pete",
+        "button": "Desapostar",
+        "staking": ""
+    },
+    "unlock_modal": {
+        "title": "Desbloquear tokens",
+        "button": "Desbloquear"
+    },
+    "stake_success_modal": {
+        "title": "Éxito",
+        "text": "Has apostado exitosamente {{amount}} de tokens \"{{farmTitle}}\""
+    },
+    "unlock_success_modal": {
+        "title": "Éxito",
+        "text": "Has desbloqueado exitosamente {{amount}} de tokens \"{{farmTitle}}\""
+    },
+    "claim_reward_success_modal": {
+        "title": "Éxito",
+        "text": "Has reclamado exitosamente tu recompensa de \"{{farmTitle}}\""
+    }
+}

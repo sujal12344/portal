@@ -10,7 +10,7 @@ import { nftsAtom } from '$/pages/PortfolioPage/utils/atoms';
 import { useRouteParams } from '$/hooks/react-router';
 
 const RebirthFilterByClass = ({ itemType }: { itemType: string }) => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('PortfolioPage');
     const location = useLocation();
     const { tab } = useRouteParams();
     const allTypes = Object.values(AnimalType).filter((type) => type !== AnimalType.MUTANTS);
@@ -38,7 +38,7 @@ const RebirthFilterByClass = ({ itemType }: { itemType: string }) => {
                 const path = `${item}s`.toLowerCase();
                 return (
                     <Link key={item} to={updateTypePath(path)} className={cn({ [st.selectedFilter]: tab === path })}>
-                        {t(`portfolio.tabs.${path}`)}
+                        {t(`tabs.${path}`)}
                     </Link>
                 );
             })}

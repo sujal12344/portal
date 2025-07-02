@@ -20,7 +20,7 @@ const SuccessPage = (): JSX.Element => {
         <Page
             title={
                 <Trans
-                    i18nKey="buy_egg.steps.success.title"
+                    i18nKey="steps.success.title"
                     components={{ green: <Text color="green" /> }}
                     values={{ eggsCount }}
                 />
@@ -29,11 +29,18 @@ const SuccessPage = (): JSX.Element => {
             <WelcomeContent className={st.links}>
                 <WelcomeLink
                     href={generatePath(ROUTES.MARKETPLACE_OFFERS)}
-                    title="portfolio.empty.buy"
+                    title="empty.buy"
+                    ns="PortfolioPage"
                     icon={marketplaceIcon}
                     color="pink"
                 />
-                <WelcomeLink href={ROUTES.HATCH_DUCK} title="portfolio.empty.hatch" icon={eggsIcon} color="yellow" />
+                <WelcomeLink
+                    href={ROUTES.HATCH_DUCK}
+                    title="empty.hatch"
+                    ns="PortfolioPage"
+                    icon={eggsIcon}
+                    color="yellow"
+                />
             </WelcomeContent>
         </Page>
     );

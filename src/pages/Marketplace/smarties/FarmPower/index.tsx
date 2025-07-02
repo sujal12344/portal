@@ -32,7 +32,7 @@ const FarmPower: FC<IProps> = ({ className }) => {
         <div className={className}>
             <Title as="p" size="h3" className={st.title}>
                 <Trans
-                    i18nKey="marketplace.farmPower"
+                    i18nKey="farmPower"
                     components={{ yellow: <Text color="yellow" /> }}
                     values={{
                         from: separateThousands(farmingPowerFrom),

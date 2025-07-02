@@ -1,5 +1,5 @@
 import { VFC } from 'react';
-import { Trans } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 
 import { COMMUNITY_LINK, TELEGRAM_LINK, TWITTER_LINK } from '$shared/constants';
 
@@ -7,18 +7,21 @@ import SocialLink from '$/components/duck-hunt/SocialLink';
 
 import st from './Socials.module.scss';
 
-const Socials: VFC = () => (
-    <div className={st.container}>
-        <SocialLink href={COMMUNITY_LINK} color="green">
-            <Trans i18nKey="duck_hunt_landing.socials.community" />
-        </SocialLink>
-        <SocialLink href={TWITTER_LINK} color="violet">
-            <Trans i18nKey="duck_hunt_landing.socials.twitter" />
-        </SocialLink>
-        <SocialLink href={TELEGRAM_LINK} color="blue">
-            <Trans i18nKey="duck_hunt_landing.socials.telegram" />
-        </SocialLink>
-    </div>
-);
+const Socials: VFC = () => {
+    const { t } = useTranslation('DuckHunt');
+    return (
+        <div className={st.container}>
+            <SocialLink href={COMMUNITY_LINK} color="green">
+                {t('socials.community')}
+            </SocialLink>
+            <SocialLink href={TWITTER_LINK} color="violet">
+                {t('socials.twitter')}
+            </SocialLink>
+            <SocialLink href={TELEGRAM_LINK} color="blue">
+                {t('socials.telegram')}
+            </SocialLink>
+        </div>
+    );
+};
 
 export default Socials;

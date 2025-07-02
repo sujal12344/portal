@@ -22,7 +22,7 @@ interface IProps {
 
 const LockedIfBusy: FC<IProps> = ({ data, className, children, animalType }) => {
     const { nftId } = useParams<{ nftId: string }>();
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalPage');
 
     const isLocked = useCheckDuckLock(data);
 
@@ -32,7 +32,7 @@ const LockedIfBusy: FC<IProps> = ({ data, className, children, animalType }) => 
     if (isLocked) {
         return (
             <div className={cn(st.lockedMessage, className)}>
-                <p className={st.text}>{isDuck ? t('duckpage.locked.text') : t('turtle_page.locked.text')}</p>
+                <p className={st.text}>{isDuck ? t('locked.text') : t('locked.text')}</p>
 
                 <Link
                     to={
@@ -42,7 +42,7 @@ const LockedIfBusy: FC<IProps> = ({ data, className, children, animalType }) => 
                     }
                     className={st.link}
                 >
-                    {isDuck ? t('duckpage.locked.link') : t('turtle_page.locked.link')}
+                    {isDuck ? t('locked.link') : t('locked.link')}
                 </Link>
             </div>
         );

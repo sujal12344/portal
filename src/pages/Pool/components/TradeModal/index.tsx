@@ -151,7 +151,7 @@ const TradeModal: FC<Props> = ({ isOpen, setIsOpen }) => {
     return (
         <Modal isShown={isOpen} onClose={closeModal} className={classes.content} overlayClassName={classes.overlay}>
             <Title className={classes.title}>
-                <Trans i18nKey="pool.trade_modal.title" />
+                <Trans ns="PoolPage" i18nKey="trade_modal.title" />
             </Title>
             <Converter
                 activeFromOption={activeFromOption}
@@ -163,7 +163,7 @@ const TradeModal: FC<Props> = ({ isOpen, setIsOpen }) => {
                 onExchangeToSelected={handleExchangeToSelected}
             />
             <Button className={classes.button} fluid color="default" onClick={onTrade} disabled={disabled}>
-                <Trans i18nKey="pool.trade_modal.submit" />
+                <Trans ns="PoolPage" i18nKey="trade_modal.submit" />
             </Button>
             <Footer
                 receiveCurrency={tradeData.cryptoTo}

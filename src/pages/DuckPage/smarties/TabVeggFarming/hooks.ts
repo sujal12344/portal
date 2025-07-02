@@ -24,7 +24,7 @@ const useVeggFarmingHandlers = (): { handleSend: () => void; handleBuyAndSend: (
     const navigate = useNavigate();
     const queryClient = useQueryClient();
     const { nftId } = useParams<{ nftId: string }>();
-    const { t } = useTranslation();
+    const { t } = useTranslation(['AnimalPage', 'PortfolioPage'], { nsMode: 'fallback' });
     const setTs = useSetRecoilState(duckPageRefetchAtom);
     const { data, data: { assetId, name } = {} } = useDuckDetailsV2(nftId || '');
     const { data: vPerchPrice } = useOracleStaticValue('veggPerchFee');
@@ -60,7 +60,7 @@ const useVeggFarmingHandlers = (): { handleSend: () => void; handleBuyAndSend: (
             } else {
                 navigate(getUrl(ROUTES.TURTLE, { nftId, tab: ETurtleTabs.MAIN }));
             }
-            showSuccessMessage(t, 'portfolio.sent_to_farming', { duckName: name });
+            showSuccessMessage(t, 'farming_tab.sent_to_farming', { animalName: name });
         } catch (err) {
             showError(err, t);
         }
@@ -83,7 +83,9 @@ const useVeggFarmingHandlers = (): { handleSend: () => void; handleBuyAndSend: (
             await waitForTransaction();
             await handleSend();
 
-            showSuccessMessage(t, 'portfolio.stakeItem_bought');
+            showSuccessMessage(t, 'farming_tab.stakeItem_bought', {
+                stakeItem: t('vperch.name', { ns: 'translations' }),
+            });
         } catch (err) {
             showError(err, t);
         }

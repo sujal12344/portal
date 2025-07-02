@@ -51,7 +51,7 @@ const Chart: React.FC<ChartProps> = ({ data, t, conversor }) => {
         let itemName = t(itemKey);
 
         if (itemKey === itemName) {
-            itemName = t(`statistics.marketplace.${tKey}`);
+            itemName = t(`marketplace.${tKey}`);
         }
         return {
             type: 'spline' as const,
@@ -63,7 +63,7 @@ const Chart: React.FC<ChartProps> = ({ data, t, conversor }) => {
 
     const options: Highcharts.Options = {
         title: {
-            text: t('statistics.marketplace.chart_title'),
+            text: t('marketplace.chart_title'),
         },
         xAxis: {
             type: 'datetime',

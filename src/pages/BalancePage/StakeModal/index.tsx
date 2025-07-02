@@ -41,10 +41,10 @@ const StakeModal: FC<IProps> = ({ collectiveFarmBalance }) => {
             </p>
 
             <Title as="h3" className={classes.title}>
-                {t('balance.stake_modal.title')}
+                {t('stake_modal.title')}
             </Title>
 
-            <p className={classes.text}>{t('balance.stake_modal.text')}.</p>
+            <p className={classes.text}>{t('stake_modal.text')}.</p>
 
             <input
                 className={classes.input}
@@ -68,10 +68,10 @@ const StakeModal: FC<IProps> = ({ collectiveFarmBalance }) => {
             />
 
             <Button fluid size="big" className={classes.button} onClick={stake}>
-                {t('balance.stake_modal.button')}
+                {t('stake_modal.button')}
             </Button>
 
-            <p className={classes.staking}>{t('balance.stake_modal.staking')}</p>
+            <p className={classes.staking}>{t('stake_modal.staking')}</p>
 
             {((value / 100) * apy).toFixed(8)}
         </Modal>

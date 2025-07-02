@@ -14,10 +14,10 @@ interface IProps {
 }
 
 const CancelBtn: FC<IProps> = ({ className, scrollTo, onClick }) => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalPage');
 
     const classNames = cn(st.cancelBtn, className);
-    const text = t('duckpage.cancel_btn');
+    const text = t('cancel_btn');
 
     const handleAnchorClick = useEffectiveCallback((event) => {
         scrollToAnchor({ offset: 20 })(event);

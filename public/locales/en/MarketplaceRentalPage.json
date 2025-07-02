@@ -1,0 +1,39 @@
+{
+    "how_rent_duck": "How to rent a duck",
+    "description": "Rent a duck to instantly start playing",
+    "reward_ratio": "Reward ratio <yellow>{{from}}</yellow> to <yellow>{{to}}</yellow> %",
+    "productivity": "Productivity <yellow>{{from}}</yellow> to <yellow>{{to}}</yellow> SPICE",
+    "capacity": "Capacity <yellow>{{from}}</yellow> to <yellow>{{to}}</yellow>",
+    "lock_time_in_days": "Lock time in days",
+    "your_rented_ducks": "Your rented ducks",
+    "card_button": {
+        "reward_you_get": "Rewards you get",
+        "lock_time": "Lock time",
+        "rent": "Rent",
+        "claim_back": "Unsend",
+        "rented": "Rented",
+        "rentedUntil": "In rent until {{rentedUntil}}"
+    },
+    "card_content": {
+        "productivity": "Productivity",
+        "daily": "Daily",
+        "capacity": "Capacity"
+    },
+    "order_by": {
+        "reward_ratio": "Reward ratio",
+        "capacity": "Capacity",
+        "lockDuration": "Lock time",
+        "productivity": "Productivity"
+    },
+    "rent_duck_success": "Duck successfully rented",
+    "claim_duck_buck_success": "Duck successfully claimed back",
+    "send_duck_buck_success": "Duck successfully send back",
+    "modal": {
+        "title": "Rental Guarantee",
+        "description1": "To protect against cheaters, in order to rent a duck, you need to leave a deposit of {{fee}} EGG.",
+        "description2": "This deposit will be returned to you at the end of the lease, unless your account is found to be cheating.",
+        "submit": "Deposit {{fee}} EGG",
+        "continue": "Continue",
+        "success_title": "Duck rented!"
+    }
+}

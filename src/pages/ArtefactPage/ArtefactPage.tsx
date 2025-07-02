@@ -18,6 +18,7 @@ import useAuctionHandlers from './hooks/useAuctionHandlers';
 import usePageData from './hooks/usePageData';
 import usePageParams from './hooks/usePageParams';
 import usePlaceBidHandlers from './hooks/usePlaceBidHandlers';
+import { useTranslation } from 'react-i18next';
 
 const ArtefactPage = (): JSX.Element => {
     const {
@@ -27,7 +28,7 @@ const ArtefactPage = (): JSX.Element => {
     const { setShowPlaceBidPanel } = usePlaceBidHandlers();
     const { setShowStartAuctionPanel } = useAuctionHandlers();
     const { artefact } = usePageData();
-
+    const { t } = useTranslation('ArtefactsTypes');
     useEffect(() => {
         if (placeBid === 'true') {
             setShowPlaceBidPanel(true);
@@ -57,7 +58,7 @@ const ArtefactPage = (): JSX.Element => {
         return (
             <div className="duck-page night-theme">
                 <ContentWrapper>
-                    <Preloader topText="" isFullSize subText="duckpage.loading_data" textClass="mt-4" svgClass="mt-5" />
+                    <Preloader topText="" isFullSize subText="common.loading_data" textClass="mt-4" svgClass="mt-5" />
                 </ContentWrapper>
             </div>
         );
@@ -65,7 +66,7 @@ const ArtefactPage = (): JSX.Element => {
 
     const { name } = artefact;
 
-    const itemTitleKey = `artefacts.types.${name?.replaceAll('-', '_')?.toLowerCase()}.title`;
+    const itemTitleKey = `${name?.replaceAll('-', '_')?.toLowerCase()}.title`;
 
     return (
         <div className="duck-page night-theme">
@@ -77,7 +78,7 @@ const ArtefactPage = (): JSX.Element => {
                                 className="duck-page__image"
                                 style={{ backgroundColor: `#${DUCK_COLORS.U}` }}
                                 src={artefactImageUrl}
-                                alt={itemTitleKey}
+                                alt={t(itemTitleKey)}
                                 width="460px"
                             />
                             <Tags />

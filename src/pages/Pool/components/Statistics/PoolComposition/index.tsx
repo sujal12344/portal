@@ -7,19 +7,19 @@ import { Balance } from '$shared/services/AMM-pool';
 import st from './PoolComposition.module.css';
 
 const PoolComposition: FC<{ balances: Balance[] }> = ({ balances }) => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('PoolPage');
 
     return (
         <div className={`${st.container} pool-item-event`}>
-            <div className={st.title}>{t('pool.main.pool_composition.title')}</div>
+            <div className={st.title}>{t('main.pool_composition.title')}</div>
 
             <table className={st.table}>
                 <thead>
                     <tr>
-                        <th className={cn(st.td, st.th)}>{t('pool.main.pool_composition.asset')}</th>
-                        <th className={cn(st.td, st.th)}>{t('pool.main.pool_composition.weight')}</th>
-                        <th className={cn(st.td, st.th)}>{t('pool.main.pool_composition.balance')}</th>
-                        <th className={cn(st.td, st.th)}>{t('pool.main.pool_composition.value')}</th>
+                        <th className={cn(st.td, st.th)}>{t('main.pool_composition.asset')}</th>
+                        <th className={cn(st.td, st.th)}>{t('main.pool_composition.weight')}</th>
+                        <th className={cn(st.td, st.th)}>{t('main.pool_composition.balance')}</th>
+                        <th className={cn(st.td, st.th)}>{t('main.pool_composition.value')}</th>
                     </tr>
                 </thead>
                 <tbody className={cn()}>

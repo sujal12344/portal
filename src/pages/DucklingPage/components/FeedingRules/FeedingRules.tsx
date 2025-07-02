@@ -1,5 +1,5 @@
 import { ReactNode } from 'react';
-import { Trans, useTranslation } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 
 import ToggleBlock from '$/components/ToggleBlock';
 import useAppConfig from '$/hooks/useAppConfig';
@@ -9,14 +9,14 @@ interface Props {
 }
 
 const FeedingRules = ({ children }: Props): JSX.Element => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('DucklingPage');
     const DUCKLING_GUIDE_LINK = useAppConfig('GUIDE_LINK', 'DUCKLING');
 
     return (
-        <ToggleBlock title={t('duckling_page.blocks.feeding_rules.title')} size="mid">
+        <ToggleBlock title={t('blocks.feeding_rules.title')} size="mid">
             {children}
             <a href={DUCKLING_GUIDE_LINK} target="_blank" rel="noreferrer">
-                <Trans i18nKey="duckling_page.blocks.feeding_rules.guide" />
+                {t('blocks.feeding_rules.guide')}
             </a>
         </ToggleBlock>
     );

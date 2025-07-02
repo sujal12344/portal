@@ -6,6 +6,12 @@ const engLanguageFile = JSON.parse(
         encoding: 'utf8',
     }),
 );
+const engLanguageCustomFile = (fileName: string) =>
+    JSON.parse(
+        fs.readFileSync(path.resolve(__dirname, `../build/locales/en/${fileName}.json`), {
+            encoding: 'utf8',
+        }),
+    );
 
 const filesContent = {
     duckWithAchievements: fs.readFileSync(path.resolve(__dirname, './preview-templates/duck_with_achievements.html'), {
@@ -34,4 +40,4 @@ const filesContent = {
     }),
 };
 
-export { engLanguageFile, filesContent };
+export { engLanguageFile, engLanguageCustomFile, filesContent };

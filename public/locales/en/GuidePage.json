@@ -1,0 +1,161 @@
+{
+    "accordion": {
+        "animals": {
+            "title": "1. Animals",
+            "text": "The Arkimals Metaverse features unique NFT animals: Ducks, Turtles, Canines, and Felines. Ducks are the main characters, valued for their rarity, farming power, and abilities. Turtles are adorable pets that generate SPICE tokens. Canines and Felines serve as collectibles, offering both passive and active income through their farming power.",
+            "links": {
+                "about_ducks": {
+                    "title": "Everything about ducks",
+                    "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-ducks"
+                },
+                "about_turtles": {
+                    "title": "Everything about turtles",
+                    "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-turtles"
+                },
+                "about_canines": {
+                    "title": "Everything about canines",
+                    "link": "https://waves-ducks-1.gitbook.io/guides/canines"
+                },
+                "about_felines": {
+                    "title": "Everything about felines",
+                    "link": "https://waves-ducks-1.gitbook.io/guides/felines"
+                },
+                "about_eagles": {
+                    "title": "Everything about eagles",
+                    "link": "https://waves-ducks-1.gitbook.io/guides/eagles"
+                }
+            }
+        },
+        "tokens": {
+            "title": "2. Tokens",
+            "text": "Arkimals is a world with its own economy. We have several types of tokens here.",
+            "links": {
+                "get_or_exchange_tokens": {
+                    "title": "How to get or exchange tokens",
+                    "link": "https://help.wavesducks.com/en/articles/6171773-how-to-get-or-exchange-tokens"
+                },
+                "eggnomics": {
+                    "title": "EGGnomics",
+                    "link": "https://medium.com/wavesprotocol/the-future-of-the-egg-token-6b5a152f1755"
+                }
+            }
+        },
+        "monetization": {
+            "title": "3. Monetization Strategies",
+            "text": "Once you get yourself a strong duck, you will have several monetization strategies.",
+            "links": {
+                "produce_eggs": {
+                    "title": "Farming: how to produce EGGs",
+                    "link": "https://help.wavesducks.com/en/articles/5824780-farming-how-to-produce-eggs"
+                },
+                "sell_duck": {
+                    "title": "Marketpalce: how to sell a duck",
+                    "link": "https://waves-ducks-1.gitbook.io/guides/marketplace-how-to-trade-ducks-for-waves"
+                },
+                "duck_hunt": {
+                    "title": "Duck Hunt: How to catch eggs"
+                }
+            }
+        },
+        "ducklings": {
+            "title": "4. Ducklings",
+            "text": "A duckling lets you raise a valuable NFT duck with less EGG than through direct purchase. You will also need the duckling to participate in some games. You get it for free, but once started, the duckling needs to be fed every 48 hours. You can buy feed only for tokens that you earned while playing.",
+            "buttons": {
+                "hatch": "Hatch a Duckling"
+            },
+            "links": {
+                "grow_duck": {
+                    "title": "How to grow a duck from a chick",
+                    "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-ducks/incubator-how-to-hatch-a-duckling-and-grow-adult-nft-duck"
+                }
+            }
+        },
+        "playAndEarn": {
+            "title": "5. Play and earn",
+            "text": "Arkimals Metaverse is a sprawling network of virtual worlds based on a unique NFT collection of funky Duck images. Acquire, develop and monetize your duck characters in different ways or get started absolutely free to receive real rewards in multiple play-to-earn modes.",
+            "links": {
+                "duck_paper": {
+                    "title": "Duck Paper 2.0",
+                    "link": "https://medium.com/wavesprotocol/metaverse-duckpaper-f3e7fc9992b2"
+                },
+                "how_to_play_duck_hunt": {
+                    "title": "How to play Duck Hunt"
+                }
+            }
+        },
+        "collective_farms": {
+            "title": "6. Collective Farms",
+            "text": "An additional strategy for those who do not want to dive deeply into the mechanics of the game. Invest in one of the collective farms and receive dividends.",
+            "buttons": {
+                "invest": "Invest in Collective Farm"
+            },
+            "links": {
+                "invest": {
+                    "title": "How to invest",
+                    "link": "https://help.wavesducks.com/en/articles/5824814-collective-farms-how-to-get-rewards-even-if-you-don-t-have-a-duck-yet"
+                }
+            }
+        }
+    },
+    "content": {
+        "metaverse": {
+            "main_token": {
+                "title": "EGG / Main token",
+                "text": "You need it to hatch or buy ducks, items, or invest in collective farms. Purchasable with a bank card or crypto, EGG can also be acquired as rewards in Metaverse or during marketing rounds."
+            },
+            "transaction_token": {
+                "title": "WAVES / Transaction token",
+                "text": "Transaction fees can be paid either in WAVES or EGG. You can select the fee asset before signing a transaction."
+            },
+            "share_token": {
+                "title": "Collective farm share tokens",
+                "text": "Special kind of tokens that entitles you to regular payouts in EGG. You get them when investing directly in one of the collective farms."
+            },
+            "vEGG": {
+                "title": "vEGG",
+                "text": "vEGG is an in-game version of EGG tokens. It's not a tradeable asset, but it can be used to cover most of the in-game expenses."
+            },
+            "SPICE": {
+                "title": "SPICE",
+                "text": "Turtles have the unique advantage of earning SPICE. This SPICE can be used to feed Ducklings or traded on the free market. SPICE can also be earned in the AR Hunt."
+            },
+            "PETE": {
+                "title": "PETE",
+                "text": "PETE is a meme-token which fuels our Feline-farming through staking."
+            },
+            "PUZZLE": {
+                "title": "PUZZLE",
+                "text": "PUZZLE is a meme-token which fuels our Eagle-farming through staking."
+            }
+        },
+        "monetization": {
+            "farming": {
+                "title": "Farming",
+                "value": "up to {{price}} EGG/mo",
+                "text": "Place the duck on a perch and get EGGs. The cost of the perch is 1 EGG. The farming power depends on rarity."
+            },
+            "metaverse": {
+                "title": "Metaverse",
+                "value": "up to {{price}} CF/mo",
+                "text": "Rent out or play with your duck as the main character in one of the Metaverse’s games and get rewards."
+            },
+            "trade": {
+                "title": "Trade",
+                "value": "up to 140 EGG",
+                "text": "The price and demand for a duck depend on its genes, rarity, breeding ability, and unlocked achievements."
+            }
+        },
+        "collective_farms": {
+            "table": {
+                "apy": "APY",
+                "reward": "Reward",
+                "farm": "Farm"
+            },
+            "info": "Farm APY can change trough time in both direction. Some farms can have longterm strategy that possibly affect they current numbers."
+        },
+        "hunt": {
+            "play_hunt": "Put your duck in Duck Hunt by equipping it with AR glasses. Ducks in Duck Hunt will lay golden eggs.",
+            "catch_eggs": "When you get close enough, grab the golden eggs. The eggs will give you rewards and increase your hunt experience, providing powerful boosts to enhance your hunting!"
+        }
+    }
+}

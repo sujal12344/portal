@@ -23,21 +23,21 @@ export const getButtonText = (data: IGetButtonText): ReactNode => {
         }
 
         case onSale: {
-            return t('portfolio.cards.on_sale');
+            return t('cards.on_sale');
         }
 
         case onFarming: {
             if (checkTooLittleToClaim(claim)) {
-                return t('portfolio.cards.on_farming');
+                return t('cards.on_farming');
             } else if (animalType === AnimalType.MUTANTS) {
-                return t('mutantpage.main_tab.on_farming.claim_btn');
+                return t('main_tab.on_farming.claim_btn');
             }
 
-            return t('portfolio.cards.claim', { claim: claim.toFixed(4), asset: AnimalCalls[animalType].farmingAsset });
+            return t('cards.claim', { claim: claim.toFixed(4), asset: AnimalCalls[animalType].farmingAsset });
         }
 
         default: {
-            return t('portfolio.cards.stake');
+            return t('cards.stake');
         }
     }
 };

@@ -36,7 +36,7 @@ const useDuckIncreaseCapacity = ({
     duckId: string;
     setIsOpen: (isOpen: boolean) => void;
 }): UseDuckIncreaseCapacity => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalPage');
 
     const [capacity, setCapacity] = useState(currentCapacity + 1);
     const [paymentAmount, setPaymentAmount] = useState<integer>(0 as integer);
@@ -116,7 +116,7 @@ const useDuckIncreaseCapacity = ({
                 extraFee,
             );
             await waitForTransaction();
-            showSuccessMessage(t, 'duckpage.main_tab.in_duck_hunt.modal.capacity_increased');
+            showSuccessMessage(t, 'main_tab.in_duck_hunt.modal.capacity_increased');
             closeModal();
         } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));

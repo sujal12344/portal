@@ -1,4 +1,4 @@
-import { useTranslation } from 'react-i18next';
+import { Trans, useTranslation } from 'react-i18next';
 
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import { useRouteParams } from '$/hooks/react-router';
@@ -27,7 +27,7 @@ const AvailableItem = ({ name, assetId }: Props): JSX.Element => {
     const { userAddress, authType } = useAuth();
     const navigate = useNavigate();
     const { nftId: duckId } = useRouteParams();
-    const { t } = useTranslation();
+    const { t } = useTranslation(['ArtefactsTypes', 'AnimalPage'], { nsMode: 'fallback' });
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const setTs = useSetRecoilState(duckPageRefetchAtom);
     const addArtefacts = ['ART-POMP'];
@@ -36,8 +36,8 @@ const AvailableItem = ({ name, assetId }: Props): JSX.Element => {
         try {
             if (addArtefacts.includes(name)) {
                 const result = await swal.fire({
-                    title: t('artefacts.types.art_pomp.title'),
-                    text: t('artefacts.items.pomp_warning'),
+                    title: t('art_pomp.title'),
+                    text: t('pomp_warning'),
                     showCancelButton: true,
                     confirmButtonText: t('common.confirm'),
                 });
@@ -67,7 +67,9 @@ const AvailableItem = ({ name, assetId }: Props): JSX.Element => {
     return (
         <div role="button" tabIndex={-1} className={st.selectionItem} onClick={selectItem} onKeyPress={selectItem}>
             <img src={artefactService.getItemImage(name)} alt={name} className={st.selectionImage} />
-            <p>{t(`artefacts.types.${name.replace(/-/g, '_').toLowerCase()}.title`)}</p>
+            <p>
+                <Trans ns="ArtefactsTypes" i18nKey={`${name.replace(/-/g, '_').toLowerCase()}.title`} />
+            </p>
         </div>
     );
 };

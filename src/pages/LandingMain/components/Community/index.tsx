@@ -18,13 +18,13 @@ interface Props {
 }
 
 const Community = forwardRef<HTMLDivElement, Props>(({ id }, ref): JSX.Element => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('LandingMainPage');
 
     return (
         <section id={id} ref={ref} className={cn(commonSt.section, 'ui-section', 'js-snap-section')}>
-            <h2 className={commonSt.title}>{t('landing_main.community.title')}</h2>
+            <h2 className={commonSt.title}>{t('community.title')}</h2>
 
-            <p className={cn(commonSt.text, st.text)}>{t('landing_main.community.text')}</p>
+            <p className={cn(commonSt.text, st.text)}>{t('community.text')}</p>
 
             <Swiper
                 modules={[Mousewheel]}
@@ -71,7 +71,7 @@ const Community = forwardRef<HTMLDivElement, Props>(({ id }, ref): JSX.Element =
             </Swiper>
 
             <Button external size="big" className={cn(commonSt.button, st.button)} href={COMMUNITY_LINK}>
-                {t('landing_main.community.button')}
+                {t('community.button')}
             </Button>
         </section>
     );

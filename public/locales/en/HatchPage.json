@@ -1,0 +1,112 @@
+{
+    "hatch_animal": {
+        "hatching_cards": {
+            "cards_count": "You have {{quantity}} hatches left",
+            "claim_animals": "Claim all {{animal}} (Max 7)",
+            "claiming_animals": "Claiming {{animal}}",
+            "claimed_title": "Congratulations! You have claimed your {{animal}}"
+        }
+    },
+    "hatch_duck": {
+        "hatch_success": "You just successfully hatched a duckling!",
+        "p1": "Ducks are unique NFTs, collectible items serving as a source of passive or active income. Each duck has a set of genes determining their rarity, farming power and abilities within the Metaverse’s worlds.",
+        "p2_pink": "Newly-hatched ducks are mainly used to get a rarer duck through breeding. ",
+        "p2_white": "Each duck has a set of genes determining their rarity, farming power. Newly-hatched ducks are mainly used to get a rarer duck through breeding. The background color also plays a role and is selected randomly.",
+        "p3": "There are 4 first-generation ducks available in the incubator:",
+        "p4": "Your 4 highest level ducklings:",
+        "full_guide": "Duckling Guide",
+        "duckling_overview": "Duckling overview",
+        "steps": {
+            "1": "Buy a duckling for $EGG, $vEGG or win it in a game.",
+            "2": "Feed the duckling a certain amount of $SPICE, and convert him into a genesis duck",
+            "3": "Wait a few blocks and convert your completed duckling into one of the 4 genesis"
+        },
+        "links": {
+            "about_ducks": {
+                "title": "About ducks",
+                "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-ducks"
+            },
+            "get_strong_duck": {
+                "title": "How to get a strong duck",
+                "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-ducks/how-to-get-strong-duck"
+            }
+        },
+        "buttons": {
+            "hatch": "Hatch a duck for ",
+            "buy": "Buy a Duck",
+            "buy_single_payment": "Get duckling for {{price}} {{asset}}",
+            "buy_two_payments": "Buy duckling for {{price}} EGG and {{ducklingSpentCoupons}} vEGG"
+        }
+    },
+    "hatch_turtle": {
+        "hatch_success": "You just successfully hatched a turtle!",
+        "p1": "Turtles are unique NFTs, collectible items serving as a source of passive or active income. Each turtle has a set of genes determining their farming power.",
+        "p2_pink": "https://waves-ducks-1.gitbook.io/guides/everything-about-turtles#breeding-how-to-get-a-unique-turtle",
+        "p2_white": "There are 4 first-generation turtles available in the incubator, all of which have 8 genes of one kind. The probability of each turtle hatching is 25%. The background color also plays a role and is selected randomly.",
+        "p3": "There are 4 first-generation turtles available in the incubator:",
+        "links": {
+            "about_turtles": {
+                "title": "About turtles",
+                "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-turtles"
+            }
+        },
+        "buttons": {
+            "hatch": "Hatch a turtle for ",
+            "buy": "Buy a Turtle for {{eggValue}} EGG"
+        }
+    },
+    "hatch_canine": {
+        "hatch_success": "You just successfully hatched a canine!",
+        "p1": "Canines are unique NFTs, collectible items serving as a source of passive or active income. Each canine has a set of genes determining their farming power.",
+        "p2_pink": "https://waves-ducks-1.gitbook.io/guides/everything-about-canines#breeding-how-to-get-a-unique-canine",
+        "p2_white": "There are 4 first-generation canines available in the incubator, all of which have 8 genes of one kind. The probability of each canine hatching is 25%. The background color also plays a role and is selected randomly.",
+        "p3": "There are 4 first-generation canines available in the incubator:",
+        "links": {
+            "about_canines": {
+                "title": "About canines",
+                "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-canines"
+            }
+        },
+        "buttons": {
+            "hatch": "Hatch a canine for ",
+            "buy": "Buy a Canine for {{wavesValue}} WAVES",
+            "buy_with_cpn": "Buy a Canine using a coupon for {{wavesValue}} WAVES"
+        }
+    },
+    "hatch_feline": {
+        "hatch_success": "You just successfully hatched a feline!",
+        "p1": "felines are unique NFTs, collectible items serving as a source of passive or active income. Each feline has a set of genes determining their farming power.",
+        "p2_pink": "https://waves-ducks-1.gitbook.io/guides/everything-about-felines#breeding-how-to-get-a-unique-feline",
+        "p2_white": "There are 4 first-generation felines available in the incubator, all of which have 8 genes of one kind. The probability of each felines hatching is 25%. The background color also plays a role and is selected randomly.",
+        "p3": "There are 4 first-generation felines available in the incubator:",
+        "links": {
+            "about_felines": {
+                "title": "About felines",
+                "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-felines"
+            }
+        },
+        "buttons": {
+            "hatch": "Hatch a felines for ",
+            "buy": "Buy a Feline for {{peteValue}} PETE",
+            "buy_with_cpn": "Buy a Feline using a coupon for {{peteValue}} PETE"
+        }
+    },
+    "hatch_eagle": {
+        "hatch_success": "You just successfully hatched a eagle!",
+        "p1": "eagles are unique NFTs, collectible items serving as a source of passive or active income. Each eagle has a set of genes determining their farming power.",
+        "p2_pink": "https://waves-ducks-1.gitbook.io/guides/everything-about-eagles#breeding-how-to-get-a-unique-eagle",
+        "p2_white": "There are 4 first-generation eagles available in the incubator, all of which have 8 genes of one kind. The probability of each eagles hatching is 25%. The background color also plays a role and is selected randomly.",
+        "p3": "There are 4 first-generation eagles available in the incubator:",
+        "links": {
+            "about_eagles": {
+                "title": "About eagles",
+                "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-eagles"
+            }
+        },
+        "buttons": {
+            "hatch": "Hatch an eagle for ",
+            "buy": "Buy an Eagle for {{puzzleValue}} PUZZLE",
+            "buy_with_cpn": "Buy an Eagle using a coupon for {{puzzleValue}} PUZZLE"
+        }
+    }
+}

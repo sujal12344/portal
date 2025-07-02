@@ -13,7 +13,7 @@ interface IProps {
 }
 
 const DealType: FC<IProps> = ({ className }) => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('MarketplacePage');
 
     const { currentParam, handleChangeParam } = useFilters('dealType');
 
@@ -24,7 +24,7 @@ const DealType: FC<IProps> = ({ className }) => {
     return (
         <div className={className}>
             <Title as="p" size="h3" className={st.title}>
-                {t('marketplace.deal_type.title')}
+                {t('deal_type.title')}
             </Title>
 
             <div
@@ -37,7 +37,7 @@ const DealType: FC<IProps> = ({ className }) => {
                     className={cn(st.btn, { [st.active]: !isAuction })}
                     onClick={handleClick(EDealTypes.INSTANT)}
                 >
-                    <span className={st.text}>{t('marketplace.deal_type.instant')}</span>
+                    <span className={st.text}>{t('deal_type.instant')}</span>
                 </button>
 
                 <button
@@ -45,7 +45,7 @@ const DealType: FC<IProps> = ({ className }) => {
                     className={cn(st.btn, { [st.active]: isAuction })}
                     onClick={handleClick(EDealTypes.AUCTION)}
                 >
-                    <span className={st.text}>{t('marketplace.deal_type.auction')}</span>
+                    <span className={st.text}>{t('deal_type.auction')}</span>
                 </button>
             </div>
         </div>

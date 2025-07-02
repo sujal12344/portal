@@ -17,7 +17,7 @@ type InteractionsStatisticsProps = {
 };
 
 const InteractionsStatistics: FC = () => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('StatisticsPage');
     const { data: interactionsData } = useInteractions();
     const NODE_ENV = getEnv();
     const env = String(NODE_ENV).toUpperCase();

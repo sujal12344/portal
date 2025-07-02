@@ -18,7 +18,7 @@ const DuckHuntSuccessPage = (): JSX.Element => {
         <Page
             title={
                 <Trans
-                    i18nKey="buy_egg.steps.success.title"
+                    i18nKey="steps.success.title"
                     components={{ green: <Text color="green" /> }}
                     values={{ eggsCount }}
                 />

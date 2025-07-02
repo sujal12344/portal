@@ -21,7 +21,7 @@ type UpgradeDialogProps = {
 
 const UpgradeDialog: React.FC<UpgradeDialogProps> = ({ isOpen, onClose, onSubmit, selectedSkill, disabled }) => {
     const [isLoading, setLoading] = useState(false);
-    const { t } = useTranslation();
+    const { t } = useTranslation('DuckHunt');
 
     const { type, bonus } = selectedSkill.skill;
     const isDisabled = selectedSkill.state === 'disabled' || disabled;
@@ -46,11 +46,11 @@ const UpgradeDialog: React.FC<UpgradeDialogProps> = ({ isOpen, onClose, onSubmit
     return (
         <Modal isShown={isOpen} overlayClassName={st.overlay} className={st.modal} onClose={handleClose}>
             <Title size="h2" className={st.title}>
-                {t(`duck_hunt.dialog.${type}.title`)}
+                {t(`dialog.${type}.title`)}
             </Title>
-            <Text as="p">{t(`duck_hunt.dialog.${type}.description`)}</Text>
+            <Text as="p">{t(`dialog.${type}.description`)}</Text>
             <Text as="p" color="yellow" uppercase size="large" className={st.profit}>
-                {t(`duck_hunt.dialog.${type}.bonus`, {
+                {t(`dialog.${type}.bonus`, {
                     bonus: type === SkillType.Stealing ? formatPercent(bonus) : bonus,
                 })}
             </Text>

@@ -27,7 +27,7 @@ interface ListPerchesProps {
 const ListPerches: FC<ListPerchesProps> = ({ perchesList, perchContext, isVeggFarming }) => {
     const { nftId } = useParams<{ nftId: string }>();
     const { data: duckDetails } = nftId ? useDuckDetailsV2(nftId) : { data: undefined };
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalPage');
     const { userHasPerches, perchColor: backgroundColor, changePerchColorLetter } = useContext(perchContext);
     const { data: perches } = perchesList();
     const { data: perchPrice } = usePerchPrice();
@@ -40,18 +40,18 @@ const ListPerches: FC<ListPerchesProps> = ({ perchesList, perchContext, isVeggFa
     if (!duckDetails?.name) throw Error('missing duck');
 
     const titleInfoPerchJackpot = isVeggFarming
-        ? t('duckpage.farming_tab.vperch.with_vperch_select')
-        : t('duckpage.farming_tab.perch.with_perch_select');
+        ? t('farming_tab.vperch.with_vperch_select')
+        : t('farming_tab.perch.with_perch_select');
 
     const userHasPerchTitle = isVeggFarming
-        ? t('duckpage.farming_tab.vperch.with_vperch_title')
-        : t('duckpage.farming_tab.perch.with_perch_title');
+        ? t('farming_tab.vperch.with_vperch_title')
+        : t('farming_tab.perch.with_perch_title');
     const userHasNotPerchTitle = isVeggFarming
-        ? t('duckpage.farming_tab.vperch.without_vperch_title')
-        : t('duckpage.farming_tab.perch.without_perch_title');
+        ? t('farming_tab.vperch.without_vperch_title')
+        : t('farming_tab.perch.without_perch_title');
     const userHasNoPerchText = isVeggFarming
-        ? t('duckpage.farming_tab.vperch.without_vperch_text', { eggValue: Number(vPerchPrice) / 1e8 })
-        : t('duckpage.farming_tab.perch.without_perch_text', { eggValue: Number(perchPrice?.perchPriceForUser) / 1e8 });
+        ? t('farming_tab.vperch.without_vperch_text', { eggValue: Number(vPerchPrice) / 1e8 })
+        : t('farming_tab.perch.without_perch_text', { eggValue: Number(perchPrice?.perchPriceForUser) / 1e8 });
 
     useEffect(() => {
         if (perches) {

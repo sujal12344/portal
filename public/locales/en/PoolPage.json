@@ -1,0 +1,57 @@
+{
+    "header": {
+        "trade": "Trade",
+        "select": "Select a pool"
+    },
+    "trade_modal": {
+        "title": "Trade",
+        "submit": "Trade",
+        "price_impact": "Price impact",
+        "minimum_to_receive": "Minimum to receive",
+        "price_impact_tooltip": "The difference between the exchanger price and estimated price due to trade size",
+        "fromLabel": "Sell",
+        "toLabel": "Buy"
+    },
+    "deposit_modal": {
+        "title": "Deposit",
+        "submit": "Deposit $ {{depositAmount}}",
+        "input_label": "Select the percentage of your assets",
+        "share": "Share: {{share}} %",
+        "available": "Available: {{available}}"
+    },
+    "withdraw_modal": {
+        "title": "Withdraw liquidity",
+        "submit": "Withdraw $ {{withdrawAmount}}",
+        "input_label": "Select the percentage of assets you want to withdraw from the pool",
+        "share": "Share: {{share}} %",
+        "in_usd": "$ {{available}}"
+    },
+    "total_item": {
+        "liquidity": "Liquidity",
+        "volume": "Volume - Today",
+        "fees": "Fees - Today",
+        "APY": "APY"
+    },
+    "main": {
+        "my_pool_balance": {
+            "title": "My Pool Balance",
+            "total_value": "Total Value",
+            "share_of_pool": "Share of Pool",
+            "withdraw": "Withdraw",
+            "deposit": "Deposit"
+        },
+        "pool_composition": {
+            "title": "Pool composition",
+            "asset": "Asset",
+            "weight": "Weight",
+            "balance": "Balance",
+            "value": "Value"
+        },
+        "lp_reward": {
+            "title": "LP Reward",
+            "claimed": "Claimed",
+            "available": "Available to claim",
+            "claim": "Claim"
+        }
+    }
+}

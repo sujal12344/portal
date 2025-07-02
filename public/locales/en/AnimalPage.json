@@ -1,0 +1,480 @@
+{
+    "start_auction": "Start auction",
+    "rebirth": "Rebirth",
+    "upgrade_mantle": "Upgrade mantle",
+    "send_text": "Please note that you will lose an access to the NFT",
+    "send_placeholder": "Paste recipients' WAVES Address",
+    "token_sent": "The token was successfully transferred",
+    "place_a_bid": "Place a bid",
+    "highest_bid": "Highest Bid",
+    "no_bids": "No bids",
+    "full_guide_link": "Full Guide",
+    "cancel_btn": "Cancel",
+    "transaction_link": "Here is the transaction",
+    "popups": {
+        "stake_item_bought": "You have successfully bought a {{stakeItem}}!"
+    },
+    "auction": {
+        "confirm_auction_cancel": "Are you sure you want to cancel current auction? You won't be able to accept any bids.",
+        "confirm_auction_cancel_btn": "Yes, cancel auction!",
+        "started": "An auction has successfully started!",
+        "canceled": "An auction has successfully canceled!",
+        "bid_placed": "Your bid was successfully placed!",
+        "bought_instantly": "You have successfully bought the NFT. Congratulations!",
+        "canceled_auction": "You have successfully canceled the auction!",
+        "canceled_bid": "You have canceled the bid!",
+        "accept_highest": "Accept the highest",
+        "previous_auctions": "Previous Auctions",
+        "current_auction": "Current Auction",
+        "buyout_price": "Buyout Price",
+        "buy_now": "Buy Now",
+        "no_bids_yet": "There are no bids yet...",
+        "fee_warning": "{{ feeAmount }}% of a deal will be taken as a fee by the smart contract according to the ",
+        "bid_accepted": "You have successfully accepted the bid!",
+        "initial_price_description": "This is the minimum amount of a bid",
+        "buyout_price_description": "User who pays this price can get this duck instantly without your approvement",
+        "comment_label": "Comment (optional)",
+        "comment_description": "Tell something important to your potential buyers"
+    },
+    "main_tab": {
+        "on_farming": {
+            "title": "On farming",
+            "removed_from_farming": "You have removed the {{animalType}} from farming.",
+            "successfully_claimed": "You have successfully claimed {{asset}}!",
+            "successfully_claimed_rewards": "You have successfully claimed your Rewards!",
+            "claim_btn": "Claim {{value}} {{asset}}",
+            "claim_btn_mutants": "Claim Rewards",
+            "unstake_btn": "Unstake",
+            "statistics": {
+                "farming_power": "Farming power",
+                "total_claimed": "Total claimed",
+                "to_be_claimed": "To be claimed",
+                "estimated_earning": "Estimated earning"
+            }
+        },
+        "on_sale": {
+            "title": "On sale",
+            "remove_btn": "Remove from market",
+            "accept_bid_btn": "Accept the highest bid",
+            "make_a_bid_btn": "Make a bid",
+            "buy_now_btn": "Buy now",
+            "statistics": {
+                "initial_price": "Initial price",
+                "buyout_price": "Buyout price",
+                "highest_bid": "Highest bid"
+            },
+            "bids": {
+                "title": "Bids"
+            }
+        },
+        "in_wars": {
+            "title": "In Duck Wars",
+            "statistics": {
+                "collective_farm": "Collective farm",
+                "next_collective_farm": "Next collective farm",
+                "mantle": "Mantle",
+                "winrate": "Winrate",
+                "last_round_reward": "Last round reward",
+                "last_round_matches": "Last round matches",
+                "total_reward": "Total reward",
+                "total_matches": "Total matches"
+            },
+            "change_farm": {
+                "title": "Change collective farm",
+                "disclaimer": "Farm will be changed after 13 UTC on the next day"
+            },
+            "upgrade_btn": "Upgrade mantle",
+            "change_cf_btn": "Change CF",
+            "play_btn": "Play",
+            "save_btn": "Save",
+            "save_mantle_btn": "Upgrade for {{upgradePrice}} EGG",
+            "unstake_btn": "Unstake"
+        },
+        "in_duck_hunt": {
+            "title": "In Duck Hunt",
+            "statistics": {
+                "eggs_per_day": "Golden eggs / daily limit",
+                "hunt_power": "Hunt power",
+                "eggs_capacity": "Golden eggs / capacity",
+                "radius": "Radius",
+                "recharge_daily_limits": "Recharge daily limits",
+                "recharge_capacity_limit": "Recharge capacity limit",
+                "can_be_unlocked": "Can unlock in",
+                "can_be_requested_to_unlock": "Can be requested to unlock in",
+                "now": "Now",
+                "earned": "Est. earned",
+                "km": "{{value}}km"
+            },
+            "daily_limit_btn": "⚡️ daily limit for 0.1 EGG",
+            "total_capacity_btn": "⚡️ total capacity",
+            "play_btn": "Play",
+            "unstake_btn": "Unlock",
+            "request_unstake_btn": "Request to Unlock",
+            "request_to_unstake_success": "Unlock requested successfully",
+            "open_on_mobile": "To play open the link on mobile device",
+            "modal": {
+                "increase_capacity": "Increase capacity",
+                "eggs_capacity": "Eggs capacity",
+                "close": "Close",
+                "capacity_increased": "Capacity increased successfully"
+            }
+        },
+        "in_rental": {
+            "title": "In rental",
+            "statistics": {
+                "rented_by": "Rented by",
+                "time_left": "Time left",
+                "reward_ratio": "Reward ratio",
+                "duck_deposit": "Duck deposit"
+            },
+            "no_renter": "At the moment, no one has rented this duck",
+            "duck_hunt_stats": "Duck Hunt Stats",
+            "unstake_btn": "Take the duck back",
+            "send_duck_back": "Send the duck back"
+        },
+        "actions": {
+            "title": "Use",
+            "farming_egg": "Farming Power <span>{{value}}</span> est: ~{{est}} EGG/mo",
+            "farming": "Farming {{asset}}",
+            "farming_mutants": "Farm Rewards",
+            "trade": "Trade <span>est {{price}}</span>",
+            "rent": "Send <span>to rental</span>",
+            "rent_subtitle": "Get rewards by renting a duck",
+            "rebirth": "Rebirth",
+            "send": "Send to another user",
+            "hunt": "Duck Hunt <span>Earn $SPICE and NFT</span>"
+        },
+        "stats": {
+            "owner": "Owner",
+            "hatchDate": "Hatch date",
+            "genotype": "Genotype"
+        },
+        "bids_history": "Bids history"
+    },
+    "hunt_tab": {
+        "title": "Send to Duck Hunt",
+        "btnAddCapacity": "Add Capacity to Duck",
+        "sent_to_duck_hunt": "You have successfully sent {{duckName}} to Duck Hunt!",
+        "rules": {
+            "title": "AR hunt for golden eggs with real-world value rewards",
+            "text_1": "Concept. The duck constantly flies around the last known location of the duck owner and <span>lays Golden Eggs with the rewards inside.</span> Your goal is to hunt them down before the time runs out.",
+            "text_2": "Requirements. <span>You need a duck</span> to start playing and a <span>set of AR glasses</span> to send the duck to the game. After you sent the duck to the game, you can unlock it after 7 days.",
+            "text_3": "Rewards. Every golden egg you find could give you an <span>NFT, token or inventory item</span> you can use in the Arkimals Metaverse to supercharge rewards or sell on the Marketplace!",
+            "text_4": "Parameters. <span>Maximum spawning distance</span>, <span>amount of eggs per day</span> and <span>total egg capacity</span> depend on the duck's genes and rarity. Limits can be reset for an additional fee up to 5 times.",
+            "links": {
+                "landing": {
+                    "title": "Landing",
+                    "href": "https://wavesducks.com/hunt"
+                },
+                "formulas": {
+                    "title": "Full Guide with Formulaes",
+                    "href": ""
+                }
+            }
+        },
+        "power": {
+            "title": "Duck Powers",
+            "perDay": "Per day",
+            "total": "Total",
+            "radius": "Radius up to",
+            "km": "{{value}}km"
+        },
+        "glasses": {
+            "with_glasses_title": "You have available glasses",
+            "without_glasses_title": "You have no glasses",
+            "without_glasses_text": "Cost is {{price}} EGG. It cannot be sold, but can be used on another duck."
+        },
+        "automatically_purchase": "Item will be purchased automatically.",
+        "button_with_glasses_text": "Send to Duck Hunt",
+        "button_without_glasses_text": "Send to Duck Hunt for {{price}} EGG",
+        "transaction_fee": "Transaction fee {{value}} EGG."
+    },
+    "send_tab": {
+        "title": "Send to other user",
+        "warning": "You will lose control to the NFT",
+        "field_placeholder": "Recipients WAVES Address",
+        "button_text": "Send for {{value}} WAVES"
+    },
+    "vegg_farming_tab": {
+        "title": "Send to farming $vEGG",
+        "important": "The duck is going to be locked forever in the smart contract. It will not be possible to unstake it!",
+        "automatically_purchase": "vPerch will be purchased automatically.",
+        "rules": {
+            "title": "Rules",
+            "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs/how-to-produce-veggs",
+            "text_1": "To generate rewards, <span>you need a vPerch of the same color as the background of the duck that costs 2 EGG</span>. The vPerch cannot be sold.",
+            "text_2": "<span>Duck rarity may decrease</span>, due to the appearance of a duck with the same genes, and it's farming power will decrease also.",
+            "text_3": "The $vEGG comes from the spent $vEGG in the ecosystem, which is shared among all the ducks involved in farming.",
+            "text_4": "The <span>share of the duck</span> depends on its rarity and on the total number of ducks in farming.",
+            "text_5": "Duck farming power depreciates by approximately <span>1.1% per day</span>."
+        }
+    },
+    "rent_tab": {
+        "title": "Send to Rental",
+        "rules": {
+            "title": "Rental",
+            "subtitle": "By renting a duck, you allow other players to play with it and split its income between the two of you.",
+            "text_1": "You choose what percentage of the reward will be yours, and which of the player.",
+            "text_2": "You choose the period for which the duck will be locked in the lease.",
+            "text_3": "You cannot pick up the duck before the end of the rental period.",
+            "text_4": "The duck remains on your farm, and will be displayed to the player as rented.",
+            "text_5": "The duck must have the maximum capacity of golden eggs filled.",
+            "text_6": "You need to have free glasses to send a duck for rent.",
+            "text_7": "If you send the duck without paying for the glasses, you will have to pay when claiming the duck back."
+        },
+        "ratio": {
+            "title": "Reward Ratio",
+            "subtitle": "Choose the ratio of rewards for yourself and for the player. The player cannot receive less than 10% of the reward.",
+            "to_me": "to me,",
+            "to_player": "to the player."
+        },
+        "lock_time": {
+            "title": "Lock Time",
+            "subtitle": "Select the time for which the duck will be rented. Until the end of this period, you will not be able to get the duck back.",
+            "30_days": "30 days",
+            "90_days": "90 days",
+            "180_days": "180 days",
+            "360_days": "360 days"
+        },
+        "button": "Send to Rental for 1 EGG",
+        "button_with_glasses_text": "Send to Rental",
+        "button_without_glasses_text": "Send to Rental for {{price}} EGG",
+        "sent_to_rental": "You have successfully sent {{duckName}} to Rental place!",
+        "rent_a_duck": {
+            "title": "How to rent a duck"
+        }
+    },
+    "trade_tab": {
+        "title": "Trade",
+        "marketplace": {
+            "tab_label": "Marketplace",
+            "instruction": {
+                "text_1": "Initial price:  a minimum amount to make a bid",
+                "text_2": "Buyout price: user who pays this price can get this duck instantly without your approvement",
+                "text_3": "{{ feeAmount }}% of a deal will be taken as a fee by the smart contract according to the EGGnomics."
+            },
+            "initial_price": "Initial price",
+            "buyout_price": "Buyout price",
+            "optional_comment": "Optional comment",
+            "btn_text": "Start auction"
+        }
+    },
+    "wars_tab": {
+        "no_mantle_text": "You have no mantles available",
+        "buy_mantle": {
+            "title": "Buy mantle",
+            "mantle_level": "Mantle level",
+            "est_reward": "Est. reward",
+            "est_payback": "Est. Payback",
+            "payback_value": "{{value}} months"
+        },
+        "choose_mantle": {
+            "title": "Choose mantle",
+            "level": "{{value}} level",
+            "basic_mantle": "Basic mantle",
+            "reward_booster": "+{{value}}% reward booster",
+            "buy_btn": "Buy another one"
+        },
+        "upgrade_mantle": {
+            "title": "Upgrade mantle",
+            "current_level": "Current level",
+            "lvl": "{{value}} lvl",
+            "upgraded_level": "Upgraded level",
+            "increase_in_reward": "Increase in reward by",
+            "months": "{{value}} months"
+        }
+    },
+    "rebirth_tab": {
+        "title": "Rebirth",
+        "text": "Burn the {{animalName}} for a chance to get one of the following rewards. The rebirth cannot be reversed.",
+        "buttons": {
+            "duck": {
+                "btn_text": "Burn for {{rebirthPrice}} EGG and {{rebirthSpentCoupuns}} vEGG",
+                "btn_text_full_price": "Burn for {{rebirthPrice}} EGG"
+            },
+            "turtle": {
+                "btn_text": "Burn for {{rebirthPrice}} EGG, {{showWavesPrice}} Waves, {{showSpicePrice}} $SPICE",
+                "btn_discount_text": "Burn for {{rebirthPrice}} EGG, {{showWavesPrice}} Waves, {{showSpicePrice}} $SPICE and {{rebirthSpentCoupuns}} vEGG",
+                "btn_free_text": "Burn for {{showWavesPrice}} WAVES, {{showSpicePrice}} $SPICE and {{rebirthSpentCoupuns}} vEGG"
+            },
+            "single_asset": {
+                "btn_text": "Burn for {{rebirthPrice}} {{asset}}"
+            }
+        },
+        "chances": {
+            "phoenix": "Phoenix Jackpot duck",
+            "genesis": "Genesis duck",
+            "gene_artefact": "Free Gene Artefact",
+            "feed_5": "+5 Feed limit Artefact",
+            "feed_10": "+10 Feed limit Artefact",
+            "feed_15": "+15 Feed limit Artefact",
+            "feed_20": "+20 Feed limit Artefact",
+            "feed_25": "+25 Feed limit Artefact",
+            "feed_50": "+50 Feed limit Artefact",
+            "feed_100": "+100 Feed limit Artefact",
+            "feed_500": "+500 Feed limit Artefact",
+            "art_snake": "Snake pet",
+            "art_roboduck": "Roboduck pet",
+            "art_crown": "Crown",
+            "art_katana": "Katana",
+            "art_scepter": "Scepter",
+            "art_builtbody": "Built body",
+            "glasses": "AR Glasses",
+            "duckling": "{{ level }} $SPICE Duckling",
+            "duckling_one": "20% Duckling",
+            "duckling_two": "40% Duckling",
+            "duckling_three": "80% Duckling",
+            "perch": "Perch",
+            "art_fire_armour": "Fire Suit Armour",
+            "art_sledge": "Sledge",
+            "art_item_dupli": "Item Duplicator",
+            "art_gngr_bread": "Gingerbread",
+            "art_snowball": "Snowball",
+            "art_xmas_stble": "XMAS Stable",
+            "xmas_duck_23": "XMAS Duck 2023",
+            "art_mutarium_d": "Mutarium D",
+            "art_mutarium_g": "Mutarium G",
+            "art_east_helmet": "Easter Helmet",
+            "art_fire_shield": "Fire Suit Shield",
+            "art_fire_tail": "Fire Suit Tail",
+            "beach": "Beach",
+            "beach_d": "Beach D",
+            "beach_s": "Beach S",
+            "beach_r": "Beach R",
+            "beach_g": "Beach G",
+            "turtle_genesis": "Turtle Genesis",
+            "art_cracker": "Nutcracker",
+            "xmas_turtle_23": "XMAS Turtle 2023",
+            "docking": "Docking",
+            "docking_a": "Docking A",
+            "docking_b": "Docking B",
+            "docking_c": "Docking C",
+            "docking_d": "Docking D",
+            "genesis_duck": "Genesis Duck",
+            "genesis_turtle": "Genesis Turtle",
+            "genesis_feline": "Genesis Feline",
+            "genesis_canine": "Genesis Canine",
+            "art_free_gene": "Free Gene Artefact",
+            "art_fix_gene": "Fix Gene Artefact",
+            "art_potion": "Potion",
+            "battleground": "Battleground",
+            "battleground_a": "Battleground A",
+            "battleground_b": "Battleground B",
+            "battleground_c": "Battleground C",
+            "battleground_d": "Battleground D"
+        }
+    },
+    "farming_tab": {
+        "title": "Send to farming: <span>{{value}} Farming Power</span>",
+        "title_mutant": "Send to farming and get <span>rewards</span>",
+        "button_free_text": "Send to farming",
+        "button_text_discount": "Send to farming for {{eggValue}} EGG and {{vEggsValue}} vEGG",
+        "button_text_vegg": "Send to farming for {{vEggsValue}} vEGG",
+        "button_text_full_price": "Send to farming for {{eggValue}} EGG",
+        "button_text": "Send to Farming",
+        "transaction_fee": "Transaction fee {{value}} EGG.",
+        "automatically_purchase": "Transaction fee {{value}} EGG.",
+        "insufficient_funds_text": "You need {{value}} EGG.",
+        "sent_to_farming": "You have successfully sent {{animalName}} to farming!",
+        "stakeItem_bought": "Congratulations! You have bought a new {{stakeItem}}!",
+        "perch": {
+            "with_perch_select": "Select perch color :",
+            "with_perch_title": "You have an available perch.",
+            "without_perch_title": "You have no perch.",
+            "without_perch_text": "Cost of the perch is {{eggValue}} EGG. The perch cannot be sold, but can be used on another duck."
+        },
+        "vperch": {
+            "with_vperch_select": "Select vPerch color :",
+            "with_vperch_title": "You have an available vPerch.",
+            "without_vperch_title": "You have no vPerch.",
+            "without_vperch_text": "Cost of the vPerch is {{eggValue}} EGG. The vPerch cannot be sold"
+        },
+        "beach": {
+            "with_beach_title": "You have an available beach.",
+            "with_beach_select": "Select beach color: ",
+            "without_beach_title": "You have no beach.",
+            "without_beach_text": "Cost of the beach is {{eggValue}} EGG and {{vEggsValue}} vEGG. The beach cannot be sold, but can be used on another turtle.",
+            "without_beach_text_single": "Cost of the beach is {{value}} {{asset}}. The beach cannot be sold, but can be used on another turtle."
+        },
+        "docking": {
+            "with_docking_title": "You have an available docking.",
+            "with_docking_select": "Select docking color: ",
+            "without_docking_title": "You have no docking.",
+            "without_docking_text": "Cost of the docking is {{eggValue}} EGG and {{vEggsValue}} vEGG. The docking cannot be sold, but can be used on another canine.",
+            "without_docking_text_single": "Cost of the docking is {{value}} {{asset}}. The docking cannot be sold, but can be used on another canine."
+        },
+        "battleground": {
+            "with_battleground_title": "You have an available battleground.",
+            "with_battleground_select": "Select battleground color: ",
+            "without_battleground_title": "You have no battleground.",
+            "without_battleground_text": "Cost of the battleground is {{eggValue}} EGG and {{vEggsValue}} vEGG. The battleground cannot be sold, but can be used on another feline.",
+            "without_battleground_text_single": "Cost of the battleground is {{value}} {{asset}}. The battleground cannot be sold, but can be used on another feline."
+        },
+        "garage": {
+            "with_garage_title": "You have an available garage.",
+            "with_garage_select": "Select garage color: ",
+            "without_garage_title": "You have no garage.",
+            "without_garage_text": "Cost of the garage is {{eggValue}} EGG and {{vEggsValue}} vEGG. The garage cannot be sold, but can be used on another eagle.",
+            "without_garage_text_single": "Cost of the garage is {{value}} {{asset}}. The garage cannot be sold, but can be used on another eagle."
+        },
+        "mutarium": {
+            "with_mutarium_select": "Select mutarium color :",
+            "with_mutarium_title": "You have an available mutarium.",
+            "without_mutarium_title": "You have no mutarium.",
+            "without_mutarium_text": "Cost of the mutarium is 4 EGG. The mutarium cannot be sold, but can be used on another mutant."
+        },
+        "rules": {
+            "title": "Rules",
+            "duck": {
+                "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs",
+                "text_1": "To generate rewards, <span>you need a Perch of the same color as the background of the duck that costs 2 EGG</span>. The Perch cannot be sold.",
+                "text_2": "<span>Duck rarity may decrease</span>, due to the appearance of a duck with the same genes, and it's farming power will decrease also.",
+                "text_3": "The $EGG comes from the spent $vEGG in the ecosystem, which is shared among all the ducks involved in farming.",
+                "text_4": "The <span>share of the duck</span> depends on its rarity and on the total number of ducks in farming.",
+                "text_5": "Duck farming power depreciates by approximately <span>1.1% per day</span>."
+            },
+            "turtle": {
+                "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs",
+                "text_1": "To generate rewards, <span>you need a beach of the same color as the background of the turtle that costs 2 EGG</span>. The beach cannot be sold, but can be used with another turtle.",
+                "text_2": "<span>Turtle Farm Power is fixed</span>, depending on amount of unique genes.",
+                "text_3": "<span>50%</span> from all spent <span>SPICE</span> is used as staking reward for turtles.",
+                "text_4": "The <span>share of the turtle</span> depends on it's farming power.",
+                "text_5": "You can claim <span>SPICE</span> at any time."
+            },
+            "canine": {
+                "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs",
+                "text_1": "To generate rewards, <span>you need a docking of the same color as the background of the canine that costs {{dockingValue}} EGG</span>. The docking cannot be sold, but can be used with another canine.",
+                "text_2": "<span>Farm Power depends on when you send them to Farming for the first time as well as the number of unique genes and rarity.</span>",
+                "text_3": "<span>50%</span> from all spent <span>WAVES</span> is used as staking reward for canines.",
+                "text_4": "The <span>share of the canine</span> depends on it's farming power.",
+                "text_5": "You can claim <span>WAVES</span> at any time."
+            },
+            "feline": {
+                "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs",
+                "text_1": "To generate rewards, <span>you need a battleground of the same color as the background of the feline that costs {{dockingValue}} EGG</span>. The battleground cannot be sold, but can be used with another feline.",
+                "text_2": "<span>Farm Power depends on when you send them to Farming for the first time as well as the number of unique genes and rarity.</span>",
+                "text_3": "<span>50%</span> from all spent <span>PETE</span> is used as staking reward for felines.",
+                "text_4": "The <span>share of the feline</span> depends on it's farming power.",
+                "text_5": "You can claim <span>PETE</span> at any time."
+            },
+            "eagle": {
+                "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs",
+                "text_1": "To generate rewards, <span>you need a garage of the same color as the background of the eagle that costs {{dockingValue}} EGG</span>. The garage cannot be sold, but can be used with another eagle.",
+                "text_2": "<span>Eagle Farm Power is fixed</span>, depending on amount of unique genes.",
+                "text_3": "<span>50%</span> from all spent <span>PUZZLE</span> is used as staking reward for eagles.",
+                "text_4": "The <span>share of the eagle</span> depends on it's farming power.",
+                "text_5": "You can claim <span>PUZZLE</span> at any time."
+            },
+            "mutant": {
+                "guide_link": "https://waves-ducks-1.gitbook.io/guides/mutants#mutants-farming",
+                "text_1": "To generate rewards, <span>you need a mutarium of the same color as the background of the mutant that costs 4 EGG</span>. The mutarium cannot be sold, but can be used with another mutant.",
+                "text_2": "The mutant's FarmPower formula is the same as in Ducks Farms V2.",
+                "text_3": "Mutants farm <span>$EGG/$SPICE</span> from the non-burning AMM pool based on their FarmPower.",
+                "text_4": "<span>10% of the $SPICE </span> fed to Genesis ducklings goes to mutants.",
+                "text_5": "<span>15% of vEGG</span> spent by all users goes to farming mutants.",
+                "text_6": "<span>50% of the boosted Feed limit</span> item by any user is allocated to mutants.",
+                "text_7": "<span>Mutariums Red and Golden cannot be purchased!</span> You can only obtain them through rebirth or by purchasing through the marketplace."
+            }
+        }
+    }
+}

@@ -69,8 +69,8 @@ const BredDucklingPage = (): JSX.Element => {
                     <div className="col-lg-5 bred-duckling__right">
                         <Header nftId={nftId} />
                         <FeedingRules>
-                            <FeedingRule i18nKey="duckling_page.blocks.feeding_rules.steps_bred.0" />
-                            <FeedingRule i18nKey="duckling_page.blocks.feeding_rules.steps_bred.1" />
+                            <FeedingRule i18nKey="blocks.feeding_rules.steps_bred.0" />
+                            <FeedingRule i18nKey="blocks.feeding_rules.steps_bred.1" />
                         </FeedingRules>
                         <LevelBlock growth={growth} feedNeeded={feedNeeded} />
                         {isOwner && <Feed />}

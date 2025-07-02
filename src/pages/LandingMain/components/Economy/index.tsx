@@ -16,7 +16,7 @@ export interface IEconomyItem {
 }
 
 const Economy = (): JSX.Element => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('LandingMainPage');
     const economySwiperInitialSlide = 0;
     const [economyActiveSlideDuck, setEconomyActiveSlideDuck] = useState(economySwiperInitialSlide);
     const cards = useEconomyCards();
@@ -26,8 +26,8 @@ const Economy = (): JSX.Element => {
             <div className="ui-container economy__container">
                 <div className="economy__cell economy__cell--main">
                     <div className="economy__main">
-                        <div className="economy__main-title">{t('landing_main.economy.title')}</div>
-                        <div className="economy__main-description">{t('landing_main.economy.desc')}</div>
+                        <div className="economy__main-title">{t('economy.title')}</div>
+                        <div className="economy__main-description">{t('economy.desc')}</div>
                         <div className="economy__main-link-wrapper">
                             <a
                                 href="/marketplace"
@@ -35,7 +35,7 @@ const Economy = (): JSX.Element => {
                                 rel="nofollow noreferrer noreferrer"
                                 className="economy__main-link"
                             >
-                                → {t('landing_main.economy.marketplace')}
+                                → {t('economy.marketplace')}
                             </a>
                         </div>
                     </div>

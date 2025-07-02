@@ -38,7 +38,7 @@ import { Card } from '$/components/Cards/Card';
 const initialData = new Map<ArtefactType, DirectMarketItemData>();
 
 const StoreOffers: React.FC = () => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('MarketplacePage');
     const { isLoading, isFetching, data: items = initialData } = useDirectMarketItems();
     const { data: mantles = [], isLoading: isMantlesLoading } = useMantles();
     const isUpdating = useRecoilValue(cosmeticItemsUpdatingAtom);
@@ -63,7 +63,7 @@ const StoreOffers: React.FC = () => {
             {entries(groupedItems).map(([groupName, group]) => (
                 <CardsContainer
                     key={groupName}
-                    header={t(`marketplace.connection_type.${groupName.toLowerCase()}`)}
+                    header={t(`connection_type.${groupName.toLowerCase()}`)}
                     className={cn(st.cosmeticCardsContainer, { [st.fetching]: isUpdating || isFetching })}
                 >
                     {group.map(({ itemType }) => (
@@ -74,7 +74,7 @@ const StoreOffers: React.FC = () => {
 
             <CardsContainer
                 key="MANTLE"
-                header={t('marketplace.connection_type.mantle')}
+                header={t('connection_type.mantle')}
                 className={cn(st.cosmeticCardsContainer, { [st.fetching]: isUpdating || isFetching })}
             >
                 <MantleMarketOffer />
@@ -84,7 +84,8 @@ const StoreOffers: React.FC = () => {
 };
 
 const MantleMarketOffer = () => {
-    const { t } = useTranslation();
+    const { t } = useTranslation(['MarketplacePage', 'translations'], { nsMode: 'fallback' });
+
     const isUpdating = useRecoilValue(cosmeticItemsUpdatingAtom);
 
     const { userAddress, authType, needAuth } = useAuth();
@@ -106,7 +107,7 @@ const MantleMarketOffer = () => {
             await waitForTransaction();
             await invalidateQueryCache();
 
-            showSuccessMessage(t, 'portfolio.you_bought_mantle');
+            showSuccessMessage(t, 'you_bought_mantle');
         } catch (err) {
             showError(err, t);
         }

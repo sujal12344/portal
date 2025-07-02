@@ -18,7 +18,7 @@ const useBidHandlers = (): {
     acceptBid: (auctionId: auctionId, bidId: bidId) => void;
     cancelBid: (auctionId: auctionId, bidId: bidId) => void;
 } => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalPage');
 
     const { artefact } = usePageData();
     const [disabledCancelBid, setDisabledCancelBid] = useRecoilState(disabledCancelBidAtom);
@@ -44,7 +44,7 @@ const useBidHandlers = (): {
             );
             await waitForTransaction();
             await invalidateQueryCache();
-            showSuccessMessage(t, 'duckpage.auction.bid_accepted');
+            showSuccessMessage(t, 'auction.bid_accepted');
         } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
         }
@@ -64,7 +64,7 @@ const useBidHandlers = (): {
             );
             await waitForTransaction();
             await invalidateQueryCache();
-            showSuccessMessage(t, 'duckpage.auction.canceled_bid');
+            showSuccessMessage(t, 'auction.canceled_bid');
         } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
         }

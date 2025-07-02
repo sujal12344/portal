@@ -32,7 +32,7 @@ const BurnedNFTChart: React.FC = () => {
     const { data: dailyTopUp = [] } = useDailyTopUp();
     const burnedData = formatData(dailyBurned || [], true);
     const topUpData = formatData(dailyTopUp || [], false);
-    const { t } = useTranslation();
+    const { t } = useTranslation('StatisticsPage');
 
     const options: Highcharts.Options = {
         chart: {
@@ -42,7 +42,7 @@ const BurnedNFTChart: React.FC = () => {
             reflow: true,
         },
         title: {
-            text: t('statistics.burned.eggs_burned_daily'),
+            text: t('burned.eggs_burned_daily'),
             style: {
                 color: '#ffffff',
             },
@@ -55,13 +55,13 @@ const BurnedNFTChart: React.FC = () => {
             },
             reversed: false,
             title: {
-                text: t('statistics.burned.date'),
+                text: t('burned.date'),
                 style: { color: '#ccc' },
             },
         },
         yAxis: {
             title: {
-                text: t('statistics.burned.burned_eggs'),
+                text: t('burned.burned_eggs'),
                 style: { color: '#ccc' },
             },
             labels: {
@@ -70,13 +70,13 @@ const BurnedNFTChart: React.FC = () => {
         },
         series: [
             {
-                name: t('statistics.burned.burned_eggs'),
+                name: t('burned.burned_eggs'),
                 data: burnedData,
                 color: '#ffffff',
                 type: 'line',
             },
             {
-                name: t('statistics.burned.topup_eggs'),
+                name: t('burned.topup_eggs'),
                 data: topUpData,
                 color: '#f00',
                 type: 'line',

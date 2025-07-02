@@ -35,7 +35,7 @@ const DuckEggCapacityModal = ({
     isOpen,
     setIsOpen,
 }: DuckEggCapacityModalProps): JSX.Element => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalPage');
 
     const { submit, rangeRef, onRangeChange, onInputChange, paymentAmount, eggsSaved, capacity, loading } =
         useDuckIncreaseCapacity({
@@ -57,15 +57,13 @@ const DuckEggCapacityModal = ({
 
     return (
         <Modal isShown={isOpen} onClose={closeModal} className={classes.content} overlayClassName={classes.overlay}>
-            <Title className={classes.title}>
-                <Trans i18nKey="duckpage.main_tab.in_duck_hunt.modal.increase_capacity" />
-            </Title>
+            <Title className={classes.title}>{t('main_tab.in_duck_hunt.modal.increase_capacity')}</Title>
             <Text className={classes.text} block size="small">
                 {children}
             </Text>
             <Input
                 name="capacity"
-                label={t('duckpage.main_tab.in_duck_hunt.modal.eggs_capacity')}
+                label={t('main_tab.in_duck_hunt.modal.eggs_capacity')}
                 type="number"
                 placeholder={String(min)}
                 min={min}
@@ -87,13 +85,13 @@ const DuckEggCapacityModal = ({
 
             <div className={classes.buttons}>
                 <Button color="black" onClick={closeModal}>
-                    <Trans i18nKey="duckpage.main_tab.in_duck_hunt.modal.close" />
+                    {t('main_tab.in_duck_hunt.modal.close')}
                 </Button>
                 <Button color="default" onClick={submit} disabled={disabled}>
                     {Number(formattedAmount) > 0 && `${formattedAmount} EGG `}
                     {Number(formattedAmount) > 0 && Number(formattedEggsSaved) > 0 && (
                         <>
-                            {t('common.and')}
+                            <Trans i18nKey="common.and" />
                             <br />
                         </>
                     )}

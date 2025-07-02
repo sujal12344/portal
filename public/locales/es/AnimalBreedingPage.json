@@ -1,0 +1,52 @@
+{
+    "about_animal_description": "¿Quieres saber más sobre los {{animalType}}? Consulta:",
+    "breeding": "Cría",
+    "breeding_calculator": {
+        "duck_description": "Selecciona 2 patos para verificar tu probabilidad de obtener un nuevo pato único.",
+        "turtle_description": "Selecciona 2 tortugas para verificar tu probabilidad de obtener una nueva tortuga única.",
+        "mutant_description": "Selecciona 1 tortuga y 1 pato para verificar tu probabilidad de obtener un nuevo mutante único.",
+        "canine_description": "Selecciona 2 caninos para verificar tu probabilidad de obtener un nuevo canino único.",
+        "feline_description": "Selecciona 2 felinos para verificar tu probabilidad de obtener un nuevo felino único.",
+        "eagle_description": "Selecciona 2 águilas para verificar tu probabilidad de obtener una nueva águila única."
+    },
+    "common": {
+        "loading": "Cargando"
+    },
+    "components": {
+        "animal_card": {
+            "select": "Seleccionar"
+        },
+        "breed_button": {
+            "single_payment": "Criar por {{payment}} {{assetType}}",
+            "two_payments": "Criar por {{firstPayment}} {{assetType}} y {{secondPayment}} {{secondAssetType}}",
+            "three_payments": "Reproducción por {{firstPayment}} {{assetType}} y {{secondPayment}} {{secondAssetType}} y {{thirdPayment}} {{thirdAssetType}}"
+        },
+        "born_duckling_modal": {
+            "title": "¡Ha nacido un patito!"
+        },
+        "select_animal_modal": {
+            "title": "Selecciona un {{animalType}} para la cría",
+            "title_2": "Selecciona una {{animalType}} para criar",
+            "mutant_title": "Selecciona un Arkimal Obstinado para la cría",
+            "card_button": {
+                "title": "Selecciona un {{animalType}}",
+                "mutant_title": "Selecciona un Arkimal"
+            }
+        }
+    },
+    "description": "Selecciona 2 {{animalType}} para criar y obtén uno nuevo y único. <br/>Como resultado de la reproducción, los {{animalType}} padres se volverán estériles y no podrán reproducirse más.",
+    "description_mutant": "Selecciona un animal obstinado de cada tipo para criar y obtener un Mutante. <br/>Como resultado de la cría, los padres se volverán estériles y no podrán reproducirse más. Si el mutante hereda 8 genes de un solo progenitor, morirá.<br/><span>Además, durante la cría, cada progenitor tiene un 10% de probabilidad de morir.</span>",
+    "empty": {
+        "title_no_ducks": "Aún no tienes patos.<br />Necesitas al menos 2 patos para criarlos.",
+        "title_not_enough_ducks": "No tienes suficientes ducks.<br />Necesitas al menos 2 patos para criarlos.",
+        "buy": "Comprar un pato",
+        "hatch": "Incubar un pato",
+        "raise": "Criar un patito",
+        "metaverse": "Explore el Metaverso",
+        "guide": "Cómo criar",
+        "calculator": "Calculadora de cria"
+    },
+    "hatching_success_message": "¡Hurra, has reclamado tu {{animalType}}!",
+    "modal_empty_animal": "No tienes un animal para criar",
+    "fix_gene_apply": "Aplicar y reclamar el {{animalType}}"
+}

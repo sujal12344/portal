@@ -14,7 +14,7 @@ import ContentBlock from '../../components/ContentBlock';
 import st from './GlassesBlock.module.scss';
 
 const GlassesBlock: FC = () => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalPage');
 
     const { data: glassesCount } = useGlasses();
     const { data: glassesPrice } = useDappStatic(duckHuntService, 'accessItemPrice');
@@ -29,13 +29,11 @@ const GlassesBlock: FC = () => {
 
             <Title as="p" size="h2" className={cn(st.perchTitle, { [st.noPerchText]: !userHasGlasses })}>
                 {userHasGlasses
-                    ? t('duckpage.hunt_tab.glasses.with_glasses_title')
-                    : t('duckpage.hunt_tab.glasses.without_glasses_title')}
+                    ? t('hunt_tab.glasses.with_glasses_title')
+                    : t('hunt_tab.glasses.without_glasses_title')}
             </Title>
 
-            {!userHasGlasses && (
-                <p>{t('duckpage.hunt_tab.glasses.without_glasses_text', { price: glassesPriceTitle })}</p>
-            )}
+            {!userHasGlasses && <p>{t('hunt_tab.glasses.without_glasses_text', { price: glassesPriceTitle })}</p>}
         </ContentBlock>
     );
 };

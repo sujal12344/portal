@@ -1,0 +1,80 @@
+{
+    "go_to_calendar": "Перейти к календарю",
+    "blocked_users": "Заблокированные пользователи -",
+    "showing": "Показано",
+    "entries": "записей",
+    "buttons": {
+        "submit": "Отправить",
+        "block": "Заблокировать",
+        "unblock": "Разблокировать",
+        "pay": "Оплатить"
+    },
+    "address": "Адрес",
+    "is_submitted_cheater": "Отправленный мошенник",
+    "opened_eggs": "Открытые яйца",
+    "not_paid_eggs": "Неоплаченные яйца",
+    "paid_reward": "Выплаченная награда",
+    "remove_from_cheats": "Удалить из мошенников",
+    "pay_unpaid_rewards": "Оплатить все неоплаченные награды",
+    "date": "Дата",
+    "eggs_count": "Количество яиц",
+    "reward": "Награда",
+    "calendar": {
+        "calendar_footer": {
+            "initial": "Начальный",
+            "pending": "В ожидании",
+            "submitted": "Отправлено",
+            "paying": "Оплата",
+            "paid": "Оплачено",
+            "failed_to_pay": "Не удалось оплатить"
+        }
+    },
+    "hunt_caught_eggs_search": {
+        "placeholder": "Адрес аккаунта или ID устройства"
+    },
+    "block_user_modal": {
+        "block_user": "Заблокировать пользователя",
+        "user_address": "Адрес пользователя",
+        "reward_amount": "Сумма награды",
+        "block_reason": "Причина блокировки",
+        "close": "Закрыть",
+        "block": "Заблокировать"
+    },
+    "submit_reward_modal": {
+        "blocked_users": "Заблокированные пользователи",
+        "submit": "Отправить"
+    },
+    "pay_reward_modal": {
+        "will_be_paid": "Будет оплачено",
+        "users": "пользователей",
+        "total_reward": "Общая награда",
+        "warning": "*Пользователи без Уток на Охоте не получат оплату",
+        "pay": "Оплатить"
+    },
+    "hunt_caught_eggs_table": {
+        "number": "Номер",
+        "egg_on_map": "Яйцо на карте",
+        "screenshot": "Скриншот",
+        "created_opened": "Создано/Открыто",
+        "rope": "Веревка",
+        "received": "Получено",
+        "paid": "Оплачено",
+        "reward": "Награда",
+        "receiver": "Получатель",
+        "no_data_found": "Данные не найдены"
+    },
+    "hunt_daily_caught_eggs_table": {
+        "hide_submitted_cheats": "Скрыть отправленных мошенников",
+        "hide_trustworthy": "Скрыть надежных",
+        "show_referrer_buttons": "Показать кнопки реферера",
+        "number": "Номер",
+        "user_address": "Адрес пользователя",
+        "eggs": "Яйца",
+        "total_reward": "Общая награда",
+        "ducks_in_hunt": "Утки на охоте",
+        "cheats": "Мошенничество",
+        "referrer": "Реферер",
+        "approve_referrer": "Одобрить реферера",
+        "no_data_found": "Данные не найдены"
+    }
+}

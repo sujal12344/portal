@@ -42,7 +42,7 @@ const useInitAuction = ({
     onTradeSendSuccess,
     onTradeSendEnd,
 }: Props): (() => Promise<void>) => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalPage');
     const authType = useSelector(authTypeSelector);
 
     return useEffectiveCallback(async () => {
@@ -76,7 +76,7 @@ const useInitAuction = ({
             await waitForTransaction();
 
             onTradeSendSuccess?.();
-            showSuccessMessage(t, 'duckpage.auction.started');
+            showSuccessMessage(t, 'auction.started');
         } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
         }

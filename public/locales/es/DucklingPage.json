@@ -1,0 +1,88 @@
+{
+    "notification": "¡No olvides alimentar a tu patitos a diario!",
+    "laps_ago": "vueltas realizadas",
+    "feed": "Alimentar",
+    "infant": "Infante",
+    "baby": "Bebé",
+    "kid": "Niño",
+    "teen": "Adolescente",
+    "adult": "Adulto",
+    "probability_title": "Probabilidad de Pato Genesis",
+    "fight": "¡Ve a Luchar!",
+    "buy_feed": "Alimentar",
+    "pay_in": "Pagar",
+    "amount": "Cantidad",
+    "grow_up": "Crecer",
+    "grow_up_to": "Crecer a",
+    "turn_into_duck": "Convertir patitos en pato",
+    "turn_into_duck_text": "El patitos se convertirá en uno de los patos. El proceso tardará unos 2 minutos. La tarifa es de 0,005 WAVES.",
+    "turn_into_duck_with_freegene": "Convertir patitos en pato con un gen libre",
+    "turn_into_duck_with_fixgene": "Convertir patitos en pato con un gen extinto",
+    "tags": {
+        "genesis": "Genesis",
+        "blacklisted": "En la lista negra"
+    },
+    "blocks": {
+        "free_duckling": {
+            "title": "Patito gratis",
+            "text": "Patito gratis que se convertirá en NFT después de la primera alimentación."
+        },
+        "feeding_rules": {
+            "title": "Reglas de Alimentación",
+            "steps": {
+                "0": "Necesitas alimentar a tu patito para convertirlo en un pato génesis adulto.",
+                "1": "Puedes comprar alimento con EGGs con un límite determinado.",
+                "2": "El alimento disponible está limitado por la cantidad de EGGs o Share Tokens equivalente a lo ganado peleando en las últimas 48 horas.",
+                "3": "Una vez que comiences a criar a tu patito, deberás alimentarlo cada 48 horas. De lo contrario, perderá un 0,1% de crecimiento cada 24 horas."
+            },
+            "steps_bred": {
+                "0": "Necesitas alimentar a tu patito para que se convierta en un pato adulto.",
+                "1": "Puedes alimentar con SPICEs sin límite."
+            },
+            "steps_spice": {
+                "0": "Necesitas alimentar a tu patito para convertirlo en un pato génesis adulto.",
+                "1": "Puedes alimentar con SPICEs hasta un cierto límite.",
+                "2": "La alimentación disponible está limitada por la cantidad de SPICE equivalente a lo que se gana jugando a Duck Hunt."
+            },
+            "guide": "Guía Completa"
+        },
+        "current_level": {
+            "title": "Nivel actual"
+        },
+        "feed_limit": {
+            "title": "Límite de Alimentación",
+            "action": "Incrementar",
+            "duck_hunt": "Recoge en Hunt",
+            "store": "Compra en la Tienda",
+            "select_feed": "Seleccionar límite de alimentación",
+            "use_feed": "Usar alimentación"
+        }
+    },
+    "errors": {
+        "should_be_positive": "Cantidad de EGG no válida, debería ser positiva.",
+        "max": "Cantidad no válida de EGG, para alimentar más de {{maxToFeed}} porfavor gane en la sección Play To Earn",
+        "no_eggs": "No tienes suficiente EGG para alimentar, tu saldo actual es {{eggBalance}}",
+        "invalid_number": "Número no válido, no alimentes a tu patito más del 100%, no es saludable"
+    },
+    "feed_modal": {
+        "never_feed": "Nunca fue alimentado y no creció.",
+        "fed_last_time": "Ultima vez alimentado",
+        "text": "Un patito que fue alimentado una vez debe ser alimentado cada 4 vueltas, de lo contrario perderá el 1% cada 4 vueltas.",
+        "remember": "Recuerda!",
+        "your_earned_p1": "El número de lo que ha ganado es",
+        "your_earned_p2": "",
+        "play_to_earn_link_text": "Play To Earn",
+        "egg_balance": "Tu cantidad de EGG:",
+        "max_to_feed": "EGG máximo para alimentar:",
+        "current_lvl": "Nivel actual:",
+        "new_lvl": "Nuevo nivel:"
+    },
+    "ducklings": {
+        "feed": "Alimentar {{ducklingName}}",
+        "create_free": "Incubar un patitos",
+        "feed_success": "¡Acabas de alimentar exitosamente a tu patitos!",
+        "turn_into_duck_started": "¡Comenzó el proceso de convertir un patitos en duck! Vea el progreso en incubadora.",
+        "create_free_description": "El patitos gratis recibirá un nombre cuando lo alimentes",
+        "turned_into_duck": "Felicidades patitos ha sido convertido en Duck."
+    }
+}

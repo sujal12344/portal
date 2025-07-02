@@ -18,7 +18,7 @@ const miniGoldenEggImg = '/static/img/hunt/mini-golden-egg.png';
 const pumpkinImg = '/static/img/hunt/pumpkin/golden.png';
 
 const SkillsBlock = (): JSX.Element => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('DuckHunt');
     const levelInfo = useLevelInfo();
     const lvl = levelInfo?.currentLevel != null ? levelInfo.currentLevel + 1 : NO_VALUE;
     const { value: theme } = useHuntTheme();
@@ -69,10 +69,8 @@ const SkillsBlock = (): JSX.Element => {
             </div>
             <div>
                 <Button color="yellow" href={ROUTES.HUNT_PROFILE_SKILL_TREE} fluid shape="rounded">
-                    {t('duck_hunt.skillTree.btn')}{' '}
-                    {levelInfo?.upgradePoints
-                        ? t('duck_hunt.skillTree.points', { count: levelInfo.upgradePoints })
-                        : ''}
+                    {t('skillTree.btn')}{' '}
+                    {levelInfo?.upgradePoints ? t('skillTree.points', { count: levelInfo.upgradePoints }) : ''}
                 </Button>
             </div>
             <div>

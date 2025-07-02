@@ -7,7 +7,7 @@ import st from './ShakeItPreview.module.scss';
 import { useTranslation } from 'react-i18next';
 
 const ShakeItPreview = ({ shakeItResult }: { shakeItResult: ShakesItProps }) => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('ArtefactsTypes');
     const winList: string[] = [
         shakeItResult.win0,
         shakeItResult.win1,
@@ -25,7 +25,7 @@ const ShakeItPreview = ({ shakeItResult }: { shakeItResult: ShakesItProps }) => 
                 <img className={st.shakeImage} src={itemImage} alt={`${item}`} />
 
                 <Title size="h2" className={st.title}>
-                    {t(`artefacts.types.${item.toLowerCase().replace('-', '_')}.title`)}
+                    {t(`${item.toLowerCase().replace('-', '_')}.title`)}
                 </Title>
             </div>
         );

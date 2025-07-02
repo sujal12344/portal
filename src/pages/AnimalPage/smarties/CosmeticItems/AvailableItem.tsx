@@ -1,5 +1,5 @@
 import React from 'react';
-import { useTranslation } from 'react-i18next';
+import { Trans, useTranslation } from 'react-i18next';
 
 import artefactService from '$/services/api/artefact';
 import transactionService from '$/services/api/transaction';
@@ -25,7 +25,7 @@ const AvailableItem = ({ name, assetId }: Props): JSX.Element => {
     const { authType, userAddress } = useAuth();
     const invalidateQueryCache = useInvalidateQueryCache(useCosmeticItemsByGroup(userAddress));
     const { nftId: animalId } = useRouteParams();
-    const { t } = useTranslation();
+    const { t } = useTranslation(['AnimalPage', 'ArtefactsTypes'], { nsMode: 'fallback' });
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const setTs = useSetRecoilState(animalPageRefetchAtom);
 
@@ -50,7 +50,9 @@ const AvailableItem = ({ name, assetId }: Props): JSX.Element => {
     return (
         <div role="button" tabIndex={-1} className={st.selectionItem} onClick={selectItem} onKeyPress={selectItem}>
             <img src={artefactService.getItemImage(name)} alt={name} className={st.selectionImage} />
-            <p>{t(`artefacts.types.${name.replace('-', '_').toLowerCase()}.title`)}</p>
+            <p>
+                <Trans ns="ArtefactsTypes" i18nKey={`${name.replace('-', '_').toLowerCase()}.title`} />
+            </p>
         </div>
     );
 };

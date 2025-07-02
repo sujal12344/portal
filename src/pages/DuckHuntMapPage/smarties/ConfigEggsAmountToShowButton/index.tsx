@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 import egg from '$/assets/svg/inline-egg.svg';
 
 const ConfigEggsAmountToShowButton = (): JSX.Element => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('DuckHunt');
     const [showSlider, setShowSlider] = useState(false);
     const [gEggsValue, setGEggsValue] = useRecoilState(goldenEggsToShownAtom);
     const [pEggsValue, setPEggsValue] = useRecoilState(purpleEggsToShownAtom);
@@ -21,7 +21,7 @@ const ConfigEggsAmountToShowButton = (): JSX.Element => {
         <div className={st.mainContainer}>
             {showSlider && (
                 <div className={st.modal}>
-                    <p>{t('duck_hunt.footer.visible_eggs.modal_title')}</p>
+                    <p>{t('footer.visible_eggs.modal_title')}</p>
                     <div>
                         <Range
                             min={1}
@@ -31,7 +31,7 @@ const ConfigEggsAmountToShowButton = (): JSX.Element => {
                             onChange={({ target }) => setGEggsValue(Number(target.value))}
                         />
                         <span>
-                            {t('duck_hunt.footer.visible_eggs.golden_eggs_range')}: {gEggsValue}
+                            {t('footer.visible_eggs.golden_eggs_range')}: {gEggsValue}
                         </span>
                     </div>
                     <div>
@@ -43,13 +43,13 @@ const ConfigEggsAmountToShowButton = (): JSX.Element => {
                             onChange={({ target }) => setPEggsValue(Number(target.value))}
                         />
                         <span>
-                            {t('duck_hunt.footer.visible_eggs.purple_eggs_range')}: {pEggsValue}
+                            {t('footer.visible_eggs.purple_eggs_range')}: {pEggsValue}
                         </span>
                     </div>
                 </div>
             )}
             <RoundButton
-                title={t('duck_hunt.footer.visible_eggs.button_text')}
+                title={t('footer.visible_eggs.button_text')}
                 icon={<img src={egg} alt="Egg" />}
                 onClick={toggle}
             />

@@ -17,7 +17,7 @@ import useClaimHandler from './hooks/useClaimHandlers';
 const OnFarmingVegg: FC<{ owner: string }> = ({ owner }) => {
     console.log('OnFarmingVegg triggered ');
     const { nftId } = useRouteParams();
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalPage');
 
     const { data, data: { veggFarmingParams } = {} } = useDuckDetailsV2(nftId);
     const handleClaim = useClaimHandler();
@@ -31,7 +31,7 @@ const OnFarmingVegg: FC<{ owner: string }> = ({ owner }) => {
         <div className={st.content}>
             <ContentBlock>
                 <Title as="h3" size="h3" className={st.title}>
-                    {t('duckpage.main_tab.on_farming.title')}
+                    {t('main_tab.on_farming.title')}
                 </Title>
 
                 <Statistics items={getStatistics({ data, t })} />
@@ -45,7 +45,7 @@ const OnFarmingVegg: FC<{ owner: string }> = ({ owner }) => {
                     size="big"
                     onClick={handleClaim}
                 >
-                    {t('duckpage.main_tab.on_farming.claim_btn_vegg', {
+                    {t('main_tab.on_farming.claim_btn_vegg', {
                         value: (getToClaim(veggFarmingParams?.toClaim) / 1e6).toFixed(4),
                     })}
                 </Button>

@@ -1,0 +1,142 @@
+{
+    "global": {
+        "RARITY": "RARITY",
+        "round": "round"
+    },
+    "intro": {
+        "intro__textBlock--first": "Secret NFT society, granting you access to unique experiences",
+        "intro__textBlock--second": "Each animal is a collectible, a source of rewards, and a mighty character in the sprawling network of online and offline games",
+        "btn": {
+            "start": "Join",
+            "watch": "Watch video"
+        },
+        "button": "Enter"
+    },
+    "duck_empire": {
+        "title": "Grow your Duck Empire",
+        "text": "Learn the intricacies of the duck economy, acquire, evolve and monetize your ducks using various strategies",
+        "items": {
+            "farming": {
+                "title": "Send to Farming",
+                "yellow": "up to {{eggProduction}} EGG/mo",
+                "text": "Buy or breed ducks, put them on perches and create a stable income flow for your farm"
+            },
+            "metaverse": {
+                "title": "Rent to Metaverse",
+                "yellow": "up to 10.8 CF/mo",
+                "text": "Let other players use your duck in one of the Metaverse games and get your share after they win"
+            },
+            "breed": {
+                "title": "Breed&Trade",
+                "yellow": "up to 140 EGG",
+                "text": "Master breeding, get strong ducks and sell them on the marketplace"
+            }
+        },
+        "button": "Try your economic genius"
+    },
+    "play_and_earn": {
+        "title": "Play and Earn",
+        "text": "Start for free to receive rewards in multiple play-and-earn modes, where ducks are the main сharacters"
+    },
+    "raise_duckling": {
+        "title": "Raise duckling",
+        "text": "Spend what you earn by playing wisely — feed the duckling and grow it into a full-fledged adult duck",
+        "items": {
+            "amount": {
+                "text": "Amount needed to grow duckling into duck"
+            },
+            "price": {
+                "text": "Average price for a genesis duck on the market"
+            },
+            "speed": {
+                "title": "6 weeks",
+                "text": "Current speed record for growing from 0%"
+            }
+        },
+        "button": "Start to raise"
+    },
+    "farms": {
+        "title": "Collective farms",
+        "text": "No time to dive deep into details? Entrust your capital to one of the collective farms and receive regular dividends",
+        "apy": "Annual Percentage Yield",
+        "button": "Invest in Collective Farm"
+    },
+    "economy": {
+        "title": "Player-owned economy",
+        "marketplace": "WD Marketplace",
+        "desc": "Ducks and items in Arkimals are represented by non-fungible tokens, known as NFTs. That's why you truly own your digital assets. As a player, you can freely buy and sell them on the marketplace."
+    },
+    "in_game": {
+        "title": "In-game numbers",
+        "c1": "The most<br/>expensive duck",
+        "c2": "Monthly sales<br/>volume",
+        "c3": "EGG to<br/>USD rate",
+        "c4": "Total collective<br/>farms investors",
+        "c5": "PVP fights<br/>monthly",
+        "c6": "Total number<br/>of players"
+    },
+    "community": {
+        "title": "Community",
+        "text": "Gamers, community builders, streamers, guilds and more, can be rewarded for contributing to the success of the Arkimals. Show your love, be active to earn more $EGG.",
+        "button": "Participate in Rounds",
+        "cards": {
+            "mantles": {
+                "name": "Heroes of Might and Mantles",
+                "link": "https://t.me/wavesducksrounds/284"
+            },
+            "duckskuid": {
+                "name": "Duckskuid Tournament<br/>",
+                "link": "https://t.me/wavesducksrounds/282"
+            },
+            "creation": {
+                "name": "Collective Farm: Promotion via Creation",
+                "link": "https://t.me/wavesducksrounds/214"
+            },
+            "galore": {
+                "name": "Collective Farms: Giveaway Galore<br/>",
+                "link": "https://t.me/wavesducksrounds/155"
+            },
+            "moon": {
+                "name": "Ducks to the moon<br/>",
+                "link": "https://t.me/wavesducksrounds/118"
+            },
+            "perch": {
+                "name": "Perch Round<br/>",
+                "link": "https://t.me/wavesducksrounds/70"
+            },
+            "quacklympic": {
+                "name": "Quacklympic<br/>Games",
+                "link": "https://t.me/wavesducksrounds/87"
+            },
+            "crack": {
+                "name": "Quack Crack<br/>",
+                "link": "https://t.me/wavesducksrounds/27"
+            }
+        }
+    },
+    "updates": {
+        "title": "Last updates"
+    },
+    "socials": {
+        "tel_chat": {
+            "title": "Telegram Chat",
+            "desc": "Direct line with developers"
+        },
+        "tel_channel": {
+            "title": "Telegram Channel",
+            "desc": "Rounds Details"
+        },
+        "medium": {
+            "title": "Medium",
+            "desc": "Latest Updates"
+        },
+        "twitter": {
+            "title": "Twitter",
+            "desc": "Announcements"
+        },
+        "guide": "Guide",
+        "powered": "Powered by WAVES Technology",
+        "privacy_policy": "Privacy policy",
+        "terms_of_use": "Terms of use"
+    }
+}

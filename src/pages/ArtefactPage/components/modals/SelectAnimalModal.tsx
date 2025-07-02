@@ -46,7 +46,7 @@ const AnimalCard = ({
     const { userAddress, authType } = useAuth();
     const [currentModelType, setCurrentModelType] = useRecoilState(duckListModalTypeAtom);
     const navigate = useNavigate();
-    const { t } = useTranslation();
+    const { t } = useTranslation(['PortfolioPage', 'translations'], { nsMode: 'fallback' });
 
     const animalType = ANIMAL_TYPE_BY_PREFIX[animal.type];
 
@@ -63,7 +63,9 @@ const AnimalCard = ({
                     extraFee,
                 );
                 await waitForTransaction();
-                showSuccessMessage(t, 'portfolio.duck_dressed', { duckName: t(`animals.${animalType.toLowerCase()}`) });
+                showSuccessMessage(t, 'animal_dressed', {
+                    animalName: t(`animals.${animalType.toLowerCase()}`),
+                });
             } else if (currentModelType === DUCK_LIST_MODAL_TYPE.SELECT_DUCK_TO_COPY) {
                 const { waitForTransaction } = await transactionService.invokeAuthService(
                     animalType === AnimalType.DUCKS ? authService.copyDuck : authService.copyNFT,
@@ -74,7 +76,9 @@ const AnimalCard = ({
                     animal.type as ANIMAL_PREFIXES,
                 );
                 await waitForTransaction();
-                showSuccessMessage(t, 'portfolio.duck_cloned', { duckName: t(`animals.${animalType.toLowerCase()}`) });
+                showSuccessMessage(t, 'animal_cloned', {
+                    animalName: t(`animals.${animalType.toLowerCase()}`),
+                });
             } else if (
                 currentModelType === DUCK_LIST_MODAL_TYPE.SELECT_DUCK_TO_POTION &&
                 artefact.name === 'ART-POTION'
@@ -88,7 +92,7 @@ const AnimalCard = ({
                     potionFee,
                 );
                 await waitForTransaction();
-                showSuccessMessage(t, 'portfolio.duck_potion');
+                showSuccessMessage(t, 'duck_potion');
             }
 
             setClaimedNftsId(`${artefact.assetId}-${animal.assetId}`);
@@ -140,7 +144,7 @@ const filterNfts = (availableAnimals, artefactType, forbiddenCombinationHeadType
 };
 
 const SelectAnimalModal = (): JSX.Element => {
-    const { t } = useTranslation();
+    const { t } = useTranslation(['PortfolioPage', 'translations'], { nsMode: 'fallback' });
     const { userAddress } = useAuth();
     const [claimedNftsId, setClaimedNftsId] = useState(undefined);
     const { data = [], isLoading } = useUserPageNfts('ALL-CLASSES', userAddress, { claimedNftsId });
@@ -196,13 +200,13 @@ const SelectAnimalModal = (): JSX.Element => {
     return (
         <Modal isOpen={isOpen} size="xl" toggle={onCloseModal}>
             <ModalHeader toggle={onCloseModal}>
-                <Trans i18nKey={`artefacts.types.${lowerCaseType}.title`} />
+                <Trans ns="ArtefactsTypes" i18nKey={`${lowerCaseType}.title`} />
             </ModalHeader>
 
             <ModalBody>
                 <div className={st['selectDuckModal-textContainer']}>
                     <span>
-                        <Trans i18nKey={`artefacts.types.${lowerCaseType}.description`} />
+                        <Trans ns="ArtefactsTypes" i18nKey={`${lowerCaseType}.description`} />
                     </span>
                     <span className={st.chooseDuckText}>
                         <Trans i18nKey="common.choose_arkimal" />
@@ -242,7 +246,7 @@ const SelectAnimalModal = (): JSX.Element => {
                                     {animal.farmingParams &&
                                         'estimatedBasePowerFromHeight' in animal?.farmingParams && (
                                             <span className={st.potionCalculation}>
-                                                {t('portfolio.expected_fp_potion_text', {
+                                                {t('expected_fp_potion_text', {
                                                     farmingPower: animal.farmingParams.estimatedBasePowerFromHeight,
                                                 })}
                                             </span>
@@ -254,7 +258,7 @@ const SelectAnimalModal = (): JSX.Element => {
 
                 {animals.length === 0 && (
                     <Alert color="warning text-center">
-                        <Trans i18nKey="portfolio.no_proper_arkimal" />
+                        <Trans i18nKey="no_proper_arkimal" ns="PortfolioPage" />
                     </Alert>
                 )}
             </ModalBody>

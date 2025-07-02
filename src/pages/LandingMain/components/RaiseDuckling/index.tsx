@@ -17,14 +17,14 @@ interface Props {
 }
 
 const RaiseDuckling = forwardRef<HTMLDivElement, Props>(({ id }, ref): JSX.Element => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('LandingMainPage');
     const dollarPrice = useDollarPrice();
 
     return (
         <section id={id} ref={ref} className={cn(commonSt.section, 'ui-section', 'js-snap-section')}>
-            <h2 className={commonSt.title}>{t('landing_main.raise_duckling.title')}</h2>
+            <h2 className={commonSt.title}>{t('raise_duckling.title')}</h2>
 
-            <p className={cn(commonSt.text, st.text)}>{t('landing_main.raise_duckling.text')}</p>
+            <p className={cn(commonSt.text, st.text)}>{t('raise_duckling.text')}</p>
 
             <DucklingLifecycle className={st.ducklingContainer} />
 
@@ -39,7 +39,7 @@ const RaiseDuckling = forwardRef<HTMLDivElement, Props>(({ id }, ref): JSX.Eleme
             </div>
 
             <Button external size="big" className={cn(commonSt.button, st.button)} href={ROUTES.HATCH_DUCK}>
-                {t('landing_main.raise_duckling.button')}
+                {t('raise_duckling.button')}
             </Button>
         </section>
     );

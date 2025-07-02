@@ -1,5 +1,5 @@
 import { useMemo, VFC } from 'react';
-import { Trans } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 
 import Text from '$/components/common/Text';
 import HuntText from '$/components/duck-hunt/HuntText';
@@ -11,7 +11,7 @@ import st from './ThirdStep.module.scss';
 
 const ThirdStep: VFC = () => {
     const { data: ducks = [] } = useMarketplaceDucks();
-
+    const { t } = useTranslation('DuckHunt');
     const filteredDucks = useMemo(() => ducks.slice(0, 10), [ducks]);
 
     return (
@@ -19,8 +19,8 @@ const ThirdStep: VFC = () => {
             <StepDescription
                 className={st.description}
                 number={3}
-                title="duck_hunt_landing.third_step.title"
-                text="duck_hunt_landing.third_step.description"
+                title="third_step.title"
+                text="third_step.description"
             />
 
             <div className={st.cardsViewport}>
@@ -34,11 +34,11 @@ const ThirdStep: VFC = () => {
             </div>
 
             <HuntText thin size="h4" className={st.apy}>
-                <Trans i18nKey="duck_hunt_landing.third_step.subsection.title" />
+                {t('third_step.subsection.title')}
             </HuntText>
 
             <Text as="p" color="yellow" className={st.meta}>
-                <Trans i18nKey="duck_hunt_landing.third_step.subsection.description" />
+                {t('third_step.subsection.description')}
             </Text>
         </div>
     );

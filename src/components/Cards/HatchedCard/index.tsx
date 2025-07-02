@@ -21,7 +21,7 @@ const HatchedCard: FC<IProps> = ({ duckClaimedSwalOptions, onClick, className, i
             className={cn(st.card, className)}
             cover={<img src="/ducks/hatched.svg" alt="Hatched duck" className={cn(st.img, imgClassName)} />}
             footer={{
-                text: <Trans i18nKey="duck_incubator.claim.claim_btn_ready" />,
+                text: <Trans ns="IncubatorComponent" i18nKey="claim.claim_btn_ready" />,
                 className: st.footer,
                 buttonClassName: st.btn,
             }}

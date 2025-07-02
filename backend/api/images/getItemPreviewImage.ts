@@ -7,7 +7,7 @@ import { escapeHtml } from '../common';
 import { API_URL } from '../../constants';
 
 import { getDuckPreviewColorSubstrate } from './utils/colorSubstrate';
-import { engLanguageFile, filesContent } from './utils/importFiles';
+import { engLanguageCustomFile, engLanguageFile, filesContent } from './utils/importFiles';
 import { getEggPrice, getWavesPrice } from './utils/tokenPrice';
 
 import { formatCurrency, renderImage } from './getDuckPreviewImage';
@@ -44,7 +44,7 @@ export const getItemPreviewImage = async (id: string): Promise<string | void | B
 
     const renderParams = {
         itemUrl: `${API_URL}/v1/images/${item.name}.svg`,
-        name: getNestedValue(engLanguageFile, `artefacts.types.${item.name}.title`),
+        name: getNestedValue(engLanguageCustomFile('ArtefactsTypes'), `${item.name}.title`),
         ...priceParams,
         priceInUsd: formatCurrency(priceParams.priceInUsd),
         substrateSVG: getDuckPreviewColorSubstrate('U'),

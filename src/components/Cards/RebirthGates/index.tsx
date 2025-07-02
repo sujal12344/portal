@@ -54,7 +54,7 @@ const animalRebirthService = {
 };
 
 const RebirthGates: FC<IProps> = ({ assetId, animalType, onRebirthClaim }) => {
-    const { t } = useTranslation();
+    const { t } = useTranslation(['ArtefactsTypes', 'translations'], { nsMode: 'fallback' });
     const path = ROUTES[`REBIRTH_${animalType}`];
     const { userAddress, authType } = useAuth();
     const { data: extraFee } = useOracleStaticValue('extraFee');
@@ -154,7 +154,7 @@ const RebirthGates: FC<IProps> = ({ assetId, animalType, onRebirthClaim }) => {
                         shape="rounded"
                     >
                         {t('rebirth.claim_using')}
-                        {t(`artefacts.types.art_gift_doubl.title`)}
+                        {t(`art_gift_doubl.title`)}
                     </Button>
                     <Button
                         className={st.claimButton}
@@ -163,7 +163,7 @@ const RebirthGates: FC<IProps> = ({ assetId, animalType, onRebirthClaim }) => {
                         shape="rounded"
                     >
                         {t('rebirth.claim_using')}
-                        {t(`artefacts.types.art_hwrescue.title`)}
+                        {t(`art_hwrescue.title`)}
                     </Button>
                     <Button
                         className={st.claimButton}
@@ -175,7 +175,7 @@ const RebirthGates: FC<IProps> = ({ assetId, animalType, onRebirthClaim }) => {
                         }}
                     >
                         {t('rebirth.claim_using')}
-                        {t(`artefacts.types.art_hwerase.title`)}
+                        {t(`art_hwerase.title`)}
                     </Button>
                 </div>
             ),

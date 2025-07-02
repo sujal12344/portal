@@ -31,7 +31,8 @@ const DailyEgg: FC<IProps> = ({ className }) => {
         <div className={className}>
             <Title as="p" size="h3" className={st.title}>
                 <Trans
-                    i18nKey="marketplace_rental.dailyEgg"
+                    ns="MarketplaceRentalPage"
+                    i18nKey="dailyEgg"
                     components={{ yellow: <Text color="yellow" /> }}
                     values={{
                         from: dailyEggFrom,

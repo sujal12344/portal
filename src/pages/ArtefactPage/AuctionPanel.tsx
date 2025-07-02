@@ -1,5 +1,5 @@
 import { ChangeEvent, useCallback } from 'react';
-import { Trans, useTranslation } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 import { Alert } from 'reactstrap';
 import { useRecoilState, useRecoilValue } from 'recoil';
 
@@ -22,7 +22,7 @@ import { fixedCurrency } from './utils';
 const AuctionPanel = (): JSX.Element | null => {
     const { artefact: item } = usePageData();
     const { data: feeAmount } = useOracleStaticValue('marketPlaceFeeArtefacts');
-    const { t } = useTranslation();
+    const { t } = useTranslation(['ArtefactsTypes', 'MarketplacePage', 'translations'], { nsMode: 'fallback' });
     const [initialPrice, setInitialPrice] = useRecoilState(initialPriceAtom);
     const [initialPriceInvalid, setInitialPriceInvalid] = useRecoilState(initialPriceInvalidAtom);
     const [instantPrice, setInstantPrice] = useRecoilState(instantPriceAtom);
@@ -63,26 +63,22 @@ const AuctionPanel = (): JSX.Element | null => {
     }
 
     const { name } = item;
-    const itemTitleKey = `artefacts.types.${name?.replaceAll('-', '_')?.toLowerCase()}.title`;
+    const itemTitleKey = `${name?.replaceAll('-', '_')?.toLowerCase()}.title`;
 
     return (
         <div className="main-info">
             <div className="main-info__header">
-                <h2 className="main-info__title">
-                    <Trans i18nKey="duckpage.start_auction" />
-                </h2>
+                <h2 className="main-info__title">{t('start_auction')}</h2>
             </div>
             <div className="main-info__address">
-                <Trans i18nKey="common.for" /> {t(itemTitleKey)}
+                {t('common.for')} {t(itemTitleKey)}
             </div>
             <div className="send-block">
                 <Alert color="info text-center" style={{ fontSize: '16px' }}>
-                    <Trans i18nKey="artefact.fee_warning" values={{ feeAmount: convertMarketplaceFee(feeAmount) }} />
+                    {t('artefact.fee_warning', { feeAmount: convertMarketplaceFee(feeAmount) })}
                 </Alert>
 
-                <label htmlFor="initial-price">
-                    <Trans i18nKey="marketplace.duck_item.initial_price" />
-                </label>
+                <label htmlFor="initial-price">{t('duck_item.initial_price')}</label>
                 <div className="input-group ">
                     <input
                         type="number"
@@ -104,11 +100,11 @@ const AuctionPanel = (): JSX.Element | null => {
                     </div>
                 </div>
                 <small id="initial-price-helper" className="form-text send-block__note">
-                    <Trans i18nKey="marketplace.duck_item.initial_price_description" />
+                    {t('duck_item.initial_price_description')}
                 </small>
 
                 <label htmlFor="instant-price" style={{ marginTop: '24px' }}>
-                    <Trans i18nKey="duckpage.auction.buyout_price" />
+                    {t('auction.buyout_price')}
                 </label>
                 <div className="input-group ">
                     <input
@@ -131,11 +127,11 @@ const AuctionPanel = (): JSX.Element | null => {
                     </div>
                 </div>
                 <small id="instant-price-helper" className="form-text send-block__note">
-                    <Trans i18nKey="duckpage.auction.buyout_price_description" />
+                    {t('auction.buyout_price_description')}
                 </small>
 
                 <label htmlFor="instant-price" style={{ paddingTop: '24px' }}>
-                    <Trans i18nKey="duckpage.auction.comment_label" />
+                    {t('auction.comment_label')}
                 </label>
                 <textarea
                     disabled={disabledForm}
@@ -144,9 +140,7 @@ const AuctionPanel = (): JSX.Element | null => {
                     className="form-control"
                     name="comment"
                 />
-                <span className="form-text send-block__note">
-                    <Trans i18nKey="duckpage.auction.comment_description" />
-                </span>
+                <span className="form-text send-block__note">{t('auction.comment_description')}</span>
 
                 <Labeled i18nKey="common.transaction_fee" value={fixedCurrency(0.005, 'WAVES')} />
             </div>

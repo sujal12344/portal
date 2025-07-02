@@ -16,7 +16,7 @@ import { cardsData } from './config';
 const HatchDuckPage: FC = () => {
     const { userAddress } = useAuth();
     const [babyDucks, setBabyDucks] = useState([] as Duckling[]);
-    const { t } = useTranslation();
+    const { t } = useTranslation('HatchPage');
 
     const links = [
         {
@@ -28,7 +28,7 @@ const HatchDuckPage: FC = () => {
             url: 'hatch_duck.links.get_strong_duck.link',
         },
         {
-            title: 'hatch_duckling.full_guide',
+            title: 'hatch_duck.full_guide',
             url: 'guide.grow_link',
         },
     ];
@@ -38,9 +38,9 @@ const HatchDuckPage: FC = () => {
             <p className={st.text}>{t('hatch_duck.p2_white')}</p>
             <div className={st.text}>
                 <ol className={st.list}>
-                    <li className={st.item}>{t('hatch_duckling.steps.1')}</li>
-                    <li className={st.item}>{t('hatch_duckling.steps.2')}</li>
-                    <li className={st.item}>{t('hatch_duckling.steps.3')}</li>
+                    <li className={st.item}>{t('hatch_duck.steps.1')}</li>
+                    <li className={st.item}>{t('hatch_duck.steps.2')}</li>
+                    <li className={st.item}>{t('hatch_duck.steps.3')}</li>
                 </ol>
             </div>
         </>

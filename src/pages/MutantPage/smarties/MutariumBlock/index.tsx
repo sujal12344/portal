@@ -10,7 +10,7 @@ import st from './MutariumBlock.module.scss';
 import ShowMutarium from './ShowMutarium';
 
 const SandBlock: FC = () => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalPage');
 
     const { userHasMutariums, mutariumColor: backgroundColor, mutariumColorLetter } = useContext(MutariumContext);
 
@@ -22,11 +22,11 @@ const SandBlock: FC = () => {
 
             <Title as="p" size="h2" className={cn(st.perchTitle, { [st.noPerchText]: !userHasMutariums })}>
                 {userHasMutariums
-                    ? t('turtle_page.farming_tab.beach.with_beach_title')
-                    : t('turtle_page.farming_tab.beach.without_beach_title')}
+                    ? t('farming_tab.beach.with_beach_title')
+                    : t('farming_tab.beach.without_beach_title')}
             </Title>
 
-            {!userHasMutariums && <p>{t('turtle_page.farming_tab.beach.without_beach_text')}</p>}
+            {!userHasMutariums && <p>{t('farming_tab.beach.without_beach_text')}</p>}
         </ContentBlock>
     );
 };

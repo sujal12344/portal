@@ -24,7 +24,7 @@ interface IButtonStats {
 }
 
 const ClaimRewardsButton = ({ className }: IButtonStats): JSX.Element | null => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('PortfolioPage');
     const { pathname } = useLocation();
     const [, , , animal, tab] = pathname.split('/');
     const { data: availableToClaim = int(0) } = useTurtleFarmingStats();
@@ -94,8 +94,8 @@ const ClaimRewardsButton = ({ className }: IButtonStats): JSX.Element | null => 
         try {
             setIsClaiming(true);
             const txs = await authService.massClaimRewards(authType, extraFee, nftsToClaim, farmingType);
-            showSuccessMessage(t, 'portfolio.successfully_claimed_asset', {
-                asset: farmingType === undefined ? 'VEGG' : AnimalCalls[farmingType].farmingAsset,
+            showSuccessMessage(t, 'successfully_claimed_asset', {
+                asset: farmingType === undefined ? 'vEGG' : AnimalCalls[farmingType].farmingAsset,
             });
             await transactionService.waitForMultipleTxs(txs.map((tx) => tx.id));
             const assetsIds = nftsToClaim.map((nft) => nft.assetId).join();
@@ -128,14 +128,14 @@ const ClaimRewardsButton = ({ className }: IButtonStats): JSX.Element | null => 
             className={className}
             onClick={animal === 'turtles' ? onClaimRewardsTurtle : onClaimRewards}
         >
-            {animal === 'turtles' ? t('portfolio.claim_rewards_turtle') : t('portfolio.claim_rewards')}
+            {animal === 'turtles' ? t('claim_rewards_turtle') : t('claim_rewards')}
         </Button>
     );
 
     return (
         <Tooltip position="top" isHideTooltip={animal === 'turtles'} target={ClaimButtom}>
-            {t('portfolio.claim_btn_warning', { value: MINIMUM_TO_CLAIM_ASSETS })}
-            {tab.includes('mutants') && t('portfolio.claim_btn_warning_feed')}
+            {t('claim_btn_warning', { value: MINIMUM_TO_CLAIM_ASSETS })}
+            {tab.includes('mutants') && t('claim_btn_warning_feed')}
         </Tooltip>
     );
 };

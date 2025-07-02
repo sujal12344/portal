@@ -20,14 +20,21 @@ const WelcomeView: FC<Props> = ({ title, className }) => (
     <WelcomeContent title={title} className={className}>
         <UserExperience />
         <TaskButton />
-        <WelcomeLink href={generatePath(ROUTES.GUIDE)} title="portfolio.empty.guide" icon={guideIcon} color="violet" />
+        <WelcomeLink
+            href={generatePath(ROUTES.GUIDE)}
+            title="empty.guide"
+            ns="PortfolioPage"
+            icon={guideIcon}
+            color="violet"
+        />
         <WelcomeLink
             href={generatePath(ROUTES.MARKETPLACE_OFFERS)}
-            title="portfolio.empty.buy"
+            title="empty.buy"
+            ns="PortfolioPage"
             icon={marketplaceIcon}
             color="pink"
         />
-        <WelcomeLink href={ROUTES.HATCH_DUCK} title="portfolio.empty.hatch" icon={eggsIcon} color="yellow" />
+        <WelcomeLink href={ROUTES.HATCH_DUCK} title="empty.hatch" ns="PortfolioPage" icon={eggsIcon} color="yellow" />
     </WelcomeContent>
 );
 

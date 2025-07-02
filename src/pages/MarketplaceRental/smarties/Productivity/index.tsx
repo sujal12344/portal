@@ -56,7 +56,8 @@ const Productivity: FC<IProps> = ({ className }) => {
         <div className={className}>
             <Title as="p" size="h3" className={st.title}>
                 <Trans
-                    i18nKey="marketplace_rental.productivity"
+                    ns="MarketplaceRentalPage"
+                    i18nKey="productivity"
                     components={{ yellow: <Text color="yellow" /> }}
                     values={{
                         from: productivityFrom,

@@ -29,7 +29,7 @@ import { selectFarmingButtonText } from '$/pages/AnimalPage/config';
 
 const TabVeggFarming: FC<DuckTabsProps> = ({ data: duckDetails }: DuckTabsProps) => {
     const { nftId } = useParams<{ nftId: string }>();
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalPage');
     const { userHasPerches, changeNftId, perchColorLetter } = useContext(VPerchContext);
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress(duckDetails.owner);
     const { data: vPerchPrice } = useOracleStaticValue('veggPerchFee');
@@ -56,7 +56,8 @@ const TabVeggFarming: FC<DuckTabsProps> = ({ data: duckDetails }: DuckTabsProps)
             <Header
                 title={
                     <Trans
-                        i18nKey="duckpage.vegg_farming_tab.title"
+                        ns="AnimalPage"
+                        i18nKey="vegg_farming_tab.title"
                         components={{ span: <Text className={st.transparentBlack} /> }}
                     />
                 }
@@ -64,16 +65,14 @@ const TabVeggFarming: FC<DuckTabsProps> = ({ data: duckDetails }: DuckTabsProps)
             />
             <ContentBlock>
                 <Title as="h3" size="h3" className={st.title}>
-                    {t('duckpage.vegg_farming_tab.rules.title')}
+                    {t('vegg_farming_tab.rules.title')}
                 </Title>
                 <Title as="h3" size="h3" className={st.title}>
-                    <span className={st.lockedRule}>{t('duckpage.vegg_farming_tab.important')}</span>
+                    <span className={st.lockedRule}>{t('vegg_farming_tab.important')}</span>
                 </Title>
 
                 <BulletList items={GUIDE_TEXT} className={st.list} />
-                <ExternalLink href={t('duckpage.vegg_farming_tab.rules.guide_link')}>
-                    {t('duckpage.full_guide_link')}
-                </ExternalLink>
+                <ExternalLink href={t('vegg_farming_tab.rules.guide_link')}>{t('full_guide_link')}</ExternalLink>
             </ContentBlock>
             {isOwnedByCurrentAddress && (
                 <LockedIfBusy data={duckDetails}>
@@ -86,17 +85,17 @@ const TabVeggFarming: FC<DuckTabsProps> = ({ data: duckDetails }: DuckTabsProps)
                             onClick={userHasPerches ? handleSend : handleBuyAndSend}
                         >
                             {userHasPerches
-                                ? t('duckpage.farming_tab.button_free_text')
-                                : t(`duckpage.farming_tab.${selectFarmingButtonText(buyPrice, spentCoupons)}`, {
+                                ? t('farming_tab.button_free_text')
+                                : t(`farming_tab.${selectFarmingButtonText(buyPrice, spentCoupons)}`, {
                                       eggValue: toEggs(buyPrice as integer).toFixed(2),
                                       vEggsValue: toEggs(veggDiscountedPrice as integer).toFixed(2),
                                   })}
                         </Button>
                     ) : null}
                     <Text transparent as="p" align="center" size="small" className={st.warningText}>
-                        {!userHasPerches && t('duckpage.vegg_farming_tab.automatically_purchase')}
+                        {!userHasPerches && t('vegg_farming_tab.automatically_purchase')}
 
-                        <Text block>{t('duckpage.farming_tab.transaction_fee', { value: TRANSACTION_FEE })}</Text>
+                        <Text block>{t('farming_tab.transaction_fee', { value: TRANSACTION_FEE })}</Text>
                     </Text>
                 </LockedIfBusy>
             )}

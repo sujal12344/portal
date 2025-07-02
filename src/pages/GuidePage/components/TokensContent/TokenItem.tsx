@@ -9,7 +9,7 @@ interface Props {
 }
 
 const TokenItem = ({ imgSrc, type, title }: Props): JSX.Element => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('GuidePage');
 
     return (
         <div key={imgSrc} className={st.item}>
@@ -18,9 +18,9 @@ const TokenItem = ({ imgSrc, type, title }: Props): JSX.Element => {
             </div>
 
             <div>
-                <p className={st.title}>{title || t(`guide_page.content.metaverse.${type}.title`)}</p>
+                <p className={st.title}>{title || t(`content.metaverse.${type}.title`)}</p>
 
-                {t(`guide_page.content.metaverse.${type}.text`)}
+                {t(`content.metaverse.${type}.text`)}
             </div>
         </div>
     );

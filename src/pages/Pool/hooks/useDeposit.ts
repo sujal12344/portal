@@ -25,7 +25,7 @@ const useDeposit = (): {
     deposit: (payments: Array<{ assetId: string; amount: number }>, amm: string) => void;
 } => {
     const { authType, userAddress } = useAuth();
-    const { t } = useTranslation();
+    const { t } = useTranslation('PoolPage');
     const invalidateQueryCache = useInvalidateQueryCache(
         AMMStatsQueryKey(),
         userWavesBalanceQueryKey(userAddress),

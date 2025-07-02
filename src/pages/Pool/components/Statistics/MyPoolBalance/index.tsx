@@ -30,7 +30,7 @@ const MyPoolBalance: FC<Props> = ({
     disabled = false,
     userIndexStacked,
 }) => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('PoolPage');
     const [isDepositModalOpen, setIsDepositModalOpen] = useState(false);
     const [isWithdrawModalOpen, setIsWithdrawModalOpen] = useState(false);
 
@@ -53,7 +53,7 @@ const MyPoolBalance: FC<Props> = ({
 
     return (
         <div className={cn(st.container, 'pool-item-event', { [st.disabled]: disabled })}>
-            <div className={st.title}>{t('pool.main.my_pool_balance.title')}</div>
+            <div className={st.title}>{t('main.my_pool_balance.title')}</div>
 
             <div className={st.list}>
                 {balances.map((poolItem, index) => (
@@ -71,22 +71,22 @@ const MyPoolBalance: FC<Props> = ({
 
             <div className={st.info}>
                 <div className={st.infoItem}>
-                    <div className={st.infoLabel}>{t('pool.main.my_pool_balance.total_value')}</div>
+                    <div className={st.infoLabel}>{t('main.my_pool_balance.total_value')}</div>
                     <div className={st.infoValue}>${shareValue.toFixed(2)}</div>
                 </div>
 
                 <div className={st.infoItem}>
-                    <div className={st.infoLabel}>{t('pool.main.my_pool_balance.share_of_pool')}</div>
+                    <div className={st.infoLabel}>{t('main.my_pool_balance.share_of_pool')}</div>
                     <div className={st.infoValue}>{`${(share * 100).toFixed(2)}%` || '-'}</div>
                 </div>
             </div>
 
             <div className={st.actionButton}>
                 <Button className={st.button} color="white" onClick={handleWithdrawButtonClick} disabled={disabled}>
-                    <Trans i18nKey="pool.main.my_pool_balance.withdraw" />
+                    <Trans ns="PoolPage" i18nKey="main.my_pool_balance.withdraw" />
                 </Button>
                 <Button className={st.button} color="yellow" onClick={handleDepositButtonClick} disabled={disabled}>
-                    <Trans i18nKey="pool.main.my_pool_balance.deposit" />
+                    <Trans ns="PoolPage" i18nKey="main.my_pool_balance.deposit" />
                 </Button>
             </div>
             <DepositModal

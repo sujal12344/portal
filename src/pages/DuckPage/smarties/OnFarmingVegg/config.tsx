@@ -1,4 +1,4 @@
-import { TFunction } from 'react-i18next';
+import { TFunction, Trans } from 'react-i18next';
 
 import { IDuckDetailsLocked } from '$shared/types/ducks';
 
@@ -13,15 +13,15 @@ export const getStatistics = ({ data, t }: { data: IDuckDetailsLocked; t: TFunct
     const { veggFarmingParams, veggFarmingPower } = data || {};
     return [
         {
-            title: t('duckpage.main_tab.on_farming.statistics.farming_power'),
+            title: t('main_tab.on_farming.statistics.farming_power'),
             value: `${veggFarmingPower || 0} Farming Power`,
         },
         {
-            title: t('duckpage.main_tab.on_farming.statistics.total_claimed'),
+            title: t('main_tab.on_farming.statistics.total_claimed'),
             value: `${(veggFarmingParams?.claimed || 0) / 1e8} VEGG`,
         },
         {
-            title: t('duckpage.main_tab.on_farming.statistics.to_be_claimed'),
+            title: t('main_tab.on_farming.statistics.to_be_claimed'),
             value: `${(getToClaim(veggFarmingParams?.toClaim) / 1e6).toFixed(4)} VEGG`,
         },
     ];
@@ -36,10 +36,10 @@ export const getSuccessClaimMessage = ({ transaction, t }: IGetSuccessClaimMessa
     title: `Hooray!`,
     html: (
         <div>
-            {t('duckpage.farming.successfully_claimed_vegg')}
+            {t('main_tab.on_farming.successfully_claimed', { asset: 'vEGGs' })}
             <br />
             <a href={getWavesExplorerLink(transaction.id)} target="_blank" rel="noreferrer">
-                {t('portfolio.transaction_link')}
+                <Trans i18nKey="transaction_link" ns="PortfolioPage" />
             </a>
         </div>
     ),

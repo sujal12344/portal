@@ -14,7 +14,7 @@ interface IProps {
 }
 
 const TypeButton: FC<IProps> = ({ disabled, type }) => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('MarketplacePage');
     const { currentParam, handleChangeParam } = useFilters('itemType');
 
     const handleClick = useEffectiveCallback(() => handleChangeParam(type));
@@ -28,7 +28,7 @@ const TypeButton: FC<IProps> = ({ disabled, type }) => {
             })}
             onClick={handleClick}
         >
-            {t(`marketplace.things.${type}`)}
+            {t(`things.${type}`)}
         </button>
     );
 };

@@ -102,10 +102,10 @@ export const timePeriodTitle = (t: TFunction<'translation', undefined>) => {
 
     switch (period) {
         case 'allTime':
-            return t('statistics.all_time');
+            return t('all_time');
         case 'lastMonth':
-            return t('statistics.last_month');
+            return t('last_month');
         case 'last24h':
-            return t('statistics.last_24_hours');
+            return t('last_24_hours');
     }
 };

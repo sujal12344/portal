@@ -10,12 +10,12 @@ interface IProps {
 }
 
 const CardDuckHunt: FC<IProps> = ({ eggsPerDay }) => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('MarketplacePage');
 
     return (
         <p className={st.duckHunt}>
             <span className={st.title}>
-                <span className={st.titleText}>{t('marketplace.card_content.duckhunt.per_day')}</span>
+                <span className={st.titleText}>{t('card_content.duckhunt.per_day')}</span>
             </span>
 
             <Title as="span" size="h3">

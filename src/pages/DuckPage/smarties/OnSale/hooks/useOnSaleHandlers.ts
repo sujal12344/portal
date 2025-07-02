@@ -31,7 +31,7 @@ type TUseOnSaleHandlers = {
 const useOnSaleHandlers = (setTs: SetterOrUpdater<number | undefined>): TUseOnSaleHandlers => {
     const navigate = useNavigate();
     const { nftId } = useParams<{ nftId: string }>();
-    const { t } = useTranslation();
+    const { t } = useTranslation(['AnimalPage', 'translations'], { nsMode: 'fallback' });
     const { pathname } = useLocation();
     const animalType = pathname.split('/')[1].toUpperCase() as AnimalType;
     const { data: auctionData } = useAuctionData(nftId!);
@@ -51,7 +51,7 @@ const useOnSaleHandlers = (setTs: SetterOrUpdater<number | undefined>): TUseOnSa
             await waitForTransaction();
             setTs(new Date().getTime());
 
-            showSuccessMessage(t, 'duckpage.auction.canceled_auction');
+            showSuccessMessage(t, 'auction.canceled_auction');
         } catch (err) {
             showError(err, t);
         }
@@ -87,7 +87,7 @@ const useOnSaleHandlers = (setTs: SetterOrUpdater<number | undefined>): TUseOnSa
             setTs(new Date().getTime());
             navigate(route);
 
-            showSuccessMessage(t, 'duckpage.auction.bid_accepted');
+            showSuccessMessage(t, 'auction.bid_accepted');
         } catch (err) {
             showError(err, t);
         }
@@ -112,7 +112,7 @@ const useOnSaleHandlers = (setTs: SetterOrUpdater<number | undefined>): TUseOnSa
             setTs(new Date().getTime());
             navigate(route);
 
-            showSuccessMessage(t, 'duckpage.auction.bought_instantly');
+            showSuccessMessage(t, 'auction.bought_instantly');
         } catch (err) {
             showError(err, t);
         }

@@ -16,7 +16,7 @@ interface IProps {
 }
 
 const DuckTags: FC<IProps> = ({ className, data, size = 'small', tagClassName }) => {
-    const { t } = useTranslation();
+    const { t } = useTranslation(['PortfolioPage', 'translations'], { nsMode: 'fallback' });
     return (
         <div className={cn(st.tags, className)}>
             {getTags({ ...data, t }).map(({ isRender, content, id, mod, tooltipText, theme }) => {

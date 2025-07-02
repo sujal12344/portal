@@ -32,7 +32,7 @@ type LevelInfo = {
 };
 
 export default function useLevelInfo(): LevelInfo {
-    const { t } = useTranslation();
+    const { t } = useTranslation('DuckHunt');
     const authType = useSelector(authTypeSelector);
     const [isLevelUpLoading, setLevelUpLoading] = useState(false);
     const [isResetSkillsLoading, setResetSkillsLoading] = useState(false);
@@ -60,7 +60,7 @@ export default function useLevelInfo(): LevelInfo {
             await sleep(500);
             await Promise.all([refetchUserInfo(), refetchUserSkills()]);
 
-            showSuccessMessage(t, 'duck_hunt.notifications.level_up_success');
+            showSuccessMessage(t, 'notifications.level_up_success');
         } catch (err) {
             showError(err, t);
         } finally {
@@ -84,7 +84,7 @@ export default function useLevelInfo(): LevelInfo {
                 await sleep(500);
                 await refetchUserSkills();
 
-                showSuccessMessage(t, 'duck_hunt.notifications.skills_reset_success');
+                showSuccessMessage(t, 'notifications.skills_reset_success');
             } catch (err) {
                 showError(err, t);
             } finally {

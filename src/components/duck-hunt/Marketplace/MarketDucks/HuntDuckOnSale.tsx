@@ -26,7 +26,7 @@ interface Props {
 
 const HuntDuckOnSale = ({ duck, disabled, className }: Props): JSX.Element => {
     const navigate = useNavigate();
-    const { t } = useTranslation();
+    const { t } = useTranslation('MarketplacePage');
     const location = useLocation();
     const { data: eggBalance = 0 } = useEggBalance();
     const { data: eggPrice = 0 } = useEggPrice();
@@ -47,7 +47,7 @@ const HuntDuckOnSale = ({ duck, disabled, className }: Props): JSX.Element => {
                 AnimalType.DUCKS,
             );
             await waitForTransaction();
-            showSuccessMessage(t, 'duckpage.auction.bought_instantly');
+            showSuccessMessage(t, 'auction.bought_instantly');
 
             navigate(ROUTES.HUNT_NEED_DUCK_MY_DUCKS);
         } catch (e) {

@@ -21,7 +21,7 @@ interface ApiResponse {
 }
 
 const Ranking: FC = () => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('StatisticsPage');
     const [rankingData, setRankingData] = useState<RankingItem[]>([]);
     const [currentPage, setCurrentPage] = useState(1);
     const [loading, setLoading] = useState(true);
@@ -89,11 +89,11 @@ const Ranking: FC = () => {
 
     return (
         <div className={st.container}>
-            <h2 className={st.label}>{t('statistics.experience_ranking.title')}</h2>
+            <h2 className={st.label}>{t('experience_ranking.title')}</h2>
 
             <div className={st.table}>
                 {loading && <Spinner color="dark">{t('common.loading')}...</Spinner>}
-                {error && <div className={st.noData}>{t('statistics.experience_ranking.error')}</div>}
+                {error && <div className={st.noData}>{t('experience_ranking.error')}</div>}
                 {!loading && !error && rankingData.length > 0 && (
                     <Table bordered responsive hover variant="dark">
                         <thead>

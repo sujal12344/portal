@@ -1,0 +1,88 @@
+{
+    "notification": "Do not forget to feed your duckling on a daily basis!",
+    "laps_ago": "laps ago",
+    "feed": "Feed",
+    "infant": "Infant",
+    "baby": "Baby",
+    "kid": "Kid",
+    "teen": "Teen",
+    "adult": "Adult",
+    "probability_title": "Genesis Duck Probability",
+    "fight": "Go Fight!",
+    "buy_feed": "Feed",
+    "pay_in": "Pay in",
+    "amount": "Amount",
+    "grow_up": "Grow up",
+    "grow_up_to": "Grow up to",
+    "turn_into_duck": "Turn duckling into a Duck",
+    "turn_into_duck_text": "The duckling will be turned in one of ducks. Process will take about 2 minutes. Fee is 0.005 WAVES.",
+    "turn_into_duck_with_freegene": "Turn duckling into a Duck using free gene",
+    "turn_into_duck_with_fixgene": "Turn duckling into a Duck using fix gene",
+    "tags": {
+        "genesis": "Genesis",
+        "blacklisted": "Blacklisted"
+    },
+    "blocks": {
+        "free_duckling": {
+            "title": "Free Duckling",
+            "text": "Free duckling which can will become NFT after first feed"
+        },
+        "feeding_rules": {
+            "title": "Feeding Rules",
+            "steps": {
+                "0": "You need to feed your duckling to raise them into an adult genesis duck.",
+                "1": "You can buy feed with EGGs up to a certain limit.",
+                "2": "The available feed is limited by the EGG or Share Tokens amount equivalent to what’s been earned by fighting in the last 48 hours.",
+                "3": "After you start raising your duckling, you will need to feed it every 48 hours. Otherwise, it will be losing 0.1% of growth every 24 hours."
+            },
+            "steps_bred": {
+                "0": "You need to feed your duckling to raise them into an adult duck.",
+                "1": "You can feed with SPICEs with no limit."
+            },
+            "steps_spice": {
+                "0": "You need to feed your duckling to raise them into an adult genesis duck.",
+                "1": "You can feed with SPICEs up to a certain limit.",
+                "2": "The available feed is limited by the SPICE amount equivalent to what’s been earned by playing Duck Hunt game."
+            },
+            "guide": "Full Guide"
+        },
+        "current_level": {
+            "title": "Current level"
+        },
+        "feed_limit": {
+            "title": "Feed Limit",
+            "action": "Increase",
+            "duck_hunt": "Collect in Hunt",
+            "store": "Buy in Store",
+            "select_feed": "Select Feed Limit",
+            "use_feed": "Use feed"
+        }
+    },
+    "errors": {
+        "should_be_positive": "Invalid amount of EGG, it should be positive",
+        "max": "Invalid amount of EGG, to feed for more than {{maxToFeed}} please earn in the Play To earn section",
+        "no_eggs": "You don't have enough EGG to feed, your current balance is {{eggBalance}}",
+        "invalid_number": "Invalid number, do not feed your duckling more than for 100%, it's very unhealthy"
+    },
+    "feed_modal": {
+        "never_feed": "Was never fed and not growing",
+        "fed_last_time": "Fed last time",
+        "text": "A duckling which was fed once should be fed every 4 laps, otherwise it will lose 1% every 4 laps.",
+        "remember": "Remember!",
+        "your_earned_p1": "The number of your earned in",
+        "your_earned_p2": "",
+        "play_to_earn_link_text": "Play To Earn",
+        "egg_balance": "Your EGG balance:",
+        "max_to_feed": "Max EGG to feed:",
+        "current_lvl": "Current level:",
+        "new_lvl": "New level:"
+    },
+    "ducklings": {
+        "feed": "Feed {{ducklingName}}",
+        "create_free": "Hatch a duckling",
+        "feed_success": "You just successfully fed your duckling!",
+        "turn_into_duck_started": "The process of turning duckling into duck started! See the progress in incubator.",
+        "create_free_description": "Free duckling will get a name when you feed it",
+        "turned_into_duck": "Congratulations duckling turned into a Duck."
+    }
+}

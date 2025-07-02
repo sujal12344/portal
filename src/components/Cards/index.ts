@@ -13,7 +13,6 @@ export { default as HatchedCard } from './HatchedCard';
 export { default as HatchedTurtleCard } from './HatchedTurtleCard';
 export { default as HatchingCard } from './HatchingCard';
 export { default as HatchingTurtleCard } from './HatchingTurtleCard';
-export { default as LootBox } from './LootBox';
 export { default as MetaverseCard } from './MetaverseCard';
 export { default as NewsCard } from './NewsCard';
 export { default as RebirthGates } from './RebirthGates';

@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import { Trans } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 
 import { DucklingCard } from '$/components/Cards';
 import Modal from '$/components/common/Modal';
@@ -10,6 +10,7 @@ import { breedingContext } from '../../context';
 import st from './BornDucklingModal.module.css';
 
 const BornDucklingModal = (): JSX.Element => {
+    const { t } = useTranslation('AnimalBreedingPage');
     const { setSelectedFirstAnimal, setSelectedSecondAnimal, bornDuckling, setBornDuckling } =
         useContext(breedingContext);
     const discardSelectedDucks = useEffectiveCallback(() => {
@@ -27,7 +28,7 @@ const BornDucklingModal = (): JSX.Element => {
     return (
         <Modal isShown={isOpen} overlayClassName={st.overlay} onClose={handleClose}>
             <Title size="h2" className={st.title}>
-                <Trans i18nKey="breeding.born_duckling_modal.title" />
+                {t('components.born_duckling_modal.title')}
             </Title>
 
             {!!bornDuckling && <DucklingCard duckling={bornDuckling} />}

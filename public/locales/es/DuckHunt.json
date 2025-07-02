@@ -1,0 +1,225 @@
+{
+    "skills": {
+        "magnetism": {
+            "title": "Magnetismo",
+            "tooltip": "El magnetismo es un efecto adicional que hará que tus Golden Eggs aparezcan más cerca de ti",
+            "bonus": "{{value}}m más cerca"
+        },
+        "hatching": {
+            "title": "Incubación adicional",
+            "tooltip": "La incubación aumenta el número de huevos que puedes incubar sin añadir nuevos patos al juego",
+            "bonus": "{{value}} huevos"
+        },
+        "stealing": {
+            "title": "Robo",
+            "tooltip": "El robo aumenta tu probabilidad de robar una recompensa del huevo de otra persona",
+            "bonus": "{{value}}% de probabilidad"
+        }
+    },
+    "boosters": {
+        "ART-SNOWBALL": {
+            "title": "Bola de nieve",
+            "tooltip": "Las bolas de nieve congelan todos los huevos en un radio de 5 km a la redonda.",
+            "bonus": "Congela todos los huevos en un radio de 5 km a la redonda"
+        },
+        "ART-GNGR_BREAD": {
+            "title": "Galleta de jengibre",
+            "tooltip": "Las galletas de jengibre hacen que todos tus patos vuelen en un radio de 1 km a tu alrededor",
+            "bonus": "Hace que todos tus patos vuelen en un radio de 1 km a tu alrededor"
+        },
+        "ART-TINSEL": {
+            "title": "Espumillón",
+            "tooltip": "El espumillón hace que todos tus patos pongan un huevo al instante.",
+            "bonus": "Hace que todos tus patos pongan un huevo al instante."
+        },
+        "ART-STINSEL": {
+            "title": "Super Espumillón",
+            "tooltip": "El super espumillón hace que todos tus patos pongan múltiples huevos al instante.",
+            "bonus": "Hace que todos tus patos pongan múltiples huevos al instante."
+        },
+        "ART-XTINSEL": {
+            "title": "Espumillón Extremo",
+            "tooltip": "El espumillón extremo hace que todos tus patos pongan muchos huevos al instante.",
+            "bonus": "Hace que todos tus patos pongan muchos huevos al instante."
+        }
+    },
+    "dialog": {
+        "stealing": {
+            "title": "Robo",
+            "description": "Aumenta tu probabilidad de robar una recompensa del huevo de otra persona",
+            "bonus": "+{{bonus}}%"
+        },
+        "magnetism": {
+            "title": "Magnetismo",
+            "description": "Efecto adicional que hará que tus Golden Eggs aparezcan más cerca de ti",
+            "bonus": "+{{bonus}}m más cerca"
+        },
+        "hatching": {
+            "title": "Incubación",
+            "description": "Aumenta el número de huevos que puedes incubar sin patos",
+            "bonus": "+{{bonus}} huevos por día"
+        }
+    },
+    "map": {
+        "notifications": {
+            "duck_shown": "¡Tus patos ahora son visibles para todos los demás jugadores!"
+        }
+    },
+    "skillTree": {
+        "btn": "Árbol de habilidades",
+        "points": "({{count}} punto)",
+        "points_plural": "({{count}} puntos)"
+    },
+    "notifications": {
+        "skills_reset_success": "Has restablecido tus habilidades con éxito",
+        "skills_reset_failure": "Algo salió mal. Por favor, contacta con el servicio de atención al cliente para más detalles.",
+        "level_up_success": "Has comprado un nuevo nivel con éxito",
+        "level_up_failure": "Algo salió mal. Por favor, contacta con el servicio de atención al cliente para más detalles."
+    },
+    "pets": {
+        "bonuses": {
+            "additional_limit": "Límite adicional",
+            "additional_capacity": "Capacidad adicional",
+            "additional_range_pinguin": "Rango adicional Pingüino",
+            "additional_range_sledge": "Rango adicional Trineo",
+            "additional_range_bunny": "Rango adicional Conejo",
+            "additional_steal": "Robo adicional",
+            "easter_egg_catch_bonus": "Bono de captura de huevo de Pascua",
+            "no_bonus": "Sin bonificaciones de mascotas",
+            "increase_size_rope": "Aumentar tamaño de la cuerda",
+            "full_range": "Rango completo"
+        }
+    },
+    "footer": {
+        "visible_eggs": {
+            "button_text": "Huevos visibles",
+            "modal_title": "Cantidad de huevos mostrados",
+            "golden_eggs_range": "Golden Eggs",
+            "purple_eggs_range": "Huevos Morados"
+        }
+    },
+    "join": "Unirse",
+    "login": "Conectarse",
+    "intro": {
+        "timer_caption": "Lanzamiento en",
+        "caption": "Busca recompensas ocultas a tu alrededor en realidad aumentada"
+    },
+    "description": {
+        "text": "UNA EXPERIENCIA<br/>TOTALMENTE NUEVA<br/><g>QUE COMBINA JUEGOS PLAY2EARN,</g><br/><p>BLOCKCHAIN,</p> <b>NFTS,</b><br/><y>Y TECNOLOGIA AR</y>",
+        "link": "APRENDE CÓMO<br/>EMPEZAR"
+    },
+    "first_step": {
+        "title": "Empezar gratis",
+        "description": "Eres el centro de la acción. Abre el juego y caza con tu teléfono para encontrar Golden EGGs escondidos a tu alrededor. Tu objetivo es cazarlos antes de que se acabe el tiempo. Como nuevo jugador obtienes 3 Golden EGGs gratis para empezar. Si ya tienes un duck, puedes cazar 7 EGGs al día."
+    },
+    "second_step": {
+        "title": "Obtenga recompensas",
+        "description": "Cada Golden EGG que encuentres puede traerte varios patos NFT como: pato estéril, o pato NFT, específico para tu región. También puedes conseguir tokens SPICE o un objeto de inventario que podrás usar en el metaverso de los patos de Waves para sobrecargar las recompensas o vender en el Mercado.",
+        "cards": {
+            "token": {
+                "title": "$SPICE",
+                "subtitle": "nuevo token de recompensa"
+            },
+            "local_legend": {
+                "title": "Leyenda local",
+                "subtitle": "Un pato sólo para regiones"
+            },
+            "unique": {
+                "title": "Zoe pato",
+                "subtitle": "colaboración con artistas"
+            },
+            "genesis": {
+                "title": "Duck NFT",
+                "subtitle": "genesis patos"
+            },
+            "duckling": {
+                "title": "Patito NFT",
+                "subtitle": "20% patito"
+            },
+            "earn": {
+                "title": "Un APY de hasta el 300%",
+                "subtitle": "en $SPICE"
+            }
+        }
+    },
+    "about_spice": {
+        "caption": "¿Qué es el",
+        "title": "token SPICE",
+        "description": "<p>Presentamos un nuevo token de recompensa. Atrapa e incuba Golden EGGs y recibe valiosos $SPICE. Usa el token para alimentar a tus patitos y convertirlos en poderosos ducks.</p><p>El token se lanzará con una emisión limitada de 1.000.000 $SPICE.</p>",
+        "link": "Más información"
+    },
+    "third_step": {
+        "title": "Obtener un pato",
+        "description": "Para seguir cazando, necesitarás un NFT de Arkimals. Compra uno en el mercado.",
+        "subsection": {
+            "title": "APY de hasta el 300% $spice",
+            "description": "La tasa anual equivalente es la tasa real de rendimiento de una inversión, basada en el precio de mercado del duck."
+        }
+    },
+    "metaverse": {
+        "title": "Repite y explora el metaverso",
+        "description": "Caza para entrar en el metaverso de Arkimals, un mundo online de juegos play2earn. Puedes usar tus recompensas en los juegos para luchar, competir o criar patos NFT y construir tu propio imperio de ducks.",
+        "link": "Más información"
+    },
+    "socials": {
+        "community": "Comunidad",
+        "twitter": "Twitter",
+        "telegram": "Telegram"
+    },
+    "common": {
+        "card": {
+            "reward": "Recompensa:",
+            "keys": {
+                "difficulty": "Dificultad:",
+                "kitNeeded": "Kit necesario:",
+                "time": "Tiempo:"
+            }
+        }
+    },
+    "header": {
+        "buttons": {
+            "submit": "Enviar"
+        }
+    },
+    "step_1": {
+        "title": "¿Quieres ganar $EGG y aparecer en la campaña de lanzamiento de la aplicación Waves Duck Hunt?",
+        "text": "Envíe un vídeo para tener la oportunidad de ganar.",
+        "buttons": {
+            "submit": "Enviar"
+        }
+    },
+    "step_2": {
+        "title": "¿Eres un cazador de patos al que le encantan Arkimals y quieres contárselo al mundo? ¡Queremos tu ayuda!",
+        "text": "Puedes ganar hasta $40 en $EGG si tu vídeo aparece en la campaña de lanzamiento de nuestra nueva aplicación móvil.",
+        "cards": {
+            "easy": {
+                "title": "Plantilla 1. Testimonio",
+                "values": {
+                    "difficulty": "Fácil",
+                    "kitNeeded": "Sólo tu teléfono",
+                    "time": "30 Segundos"
+                },
+                "text": "Sólo tienes que poner tu teléfono en modo horizontal y grabar un vídeo contándoselo al mundo:",
+                "item_1": "Cuánto amas Arkimals",
+                "item_2": "Alguna situación graciosa en la que te hayas visto envuelto mientras jugabas",
+                "item_3": "Alguna buena estrategia para cazar"
+            },
+            "hard": {
+                "title": "Plantilla 2. Juego activo",
+                "values": {
+                    "difficulty": "Difícil",
+                    "kitNeeded": "Tu teléfono, una videocámara y un soporte para tu cámara",
+                    "time": "1 Hora"
+                },
+                "text": "Queremos verte por el mundo jugando al juego, graba un breve vídeo de las diferentes etapas para atrapar un EGG y conseguir tus recompensas."
+            }
+        }
+    },
+    "step_3": {
+        "title": "Ayúdanos a lanzar la nueva aplicación móvil Waves Duck Hunt",
+        "text": "La primera aplicación móvil de realidad aumentada del mundo para jugar y ganar",
+        "buttons": {
+            "submit": "Envíe su vídeo ahora para tener la oportunidad de aparecer y ganar."
+        }
+    }
+}

@@ -1,0 +1,227 @@
+{
+    "full_guide": "A una Guía Completa",
+    "click_me": "Haz clic en mí",
+    "controls": {
+        "complete_first": "Completa la misión primero",
+        "need_waves": "No tienes WAVES para completar las misiones",
+        "slider_hint": "Desplázate para verlos todos"
+    },
+    "tooltips": {
+        "put_on_farming": "Pon tu {{animal}} en farming y gana {{asset}} pasivamente.",
+        "play_hunt": "Al añadir Gafas AR a tu pato, podrá jugar a Hunt y abrir huevos dorados con varias recompensas.",
+        "play_wars": "Con un manto, tu pato podrá jugar a nuestro juego de cartas, Duck Wars, y cultivarás vEggs, que son cupones en nuestro juego.",
+        "burn_on_rebirth": "Puedes quemar tu {{animal}} en Renacimiento para obtener una de las diversas recompensas disponibles. Con suficiente suerte, incluso un premio gordo.",
+        "mutant_genes": "{{gene}} significa gen {{letter}} de {{animal}}",
+        "text": {
+            "on_farming": "Poner en farming",
+            "play_hunt": "Jugar caza",
+            "rebirth": "Renacimiento"
+        }
+    },
+    "slides": {
+        "welcome": {
+            "title": "¡Bienvenido a Arkimals!",
+            "text": "¿No sabes por dónde empezar? Con la ayuda de nuestra comunidad, hemos preparado una breve guía para elegir tu primer Arkimal.",
+            "nav": {
+                "title": "Navegación",
+                "desktop": "Usa teclas de flecha<br />para navegar",
+                "mobile": "Usa deslizamiento derecho e izquierdo<br />para navegar"
+            },
+            "buttons": {
+                "go": "¡Vamos!",
+                "skip": "Saltar Tutorial"
+            }
+        },
+        "egg": {
+            "title": "Este es EGG",
+            "text_1": "Es el token principal del Metaverso Arkimals. Con el EGG, puedes comprar patitos y tortugas, criar tus Arkimals, comprar artículos utilizados para la agricultura, entre muchas otras cosas.",
+            "text_2": "El precio actual es"
+        },
+        "vegg": {
+            "title": "Este es vEGG",
+            "text_1": "Este es el cupón de nuestro juego, se adquiere a través de nuestra agricultura de vEGG y con él puedes realizar varias acciones que antes solo eran posibles gastando EGG."
+        },
+        "waves": {
+            "title": "Esto es WAVES",
+            "price": "El precio actual es",
+            "text_1": "WAVES es uno de los tokens utilizados para realizar acciones en el juego, al igual que EGG. Con WAVES, puedes comprar NFTs en el mercado a otros jugadores o en nuestra tienda.",
+            "text_2": "Nuestro juego está basado en la blockchain de WAVES, por lo que para cualquier acción que realices en él, necesitarás una pequeña cantidad para cubrir la tarifa de la blockchain.",
+            "text_3": "El precio de la tarifa suele ser de 0.005 WAVES (<text>${{amount}}</text>)."
+        },
+        "core_team_1": {
+            "title": "Y este es nuestro Equipo Principal"
+        },
+        "core_team_2": {
+            "title": "Y este es nuestro Equipo Principal",
+            "text": "Este es nuestro Escuadrón. Son los tatarabuelos de cada Arkimal en el Metaverso. Cada Arkimal en el juego tiene al menos un gen de uno de ellos."
+        },
+        "duck": {
+            "title": "El Pato",
+            "text_1": "El pato es el centro del Metaverso Arkimals. Lo necesitarás para realizar casi todas las acciones en la plataforma. Cada pato tiene un nombre y un número de serie."
+        },
+        "turtle": {
+            "title": "La Tortuga",
+            "text_1": "Las tortugas son las principales productoras de especias, al colocarlas en una playa puedes obtener especias para alimentar a los patitos. <br/><br/> A diferencia de los demás, las tortugas no tienen rareza."
+        },
+        "canine": {
+            "title": "El Canino",
+            "text_1": "Los perros son responsables de generar WAVES. En la plataforma, usamos waves como tarifa para cualquier transacción además de ser la moneda responsable de comprar cosas en el mercado."
+        },
+        "feline": {
+            "title": "El Felino",
+            "text_1": "Los felinos son una asociación con la comunidad de memes $PETE. Los felinos generan $PETE cuando se colocan en un Campo de Batalla. Para más información sobre $PETE visita: <tgLink href='https://t.me/JoinPete'>Chat del token Pete</tgLink>"
+        },
+        "eagle": {
+            "title": "El Águila",
+            "text_1": "Las Águilas son una asociación con el equipo de Puzzle Network. Cuando se colocan en un Garaje, las Águilas producirán $PUZZLE. Para más información sobre $PUZZLE visita: <tgLink href='https://t.me/puzzle_network'>Puzzle Network</tgLink>"
+        },
+        "mutant": {
+            "title": "El Mutante",
+            "text_1": "Los mutantes son animales especiales, descendientes de dos Arkimals obstinados distintos. Sus genes consisten en 16 caracteres, donde las posiciones impares indican de quién se heredó el gen, y las posiciones pares representan el gen heredado en sí. <br/><br/> Los mutantes pueden obtener diferentes activos dependiendo de quiénes sean sus padres.",
+            "text_2": "Además, los mutantes no pueden reproducirse, y por esta razón, tampoco tienen una generación."
+        },
+        "genotype": {
+            "title": "El Genotipo",
+            "text_1": "Cada Arkimal tiene su conjunto único de 8 genes. Cada gen es responsable de uno de los atributos: pelo, cejas, ojos, pico, cuerpo, ala izquierda, ala derecha y cola.",
+            "text_2": "Por ejemplo, el gen 'B' apareciendo primero en un genotipo significa tener un peinado de un Prototipo Sheperd (BBBBBBBB); Si el gen 'E' aparece primero, el peinado será heredado de un Beaglebyte Prime (EEEEEEEE)",
+            "text_3": "Puedes probar diferentes combinaciones de genotipos"
+        },
+        "generation": {
+            "title": "Generación",
+            "text_1": "Los Arkimals de la incubadora pertenecen a la generación G, que significa Génesis. La cría (lo veremos en detalle un poco más adelante) produce un nuevo Arkimal de las siguientes generaciones:",
+            "text_2": "Un Arkimal adulto pertenece a la generación siguiente a la generación del padre más joven:",
+            "generations": {
+                "genesis": "Génesis",
+                "hero": "Héroe",
+                "ideal": "Ideal",
+                "knight": "Caballero",
+                "lord": "Señor",
+                "magical": "Mágico",
+                "natural": "Natural",
+                "obstinate": "Obstinado",
+                "jackpot": "Premio Gordo"
+            }
+        },
+        "color": {
+            "title": "Color",
+            "text_1": "Cada Arkimal tiene un conjunto de posibles fondos, con colores distintos para cada uno de ellos:",
+            "text_2": "El fondo no afecta a nada excepto al objeto utilizado para poner el Arkimal en farming, cuyo color debe coincidir para hacer que un Arkimal sea rentable. Pero más sobre eso más tarde."
+        },
+        "rarity": {
+            "title": "Rareza",
+            "text_1": "Un indicador de la singularidad del Arkimal. Por ejemplo, un águila con 4% de rareza significa que hay muchas águilas con el mismo conjunto de genes. Cuanto más rara sea el águila, mayor será su valor en todos los aspectos del juego.",
+            "text_2": "Sin embargo, no es un valor fijo. Cuando aparece un águila con los mismos genes, la rareza de tu águila disminuye. Por lo tanto, tu misión es conseguir un Arkimal con el conjunto de genes más único de todos."
+        },
+        "breedability": {
+            "title": "Capacidad de Reproducción",
+            "text_1": "Cada Arkimal puede reproducirse inicialmente. La reproducción es un proceso de fusión de los genes de dos Arkimals fértiles, donde resulta un Arkimal único y valioso. Después de la reproducción, un padre se vuelve 'estéril'.",
+            "text_2": "La nueva descendencia se valora mucho más que los estériles."
+        },
+        "how_to_breed_1": {
+            "title": "¿Cómo Reproducirse?",
+            "text": "Digamos que tienes dos patos que 'pueden reproducirse' y necesitas urgentemente uno nuevo. Entonces, ¿cómo ocurre la reproducción?"
+        },
+        "how_to_breed_2": {
+            "duckling": "Patito"
+        },
+        "how_to_breed_3": {
+            "text": "Mira, los padres se volvieron estériles y ya no pueden reproducirse"
+        },
+        "farming": {
+            "title": "Farming",
+            "text_1": "El farming es donde los Arkimals pueden generar ingresos pasivos. Para esto, necesitas un objeto de farming del mismo color que el fondo de tu Arkimal.",
+            "text_2": "Cuánto genera tu Arkimal en el farming depende de su Poder de Farming, que se calcula en base a cuán raro es tu Arkimal y cuántos genes únicos tiene en su genotipo.",
+            "text_3": "¡Distribuimos una cierta cantidad de cada activo por mes a todos los jugadores, así que cuanto mayor sea el poder total de farming de tu granja, más recibirás!"
+        },
+        "duckling": {
+            "title": "El Patito",
+            "text_1": "Un patito puede ser criado hasta convertirse en un pato NFT después de que proporciones alimento igual a 100 SPICE.",
+            "text_2": "Cuando el patito alcance el 100% del nivel de crecimiento, podrás convertirlo en un pato. Como resultado, obtendrás un pato de generación génesis, que puedes usar para reproducción, farming de EGG, en juegos del Metaverso, y también intercambiar por WAVES en el mercado."
+        },
+        "new_duck": {
+            "duckling": "Patito",
+            "duck": "Pato de Generación Génesis"
+        },
+        "how_to_use_duck_1": {
+            "title": "Entonces, criaste tu patito hasta convertirlo en un pato, ¿qué sigue?",
+            "text_1": "El Pato Criado pertenece a una generación superior a la de sus padres y recibe combinación de genes de los padres. El Pato es único, con una rareza del 100% y una capacidad para reproducirse."
+        },
+        "how_to_use_duck_2": {
+            "title": "Entonces, ¿cómo usar tu Pato?",
+            "text": "Una vez que tienes tu pato, puedes tomar varias rutas: desde ingresos pasivos hasta activos"
+        },
+        "quests": {
+            "title": "¿Hagamos algunas misiones?",
+            "description": "Completa las misiones introductorias para aprender más sobre nuestra plataforma. Al completarlas, ganarás algunas recompensas.",
+            "instruction": "Tan pronto como termines una misión, la siguiente se desbloqueará para ser completada.",
+            "you_have_text": "Tienes",
+            "log_in_warning": "Para realizar misiones, necesitas iniciar sesión en el juego.",
+            "insufficient_funds_warning": "No tienes suficientes WAVES para completar todas las misiones",
+            "buy_here": "Puedes comprar WAVES aquí",
+            "introduction": {
+                "text_1": "Durante nuestro tutorial, tendrás la oportunidad de completar algunas misiones introductorias, que te recompensarán al completarlas.",
+                "text_2": "Sin embargo, para completar todas las misiones, necesitarás el equivalente a {{amount}} WAVES para pagar la tarifa de todas las transacciones.",
+                "text_3": "Si decides completarlas, deberás terminar las misiones antes de continuar. Sin embargo, puedes optar por no completarlas ahora y seguir con el resto de nuestro tutorial.",
+                "buttons": {
+                    "ignore_quests": "No quiero hacer misiones",
+                    "unignore_quests": "Yo quiero hacer misiones"
+                }
+            },
+            "first_quest": {
+                "title": "¡Acariciemos algunos Arkimals!",
+                "description": "Conozcamos algunos Arkimals. Si alguien te recomendó, utiliza su dirección para acariciar algunos de sus Arkimals. Si no, puedes conocer algunos que están presentes en una de las granjas colectivas.",
+                "description_reward": " ¡Por cada clase que acaricies, ganarás 0.01 vEGG!",
+                "invited_input_text": "Si fuiste invitado por alguien que tiene al menos uno de cada Arkimal, pega su billetera aquí",
+                "invalid_text": "La billetera no tiene todos los Arkimals para acariciar, elige otra.",
+                "invalid_input_text": "La billetera seleccionada no puede ser tu billetera",
+                "buttons": {
+                    "search": "Buscar",
+                    "not_invited": "No tengo una billetera",
+                    "lets_go": "¡Vamos!",
+                    "pet": "Acariciar",
+                    "searching_cf": "Buscando una CF permitida"
+                },
+                "missing": {
+                    "title": "Comprueba tu progreso:",
+                    "duck": "Acaricia un pato",
+                    "turtle": "Acaricia una tortuga",
+                    "canine": "Acaricia un canino",
+                    "feline": "Acaricia un felino"
+                },
+                "placeholder": "dirección aquí",
+                "finished_task_placeholder": "¡Ya has terminado esta misión!",
+                "petted_animal": "¡Has acariciado con éxito {{animalName}}!"
+            },
+            "second_quest": {
+                "title": "¡Empecemos a construir nuestra granja!",
+                "description": "Para construir nuestra granja, necesitamos objetos para que nuestros Arkimales sigan generando recompensas.",
+                "instructions": "Compra los siguientes objetos a continuación:",
+                "instructions_reward": "¡Por cada compra, gastarás 0.01 vEGG y ganarás 0.012 vEGG como recompensa!",
+                "items": {
+                    "ducks": "1 Percha para los patos",
+                    "turtles": "1 Playa para las tortugas",
+                    "canines": "1 Muelle para los caninos",
+                    "felines": "1 Campo de Batalla para los felinos"
+                },
+                "buy": "Comprar",
+                "successfully_bought": "¡Has comprado con éxito un {{stakingItem}}!"
+            },
+            "third_quest": {
+                "title": "Consigamos un patito",
+                "description": "Ahora que tienes una percha, consigamos un patito, ¡para que puedas convertirlo en un pato para ponerlo en farming y generar huevos!",
+                "description_reward": "¡Compra el Patito por 0.04 vEGG y gana 0.1 vEGG como recompensa!",
+                "buy_duckling": "Comprar Patito"
+            }
+        },
+        "next_step": {
+            "title": "¿Y ahora? ¿Cuál es el siguiente paso?",
+            "text_1": "Este es el final de nuestro tutorial. Ahora tu siguiente paso es conseguir un Arkimal para jugar.",
+            "text_2": "O si quieres aprender más sobre nuestra plataforma, simplemente <text>sal del tutorial</text>.",
+            "link_1": "Puedes incubar un Arkimal en nuestra",
+            "link_2": "O puedes comprar uno especial que te guste de alguien más en",
+            "link_3": "Sin embargo, si quieres ganar recompensas mientras juegas, ven a echar un vistazo a nuestros otros",
+            "page_name_1": "Página de Incubación",
+            "page_name_2": "modos de juego"
+        }
+    }
+}

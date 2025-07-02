@@ -13,7 +13,7 @@ import useFetchAnimalsToBreeding from '../utils/useFetchAnimalsToBreeding';
 import AnimalModalBody from './AnimalModalBody';
 
 const SelectAnimalModal = ({ path }: { path: string }): JSX.Element => {
-    const { t } = useTranslation();
+    const { t } = useTranslation(['AnimalBreedingPage', 'translations'], { nsMode: 'fallback' });
     const { userAddress } = useAuth();
     const animalName = singularize(path).toUpperCase() as AnimalType;
     const {
@@ -68,7 +68,7 @@ const SelectAnimalModal = ({ path }: { path: string }): JSX.Element => {
     let headerTitle;
     switch (path) {
         case 'mutants':
-            headerTitle = t(`breeding.select_animal_modal.mutant_title`);
+            headerTitle = t(`components.select_animal_modal.mutant_title`);
             break;
         case 'eagles':
             headerTitle = t(`breeding.select_animal_modal.title_2`, {
@@ -76,7 +76,7 @@ const SelectAnimalModal = ({ path }: { path: string }): JSX.Element => {
             });
             break;
         default:
-            headerTitle = t(`breeding.select_animal_modal.title`, {
+            headerTitle = t(`components.select_animal_modal.title`, {
                 animalType: singularize(t(`animals.${path}`)).toLocaleLowerCase(),
             });
             break;

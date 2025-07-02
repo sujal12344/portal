@@ -25,7 +25,7 @@ interface IProps {
 }
 
 const InDuckHunt: FC<IProps> = ({ onlyInHunt }) => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalPage');
     const { nftId = '' } = useParams<{ nftId: string }>();
     const { isDesktop } = useWindowSize();
     const ts = useRecoilValue(duckPageRefetchAtom);
@@ -64,44 +64,37 @@ const InDuckHunt: FC<IProps> = ({ onlyInHunt }) => {
                     isOpen={isOpen}
                     setIsOpen={setIsOpen}
                 >
-                    <StatisticItem
-                        title="duckpage.main_tab.in_duck_hunt.statistics.eggs_capacity"
-                        value={eggsCapacity}
-                    />
+                    <StatisticItem title="main_tab.in_duck_hunt.statistics.eggs_capacity" value={eggsCapacity} />
                 </DuckEggCapacityModal>
             )}
 
             <ContentBlock>
                 <Title as="p" size="h3" className={st.title}>
-                    {t('duckpage.main_tab.in_duck_hunt.title')}
+                    {t('main_tab.in_duck_hunt.title')}
                 </Title>
 
                 <StatisticItem
-                    title="duckpage.main_tab.in_duck_hunt.statistics.hunt_power"
+                    title="main_tab.in_duck_hunt.statistics.hunt_power"
                     value={Number(huntPower).toFixed(0)}
                 />
-                <StatisticItem title="duckpage.main_tab.in_duck_hunt.statistics.eggs_per_day" value={dailyLimit} />
-                <StatisticItem title="duckpage.main_tab.in_duck_hunt.statistics.eggs_capacity" value={eggsCapacity} />
+                <StatisticItem title="main_tab.in_duck_hunt.statistics.eggs_per_day" value={dailyLimit} />
+                <StatisticItem title="main_tab.in_duck_hunt.statistics.eggs_capacity" value={eggsCapacity} />
                 <StatisticItem
-                    title="duckpage.main_tab.in_duck_hunt.statistics.radius"
-                    value={t('duckpage.main_tab.in_duck_hunt.statistics.km', { value: (maxRadius / 1000).toFixed(2) })}
+                    title="main_tab.in_duck_hunt.statistics.radius"
+                    value={t('main_tab.in_duck_hunt.statistics.km', { value: (maxRadius / 1000).toFixed(2) })}
                 />
 
                 {showUnstakeButton ? (
                     <StatisticItem
-                        title="duckpage.main_tab.in_duck_hunt.statistics.can_be_unlocked"
-                        value={
-                            canBeUnstaked
-                                ? t('duckpage.main_tab.in_duck_hunt.statistics.now')
-                                : formatTimer(unlockTimer)
-                        }
+                        title="main_tab.in_duck_hunt.statistics.can_be_unlocked"
+                        value={canBeUnstaked ? t('main_tab.in_duck_hunt.statistics.now') : formatTimer(unlockTimer)}
                     />
                 ) : (
                     <StatisticItem
-                        title="duckpage.main_tab.in_duck_hunt.statistics.can_be_requested_to_unlock"
+                        title="main_tab.in_duck_hunt.statistics.can_be_requested_to_unlock"
                         value={
                             canBeRequestedForUnstake
-                                ? t('duckpage.main_tab.in_duck_hunt.statistics.now')
+                                ? t('main_tab.in_duck_hunt.statistics.now')
                                 : formatTimer(lockedTillDate)
                         }
                     />
@@ -109,7 +102,7 @@ const InDuckHunt: FC<IProps> = ({ onlyInHunt }) => {
             </ContentBlock>
 
             <Button fluid size="big" className={st.btn} color="darkGray" onClick={openModal}>
-                {t('duckpage.main_tab.in_duck_hunt.total_capacity_btn')}
+                {t('main_tab.in_duck_hunt.total_capacity_btn')}
             </Button>
 
             {showUnstakeButton && (
@@ -121,7 +114,7 @@ const InDuckHunt: FC<IProps> = ({ onlyInHunt }) => {
                     color="darkGray"
                     onClick={handleUnlock}
                 >
-                    {t('duckpage.main_tab.in_duck_hunt.unstake_btn')}
+                    {t('main_tab.in_duck_hunt.unstake_btn')}
                 </Button>
             )}
 
@@ -134,7 +127,7 @@ const InDuckHunt: FC<IProps> = ({ onlyInHunt }) => {
                     color="darkGray"
                     onClick={handleRequestUnlock}
                 >
-                    {t('duckpage.main_tab.in_duck_hunt.request_unstake_btn')}
+                    {t('main_tab.in_duck_hunt.request_unstake_btn')}
                 </Button>
             )}
 
@@ -143,14 +136,14 @@ const InDuckHunt: FC<IProps> = ({ onlyInHunt }) => {
                     <img src={qrCodeImg} alt="QR Code for Duck Hunt" />
 
                     <Text size="medium" color="black" className={st.openOnMobileText}>
-                        {t('duckpage.main_tab.in_duck_hunt.open_on_mobile')}
+                        {t('main_tab.in_duck_hunt.open_on_mobile')}
                     </Text>
                 </div>
             )}
 
             {!isDesktop && (
                 <Button fluid external size="big" className={st.btn} href={ROUTES.HUNT_MAP}>
-                    {t('duckpage.main_tab.in_duck_hunt.play_btn')}
+                    {t('main_tab.in_duck_hunt.play_btn')}
                 </Button>
             )}
         </div>

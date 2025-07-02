@@ -8,7 +8,7 @@ const OpenBidPanelButton = (): JSX.Element => {
 
     return (
         <ActionButton onClick={togglePlaceBid}>
-            <Trans i18nKey="duckpage.place_a_bid" />
+            <Trans ns="AnimalPage" i18nKey="place_a_bid" />
         </ActionButton>
     );
 };

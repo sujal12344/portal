@@ -8,7 +8,7 @@ import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
-import { showErrorMessage, showSuccessMessage } from '$/services/utils';
+import { showErrorMessage } from '$/services/utils';
 import { hatchPageRefetchAtom } from '$/pages/HatchPage/smarties/atoms';
 import { useSetRecoilState } from 'recoil';
 
@@ -17,7 +17,7 @@ interface PageData {
 }
 
 const usePageData = (): PageData => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('HatchPage');
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const { authType } = useAuth();
     const felineHatchPrice = useFelineHatchPrice();
@@ -39,7 +39,6 @@ const usePageData = (): PageData => {
             );
             const { tx } = await waitForTransaction();
             setClaimedNftsId(tx);
-            showSuccessMessage(t, 'felines.hatch_success');
         } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
         }

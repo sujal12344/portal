@@ -9,8 +9,8 @@ const SecondStep: FC = () => (
         <StepDescription
             className={st.description}
             number={2}
-            title="duck_hunt_landing.second_step.title"
-            text="duck_hunt_landing.second_step.description"
+            title="second_step.title"
+            text="second_step.description"
         />
         <SimpleCardsList />
     </div>

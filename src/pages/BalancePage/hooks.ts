@@ -126,8 +126,8 @@ export const useClaimReward = (collectiveFarmBalance: CollectiveFarmBalance): ((
             await waitForTransaction();
 
             sweetSuccess({
-                title: t('balance.claim_reward_success_modal.title'),
-                text: t('balance.claim_reward_success_modal.text', { farmTitle: title }),
+                title: t('claim_reward_success_modal.title'),
+                text: t('claim_reward_success_modal.text', { farmTitle: title }),
             });
             await refreshTokensBalance();
             setPageState(ASYNC_STATE.SUCCESS);
@@ -146,7 +146,7 @@ export const usePetesHandler = (): {
     handleUnstake: (amount: number) => void;
     handleUnstakeNFT: (nftId: string) => void;
 } => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('PortfolioPage');
     const imageCacheReset = useImageCacheReset();
 
     const authType = useSelector(authTypeSelector);
@@ -160,7 +160,7 @@ export const usePetesHandler = (): {
 
             await waitForTransaction();
             imageCacheReset();
-            showSuccessMessage(t, `portfolio.${trad}`, { duckName: 'PETE' });
+            showSuccessMessage(t, `${trad}`, { duckName: 'PETE' });
         } catch (err) {
             showError(err, t);
         }

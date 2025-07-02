@@ -34,7 +34,7 @@ interface HatchPageProps {
 }
 
 const HatchPage = ({ Texts, links, Buttons, cardsData, babies, BabyCard }: HatchPageProps): JSX.Element => {
-    const { t } = useTranslation();
+    const { t } = useTranslation(['HatchPage', 'IncubatorComponent', 'translations'], { nsMode: 'fallback' });
     const location = useLocation();
     const pathname = location.pathname;
     const animalName = pathname.split('-')[1];

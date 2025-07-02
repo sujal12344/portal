@@ -18,7 +18,7 @@ const pumpkinImg = '/static/img/hunt/pumpkin/golden.png';
 const SPICE_PRODUCTIVITY_ENABLED = false; // TODO: open after implementing SPICE productivity
 
 const CardDuckHunt: FC<IProps> = ({ itemStrategy }) => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('MarketplaceRentalPage');
     const { value: theme } = useHuntTheme();
     const { estReward = 0, duckHunt: { eggsPerDay: dailyLimit = 0, total: totalCapacity = 0 } = {} } =
         itemStrategy ?? {};
@@ -28,7 +28,7 @@ const CardDuckHunt: FC<IProps> = ({ itemStrategy }) => {
             {SPICE_PRODUCTIVITY_ENABLED && (
                 <div className={st.block}>
                     <div className={st.title}>
-                        <span className={st.titleText}>{t('marketplace_rental.card_content.productivity')}</span>
+                        <span className={st.titleText}>{t('card_content.productivity')}</span>
                     </div>
                     <div>
                         ~{Number(estReward).toFixed(0)} <img className={st.img} src={imgSpice} alt="spice" />
@@ -44,7 +44,7 @@ const CardDuckHunt: FC<IProps> = ({ itemStrategy }) => {
                         height={24}
                         alt="gEGGs"
                     />
-                    <span className={st.titleText}>{t('marketplace_rental.card_content.daily')}</span>
+                    <span className={st.titleText}>{t('card_content.daily')}</span>
                 </div>
                 <div>{dailyLimit}</div>
             </div>
@@ -57,7 +57,7 @@ const CardDuckHunt: FC<IProps> = ({ itemStrategy }) => {
                         height={24}
                         alt="gEGGs"
                     />
-                    <span className={st.titleText}>{t('marketplace_rental.card_content.capacity')}</span>
+                    <span className={st.titleText}>{t('card_content.capacity')}</span>
                 </div>
                 <div>{totalCapacity}</div>
             </div>

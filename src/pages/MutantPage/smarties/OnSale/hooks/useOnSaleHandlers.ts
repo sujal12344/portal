@@ -42,7 +42,7 @@ const useOnSaleHandlers = (): TUseOnSaleHandlers => {
     const navigate = useNavigate();
     const queryClient = useQueryClient();
     const { nftId } = useParams<{ nftId: string }>();
-    const { t } = useTranslation();
+    const { t } = useTranslation(['AnimalPage', 'translations'], { nsMode: 'fallback' });
     const { pathname } = useLocation();
 
     const isDuck = pathname.includes('duck');
@@ -64,7 +64,7 @@ const useOnSaleHandlers = (): TUseOnSaleHandlers => {
             await waitForTransaction();
             await queryClient.invalidateQueries(['mutant-details', nftId]);
 
-            showSuccessMessage(t, 'duckpage.auction.canceled_auction');
+            showSuccessMessage(t, 'auction.canceled_auction');
         } catch (err) {
             showError(err, t);
         }
@@ -98,7 +98,7 @@ const useOnSaleHandlers = (): TUseOnSaleHandlers => {
             await waitForTransaction();
             await queryClient.invalidateQueries(['mutant-details', nftId]);
 
-            showSuccessMessage(t, 'duckpage.auction.bid_accepted');
+            showSuccessMessage(t, 'auction.bid_accepted');
         } catch (err) {
             showError(err, t);
         }
@@ -124,7 +124,7 @@ const useOnSaleHandlers = (): TUseOnSaleHandlers => {
             const route = selectRoute(nftId, isDuck, isTurtle);
             navigate(route);
 
-            showSuccessMessage(t, 'duckpage.auction.bought_instantly');
+            showSuccessMessage(t, 'auction.bought_instantly');
         } catch (err) {
             showError(err, t);
         }

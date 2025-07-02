@@ -1,5 +1,5 @@
 import cn from 'classnames';
-import { Trans } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 
 import Text from '$/components/common/Text';
 import Tooltip from '$/components/common/Tooltip';
@@ -17,6 +17,7 @@ interface Props {
 }
 
 const BoosterItem = ({ isActive, type, onClick, count }: Props): JSX.Element => {
+    const { t } = useTranslation('DuckHunt');
     const onPress = useEffectiveCallback(() => {
         onClick(type);
     });
@@ -31,15 +32,15 @@ const BoosterItem = ({ isActive, type, onClick, count }: Props): JSX.Element => 
                         position="bottom"
                         target={
                             <Text color="white" size="small">
-                                <Trans i18nKey={`duck_hunt.boosters.${type}.title`} />
+                                {t(`boosters.${type}.title`)}
                             </Text>
                         }
                         theme="golden"
                     >
-                        <Trans i18nKey={`duck_hunt.boosters.${type}.tooltip`} />
+                        {t(`boosters.${type}.tooltip`)}
                     </Tooltip>
                     <Text color="yellow" size="medium" align="left">
-                        <Trans i18nKey={`duck_hunt.boosters.${type}.bonus`} />
+                        {t(`boosters.${type}.bonus`)}
                     </Text>
                 </div>
             </div>

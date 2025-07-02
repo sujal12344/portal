@@ -1,0 +1,42 @@
+{
+    "title": "Units Puente",
+    "from": "Desde",
+    "to": "Hasta",
+    "amount": "Importe",
+    "switch": "Cambiar",
+    "connect_metamask": "Conectar Metamask",
+    "loading": "Este proceso puede tardar unos minutos",
+    "balance": "saldo",
+    "swap_button": {
+        "current_progress": "Progreso actual:",
+        "process_1": "intercambio {{amount}} {{token}}",
+        "process_3": "Procesando transacción",
+        "process_2": "Esperando confirmación",
+        "process_4": "Obteniendo datos de bloque"
+    },
+    "messages": {
+        "metamask_connected": "Metamask Conectado",
+        "withdraw_success": "Retirada con éxito",
+        "send_success": "{{amount}} {{token}} enviado",
+        "metamask_not_installed": "Metamask no instalado",
+        "network_switched": "Metamask cambiado a red unit0, revisa metamask!",
+        "metamask_connection_error": "Error conectando a metamask",
+        "transaction_data_error": "Error obteniendo datos de transacción",
+        "swap_failed": "Intercambio fallido, reintenta",
+        "wallets_switched": "Carteras cambiadas"
+    },
+    "tx_input": {
+        "title": "¿Algo ha ido mal?",
+        "description": "Si una transacción falló, usted rechazó el reclamo o la transacción dejó de procesarse antes de que la completara, pegue el hash de la transacción a continuación para volver a intentarla",
+        "button": {
+            "text": "Enviar",
+            "processing": "Enviando..."
+        },
+        "placeholder": "Introducir hash de transacción"
+    },
+    "blocks_estimation": {
+        "tooltip": "Número de bloques restantes hasta que se confirme tu transacción. En una blockchain, los bloques se procesan en grupos en lugar de individualmente. Como resultado, el número de bloques restantes puede permanecer igual durante un tiempo y luego disminuir de forma más abrupta, en lugar de bajar uno a uno.",
+        "blocks_remaining": "bloques restantes",
+        "waiting_claim": "Reclama tu intercambio"
+    }
+}

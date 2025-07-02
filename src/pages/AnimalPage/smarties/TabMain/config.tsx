@@ -4,8 +4,7 @@ import { ReactNode } from 'react';
 import { TFunction, Trans } from 'react-i18next';
 import { generatePath } from 'react-router-dom';
 
-import { AllAnimalProps, AnimalType } from '$shared/types/animals';
-import { singularize } from '$shared/utils';
+import { AllAnimalProps, AnimalCalls, AnimalType } from '$shared/types/animals';
 
 import { Props as ButtonProps } from '$/components/common/Button';
 import ExternalLink from '$/components/common/ExternalLink';
@@ -44,16 +43,9 @@ type TGetActions = Array<{
     subtitle?: string | ReactNode;
 }>;
 
-export const getActions = ({
-    isOwnedByCurrentAddress,
-    data,
-    nftId,
-    t,
-    // marketPrice,
-    animal,
-}: IGetActions): TGetActions => {
-    const { onFarming = false, eggProduction /* onSale = false */ } = data;
-    const animalName = singularize(animal).toLowerCase();
+export const getActions = ({ isOwnedByCurrentAddress, data, nftId, t, animal }: IGetActions): TGetActions => {
+    const { onFarming = false, eggProduction } = data;
+
     return [
         {
             id: 'farming',
@@ -63,9 +55,10 @@ export const getActions = ({
             icon: iconFarming,
             title: (
                 <Trans
-                    i18nKey={`${animalName}_page.main_tab.actions.farming`}
+                    ns="AnimalPage"
+                    i18nKey={`main_tab.actions.farming`}
                     components={{ span: <Text color="yellow" className={st.btnAdditionalInfo} /> }}
-                    values={{ value: eggProduction }}
+                    values={{ value: eggProduction, asset: AnimalCalls[animal].farmingAsset }}
                 />
             ),
         },
@@ -78,7 +71,8 @@ export const getActions = ({
             mod: st.btnTrade,
             title: (
                 <Trans
-                    i18nKey="duckpage.main_tab.actions.trade"
+                    ns="AnimalPage"
+                    i18nKey="main_tab.actions.trade"
                     components={{ span: <Text color="yellow" className={st.btnAdditionalInfo} /> }}
                     values={{ price: 0 }}
                 />
@@ -90,7 +84,7 @@ export const getActions = ({
             href: getUrl(ROUTES[animal], { nftId, tab: EAnimalTabs.REBIRTH }),
             icon: iconRebirth,
             mod: st.btnRebirth,
-            title: t('duckpage.main_tab.actions.rebirth'),
+            title: t('main_tab.actions.rebirth'),
         },
         {
             id: 'send',
@@ -98,7 +92,7 @@ export const getActions = ({
             href: getUrl(ROUTES[animal], { nftId, tab: EAnimalTabs.SEND }),
             icon: iconSend,
             mod: st.btnSend,
-            title: t('duckpage.main_tab.actions.send'),
+            title: t('main_tab.actions.send'),
         },
     ];
 };
@@ -130,7 +124,7 @@ export const getStatistics = ({
 
     return [
         {
-            title: t('duckpage.main_tab.stats.owner'),
+            title: t('main_tab.stats.owner'),
             value: (
                 <ExternalLink
                     className={st.link}
@@ -141,11 +135,11 @@ export const getStatistics = ({
             ),
         },
         {
-            title: t('duckpage.main_tab.stats.hatchDate'),
+            title: t('main_tab.stats.hatchDate'),
             value: dayjs(createdAt).locale(language).format('lll'),
         },
         {
-            title: t('duckpage.main_tab.stats.genotype'),
+            title: t('main_tab.stats.genotype'),
             value: name,
         },
     ];

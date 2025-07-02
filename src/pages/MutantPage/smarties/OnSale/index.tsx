@@ -18,7 +18,7 @@ import { useOnSaleHandlers } from './hooks';
 
 const OnSale: FC = () => {
     const { nftId } = useParams<{ nftId: string }>();
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalPage');
 
     const { data: mutantData } = useMutantDetails(nftId || '');
     const { data: auctionDetails } = useAuctionData(nftId || '');
@@ -34,7 +34,7 @@ const OnSale: FC = () => {
     return (
         <div className={st.content}>
             <Title as="h3" size="h3" className={st.title}>
-                {t('duckpage.main_tab.on_sale.title')}
+                {t('main_tab.on_sale.title')}
             </Title>
 
             <ContentBlock>
@@ -55,7 +55,7 @@ const OnSale: FC = () => {
                 <>
                     {isBids && (
                         <Button fluid className={st.btn} size="big" onClick={handleAcceptHighestBid}>
-                            {t('duckpage.main_tab.on_sale.accept_bid_btn')}
+                            {t('main_tab.on_sale.accept_bid_btn')}
                         </Button>
                     )}
 
@@ -66,7 +66,7 @@ const OnSale: FC = () => {
                         color={isBids ? 'darkGray' : 'default'}
                         onClick={handleRemove}
                     >
-                        {t('duckpage.main_tab.on_sale.remove_btn')}
+                        {t('main_tab.on_sale.remove_btn')}
                     </Button>
                 </>
             )}
@@ -76,7 +76,7 @@ const OnSale: FC = () => {
                     <Bids />
 
                     <Button fluid className={st.btn} size="big" onClick={handleInstantBuy}>
-                        {t('duckpage.main_tab.on_sale.buy_now_btn')}
+                        {t('main_tab.on_sale.buy_now_btn')}
                     </Button>
                 </>
             )}

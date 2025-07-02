@@ -8,7 +8,7 @@ import babyEagle from '$/assets/svg/eagle-hatching.svg';
 import usePageData from './hooks/usePageData';
 
 const HatchEaglePage = (): JSX.Element => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('HatchPage');
     const { buyEagle } = usePageData();
     const eagleHatchPrice = useEagleHatchPrice();
 

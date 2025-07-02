@@ -11,7 +11,7 @@ interface IProps {
 }
 
 const StrategyItem: FC<IProps> = ({ children, type }) => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('MarketplacePage');
     const { currentParam, handleChangeParam } = useFilters('strategy');
 
     const handleClick = useCallback((slug) => () => handleChangeParam(slug), [handleChangeParam]);
@@ -23,7 +23,7 @@ const StrategyItem: FC<IProps> = ({ children, type }) => {
             })}
         >
             <button type="button" className={st.btn} onClick={handleClick(type)}>
-                {t(`marketplace.strategies.${type}.title`)}
+                {t(`strategies.${type}.title`)}
             </button>
 
             <div className={st.content}>{children}</div>

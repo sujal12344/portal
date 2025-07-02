@@ -8,7 +8,7 @@ import st from '../../Statistics.module.scss';
 import TotalItem from '../TotalItem';
 
 const BurnedEggsStatistics: FC = () => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('StatisticsPage');
     const { data: burnedsAmmPool = [] } = useBurnedAmm();
     const { data: burnedEggs = [] } = useBurnedEggs();
     const values = burnedEggs.map((burnedEgg) => burnedEgg.value);

@@ -18,7 +18,7 @@ import { duckPageRefetchAtom } from '$/pages/DuckPage/config';
 import { useSetRecoilState } from 'recoil';
 
 const useDuckHuntHandlers = (): { handleUnlock: () => void; handleRequestUnlock: () => void; loading: boolean } => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalPage');
     const { nftId } = useParams<{ nftId: string }>();
     const { userAddress, requireSignature, publicKey } = useAuth();
     const [loading, setLoading] = useState(false);
@@ -71,7 +71,7 @@ const useDuckHuntHandlers = (): { handleUnlock: () => void; handleRequestUnlock:
                 { publicKey, signature, timestamp },
             );
             setTs(Date.now());
-            showSuccessMessage(t, 'duckpage.main_tab.in_duck_hunt.request_to_unstake_success');
+            showSuccessMessage(t, 'main_tab.in_duck_hunt.request_to_unstake_success');
         } catch (err) {
             showError(err, t);
         }

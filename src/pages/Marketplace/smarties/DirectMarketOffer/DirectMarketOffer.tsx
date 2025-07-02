@@ -26,7 +26,7 @@ interface Props {
 
 const DirectMarketOffer = ({ itemType }: Props): JSX.Element => {
     const [selectedValue, setSelectedValue] = useState(1);
-    const { t } = useTranslation();
+    const { t } = useTranslation(['ArtefactsTypes', 'MarketplacePage', 'translations'], { nsMode: 'fallback' });
     const { userAddress } = useAuth();
     const { data: accountBoosters } = useFetchAccountBoosters(userAddress || '');
     const isUpdating = useRecoilValue(cosmeticItemsUpdatingAtom);
@@ -34,9 +34,9 @@ const DirectMarketOffer = ({ itemType }: Props): JSX.Element => {
     const { price, assetName: priceAssetName, growPercentage } = useDirectMarketItemPrice(itemType);
     const buy = useDirectBuy(itemType);
     const buyMultiple = useBatchBuy(itemType, selectedValue as integer);
-    const type = useMemo(() => itemType.replaceAll('-', '_').toLowerCase(), [itemType]);
-    const title = useMemo(() => t(`artefacts.types.${type}.title`), [t, type]);
-    let description = <Trans i18nKey={`artefacts.types.${type}.description`} />;
+    const type = itemType.replaceAll('-', '_').toLowerCase();
+    const title = t(`${type}.title`);
+    let description = <Trans ns="ArtefactsTypes" i18nKey={`${type}.description`} />;
 
     if (itemType.includes('ART-FEED') && accountBoosters?.some((boost) => boost === 'ART-XSOCK')) {
         const feedNumber = Number(itemType.match(/\d+/)?.[0]);
@@ -104,9 +104,9 @@ const DirectMarketOffer = ({ itemType }: Props): JSX.Element => {
             >
                 {
                     <>
-                        <Trans i18nKey={'artefacts.types.art_xsock.title'} />
+                        <Trans i18nKey={'art_xsock.title'} ns="ArtefactsTypes" />
                         {': '}
-                        <Trans i18nKey={'artefacts.types.art_xsock.description'} />
+                        <Trans i18nKey={'art_xsock.description'} ns="ArtefactsTypes" />
                     </>
                 }
             </Tooltip>

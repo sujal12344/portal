@@ -1,5 +1,5 @@
 import { FC, useEffect, useState } from 'react';
-import { Trans, useTranslation } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 import { generatePath } from 'react-router';
 
 import Swal from 'sweetalert2';
@@ -51,7 +51,7 @@ const ShakeItPage: FC = () => {
     const { nftId } = useRouteParams();
     const shakeableItemImg = artefactService.getItemImage(state.item?.name);
     const { data: extraFee } = useOracleStaticValue('extraFee');
-    const { t } = useTranslation();
+    const { t } = useTranslation('ShakeItPage');
     useEffect(() => {
         const fetchData = async () => {
             if (!authType || !userAddress) {
@@ -167,26 +167,22 @@ const ShakeItPage: FC = () => {
                                     <div className="main-info pt-5 mb-5" style={{ paddingRight: 0 }}>
                                         <div className="main-info__header mt-5 mb-5">
                                             <h2 className="main-info__title text-center mt-5 mb-5">
-                                                {!state.canBeClaimed && (
-                                                    <Trans i18nKey="shakeIt.started" className="mt-5" />
-                                                )}
-                                                {state.canBeClaimed && (
-                                                    <Trans i18nKey="shakeIt.finished" className="mt-5" />
-                                                )}
+                                                {!state.canBeClaimed && <span className="mt-5">{t('started')}</span>}
+                                                {state.canBeClaimed && <span className="mt-5">{t('finished')}</span>}
                                             </h2>
                                         </div>
                                         {!state.canBeClaimed && <Timer />}
 
                                         {state.canBeClaimed && !state.claimedResult && (
                                             <div className="text-center">
-                                                <Trans i18nKey="shakeIt.claim_the_result" className="mt-5" />
+                                                <span className="mt-5">{t('claim_the_result')}</span>
                                             </div>
                                         )}
 
                                         {state.canBeClaimed && !state.claimedResult && (
                                             <div className="price-card__button-container mt-4">
                                                 <Button className="price-card__button mt-5" onClick={finishShakeIt}>
-                                                    <Trans i18nKey="shakeIt.claim_btn_text" />
+                                                    <span>{t('claim_btn_text')}</span>
                                                 </Button>
                                             </div>
                                         )}

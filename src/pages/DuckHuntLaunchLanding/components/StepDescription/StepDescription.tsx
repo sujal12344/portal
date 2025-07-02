@@ -15,7 +15,7 @@ interface Props {
 }
 
 const StepDescription: VFC<Props> = ({ number, title, text, className }) => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('DuckHunt');
 
     return (
         <div className={cn(st.container, className)}>

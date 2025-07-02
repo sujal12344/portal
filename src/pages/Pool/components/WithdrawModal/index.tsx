@@ -66,12 +66,12 @@ const WithdrawModal: FC<Props> = ({ isOpen, setIsOpen, balances, onWithdraw, sha
     return (
         <Modal isShown={isOpen} onClose={closeModal} className={classes.content} overlayClassName={classes.overlay}>
             <Title className={classes.title}>
-                <Trans i18nKey="pool.withdraw_modal.title" />
+                <Trans ns="PoolPage" i18nKey="withdraw_modal.title" />
             </Title>
 
             <div className={classes.label}>
                 <div className={classes.labelInfo}>
-                    <Trans i18nKey="pool.withdraw_modal.input_label" />
+                    <Trans ns="PoolPage" i18nKey="withdraw_modal.input_label" />
                 </div>
 
                 <div className={classes.percentage}>
@@ -89,7 +89,11 @@ const WithdrawModal: FC<Props> = ({ isOpen, setIsOpen, balances, onWithdraw, sha
                             <div>
                                 <div className={classes.assetName}>{poolItem.title}</div>
                                 <div className={classes.assetWeight}>
-                                    <Trans i18nKey="pool.withdraw_modal.share" values={{ share: poolItem.weight }} />
+                                    <Trans
+                                        ns="PoolPage"
+                                        i18nKey="withdraw_modal.share"
+                                        values={{ share: poolItem.weight }}
+                                    />
                                 </div>
                             </div>
                         </div>
@@ -97,7 +101,8 @@ const WithdrawModal: FC<Props> = ({ isOpen, setIsOpen, balances, onWithdraw, sha
                             <div>{((percentage / 100) * poolItem.balance * share).toFixed(2)}</div>
                             <div className={classes.available}>
                                 <Trans
-                                    i18nKey="pool.withdraw_modal.in_usd"
+                                    ns="PoolPage"
+                                    i18nKey="withdraw_modal.in_usd"
                                     values={{ available: ((percentage / 100) * poolItem.value * share).toFixed(2) }}
                                 />
                             </div>
@@ -107,7 +112,7 @@ const WithdrawModal: FC<Props> = ({ isOpen, setIsOpen, balances, onWithdraw, sha
             </div>
             {priceIsBroken && (
                 <h6 className={classes.priceError}>
-                    <Trans i18nKey="marketplace.exchange_error" />
+                    <Trans ns="MarketplacePage" i18nKey="exchange_error" />
                 </h6>
             )}
             <Button
@@ -118,10 +123,10 @@ const WithdrawModal: FC<Props> = ({ isOpen, setIsOpen, balances, onWithdraw, sha
                 disabled={disabled}
             >
                 {!priceIsBroken ? (
-                    <Trans i18nKey="pool.withdraw_modal.submit" values={{ withdrawAmount }} />
+                    <Trans ns="PoolPage" i18nKey="withdraw_modal.submit" values={{ withdrawAmount }} />
                 ) : (
                     <>
-                        <Trans i18nKey="pool.withdraw_modal.submit" />
+                        <Trans ns="PoolPage" i18nKey="withdraw_modal.submit" />
                         <span> {assetValuesText}</span>
                     </>
                 )}

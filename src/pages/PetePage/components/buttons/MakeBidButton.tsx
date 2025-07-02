@@ -20,7 +20,7 @@ import { disabledBidPriceAtom, isPlaceBidPanelOpenedAtom } from '../../state/vie
 import ActionButton from './ActionButton';
 
 const MakeBidButton = (): JSX.Element => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalPage');
     const { authType, userAddress } = useAuth();
 
     const { pete: item } = usePageData();
@@ -66,7 +66,7 @@ const MakeBidButton = (): JSX.Element => {
             );
 
             setShowPlaceBidPanel(false);
-            showSuccessMessage(t, 'duckpage.auction.bid_placed');
+            showSuccessMessage(t, 'auction.bid_placed');
         } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
         }
@@ -75,7 +75,7 @@ const MakeBidButton = (): JSX.Element => {
 
     return (
         <ActionButton onClick={makeBid}>
-            <Trans i18nKey="duckpage.place_a_bid" />
+            <Trans ns="AnimalPage" i18nKey="place_a_bid" />
         </ActionButton>
     );
 };

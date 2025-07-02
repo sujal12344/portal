@@ -10,6 +10,8 @@ import caninesService from '$/services/api/canines';
 import felinesService from '$/services/api/felines';
 import eaglesService from '$/services/api/eagles';
 import styles from './claimAllAnimals.module.scss';
+import { Trans } from 'react-i18next';
+import { singularize } from '$shared/utils';
 
 const animalServiceMap = {
     ducks: ducksService,
@@ -75,7 +77,9 @@ export const claimAllAnimals = async ({
     const claimedData = fulfilled.map((r) => r.value);
 
     openSwalWrapper(SwalType.Simple, {
-        title: t(`${animalName.slice(0, -1)}_incubator.claim.batch_claim_success_title`),
+        title: t(`claim.batch_claim_success_title`, {
+            animalType: t(`animals.${animalName}`, { ns: 'translations' }).toLowerCase(),
+        }),
         html: (
             <div
                 className="grid-container"

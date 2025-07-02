@@ -49,7 +49,8 @@ const LockTimeInDays: FC<IProps> = ({ className }) => {
         <div className={className}>
             <Title as="p" size="h3">
                 <Trans
-                    i18nKey="marketplace_rental.lock_time_in_days"
+                    ns="MarketplaceRentalPage"
+                    i18nKey="lock_time_in_days"
                     components={{ yellow: <Text color="yellow" /> }}
                 />
             </Title>

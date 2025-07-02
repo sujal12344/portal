@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
 import iterare from 'iterare';
 import { useMemo } from 'react';
@@ -25,6 +26,7 @@ interface Props {
 }
 
 const HuntDailyCaughtEggsTable = (props: Props): JSX.Element => {
+    const { t } = useTranslation('AdminPages');
     const { data, date, onBlockUser, onUnblockUser, eggReward, isFetching, linkToPlayerInfo } = props;
     const [hideSubmittedCheats, setHideSubmittedCheats] = useCheckboxState(true);
     const [hideTrustworthy, setHideTrustworthy] = useCheckboxState(false);
@@ -49,31 +51,35 @@ const HuntDailyCaughtEggsTable = (props: Props): JSX.Element => {
     return (
         <div className={st.tableContainer}>
             <Checkbox className={st.checkbox} checked={hideSubmittedCheats} onChange={setHideSubmittedCheats}>
-                <Text size="small">Hide Submitted Cheats</Text>
+                <Text size="small">{t('hunt_daily_caught_eggs_table.hide_submitted_cheats')}</Text>
             </Checkbox>
             <Checkbox className={st.checkbox} checked={hideTrustworthy} onChange={setHideTrustworthy}>
                 <Text size="small" color="green">
-                    Hide trustworthy
+                    {t('hunt_daily_caught_eggs_table.hide_trustworthy')}{' '}
                 </Text>
             </Checkbox>
             <Checkbox className={st.checkbox} checked={showReferrer} onChange={setShowReferrer}>
                 <Text size="small" color="green">
-                    Show Referrer Buttons
+                    {t('hunt_daily_caught_eggs_table.show_referrer_buttons')}{' '}
                 </Text>
             </Checkbox>
             <table className={st.table}>
                 <thead>
                     <tr>
-                        <th className={cn(st.td, st.th)}>N</th>
-                        <th className={cn(st.td, st.th)}>User Address</th>
-                        <th className={cn(st.td, st.th)}>Eggs</th>
-                        <th className={cn(st.td, st.th)}>Total Reward</th>
-                        <th className={cn(st.td, st.th)}>Ducks in hunt</th>
-                        <th className={cn(st.td, st.th, st.screenshot)}>Cheats</th>
+                        <th className={cn(st.td, st.th)}>{t('hunt_daily_caught_eggs_table.number')}</th>
+                        <th className={cn(st.td, st.th)}>{t('hunt_daily_caught_eggs_table.user_address')}</th>
+                        <th className={cn(st.td, st.th)}>{t('hunt_daily_caught_eggs_table.eggs')}</th>
+                        <th className={cn(st.td, st.th)}>{t('hunt_daily_caught_eggs_table.total_reward')}</th>
+                        <th className={cn(st.td, st.th)}>{t('hunt_daily_caught_eggs_table.ducks_in_hunt')}</th>
+                        <th className={cn(st.td, st.th, st.screenshot)}>{t('hunt_daily_caught_eggs_table.cheats')}</th>
                         <th className={cn(st.td, st.th, st.screenshot)}>-</th>
 
-                        <th className={cn(st.td, st.th)}>Referrer</th>
-                        {showReferrer ? <th className={cn(st.td, st.th, st.screenshot)}>Approve Referrer</th> : null}
+                        <th className={cn(st.td, st.th)}>{t('hunt_daily_caught_eggs_table.referrer')}</th>
+                        {showReferrer ? (
+                            <th className={cn(st.td, st.th, st.screenshot)}>
+                                {t('hunt_daily_caught_eggs_table.approve_referrer')}
+                            </th>
+                        ) : null}
                     </tr>
                 </thead>
 
@@ -95,7 +101,7 @@ const HuntDailyCaughtEggsTable = (props: Props): JSX.Element => {
                     {!data.length && (
                         <tr className={st.tr}>
                             <td className={st.td} colSpan={7}>
-                                No data found
+                                {t('hunt_daily_caught_eggs_table.no_data_found')}
                             </td>
                         </tr>
                     )}

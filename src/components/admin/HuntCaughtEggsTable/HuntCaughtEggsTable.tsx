@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
 import dayjs from 'dayjs';
 import { Link, useLocation } from 'react-router-dom';
@@ -22,6 +23,7 @@ interface Props {
 }
 
 const HuntCaughtEggsTable = (props: Props): JSX.Element => {
+    const { t } = useTranslation('AdminPages');
     const { data, isFetching, publicKey, userSignatureTimestamp, userSignature } = props;
     const { search } = useLocation();
     const query = new URLSearchParams(search);
@@ -31,15 +33,15 @@ const HuntCaughtEggsTable = (props: Props): JSX.Element => {
             <table className={cn(st.table, st.tableFixed)}>
                 <thead>
                     <tr>
-                        <th className={cn(st.td, st.th)}>N</th>
-                        <th className={cn(st.td, st.th, st.eggOnMap)}>Egg on Map</th>
-                        <th className={cn(st.td, st.th, st.screenshot)}>Screenshot</th>
-                        <th className={cn(st.td, st.th)}>Created/Opened</th>
-                        <th className={cn(st.td, st.th)}>Rope</th>
-                        <th className={cn(st.td, st.th)}>Received</th>
-                        <th className={cn(st.td, st.th)}>Paid</th>
-                        <th className={cn(st.td, st.th)}>Reward</th>
-                        <th className={cn(st.td, st.th)}>Receiver</th>
+                        <th className={cn(st.td, st.th)}>{t('hunt_caught_eggs_table.number')}</th>
+                        <th className={cn(st.td, st.th, st.eggOnMap)}>{t('hunt_caught_eggs_table.egg_on_map')}</th>
+                        <th className={cn(st.td, st.th, st.screenshot)}>{t('hunt_caught_eggs_table.screenshot')}</th>
+                        <th className={cn(st.td, st.th)}>{t('hunt_caught_eggs_table.created_opened')}</th>
+                        <th className={cn(st.td, st.th)}>{t('hunt_caught_eggs_table.rope')}</th>
+                        <th className={cn(st.td, st.th)}>{t('hunt_caught_eggs_table.received')}</th>
+                        <th className={cn(st.td, st.th)}>{t('hunt_caught_eggs_table.paid')}</th>
+                        <th className={cn(st.td, st.th)}>{t('hunt_caught_eggs_table.reward')}</th>
+                        <th className={cn(st.td, st.th)}>{t('hunt_caught_eggs_table.receiver')}</th>
                     </tr>
                 </thead>
 
@@ -105,7 +107,7 @@ const HuntCaughtEggsTable = (props: Props): JSX.Element => {
                     {!data.length && (
                         <tr className={st.tr}>
                             <td className={st.td} colSpan={7}>
-                                No data found
+                                {t('hunt_caught_eggs_table.no_data_found')}
                             </td>
                         </tr>
                     )}

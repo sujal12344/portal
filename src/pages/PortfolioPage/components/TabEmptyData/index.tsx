@@ -16,16 +16,16 @@ type Props = {
 };
 
 const TabEmptyData = ({ isError, currentRoute }: Props): JSX.Element => {
-    const { t } = useTranslation();
-    const nftType = `portfolio.tabs.${currentRoute.replace('-', '_')}`;
-    const title = t(`portfolio.no_tab_amount`, { data: t(nftType).toLowerCase().replaceAll('!', '') });
+    const { t } = useTranslation('PortfolioPage');
+    const nftType = `tabs.${currentRoute.replace('-', '_')}`;
+    const title = t(`no_tab_amount`, { data: t(nftType).toLowerCase().replaceAll('!', '') });
     const allowedRoutes = [...Object.values(AnimalType)];
 
     if (isError) {
         return (
             <div style={{ textAlign: 'center', padding: '20px' }}>
-                <h2 style={{ color: '#FF6347' }}>{t('portfolio.error.title')}</h2>
-                <p style={{ color: 'white' }}>{t('portfolio.error.description')}</p>
+                <h2 style={{ color: '#FF6347' }}>{t('error.title')}</h2>
+                <p style={{ color: 'white' }}>{t('error.description')}</p>
             </div>
         );
     }
@@ -33,26 +33,34 @@ const TabEmptyData = ({ isError, currentRoute }: Props): JSX.Element => {
     return (
         <WelcomeContent title={title}>
             {currentRoute === 'items' && (
-                <p style={{ color: 'white', marginBottom: '20px' }}>{t('portfolio.empty.buy_items_text')}</p>
+                <p style={{ color: 'white', marginBottom: '20px' }}>{t('empty.buy_items_text')}</p>
             )}
             <WelcomeLink
                 href={generatePath(ROUTES.GUIDE)}
-                title="portfolio.empty.guide"
+                title="empty.guide"
+                ns="PortfolioPage"
                 icon={guideIcon}
                 color="violet"
             />
             {([...allowedRoutes, PortfolioTabs.ITEM] as string[]).includes(singularize(currentRoute).toUpperCase()) && (
                 <WelcomeLink
                     href={generatePath(ROUTES.MARKETPLACE_OFFERS)}
-                    title={'portfolio.empty.buy'}
+                    title={'empty.buy'}
                     icon={marketplaceIcon}
                     color="pink"
+                    ns="PortfolioPage"
                     params={{ nft: singularize(t(nftType)) }}
                 />
             )}
 
             {allowedRoutes.includes(singularize(currentRoute).toUpperCase() as AnimalType) && (
-                <WelcomeLink href={ROUTES.HATCH_DUCK} title="portfolio.empty.hatch" icon={eggsIcon} color="yellow" />
+                <WelcomeLink
+                    href={ROUTES.HATCH_DUCK}
+                    title="empty.hatch"
+                    icon={eggsIcon}
+                    color="yellow"
+                    ns="PortfolioPage"
+                />
             )}
         </WelcomeContent>
     );

@@ -49,7 +49,7 @@ const TabTemplate = ({ userAddress, nftType, authType }: Props): JSX.Element => 
     const { address, tab, page } = useRouteParams();
     const location = useLocation();
     const navigate = useNavigate();
-    const { t } = useTranslation();
+    const { t } = useTranslation('PortfolioPage');
     const searchParams = new URLSearchParams(location.search);
     const setNfts = useSetRecoilState(nftsAtom);
     const itemType = location.pathname.split('/')[3];
@@ -88,7 +88,7 @@ const TabTemplate = ({ userAddress, nftType, authType }: Props): JSX.Element => 
                 tab === 'on-farming-vegg' ? undefined : animalType,
             );
             await waitForTransaction();
-            showSuccessMessage(t, 'portfolio.successfully_claimed_asset', { asset });
+            showSuccessMessage(t, 'successfully_claimed_asset', { asset });
 
             setClaimedNftsId(animal.assetId);
         } else if (
@@ -104,7 +104,7 @@ const TabTemplate = ({ userAddress, nftType, authType }: Props): JSX.Element => 
             );
 
             await waitForTransaction();
-            showSuccessMessage(t, 'portfolio.successfully_claimed_vegg');
+            showSuccessMessage(t, 'successfully_claimed_asset', { asset: 'vEGG' });
             setClaimedNftsId(animal.assetId);
         }
     };

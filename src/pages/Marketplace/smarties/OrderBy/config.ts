@@ -3,37 +3,37 @@ import { EDealTypes, EItemTypes, EMarketplaceSorting, EStrategies } from '../../
 
 const highestBid = {
     name: EMarketplaceSorting.HIGHEST_BID,
-    title: 'marketplace.order_by.highest_bid',
+    title: 'order_by.highest_bid',
 };
 
 const getBuyoutPrice = (dealType: EDealTypes) => ({
     name: EMarketplaceSorting.BUYOUT_PRICE,
-    title: `marketplace.order_by.${dealType === EDealTypes.INSTANT ? 'price' : 'buyout_price'}`,
+    title: `order_by.${dealType === EDealTypes.INSTANT ? 'price' : 'buyout_price'}`,
 });
 
 const initialPrice = {
     name: EMarketplaceSorting.INITIAL_PRICE,
-    title: 'marketplace.order_by.initial_price',
+    title: 'order_by.initial_price',
 };
 
 const rarity = {
     name: EMarketplaceSorting.RARITY,
-    title: 'marketplace.order_by.rarity',
+    title: 'order_by.rarity',
 };
 
 const estpayback = {
     name: EMarketplaceSorting.EST_payback,
-    title: 'marketplace.order_by.est_payback',
+    title: 'order_by.est_payback',
 };
 
 const estReward = {
     name: EMarketplaceSorting.EST_REWARD,
-    title: 'marketplace.order_by.est_reward',
+    title: 'order_by.est_reward',
 };
 
 const eggsPerDay = {
     name: EMarketplaceSorting.EGGS_PER_DAY,
-    title: 'marketplace.order_by.eggs_per_day',
+    title: 'order_by.eggs_per_day',
 };
 
 const getSortingItems = ({

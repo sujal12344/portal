@@ -27,7 +27,7 @@ const LeftTabContent = ({ url, isClassEnabled }: LeftTabContentProps): JSX.Eleme
     const location = useLocation();
     const { userAddress } = useAuth();
     const path = location.pathname.split('/')[2] || '';
-    const { t } = useTranslation();
+    const { t } = useTranslation(['ArtefactsTypes', 'AnimalBreedingPage', 'translations'], { nsMode: 'fallback' });
     const { openFixGeneModal, setOpenFixGeneModal } = useContext(claimContext);
     const { data: items } = useArtefactUserV2(userAddress);
     const fixGeneItem = items === undefined ? ({} as IArtefactV2) : items.find((item) => item.name === 'ART-FIXGENE');
@@ -36,14 +36,19 @@ const LeftTabContent = ({ url, isClassEnabled }: LeftTabContentProps): JSX.Eleme
     const commonAnimalsDescription = (
         <p>
             <Trans
-                i18nKey="breeding.description"
-                values={{ animalType: t(`breeding_calculator.${path}`).toLowerCase() }}
+                i18nKey="description"
+                ns="AnimalBreedingPage"
+                values={{ animalType: t(`animals.${path}`).toLowerCase() }}
             />
         </p>
     );
     const mutantsDescription = (
         <p>
-            <Trans i18nKey="breeding.description_mutant" components={{ span: <span style={{ color: '#FF4444' }} /> }} />
+            <Trans
+                i18nKey="description_mutant"
+                ns="AnimalBreedingPage"
+                components={{ span: <span style={{ color: '#FF4444' }} /> }}
+            />
         </p>
     );
 
@@ -58,16 +63,17 @@ const LeftTabContent = ({ url, isClassEnabled }: LeftTabContentProps): JSX.Eleme
                     {path.toUpperCase().includes(AnimalType.MUTANTS) ? mutantsDescription : commonAnimalsDescription}
                     <p>
                         <Trans
-                            i18nKey="breeding.about_animal_description"
-                            values={{ animalType: t(`breeding_calculator.${path}`).toLowerCase() }}
+                            i18nKey="about_animal_description"
+                            ns="AnimalBreedingPage"
+                            values={{ animalType: t(`animals.${path}`).toLowerCase() }}
                         />
                     </p>
                     <div className={st.guideLinks}>
                         <ExternalLink href={BreedingLinks.HowToBreed}>
-                            <Trans i18nKey="breeding.empty.guide" />
+                            <Trans i18nKey="empty.guide" ns="AnimalBreedingPage" />
                         </ExternalLink>
                         <ExternalLink href={ROUTES.BREEDING_CALCULATOR}>
-                            <Trans i18nKey="breeding.empty.calculator" />
+                            <Trans i18nKey="empty.calculator" ns="AnimalBreedingPage" />
                         </ExternalLink>
                     </div>
                 </div>
@@ -79,7 +85,10 @@ const LeftTabContent = ({ url, isClassEnabled }: LeftTabContentProps): JSX.Eleme
 
                         return (
                             <Link key={animal} className={st.breedingLinks} to={`/breeding/${animalName}`}>
-                                {`${t('breeding.breeding')} ${t(`animals.${animalName}`).toLowerCase()}`}
+                                {`${t('breeding')} `}
+                                <span className={st.lowercase}>
+                                    <Trans i18nKey={`animals.${animalName}`.toLowerCase()} />
+                                </span>
                             </Link>
                         );
                     })}
@@ -95,6 +104,7 @@ const LeftTabContent = ({ url, isClassEnabled }: LeftTabContentProps): JSX.Eleme
                             activeBreedingTx={animal?.txId}
                             animalType={singularize(path).toUpperCase() as AnimalType}
                             fixGeneItem={fixGeneItem}
+                            t={t}
                         />
                     </ModalBody>
                 </Modal>

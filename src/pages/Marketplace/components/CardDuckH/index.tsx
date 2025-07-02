@@ -12,7 +12,7 @@ interface IProps {
 const miniGoldenEggImg = '/static/img/hunt/mini-golden-egg.png';
 const pumpkinImg = '/static/img/hunt/pumpkin/golden.png';
 const CardDuckH: FC<IProps> = ({ total, eggsPerDay }) => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('MarketplaceRentalPage');
     const { value: theme } = useHuntTheme();
 
     return (
@@ -25,7 +25,7 @@ const CardDuckH: FC<IProps> = ({ total, eggsPerDay }) => {
                         height={24}
                         alt="gEGGs"
                     />
-                    <span className={st.titleText}>{t('marketplace_rental.card_content.daily')}</span>
+                    <span className={st.titleText}>{t('card_content.daily')}</span>
                 </div>
                 <div>{eggsPerDay}</div>
             </div>
@@ -37,7 +37,7 @@ const CardDuckH: FC<IProps> = ({ total, eggsPerDay }) => {
                         height={24}
                         alt="gEGGs"
                     />
-                    <span className={st.titleText}>{t('marketplace_rental.card_content.capacity')}</span>
+                    <span className={st.titleText}>{t('card_content.capacity')}</span>
                 </div>
                 <div>{total}</div>
             </div>

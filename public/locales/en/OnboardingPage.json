@@ -1,0 +1,227 @@
+{
+    "full_guide": "To a Full Guide",
+    "click_me": "Click me",
+    "controls": {
+        "complete_first": "Complete the quest first",
+        "need_waves": "You don't have enough WAVES to complete the quests",
+        "slider_hint": "Scroll to see em’ all"
+    },
+    "tooltips": {
+        "put_on_farming": "Put your {{animal}} into farming and earn {{asset}} passively.",
+        "play_hunt": "By adding AR Glasses to your duck, it will be able to play Hunt and open golden eggs with various rewards.",
+        "play_wars": "With a mantle, your duck will be able to play our card game, Duck Wars, and you will farm vEggs, which are coupons in our game.",
+        "burn_on_rebirth": "You can burn your {{animal}} in Rebirth to obtain one of the various available rewards. With enough luck, even a jackpot.",
+        "mutant_genes": "{{gene}} means {{letter}} gene from {{animal}}",
+        "text": {
+            "on_farming": "Put on farming",
+            "play_hunt": "Play hunt",
+            "rebirth": "Rebirth"
+        }
+    },
+    "slides": {
+        "welcome": {
+            "title": "Welcome to Arkimals!",
+            "text": "Don’t know where to start? With the help of our community, we’ve prepared a short guide on choosing your first Arkimal.",
+            "nav": {
+                "title": "Navigation",
+                "desktop": "Use arrow keys<br />for navigation",
+                "mobile": "Use Right and Left Swipe<br />to navigate"
+            },
+            "buttons": {
+                "go": "Let’s Go!",
+                "skip": "Skip Tutorial"
+            }
+        },
+        "egg": {
+            "title": "This is EGG",
+            "text_1": "It is the main token of the Arkimals Metaverse. With the EGG, you are able to buy ducklings and turtles, breed your Arkimals, buy items used for farming, among many other things.",
+            "text_2": "Current price is"
+        },
+        "vegg": {
+            "title": "This is vEGG",
+            "text_1": "This is the coupon for our game, it is acquired through our vEGG farming and with it you are able to do several actions that you could only do by spending EGG."
+        },
+        "waves": {
+            "title": "This is WAVES",
+            "price": "Current price is",
+            "text_1": "WAVES is one of the tokens used to perform actions in the game, just like EGG. With WAVES, you can purchase NFTs on the marketplace from other players or in our store.",
+            "text_2": "Our game is based on the WAVES blockchain, so for any action you take in it, you will need a small amount to cover the blockchain fee.",
+            "text_3": "The fee price is usually 0.005 WAVES (<text>${{amount}}</text>)."
+        },
+        "core_team_1": {
+            "title": "And this is our Core Team"
+        },
+        "core_team_2": {
+            "title": "And this is our Core Team",
+            "text": "This is our Squad. They are the great-great-grandparents of every Arkimal in the Metaverse. Every Arkimal in the game has at least one gene from one of them."
+        },
+        "duck": {
+            "title": "The Duck",
+            "text_1": "The duck is the center of the Arkimals Metaverse. You will need it to perform almost every action on the platform. Each duck has a name and a serial number."
+        },
+        "turtle": {
+            "title": "The Turtle",
+            "text_1": "Turtles are the main producers of spice, by placing them on a beach you can get spice to feed ducklings. <br/><br/> Different from the others, turtles have no rarity"
+        },
+        "canine": {
+            "title": "The Canine",
+            "text_1": "Dogs are responsible for generating WAVES. On the platform, we use waves as a fee for any transaction in addition to being the currency responsible for buying things on the marketplace."
+        },
+        "feline": {
+            "title": "The Feline",
+            "text_1": "The felines are a partnership with the $PETE meme-community. Felines generate $PETE when placed on a Battleground. For more information about $PETE visit: <tgLink href='https://t.me/JoinPete'>Pete token chat</tgLink>"
+        },
+        "eagle": {
+            "title": "The Eagle",
+            "text_1": "The Eagles are a partnership with the Puzzle Network team. When placed in a Garage the Eagles will produce $PUZZLE. For more information about $PUZZLE visit: <tgLink href='https://t.me/puzzle_network'>Puzzle Network</tgLink"
+        },
+        "mutant": {
+            "title": "The Mutant",
+            "text_1": "Mutants are special animals, the offspring of two distinct obstinated Arkimals. Their genes consist of 16 characters, where the odd positions indicate from whom the gene was inherited, and the even positions represent the inherited gene itself. <br/><br/> Mutants can obtain different assets depending on who their parents are.",
+            "text_2": "Additionally, mutants cannot breed, and for this reason, they do not have a generation either."
+        },
+        "genotype": {
+            "title": "The Genotype",
+            "text_1": "Each Arkimal has its unique set of 8 genes. Each gene is responsible for one of the attributes: hair, eyebrows, eyes, beak, body, left wing, right wing, and tail.",
+            "text_2": "For example, the “B” gene coming first in a genotype means having a hairstyle of an Sheperd Prototype (BBBBBBBB); If the “E” gene stands first, the hairstyle will be inherited from a Beaglebyte Prime (EEEEEEEE)",
+            "text_3": "You can test different combinations of genotypes"
+        },
+        "generation": {
+            "title": "Generation",
+            "text_1": "Arkimals from the incubator belong to generation G, which stands for Genesis. Breeding (we’ll cover it in detail a little further) produces a new Arkimal of the following generations:",
+            "text_2": "A grown Arkimal belongs to the generation following the generation of the youngest parent:",
+            "generations": {
+                "genesis": "Genesis",
+                "hero": "Hero",
+                "ideal": "Ideal",
+                "knight": "Knight",
+                "lord": "Lord",
+                "magical": "Magical",
+                "natural": "Natural",
+                "obstinate": "Obstinate",
+                "jackpot": "Jackpot"
+            }
+        },
+        "color": {
+            "title": "Color",
+            "text_1": "Each Arkimal has a set of possible backgrounds, with distinct colors for each of them:",
+            "text_2": "The background does not affect anything except for the item used to put the Arkimal on farming, the color of which has to match in order to make an Arkimal profitable. But more on that later."
+        },
+        "rarity": {
+            "title": "Rarity",
+            "text_1": "An indicator of Arkimal uniqueness. For example, an eagle with 4% rarity means that there are a lot of eagles with the same gene set. The rarer the eagle, the higher its value in all aspects of the game.",
+            "text_2": "However, it’s not a fixed value. When a eagle with the same genes appears, your eagle’s rarity decreases. Therefore, your mission is to get an Arkimal with the most unique gene set of all."
+        },
+        "breedability": {
+            "title": "Breedability",
+            "text_1": "Each Arkimal can initially breed. Breeding is a process of merging the genes of two fertile Arkimals, where a resulting unique valuable Arkimal. After breeding, a parent becomes “sterile”.",
+            "text_2": "The new offspring is valued much more than the sterile ones."
+        },
+        "how_to_breed_1": {
+            "title": "How to Breed?",
+            "text": "Let’s say you have two ducks that “can be bred” and you urgently need a new one. So, how does the breeding happen?"
+        },
+        "how_to_breed_2": {
+            "duckling": "Duckling"
+        },
+        "how_to_breed_3": {
+            "text": "See, the parents became sterile and they can’t breed anymore"
+        },
+        "farming": {
+            "title": "Farming",
+            "text_1": "Farming is where the Arkimals can generate passive income. For this, you need a farming item of the same color as the background of your Arkimal.",
+            "text_2": "How much your Arkimal generates in farming depends on its Farming Power, which is calculated based on how rare your Arkimal is and how many unique genes it has in its genotype.",
+            "text_3": "We distribute a certain amount of each asset per month to all players, so the higher the total farming power of your farm, the more you will receive!"
+        },
+        "duckling": {
+            "title": "The Duckling",
+            "text_1": "A duckling can be raised into an NFT duck after you provide feed equal to 100 SPICE.",
+            "text_2": "When the duckling will reach 100% growth level, you will be able to turn it into a duck. As a result, you will get a duck of genesis generation, which you can use for breeding, farming EGG, in Metaverse games, and also exchange for WAVES in the marketplace."
+        },
+        "new_duck": {
+            "duckling": "Duckling",
+            "duck": "Genesis Generation Duck"
+        },
+        "how_to_use_duck_1": {
+            "title": "So, you raised your duckling into a duck, what's next?",
+            "text_1": "Raised Duck belongs to a higher generation than it’s parents and receives combination of parents’ genes. The Duck is unique, with a rarity of 100% and an ability to breed."
+        },
+        "how_to_use_duck_2": {
+            "title": "So, how to use your Duck?",
+            "text": "Once you have your duck, you can take several routes: from passive to active income"
+        },
+        "quests": {
+            "title": "Let's do some quests?",
+            "description": "Complete the introductory quests to learn more about our platform. By completing them, you will earn some rewards.",
+            "instruction": "As soon as you finish a quest, the next one will be unlocked to be completed.",
+            "you_have_text": "You have",
+            "log_in_warning": "To do quests, you need to be logged into the game.",
+            "insufficient_funds_warning": "You don't have enough WAVES to finish all quests",
+            "buy_here": "You can buy WAVES here",
+            "introduction": {
+                "text_1": "During our tutorial, you will have the chance to complete some introductory quests, which will reward you upon completion.",
+                "text_2": "However, to complete all the quests, you will need the equivalent of {{amount}} WAVES to pay the fee for all transactions.",
+                "text_3": "If you choose to complete them, you will need to finish the quests before moving forward. However, you may choose not to complete them now and continue with the rest of our tutorial.",
+                "buttons": {
+                    "ignore_quests": "I don't want to do quests",
+                    "unignore_quests": "I do want to do quests"
+                }
+            },
+            "first_quest": {
+                "title": "Let's pet some Arkimals!",
+                "description": "Let's meet some Arkimals. If someone recommended you, use their address to pet some of their Arkimals. If not, you can meet some that are present in one of the collective farms.",
+                "description_reward": " For each class you pet, you will earn 0.01 vEGG!",
+                "invited_input_text": "If you are invited by someone that have at least one of each Arkimal, paste his wallet here",
+                "invalid_text": "The wallet doesn't have all the Arkimals to pet, choose another one.",
+                "invalid_input_text": "The selected wallet cannot be your wallet",
+                "buttons": {
+                    "search": "Search",
+                    "not_invited": "I don't have a wallet",
+                    "lets_go": "Let's Go!",
+                    "pet": "Pet",
+                    "searching_cf": "Searching an allowed CF"
+                },
+                "missing": {
+                    "title": "Check your progress:",
+                    "duck": "Pet a duck",
+                    "turtle": "Pet a turtle",
+                    "canine": "Pet a canine",
+                    "feline": "Pet a feline"
+                },
+                "placeholder": "address here",
+                "finished_task_placeholder": "You already finished this quest!",
+                "petted_animal": "You successfully petted {{animalName}}!"
+            },
+            "second_quest": {
+                "title": "Let's start building our farm!",
+                "description": "To build our farm, we need items so that our Arkimals can keep generating rewards.",
+                "instructions": "Buy the following items below:",
+                "instructions_reward": "For each purchase, you will spend 0.01 vEGG and earn 0.012 vEGG as a reward!",
+                "items": {
+                    "ducks": "1 Perch for the ducks",
+                    "turtles": "1 Beach for the turtles",
+                    "canines": "1 Docking for the canines",
+                    "felines": "1 Battleground for the felines"
+                },
+                "buy": "Buy",
+                "successfully_bought": "You have successfully bought a {{stakingItem}}!"
+            },
+            "third_quest": {
+                "title": "Let's get a duckling",
+                "description": "Now that you have a perch, let's get a duckling, so you can turn it into a duck to put it in farming and generate eggs!",
+                "description_reward": "Buy the Duckling for 0.04 vEGG and earn 0.1 vEGG as a reward!",
+                "buy_duckling": "Buy Duckling"
+            }
+        },
+        "next_step": {
+            "title": "And now? What's the next step?",
+            "text_1": "This is the end of our tutorial. Now your next step is to get an Arkimal to play the game.",
+            "text_2": "Or if you want to learn more about our platform, just <text>exit the onboarding</text>.",
+            "link_1": "You can hatch an Arkimal in our",
+            "link_2": "Or you can buy a special one you like from someone else on",
+            "link_3": "However, if you want to earn rewards as you play, come take a look at our other",
+            "page_name_1": "Hatch Page",
+            "page_name_2": "game modes"
+        }
+    }
+}

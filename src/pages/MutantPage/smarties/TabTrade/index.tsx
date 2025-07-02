@@ -1,5 +1,5 @@
 import { FC, useState } from 'react';
-import { Trans, useTranslation } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 import { generatePath, useLocation } from 'react-router';
 import { Navigate, useParams } from 'react-router-dom';
 
@@ -31,7 +31,7 @@ const redirectCheck = (isTurtle, isDuck, nftId) => {
 };
 const TabTrade: FC = () => {
     const { nftId } = useParams<{ nftId: string }>();
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalPage');
     const { pathname } = useLocation();
 
     const isDuck = pathname.includes('duck');
@@ -48,7 +48,7 @@ const TabTrade: FC = () => {
 
     return (
         <>
-            <Header title={t('turtle_page.trade_tab.title')} titleClassName={st.mainTitle}>
+            <Header title={t('trade_tab.title')} titleClassName={st.mainTitle}>
                 <TabsMenu
                     className={st.tabs}
                     tabClassName={st.tab}
@@ -59,18 +59,10 @@ const TabTrade: FC = () => {
             </Header>
 
             <ul className={st.list}>
+                <BulletListItem>{t(`trade_tab.${currentTab}.instruction.text_1`)}</BulletListItem>
+                <BulletListItem>{t(`trade_tab.${currentTab}.instruction.text_2`)}</BulletListItem>
                 <BulletListItem>
-                    <Trans key="1" i18nKey={`turtle_page.trade_tab.${currentTab}.instruction.text_1`} />
-                </BulletListItem>
-                <BulletListItem>
-                    <Trans key="1" i18nKey={`turtle_page.trade_tab.${currentTab}.instruction.text_2`} />
-                </BulletListItem>
-                <BulletListItem>
-                    <Trans
-                        key="1"
-                        i18nKey={`turtle_page.trade_tab.${currentTab}.instruction.text_3`}
-                        values={{ feeAmount: convertMarketplaceFee(feeAmount) }}
-                    />
+                    {t(`trade_tab.${currentTab}.instruction.text_3`, { feeAmount: convertMarketplaceFee(feeAmount) })}
                 </BulletListItem>
             </ul>
 

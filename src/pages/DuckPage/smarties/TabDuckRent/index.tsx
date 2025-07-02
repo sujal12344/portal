@@ -23,7 +23,7 @@ import GUIDE_TEXT from './config';
 import useDuckRentHandlers from './hooks/useDuckRentHandlers';
 
 const TabDuckRent: FC<{ owner: string }> = ({ owner }) => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalPage');
     const { data: glassesCount } = useGlasses();
     const { data: glassesPrice } = useDappStatic(duckHuntService, 'accessItemPrice');
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress(owner);
@@ -33,21 +33,21 @@ const TabDuckRent: FC<{ owner: string }> = ({ owner }) => {
 
     return (
         <>
-            <Header title={t('duckpage.rent_tab.title')} titleClassName={st.title} />
+            <Header title={t('rent_tab.title')} titleClassName={st.title} />
 
             <div className={st.content}>
                 <ContentBlock>
                     <Title as="h3" size="h3" className={st.title}>
-                        {t('duckpage.rent_tab.rules.title')}
+                        {t('rent_tab.rules.title')}
                     </Title>
                     <Title as="h4" size="h4" className={st.subtitle}>
-                        {t('duckpage.rent_tab.rules.subtitle')}
+                        {t('rent_tab.rules.subtitle')}
                     </Title>
 
                     <BulletList className={st.list} items={GUIDE_TEXT} />
 
                     <ExternalLink className={st.link} href={DuckLinks.Rental_SendToRental}>
-                        {t('duckpage.rent_tab.rent_a_duck.title')}
+                        {t('rent_tab.rent_a_duck.title')}
                     </ExternalLink>
                 </ContentBlock>
                 {isOwnedByCurrentAddress && (
@@ -65,7 +65,7 @@ const TabDuckRent: FC<{ owner: string }> = ({ owner }) => {
                             disabled={loading}
                             onClick={userHasGlasses ? handleSend : handleBuyAndSend}
                         >
-                            {t(`duckpage.rent_tab.button_${userHasGlasses ? 'with' : 'without'}_glasses_text`, {
+                            {t(`rent_tab.button_${userHasGlasses ? 'with' : 'without'}_glasses_text`, {
                                 price: glassesPriceTitle,
                             })}
                         </Button>

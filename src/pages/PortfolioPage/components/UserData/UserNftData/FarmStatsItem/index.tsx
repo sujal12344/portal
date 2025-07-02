@@ -26,13 +26,14 @@ const FarmStatsItem: FC<IFarmStatsItemProps> = ({
     icon,
     nftType,
 }) => {
-    const { t } = useTranslation();
+    const { t } = useTranslation(['PortfolioPage', 'translations'], { nsMode: 'fallback' });
     const iconBigNfts = [AnimalType.CANINES, AnimalType.FELINES, AnimalType.EAGLES] as string[];
     const target = (
         <StatsBarItem
             className={st.item}
             title={title}
             value={value}
+            t={t}
             icon={
                 <img
                     className={cn(st.icon, {

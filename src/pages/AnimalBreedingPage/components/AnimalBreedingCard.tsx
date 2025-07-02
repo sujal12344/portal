@@ -29,14 +29,16 @@ const AnimalBreedingCard = ({
     shelf,
 }: AnimalBreedingCardProps): JSX.Element => {
     const { setOpenAnimalModal, setSelectedShelf } = useContext(breedingContext);
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalBreedingPage');
 
     const onSelectAnimal = useCallback(() => {
         setOpenAnimalModal(true);
         setSelectedShelf(shelf);
     }, [setOpenAnimalModal, setSelectedShelf, shelf]);
 
-    let buttonText = t('breeding.select_animal_modal.card_button.title', { animalType: singularize(path) });
+    let buttonText = t('components.select_animal_modal.card_button.title', {
+        animalType: singularize(path),
+    });
     let cardTemplateImage = '#';
     let cardTemplateClassName = '';
     const questionMark = '/img/svgIcons/question-mark.svg';
@@ -59,7 +61,7 @@ const AnimalBreedingCard = ({
             break;
         case 'mutants':
             cardTemplateImage = shelf === 1 ? '/ducks/hatched.svg' : turtleShadow;
-            buttonText = t('breeding.select_animal_modal.card_button.mutant_title');
+            buttonText = t('components.select_animal_modal.card_button.mutant_title');
             break;
         default:
             cardTemplateImage = questionMark;

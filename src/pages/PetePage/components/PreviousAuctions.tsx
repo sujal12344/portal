@@ -25,7 +25,7 @@ const PreviousAuctions = (): JSX.Element | null => {
     return (
         <>
             <div className="bids__section-caption">
-                <Trans i18nKey="duckpage.auction.previous_auctions" />
+                <Trans ns="AnimalPage" i18nKey="auction.previous_auctions" />
             </div>
 
             <div className="bids__section-items">

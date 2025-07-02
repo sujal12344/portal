@@ -23,7 +23,7 @@ type TUseBuyMantle = {
 };
 
 const useBuyMantle = ({ afterBuyMantle }: IUseCollectiveFarm = {}): TUseBuyMantle => {
-    const { t } = useTranslation();
+    const { t } = useTranslation(['AnimalPage', 'PortfolioPage'], { nsMode: 'fallback' });
     const { userAddress, authType } = useAuth();
     const invalidateQueryCache = useInvalidateQueryCache(couponsQueryKey(userAddress), mantlesQueryKey(userAddress));
 
@@ -40,7 +40,7 @@ const useBuyMantle = ({ afterBuyMantle }: IUseCollectiveFarm = {}): TUseBuyMantl
 
             afterBuyMantle?.();
 
-            showSuccessMessage(t, 'portfolio.you_bought_mantle');
+            showSuccessMessage(t, 'you_bought_mantle');
         } catch (err) {
             showError(err, t);
         }

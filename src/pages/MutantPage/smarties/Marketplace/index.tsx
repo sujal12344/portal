@@ -17,7 +17,7 @@ const Marketplace: FC = () => {
     const navigate = useNavigate();
     const queryClient = useQueryClient();
     const { nftId } = useParams<{ nftId: string }>();
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalPage');
     const { pathname } = useLocation();
 
     const [, , assetId] = pathname.split('/');
@@ -70,7 +70,7 @@ const Marketplace: FC = () => {
                 type="number"
                 containerClassName={st.field}
                 value={initialPrice}
-                label={t('duckpage.trade_tab.marketplace.initial_price')}
+                label={t('trade_tab.marketplace.initial_price')}
                 state={initialPriceInvalid ? 'invalid' : 'default'}
                 onChange={handleInitialChange}
                 postfix="WAVES"
@@ -81,7 +81,7 @@ const Marketplace: FC = () => {
                 type="number"
                 containerClassName={st.field}
                 value={buyoutPrice}
-                label={t('duckpage.trade_tab.marketplace.buyout_price')}
+                label={t('trade_tab.marketplace.buyout_price')}
                 state={buyoutPriceInvalid ? 'invalid' : 'default'}
                 onChange={handleBuyoutChange}
                 postfix="WAVES"
@@ -91,7 +91,7 @@ const Marketplace: FC = () => {
                 name="optionalComment"
                 containerClassName={st.field}
                 value={optionalComment}
-                label={t('duckpage.trade_tab.marketplace.optional_comment')}
+                label={t('trade_tab.marketplace.optional_comment')}
                 onChange={handleFieldChange}
             />
 
@@ -102,7 +102,7 @@ const Marketplace: FC = () => {
                 size="big"
                 onClick={handleInitAuction}
             >
-                {t('duckpage.trade_tab.marketplace.btn_text')}
+                {t('trade_tab.marketplace.btn_text')}
             </Button>
         </>
     );

@@ -25,7 +25,7 @@ interface IProps {
 const SPICE_PRODUCTIVITY_ENABLED = false; // TODO: open after implementing SPICE productivity
 
 const Sidebar: FC<IProps> = ({ className }) => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('MarketplaceRentalPage');
 
     const [isOpened, setOpen] = useState(false);
     const { isAuth } = useAuth();
@@ -35,10 +35,8 @@ const Sidebar: FC<IProps> = ({ className }) => {
     return (
         <div className={cn(st.sidebar, { [st.opened]: isOpened }, 'rental-sidebar-event', className)}>
             <div className={st.textContainer}>
-                <ExternalLink href={MarketplaceLinks.Rental_HowRentDuck}>
-                    {t('marketplace_rental.how_rent_duck')}
-                </ExternalLink>
-                <p>{t('marketplace_rental.description')}</p>
+                <ExternalLink href={MarketplaceLinks.Rental_HowRentDuck}>{t('how_rent_duck')}</ExternalLink>
+                <p>{t('description')}</p>
             </div>
 
             <div className={st.sortingContainer}>

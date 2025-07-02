@@ -1,0 +1,112 @@
+{
+    "hatch_animal": {
+        "hatching_cards": {
+            "cards_count": "Te quedan {{quantity}} incubaciones",
+            "claim_animals": "Reclamar todos los {{animal}} (Máx 7)",
+            "claiming_animals": "Reclamando {{animal}}",
+            "claimed_title": "¡Felicidades! Has reclamado tu {{animal}}"
+        }
+    },
+    "hatch_duck": {
+        "hatch_success": "¡Acabas de incubar con éxito un patito!",
+        "p1": "Los patos son NFTs únicos, objetos coleccionables que sirven como fuente de ingresos pasivos o activos. Cada pato tiene un conjunto de genes que determinan su rareza, poder de cultivo y habilidades dentro de los mundos del Metaverso.",
+        "p2_pink": "Los patitos recién nacidos se usan principalmente para obtener un pato más raro mediante la cría.",
+        "p2_white": "Cada pato tiene un conjunto de genes que determinan su rareza y poder de cultivo. Los patitos recién nacidos se usan principalmente para obtener un pato más raro mediante la cría. El color de fondo también influye y se selecciona aleatoriamente.",
+        "p3": "Hay 4 patos de primera generación disponibles en la incubadora:",
+        "p4": "Tus 4 patitos de mayor nivel:",
+        "full_guide": "Guía del Patito",
+        "duckling_overview": "Resumen de patitos",
+        "steps": {
+            "1": "Compra un patito por $EGG, $vEGG o gánalo en un juego.",
+            "2": "Alimenta al patito con cierta cantidad de $SPICE y conviértelo en un pato génesis",
+            "3": "Espera unos bloques y convierte tu patito completado en uno de los 4 génesis"
+        },
+        "links": {
+            "about_ducks": {
+                "title": "Sobre los patos",
+                "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-ducks"
+            },
+            "get_strong_duck": {
+                "title": "Cómo conseguir un pato fuerte",
+                "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-ducks/how-to-get-strong-duck"
+            }
+        },
+        "buttons": {
+            "hatch": "Incubar un pato por ",
+            "buy": "Comprar un Pato",
+            "buy_single_payment": "Obtener patito por {{price}} {{asset}}",
+            "buy_two_payments": "Comprar patito por {{price}} EGG y {{ducklingSpentCoupons}} vEGG"
+        }
+    },
+    "hatch_turtle": {
+        "hatch_success": "¡Acabas de incubar con éxito una tortuga!",
+        "p1": "Las tortugas son NFTs únicos, objetos coleccionables que sirven como fuente de ingresos pasivos o activos. Cada tortuga tiene un conjunto de genes que determinan su poder de cultivo.",
+        "p2_pink": "https://waves-ducks-1.gitbook.io/guides/everything-about-turtles#breeding-how-to-get-a-unique-turtle",
+        "p2_white": "Hay 4 tortugas de primera generación disponibles en la incubadora, todas con 8 genes de un solo tipo. La probabilidad de que cada tortuga nazca es del 25%. El color de fondo también influye y se selecciona aleatoriamente.",
+        "p3": "Hay 4 tortugas de primera generación disponibles en la incubadora:",
+        "links": {
+            "about_turtles": {
+                "title": "Sobre las tortugas",
+                "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-turtles"
+            }
+        },
+        "buttons": {
+            "hatch": "Incubar una tortuga por ",
+            "buy": "Comprar una Tortuga por {{eggValue}} EGG"
+        }
+    },
+    "hatch_canine": {
+        "hatch_success": "¡Acabas de incubar con éxito un canino!",
+        "p1": "Los caninos son NFTs únicos, objetos coleccionables que sirven como fuente de ingresos pasivos o activos. Cada canino tiene un conjunto de genes que determinan su poder de cultivo.",
+        "p2_pink": "https://waves-ducks-1.gitbook.io/guides/everything-about-canines#breeding-how-to-get-a-unique-canine",
+        "p2_white": "Hay 4 caninos de primera generación disponibles en la incubadora, todos con 8 genes de un solo tipo. La probabilidad de que cada canino nazca es del 25%. El color de fondo también influye y se selecciona aleatoriamente.",
+        "p3": "Hay 4 caninos de primera generación disponibles en la incubadora:",
+        "links": {
+            "about_canines": {
+                "title": "Sobre los caninos",
+                "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-canines"
+            }
+        },
+        "buttons": {
+            "hatch": "Incubar un canino por ",
+            "buy": "Comprar un Canino por {{wavesValue}} WAVES",
+            "buy_with_cpn": "Comprar un Canino usando un cupón por {{wavesValue}} WAVES"
+        }
+    },
+    "hatch_feline": {
+        "hatch_success": "¡Acabas de incubar con éxito una felino!",
+        "p1": "Los felinos son NFTs únicos, objetos coleccionables que sirven como fuente de ingresos pasivos o activos. Cada felino tiene un conjunto de genes que determinan su poder de cultivo.",
+        "p2_pink": "https://waves-ducks-1.gitbook.io/guides/everything-about-felines#breeding-how-to-get-a-unique-feline",
+        "p2_white": "Hay 4 felinos de primera generación disponibles en la incubadora, todos con 8 genes de un solo tipo. La probabilidad de que cada felino nazca es del 25%. El color de fondo también influye y se selecciona aleatoriamente.",
+        "p3": "Hay 4 felinos de primera generación disponibles en la incubadora:",
+        "links": {
+            "about_felines": {
+                "title": "Sobre los felinos",
+                "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-felines"
+            }
+        },
+        "buttons": {
+            "hatch": "Incubar un felino por ",
+            "buy": "Comprar un Felino por {{peteValue}} PETE",
+            "buy_with_cpn": "Comprar un Felino usando un cupón por {{peteValue}} PETE"
+        }
+    },
+    "hatch_eagle": {
+        "hatch_success": "¡Acabas de incubar con éxito una águila!",
+        "p1": "Las águilas son NFTs únicos, objetos coleccionables que sirven como fuente de ingresos pasivos o activos. Cada águila tiene un conjunto de genes que determinan su poder de cultivo.",
+        "p2_pink": "https://waves-ducks-1.gitbook.io/guides/everything-about-eagles#breeding-how-to-get-a-unique-eagle",
+        "p2_white": "Hay 4 águilas de primera generación disponibles en la incubadora, todas con 8 genes de un solo tipo. La probabilidad de que cada águila nazca es del 25%. El color de fondo también influye y se selecciona aleatoriamente.",
+        "p3": "Hay 4 águilas de primera generación disponibles en la incubadora:",
+        "links": {
+            "about_eagles": {
+                "title": "Sobre las águilas",
+                "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-eagles"
+            }
+        },
+        "buttons": {
+            "hatch": "Incubar un águila por ",
+            "buy": "Comprar un Águila por {{puzzleValue}} PUZZLE",
+            "buy_with_cpn": "Comprar un Águila usando un cupón por {{puzzleValue}} PUZZLE"
+        }
+    }
+}

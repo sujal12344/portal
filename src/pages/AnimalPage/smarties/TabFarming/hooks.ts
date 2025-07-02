@@ -26,7 +26,7 @@ const useFarmingHandlers = (animalType: AnimalType): { handleSend: () => void; h
     const navigate = useNavigate();
     const queryClient = useQueryClient();
     const { nftId } = useParams<{ nftId: string }>();
-    const { t } = useTranslation();
+    const { t } = useTranslation(['AnimalPage', 'translations'], { nsMode: 'fallback' });
     const { data, data: { assetId, name } = {} } = useAnimalDetailsV2(nftId || '', animalType);
     const { data: price } = useOracleStaticValue(findFarmingFeeKey(animalType));
     const { discountedPrice = 0, originalPrice = 0 } = useDiscountedPrice(
@@ -57,7 +57,7 @@ const useFarmingHandlers = (animalType: AnimalType): { handleSend: () => void; h
 
             navigate(getUrl(ROUTES[animalType], { nftId, tab: ETurtleTabs.MAIN }));
 
-            showSuccessMessage(t, 'portfolio.sent_to_farming', { turtleName: name });
+            showSuccessMessage(t, 'farming_tab.sent_to_farming', { animalName: name });
         } catch (err) {
             showError(err, t);
         }
@@ -86,8 +86,8 @@ const useFarmingHandlers = (animalType: AnimalType): { handleSend: () => void; h
             await waitForTransaction();
             await handleSend();
             const stakeItem = AnimalCalls[animalType].stakeItem;
-            showSuccessMessage(t, 'portfolio.stakeItem_bought', {
-                stakeItem: t(`stake_items.${singularize(stakeItem, true)}`),
+            showSuccessMessage(t, 'farming_tab.stakeItem_bought', {
+                stakeItem: t(`stake_items.${singularize(stakeItem, true)}`, { ns: 'translations' }).toLowerCase(),
             });
         } catch (err) {
             showError(err, t);

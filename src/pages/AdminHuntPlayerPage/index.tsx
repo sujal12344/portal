@@ -27,7 +27,7 @@ const AdminHuntPlayerPage = (): JSX.Element => {
 
     const navigate = useNavigate();
     const { search } = useLocation();
-    const { t } = useTranslation();
+    const { t } = useTranslation('AdminHuntPlayerPage');
 
     useEffect(() => {
         const searchParams = new URLSearchParams(search);
@@ -63,27 +63,27 @@ const AdminHuntPlayerPage = (): JSX.Element => {
 
             <div className={st.card}>
                 <div className={st.raw}>
-                    <Label>Address </Label>
+                    <Label>{t('admin_hunt_player_page.address')} </Label>
                     <Link to={`${ROUTES.ADMIN_HUNT_CAUGHT_EGGS}/?addressId=${address}`}>{address}</Link>
                 </div>
 
                 <div className={st.raw}>
-                    <Label>Is submitted cheater </Label>
+                    <Label>{t('admin_hunt_player_page.is_submitted_cheater')} </Label>
                     <span>{data?.isSubmittedCheater ? 'Yes' : 'No'}</span>
                 </div>
 
                 <div className={st.raw}>
-                    <Label>Opened eggs </Label>
+                    <Label>{t('admin_hunt_player_page.opened_eggs')} </Label>
                     <span>{data?.eggs}</span>
                 </div>
 
                 <div className={st.raw}>
-                    <Label className={st.notPaid}>Not paid eggs </Label>
+                    <Label className={st.notPaid}>{t('admin_hunt_player_page.not_paid_eggs')} </Label>
                     <span className={st.notPaid}>{data?.notPaidEggs}</span>
                 </div>
 
                 <div className={st.raw}>
-                    <Label>Paid Reward </Label>
+                    <Label>{t('admin_hunt_player_page.paid_reward')} </Label>
                     <span>{((data?.paidReward ?? 0) / DECIMAL.SPICE).toFixed(2)} $SPICE</span>
                 </div>
             </div>
@@ -91,20 +91,20 @@ const AdminHuntPlayerPage = (): JSX.Element => {
             <div className={st.buttons}>
                 {data?.isSubmittedCheater && (
                     <Button color="yellow" onClick={onUnblock} className={st.button} disabled={isLoading}>
-                        Remove from cheats
+                        {t('admin_hunt_player_page.remove_from_cheats')}
                     </Button>
                 )}
 
                 <Button color="rose" onClick={onPay} disabled={isLoading || data?.isSubmittedCheater}>
-                    Pay all unpaid rewards
+                    {t('admin_hunt_player_page.pay_unpaid_rewards')}
                 </Button>
             </div>
 
             <div className={st.card}>
                 <div className={st.tableRow}>
-                    <div className={st.td}>Date</div>
-                    <div className={st.td}>Eggs count</div>
-                    <div className={st.td}>Reward ($SPICE)</div>
+                    <div className={st.td}>{t('admin_hunt_player_page.date')}</div>
+                    <div className={st.td}>{t('admin_hunt_player_page.eggs_count')}</div>
+                    <div className={st.td}>{t('admin_hunt_player_page.reward')} ($SPICE)</div>
                 </div>
                 {data?.eggsCalendar?.map((date) => (
                     <div className={st.tableRow} key={date.date}>

@@ -1,4 +1,4 @@
-import { TFunction } from 'react-i18next';
+import { TFunction, Trans } from 'react-i18next';
 
 import { IDuckDetailsLocked, IDuckDetailsV2 } from '$shared/types/ducks';
 
@@ -20,19 +20,19 @@ export const getStatistics = ({
 
     return [
         {
-            title: t('duckpage.main_tab.on_farming.statistics.farming_power'),
+            title: t('main_tab.on_farming.statistics.farming_power'),
             value: `${farmingPower || 0} Farming Power`,
         },
         {
-            title: t('duckpage.main_tab.on_farming.statistics.total_claimed'),
+            title: t('main_tab.on_farming.statistics.total_claimed'),
             value: `${(farmingParams?.claimed ? farmingParams.claimed / 1e8 : 0).toFixed(4)} EGG`,
         },
         {
-            title: t('duckpage.main_tab.on_farming.statistics.to_be_claimed'),
+            title: t('main_tab.on_farming.statistics.to_be_claimed'),
             value: `${(getToClaim(farmingParams?.toClaim) / 1e6).toFixed(4)} EGG`,
         },
         {
-            title: t('duckpage.main_tab.on_farming.statistics.estimated_earning'),
+            title: t('main_tab.on_farming.statistics.estimated_earning'),
             value:
                 farmingParams && farmingParams.globalFarmingPower
                     ? `~${(((40 * 30.4) / farmingParams.globalFarmingPower) * farmingPower).toFixed(4)} EGG`
@@ -50,10 +50,10 @@ export const getSuccessClaimMessage = ({ transaction, t }: IGetSuccessClaimMessa
     title: `Hooray!`,
     html: (
         <div>
-            {t('duckpage.farming.successfully_claimed_egg')}
+            {t('main_tab.on_farming.successfully_claimed', { asset: 'EGGs' })}
             <br />
             <a href={getWavesExplorerLink(transaction.id)} target="_blank" rel="noreferrer">
-                {t('portfolio.transaction_link')}
+                <Trans i18nKey="transaction_link" ns="PortfolioPage" />
             </a>
         </div>
     ),

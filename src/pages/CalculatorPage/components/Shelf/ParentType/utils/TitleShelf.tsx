@@ -1,6 +1,6 @@
 const titleShelf = (t, shelf, animal) => {
     const animalName = animal?.animalDetails?.name;
-    const defaultName = shelf === 1 ? t('breeding_calculator.duck') : t('breeding_calculator.turtle');
+    const defaultName = shelf === 1 ? t('animals.duck') : t('animals.turtle');
 
     return <h4>{animalName || `${defaultName} ${shelf}`}</h4>;
 };

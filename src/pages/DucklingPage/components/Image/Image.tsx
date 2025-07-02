@@ -19,7 +19,7 @@ const Image = ({ tags, pictureUrl, blacklisted }: Props): JSX.Element => (
             {tags}
             {blacklisted && (
                 <Tag size="medium" theme="black">
-                    <Trans i18nKey="duckling_page.tags.blacklisted" />
+                    <Trans i18nKey="tags.blacklisted" ns="DucklingPage" />
                 </Tag>
             )}
         </Tags>

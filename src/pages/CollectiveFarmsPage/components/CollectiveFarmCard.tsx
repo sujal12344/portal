@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { FC } from 'react';
-import { Trans } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { Button } from 'reactstrap';
 
@@ -19,6 +19,7 @@ interface IProps {
 }
 
 const CollectiveFarmCard: FC<IProps> = (props) => {
+    const { t } = useTranslation();
     const thresholdPassed = props.farm.totalLiquidity > props.farm.threshold * 1e8;
     const collectiveFarmLink = urlString(`/portfolio/${props.farm.contract}`, { pageTitle: props.farm.title });
 
@@ -35,14 +36,10 @@ const CollectiveFarmCard: FC<IProps> = (props) => {
 
                 {props.farm.user && props.farm.user.shareTokens > 0 && (
                     <>
-                        <div className="collective-farms__card--params-title mt-5 mb-1">
-                            <Trans i18nKey="collective_farms.investor_details" />
-                        </div>
+                        <div className="collective-farms__card--params-title mt-5 mb-1">{t('investor_details')}</div>
                         <div className="collective-farms__card--parameters-wrapper">
                             <div className="collective-farms__card--parameter">
-                                <span className="collective-farms__card--parameter-name">
-                                    <Trans i18nKey="collective_farms.yours_total" />
-                                </span>
+                                <span className="collective-farms__card--parameter-name">{t('yours_total')}</span>
                                 <span className="collective-farms__card--parameter-underline" />
                                 <span className="collective-farms__card--parameter-value">
                                     {props.farm.user.shareTokens / 1e8} / {(props.farm.totalLiquidity / 1e8).toFixed(2)}
@@ -50,9 +47,7 @@ const CollectiveFarmCard: FC<IProps> = (props) => {
                             </div>
                             {props.farm.user.totalEarned && (
                                 <div className="collective-farms__card--parameter">
-                                    <span className="collective-farms__card--parameter-name">
-                                        <Trans i18nKey="collective_farms.earned_egg" />
-                                    </span>
+                                    <span className="collective-farms__card--parameter-name">{t('earned_egg')}</span>
                                     <span className="collective-farms__card--parameter-underline" />
                                     <span className="collective-farms__card--parameter-value">
                                         {props.farm.user.totalEarned / 1e8}
@@ -61,7 +56,7 @@ const CollectiveFarmCard: FC<IProps> = (props) => {
                             )}
                             <div className="collective-farms__card--parameter">
                                 <span className="collective-farms__card--parameter-name">
-                                    <Trans i18nKey="collective_farms.egg_production_apy" />
+                                    {t('egg_production_apy')}
                                 </span>
                                 <span className="collective-farms__card--parameter-underline" />
                                 <span className="collective-farms__card--parameter-value">
@@ -69,18 +64,14 @@ const CollectiveFarmCard: FC<IProps> = (props) => {
                                 </span>
                             </div>
                             <div className="collective-farms__card--parameter">
-                                <span className="collective-farms__card--parameter-name">
-                                    <Trans i18nKey="collective_farms.egg_balance" />
-                                </span>
+                                <span className="collective-farms__card--parameter-name">{t('egg_balance')}</span>
                                 <span className="collective-farms__card--parameter-underline" />
                                 <span className="collective-farms__card--parameter-value">
                                     {(props.farm.eggBalance / 1e8).toFixed(3)}
                                 </span>
                             </div>
                             <div className="collective-farms__card--parameter">
-                                <span className="collective-farms__card--parameter-name">
-                                    <Trans i18nKey="collective_farms.waves_balance" />
-                                </span>
+                                <span className="collective-farms__card--parameter-name">{t('waves_balance')}</span>
                                 <span className="collective-farms__card--parameter-underline" />
                                 <span className="collective-farms__card--parameter-value">
                                     {(props.farm.wavesBalance / 1e8).toFixed(3)}
@@ -92,14 +83,11 @@ const CollectiveFarmCard: FC<IProps> = (props) => {
                         </div>
                     </>
                 )}
-                <div className={``}>
-                    <Trans i18nKey="collective_farms.general_info" />
-                </div>
+                <div className={``}>{t('general_info')}</div>
                 <div className="collective-farms__card--parameters-wrapper">
                     <div className="collective-farms__card--parameter">
                         <span className="collective-farms__card--parameter-name">
-                            <Trans i18nKey="collective_farms.collected_egg" />{' '}
-                            {thresholdPassed ? '' : <Trans i18nKey="collective_farms.threshold" />}
+                            {t('collected_egg')} {thresholdPassed ? '' : t('threshold')}
                         </span>
                         <span className="collective-farms__card--parameter-underline" />
                         <span className="collective-farms__card--parameter-value">
@@ -108,23 +96,17 @@ const CollectiveFarmCard: FC<IProps> = (props) => {
                         </span>
                     </div>
                     <div className="collective-farms__card--parameter">
-                        <span className="collective-farms__card--parameter-name">
-                            <Trans i18nKey="collective_farms.participants" />
-                        </span>
+                        <span className="collective-farms__card--parameter-name">{t('participants')}</span>
                         <span className="collective-farms__card--parameter-underline" />
                         <span className="collective-farms__card--parameter-value">{props.farm.participants}</span>
                     </div>
                     <div className="collective-farms__card--parameter">
-                        <span className="collective-farms__card--parameter-name">
-                            <Trans i18nKey="collective_farms.fee" />
-                        </span>
+                        <span className="collective-farms__card--parameter-name">{t('fee')}</span>
                         <span className="collective-farms__card--parameter-underline" />
                         <span className="collective-farms__card--parameter-value">{props.farm.fee}%</span>
                     </div>
                     <div className="collective-farms__card--parameter">
-                        <span className="collective-farms__card--parameter-name">
-                            <Trans i18nKey="collective_farms.socials" />
-                        </span>
+                        <span className="collective-farms__card--parameter-name">{t('socials')}</span>
                         <span className="collective-farms__card--parameter-underline" />
                         <span className="collective-farms__card--parameter-value">
                             {props.farm.socials.map((social) => (
@@ -148,11 +130,7 @@ const CollectiveFarmCard: FC<IProps> = (props) => {
                         className="card__button cf-card-button"
                         onClick={() => props.investEgg(props.farm.contract, props.farm, !props.farm.locked_investments)}
                     >
-                        {!props.farm.locked_investments ? (
-                            <Trans i18nKey="collective_farms.invest" />
-                        ) : (
-                            <Trans i18nKey="collective_farms.trade" />
-                        )}
+                        {!props.farm.locked_investments ? t('invest') : t('trade')}
                         &nbsp;EGG
                     </Button>
                 </div>

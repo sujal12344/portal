@@ -15,7 +15,7 @@ const getItems = (t: TFunction, dollarPrice: number): Array<{ title: ReactNode; 
                 &nbsp; {formatCurrency(dollarPrice * 0.8)}
             </>
         ),
-        text: t('landing_main.raise_duckling.items.amount.text'),
+        text: t('raise_duckling.items.amount.text'),
     },
     {
         title: (
@@ -25,11 +25,11 @@ const getItems = (t: TFunction, dollarPrice: number): Array<{ title: ReactNode; 
                 &nbsp; {formatCurrency(dollarPrice * 4)}
             </>
         ),
-        text: t('landing_main.raise_duckling.items.price.text'),
+        text: t('raise_duckling.items.price.text'),
     },
     {
-        title: t('landing_main.raise_duckling.items.speed.title'),
-        text: t('landing_main.raise_duckling.items.speed.text'),
+        title: t('raise_duckling.items.speed.title'),
+        text: t('raise_duckling.items.speed.text'),
     },
 ];
 

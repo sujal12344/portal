@@ -26,7 +26,7 @@ type ListStakingItemsProps = {
 const ListStakingItems: FC<ListStakingItemsProps> = ({ animalType, price, coupons }: ListStakingItemsProps) => {
     const { nftId } = useParams<{ nftId: string }>();
     const { data: animalDetails } = useAnimalDetailsV2(nftId || '', animalType);
-    const { t } = useTranslation();
+    const { t } = useTranslation('AnimalPage');
     const stakingItemTranslation = singularize(
         ANIMAL_PROPERTIES.find((animal) => animal.animalType === animalType)?.stakingItem ?? '',
         animalType === AnimalType.TURTLES,
@@ -37,7 +37,6 @@ const ListStakingItems: FC<ListStakingItemsProps> = ({ animalType, price, coupon
         stakingItemColorLetter,
         changeStakingItemColorLetter,
     } = useContext(StakingItemContext);
-    const animalName = animalType.toLowerCase();
     const { data: stakingitem } = useStakingItem(animalType);
     const [availableStakingItem, setAvailableStakingItem] = useState<string[]>([]);
     const [selectedValue, setSelectedValue] = useState('');
@@ -76,24 +75,18 @@ const ListStakingItems: FC<ListStakingItemsProps> = ({ animalType, price, coupon
         return (
             <ContentBlock className={st.perches}>
                 <Title as="p" size="h2" className={cn(st.perchTitle)}>
-                    {t(
-                        `${animalName}_page.farming_tab.${stakingItemTranslation}.with_${stakingItemTranslation}_select`,
-                    )}
+                    {t(`farming_tab.${stakingItemTranslation}.with_${stakingItemTranslation}_select`)}
                 </Title>
                 <div className={st.listPerches}>{mappedPerchItems()}</div>
                 <Title as="p" size="h2" className={cn(st.perchTitle, { [st.noPerchText]: !userHasStakingItems })}>
                     {userHasStakingItems
-                        ? t(
-                              `${animalName}_page.farming_tab.${stakingItemTranslation}.with_${stakingItemTranslation}_title`,
-                          )
-                        : t(
-                              `${animalName}_page.farming_tab.${stakingItemTranslation}.without_${stakingItemTranslation}_title`,
-                          )}
+                        ? t(`farming_tab.${stakingItemTranslation}.with_${stakingItemTranslation}_title`)
+                        : t(`farming_tab.${stakingItemTranslation}.without_${stakingItemTranslation}_title`)}
                 </Title>
                 {!userHasStakingItems && (
                     <p>
                         {t(
-                            `${animalName}_page.farming_tab.${stakingItemTranslation}.without_${stakingItemTranslation}_text${singleAssetText}`,
+                            `farming_tab.${stakingItemTranslation}.without_${stakingItemTranslation}_text${singleAssetText}`,
                             {
                                 eggValue: price,
                                 vEggsValue: coupons,
@@ -115,16 +108,14 @@ const ListStakingItems: FC<ListStakingItemsProps> = ({ animalType, price, coupon
 
             <Title as="p" size="h2" className={cn(st.perchTitle, { [st.noPerchText]: !userHasStakingItems })}>
                 {userHasStakingItems
-                    ? t(`${animalName}_page.farming_tab.${stakingItemTranslation}.with_${stakingItemTranslation}_title`)
-                    : t(
-                          `${animalName}_page.farming_tab.${stakingItemTranslation}.without_${stakingItemTranslation}_title`,
-                      )}
+                    ? t(`farming_tab.${stakingItemTranslation}.with_${stakingItemTranslation}_title`)
+                    : t(`farming_tab.${stakingItemTranslation}.without_${stakingItemTranslation}_title`)}
             </Title>
 
             {!userHasStakingItems && (
                 <p>
                     {t(
-                        `${animalName}_page.farming_tab.${stakingItemTranslation}.without_${stakingItemTranslation}_text${singleAssetText}`,
+                        `farming_tab.${stakingItemTranslation}.without_${stakingItemTranslation}_text${singleAssetText}`,
                         {
                             eggValue: price,
                             vEggsValue: coupons,

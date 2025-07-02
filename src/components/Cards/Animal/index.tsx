@@ -97,7 +97,7 @@ const Animal: FC<IProps> = (props) => {
     } = props;
 
     const [cacheTs, setCacheTs] = useState(0);
-    const { t } = useTranslation();
+    const { t } = useTranslation(['PortfolioPage', 'AnimalPage', 'translations'], { nsMode: 'fallback' });
     const { authType } = useAuth();
     const { data } = useAnimalParamsV2(params as IUseAnimalParams, animalType, { cacheTs }) || {};
 
@@ -172,7 +172,7 @@ const Animal: FC<IProps> = (props) => {
         );
         await waitForTransaction();
         refetch();
-        showSuccessMessage(t, 'common.success');
+        showSuccessMessage(t, 'success', { ns: 'translations' });
     };
 
     const footerText = getButtonText({
@@ -212,7 +212,7 @@ const Animal: FC<IProps> = (props) => {
                     {overlay}
                 </>
             }
-            footerEl={footerEl}
+            footerEl={onFarming ? stakedFooter : footerEl}
             footer={footer || defaultFooter}
             {...{
                 secondSection,

@@ -11,7 +11,7 @@ import DucksSvg from '../DucksSvg';
 import st from './Intro.module.scss';
 
 const Intro = (): JSX.Element => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('LandingMainPage');
     const introRef = useRef<HTMLDivElement>(null);
     const [percent, setPercent] = useState(0);
     const TEXT_CHANGE_THRESHOLD = 0.3;
@@ -44,7 +44,7 @@ const Intro = (): JSX.Element => {
                                 [st.visible]: percent < TEXT_CHANGE_THRESHOLD,
                             })}
                         >
-                            <div className={st.textBlockText}>{t('landing_main.intro.intro__textBlock--first')}</div>
+                            <div className={st.textBlockText}>{t('intro.intro__textBlock--first')}</div>
                         </div>
 
                         <div
@@ -52,11 +52,11 @@ const Intro = (): JSX.Element => {
                                 [st.visible]: percent >= TEXT_CHANGE_THRESHOLD,
                             })}
                         >
-                            <div className={st.textBlockText}>{t('landing_main.intro.intro__textBlock--second')}</div>
+                            <div className={st.textBlockText}>{t('intro.intro__textBlock--second')}</div>
                         </div>
 
                         <Button href={ROUTES.WELCOME} className={cn(commonSt.button, st.joinButton)}>
-                            {t('landing_main.intro.btn.start')}
+                            {t('intro.btn.start')}
                         </Button>
                     </div>
 

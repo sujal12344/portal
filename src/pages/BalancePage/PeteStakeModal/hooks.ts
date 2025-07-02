@@ -31,8 +31,8 @@ const usePeteStakeTokens = (stakeAmount: number): (() => Promise<void>) => {
             );
             await waitForTransaction();
             sweetSuccess({
-                title: t('balance.stake_success_modal.title'),
-                text: t('balance.stake_success_modal.text', {
+                title: t('stake_success_modal.title'),
+                text: t('stake_success_modal.text', {
                     amount: omitZeros(stakeAmount),
                     farmTitle: 'PETE',
                 }),

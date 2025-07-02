@@ -27,7 +27,7 @@ interface PropsTabMakeABid {
 
 const TabMakeABid: FC<PropsTabMakeABid> = ({ animal, setTs }) => {
     const { nftId } = useParams<{ nftId: string }>();
-    const { t } = useTranslation();
+    const { t } = useTranslation(['AnimalPage', 'MarketplacePage', 'PortfolioPage']);
 
     const { highestBidValue } = useBids();
 
@@ -42,7 +42,7 @@ const TabMakeABid: FC<PropsTabMakeABid> = ({ animal, setTs }) => {
 
     return (
         <>
-            <Header title={t('marketplace.duck_item.place_bid')} titleClassName={st.title}>
+            <Header title={t('duck_item.place_bid', { ns: 'MarketplacePage' })} titleClassName={st.title}>
                 <ContentBlock>
                     <Statistics
                         items={getStatisticsItems({
@@ -59,7 +59,7 @@ const TabMakeABid: FC<PropsTabMakeABid> = ({ animal, setTs }) => {
             <Input
                 className={st.field}
                 type="number"
-                label={t('marketplace.duck_item.your_bid')}
+                label={t('duck_item.your_bid', { ns: 'MarketplacePage' })}
                 name="bid"
                 state={invalid ? 'invalid' : 'default'}
                 value={canInstantBuy ? String(Number(data.auction?.instantPrice) / WAVES_DECIMALS) : String(bid)}
@@ -73,11 +73,9 @@ const TabMakeABid: FC<PropsTabMakeABid> = ({ animal, setTs }) => {
                 className={st.field}
                 onClick={canInstantBuy ? handleInstantBuy : handleMakeBid}
             >
-                {t(
-                    canInstantBuy
-                        ? 'duckpage.main_tab.on_sale.buy_now_btn'
-                        : 'duckpage.main_tab.on_sale.make_a_bid_btn',
-                )}
+                {t(canInstantBuy ? 'main_tab.on_sale.buy_now_btn' : 'main_tab.on_sale.make_a_bid_btn', {
+                    ns: 'AnimalPage',
+                })}
             </Button>
         </>
     );
