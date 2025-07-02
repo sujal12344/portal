@@ -195,6 +195,10 @@ const ducksRepository = {
         return DuckConnectionModel.deleteMany({ duckId: animalId, type }).exec();
     },
 
+    findConnection: async ({ animalId, type }: { animalId: string; type: string }) => {
+        return DuckConnectionModel.findOne({ duckId: animalId, type }).exec();
+    },
+
     updateProductivity: async (data: Array<{ genotype: string; productivity: number }> = []) => {
         if (data.length === 0) {
             return;

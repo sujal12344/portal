@@ -177,6 +177,10 @@ const mutantsRepository = {
         return MutantConnectionModel.deleteMany({ felineId: animalId, type }).exec();
     },
 
+    findConnection: async ({ animalId, type }: { animalId: string; type: string }) => {
+        return MutantConnectionModel.findOne({ felineId: animalId, type }).exec();
+    },
+
     addCleaningCheck: async (assetIds: string[]): Promise<void> => {
         await MutantPropsModel.updateMany(
             { assetId: { $in: assetIds } },

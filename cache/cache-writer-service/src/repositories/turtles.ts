@@ -171,6 +171,10 @@ const turtlesRepository = {
         return TurtleConnectionModel.deleteMany({ turtleId: animalId, type }).exec();
     },
 
+    findConnection: async ({ animalId, type }: { animalId: string; type: string }) => {
+        return TurtleConnectionModel.findOne({ turtleId: animalId, type }).exec();
+    },
+
     updateMutantOffspring: async (offspring: string, parent: string): Promise<void> => {
         await TurtlePropsModel.updateOne(
             { assetId: parent },

@@ -185,6 +185,7 @@ async function fetchNftDistributionData(nftId: string, nftName: string) {
                 }
             }
 
+            await nftsRepository.unlock({ assetId: nftId });
             return owner;
         }
     } catch (error) {
@@ -207,9 +208,9 @@ async function proccessOwner(nftWithoutOwner: { assetId: string; name: string })
 }
 
 const nftsDistributionProcessor = async (fetchAll = false, type = '', names = []) => {
-    console.log('Starting sync distribution processor for all Nfts');
+    console.info('Starting sync distribution processor for all Nfts');
     if (fetchAll) {
-        console.log('Full resync activated');
+        console.info('Full resync activated');
     }
 
     try {
@@ -218,13 +219,13 @@ const nftsDistributionProcessor = async (fetchAll = false, type = '', names = []
         ]);
         const allNfts = [...nftsWithoutOwner.map(({ assetId, name }) => ({ assetId, name }))];
 
-        console.log('Refetch amount:', allNfts.length);
+        console.info('Refetch amount:', allNfts.length);
 
         for (let i = 0; i < allNfts.length; i++) {
             try {
                 await proccessOwner(allNfts[i]);
                 if ((i + 1) % 100 === 0) {
-                    console.log(`Processed ${i + 1} NFTs`);
+                    console.info(`Processed ${i + 1} NFTs`);
                 }
             } catch (err) {
                 console.error(`Error on fetch Distribution for nft ${allNfts[i].assetId}`, err);

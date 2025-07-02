@@ -164,6 +164,10 @@ const felinesRepository = {
         return FelineConnectionModel.deleteMany({ felineId: animalId, type }).exec();
     },
 
+    findConnection: async ({ animalId, type }: { animalId: string; type: string }) => {
+        return FelineConnectionModel.findOne({ felineId: animalId, type }).exec();
+    },
+
     updateProductivity: async (data: Array<{ genotype: string; productivity: number }> = []) => {
         if (data.length === 0) {
             return;

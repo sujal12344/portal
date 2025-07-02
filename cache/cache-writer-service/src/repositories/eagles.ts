@@ -160,6 +160,10 @@ const eaglesRepository = {
         return EagleConnectionModel.deleteMany({ eagleId: animalId, type }).exec();
     },
 
+    findConnection: async ({ animalId, type }: { animalId: string; type: string }) => {
+        return EagleConnectionModel.findOne({ eagleId: animalId, type }).exec();
+    },
+
     updateProductivity: async (data: Array<{ genotype: string; productivity: number }> = []) => {
         if (data.length === 0) {
             return;

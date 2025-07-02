@@ -164,6 +164,10 @@ const caninesRepository = {
         return CanineConnectionModel.deleteMany({ canineId: animalId, type }).exec();
     },
 
+    findConnection: async ({ animalId, type }: { animalId: string; type: string }) => {
+        return CanineConnectionModel.findOne({ duckId: animalId, type }).exec();
+    },
+
     updateProductivity: async (data: Array<{ genotype: string; productivity: number }> = []) => {
         if (data.length === 0) {
             return;

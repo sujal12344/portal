@@ -82,7 +82,12 @@ const processNftConnections = async (transactions: ParsedTransaction[]) => {
                     const [{ assetId: animalId }] = payments;
                     const type = (await nftsRepository.getNftByAssetId(animalId)).type;
                     const { repository } = adaptAnimalRepository(type as AnimalPrefixes);
+                    const connection = await repository.findConnection({
+                        animalId,
+                        type: getConnectionTypeByName(artefactName.toString()),
+                    });
 
+                    await nftsRepository.unlock({ assetId: connection.assetId, dApps: [WEARABLES_DAPP_ADDRESS] });
                     await repository.removeConnection({
                         animalId,
                         type: getConnectionTypeByName(artefactName.toString()),
