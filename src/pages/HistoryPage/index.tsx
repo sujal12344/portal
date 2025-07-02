@@ -4,8 +4,7 @@ import { FC, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import Preloader from '$/components/common/Preloader';
-import { IUserPageHistory } from '$/services/api/user-page';
-import { apiService } from '$/services/apiService';
+import userPageService, { IUserPageHistory } from '$/services/api/user-page';
 import { authService } from '$/services/authentication';
 import getWavesExplorerLink from '$/utils/links';
 
@@ -18,7 +17,7 @@ const HistoryPage: FC = () => {
     const [history, setHistory] = useState<IUserPageHistory[] | null>(null);
 
     useEffect(() => {
-        apiService.getUserPageHistory(authService.getAccountAddress()).then(setHistory);
+        userPageService.getUserPageHistory(authService.getAccountAddress()).then(setHistory);
     }, []);
 
     if (!history) {

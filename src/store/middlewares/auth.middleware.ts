@@ -1,7 +1,6 @@
 import type { Middleware } from 'redux';
 
 import { removePublicKey, setPublicKey } from '$/browser/localStorage/public-key';
-import { apiService } from '$/services/apiService';
 import { authService } from '$/services/authentication';
 
 import {
@@ -16,6 +15,7 @@ import {
     WX_EMAIL_LOGIN,
     WX_WEB_LOGIN,
 } from '../actions/actions';
+import pricesAndBalanceService from '$/services/api/prices-and-balance';
 
 /**
  When a setting value is changed, detect its value and add/remove
@@ -128,7 +128,7 @@ const auth: Middleware = (store) => (next) => (action) => {
         }
         case UPDATE_BALANCES: {
             if (action.address) {
-                apiService.getBalances(action.address).then((res) => {
+                pricesAndBalanceService.getBalances(action.address).then((res) => {
                     store.dispatch({
                         type: UPDATE_BALANCES,
                         payload: res,
