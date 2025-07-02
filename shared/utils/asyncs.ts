@@ -35,9 +35,9 @@ export const attempt = <R>(
             rej(status.error);
         }
 
-        const oneAttempt = async (attemptNumber = 1) => {
+        const oneAttempt = async (attemptNumber = 1): Promise<R | undefined> => {
             if ((maxAttempts && attemptNumber >= maxAttempts) || status.rejected) {
-                return;
+                return undefined;
             }
 
             try {
@@ -53,7 +53,8 @@ export const attempt = <R>(
             } catch (e) {
                 status.error = e;
                 if ((maxAttempts && attemptNumber + 1 >= maxAttempts) || status.rejected) {
-                    return reject();
+                    reject();
+                    return undefined;
                 }
 
                 await sleep(interAttemptsSleepTime);

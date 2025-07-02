@@ -1,6 +1,6 @@
 export type BinaryArgument = {
     type: 'binary';
-    value: BinaryData;
+    value: Uint8Array;
 };
 
 export type BooleanArgument = {

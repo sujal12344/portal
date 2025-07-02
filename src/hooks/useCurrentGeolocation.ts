@@ -11,6 +11,17 @@ const Context = createContext<UserGeolocation>({
         heading: null,
         altitude: null,
         altitudeAccuracy: null,
+        toJSON() {
+            return {
+                longitude: this.longitude,
+                latitude: this.latitude,
+                accuracy: this.accuracy,
+                speed: this.speed,
+                heading: this.heading,
+                altitude: this.altitude,
+                altitudeAccuracy: this.altitudeAccuracy,
+            };
+        },
     },
     status: 'inactive',
 });

@@ -1,7 +1,7 @@
 export type BinaryEntry = {
     key: string;
     type: 'binary';
-    value: BinaryData;
+    value: Uint8Array;
 };
 export type BooleanEntry = {
     key: string;
