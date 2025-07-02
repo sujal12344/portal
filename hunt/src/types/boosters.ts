@@ -15,3 +15,9 @@ export const ALL_BOOSTERS = [
 ] as const;
 type BoosterTuple = typeof ALL_BOOSTERS;
 export type BoosterType = BoosterTuple[number];
+
+export const TINSEL_LAY_AMOUNT = {
+    [BoosterTypeEnum.Tinsel]: 1,
+    [BoosterTypeEnum.STinsel]: 9,
+    [BoosterTypeEnum.XTinsel]: 81,
+};

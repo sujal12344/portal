@@ -75,6 +75,7 @@ export interface IDuck {
     unlockRequestAt?: Date;
     lastSeen: number;
     assetOwner?: string;
+    locks?: NftLocks[];
 }
 
 export enum LocationTypesEnum {

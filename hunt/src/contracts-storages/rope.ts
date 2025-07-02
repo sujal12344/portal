@@ -1,10 +1,10 @@
 import type { IDataStateApi } from 'waves-grpc-services-client';
 
-import boostersService from '../BoostersService';
 import { configService } from '../config/ConfigService';
 import goldenEggRepository from '../repository/golden-eggs';
 import ContractDataStorage from '../structures/ContractDataStorage';
 import type { ContractDataUpdate, RopedEgg } from '../types';
+import huntService from '../HuntService';
 
 function extractBoosterData(key: string): { userAddress: string; boosterType: string } {
     // Split the key by underscore
@@ -74,7 +74,7 @@ class RopeContractDataStorage extends ContractDataStorage<RopedEgg> {
             ({ key }) => key?.startsWith('booster_'),
             async ({ key, value: boosterId }) => {
                 const { boosterType, userAddress } = extractBoosterData(key);
-                await boostersService.activateBooster({
+                await huntService.activateBooster({
                     userAddress,
                     boosterType,
                     boosterId,

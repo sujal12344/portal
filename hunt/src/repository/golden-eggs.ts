@@ -63,6 +63,13 @@ const goldenEggRepository = {
         await goldenEggModel.create(egg);
     },
 
+    async bulkCreate(eggs: IGoldenEgg[]): Promise<void> {
+        if (isReadonly() || !eggs.length) {
+            return;
+        }
+        await goldenEggModel.insertMany(eggs);
+    },
+
     async getDuckLaidEggs(duck: { assetId: string }): Promise<IGoldenEgg[]> {
         return goldenEggModel
             .find({
@@ -925,6 +932,27 @@ const goldenEggRepository = {
                 },
             },
         );
+    },
+
+    async bulkSetVirtualLocations(eggs: Array<{ eggId: string; virtualLocations: TLocation[] }>): Promise<void> {
+        if (isReadonly() || !eggs.length) {
+            return;
+        }
+        const bulkOps = eggs.map(({ eggId, virtualLocations }) => ({
+            updateOne: {
+                filter: { eggId },
+                update: {
+                    $set: {
+                        virtualLocations,
+                        virtualLocationsMultiPoint: {
+                            type: LocationTypesEnum.MultiPoint,
+                            coordinates: virtualLocations.map((location) => location.coordinates),
+                        },
+                    },
+                },
+            },
+        }));
+        await goldenEggModel.bulkWrite(bulkOps as any);
     },
 
     async getLeaderboard({ level, socialNetwork, limit = 100 }: ILeaderboardParams = {}) {

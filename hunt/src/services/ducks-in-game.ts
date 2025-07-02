@@ -61,42 +61,46 @@ class DucksInGameService {
     };
 
     updateLocations = async () => {
-        console.log('[DUCKS IN GAME] Updating ducks locations...');
-        const ownersLastLocations = await userLocationsRepository.getUsersLastLocationByAddresses(
-            ducksStorage.getAllOwners(),
-        );
-        const ownersLocations = toRecord(
-            ownersLastLocations,
-            ({ address }) => address,
-            ({ location }) => location,
-        );
-
-        const duckLocationsTransaction = duckLocationsRepository.transaction();
-
-        await ducksStorage.each(async (duck) => {
-            const ownerLastLocation = ownersLocations[duck.owner];
-            const nextLocation = await ducksInGameService.getNextLocation(duck, ownerLastLocation);
-
-            if (!duck.nextLocation) {
-                duck.nextLocation = nextLocation;
-                if (!duck.currentLocation) {
-                    duck.currentLocation = duck.nextLocation;
-                }
-            } else {
-                duck.currentLocation = duck.nextLocation;
-                duck.nextLocation = nextLocation;
-            }
-
-            const direction = getBearing(duck.currentLocation.coordinates, duck.nextLocation.coordinates);
-
-            duckLocationsTransaction.upsert(
-                { duckId: duck.assetId },
-                { duck, currentHeight: blockchainService.currentHeight, ownerLastLocation, meta: { direction } },
+        try {
+            console.log('[DUCKS IN GAME] Updating ducks locations...');
+            const ownersLastLocations = await userLocationsRepository.getUsersLastLocationByAddresses(
+                ducksStorage.getAllOwners(),
             );
-        });
+            const ownersLocations = toRecord(
+                ownersLastLocations,
+                ({ address }) => address,
+                ({ location }) => location,
+            );
 
-        await duckLocationsTransaction.commit();
-        await ducksStorage.save();
+            const duckLocationsTransaction = duckLocationsRepository.transaction();
+
+            await ducksStorage.each(async (duck) => {
+                const ownerLastLocation = ownersLocations[duck.owner];
+                const nextLocation = await ducksInGameService.getNextLocation(duck, ownerLastLocation);
+
+                if (!duck.nextLocation) {
+                    duck.nextLocation = nextLocation;
+                    if (!duck.currentLocation) {
+                        duck.currentLocation = duck.nextLocation;
+                    }
+                } else {
+                    duck.currentLocation = duck.nextLocation;
+                    duck.nextLocation = nextLocation;
+                }
+
+                const direction = getBearing(duck.currentLocation.coordinates, duck.nextLocation.coordinates);
+
+                duckLocationsTransaction.upsert(
+                    { duckId: duck.assetId },
+                    { duck, currentHeight: blockchainService.currentHeight, ownerLastLocation, meta: { direction } },
+                );
+            });
+
+            await duckLocationsTransaction.commit();
+            await ducksStorage.save();
+        } catch (error) {
+            console.error('[DUCKS IN GAME] Error updating ducks locations:', error);
+        }
     };
 }
 
