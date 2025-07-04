@@ -16,7 +16,7 @@ interface Props {
 }
 
 const Select = ({ setToken, token, setAmountInput, limit }: Props) => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('BridgePage');
     const env = getEnv().toUpperCase();
     const assets = Object.entries(ETHEREUM_ASSETS[env]).filter(([token]) => {
         if (env === 'PRODUCTION') {
@@ -60,7 +60,7 @@ const Select = ({ setToken, token, setAmountInput, limit }: Props) => {
                     <img src={arrowDown} alt="arrow" />
                 </div>
                 <span className={st.balanceText}>
-                    {t('bridge.balance')}: {fixFloat(limit, { maxDecimals: 8 })}
+                    {t('balance')}: {fixFloat(limit, { maxDecimals: 8 })}
                 </span>
             </button>
 

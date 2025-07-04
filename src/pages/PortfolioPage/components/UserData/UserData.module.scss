@@ -23,6 +23,49 @@
         color: white;
     }
 
+    .mutantStatsBar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        padding: 0;
+
+        .count {
+            grid-column: 1 / 3;
+            justify-self: center;
+        }
+
+        .totalFP,
+        .assets {
+            div {
+                font-size: 20px;
+                font-weight: bold;
+                justify-self: center;
+            }
+
+            img {
+                scale: 0.8;
+            }
+        }
+
+        h6 {
+            text-align: center;
+        }
+
+        div:has(> .assets) {
+            display: grid;
+            justify-content: center;
+            grid-template-columns: repeat(4, 100px);
+            grid-column: 1;
+            grid-auto-rows: 40px;
+        }
+
+        div:has(> .totalFP) {
+            display: grid;
+            justify-content: center;
+            grid-template-columns: repeat(4, 100px);
+            grid-column: 2;
+        }
+    }
+
     .boosterBar {
         display: grid;
         gap: 10px 20px;

@@ -14,7 +14,7 @@ type IBoosterItemProps = {
 };
 
 const BoosterItem = ({ className, tooltipText, tooltipValues, title, icon }: IBoosterItemProps) => {
-    const { t } = useTranslation('ArtefactsTypes');
+    const { t } = useTranslation(['ArtefactsTypes', 'PortfolioPage'], { nsMode: 'fallback' });
 
     const target = (
         <div className={st.content}>

@@ -11,7 +11,7 @@ type Props = {
     processAmount: number;
 };
 const ProcessProgress = ({ currentTxBlockData, currentProcess, processAmount }: Props): JSX.Element => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('BridgePage');
     let amountProcess: number[] | null = null;
 
     switch (processAmount) {
@@ -32,7 +32,7 @@ const ProcessProgress = ({ currentTxBlockData, currentProcess, processAmount }: 
     return (
         <div className={st.mainContainer}>
             <div className={st.subContainer}>
-                <span>{t('bridge.swap_button.current_progress')}</span>
+                <span>{t('swap_button.current_progress')}</span>
                 <div className={st.progressContainer}>
                     {amountProcess?.map((item, ind) => (
                         <Fragment key={uuidV4()}>

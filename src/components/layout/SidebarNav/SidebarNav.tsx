@@ -83,7 +83,7 @@ const SidebarNav: FC<IProps> = ({ className }) => {
             <SidebarNavItem path={ROUTES.BUY_EGG} textKey="sidebar.nav.buy_egg" icon={icoBuyEgg} />
             <SidebarNavItem
                 path={ROUTES.BRIDGE}
-                textKey="bridge.title"
+                textKey="header.bridge"
                 icon={icoBridge}
                 imageClassName={st.bridge}
                 isNew

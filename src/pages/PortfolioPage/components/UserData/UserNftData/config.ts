@@ -1,5 +1,4 @@
 import DECIMALS from '$shared/domain/decimals';
-import feedIcon from '$/assets/svg/FEED.svg';
 import duckIcon from '$/assets/svg/duck.svg';
 import canineIcon from '$/assets/svg/canineIcon.svg';
 import felineIcon from '$/assets/svg/felineIcon.svg';
@@ -20,6 +19,7 @@ import { allMutantFarmData } from '$/pages/PortfolioPage/utils/functions';
 import { AnimalType } from '$shared/types/animals';
 import ducklingIcon from '$/assets/svg/duckling.svg';
 import { PortfolioTabs } from '$/pages/PortfolioPage/utils/types';
+import st from '../UserData.module.scss';
 
 interface IGetItems {
     nfts: any[];
@@ -32,14 +32,17 @@ interface IGetItems {
     availableToClaimTurtle: number;
 }
 
-type TGetItem = {
+export type TGetItem = {
     isVisible: boolean;
     icon: string;
     value: string | number;
     tooltipText: string;
-    title: string;
+    tooltipParams?: { [key: string]: string | number };
+    title?: string;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     tooltipValues?: string | number | Record<string, any>;
+    classNames?: string;
+    titleParams?: Record<string, string | number>;
 };
 
 type TotalStatsProps = {
@@ -71,6 +74,7 @@ export const getItems = ({ nfts, nftType, tab, turtleData, availableToClaimTurtl
             }
         });
     }
+
     const allMutantsDataFarming = allMutantFarmData(nfts);
     const toClaimVegg = (Number(toClaimVeggs) / 1e8).toFixed(2);
     const shareVeggFarmingPower = (Number(veggFarmingPower) / Number(globalVeggFarmingPower)) * 100;
@@ -119,6 +123,43 @@ export const getItems = ({ nfts, nftType, tab, turtleData, availableToClaimTurtl
         ? fixFloat(stats.totalFarmingPower / (stats.globalFarmingPower / eggProductionTotal), { maxDecimals: 2 })
         : 0;
 
+    const mutantsFarmingPowerData = Object.entries(allMutantsDataFarming.userMutantsFarmingPower)
+        .sort(([assetA], [assetB]) => assetA.localeCompare(assetB))
+        .map(([asset, value]) => {
+            const suffix = asset === 'PETE' || asset === 'PUZZLE' ? 'png' : 'svg';
+            const assetName = asset === 'EGG' ? 'egg-with-info' : asset.toLowerCase();
+            const icon = `/static/img/token/${assetName}.${suffix}`;
+            return {
+                isVisible: nftType === AnimalType.MUTANTS,
+                value,
+                tooltipText: 'tooltips.mutants_farming_power',
+                tooltipParams: {
+                    share: allMutantsDataFarming.userShareMutantsFarmingPower[asset],
+                    globalMutantFarmPower: allMutantsDataFarming.globalMutantsFarmingPower[asset],
+                    asset: asset === 'VEGG' ? 'vEGG' : asset,
+                },
+                icon,
+                classNames: st.totalFP,
+            };
+        });
+
+    const mutantsAssetsToClaimData = Object.entries(allMutantsDataFarming.totalToClaim)
+        .sort(([assetA], [assetB]) => assetA.localeCompare(assetB))
+        .map(([asset, value]) => {
+            const suffix = asset === 'PETE' || asset === 'PUZZLE' ? 'png' : 'svg';
+            const assetName = asset === 'EGG' ? 'egg-with-info' : asset.toLowerCase();
+            const icon = `/static/img/token/${assetName}.${suffix}`;
+
+            return {
+                isVisible: nftType === AnimalType.MUTANTS,
+                icon,
+                value: allMutantsDataFarming.totalToClaim[asset] === 0 ? 0 : (value / 1e8).toFixed(2),
+                tooltipText: 'tooltips.asset_to_claim_mutant',
+                tooltipParams: { asset: asset === 'VEGG' ? 'vEGG' : asset },
+                classNames: st.assets,
+            };
+        });
+
     return [
         {
             isVisible: nftType === PortfolioTabs.DUCKLING,
@@ -146,7 +187,8 @@ export const getItems = ({ nfts, nftType, tab, turtleData, availableToClaimTurtl
             icon: spiceIcon,
             value: separateThousands(Number((availableToClaimTurtle / DECIMALS.SPICE).toFixed(2))),
             tooltipText: 'tooltips.spice_to_claim',
-            title: 'spice_to_claim',
+            title: 'asset_to_claim',
+            titleParams: { asset: 'SPICE' },
         },
         {
             isVisible: nftType === AnimalType.TURTLES,
@@ -168,7 +210,8 @@ export const getItems = ({ nfts, nftType, tab, turtleData, availableToClaimTurtl
             icon: icoWaves,
             value: stats.toClaim.toFixed(2),
             tooltipText: 'tooltips.waves_to_claim_canines',
-            title: 'waves_to_claim',
+            title: 'asset_to_claim',
+            titleParams: { asset: 'WAVES' },
         },
         {
             isVisible: nftType === AnimalType.CANINES,
@@ -193,7 +236,8 @@ export const getItems = ({ nfts, nftType, tab, turtleData, availableToClaimTurtl
             icon: peteService.getPeteImage(),
             value: stats.toClaim.toFixed(2),
             tooltipText: 'tooltips.pete_to_claim_felines',
-            title: 'pete_to_claim',
+            title: 'asset_to_claim',
+            titleParams: { asset: 'PETE' },
         },
         {
             isVisible: nftType === AnimalType.FELINES,
@@ -215,7 +259,8 @@ export const getItems = ({ nfts, nftType, tab, turtleData, availableToClaimTurtl
             icon: puzzleIcon,
             value: stats.toClaim.toFixed(2),
             tooltipText: 'tooltips.puzzle_to_claim_eagles',
-            title: 'puzzle_to_claim',
+            title: 'asset_to_claim',
+            titleParams: { asset: 'PUZZLE' },
         },
         {
             isVisible: nftType === AnimalType.EAGLES,
@@ -237,7 +282,8 @@ export const getItems = ({ nfts, nftType, tab, turtleData, availableToClaimTurtl
             icon: eggWithInfoIcon,
             value: stats.toClaim.toFixed(2),
             tooltipText: 'tooltips.egg_to_claim',
-            title: 'egg_to_claim',
+            title: 'asset_to_claim',
+            titleParams: { asset: 'EGG' },
         },
         {
             isVisible: nftType === AnimalType.DUCKS && tab !== 'on-vegg-farming',
@@ -252,7 +298,8 @@ export const getItems = ({ nfts, nftType, tab, turtleData, availableToClaimTurtl
             icon: veggWithInfoIcon,
             value: toClaimVegg === '...' ? 0 : toClaimVegg,
             tooltipText: 'tooltips.vegg_to_claim',
-            title: 'vegg_to_claim',
+            title: 'asset_to_claim',
+            titleParams: { asset: 'vEGG' },
         },
         {
             isVisible: tab === 'on-vegg-farming',
@@ -271,55 +318,9 @@ export const getItems = ({ nfts, nftType, tab, turtleData, availableToClaimTurtl
             value: nfts.length,
             tooltipText: 'tooltips.mutants_count',
             title: 'mutants_number',
+            classNames: st.count,
         },
-        {
-            isVisible: nftType === AnimalType.MUTANTS,
-            icon: eggWithInfoIcon,
-            value:
-                allMutantsDataFarming.totalToClaim.EGG === 0
-                    ? 0
-                    : ((allMutantsDataFarming.totalToClaim.EGG / 1e8).toFixed(2) as unknown as number),
-            tooltipText: 'tooltips.egg_to_claim_mutant',
-            title: 'egg_to_claim',
-        },
-        {
-            isVisible: nftType === AnimalType.MUTANTS,
-            icon: veggWithInfoIcon,
-            value:
-                allMutantsDataFarming.totalToClaim.VEGG === 0
-                    ? 0
-                    : ((allMutantsDataFarming.totalToClaim.VEGG / 1e8).toFixed(2) as unknown as number),
-            tooltipText: 'tooltips.vegg_to_claim_mutant',
-            title: 'vegg_to_claim',
-        },
-        {
-            isVisible: nftType === AnimalType.MUTANTS,
-            icon: spiceIcon,
-            value:
-                allMutantsDataFarming.totalToClaim.SPICE === 0
-                    ? 0
-                    : ((allMutantsDataFarming.totalToClaim.SPICE / 1e8).toFixed(2) as unknown as number),
-            tooltipText: 'tooltips.spice_to_claim_mutant',
-            title: 'spice_to_claim',
-        },
-        {
-            isVisible: nftType === AnimalType.MUTANTS,
-            icon: feedIcon,
-            value:
-                allMutantsDataFarming.totalToClaim.FEED <= 0 ? 0 : Math.floor(allMutantsDataFarming.totalToClaim.FEED),
-            tooltipText: 'tooltips.feed_to_claim_mutant',
-            title: 'feed_to_claim',
-        },
-        {
-            isVisible: nftType === AnimalType.MUTANTS,
-            value: allMutantsDataFarming.userMutantsFarmingPower,
-            tooltipText: 'tooltips.mutants_farming_power',
-            tooltipValues: {
-                share: allMutantsDataFarming.userShareMutantsFarmingPower,
-                globalMutantFarmPower: allMutantsDataFarming.globalMutantsFarmingPower,
-            },
-            icon: mutantIcon,
-            title: 'farming_power',
-        },
+        ...mutantsAssetsToClaimData,
+        ...mutantsFarmingPowerData,
     ];
 };

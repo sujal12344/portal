@@ -34,7 +34,8 @@
         "pool": "Pool",
         "statistics": "Statistics",
         "breeding_calculator": "Breeding Calculator",
-        "item_crafting": "Item Crafting"
+        "item_crafting": "Item Crafting",
+        "bridge": "Units Bridge"
     },
     "tasks": {
         "title": "Tasks"
@@ -543,47 +544,5 @@
     "jackpot": {
         "title": "All Jackpot",
         "noData": "No Jackpots available"
-    },
-    "bridge": {
-        "title": "Units Bridge",
-        "from": "From",
-        "to": "To",
-        "amount": "Amount",
-        "switch": "Switch",
-        "connect_metamask": "Connect Metamask",
-        "loading": "This process may take some minutes",
-        "balance": "balance",
-        "swap_button": {
-            "current_progress": "Current progress:",
-            "process_1": "Swap {{amount}} {{token}}",
-            "process_2": "Awaiting confirmation",
-            "process_3": "Processing transaction",
-            "process_4": "Getting block data"
-        },
-        "messages": {
-            "metamask_connected": "Metamask connected",
-            "withdraw_success": "Withdraw successful",
-            "send_success": "{{amount}} {{token}} sent",
-            "metamask_not_installed": "Metamask is not installed",
-            "network_switched": "Switched metamask to unit0 network, please check metamask!",
-            "metamask_connection_error": "Error connecting to metamask",
-            "transaction_data_error": "Error getting transaction data",
-            "swap_failed": "Swap failed, please retry",
-            "wallets_switched": "Wallets switched"
-        },
-        "tx_input": {
-            "title": "Something went wrong?",
-            "description": "If a transaction failed, you declined the claim, or the transaction stopped processing before you completed it, paste its transaction hash below to retry it",
-            "button": {
-                "text": "Submit",
-                "processing": "Submitting..."
-            },
-            "placeholder": "Enter transaction hash"
-        },
-        "blocks_estimation": {
-            "tooltip": "Number of blocks remaining until your transaction is confirmed. In a blockchain, blocks are processed in groups rather than individually. As a result, the number of remaining blocks may stay the same for a while and then decrease more abruptly, rather than going down one by one.",
-            "blocks_remaining": "blocks remaining",
-            "waiting_claim": "Claim your swap"
-        }
     }
 }

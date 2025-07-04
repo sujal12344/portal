@@ -18,7 +18,7 @@ import { BridgeTransactionData } from '$/services/api/metamask/MetamaskService';
 
 const UnitTokenSwap: React.FC = () => {
     const { userAddress: wavesAddress, authType } = useAuth();
-    const { t } = useTranslation();
+    const { t } = useTranslation('BridgePage');
     const { metamaskAddress } = useMetamask();
     const [txData, setTxData] = useState<BridgeTransactionData | undefined>();
     const [currentTxBlockData, setCurrentTxBlockData] = useState<
@@ -110,13 +110,13 @@ const UnitTokenSwap: React.FC = () => {
     const handleConnectMetaMask = async () => {
         try {
             if (!metamaskService.isMetaMaskInstalled()) {
-                showErrorMessage(t, 'bridge.messages.metamask_not_installed');
+                showErrorMessage(t, 'messages.metamask_not_installed');
                 return;
             }
 
             await metamaskService.init();
         } catch {
-            showErrorMessage(t, 'bridge.messages.metamask_connection_error');
+            showErrorMessage(t, 'messages.metamask_connection_error');
         }
 
         if (ethAddress !== metamaskAddress && metamaskAddress !== '') {
@@ -133,9 +133,9 @@ const UnitTokenSwap: React.FC = () => {
                 setFrom({ ...from, address: metamaskAddress });
             }
 
-            showSuccessMessage(t, 'bridge.messages.metamask_connected');
+            showSuccessMessage(t, 'messages.metamask_connected');
         } catch (e) {
-            showErrorMessage(t, 'bridge.messages.metamask_connection_error');
+            showErrorMessage(t, 'messages.metamask_connection_error');
             console.error(e);
         }
     };
@@ -151,14 +151,14 @@ const UnitTokenSwap: React.FC = () => {
             metamaskService.saveTransactionData(data);
             await runPastTransaction(data);
         } catch {
-            showErrorMessage(t, 'bridge.messages.transaction_data_error');
+            showErrorMessage(t, 'messages.transaction_data_error');
         }
     };
 
     const handleSwap = async () => {
         if (metamaskService.getChainId() !== metamaskService.unit0ChainId) {
             await switchOrAddMMChain();
-            showSuccessMessage(t, 'bridge.messages.network_switched');
+            showSuccessMessage(t, 'messages.network_switched');
         }
 
         if (ethAddress !== metamaskAddress) {
@@ -197,7 +197,7 @@ const UnitTokenSwap: React.FC = () => {
         setFrom(newFrom);
         setTo(newTo);
         setAmountInput('');
-        showSuccessMessage(t, 'bridge.messages.wallets_switched');
+        showSuccessMessage(t, 'messages.wallets_switched');
     };
 
     useEffect(() => {
@@ -280,7 +280,7 @@ const UnitTokenSwap: React.FC = () => {
     return (
         <div className={st.mainPage}>
             <div className={st.container}>
-                <h1>{t('bridge.title')}</h1>
+                <h1>{t('title')}</h1>
                 <WalletSection from={from} to={to} isLoading={isLoading} onSwitchWallets={switchWallets} />
                 <AmountInput
                     token={token}

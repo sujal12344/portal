@@ -1,3 +1,4 @@
+import { Assets } from '$shared/constants';
 import { AnimalConnection } from './animals';
 import { AssetDetails, NftLocks } from './assets';
 import { AuctionData, AuctionDetails } from './auctions';
@@ -88,17 +89,17 @@ export interface IMutantDetailsV2 {
     locks: NftLocks[];
     basePower?: number;
     farmingPower?: number;
-    farmingParams: {
-        estimatedFarmingPower?: number;
-        stakedBefore: boolean;
-        EGG: MutantAssetsFarmingParams;
-        VEGG: MutantAssetsFarmingParams;
-        SPICE: MutantAssetsFarmingParams;
-        FEED: MutantAssetsFarmingParams;
-    };
+    farmingParams: MutantFarmingParamsProp;
     eggProduction?: string;
 }
 
+export type MutantFarmingParamsProp = { stakedBefore: boolean; estimatedFarmingPower?: number } & {
+    [K in keyof Partial<Assets>]: MutantAssetsFarmingParams;
+};
+
+export type MutantFetchFarmingPowerProp = { stakedBefore: boolean; estimatedBasePower?: number } & {
+    [K in keyof Partial<Assets>]: MutantAssetsFarmingParams;
+};
 export interface IMutantDetailsLocked extends IMutantDetailsV2 {
     onFarming?: boolean;
     onSale?: boolean;

@@ -18,11 +18,12 @@ import Header from '../../../DuckPage/components/Header';
 import { TRANSACTION_FEE } from '../../config';
 import ListMutariums from '../MutariumBlock/ListMutariums/listMutariums';
 import st from './TabFarming.module.scss';
-import GUIDE_TEXT from './config';
+import { INCOME_TEXT, GUIDE_TEXT } from './config';
 import useFarmingHandlers from './hooks';
 import useAuth from '$/hooks/useAuth';
 import pricesAndBalanceService from '$/services/api/prices-and-balance';
 import LockedIfBusy from '../../components/LockedIfBusy';
+import arrow from '$/assets/svg/arrow.svg';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import useDiscountedPrice from '$/hooks/balances/useDiscountedPrice';
 import useMistletoe from '$/pages/AnimalPage/hooks/useMistletoe';
@@ -40,6 +41,7 @@ const TabFarming: FC = () => {
     const { data: isMistleToeStaked } = useMistletoe(userAddress);
     const isOwnedByCurrentAddress = userAddress === data?.owner;
     const [diffrence, setDiffrence] = useState<undefined | string>();
+    const [listNumber, setListNumber] = useState(0);
 
     const totalPrice = isMistleToeStaked ? originalPrice * 0.9 : originalPrice;
 
@@ -64,6 +66,8 @@ const TabFarming: FC = () => {
         changeNftId(nftId || '');
     }, [changeNftId, nftId]);
 
+    const listStyle = { left: `-${listNumber * 100}%`, transition: 'left 0.3s ease-in-out' };
+
     return (
         <>
             <Header
@@ -79,11 +83,19 @@ const TabFarming: FC = () => {
             />
 
             <ContentBlock>
-                <Title as="h3" size="h3" className={st.title}>
-                    {t('farming_tab.rules.title')}
-                </Title>
-
-                <BulletList items={GUIDE_TEXT} className={st.list} />
+                <div className={st.titleBlock}>
+                    <Title as="h3" size="h3" className={st.title}>
+                        {t('farming_tab.rules.title')}
+                    </Title>
+                    <button className={st.incomeButton} onClick={() => setListNumber((prev) => (prev === 1 ? 0 : 1))}>
+                        Income rules
+                        <img src={arrow} alt="" />
+                    </button>
+                </div>
+                <div className={st.listBlock}>
+                    <BulletList items={GUIDE_TEXT} className={st.list} style={listStyle} />
+                    <BulletList items={INCOME_TEXT} className={st.list} style={listStyle} />
+                </div>
 
                 <ExternalLink className={st.link} href={MutantLinks.FarmingFullGuide}>
                     {t('full_guide_link')}

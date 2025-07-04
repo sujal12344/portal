@@ -17,6 +17,7 @@
 .btn {
     margin-top: 20px;
     position: relative;
+
     .tooltip {
         visibility: hidden;
         background-color: black;
@@ -33,11 +34,13 @@
         margin-left: -60px;
         transform: translate(0, -50%);
     }
+
     &:hover {
         .tooltip {
             visibility: visible;
         }
     }
+
     @media (max-width: 450px) {
         font-size: 16px;
     }
@@ -48,4 +51,39 @@
     color: white;
     font-weight: bold;
     opacity: 0.7;
+}
+
+.listBlock {
+    display: flex;
+    overflow: hidden;
+    width: 100%;
+    position: relative;
+
+    & > ul {
+        min-width: 100%;
+        position: relative;
+    }
+}
+
+.titleBlock {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+
+    .title {
+        margin: 0;
+    }
+}
+
+.incomeButton {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+
+    img {
+        width: 10px;
+        height: 10px;
+        rotate: -90deg;
+    }
 }

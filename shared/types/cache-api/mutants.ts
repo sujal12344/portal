@@ -1,4 +1,5 @@
 import { Pagination } from '../api';
+import { MutantFarmingParamsProp } from '../mutants';
 import { Auction } from './auctions';
 import { CommonNft, Connection, Lock } from './common';
 
@@ -21,14 +22,7 @@ export interface Mutant extends CommonNft {
 }
 
 export interface EnrichedMutant extends Mutant {
-    farmingParams: {
-        estimatedFarmingPower?: number;
-        stakedBefore: boolean;
-        EGG: MutantAssetsFarmingParams;
-        VEGG: MutantAssetsFarmingParams;
-        SPICE: MutantAssetsFarmingParams;
-        FEED: MutantAssetsFarmingParams;
-    };
+    farmingParams: MutantFarmingParamsProp;
 }
 
 export interface MutantAssetsFarmingParams {

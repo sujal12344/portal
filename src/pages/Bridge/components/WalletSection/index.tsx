@@ -20,20 +20,20 @@ interface WalletSectionProps {
 }
 
 const WalletSection: React.FC<WalletSectionProps> = ({ from, to, isLoading, onSwitchWallets }) => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('BridgePage');
 
     return (
         <div className={st.wallets}>
             <div className={st.inputContainer}>
-                <p>{t('bridge.from')}</p>
+                <p>{t('from')}</p>
                 <WalletInput logo={from.logo} value={from.address} />
             </div>
             <div className={st.inputContainer}>
-                <p>{t('bridge.to')}</p>
+                <p>{t('to')}</p>
                 <WalletInput logo={to.logo} value={to.address} />
             </div>
             <Button onClick={onSwitchWallets} shape="rounded" disabled={isLoading}>
-                {t('bridge.switch')}
+                {t('switch')}
             </Button>
         </div>
     );

@@ -469,11 +469,12 @@
                 "guide_link": "https://waves-ducks-1.gitbook.io/guides/mutants#mutants-farming",
                 "text_1": "Para generar recompensas, <span>necesitas un mutarium del mismo color que el fondo del mutante que cuesta 4 EGG</span>. El mutarium no se puede vender, pero se puede usar con otro mutante.",
                 "text_2": "La fórmula de FarmPower del mutante es la misma que en Ducks Farms V2.",
-                "text_3": "Los mutantes generan <span>$EGG/$SPICE</span> del pool AMM no burning según su FarmPower.",
-                "text_4": "<span>10% del $SPICE </span> alimentado a patitos Genesis va a los mutantes.",
-                "text_5": "<span>15% de vEGG</span> gastado por todos los usuarios va a farming de mutantes.",
-                "text_6": "<span>50% del límite de alimentación potenciado</span> por cualquier usuario se asigna a mutantes.",
-                "text_7": "<span>¡Los Mutarium Rojo y Dorado no se pueden comprar!</span> Solo puedes obtenerlos mediante renacimiento o comprándolos en el mercado."
+                "text_farm_explanation": "Los mutantes granjean <span>$EGG/$SPICE</span> del pool AMM sin quema basado en su FarmPower.",
+                "text_spice": "<span>10% del $SPICE</span> alimentado a los patitos Génesis va a los mutantes.",
+                "text_other_assets": "<span>{{value}}% del {{asset}}</span> gastado por todos los usuarios va a los mutantes en farming.",
+                "text_5": "<span>15% de vEGG</span> gastado por todos los usuarios va a los mutantes en farming.",
+                "text_feed_limit": "<span>50% del límite de Feed aumentado</span> de cualquier usuario se asigna a los mutantes.",
+                "text_7": "<span>¡Los Mutariums Rojo y Dorado no se pueden comprar!</span> Solo puedes obtenerlos a través del renacimiento o comprándolos en el mercado."
             }
         }
     }

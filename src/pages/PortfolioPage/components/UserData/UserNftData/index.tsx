@@ -13,6 +13,9 @@ import { PortfolioTabs } from '$/pages/PortfolioPage/utils/types';
 import useTurtleStatsData from '$/pages/PortfolioPage/hooks/useTurtleStatsData';
 import useTurtleFarmingStats from '../../../hooks/useTurtleFarmingStats';
 import { singularize } from '$shared/utils';
+import cn from 'classnames';
+import { AnimalType } from '$shared/types/animals';
+import MutantFarmStatsItem from './MutantFarmStatsItem';
 
 type Props = {
     userAddress: string;
@@ -27,6 +30,7 @@ const UserNftData = ({ userAddress }: Props): JSX.Element | null => {
     const { data: availableToClaimTurtle = 0 } = useTurtleFarmingStats();
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const nfts = useRecoilValue(nftsAtom) as any;
+    const isMutant = nftType === AnimalType.MUTANTS;
 
     if (
         !tab ||
@@ -37,23 +41,45 @@ const UserNftData = ({ userAddress }: Props): JSX.Element | null => {
     )
         return null;
 
+    const visibleStats = getItems({ nfts, nftType, tab, turtleData, availableToClaimTurtle }).filter(
+        ({ isVisible }) => isVisible,
+    );
+
     return (
         <div>
-            <StatsBar className={st.statsBar}>
-                {getItems({ nfts, nftType, tab, turtleData, availableToClaimTurtle })
-                    .filter(({ isVisible }) => isVisible)
-                    .map(({ icon, value, tooltipText, title, tooltipValues }) => (
-                        <FarmStatsItem
-                            key={title}
-                            className={st.icon}
-                            icon={icon}
-                            value={value}
-                            tooltipText={tooltipText}
-                            title={title}
-                            nftType={nftType}
-                            {...(tooltipValues && { tooltipValues })}
-                        />
-                    ))}
+            <StatsBar className={cn(st.statsBar, { [st.mutantStatsBar]: isMutant })}>
+                {isMutant ? (
+                    <MutantFarmStatsItem stats={visibleStats} />
+                ) : (
+                    <>
+                        {visibleStats.map(
+                            ({
+                                icon,
+                                value,
+                                tooltipText,
+                                title,
+                                tooltipValues,
+                                classNames,
+                                tooltipParams,
+                                titleParams,
+                            }) => (
+                                <FarmStatsItem
+                                    key={title}
+                                    className={st.icon}
+                                    icon={icon}
+                                    value={value}
+                                    tooltipText={tooltipText}
+                                    tooltipValues={tooltipParams}
+                                    title={title}
+                                    nftType={nftType}
+                                    {...(tooltipValues && { tooltipValues })}
+                                    itemClassNames={classNames}
+                                    titleParams={titleParams}
+                                />
+                            ),
+                        )}
+                    </>
+                )}
             </StatsBar>
             <StatsBar className={st.boosterBar}>
                 {accountBoosters &&

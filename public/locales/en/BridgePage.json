@@ -1,42 +1,42 @@
 {
-    "title": "Units Puente",
-    "from": "Desde",
-    "to": "Hasta",
-    "amount": "Importe",
-    "switch": "Cambiar",
-    "connect_metamask": "Conectar Metamask",
-    "loading": "Este proceso puede tardar unos minutos",
-    "balance": "saldo",
+    "title": "Units Bridge",
+    "from": "From",
+    "to": "To",
+    "amount": "Amount",
+    "switch": "Switch",
+    "connect_metamask": "Connect Metamask",
+    "loading": "This process may take some minutes",
+    "balance": "balance",
     "swap_button": {
-        "current_progress": "Progreso actual:",
-        "process_1": "intercambio {{amount}} {{token}}",
-        "process_3": "Procesando transacción",
-        "process_2": "Esperando confirmación",
-        "process_4": "Obteniendo datos de bloque"
+        "current_progress": "Current progress:",
+        "process_1": "Swap {{amount}} {{token}}",
+        "process_2": "Awaiting confirmation",
+        "process_3": "Processing transaction",
+        "process_4": "Getting block data"
     },
     "messages": {
-        "metamask_connected": "Metamask Conectado",
-        "withdraw_success": "Retirada con éxito",
-        "send_success": "{{amount}} {{token}} enviado",
-        "metamask_not_installed": "Metamask no instalado",
-        "network_switched": "Metamask cambiado a red unit0, revisa metamask!",
-        "metamask_connection_error": "Error conectando a metamask",
-        "transaction_data_error": "Error obteniendo datos de transacción",
-        "swap_failed": "Intercambio fallido, reintenta",
-        "wallets_switched": "Carteras cambiadas"
+        "metamask_connected": "Metamask connected",
+        "withdraw_success": "Withdraw successful",
+        "send_success": "{{amount}} {{token}} sent",
+        "metamask_not_installed": "Metamask is not installed",
+        "network_switched": "Switched metamask to unit0 network, please check metamask!",
+        "metamask_connection_error": "Error connecting to metamask",
+        "transaction_data_error": "Error getting transaction data",
+        "swap_failed": "Swap failed, please retry",
+        "wallets_switched": "Wallets switched"
     },
     "tx_input": {
-        "title": "¿Algo ha ido mal?",
-        "description": "Si una transacción falló, usted rechazó el reclamo o la transacción dejó de procesarse antes de que la completara, pegue el hash de la transacción a continuación para volver a intentarla",
+        "title": "Something went wrong?",
+        "description": "If a transaction failed, you declined the claim, or the transaction stopped processing before you completed it, paste its transaction hash below to retry it",
         "button": {
-            "text": "Enviar",
-            "processing": "Enviando..."
+            "text": "Submit",
+            "processing": "Submitting..."
         },
-        "placeholder": "Introducir hash de transacción"
+        "placeholder": "Enter transaction hash"
     },
     "blocks_estimation": {
-        "tooltip": "Número de bloques restantes hasta que se confirme tu transacción. En una blockchain, los bloques se procesan en grupos en lugar de individualmente. Como resultado, el número de bloques restantes puede permanecer igual durante un tiempo y luego disminuir de forma más abrupta, en lugar de bajar uno a uno.",
-        "blocks_remaining": "bloques restantes",
-        "waiting_claim": "Reclama tu intercambio"
+        "tooltip": "Number of blocks remaining until your transaction is confirmed. In a blockchain, blocks are processed in groups rather than individually. As a result, the number of remaining blocks may stay the same for a while and then decrease more abruptly, rather than going down one by one.",
+        "blocks_remaining": "blocks remaining",
+        "waiting_claim": "Claim your swap"
     }
 }

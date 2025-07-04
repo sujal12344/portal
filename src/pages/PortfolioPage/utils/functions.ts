@@ -1,12 +1,12 @@
 import artefactService from '$/services/api/artefact';
-import { ANIMAL_PROPERTIES, WEARABLE_ITEM_GROUP } from '$shared/constants';
+import { ANIMAL_PROPERTIES, ASSET, WEARABLE_ITEM_GROUP } from '$shared/constants';
 import { ANIMAL_PREFIXES } from '$shared/enums';
 import { CONTAINABLE_ITEMS, STAKEABLE_ITEMS } from '$shared/services/artefact';
 import { AnimalType } from '$shared/types/animals';
 import { AccountBoosterType, ArtefactType } from '$shared/types/artefacts';
 import { IArtefactV2 } from '$shared/types/items';
 import { IMutantDetailsLocked } from '$shared/types/mutants';
-import { singularize } from '$shared/utils';
+import { getEnv, singularize } from '$shared/utils';
 import { ModalConfigsFilterActions } from './types';
 
 type ItemWarArray = {
@@ -95,37 +95,51 @@ export const getBoosters = ({ accountBoosters, tab }) => {
 };
 
 export const allMutantFarmData = (mutants: IMutantDetailsLocked[]) => {
-    const mutantsToClaim = {
-        EGG: 0,
-        VEGG: 0,
-        SPICE: 0,
-        FEED: 0,
-    };
-    let userMutantsFarmingPower = 0;
-    let globalMutantsFarmingPower = 0;
+    const mutantsToClaim = Object.keys(ASSET[String(getEnv()).toUpperCase()]).reduce(
+        (acc, key) => {
+            acc[key] = 0;
+            return acc;
+        },
+        {} as Record<string, number>,
+    );
+
+    mutantsToClaim['VEGG'] = 0;
+    mutantsToClaim['FEED'] = 0;
+
+    const globalMutantsFarmingPower: Record<string, number> = {};
+    const userShareMutantsFarmingPower: Record<string, string> = {};
+    const userMutantsFarmingPower: Record<string, number> = {};
 
     mutants.forEach((mutant) => {
         if (mutant.type !== ANIMAL_PREFIXES.MTNT) return;
 
         if (mutant.farmingParams) {
             Object.entries(mutant.farmingParams).forEach(([key, value]) => {
-                if (value && typeof value === 'object' && 'toClaim' in value) {
+                if (mutantsToClaim.hasOwnProperty(key) && value && typeof value === 'object' && 'toClaim' in value) {
+                    if (mutant.farmingPower) {
+                        userMutantsFarmingPower[key] = (userMutantsFarmingPower[key] || 0) + mutant.farmingPower;
+                    }
                     mutantsToClaim[key] += value.toClaim;
+                    if ('globalFarmingPower' in value && value.globalFarmingPower > 0) {
+                        globalMutantsFarmingPower[key] = value.globalFarmingPower;
+                    }
+                    if (userMutantsFarmingPower[key] && globalMutantsFarmingPower[key]) {
+                        userShareMutantsFarmingPower[key] = (
+                            (userMutantsFarmingPower[key] / globalMutantsFarmingPower[key]) *
+                            100
+                        ).toFixed(2);
+                    }
                 }
             });
-
-            globalMutantsFarmingPower = mutant.farmingParams.EGG.globalFarmingPower;
-        }
-
-        if (mutant.farmingPower) {
-            userMutantsFarmingPower += mutant.farmingPower;
         }
     });
 
+    const filteredToClaim = Object.fromEntries(Object.entries(mutantsToClaim).filter(([_, value]) => value !== 0));
+
     return {
-        totalToClaim: mutantsToClaim,
+        totalToClaim: filteredToClaim,
         userMutantsFarmingPower,
-        userShareMutantsFarmingPower: ((userMutantsFarmingPower / globalMutantsFarmingPower) * 100).toFixed(2),
+        userShareMutantsFarmingPower,
         globalMutantsFarmingPower,
     };
 };

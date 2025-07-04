@@ -469,10 +469,11 @@
                 "guide_link": "https://waves-ducks-1.gitbook.io/guides/mutants#mutants-farming",
                 "text_1": "To generate rewards, <span>you need a mutarium of the same color as the background of the mutant that costs 4 EGG</span>. The mutarium cannot be sold, but can be used with another mutant.",
                 "text_2": "The mutant's FarmPower formula is the same as in Ducks Farms V2.",
-                "text_3": "Mutants farm <span>$EGG/$SPICE</span> from the non-burning AMM pool based on their FarmPower.",
-                "text_4": "<span>10% of the $SPICE </span> fed to Genesis ducklings goes to mutants.",
+                "text_farm_explanation": "Mutants farm <span>$EGG/$SPICE</span> from the non-burning AMM pool based on their FarmPower.",
+                "text_spice": "<span>10% of the $SPICE </span> fed to Genesis ducklings goes to mutants.",
+                "text_other_assets": "<span>{{value}}% of the {{asset}} </span> spent by all users goes to farming mutants.",
                 "text_5": "<span>15% of vEGG</span> spent by all users goes to farming mutants.",
-                "text_6": "<span>50% of the boosted Feed limit</span> item by any user is allocated to mutants.",
+                "text_feed_limit": "<span>50% of the boosted Feed limit</span> item by any user is allocated to mutants.",
                 "text_7": "<span>Mutariums Red and Golden cannot be purchased!</span> You can only obtain them through rebirth or by purchasing through the marketplace."
             }
         }

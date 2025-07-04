@@ -7,18 +7,18 @@ const BridgeTimerEstimation = ({
 }: {
     currentTxBlockData: { withdrawBlock: number; currentBlock: number };
 }) => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('BridgePage');
     const totalBlocks = Math.max(currentTxBlockData.withdrawBlock - currentTxBlockData.currentBlock, 0);
 
     return (
         <div className={st.timerContainer}>
             <Tooltip position="top" target={<div className={st.tooltip}>?</div>}>
-                <p>{t('bridge.blocks_estimation.tooltip')}</p>
+                <p>{t('blocks_estimation.tooltip')}</p>
             </Tooltip>
             <p>
                 {totalBlocks
-                    ? `${totalBlocks} ${t('bridge.blocks_estimation.blocks_remaining')}`
-                    : t('bridge.blocks_estimation.waiting_claim')}
+                    ? `${totalBlocks} ${t('blocks_estimation.blocks_remaining')}`
+                    : t('blocks_estimation.waiting_claim')}
             </p>
         </div>
     );

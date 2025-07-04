@@ -34,7 +34,8 @@
         "pool": "Бассейн",
         "statistics": "Статистика",
         "breeding_calculator": "Калькулятор разведения",
-        "item_crafting": "Создание предметов"
+        "item_crafting": "Создание предметов",
+        "bridge": "Units Мост"
     },
     "tasks": {
         "title": "Задачи"

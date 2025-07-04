@@ -19,7 +19,7 @@ export const withdraw = async (wdArgs, authType, isNative = true, t) => {
                 wdArgs,
             );
             await waitForTransaction();
-            showSuccessMessage(t, 'bridge.messages.withdraw_success');
+            showSuccessMessage(t, 'messages.withdraw_success');
             return;
         }
 
@@ -28,7 +28,7 @@ export const withdraw = async (wdArgs, authType, isNative = true, t) => {
             authType,
             wdArgs,
         );
-        showSuccessMessage(t, 'bridge.messages.withdraw_success');
+        showSuccessMessage(t, 'messages.withdraw_success');
         await waitForTransaction();
     } catch (err: any) {
         showErrorMessage(t, JSON.parse(err.message).message);
@@ -74,7 +74,7 @@ export const swap = async (
         const previousAmount = metamaskService.getTokenBalance('UNIT0');
         const wdArgs = await metamaskService.sendNativeProof(output);
         await metamaskService.waitForUpdatedTokenBalance('UNIT0', previousAmount.amount);
-        showSuccessMessage(t, 'bridge.messages.send_success', {
+        showSuccessMessage(t, 'messages.send_success', {
             amount: Number(amountInput).toFixed(2),
             token: 'UNIT0',
         });
@@ -83,7 +83,7 @@ export const swap = async (
         await withdraw(wdArgs, authType, true, t);
     } catch (err: any) {
         console.error('Swap failed:', err);
-        showErrorMessage(t, 'bridge.messages.swap_failed');
+        showErrorMessage(t, 'messages.swap_failed');
     } finally {
         setIsLoading(false);
         setMessage(0);
@@ -129,12 +129,12 @@ export const tokenSwap = async (
         const wdArgs = await metamaskService.sendTokenProof(output);
         await metamaskService.waitForUpdatedTokenBalance(token, previousAmount.amount);
 
-        showSuccessMessage(t, 'bridge.messages.send_success', { amount: Number(amountInput).toFixed(2), token });
+        showSuccessMessage(t, 'messages.send_success', { amount: Number(amountInput).toFixed(2), token });
 
         metamaskService.clearTransaction(output.txHash);
         await withdraw(wdArgs, authType, false, t);
     } catch (err: any) {
-        showErrorMessage(t, 'bridge.messages.swap_failed');
+        showErrorMessage(t, 'messages.swap_failed');
         console.error('Swap failed:', err);
     } finally {
         setIsLoading(false);
@@ -171,7 +171,7 @@ export const sendToM = async (
         const previousAmount = metamaskService.getTokenBalance(token);
         await waitForTransaction();
         await metamaskService.waitForUpdatedTokenBalance(token, previousAmount.amount);
-        showSuccessMessage(t, 'bridge.messages.send_success', { amount: Number(amountInput).toFixed(2), token });
+        showSuccessMessage(t, 'messages.send_success', { amount: Number(amountInput).toFixed(2), token });
 
         const storageKey = `ImportedAssets:${ethAddress}`;
         const importedRaw = localStorage.getItem(storageKey);

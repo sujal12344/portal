@@ -34,7 +34,8 @@
         "pool": "Pool",
         "statistics": "Estadísticas",
         "breeding_calculator": "Calculadora de Cría",
-        "item_crafting": "Fabricación de artículos"
+        "item_crafting": "Fabricación de artículos",
+        "bridge": "Units Puente"
     },
     "tasks": {
         "title": "Tasks"

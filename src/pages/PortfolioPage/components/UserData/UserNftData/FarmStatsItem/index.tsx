@@ -11,10 +11,12 @@ interface IFarmStatsItemProps {
     className?: string;
     tooltipText: string;
     tooltipValues?: string | number | Record<string, any>;
-    title: string;
+    title?: string;
     value: string | number;
     icon: string;
     nftType: string;
+    itemClassNames?: string;
+    titleParams?: Record<string, string | number>;
 }
 
 const FarmStatsItem: FC<IFarmStatsItemProps> = ({
@@ -25,19 +27,22 @@ const FarmStatsItem: FC<IFarmStatsItemProps> = ({
     value,
     icon,
     nftType,
+    itemClassNames,
+    titleParams,
 }) => {
     const { t } = useTranslation(['PortfolioPage', 'translations'], { nsMode: 'fallback' });
     const iconBigNfts = [AnimalType.CANINES, AnimalType.FELINES, AnimalType.EAGLES] as string[];
     const target = (
         <StatsBarItem
-            className={st.item}
+            className={cn(st.item)}
             title={title}
+            titleParams={titleParams}
             value={value}
             t={t}
             icon={
                 <img
                     className={cn(st.icon, {
-                        [st.iconBig]: iconBigNfts.includes(nftType) && title.startsWith('animals'),
+                        [st.iconBig]: iconBigNfts.includes(nftType) && title?.startsWith('animals'),
                     })}
                     src={icon}
                     alt="Stats"
@@ -47,7 +52,7 @@ const FarmStatsItem: FC<IFarmStatsItemProps> = ({
     );
 
     return (
-        <Tooltip position="bottom" target={target} className={className}>
+        <Tooltip position="bottom" target={target} className={cn(className, itemClassNames)}>
             {t(tooltipText, tooltipValues)}
         </Tooltip>
     );
