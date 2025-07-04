@@ -70,14 +70,6 @@ const ROUTES = {
     DUCK_MAKE_A_BID_TAB: '/duck/:nftId/make-a-bid',
     DUCK_RENT_TAB: '/duck/:nftId/rent',
 
-    TURTLE_NO_TAB: '/turtle/:nftId',
-    TURTLE_MAIN_TAB: '/turtle/:nftId/main',
-    TURTLE_FARMING_TAB: '/turtle/:nftId/farming',
-    TURTLE_SEND_TAB: '/turtle/:nftId/send',
-    TURTLE_TRADE_TAB: '/turtle/:nftId/trade',
-    TURTLE_MAKE_A_BID_TAB: '/turtle/:nftId/make-a-bid',
-    TURTLE_REBIRTH_TAB: '/turtle/:nftId/rebirth',
-
     MUTANT_NO_TAB: '/mutant/:nftId',
     MUTANT_MAIN_TAB: '/mutant/:nftId/main',
     MUTANT_FARMING_TAB: '/mutant/:nftId/farming',

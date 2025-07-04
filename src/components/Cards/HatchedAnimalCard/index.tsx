@@ -52,8 +52,12 @@ const HatchedAnimalCard: FC<IProps> = ({
     const { t } = useTranslation(['AnimalBreedingPage', 'IncubatorComponent', 'translations'], { nsMode: 'fallback' });
     const { data: items } = useArtefactUserV2(userAddress);
     const { setOpenFixGeneModal } = useContext(claimContext);
-    const freeGeneItem = items === undefined ? ({} as IArtefactV2) : items.find((item) => item.name === 'ART-FREEGENE');
-    const fixGeneItem = items === undefined ? ({} as IArtefactV2) : items.find((item) => item.name === 'ART-FIXGENE');
+    const freeGeneItem =
+        items === undefined
+            ? ({} as IArtefactV2)
+            : items.find((item) => item.name === 'ART-FREEGENE' && !item.lockedIn);
+    const fixGeneItem =
+        items === undefined ? ({} as IArtefactV2) : items.find((item) => item.name === 'ART-FIXGENE' && !item.lockedIn);
 
     const animalTypeUpper = animalType.toUpperCase() as AnimalType;
     const { isLoading: isLoadingFreeGene, turnAnimalIntoAnimalFreeGene } = useFreeGene(
@@ -85,20 +89,20 @@ const HatchedAnimalCard: FC<IProps> = ({
                         color={animalProps.colors}
                     />
                 ),
-                confirmButtonText: t('common.close'),
+                confirmButtonText: `${t('check_nft')} ${t(`animals.${animalType.toLowerCase()}`).toLowerCase()}`,
+                showDenyButton: true,
+                denyButtonText: t('breeding_vaccine.close'),
                 className: 'swal-modal-footer-blue-center',
             })?.then((value) => {
                 switch (value?.isConfirmed) {
                     case true: {
-                        const pathToRedirect = generatePath(ROUTES[`${animalType.toUpperCase()}_NO_TAB`], {
+                        const pathToRedirect = generatePath(ROUTES[animalType.toUpperCase()], {
                             nftId: animalData.assetId,
+                            tab: 'main',
                         });
                         window.location.replace(pathToRedirect);
                         break;
                     }
-
-                    default:
-                        openSwalWrapper(SwalType.ClaimLoader);
                 }
             });
 

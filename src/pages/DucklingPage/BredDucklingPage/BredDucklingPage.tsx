@@ -78,9 +78,7 @@ const BredDucklingPage = (): JSX.Element => {
                         {freeGeneItem && isOwner && growth >= feedNeeded && !blacklisted && (
                             <TurnIntoDuckFreeGene item={freeGeneItem} />
                         )}
-                        {fixGeneItem && isOwner && growth >= feedNeeded && !blacklisted && (
-                            <TurnIntoDuckFixGene fixGeneItem={fixGeneItem} />
-                        )}
+                        {fixGeneItem && isOwner && growth >= feedNeeded && !blacklisted && <TurnIntoDuckFixGene />}
                     </div>
                 </div>
             </div>

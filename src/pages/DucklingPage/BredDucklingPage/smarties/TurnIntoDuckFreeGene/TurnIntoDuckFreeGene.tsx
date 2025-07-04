@@ -68,8 +68,9 @@ const TurnIntoDuckFreeGene = ({ item }: Props): JSX.Element | null => {
             })?.then((value) => {
                 switch (value?.isConfirmed) {
                     case true: {
-                        const pathToRedirect = generatePath(ROUTES.DUCK_NO_TAB, {
+                        const pathToRedirect = generatePath(ROUTES.DUCK, {
                             nftId: animalData.assetId,
+                            tab: 'main',
                         });
                         window.location.replace(pathToRedirect);
                         break;

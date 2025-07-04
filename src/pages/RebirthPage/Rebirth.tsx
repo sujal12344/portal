@@ -126,8 +126,8 @@ const RebirthPage = (): JSX.Element => {
                             giftDouble={giftDouble}
                         />
                     ),
-                    customClass: 'rebirthPreviewSwal',
-                    confirmButtonText: 'Close',
+                    customClass: { popup: 'rebirthPreviewSwal' },
+                    confirmButtonText: t('common.close'),
                 })?.then((value) => {
                     if (value?.isConfirmed) {
                         const pathToRedirect = getUrl(ROUTES.NEW_FARM_REBIRTH, {
@@ -137,7 +137,7 @@ const RebirthPage = (): JSX.Element => {
                         });
                         window.location.replace(pathToRedirect);
                     } else {
-                        swal.fire('Congratulations');
+                        swal.fire(t('rebirth.congratulations'));
                     }
                 });
             }

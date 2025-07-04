@@ -48,5 +48,7 @@
     },
     "hatching_success_message": "Ура, вы получили свою {{animalType}}!",
     "modal_empty_animal": "У вас нет животного для разведения",
-    "fix_gene_apply": "Применить и получить {{animalType}}"
+    "fix_gene_apply": "Применить и получить {{animalType}}",
+    "close": "Закрыть",
+    "check_nft": "увидеть твою"
 }

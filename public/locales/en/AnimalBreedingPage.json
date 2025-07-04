@@ -48,5 +48,7 @@
     },
     "hatching_success_message": "Hooray, you have claimed your {{animalType}}!",
     "modal_empty_animal": "You don't have an animal to breed",
-    "fix_gene_apply": "Apply and claim the {{animalType}}"
+    "fix_gene_apply": "Apply and claim the {{animalType}}",
+    "close": "Close",
+    "check_nft": "See your"
 }

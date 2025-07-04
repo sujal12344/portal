@@ -20,8 +20,6 @@ const AnimalBreedingPage = (): JSX.Element => {
         }
     }, [location.pathname, navigate]);
 
-    const originalUrl = location.pathname;
-
     return (
         <div className={st.mainContainer}>
             <BreedingProvider>

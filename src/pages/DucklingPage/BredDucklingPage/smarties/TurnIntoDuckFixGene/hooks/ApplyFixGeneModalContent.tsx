@@ -1,7 +1,7 @@
 /* eslint-disable react/no-array-index-key */
-import { memo, useEffect, useMemo, useState } from 'react';
+import { memo, useContext, useEffect, useMemo, useState } from 'react';
 import { WithTranslation } from 'react-i18next';
-import { generatePath } from 'react-router';
+import { generatePath, useNavigate } from 'react-router';
 
 import { ANIMAL_PROPERTIES } from '$shared/constants';
 import { ANIMAL_PREFIXES } from '$shared/enums';
@@ -37,10 +37,13 @@ import classes from './Modal.module.css';
 import { IArtefactV2 } from '$shared/types/items';
 import eaglesService from '$/services/api/eagles';
 import eaglesBreedingService from '$/services/api/eagles-breeding';
+import { breedingContext, claimContext } from '$/pages/AnimalBreedingPage/context';
+import useArtefactUserV2 from '$/hooks/items/useArtefactUserV2';
+import { SwalType } from '$/components/common/SwalWrapper/interface';
+import openSwalWrapper from '$/components/common/SwalWrapper/SwalWrapper';
 
 interface Props {
     activeBreedingTx: txId;
-    fixGeneItem: IArtefactV2 | undefined;
     animalType: AnimalType;
     animalHatchedId?: string;
     t: WithTranslation['t'];
@@ -51,28 +54,24 @@ type Genes = {
     genes: string;
 };
 
-const ApplyFixGeneModalContent = ({
-    activeBreedingTx,
-    animalHatchedId,
-    fixGeneItem,
-    animalType,
-    t,
-}: Props): JSX.Element => {
+const ApplyFixGeneModalContent = ({ activeBreedingTx, animalHatchedId, animalType, t }: Props): JSX.Element => {
     const { authType, userAddress } = useAuth();
+    const { data: items, refetch } = useArtefactUserV2(userAddress);
     const [isLoading, setIsLoading] = useState(false);
-    const [showAnimal, setShowAnimal] = useState(false);
+    const { setOpenFixGeneModal } = useContext(claimContext);
+    const { setClaimedNftsId } = useContext(breedingContext);
     const [isShown, setIsShown] = useState(false);
-    const [animal, setAnimal] = useState({ name: '', assetId: '', image: '' });
     const [parentsGenes, setParentsGenes] = useState<[string[], string[]]>([[], []]);
     const [resultAnimalGenes, setResultAnimalGenes] = useState<Genes[]>([]);
     const [fromParent, setFromParent] = useState<number>(0);
     const [fixedGenePosition, setFixedGenePosition] = useState<number>();
     const [arrayGenes, setArrayGenes] = useState<Genes[]>([]);
-    // const { t } = useTranslation(['ArtefactsTypes','AnimalBreedingPage', 'translations'], { nsMode: 'fallback' });
+    const navigate = useNavigate();
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const arrayEmpty = Array.from({ length: 8 }, () => ({ parent: 0, genes: '-' })) as Genes[];
     const animalTypeTranslation = animalType.toLowerCase();
-
+    const fixGeneItem =
+        items === undefined ? ({} as IArtefactV2) : items.find((item) => item.name === 'ART-FIXGENE' && !item.lockedIn);
     const animalProps = ANIMAL_PROPERTIES.find(({ animalType: type }) => type === animalType) as AnimalColorsProps;
 
     let animalPrefix;
@@ -172,18 +171,44 @@ const ApplyFixGeneModalContent = ({
                 animalPrefix,
                 animalHatchedId,
             );
-            await waitForTransaction();
+            const { tx } = await waitForTransaction();
+            setClaimedNftsId([tx]);
+            await refetch();
 
             const animalData = await animalBreedingService.getBreededAnimal(userAddress, activeBreedingTx);
+            const animalImage = await animalService.getAnimalImageByAssetId(animalData.assetId);
 
-            const animalImage =
-                animalType === AnimalType.DUCKS
-                    ? await animalService.getAnimalImageByAssetId(animalData.assetId)
-                    : await animalService.getAnimalImageByAssetId(animalData.assetId);
-            animalData.image = animalImage;
-            if (animalData) {
-                setAnimal(animalData);
-                setShowAnimal(true);
+            if (animalImage) {
+                setOpenFixGeneModal(false);
+                openSwalWrapper(SwalType.Simple, {
+                    title: t('breeding.hatching_success_message', {
+                        animalType: t(`animals.${animalTypeTranslation}`).toLowerCase(),
+                    }),
+                    html: (
+                        <AnimalPreview
+                            name={animalData.name}
+                            assetId={animalData.assetId}
+                            animalImg={animalImage}
+                            color={animalProps.colors}
+                            description={animalData.description}
+                        />
+                    ),
+                    confirmButtonText: `${t('check_nft')} ${t(`animals.${animalTypeTranslation}`).toLowerCase()}`,
+                    showDenyButton: true,
+                    denyButtonText: t('close'),
+                    className: 'swal-modal-footer-blue-center',
+                })?.then((value) => {
+                    switch (value?.isConfirmed) {
+                        case true: {
+                            const pathToRedirect = generatePath(ROUTES[animalType], {
+                                nftId: animalData.assetId,
+                                tab: 'main',
+                            });
+                            navigate(pathToRedirect);
+                            break;
+                        }
+                    }
+                });
             }
 
             setIsLoading(false);
@@ -218,39 +243,6 @@ const ApplyFixGeneModalContent = ({
         // eslint-disable-next-line react-hooks/exhaustive-deps
         [resultAnimalGenes],
     );
-    const exitClick = () => {
-        const pathToRedirect = generatePath(ROUTES[`${animalType}_NO_TAB`], {
-            nftId: animal.assetId,
-        });
-        window.location.replace(pathToRedirect);
-    };
-    useEffect(() => {
-        if (showAnimal) {
-            setIsLoading(false);
-        }
-    }, [showAnimal]);
-    if (showAnimal && animalProps) {
-        return (
-            <div className={classes.successModalAnimalPreview}>
-                <Title as="h3" size="h2">
-                    {t('hatching_success_message', {
-                        animalType: t(`animals.${animalTypeTranslation}`.toLowerCase(), {
-                            ns: 'translations',
-                        }).toLowerCase(),
-                    })}
-                </Title>
-                <AnimalPreview
-                    name={animal.name}
-                    assetId={animal.assetId}
-                    animalImg={animal.image}
-                    color={animalProps.colors}
-                />
-                <Button fluid size="big" onClick={exitClick}>
-                    {t('common.close')}
-                </Button>
-            </div>
-        );
-    }
     if (isLoading) {
         return <Preloader />;
     }

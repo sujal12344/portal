@@ -20,7 +20,7 @@ import { showErrorMessage } from '$/services/utils';
 import { authTypeSelector } from '$/store/selectors';
 
 import st from './HatchingCard.module.scss';
-import { useLocation } from 'react-router';
+import { generatePath, useLocation } from 'react-router';
 import ducksService from '$/services/api/ducks';
 import eaglesService from '$/services/api/eagles';
 import felinesService from '$/services/api/felines';
@@ -28,6 +28,7 @@ import mutantsService from '$/services/api/mutants';
 import turtlesService from '$/services/api/turtles';
 import { AllAnimalServices } from '$/types/animal';
 import useLastBlock from '$/hooks/blockchain/useLastBlock';
+import { ROUTES } from '$/constants';
 
 interface State {
     animalClaimedSwalOptions: null;
@@ -98,6 +99,21 @@ const HatchingCard: FC<Props> = ({ animal, setClaimedNftsId }) => {
                             color={animalProps.colors}
                         />
                     ),
+                    confirmButtonText: `${t('check_nft')} ${t(`animals.${animalName}`).toLowerCase()}`,
+                    showDenyButton: true,
+                    denyButtonText: t('close'),
+                    className: 'swal-modal-footer-blue-center',
+                })?.then((value) => {
+                    switch (value?.isConfirmed) {
+                        case true: {
+                            const pathToRedirect = generatePath(ROUTES[animalType], {
+                                nftId: animalData.assetId,
+                                tab: 'main',
+                            });
+                            window.location.replace(pathToRedirect);
+                            break;
+                        }
+                    }
                 });
                 setClaimedNftsId([animalData.assetId]);
             }

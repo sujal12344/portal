@@ -9,14 +9,11 @@ import { BreedingLinks } from '$shared/utils/links';
 
 import ExternalLink from '$/components/common/ExternalLink';
 import { ROUTES } from '$/constants';
-import useAuth from '$/hooks/useAuth';
 import ApplyFixGeneModalContent from '$/pages/DucklingPage/BredDucklingPage/smarties/TurnIntoDuckFixGene/hooks/ApplyFixGeneModalContent';
 
 import st from '../AnimalBreedingPage.module.scss';
 import { claimContext } from '../context';
 import AnimalHatchingCard from './AnimalHatchingCard';
-import { IArtefactV2 } from '$shared/types/items';
-import useArtefactUserV2 from '$/hooks/items/useArtefactUserV2';
 
 type LeftTabContentProps = {
     url: string;
@@ -25,12 +22,9 @@ type LeftTabContentProps = {
 
 const LeftTabContent = ({ url, isClassEnabled }: LeftTabContentProps): JSX.Element => {
     const location = useLocation();
-    const { userAddress } = useAuth();
     const path = location.pathname.split('/')[2] || '';
     const { t } = useTranslation(['ArtefactsTypes', 'AnimalBreedingPage', 'translations'], { nsMode: 'fallback' });
     const { openFixGeneModal, setOpenFixGeneModal } = useContext(claimContext);
-    const { data: items } = useArtefactUserV2(userAddress);
-    const fixGeneItem = items === undefined ? ({} as IArtefactV2) : items.find((item) => item.name === 'ART-FIXGENE');
     const { animal } = useContext(claimContext);
 
     const commonAnimalsDescription = (
@@ -103,7 +97,6 @@ const LeftTabContent = ({ url, isClassEnabled }: LeftTabContentProps): JSX.Eleme
                         <ApplyFixGeneModalContent
                             activeBreedingTx={animal?.txId}
                             animalType={singularize(path).toUpperCase() as AnimalType}
-                            fixGeneItem={fixGeneItem}
                             t={t}
                         />
                     </ModalBody>

@@ -36,6 +36,8 @@ import mutantsService from '$/services/api/mutants';
 import st from '../AnimalBreedingPage.module.scss';
 import eaglesService from '$/services/api/eagles';
 import useLastBlock from '$/hooks/blockchain/useLastBlock';
+import { ROUTES } from '$/constants';
+import { generatePath } from 'react-router';
 
 interface State {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -123,7 +125,6 @@ const HatchingBreedingAnimal: FC<Props> = ({ animal, animalType, setClaimedNftsI
             setClaimedNftsId([txId]);
             animalData = await animalService.getOneBreedingAnimal(address, txId);
             animalImage = animalService.getAnimalImageByAssetId(animalData.assetId);
-
             showSuccessMessage(t, 'Bred successfully!');
             let diedParents: (NftName | null)[] = [];
             if (animalName === AnimalType.MUTANTS) {
@@ -154,6 +155,21 @@ const HatchingBreedingAnimal: FC<Props> = ({ animal, animalType, setClaimedNftsI
                             diedParents={diedParents}
                         />
                     ),
+                    confirmButtonText: `${t('check_nft')} ${t(`animals.${animalName.toLowerCase()}`).toLowerCase()}`,
+                    showDenyButton: true,
+                    denyButtonText: t('close'),
+                    className: 'swal-modal-footer-blue-center',
+                })?.then((value) => {
+                    switch (value?.isConfirmed) {
+                        case true: {
+                            const pathToRedirect = generatePath(ROUTES[animalName], {
+                                nftId: animalData.assetId,
+                                tab: 'main',
+                            });
+                            window.location.replace(pathToRedirect);
+                            break;
+                        }
+                    }
                 });
             }
         } catch (e) {

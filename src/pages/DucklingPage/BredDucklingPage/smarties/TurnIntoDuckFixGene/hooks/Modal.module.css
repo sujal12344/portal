@@ -51,6 +51,12 @@
     flex-direction: column;
     gap: 30px;
 }
+
 /* .buttonConfirm {
     width: 40%;
 } */
+
+.buttonsContainer {
+    display: flex;
+    gap: 10px;
+}

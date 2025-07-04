@@ -13,9 +13,8 @@ import { useRouteParams } from '$/hooks/react-router';
 
 import st from './TurnIntoDuckFixGene.module.scss';
 import ApplyFixGeneModalContent from './hooks/ApplyFixGeneModalContent';
-import { IArtefactV2 } from '$shared/types/items';
 
-const TurnIntoDuckFixGene = ({ fixGeneItem }: { fixGeneItem: IArtefactV2 | undefined }): JSX.Element | null => {
+const TurnIntoDuckFixGene = (): JSX.Element | null => {
     const [openModal, setOpenModal] = useState(false);
     const { t } = useTranslation('DucklingPage');
     const { t: tModal } = useTranslation(['ArtefactsTypes', 'AnimalBreedingPage', 'translations'], {
@@ -59,7 +58,6 @@ const TurnIntoDuckFixGene = ({ fixGeneItem }: { fixGeneItem: IArtefactV2 | undef
                     activeBreedingTx={txId as string}
                     animalHatchedId={nftId}
                     animalType={AnimalType.DUCKS}
-                    fixGeneItem={fixGeneItem}
                     t={tModal}
                 />
             </Modal>
