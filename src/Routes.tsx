@@ -85,7 +85,7 @@ const BrowserRoutes = () => {
 
     const [onboardingWasCompleted] = useLocalStorage(ONBOARDING, Boolean);
 
-    if (!onboardingWasCompleted) {
+    if (!onboardingWasCompleted && location.pathname !== ROUTES.LOGIN) {
         return (
             <Suspense fallback={<PageLoader />}>
                 <Onboarding />

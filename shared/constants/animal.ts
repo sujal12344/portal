@@ -1,11 +1,11 @@
 import { ANIMAL_PREFIXES } from '$shared/enums';
 import { AnimalType } from '$shared/types/animals';
-import { CANINE_COLORS } from './canines';
-import { DUCK_COLORS } from './ducks';
-import { EAGLE_COLORS } from './eagles';
-import { FELINE_COLORS } from './felines';
+import { CANINE_COLORS, Canines } from './canines';
+import { DUCK_COLORS, Ducks } from './ducks';
+import { EAGLE_COLORS, Eagles } from './eagles';
+import { FELINE_COLORS, Felines } from './felines';
 import { MUTANT_COLORS } from './mutants';
-import { TURTLE_COLORS } from './turtles';
+import { TURTLE_COLORS, Turtles } from './turtles';
 
 export const ANIMAL_GENERATIONS = ['G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O'];
 
@@ -13,6 +13,11 @@ export const ANIMAL_GENERATION_NAMES: Record<
     (typeof ANIMAL_GENERATIONS)[number],
     { name: string; number: number; color: string }
 > = {
+    G: {
+        name: 'Genesis',
+        number: 1,
+        color: 'bg-inverse',
+    },
     H: {
         name: 'Hero',
         number: 2,
@@ -22,11 +27,6 @@ export const ANIMAL_GENERATION_NAMES: Record<
         name: 'Ideal',
         number: 3,
         color: 'bg-info',
-    },
-    J: {
-        name: 'Jackpot',
-        number: 0,
-        color: 'bg-green',
     },
     K: {
         name: 'Knight',
@@ -53,46 +53,58 @@ export const ANIMAL_GENERATION_NAMES: Record<
         number: 8,
         color: 'bg-purple',
     },
-    G: {
-        name: 'Genesis',
-        number: 1,
-        color: 'bg-inverse',
+    J: {
+        name: 'Jackpot',
+        number: 0,
+        color: 'bg-green',
     },
 } as const;
 
 // animalType should have the same value that AnimalType enum from types/animals.
-export const ANIMAL_PROPERTIES = [
-    {
+export const ANIMAL_PROPERTIES = {
+    [AnimalType.DUCKS]: {
         colors: DUCK_COLORS,
+        genesis: Ducks,
         stakingItem: 'perches',
+        stakingItemSingular: 'perch',
         animalType: 'DUCK',
     },
-    {
+    [AnimalType.TURTLES]: {
         colors: TURTLE_COLORS,
+        genesis: Turtles,
         stakingItem: 'beaches',
+        stakingItemSingular: 'beach',
         animalType: 'TURTLE',
     },
-    {
+    [AnimalType.CANINES]: {
         colors: CANINE_COLORS,
+        genesis: Canines,
         stakingItem: 'dockings',
+        stakingItemSingular: 'docking',
         animalType: 'CANINE',
     },
-    {
+    [AnimalType.FELINES]: {
         colors: FELINE_COLORS,
+        genesis: Felines,
         stakingItem: 'battlegrounds',
+        stakingItemSingular: 'battleground',
         animalType: 'FELINE',
     },
-    {
+    [AnimalType.MUTANTS]: {
         colors: MUTANT_COLORS,
+        genesis: null,
         stakingItem: 'mutariums',
+        stakingItemSingular: 'mutarium',
         animalType: 'MUTANT',
     },
-    {
+    [AnimalType.EAGLES]: {
         colors: EAGLE_COLORS,
+        genesis: Eagles,
         stakingItem: 'garages',
+        stakingItemSingular: 'garage',
         animalType: 'EAGLE',
     },
-];
+};
 
 export const ANIMAL_TYPE_BY_PREFIX = {
     [ANIMAL_PREFIXES.DUCK]: AnimalType.DUCKS,

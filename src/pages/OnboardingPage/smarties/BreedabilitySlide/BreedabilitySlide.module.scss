@@ -1,7 +1,7 @@
 @import '/src/styles/mixins';
 
 .right {
-    justify-content: center;
+    height: max-content;
     align-items: center;
 
     @include media_768() {
@@ -9,6 +9,14 @@
     }
 }
 
+.left {
+    height: max-content;
+}
+
 .duck {
     width: 100%;
+}
+
+.default {
+    gap: 0;
 }

@@ -4,7 +4,7 @@ import { useSelector } from 'react-redux';
 import { useLocation } from 'react-router';
 
 import { ANIMAL_PROPERTIES } from '$shared/constants';
-import { AnimalColorsProps, AnimalType } from '$shared/types/animals';
+import { AnimalType } from '$shared/types/animals';
 
 import caninesFarmingService from '$/services/api/canines-farming/instance';
 import felinesFarmingService from '$/services/api/felines-farming/instance';
@@ -109,9 +109,7 @@ const StakingItemProvider: FC<PerchProviderProps> = (props) => {
     }, []);
     const changeStakingItemColor = useCallback(
         (animalDetails) => {
-            const animalColors = ANIMAL_PROPERTIES.find(
-                ({ animalType: type }) => type === animalType,
-            ) as AnimalColorsProps;
+            const animalColors = ANIMAL_PROPERTIES[animalType].colors;
             const resultStakingItem = animalDetails?.name?.endsWith('-JU')
                 ? `#${animalColors[stakingItemColorLetter]}`
                 : `#${animalColors[color]}`;

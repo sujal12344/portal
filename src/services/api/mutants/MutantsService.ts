@@ -4,7 +4,7 @@ import { isAddress } from '$shared/domain/guards';
 import CommonMutantsService from '$shared/services/mutants/CommonMutantsService';
 import { IMutantDetails } from '$shared/types';
 import { IMutantDetailsLocked, IMutantDetailsV2, IMutantUserPageWithPagination } from '$shared/types/mutants';
-import { AnimalConnection, IAnimalDetailsLocked } from '$shared/types/animals';
+import { AnimalConnection, IAnimalDetailsLocked, UserPageAnimalsParamsProps } from '$shared/types/animals';
 import { urlString } from '$shared/utils';
 
 import { API_URL, APP_URL, IMAGES_SERVICE_URL } from '$/constants/urls';
@@ -57,15 +57,19 @@ class FrontendMutantService extends CommonMutantsService {
         return data;
     };
 
-    fetchUserPageMutantsV2 = async (address: addressId, unlocked = false): Promise<any> => {
+    fetchUserPageMutantsV2 = async <T extends boolean = false>(
+        address: addressId,
+        params?: UserPageAnimalsParamsProps<T>,
+    ): Promise<any> => {
         if (!isAddress(address)) {
             return [];
         }
         try {
+            const { page, size, unlocked = false } = params ?? {};
             const { data } = await this.helperService.http.get(
                 urlString(`${API_URL}/v2/addresses/${address}/mutants/locked`),
                 {
-                    params: { size: 200_000, unlocked },
+                    params: { size: size ?? 200_000, unlocked, page },
                 },
             );
 

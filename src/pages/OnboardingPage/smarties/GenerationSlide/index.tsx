@@ -1,14 +1,16 @@
 import { Trans } from 'react-i18next';
 
-import duckElon from '$/assets/svg/ducks/elon.svg';
 import Text from '$/components/common/Text';
 import useWindowSize from '$/hooks/useWindowSize';
 
-import DuckScheme from '../../components/DuckScheme';
+import DuckScheme from '../../components/AnimalScheme';
 import DuckTag from '../../components/DuckTag';
 import TextBlock from '../../components/TextBlock';
 import TwoPartsTemplate from '../../components/TwoPartsTemplate';
 import st from './GenerationSlide.module.scss';
+import cn from 'classnames';
+import { AnimalType } from '$shared/types/animals';
+import { ANIMAL_GENERATION_NAMES } from '$shared/constants';
 
 const GenerationSlide = (): JSX.Element => {
     const { isMobile } = useWindowSize();
@@ -16,83 +18,82 @@ const GenerationSlide = (): JSX.Element => {
         <TwoPartsTemplate
             rightClassName={st.right}
             left={
-                <TextBlock className={st.textBlock} title={<Trans i18nKey="onboarding.slides.generation.title" />}>
+                <TextBlock
+                    className={st.textBlock}
+                    title={<Trans ns="OnboardingPage" i18nKey="slides.generation.title" />}
+                >
                     <Text block as="span">
-                        <Trans i18nKey="onboarding.slides.generation.text_1" />
+                        <Trans ns="OnboardingPage" i18nKey="slides.generation.text_1" />
                     </Text>
-
                     <br />
-
-                    <dl className={st.termins}>
-                        <div className={st.col}>
-                            <div>
-                                <dt className={st.dt}>G</dt>
-                                <dd className={st.dd}>
-                                    <Trans i18nKey="onboarding.slides.generation.generations.genesis" />
-                                </dd>
+                    <section className={st.flexContainer}>
+                        <dl className={st.termins}>
+                            <div className={st.col}>
+                                {Object.entries(ANIMAL_GENERATION_NAMES).map(([key, value]) => (
+                                    <div className={st.generationContainer} key={key}>
+                                        <dt className={st.dt}>{key}</dt>
+                                        <dt className={st.dt}>—</dt>
+                                        <dd className={st.dd}>
+                                            <span className={cn(value.color, st.generationText)}>
+                                                <Trans
+                                                    ns="OnboardingPage"
+                                                    i18nKey={`slides.generation.generations.${value.name.toLowerCase()}`}
+                                                />
+                                            </span>
+                                        </dd>
+                                    </div>
+                                ))}
                             </div>
-                            <div>
-                                <dt className={st.dt}>H</dt>
-                                <dd className={st.dd}>
-                                    <Trans i18nKey="onboarding.slides.generation.generations.hero" />
-                                </dd>
+                        </dl>
+                        <div className={st.generationExampleContainer}>
+                            <Text block as="span">
+                                <Trans ns="OnboardingPage" i18nKey="slides.generation.text_2" />
+                            </Text>
+                            <div className={st.generationExample}>
+                                <DuckTag title="Genesis" className={cn(st.contrast, 'bg-inverse')} />
+                                <span className={st.symbol}>+</span>
+                                <DuckTag title="Genesis" className={cn(st.contrast, 'bg-inverse')} />
+                                <span className={st.symbol}>=</span>
+                                <DuckTag title="Hero" className="bg-pink" />
                             </div>
-                            <div>
-                                <dt className={st.dt}>I</dt>
-                                <dd className={st.dd}>
-                                    <Trans i18nKey="onboarding.slides.generation.generations.ideal" />
-                                </dd>
+                            <div className={st.generationExample}>
+                                <DuckTag title="Genesis" className={cn(st.contrast, 'bg-inverse')} />
+                                <span className={st.symbol}>+</span>
+                                <DuckTag title="Lord" className="bg-primary" />
+                                <span className={st.symbol}>=</span>
+                                <DuckTag title="Magical" className="bg-green" />
                             </div>
-                            <div>
-                                <dt className={st.dt}>K</dt>
-                                <dd className={st.dd}>
-                                    <Trans i18nKey="onboarding.slides.generation.generations.knight" />
-                                </dd>
+                            <div className={st.generationExample}>
+                                <DuckTag title="Genesis" className={cn(st.contrast, 'bg-inverse')} />
+                                <span className={st.symbol}>+</span>
+                                <DuckTag title="Magical" className="bg-green" />
+                                <span className={st.symbol}>=</span>
+                                <DuckTag title="Natural" className="bg-pink" />
+                            </div>
+                            <div className={st.generationExample}>
+                                <DuckTag title="Hero" className="bg-pink" />
+                                <span className={st.symbol}>+</span>
+                                <DuckTag title="Magical" className="bg-green" />
+                                <span className={st.symbol}>=</span>
+                                <DuckTag title="Natural" className="bg-pink" />
+                            </div>
+                            <div className={st.generationExample}>
+                                <DuckTag title="Lord" className="bg-primary" />
+                                <span className={st.symbol}>+</span>
+                                <DuckTag title="Magical" className="bg-green" />
+                                <span className={st.symbol}>=</span>
+                                <DuckTag title="Natural" className="bg-pink" />
                             </div>
                         </div>
-
-                        <div className={st.col}>
-                            <div>
-                                <dt className={st.dt}>L</dt>
-                                <dd className={st.dd}>
-                                    <Trans i18nKey="onboarding.slides.generation.generations.lord" />
-                                </dd>
-                            </div>
-                            <div>
-                                <dt className={st.dt}>M</dt>
-                                <dd className={st.dd}>
-                                    <Trans i18nKey="onboarding.slides.generation.generations.magical" />
-                                </dd>
-                            </div>
-                            <div>
-                                <dt className={st.dt}>N</dt>
-                                <dd className={st.dd}>
-                                    <Trans i18nKey="onboarding.slides.generation.generations.natural" />
-                                </dd>
-                            </div>
-                            <div>
-                                <dt className={st.dt}>O</dt>
-                                <dd className={st.dd}>
-                                    <Trans i18nKey="onboarding.slides.generation.generations.obstinate" />
-                                </dd>
-                            </div>
-                        </div>
-                    </dl>
-
-                    <br />
-
-                    <Text block as="span">
-                        <Trans i18nKey="onboarding.slides.generation.text_2" />
-                    </Text>
+                    </section>
                 </TextBlock>
             }
             right={
                 <DuckScheme
-                    genotype="AAAAAAAA-GY"
-                    duckName="Elon #00001"
-                    imgSrc={duckElon}
+                    genotype={`${'D'.repeat(8)}-GR`}
                     className={st.duck}
                     geneClassName={st.gene}
+                    animalType={AnimalType.TURTLES}
                     tags={
                         <>
                             <DuckTag transparent theme="light-green">

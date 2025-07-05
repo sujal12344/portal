@@ -9,10 +9,18 @@ interface Props {
     className?: string;
     leftClassName?: string;
     rightClassName?: string;
+    columnContainer?: boolean;
 }
 
-const TwoPartsTemplate = ({ left, right, className, leftClassName, rightClassName }: Props): JSX.Element => (
-    <div className={cn(st.container, className)}>
+const TwoPartsTemplate = ({
+    left,
+    right,
+    className,
+    leftClassName,
+    rightClassName,
+    columnContainer,
+}: Props): JSX.Element => (
+    <div className={cn(st.container, className, { [st.columnContainer]: columnContainer })}>
         <div className={cn(st.half, st.left, leftClassName)}>{left}</div>
 
         <div className={cn(st.half, st.right, rightClassName)}>{right}</div>

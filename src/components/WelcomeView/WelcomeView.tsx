@@ -10,6 +10,7 @@ import TaskButton from '../TaskButton/TaskButton';
 import UserExperience from '../UserExperience/UserExperience';
 import WelcomeContent from './WelcomeContent';
 import WelcomeLink from './WelcomeLink';
+import { IMAGES_SERVICE_URL } from '$/constants';
 
 interface Props {
     title?: ReactNode;
@@ -20,6 +21,12 @@ const WelcomeView: FC<Props> = ({ title, className }) => (
     <WelcomeContent title={title} className={className}>
         <UserExperience />
         <TaskButton />
+        <WelcomeLink
+            href={generatePath(ROUTES.ONBOARDING)}
+            title="empty.onboarding"
+            icon={`${IMAGES_SERVICE_URL}/api/images/DUCK-WWWWZEUS-JU.svg`}
+            color="green"
+        />
         <WelcomeLink
             href={generatePath(ROUTES.GUIDE)}
             title="empty.guide"

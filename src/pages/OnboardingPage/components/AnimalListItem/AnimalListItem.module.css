@@ -1,0 +1,46 @@
+.item {
+    width: 120px;
+}
+
+.figure {
+    display: flex;
+    flex-direction: column;
+    font-size: var(--font-size);
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.img {
+    height: 140px;
+    margin-bottom: 20px;
+    transition: 0.2s ease-in all;
+}
+
+.img:hover {
+    scale: 1.8;
+    transition: 0.2s ease-out all;
+}
+
+.name {
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .item {
+        display: flex;
+        width: 50vw;
+        margin: 0 20px;
+        scroll-snap-align: center;
+        scroll-snap-stop: always;
+        flex: none;
+        justify-content: center;
+    }
+
+    .figure {
+        font-size: var(--l-font-size);
+    }
+
+    .img {
+        height: 200px;
+    }
+}

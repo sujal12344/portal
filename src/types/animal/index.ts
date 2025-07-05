@@ -29,6 +29,7 @@ export enum EAnimalTabs {
 
 export type TAnimalCardFooter = {
     isAuth?: boolean;
+    withoutAuth?: boolean;
     disabled?: boolean;
     hidden?: boolean;
     buttonClassName?: string;

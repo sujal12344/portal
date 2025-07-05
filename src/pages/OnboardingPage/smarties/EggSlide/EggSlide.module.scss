@@ -22,6 +22,17 @@
 
 .img {
     height: 300px;
+    cursor: pointer;
+    animation: rotateAnimation 0.8s infinite alternate;
+}
+
+@keyframes rotateAnimation {
+    0% {
+        transform: rotate(15deg);
+    }
+    100% {
+        transform: rotate(-15deg);
+    }
 }
 
 .goButton {
@@ -33,4 +44,22 @@
 .skipButton {
     width: 290px;
     background-color: transparent;
+}
+
+.tooltipWrapper {
+    position: relative;
+}
+
+.tooltip {
+    position: absolute;
+    top: calc(100% - 80px);
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: $color-blue;
+    color: $color-white;
+    border-radius: 100px;
+    padding: 12px 20px;
+    font-size: $s-font-size;
+    width: 200px;
+    text-align: center;
 }

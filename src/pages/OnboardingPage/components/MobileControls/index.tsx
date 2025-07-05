@@ -15,7 +15,7 @@ interface Props {
 const MobileControls = ({ show }: Props): JSX.Element => (
     <div className={cn(st.mobileContainer, { [st.show]: show })}>
         <Title as="p" size="h2">
-            <Trans i18nKey="onboarding.slides.welcome.nav.title" />
+            <Trans ns="OnboardingPage" i18nKey="slides.welcome.nav.title" />
         </Title>
 
         <div className={st.row}>
@@ -30,7 +30,8 @@ const MobileControls = ({ show }: Props): JSX.Element => (
 
         <Text>
             <Trans
-                i18nKey="onboarding.slides.welcome.nav.mobile"
+                ns="OnboardingPage"
+                i18nKey="slides.welcome.nav.mobile"
                 components={{
                     br: <br />,
                 }}

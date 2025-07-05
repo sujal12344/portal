@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Autoplay, Mousewheel, Navigation } from 'swiper';
 
 import { Swiper, SwiperSlide } from 'swiper/react';
 
@@ -60,7 +59,6 @@ const Economy = (): JSX.Element => {
                         <div className="economy__slider-iw">
                             <Swiper
                                 className="economy__slider-swiper"
-                                modules={[Navigation, Mousewheel, Autoplay]}
                                 spaceBetween={0}
                                 autoplay={{ delay: 2000, pauseOnMouseEnter: true }}
                                 initialSlide={economySwiperInitialSlide}

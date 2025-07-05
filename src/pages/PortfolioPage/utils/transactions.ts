@@ -2,11 +2,12 @@ import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
 import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 import { ANIMAL_TYPE_BY_PREFIX } from '$shared/constants';
-import { AnimalType } from '$shared/types/animals';
+import { AnimalCalls, AnimalType } from '$shared/types/animals';
 import { TFunction } from 'react-i18next';
-import { ModalConfigsFilterActions } from './types';
+import { ModalConfigsFilterActions, PortfolioType } from './types';
 import { ArtefactType } from '$shared/types';
 import { IArtefactV2 } from '$shared/types/items';
+import { mutantClaimHandler } from '$/components/Cards/Animal';
 import { ANIMAL_PREFIXES } from '$shared/enums';
 
 type TransactionProps = {
@@ -234,5 +235,33 @@ export const selectTransactionByCode = async ({
         }
     } catch (err) {
         transactionService.handleException(err, ({ message }) => showErrorMessage(t, message, err));
+    }
+};
+
+export const onClaimAnimal = async (animal, nftType: PortfolioType, authType, t, extraFee, tab) => {
+    const animalType = nftType as AnimalType;
+    const asset = AnimalCalls[animalType].farmingAsset;
+    const canClaimDefault = Object.values(AnimalType).includes(animalType) && animal?.farmingParams;
+    const canClaimMutant = canClaimDefault && mutantClaimHandler(animal.onFarming, animal?.farmingParams);
+    if ((canClaimDefault && animal.farmingParams?.toClaim > 0) || canClaimMutant) {
+        const { waitForTransaction } = await transactionService.invokeAuthService(
+            authService.animalFarmingClaim,
+            authType,
+            extraFee,
+            animal,
+            tab === 'on-farming-vegg' ? undefined : animalType,
+        );
+        await waitForTransaction();
+        showSuccessMessage(t, 'successfully_claimed_asset', { asset });
+    } else if (animalType === AnimalType.DUCKS && animal?.veggFarmingParams && animal.veggFarmingParams?.toClaim > 0) {
+        const { waitForTransaction } = await transactionService.invokeAuthService(
+            authService.farmingVeggClaim,
+            authType,
+            animal.assetId,
+            extraFee,
+        );
+
+        await waitForTransaction();
+        showSuccessMessage(t, 'successfully_claimed_vegg');
     }
 };

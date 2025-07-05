@@ -77,7 +77,10 @@ class FrontendUrlRecord extends CommonUrlRecord {
     }
 
     get DEPOSIT_WAVES_URL() {
-        return import.meta.env.VITE_DEPOSIT_WAVES_URL || 'https://waves.exchange/deposit/WAVES';
+        return (
+            import.meta.env.VITE_DEPOSIT_WAVES_URL ||
+            'https://puzzleswap.org/trade?asset1=9wc3LXNA4TEBsXyKtoLE9mrbDD7WMHXvXrCjZvabLAsi'
+        );
     }
 
     get NODE_URL() {

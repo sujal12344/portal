@@ -152,7 +152,7 @@ export const selectModalTexts = (
 ) => {
     let header = '';
     let description = '';
-    const stakingItem = ANIMAL_PROPERTIES.find(({ animalType: type }) => animalType === type)?.stakingItem || '';
+    const stakingItem = animalType ? ANIMAL_PROPERTIES[animalType].stakingItem : '';
     const stakingItemName = singularize(stakingItem, true);
     const artefactName = artefact?.name.toLowerCase().replaceAll('-', '_');
     if (configAction === ModalConfigsFilterActions.FARMING) {

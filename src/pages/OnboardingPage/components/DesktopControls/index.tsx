@@ -16,17 +16,7 @@ const DesktopControls = ({ className }: Props): JSX.Element => (
         <div className={st.arrows}>
             <div className={st.row}>
                 <button disabled type="button" className={st.button}>
-                    <Icon item={icoFullArrowLeft} className={st.top} />
-                </button>
-            </div>
-
-            <div className={st.row}>
-                <button disabled type="button" className={st.button}>
                     <Icon item={icoFullArrowLeft} className={st.left} />
-                </button>
-
-                <button disabled type="button" className={st.button}>
-                    <Icon item={icoFullArrowLeft} className={st.bottom} />
                 </button>
 
                 <button disabled type="button" className={st.button}>
@@ -38,7 +28,8 @@ const DesktopControls = ({ className }: Props): JSX.Element => (
         <div>
             <Text as="p" className={st.text}>
                 <Trans
-                    i18nKey="onboarding.slides.welcome.nav.desktop"
+                    ns="OnboardingPage"
+                    i18nKey="slides.welcome.nav.desktop"
                     components={{
                         br: <br />,
                     }}

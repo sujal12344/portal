@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { generatePath, useLocation } from 'react-router';
 
 import { ANIMAL_PROPERTIES } from '$shared/constants';
-import { AnimalColorsProps, AnimalType, HatchingAnimalsParams } from '$shared/types/animals';
+import { AnimalType, HatchingAnimalsParams } from '$shared/types/animals';
 
 import turtleShadow from '$/assets/svg/turtles/turtle-shadow.svg';
 import canineShadow from '$/assets/svg/canine-shadow.svg';
@@ -67,7 +67,7 @@ const HatchedAnimalCard: FC<IProps> = ({
     );
     const path = useLocation().pathname;
     const isBreedingPage = path.includes('breeding');
-    const animalProps = ANIMAL_PROPERTIES.find(({ animalType }) => animalType === animalTypeUpper) as AnimalColorsProps;
+    const animalProps = ANIMAL_PROPERTIES[animalTypeUpper];
     const claimAnimalWithFreeGene = useEffectiveCallback(async () => {
         if (!animal.txId) {
             return;

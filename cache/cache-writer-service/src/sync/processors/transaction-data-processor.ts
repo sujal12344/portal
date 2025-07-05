@@ -4,10 +4,12 @@ import { REGEXP } from '../../constants';
 import { getKeyPart } from '../../domain/filters';
 import { processUpdates } from '../../domain/updates';
 import itemsRepository from '../../repositories/items';
+import onboardingRepository from '../../repositories/onboarding';
 import DucklingsProcessor from '../../services/ducklings/DucklingsProcessor';
 import { setDirectMarket, setPerchByColor } from '../../services/items-services';
 import type { ParsedTransaction } from '../../types';
 
+const COUPONS_DAPP_ADDRESS = configService.getValue('COUPONS_DAPP_ADDRESS');
 const MANTLE_DAPP_ADDRESS = configService.getValue('MANTLE_DAPP_ADDRESS');
 const LOOT_BOXES_DAPP_ADDRESS = configService.getValue('LOOT_BOXES_DAPP_ADDRESS');
 const DUCK_FARMING_DAPP_ADDRESS = configService.getValue('DUCK_FARMING_DAPP_ADDRESS');
@@ -53,6 +55,19 @@ const processMantlesData = async (transaction: ParsedTransaction) => {
     );
 };
 
+const processOnboardingData = async (transaction: ParsedTransaction) => {
+    await processUpdates(
+        transaction,
+        [COUPONS_DAPP_ADDRESS],
+        {
+            firstQuest: { regexp: REGEXP.ONBOARDING.FIRST_QUEST, getKey: getKeyPart(2) },
+            secondQuest: { regexp: REGEXP.ONBOARDING.SECOND_QUEST, getKey: getKeyPart(2) },
+            thirdQuest: { regexp: REGEXP.ONBOARDING.THIRD_QUEST, getKey: getKeyPart(2) },
+        },
+        onboardingRepository.upsertUser,
+    );
+};
+
 const processDirectMarketData = async (transaction: ParsedTransaction) => {
     await processUpdates(
         transaction,
@@ -77,6 +92,7 @@ const processTransactionData = async (transactions: ParsedTransaction[]) => {
             processMantlesData(transaction),
             processDirectMarketData(transaction),
             processPerchesData(transaction, DUCK_FARMING_DAPP_ADDRESS),
+            processOnboardingData(transaction),
         ]);
     }
 };

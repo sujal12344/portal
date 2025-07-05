@@ -1,38 +1,37 @@
 import { Trans } from 'react-i18next';
 
-import duckElon from '$/assets/svg/ducks/elon.svg';
 import Text from '$/components/common/Text';
 
-import DuckScheme from '../../components/DuckScheme';
+import AnimalScheme from '../../components/AnimalScheme';
 import DuckTag from '../../components/DuckTag';
 import TextBlock from '../../components/TextBlock';
 import TwoPartsTemplate from '../../components/TwoPartsTemplate';
 import st from './GenotypeSlide.module.scss';
+import { AnimalType } from '$shared/types/animals';
 
 const GenotypeSlide = (): JSX.Element => (
     <TwoPartsTemplate
         rightClassName={st.right}
         left={
-            <TextBlock className={st.textBlock} title={<Trans i18nKey="onboarding.slides.genotype.title" />}>
+            <TextBlock className={st.textBlock} title={<Trans ns="OnboardingPage" i18nKey="slides.genotype.title" />}>
                 <Text block as="span">
-                    <Trans i18nKey="onboarding.slides.genotype.text_1" />
+                    <Trans ns="OnboardingPage" i18nKey="slides.genotype.text_1" />
                 </Text>
 
                 <br />
 
                 <Text block as="span">
-                    <Trans i18nKey="onboarding.slides.genotype.text_2" />
+                    <Trans ns="OnboardingPage" i18nKey="slides.genotype.text_2" />
                 </Text>
             </TextBlock>
         }
         right={
-            <DuckScheme
+            <AnimalScheme
                 showAttributes
                 highlightGenotype
-                genotype="AAAAAAAA-GY"
-                duckName="Elon #00001"
-                imgSrc={duckElon}
+                genotype="BBBBBBBB-GA"
                 className={st.duck}
+                animalType={AnimalType.CANINES}
                 tags={
                     <>
                         <DuckTag transparent theme="light-green">

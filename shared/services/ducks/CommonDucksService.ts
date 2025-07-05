@@ -3,6 +3,7 @@ import { IAnimalsParamsFromGenotype } from '$shared/types/animals';
 import { NftLocks } from '$shared/types/assets';
 import { DuckConnection, IDuckDetailsLocked } from '$shared/types/ducks';
 import { RentalDuckStatus, RentalplaceView } from '$shared/types/marketplaces';
+import { timeStamp } from 'console';
 import {
     ANIMAL_GENERATION_NAMES,
     DUCKLINGS_FIRST_LAP_START_TS,
@@ -698,7 +699,8 @@ abstract class CommonDucksService {
             druck = value > 0.5 ? '1' : '2';
         }
 
-        return urlString(`${this.IMAGES_SERVICE_URL}/api/images/${getUrlToSVGWithTimeStamp(nameDuck)}`, {
+        return urlString(`${this.IMAGES_SERVICE_URL}/api/images/${nameDuck}.svg`, {
+            timestamp: new Date().getTime(),
             onPerch,
             color,
             jedi,

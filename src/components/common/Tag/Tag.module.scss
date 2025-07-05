@@ -2,8 +2,14 @@
 @import 'src/styles/colors';
 
 .tag {
-    display: inline-block;
+    display: flex;
     white-space: nowrap;
+    gap: 4px;
+    align-items: center;
+    & > strong {
+        padding: 0;
+        margin-top: 2.5px;
+    }
 }
 
 .small {

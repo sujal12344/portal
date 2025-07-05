@@ -3,7 +3,7 @@ import { FC, ReactNode, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ANIMAL_PROPERTIES } from '$shared/constants';
-import { AllAnimalProps, AnimalColorsProps, AnimalType } from '$shared/types/animals';
+import { AllAnimalProps, AnimalType } from '$shared/types/animals';
 
 import AnimalTags from '$/components/animal/AnimalTags';
 import { Props as ButtonProps } from '$/components/common/Button';
@@ -50,9 +50,8 @@ export interface IProps {
     imageClassName?: string;
     footer?: TAnimalCardFooter;
     footerEl?: ReactNode;
-    canBreed?: boolean;
     animalType: AnimalType;
-    issueNumber?: number;
+    imageUrl?: string;
     refetch?: () => void;
 }
 
@@ -93,6 +92,7 @@ const Animal: FC<IProps> = (props) => {
         to,
         onClick,
         animalType,
+        imageUrl,
         refetch,
     } = props;
 
@@ -101,7 +101,7 @@ const Animal: FC<IProps> = (props) => {
     const { authType } = useAuth();
     const { data } = useAnimalParamsV2(params as IUseAnimalParams, animalType, { cacheTs }) || {};
 
-    const animalProps = ANIMAL_PROPERTIES.find(({ animalType: type }) => type === animalType) as AnimalColorsProps;
+    const animalProps = ANIMAL_PROPERTIES[animalType];
     const href = to || getUrl(ROUTES[animalType], { nftId: assetId, tab: EAnimalTabs.MAIN });
     const { name: title, image } = data?.animalDetails || {};
     const animalNumber = issueNumber;
@@ -198,6 +198,11 @@ const Animal: FC<IProps> = (props) => {
         />
     );
 
+    const selectedFooter = (() => {
+        if (footerEl) return footerEl;
+        if (onFarming) return stakedFooter;
+    })();
+
     return (
         <Component
             className={className}
@@ -208,11 +213,11 @@ const Animal: FC<IProps> = (props) => {
             coverClassName={cn(imageClassName)}
             cover={
                 <>
-                    <AnimalCoverContent image={image} title={title} animal={animalType} />
+                    <AnimalCoverContent image={imageUrl || image} title={title} animal={animalType} />
                     {overlay}
                 </>
             }
-            footerEl={onFarming ? stakedFooter : footerEl}
+            footerEl={selectedFooter}
             footer={footer || defaultFooter}
             {...{
                 secondSection,

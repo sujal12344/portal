@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import Button, { ButtonColor } from '$/components/common/Button';
 
 import st from './WelcomeView.module.scss';
+import cn from 'classnames';
 
 interface Props {
     href: string;
@@ -11,10 +12,11 @@ interface Props {
     color?: ButtonColor;
     external?: boolean;
     params?: { [key: string]: string | number };
+    className?: string;
     ns?: string;
 }
 
-const WelcomeLink = ({ title, color, icon, href, external, params, ns }: Props): JSX.Element => {
+const WelcomeLink = ({ title, color, icon, href, external, params, ns, className }: Props): JSX.Element => {
     const { t } = useTranslation(ns);
 
     return (
@@ -22,7 +24,7 @@ const WelcomeLink = ({ title, color, icon, href, external, params, ns }: Props):
             fluid
             external={external}
             href={href}
-            className={st.link}
+            className={cn(st.link, className)}
             size="biggest"
             type="icon-rounded"
             color={color}

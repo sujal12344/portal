@@ -5,7 +5,7 @@ import type { AssetDetails, IDuckDetails, WithHuntParams } from '$shared/types';
 import { IDuckDetailsLocked, IDuckDetailsV2, IPets } from '$shared/types/ducks';
 import { WithRentalParams } from '$shared/types/hunt';
 import { urlString } from '$shared/utils';
-import { AnimalConnection, IAnimalsParamsFromGenotype } from '$shared/types/animals';
+import { AnimalConnection, IAnimalsParamsFromGenotype, UserPageAnimalsParamsProps } from '$shared/types/animals';
 
 import { API_URL, APP_URL, IMAGES_SERVICE_URL } from '$/constants';
 
@@ -160,17 +160,17 @@ class FrontendDucksService extends CommonDucksService {
 
     fetchUserPageDucksV2 = async <T extends boolean = false>(
         address: addressId,
-        options?: { unlocked?: boolean; huntDetails?: T },
+        params?: UserPageAnimalsParamsProps<T>,
     ): Promise<T extends true ? (IDuckDetailsLocked & WithHuntParams & AssetDetails)[] : IDuckDetailsLocked[]> => {
-        const { unlocked = false, huntDetails = false } = options || {};
         if (!isAddress(address)) {
             return [];
         }
         try {
+            const { page, size, unlocked = false, huntDetails = false } = params ?? {};
             const { data } = await this.helperService.http.get<any>(
                 urlString(`${API_URL}/v2/addresses/${address}/ducks/locked`),
                 {
-                    params: { size: 200_000, unlocked, huntDetails },
+                    params: { size: size ?? 200_000, unlocked, page, huntDetails },
                 },
             );
             const { data: result } = data;

@@ -1,8 +1,0 @@
-enum GuideEnum {
-    PASSIVE_INCOME = 'PASSIVE_INCOME',
-    PLAY_AND_EARN = 'PLAY_AND_EARN',
-    MOVE_AND_EARN = 'MOVE_AND_EARN',
-    BUILD_COLLECTION = 'BUILD_COLLECTION',
-}
-
-export default GuideEnum;

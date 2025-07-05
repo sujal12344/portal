@@ -137,6 +137,14 @@ abstract class CommonCouponsService extends AbstractDataFetcher {
         }
         return data;
     };
+
+    fetchUserQuestProgress = async (userAddress: addressId, questNumber = '') => {
+        const { data } = await this.helperService.fetchData<Array<ContractIntegerData<`.*_invoked`>>>(
+            urlString(`addresses/data/${this.DAPP_ADDRESS}`, { matches: `q${questNumber}.*_${userAddress}_invoked` }),
+        );
+
+        return data;
+    };
 }
 
 export default CommonCouponsService;

@@ -100,7 +100,8 @@ abstract class CommonTurtlesService {
         } = options ?? {};
         const hasDruckGenes = genotype.includes('I');
         const turtleName = `TRTL-${genotype}`;
-        return urlString(`${this.IMAGES_SERVICE_URL}/api/images/${getUrlToSVGWithTimeStamp(turtleName)}`, {
+        return urlString(`${this.IMAGES_SERVICE_URL}/api/images/${turtleName}.svg`, {
+            timestamp: new Date().getTime(),
             onPerch,
             color,
             jedi,

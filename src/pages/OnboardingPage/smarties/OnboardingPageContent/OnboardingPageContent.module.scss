@@ -5,7 +5,7 @@
     flex-direction: column;
     max-width: none;
     padding: 0;
-    height: 100vh;
+    min-height: 100vh;
 
     @include media_768() {
         height: calc(100 * var(--dvh));

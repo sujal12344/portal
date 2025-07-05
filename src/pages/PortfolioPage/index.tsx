@@ -42,7 +42,7 @@ const Portfolio = ({ nftType }: PortfolioProps): JSX.Element => {
 
     return (
         <ContentWrapper>
-            <TabTemplate userAddress={address} authType={authType} nftType={nftType} />
+            <TabTemplate address={address} authType={authType} nftType={nftType} />
         </ContentWrapper>
     );
 };

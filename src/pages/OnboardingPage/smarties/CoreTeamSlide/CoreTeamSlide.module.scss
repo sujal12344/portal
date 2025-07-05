@@ -1,0 +1,48 @@
+@import '/src/styles/mixins';
+
+.textBlock {
+    padding-top: 80px;
+    padding-bottom: 80px;
+}
+
+.right {
+    @include media_768() {
+        flex: 0 1;
+        justify-content: center;
+        align-items: center;
+    }
+}
+
+.left {
+    @include media_768() {
+        flex: 1 1;
+    }
+}
+
+.list {
+    padding: 0 80px 240px;
+    display: flex;
+    flex-direction: column;
+    gap: 80px;
+
+    @include media_768() {
+        padding-bottom: 60px;
+    }
+}
+
+.flex {
+    display: flex;
+    gap: 20px;
+}
+
+.column {
+    flex-direction: column;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    justify-items: center;
+    align-items: center;
+}

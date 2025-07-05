@@ -22,9 +22,7 @@ const StakingItemBlock = ({ animalType }: { animalType: AnimalType }): JSX.Eleme
         StakingItemColor: backgroundColor,
         stakingItemColorLetter,
     } = useContext(StakingItemContext);
-    const stakingItemTranslation = singularize(
-        ANIMAL_PROPERTIES.find((animal) => animal.animalType === animalType)?.stakingItem ?? '',
-    );
+    const stakingItemTranslation = singularize(ANIMAL_PROPERTIES[animalType].stakingItem);
     const { data: price } = useOracleStaticValue(`${animalName}PerchFee` as 'caninePerchFee' | 'felinePerchFee');
     const { data: dockingPrice } = useStakingItemPrice(Number(price));
 

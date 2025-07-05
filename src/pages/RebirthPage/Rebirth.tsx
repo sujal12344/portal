@@ -85,7 +85,7 @@ const RebirthPage = (): JSX.Element => {
         setOpenHweraseModal(false);
     };
 
-    const getSecondsRemaining = (finishBlock) => {
+    const getSecondsRemaining = (finishBlock: number) => {
         if (!lastBlock) {
             return 180;
         }
@@ -230,7 +230,7 @@ const RebirthPage = (): JSX.Element => {
         }, 5000);
 
         const claimTimeInterval = setInterval(async () => {
-            let secondsRemainingValue = getSecondsRemaining(rebirth?.finishBlock);
+            let secondsRemainingValue = getSecondsRemaining(rebirth?.finishBlock ?? 0);
             secondsRemainingValue = secondsRemainingValue < 0 ? 0 : secondsRemainingValue;
             setSecondsRemaining(secondsRemainingValue);
         }, 1000);

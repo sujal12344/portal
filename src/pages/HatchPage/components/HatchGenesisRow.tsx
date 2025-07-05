@@ -4,7 +4,7 @@ import { Dispatch, SetStateAction, useEffect, useState } from 'react';
 import useLastBlock from '$/hooks/blockchain/useLastBlock';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import { authTypeSelector } from '$/store/selectors';
-import { HatchingAnimalsParams, AnimalType, AnimalColorsProps } from '$shared/types/animals';
+import { HatchingAnimalsParams, AnimalType } from '$shared/types/animals';
 import HatchedCardPlaceholder from '$/components/Cards/HatchedCardPlaceHolder';
 import st from '../HatchPage.module.scss';
 import HatchingCard from './HatchingAnimalCard/HatchingCard';
@@ -47,7 +47,7 @@ const HatchGenesisRow = ({
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const authType = useSelector(authTypeSelector);
 
-    const animalProps = ANIMAL_PROPERTIES.find(({ animalType: type }) => type === animalType) as AnimalColorsProps;
+    const animalProps = ANIMAL_PROPERTIES[animalType];
 
     const animalServiceMap: { [key: string]: Exclude<AllAnimalServices, typeof mutantsService> } = {
         [AnimalType.DUCKS]: ducksService,

@@ -1,15 +1,25 @@
 @import '/src/styles/mixins';
 
 .container {
-    display: flex;
-    min-height: 100%;
-    padding: 0 40px 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: calc(100dvh - 100px);
+    padding: 0 100px;
+    overflow-x: hidden;
 
     @include media_768() {
+        display: flex;
         flex-direction: column-reverse;
         height: auto;
-        padding: 0 20px;
+        padding: 0 20px !important;
     }
+}
+
+.columnContainer {
+    display: flex;
+    flex-direction: column;
+    padding: 0 100px;
+    gap: 40px;
 }
 
 .half {

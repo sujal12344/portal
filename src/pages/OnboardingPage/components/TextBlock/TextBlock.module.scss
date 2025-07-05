@@ -1,7 +1,7 @@
 @import '/src/styles/mixins';
 
 .container {
-    padding-top: min(140px, 15vh);
+    padding-top: min(40px, 15vh);
 
     @include media_768() {
         padding: 0 0 30px;

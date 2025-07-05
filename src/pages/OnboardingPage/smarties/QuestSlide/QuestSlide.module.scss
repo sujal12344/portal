@@ -1,0 +1,240 @@
+@import 'src/styles/mixins';
+
+.right {
+    margin-top: 140px;
+
+    @include media_768() {
+        margin-bottom: 40px;
+    }
+}
+
+.description {
+    cursor: pointer;
+    font-size: 20px;
+    margin: 0;
+    max-width: 340px;
+}
+
+.questContainerTitle {
+    margin-bottom: 20px;
+}
+
+.containerTitle {
+    margin-bottom: 60px;
+}
+
+.stakingItemsContainer {
+    display: flex;
+    gap: 20px;
+    width: 100%;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+
+    .stakingItem {
+        width: 280px;
+    }
+}
+
+.buttonsContainer {
+    display: flex;
+    gap: 10px;
+}
+
+.cardContainer {
+    display: grid;
+    place-items: center;
+}
+
+.buyDucklingCard {
+    width: 280px;
+    background: #222936;
+    color: white;
+}
+
+.dropdownButton {
+    position: absolute;
+    top: 40px;
+    left: 95%;
+    background: $color-blue;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    transition: all 0.3s ease-in-out;
+
+    &:hover {
+        opacity: 0.7;
+        transition: all 0.3s ease-in-out;
+    }
+}
+
+.inputContainer {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.labelContainer {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+
+    .inputInnerContainer {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        gap: 8px;
+        align-items: center;
+    }
+
+    .inputFarm {
+        width: 100%;
+        min-width: 200px;
+        max-width: 340px;
+        padding: 5px 10px;
+        border: none;
+        font-size: 14px;
+        border-radius: 20px;
+        background: $color-dark-gray;
+        color: white;
+    }
+
+    @media (max-width: 1024px) {
+        flex-direction: column;
+        align-items: start;
+
+        .inputInnerContainer {
+            align-items: start;
+        }
+    }
+}
+
+.questTrackContainer {
+    margin-bottom: 20px;
+}
+
+.invalidText {
+    text-align: end;
+    color: red;
+    font-size: 14px;
+}
+
+@include media_768() {
+    h3 {
+        font-size: 20px;
+    }
+
+    p {
+        font-size: 14px;
+    }
+
+    .buttonsContainer button {
+        font-size: 14px !important;
+    }
+
+    .labelContainer {
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+    }
+
+    .invalidText {
+        text-align: center;
+    }
+}
+
+@media (max-width: 425px) {
+    .container > .questDropdown {
+        height: 120px;
+    }
+}
+
+.comment {
+    display: flex;
+    align-items: center;
+
+    img {
+        margin-left: 5px;
+        margin-right: 2px;
+    }
+}
+
+.yellow {
+    color: $color-yellow;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.redWarning {
+    font-size: 16px;
+    color: $color-red;
+}
+
+.smallText {
+    font-size: 14px;
+}
+
+.spinner {
+    width: 20px;
+    height: 20px;
+    margin-right: 10px;
+}
+
+.animalsContainer {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, 320px);
+    gap: 20px;
+}
+
+.logWarning {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.error {
+    font-size: 14px;
+    color: rgb(255, 113, 113);
+}
+
+.inputError {
+    outline: 1px solid red;
+}
+
+.loginBtn {
+    padding: 10px 40px;
+    background: $color-yellow;
+    border: none;
+    border-radius: 25px;
+}
+
+.introductionTemplate {
+    @media (min-width: 504px) {
+        padding: 40px 100px;
+    }
+
+    @media (max-width: 504px) {
+        padding: 40px 20px;
+    }
+}
+
+.introductionButton,
+.introductionButton a {
+    background: $color-yellow;
+    color: black;
+    font-size: 14px;
+    padding: 12px 16px;
+    border-radius: 25px;
+    transition: 0.5s ease-in;
+    text-decoration: none;
+}
+
+.introductionButton:hover,
+.loginBtn:hover {
+    background: $color-yellow;
+    filter: brightness(0.7);
+    transition: 0.5s ease-out;
+}

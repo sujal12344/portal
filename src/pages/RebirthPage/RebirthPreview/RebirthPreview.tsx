@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 
 import { RebirthProps } from '$shared/types';
-import { AnimalColorsProps, AnimalType } from '$shared/types/animals';
+import { AnimalType } from '$shared/types/animals';
 
 import arGlasses from '$/assets/svg/optic-glasses.svg';
 import Title from '$/components/common/Title';
@@ -371,12 +371,8 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ rebirthType, prize, rebirth
         getResult();
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [rebirthType, giftDouble, prize, rebirthDetails, rebirthDetails.result, animalService]);
-    const animalProps = bg?.type
-        ? (ANIMAL_PROPERTIES.find(({ animalType: type }) => type === bg.type) as AnimalColorsProps)
-        : undefined;
-    const animalProps1 = bg1?.type
-        ? (ANIMAL_PROPERTIES.find(({ animalType: type }) => type === bg1.type) as AnimalColorsProps)
-        : undefined;
+    const animalProps = bg?.type ? ANIMAL_PROPERTIES[bg.type] : undefined;
+    const animalProps1 = bg1?.type ? ANIMAL_PROPERTIES[bg1.type] : undefined;
     const bgColor = animalProps?.colors[bg.color];
     const bgColor1 = animalProps1?.colors[bg.color];
 

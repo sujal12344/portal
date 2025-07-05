@@ -30,17 +30,18 @@
 .img {
     height: 300px;
     margin: min(140px, 15vh) 0 auto;
+    scale: 2;
 
     @include media_768() {
         height: auto;
         margin-top: 0;
+        scale: 1;
     }
 }
 
 .goButton {
     flex: none;
     width: 290px;
-    margin-top: 20px;
     font-weight: bold;
     font-size: $l-font-size;
 
@@ -48,7 +49,7 @@
         order: 3;
         width: calc(100% + 40px);
         border-radius: 0;
-        margin: 0 -20px;
+        padding: 0;
         font-size: $m-font-size;
     }
 }

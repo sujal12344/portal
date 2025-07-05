@@ -26,11 +26,10 @@ type ListStakingItemsProps = {
 const ListStakingItems: FC<ListStakingItemsProps> = ({ animalType, price, coupons }: ListStakingItemsProps) => {
     const { nftId } = useParams<{ nftId: string }>();
     const { data: animalDetails } = useAnimalDetailsV2(nftId || '', animalType);
+    const animalProps = ANIMAL_PROPERTIES[animalType];
+    const stakingItemTranslation = singularize(animalProps.stakingItem, animalType === AnimalType.TURTLES);
     const { t } = useTranslation('AnimalPage');
-    const stakingItemTranslation = singularize(
-        ANIMAL_PROPERTIES.find((animal) => animal.animalType === animalType)?.stakingItem ?? '',
-        animalType === AnimalType.TURTLES,
-    );
+
     const {
         userHasStakingItems,
         StakingItemColor: backgroundColor,
@@ -40,7 +39,6 @@ const ListStakingItems: FC<ListStakingItemsProps> = ({ animalType, price, coupon
     const { data: stakingitem } = useStakingItem(animalType);
     const [availableStakingItem, setAvailableStakingItem] = useState<string[]>([]);
     const [selectedValue, setSelectedValue] = useState('');
-    const animalProps = ANIMAL_PROPERTIES.find((prop) => prop.animalType === animalType);
     const singleAssetText = coupons > 0 && price > 0 ? '' : '_single';
     if (!animalDetails?.name) throw Error(`missing ${animalType}`);
 

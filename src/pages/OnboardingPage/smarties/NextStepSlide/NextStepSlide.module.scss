@@ -1,0 +1,30 @@
+@import '/src/styles/mixins';
+
+.container {
+    display: flex;
+    height: 100%;
+
+    @include media_768() {
+        height: calc(100 * var(--dvh) - 80px);
+    }
+}
+
+.right {
+    align-items: center;
+
+    @include media_768() {
+        height: 1px;
+    }
+}
+
+.img {
+    height: 300px;
+    margin: min(140px, 15vh) 0 auto;
+    scale: 2;
+
+    @include media_768() {
+        height: auto;
+        margin-top: 0;
+        scale: 1;
+    }
+}

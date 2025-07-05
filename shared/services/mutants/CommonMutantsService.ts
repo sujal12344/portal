@@ -1,4 +1,4 @@
-import { Ducks, Turtles } from '$shared/constants';
+import { ANIMAL_PROPERTIES, Ducks, Turtles } from '$shared/constants';
 import { MUTANT_COLORS, MUTANT_GENERATION_NAMES, MutantColorNames } from '$shared/constants/mutants';
 import { getAddress } from '$shared/domain/constants';
 import { isAddress } from '$shared/domain/guards';
@@ -54,9 +54,11 @@ abstract class CommonMutantsService {
         }
         const name = genePairs
             .map((gene, index) => {
-                const classGene = gene.split('')[0] === 'D' ? 'D' : 'T';
+                const classGene = Object.values(ANIMAL_PROPERTIES).find((prop) => prop.animalType[0] === gene[0])
+                    ?.animalType[0];
                 const gen = gene.split('')[1];
-                const mutantName = classGene === 'D' ? Ducks[gen]?.[index] : Turtles[gen]?.[index];
+                const mutantName = Object.values(ANIMAL_PROPERTIES).find((prop) => prop.animalType[0] === classGene)
+                    ?.genesis![gen]?.[index];
                 return mutantName;
             })
             .join('')
@@ -85,7 +87,8 @@ abstract class CommonMutantsService {
         } = options ?? {};
         const hasDruckGenes = genotype.includes('I');
         const mutantName = `MTNT-${genotype}`;
-        return urlString(`${this.IMAGES_SERVICE_URL}/api/images/${getUrlToSVGWithTimeStamp(mutantName)}`, {
+        return urlString(`${this.IMAGES_SERVICE_URL}/api/images/${mutantName}.svg`, {
+            timestamp: new Date().getTime(),
             onFarming,
             color,
             druck: hasDruckGenes ? (this.helperService.assetIdAsFloat(assetId ?? '_') > 0.5 ? '1' : '2') : null,

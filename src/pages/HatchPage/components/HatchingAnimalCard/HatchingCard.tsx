@@ -4,7 +4,7 @@ import { useSelector } from 'react-redux';
 
 import { ANIMAL_PROPERTIES, ANIMAL_TYPE_BY_PREFIX } from '$shared/constants';
 import { ANIMAL_PREFIXES } from '$shared/enums';
-import { AnimalColorsProps, AnimalType, type HatchingAnimalsParams } from '$shared/types/animals';
+import { AnimalType, type HatchingAnimalsParams } from '$shared/types/animals';
 
 import HatchedAnimalCard from '$/components/Cards/HatchedAnimalCard';
 import HatchingAnimalCard from '$/components/Cards/HatchingAnimalCard';
@@ -66,7 +66,7 @@ const HatchingCard: FC<Props> = ({ animal, setClaimedNftsId }) => {
     };
 
     const animalService = animalServiceMap[animalType];
-    const animalProps = ANIMAL_PROPERTIES.find(({ animalType: type }) => type === animalType) as AnimalColorsProps;
+    const animalProps = ANIMAL_PROPERTIES[animalType];
 
     const claimTheAnimal = useEffectiveCallback(async () => {
         const { address, txId } = animal;

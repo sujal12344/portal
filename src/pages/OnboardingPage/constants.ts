@@ -1,22 +1,29 @@
-enum SlidesEnum {
-    WELCOME,
-    EGG,
-    CORE_TEAM_1,
-    CORE_TEAM_2,
-    DUCK,
-    GENOTYPE,
-    GENERATION,
-    COLOR,
-    RARITY,
-    BREEDABILITY,
-    HOW_TO_BREED_1,
-    HOW_TO_BREED_2,
-    HOW_TO_BREED_3,
-    DUCKLING,
-    NEW_DUCK,
-    HOW_TO_USE_DUCK_1,
-    HOW_TO_USE_DUCK_2,
-    GUIDE,
-}
+import { AnimalType } from '$shared/types/animals';
 
-export default SlidesEnum;
+const Slides = (() => {
+    let counter = 0;
+
+    return {
+        WELCOME: counter++,
+        EGG: counter++,
+        CORE_TEAM_1: counter++,
+        ...Object.fromEntries(Object.keys(AnimalType).map((key) => [key, counter++])),
+        WAVES: counter++,
+        QUESTS_INTRODUCTION: counter++,
+        QUEST_1: counter++,
+        GENOTYPE: counter++,
+        GENERATION: counter++,
+        COLOR: counter++,
+        RARITY: counter++,
+        BREEDABILITY: counter++,
+        FARMING: counter++,
+        QUEST_2: counter++,
+        DUCKLING: counter++,
+        QUEST_3: counter++,
+        NEXT_STEP: counter++,
+    };
+})();
+
+export const skipSlides = [String(Slides.QUEST_1), String(Slides.QUEST_2), String(Slides.QUEST_3)];
+
+export default Slides;

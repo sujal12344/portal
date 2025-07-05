@@ -1,27 +1,27 @@
 import { ReactNode, useCallback } from 'react';
-import { useSetRecoilState } from 'recoil';
-import { EffectFade } from 'swiper';
-
+import { useRecoilValue, useSetRecoilState } from 'recoil';
+import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/css';
 import 'swiper/css/effect-fade';
-import { Swiper, SwiperSlide } from 'swiper/react';
 
 import useWindowSize from '$/hooks/useWindowSize';
 
-import SlidesEnum from '../../constants';
 import useOnboarding from '../../context/hooks';
-import onboardingSliderActiveIndex from '../../state';
+import { onboardingSliderActiveIndex, onboardingUsersSkipQuests } from '../../state';
 import SliderControls from '../SliderControls';
 import st from './Slider.module.scss';
+import cn from 'classnames';
+import { skipSlides } from '../../constants';
 
 interface Props {
-    slides: Partial<Record<SlidesEnum, ReactNode>>;
+    slides: Partial<Record<number, ReactNode>>;
 }
 
 const Slider = ({ slides }: Props): JSX.Element => {
     const { isMobile } = useWindowSize();
     const { hideMobileNav } = useOnboarding();
     const setActiveIndex = useSetRecoilState(onboardingSliderActiveIndex);
+    const skipQuests = useRecoilValue(onboardingUsersSkipQuests);
 
     const handleSlideChange = useCallback(
         (swiper) => {
@@ -34,19 +34,26 @@ const Slider = ({ slides }: Props): JSX.Element => {
     return (
         <Swiper
             allowTouchMove={isMobile}
-            modules={[EffectFade]}
+            fadeEffect={{ crossFade: true }}
             effect="fade"
             onSlideChange={handleSlideChange}
             slidesPerView={1}
             className={st.slider}
+            touchMoveStopPropagation
+            simulateTouch={false}
         >
-            {Object.entries(slides).map(([key, content]) => (
-                <SwiperSlide key={key} className={st.slide}>
-                    {content}
-                </SwiperSlide>
-            ))}
+            {Object.entries(slides).map(([key, content]) => {
+                if (skipQuests && skipSlides.includes(key)) {
+                    return;
+                }
+                return (
+                    <SwiperSlide key={key} className={cn(st.slide, 'scroll-container')}>
+                        {content}
+                    </SwiperSlide>
+                );
+            })}
 
-            <span slot="container-end">
+            <span slot="container-end" className={st.sliderControls}>
                 <SliderControls />
             </span>
         </Swiper>

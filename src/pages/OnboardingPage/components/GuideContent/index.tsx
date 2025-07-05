@@ -17,7 +17,7 @@ const GuideContent = ({ imgSrc, prosKey, consKey }: Props): JSX.Element => (
         <div className={st.comparison}>
             <div className={st.col}>
                 <Text as="p" color="green" align="center" className={st.title}>
-                    <Trans i18nKey="onboarding.slides.guide.common.pros" />
+                    <Trans ns="OnboardingPage" i18nKey="slides.guide.common.pros" />
                 </Text>
 
                 <Text as="p" align="center">
@@ -27,7 +27,7 @@ const GuideContent = ({ imgSrc, prosKey, consKey }: Props): JSX.Element => (
 
             <div className={st.col}>
                 <Text as="p" color="red" align="center" className={st.title}>
-                    <Trans i18nKey="onboarding.slides.guide.common.cons" />
+                    <Trans ns="OnboardingPage" i18nKey="slides.guide.common.cons" />
                 </Text>
 
                 <Text as="p" align="center">

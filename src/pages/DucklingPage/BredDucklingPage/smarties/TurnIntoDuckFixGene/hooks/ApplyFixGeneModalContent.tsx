@@ -5,7 +5,7 @@ import { generatePath, useNavigate } from 'react-router';
 
 import { ANIMAL_PROPERTIES } from '$shared/constants';
 import { ANIMAL_PREFIXES } from '$shared/enums';
-import { AnimalColorsProps, AnimalType } from '$shared/types/animals';
+import { AnimalType } from '$shared/types/animals';
 import { split } from '$shared/utils';
 
 import Button from '$/components/common/Button';
@@ -70,10 +70,9 @@ const ApplyFixGeneModalContent = ({ activeBreedingTx, animalHatchedId, animalTyp
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const arrayEmpty = Array.from({ length: 8 }, () => ({ parent: 0, genes: '-' })) as Genes[];
     const animalTypeTranslation = animalType.toLowerCase();
+    const animalProps = ANIMAL_PROPERTIES[animalType];
     const fixGeneItem =
         items === undefined ? ({} as IArtefactV2) : items.find((item) => item.name === 'ART-FIXGENE' && !item.lockedIn);
-    const animalProps = ANIMAL_PROPERTIES.find(({ animalType: type }) => type === animalType) as AnimalColorsProps;
-
     let animalPrefix;
     let animalService;
     let animalBreedingService;

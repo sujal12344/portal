@@ -93,7 +93,8 @@ abstract class CommonAnimalsService {
         } = options ?? {};
         const hasDruckGenes = genotype.includes('I');
         const animalName = `${this.ANIMAL_ACRONYM}-${genotype}`;
-        return urlString(`${this.IMAGES_SERVICE_URL}/api/images/${getUrlToSVGWithTimeStamp(animalName)}`, {
+        return urlString(`${this.IMAGES_SERVICE_URL}/api/images/${animalName}.svg`, {
+            timestamp: new Date().getTime(),
             onPerch,
             color,
             jedi,

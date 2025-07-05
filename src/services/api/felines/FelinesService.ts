@@ -1,7 +1,12 @@
 import { getAddress } from '$shared/domain/constants';
 import { isAddress } from '$shared/domain/guards';
 import CommonFelinesService from '$shared/services/felines';
-import { IAnimalDetails, IAnimalDetailsLocked, IAnimalDetailsV2 } from '$shared/types/animals';
+import {
+    IAnimalDetails,
+    IAnimalDetailsLocked,
+    IAnimalDetailsV2,
+    UserPageAnimalsParamsProps,
+} from '$shared/types/animals';
 import { urlString } from '$shared/utils';
 
 import { API_URL, APP_URL, IMAGES_SERVICE_URL } from '$/constants';
@@ -65,15 +70,19 @@ class FrontendFelinesService extends CommonFelinesService {
         return feline;
     };
 
-    fetchUserPageFelinesV2 = async (address: addressId, unlocked = false): Promise<IAnimalDetailsLocked[]> => {
+    fetchUserPageFelinesV2 = async <T extends boolean = false>(
+        address: addressId,
+        params?: UserPageAnimalsParamsProps<T>,
+    ): Promise<IAnimalDetailsLocked[]> => {
         if (!isAddress(address)) {
             return [];
         }
         try {
+            const { page, size, unlocked = false } = params ?? {};
             const { data } = await this.helperService.http.get(
                 urlString(`${API_URL}/v2/addresses/${address}/felines/locked`),
                 {
-                    params: { size: 200_000, unlocked },
+                    params: { size: size ?? 200_000, unlocked, page },
                 },
             );
 

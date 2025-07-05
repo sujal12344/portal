@@ -44,6 +44,7 @@ const DuckPage: FC<Props> = ({ withoutHeader }) => {
     const { data: parameters } = useAnimalParamsV2(data as IUseAnimalParams, AnimalType.DUCKS, {
         cacheTs: ts,
     });
+    console.log(data);
     const { color = '', animalDetails, animalDetails: { name: title = '' } = {}, genoType } = parameters || {};
     const isMainTab = useMatch(ROUTES.DUCK_MAIN_TAB);
     const isHuntTab = useMatch(ROUTES.DUCK_HUNT_TAB);

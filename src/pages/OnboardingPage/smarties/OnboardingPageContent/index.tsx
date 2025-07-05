@@ -9,51 +9,55 @@ import Icon from '$/components/common/Icon';
 import Logo from '$/components/layout/Logo';
 
 import Slider from '../../components/Slider';
-import SlidesEnum from '../../constants';
 import { useOnboarding } from '../../context';
 import BreedabilitySlide from '../BreedabilitySlide';
 import ColorSlide from '../ColorSlide';
-import CoreTeam1Slide from '../CoreTeam1Slide';
-import CoreTeam2Slide from '../CoreTeam2Slide';
-import DuckSlide from '../DuckSlide';
+import CoreTeam1Slide from '../CoreTeamSlide';
 import DucklingSlide from '../DucklingSlide';
 import EggSlide from '../EggSlide';
 import GenerationSlide from '../GenerationSlide';
 import GenotypeSlide from '../GenotypeSlide';
-import GuideSlide from '../GuideSlide';
-import HowToBreed1Slide from '../HowToBreed1Slide';
-import HowToBreed2Slide from '../HowToBreed2Slide';
-import HowToBreed3Slide from '../HowToBreed3Slide';
-import HowToUseDuck1Slide from '../HowToUseDuck1Slide';
-import HowToUseDuck2Slide from '../HowToUseDuck2Slide';
-import NewDuckSlide from '../NewDuckSlide';
 import RaritySlide from '../RaritySlide';
 import WelcomeSlide from '../WelcomeSlide';
 import st from './OnboardingPageContent.module.scss';
+import { useTranslation } from 'react-i18next';
+import { AnimalType } from '$shared/types/animals';
+import AnimalSlide from '../AnimalSlide';
+import Slides from '../../constants';
+import FarmingSlide from '../FarmingSlide';
+import NextStepSlide from '../NextStepSlide';
+import FirstQuest from '../QuestSlide/components/FirstQuest';
+import SecondQuest from '../QuestSlide/components/SecondQuest';
+import ThirdQuest from '../QuestSlide/components/ThirdQuest';
+import WavesSlide from '../WavesSlide';
+import QuestsIntroduction from '../QuestSlide/components/QuestsIntroduction';
 
+const animalSlides = Object.fromEntries(
+    Object.values(AnimalType).map((key, index) => [[Slides.CORE_TEAM_1 + index + 1], <AnimalSlide animalType={key} />]),
+);
 const slides = {
-    [SlidesEnum.WELCOME]: <WelcomeSlide />,
-    [SlidesEnum.EGG]: <EggSlide />,
-    [SlidesEnum.CORE_TEAM_1]: <CoreTeam1Slide />,
-    [SlidesEnum.CORE_TEAM_2]: <CoreTeam2Slide />,
-    [SlidesEnum.DUCK]: <DuckSlide />,
-    [SlidesEnum.GENOTYPE]: <GenotypeSlide />,
-    [SlidesEnum.GENERATION]: <GenerationSlide />,
-    [SlidesEnum.COLOR]: <ColorSlide />,
-    [SlidesEnum.RARITY]: <RaritySlide />,
-    [SlidesEnum.BREEDABILITY]: <BreedabilitySlide />,
-    [SlidesEnum.HOW_TO_BREED_1]: <HowToBreed1Slide />,
-    [SlidesEnum.HOW_TO_BREED_2]: <HowToBreed2Slide />,
-    [SlidesEnum.HOW_TO_BREED_3]: <HowToBreed3Slide />,
-    [SlidesEnum.DUCKLING]: <DucklingSlide />,
-    [SlidesEnum.NEW_DUCK]: <NewDuckSlide />,
-    [SlidesEnum.HOW_TO_USE_DUCK_1]: <HowToUseDuck1Slide />,
-    [SlidesEnum.HOW_TO_USE_DUCK_2]: <HowToUseDuck2Slide />,
-    [SlidesEnum.GUIDE]: <GuideSlide />,
+    [Slides.WELCOME]: <WelcomeSlide />,
+    [Slides.EGG]: <EggSlide />,
+    [Slides.CORE_TEAM_1]: <CoreTeam1Slide />,
+    ...animalSlides,
+    [Slides.WAVES]: <WavesSlide />,
+    [Slides.QUESTS_INTRODUCTION]: <QuestsIntroduction />,
+    [Slides.QUEST_1]: <FirstQuest />,
+    [Slides.GENOTYPE]: <GenotypeSlide />,
+    [Slides.GENERATION]: <GenerationSlide />,
+    [Slides.COLOR]: <ColorSlide />,
+    [Slides.RARITY]: <RaritySlide />,
+    [Slides.BREEDABILITY]: <BreedabilitySlide />,
+    [Slides.FARMING]: <FarmingSlide />,
+    [Slides.QUEST_2]: <SecondQuest />,
+    [Slides.DUCKLING]: <DucklingSlide />,
+    [Slides.QUEST_3]: <ThirdQuest />,
+    [Slides.NEXT_STEP]: <NextStepSlide />,
 };
 
 const OnboardingPageContent = (): JSX.Element => {
     const { handleClose } = useOnboarding();
+    const { t } = useTranslation('OnboardingPage');
     const guideLink = 'https://arkimals.gitbook.io/guides';
 
     return (
@@ -63,7 +67,7 @@ const OnboardingPageContent = (): JSX.Element => {
 
                 <div className={st.right}>
                     <ExternalLink href={guideLink} className={cn(st.button, st.link)}>
-                        To a Full Guide
+                        {t('full_guide')}
                     </ExternalLink>
 
                     <button type="button" onClick={handleClose} className={st.button}>

@@ -10,9 +10,10 @@ interface Props {
     className?: string;
     showHint?: boolean;
     children: ReactNode | ReactNode[];
+    asColumn?: boolean;
 }
 
-const DucksList = ({ children, className, showHint }: Props): JSX.Element => {
+const DucksList = ({ children, className, showHint, asColumn }: Props): JSX.Element => {
     const [showTooltip, setShowTooltip] = useState(showHint);
     const swiper = useSwiper();
 
@@ -27,16 +28,16 @@ const DucksList = ({ children, className, showHint }: Props): JSX.Element => {
 
     return (
         <ul
-            className={cn(st.list, { [st.showHint]: showTooltip }, className)}
+            className={cn(st.list, { [st.showHint]: showTooltip, [st.column]: asColumn }, className)}
             onTouchStart={handleStart}
             onTouchMove={handleStart}
             onTouchEnd={handleEnd}
         >
-            {children}
-
             <li className={st.tooltip}>
-                <Trans i18nKey="onboarding.controls.slider_hint" />
+                <Trans ns="OnboardingPage" i18nKey="controls.slider_hint" />
             </li>
+
+            {children}
         </ul>
     );
 };

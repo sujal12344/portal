@@ -1,13 +1,18 @@
 @import '/src/styles/mixins';
 
 .slider {
-    height: 100%;
+    height: calc(100dvh - 100px);
     display: flex;
     flex-direction: column;
 
     @include media_768() {
         overflow: initial;
     }
+}
+
+.sliderControls {
+    position: relative;
+    bottom: 120px;
 }
 
 .slide {

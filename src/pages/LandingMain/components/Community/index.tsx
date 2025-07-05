@@ -1,7 +1,6 @@
 import cn from 'classnames';
 import { forwardRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Mousewheel } from 'swiper';
 
 import { Swiper, SwiperSlide } from 'swiper/react';
 
@@ -27,7 +26,6 @@ const Community = forwardRef<HTMLDivElement, Props>(({ id }, ref): JSX.Element =
             <p className={cn(commonSt.text, st.text)}>{t('community.text')}</p>
 
             <Swiper
-                modules={[Mousewheel]}
                 className="community__swiper"
                 slidesPerView="auto"
                 spaceBetween={20}

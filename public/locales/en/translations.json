@@ -264,6 +264,7 @@
         "loading": "Loading",
         "show": "Show",
         "all": "All",
+        "here": "here",
         "select": "Select",
         "confirm": "Confirm",
         "are_you_sure": "Are you sure?",
@@ -281,7 +282,7 @@
         "generation_tooltip": "Generation Number: {{number}}",
         "mantle_tooltip": "Mantle level {{lvl}}",
         "choose_duck": "Choose the duck",
-        "choose_arkimal": "Choose Arkimal",
+        "choose_Arkimal": "Choose Arkimal",
         "choose_artefact": "Choose an Artefact to copy.",
         "rarity": {
             "common": "Common",

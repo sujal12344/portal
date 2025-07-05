@@ -3,7 +3,7 @@ import { FC } from 'react';
 import { useMatch } from 'react-router-dom'; // Import useLocation to access the current URL
 
 import { ANIMAL_PROPERTIES } from '$shared/constants';
-import { AnimalColorsProps, AnimalType, IAnimalDetailsLocked, IAnimalDetailsV2 } from '$shared/types/animals';
+import { AnimalType, IAnimalDetailsLocked, IAnimalDetailsV2 } from '$shared/types/animals';
 import { capitalize } from '$shared/utils';
 
 import AnimalTags from '$/components/animal/AnimalTags';
@@ -46,7 +46,7 @@ const AnimalPage: FC<Props> = ({ withoutHeader, animal }) => {
         cacheTs: ts,
     });
     const { color = '', animalDetails, animalDetails: { name: title = '' } = {}, genoType } = parameters || {};
-    const backgroundColors = ANIMAL_PROPERTIES.find(({ animalType }) => animalType === animal) as AnimalColorsProps;
+    const backgroundColors = ANIMAL_PROPERTIES[animal];
     const isMainTab = useMatch(`${animal.toLowerCase()}${ROUTES.MAIN_TAB}`);
     const isFarmingTab = useMatch(`${animal.toLowerCase()}${ROUTES.FARMING_TAB}`);
     const isRebirthTab = useMatch(`${animal.toLowerCase()}${ROUTES.REBIRTH_TAB}`);

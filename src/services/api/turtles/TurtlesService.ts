@@ -3,7 +3,7 @@ import { getAddress } from '$shared/domain/constants';
 import { isAddress } from '$shared/domain/guards';
 import CommonTurtlesService from '$shared/services/turtles';
 import { ITurtlesDetails } from '$shared/types';
-import { AnimalConnection, IAnimalDetailsV2 } from '$shared/types/animals';
+import { AnimalConnection, IAnimalDetailsV2, UserPageAnimalsParamsProps } from '$shared/types/animals';
 import { ITurtleDetailsV2, ITurtleDetailsLocked, ITurtleUserPageWithPagination } from '$shared/types/turtles';
 import { urlString } from '$shared/utils';
 
@@ -79,15 +79,20 @@ class FrontendTurtleService extends CommonTurtlesService {
         return turtles;
     };
 
-    fetchUserPageTurtleV2 = async (address: addressId, unlocked = false): Promise<ITurtleDetailsLocked[]> => {
+    fetchUserPageTurtleV2 = async <T extends boolean = false>(
+        address: addressId,
+        params?: UserPageAnimalsParamsProps<T>,
+    ): Promise<ITurtleDetailsLocked[]> => {
         if (!isAddress(address)) {
             return [];
         }
         try {
+            const { page, size, unlocked = false } = params ?? {};
+
             const { data } = await this.helperService.http.get(
                 urlString(`${API_URL}/v2/addresses/${address}/turtles/locked`),
                 {
-                    params: { size: 200_000, unlocked },
+                    params: { size: size ?? 200_000, page, unlocked },
                 },
             );
 

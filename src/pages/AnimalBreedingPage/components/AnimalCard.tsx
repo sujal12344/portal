@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { ANIMAL_PROPERTIES, ANIMAL_TYPE_BY_PREFIX } from '$shared/constants';
-import { AnimalColorsProps, AnimalType, IAnimalDetailsV2 } from '$shared/types/animals';
+import { AnimalType, IAnimalDetailsV2 } from '$shared/types/animals';
 
 import { Card } from '$/components/Cards/Card';
 import AnimalTags from '$/components/animal/AnimalTags';
@@ -23,11 +23,8 @@ type AnimalCardProps = {
 };
 
 const AnimalCard = ({ animal, selectAnimal, text }: AnimalCardProps): JSX.Element => {
+    const animalProps = ANIMAL_PROPERTIES[ANIMAL_TYPE_BY_PREFIX[animal.type]];
     const { t } = useTranslation('AnimalBreedingPage');
-    const animalProps = ANIMAL_PROPERTIES.find(
-        ({ animalType: type }) => ANIMAL_TYPE_BY_PREFIX[animal.type] === type,
-    ) as AnimalColorsProps;
-
     const { data } =
         useAnimalParamsV2(
             { assetId: animal.assetId, name: animal.name, connections: animal.connections, locks: animal.locks },

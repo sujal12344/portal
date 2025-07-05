@@ -14,6 +14,7 @@ const PortfolioCardComponent = ({
     withoutLink = false,
     buttonText,
     onClick,
+    footerEl,
     refetchData,
     children,
 }: {
@@ -23,6 +24,7 @@ const PortfolioCardComponent = ({
     withoutLink?: boolean;
     buttonText?: string;
     onClick?;
+    footerEl?: JSX.Element;
     onRebirthClaim?;
     children?;
     refetchData?: () => void;
@@ -36,6 +38,7 @@ const PortfolioCardComponent = ({
                         withoutLink={withoutLink}
                         buttonText={buttonText}
                         onClick={onClick}
+                        footerEl={footerEl}
                         refetch={refetchData}
                     >
                         {children}
@@ -53,6 +56,7 @@ const PortfolioCardComponent = ({
                         withoutLink={withoutLink}
                         buttonText={buttonText}
                         onClick={onClick}
+                        footerEl={footerEl}
                         refetch={refetchData}
                     />
                 );

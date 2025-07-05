@@ -43,6 +43,11 @@ const REGEXP = {
         STARTED_AT: /^duck_.*?_start_ts$/,
         DEPOSIT: /^refund_.*?_.*?_amount$/,
     },
+    ONBOARDING: {
+        FIRST_QUEST: /^q1_.*_completed/,
+        SECOND_QUEST: /^q2_.*_completed/,
+        THIRD_QUEST: /^q3_.*_invoked/,
+    },
 };
 
 export default REGEXP;

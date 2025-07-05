@@ -204,6 +204,11 @@ const DuckV2: FC<IProps> = (props) => {
         <AnimalStakedFooter onClick={clickHandler} buttonText={defaultFooter.text} onUnstake={onUnstake} />
     );
 
+    const selectedFooter = (() => {
+        if (footerEl) return footerEl;
+        if (isStaked) return stakedFooter;
+    })();
+
     return (
         <Component
             className={className}
@@ -217,7 +222,7 @@ const DuckV2: FC<IProps> = (props) => {
                     {overlay}
                 </>
             }
-            footerEl={isStaked ? stakedFooter : footerEl}
+            footerEl={selectedFooter}
             footer={footer || defaultFooter}
             {...{
                 secondSection:

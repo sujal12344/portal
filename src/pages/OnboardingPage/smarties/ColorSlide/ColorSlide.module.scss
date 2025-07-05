@@ -45,3 +45,30 @@
 .gene:nth-child(11) {
     opacity: 1;
 }
+
+.colorsContainer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 100px;
+
+    h4 {
+        margin-bottom: 10px;
+    }
+
+    .colorLetters {
+        padding: 2px 12px;
+        margin: 6px;
+        border-radius: 20px;
+        color: black;
+    }
+
+    .whiteText {
+        color: white;
+    }
+
+    @include media_768() {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+}

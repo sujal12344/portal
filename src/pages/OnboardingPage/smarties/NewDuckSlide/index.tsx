@@ -9,37 +9,31 @@ import Text from '$/components/common/Text';
 import st from './NewDuckSlide.module.scss';
 
 const NewDuckSlide = (): JSX.Element => (
-    <div className={st.wrapper}>
-        <div className={st.container}>
-            <div className={st.element}>
-                <img className={st.img} src={imgSpice} alt="" />
+    <div className={st.container}>
+        <div className={st.element}>
+            <img className={st.img} src={imgSpice} alt="" />
 
-                <Text className={st.text}>$Spice</Text>
-            </div>
+            <Text className={st.text}>$Spice</Text>
+        </div>
 
-            <div className={st.arrow}>
-                <img src={icoArrowRight} alt="" />
-            </div>
+        <img src={icoArrowRight} alt="" className={st.arrow} />
 
-            <div className={st.element}>
-                <img className={st.img} src={duckling} alt="" />
+        <div className={st.element}>
+            <img className={st.img} src={duckling} alt="" />
 
-                <Text className={st.text}>
-                    <Trans i18nKey="onboarding.slides.new_duck.duckling" />
-                </Text>
-            </div>
+            <Text className={st.text}>
+                <Trans ns="OnboardingPage" i18nKey="slides.new_duck.duckling" />
+            </Text>
+        </div>
 
-            <div className={st.arrow}>
-                <img src={icoArrowRight} alt="" />
-            </div>
+        <img src={icoArrowRight} alt="" className={st.arrow} />
 
-            <div className={st.element}>
-                <img className={st.img} src={duckElonQueen} alt="" />
+        <div className={st.element}>
+            <img className={st.img} src={duckElonQueen} alt="" />
 
-                <Text className={st.text}>
-                    <Trans i18nKey="onboarding.slides.new_duck.duck" />
-                </Text>
-            </div>
+            <Text className={st.text}>
+                <Trans ns="OnboardingPage" i18nKey="slides.new_duck.duck" />
+            </Text>
         </div>
     </div>
 );

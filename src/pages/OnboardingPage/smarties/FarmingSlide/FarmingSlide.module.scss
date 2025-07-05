@@ -1,0 +1,25 @@
+@import '/src/styles/mixins';
+
+.duckPlusPerch {
+    display: grid;
+    grid-template-columns: 280px 60px 280px 60px 280px;
+    justify-content: center;
+}
+
+.bigText {
+    font-size: 64px;
+    align-self: center;
+    justify-self: center;
+}
+
+@include media_768() {
+    .duckPlusPerch {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        & > div {
+            width: 280px;
+        }
+    }
+}

@@ -21,32 +21,28 @@ import { PortfolioTabs, PortfolioType } from '$/pages/PortfolioPage/utils/types'
 import PortfolioModal from '../PortfolioModal';
 import TabEmptyData from '../TabEmptyData';
 import { itemsTabIsEmpty } from '../../utils/functions';
-import transactionService from '$/services/api/transaction';
-import { authService } from '$/services/authentication';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
-import { AnimalCalls, AnimalType } from '$shared/types/animals';
-import { showSuccessMessage } from '$/services/utils';
-import { mutantClaimHandler } from '$/components/Cards/Animal';
+import { onClaimAnimal } from '../../utils/transactions';
 
 type Props = {
-    userAddress: string;
+    address: string;
     nftType: PortfolioType;
     authType: string;
 };
 
-const TabTemplate = ({ userAddress, nftType, authType }: Props): JSX.Element => {
+const TabTemplate = ({ address, nftType, authType }: Props): JSX.Element => {
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const [claimedNftsId, setClaimedNftsId] = useRecoilState(claimedNftsIdAtom);
     const previousNftType = useRecoilValue(previousNftTypeAtom);
     const [claimedPreviousIds, setClaimedPreviousIds] = useState('');
     const setPortfolioIsFetched = useSetRecoilState(isPortfolioFetchedAtom);
-    const { data, isLoading, isFetched, isPreviousData, isError, refetch } = useUserPageNfts(nftType, userAddress, {
+    const { data, isLoading, isFetched, isPreviousData, isError, refetch } = useUserPageNfts(nftType, address, {
         claimedNftsId,
         claimedPreviousIds,
         ducksWithHuntData: true,
     });
     const nftTypeToRender = isPreviousData && previousNftType ? previousNftType : nftType;
-    const { address, tab, page } = useRouteParams();
+    const { tab, page } = useRouteParams();
     const location = useLocation();
     const navigate = useNavigate();
     const { t } = useTranslation('PortfolioPage');
@@ -63,7 +59,6 @@ const TabTemplate = ({ userAddress, nftType, authType }: Props): JSX.Element => 
         tab,
         page,
     );
-
     const handlePageChange = (newPage: number) => {
         const newUrl = `/portfolio/${address}/${itemType}/${tab}/${newPage}${location.search}`;
 
@@ -72,41 +67,6 @@ const TabTemplate = ({ userAddress, nftType, authType }: Props): JSX.Element => 
 
     const refetchData = () => {
         refetch();
-    };
-
-    const onClick = async (animal) => {
-        const animalType = nftType as AnimalType;
-        const asset = AnimalCalls[animalType].farmingAsset;
-        const canClaimDefault = Object.values(AnimalType).includes(animalType) && animal?.farmingParams;
-        const canClaimMutant = canClaimDefault && mutantClaimHandler(animal.onFarming, animal?.farmingParams);
-        if ((canClaimDefault && animal.farmingParams?.toClaim > 0) || canClaimMutant) {
-            const { waitForTransaction } = await transactionService.invokeAuthService(
-                authService.animalFarmingClaim,
-                authType,
-                extraFee,
-                animal,
-                tab === 'on-farming-vegg' ? undefined : animalType,
-            );
-            await waitForTransaction();
-            showSuccessMessage(t, 'successfully_claimed_asset', { asset });
-
-            setClaimedNftsId(animal.assetId);
-        } else if (
-            animalType === AnimalType.DUCKS &&
-            animal?.veggFarmingParams &&
-            animal.veggFarmingParams?.toClaim > 0
-        ) {
-            const { waitForTransaction } = await transactionService.invokeAuthService(
-                authService.farmingVeggClaim,
-                authType,
-                animal.assetId,
-                extraFee,
-            );
-
-            await waitForTransaction();
-            showSuccessMessage(t, 'successfully_claimed_asset', { asset: 'vEGG' });
-            setClaimedNftsId(animal.assetId);
-        }
     };
 
     useEffect(() => {
@@ -140,7 +100,7 @@ const TabTemplate = ({ userAddress, nftType, authType }: Props): JSX.Element => 
 
     return (
         <div className={st.mainContainer}>
-            <UserData userAddress={address} />
+            <UserData address={address} />
             <DynamicFilters />
             {isEmpty ? (
                 <TabEmptyData currentRoute={itemType} isError={isError} />
@@ -164,7 +124,11 @@ const TabTemplate = ({ userAddress, nftType, authType }: Props): JSX.Element => 
                                     key={item.assetId}
                                     params={item}
                                     nftType={nftTypeToRender}
-                                    onClick={onClick}
+                                    onClick={async () =>
+                                        onClaimAnimal(item, nftType, authType, t, extraFee, tab).then(() =>
+                                            setClaimedNftsId(item.assetId),
+                                        )
+                                    }
                                     refetchData={refetchData}
                                 />
                             ));

@@ -1,7 +1,7 @@
 import { useQuery, useQueryClient, UseQueryResult } from 'react-query';
 
 import { ONE_HOUR } from '$shared/constants';
-import { AllAnimalProps, AnimalType } from '$shared/types/animals';
+import { AllAnimalProps, AnimalType, UserPageAnimalsParamsProps } from '$shared/types/animals';
 
 import ducksService from '$/services/api/ducks';
 import turtlesService from '$/services/api/turtles';
@@ -49,23 +49,24 @@ function useUserPageNfts<
         claimedPreviousIds?: string;
         ducksWithHuntData?: H;
     },
+    params?: UserPageAnimalsParamsProps<H>,
 ): UseQueryResult<UseUserPageNftsReturn<T, H>> {
     const queryClient = useQueryClient();
     const { claimedNftsId = '', claimedPreviousIds = '', ducksWithHuntData } = options || {};
     const fetchNftsByType = async (type: PortfolioType | 'ALL-CLASSES') => {
         switch (type) {
             case AnimalType.DUCKS:
-                return ducksService.fetchUserPageDucksV2(userAddress, { huntDetails: ducksWithHuntData });
+                return ducksService.fetchUserPageDucksV2(userAddress, { ...params, huntDetails: ducksWithHuntData });
             case AnimalType.TURTLES:
-                return turtlesService.fetchUserPageTurtleV2(userAddress);
+                return turtlesService.fetchUserPageTurtleV2(userAddress, params);
             case AnimalType.CANINES:
-                return caninesService.fetchUserPageCanineV2(userAddress);
+                return caninesService.fetchUserPageCanineV2(userAddress, params);
             case AnimalType.FELINES:
-                return felinesService.fetchUserPageFelinesV2(userAddress);
+                return felinesService.fetchUserPageFelinesV2(userAddress, params);
             case AnimalType.MUTANTS:
-                return mutantsService.fetchUserPageMutantsV2(userAddress);
+                return mutantsService.fetchUserPageMutantsV2(userAddress, params);
             case AnimalType.EAGLES:
-                return eaglesService.fetchUserPageEagleV2(userAddress);
+                return eaglesService.fetchUserPageEagleV2(userAddress, params);
             case PortfolioTabs.DUCKLING:
                 return babyDuckService.fetchBabyDucksForAddress(userAddress);
             case PortfolioTabs.REBIRTH:
@@ -123,12 +124,12 @@ function useUserPageNfts<
                 });
             case 'ALL-CLASSES':
                 return Promise.all<Promise<AllAnimalProps[]>>([
-                    ducksService.fetchUserPageDucksV2(userAddress),
-                    turtlesService.fetchUserPageTurtleV2(userAddress),
-                    caninesService.fetchUserPageCanineV2(userAddress),
-                    felinesService.fetchUserPageFelinesV2(userAddress),
-                    mutantsService.fetchUserPageMutantsV2(userAddress),
-                    eaglesService.fetchUserPageEagleV2(userAddress),
+                    ducksService.fetchUserPageDucksV2(userAddress, params),
+                    turtlesService.fetchUserPageTurtleV2(userAddress, params),
+                    caninesService.fetchUserPageCanineV2(userAddress, params),
+                    felinesService.fetchUserPageFelinesV2(userAddress, params),
+                    mutantsService.fetchUserPageMutantsV2(userAddress, params),
+                    eaglesService.fetchUserPageEagleV2(userAddress, params),
                 ]).then((results) => results.flat());
         }
     };

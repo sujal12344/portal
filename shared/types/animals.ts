@@ -282,3 +282,5 @@ export interface AnimalConnection {
 }
 
 export type AllAnimalProps = IAnimalDetailsLocked | IDuckDetailsLocked | ITurtleDetailsLocked | IMutantDetailsLocked;
+
+export type UserPageAnimalsParamsProps<T> = { page?: number; size?: number; unlocked?: boolean; huntDetails?: T };

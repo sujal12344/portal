@@ -84,6 +84,7 @@ const PETE_DAPP_ADDRESS = getAddress('PETE_DAPP_ADDRESS');
 const MUTANT_BREEDER_DAPP_ADDRESS = getAddress('MUTANTS_BREEDER_DAPP');
 const LEASE_DAPP_ADDRESS = getAddress('LEASING_ADDRESS');
 const CANINE_NODE_ADDRESS = getAddress('CANINE_NODE_DAPP');
+const COUPONS_DAPP_ADDRESS = getAddress('COUPONS_DAPP');
 const BRIDGE_CHAIN_CONTRACT = getAddress('BRIDGE_CHAIN_CONTRACT');
 const ARKIMALS_BRIDGE_DAPP = getAddress('ARKIMALS_BRIDGE_DAPP');
 
@@ -2496,6 +2497,60 @@ class AuthenticationService {
                         value: duckId,
                     },
                 ],
+            },
+            payment: [],
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    questOnePetNft = async (authType: string, assetId: string) => {
+        const txOptions = {
+            dApp: COUPONS_DAPP_ADDRESS,
+            call: {
+                function: 'questOnePetNft',
+                args: [
+                    {
+                        type: 'string',
+                        value: assetId,
+                    },
+                ],
+            },
+            payment: [],
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    questTwoBuyStakingItemSpecial = async (authType: string, animalType: AnimalType, color: string) => {
+        const txOptions = {
+            dApp: COUPONS_DAPP_ADDRESS,
+            call: {
+                function: 'questTwoBuyPerches',
+                args: [
+                    {
+                        type: 'string',
+                        value: animalType,
+                    },
+
+                    {
+                        type: 'string',
+                        value: color,
+                    },
+                ],
+            },
+            payment: [],
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    questThreeBuyDucklingSpecial = async (authType: string) => {
+        const txOptions = {
+            dApp: COUPONS_DAPP_ADDRESS,
+            call: {
+                function: 'questThree',
+                args: [],
             },
             payment: [],
         };

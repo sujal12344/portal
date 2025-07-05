@@ -3,7 +3,6 @@ import { Trans } from 'react-i18next';
 
 import { useSwiper } from 'swiper/react';
 
-import imgNineDuck from '$/assets/svg/ducks/nine.svg';
 import Button from '$/components/common/Button';
 import useWindowSize from '$/hooks/useWindowSize';
 
@@ -13,11 +12,13 @@ import TextBlock from '../../components/TextBlock';
 import TwoPartsTemplate from '../../components/TwoPartsTemplate';
 import useOnboarding from '../../context/hooks';
 import st from './WelcomeSlide.module.scss';
+import { IMAGES_SERVICE_URL } from '$/constants';
 
 const WelcomeSlide = (): JSX.Element => {
     const { handleClose, isShowMobileNav, showMobileNav } = useOnboarding();
     const { isMobile } = useWindowSize();
     const swiper = useSwiper();
+    const zeusJackpotDuck = `${IMAGES_SERVICE_URL}/api/images/DUCK-WWWWZEUS-JU.svg`;
 
     const handleGo = useCallback(() => {
         if (isMobile) {
@@ -30,11 +31,11 @@ const WelcomeSlide = (): JSX.Element => {
     const buttons = useMemo(
         () => (
             <>
-                <Button color="yellow" size="big" onClick={handleGo} className={st.goButton}>
-                    <Trans i18nKey="onboarding.slides.welcome.buttons.go" />
+                <Button color="yellow" onClick={handleGo} className={st.goButton}>
+                    <Trans ns="OnboardingPage" i18nKey="slides.welcome.buttons.go" />
                 </Button>
                 <Button onClick={handleClose} className={st.skipButton}>
-                    <Trans i18nKey="onboarding.slides.welcome.buttons.skip" />
+                    <Trans ns="OnboardingPage" i18nKey="slides.welcome.buttons.skip" />
                 </Button>
             </>
         ),
@@ -47,8 +48,11 @@ const WelcomeSlide = (): JSX.Element => {
             rightClassName={st.right}
             left={
                 <>
-                    <TextBlock className={st.textBlock} title={<Trans i18nKey="onboarding.slides.welcome.title" />}>
-                        <Trans i18nKey="onboarding.slides.welcome.text" />
+                    <TextBlock
+                        className={st.textBlock}
+                        title={<Trans ns="OnboardingPage" i18nKey="slides.welcome.title" />}
+                    >
+                        <Trans ns="OnboardingPage" i18nKey="slides.welcome.text" />
                     </TextBlock>
 
                     <DesktopControls className={st.desktopControls} />
@@ -60,7 +64,7 @@ const WelcomeSlide = (): JSX.Element => {
             }
             right={
                 <>
-                    <img className={st.img} src={imgNineDuck} alt="" />
+                    <img className={st.img} src={zeusJackpotDuck} alt="Zeus Jackpot" />
 
                     {!isMobile && buttons}
                 </>
