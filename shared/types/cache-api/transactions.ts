@@ -1,3 +1,4 @@
+import { Pagination } from '../api';
 import type { NftName } from '../assets';
 
 export interface Amount {
@@ -68,3 +69,15 @@ export interface Transaction {
     timestamp: Date;
     height: number;
 }
+
+export interface InvokeScriptTransactionsParams extends Pagination {
+    dApp?: string[];
+    sender?: string;
+    limit?: number;
+    from?: number;
+    to?: number;
+    functionName?: string[];
+    txId?: string | string[];
+}
+
+export type InvokeTransaction = Exclude<Transaction, 'assetUpdates'> & { invoke: InvokeDetails };

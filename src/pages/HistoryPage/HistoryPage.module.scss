@@ -23,6 +23,8 @@
 
 .item {
     width: 200px;
+    display: flex;
+    align-items: center;
 
     @include media_1024() {
         width: auto;
@@ -51,6 +53,7 @@
     height: 65px;
     padding: 0 $desktop-padding;
     margin: 0 -#{$desktop-padding};
+    border-bottom: 1px solid $border-color;
 
     @include media_1024() {
         font-size: $s-font-size;
@@ -109,4 +112,17 @@
         width: auto;
         min-width: 0;
     }
+}
+
+.balanceWrapper {
+    display: flex;
+    flex-direction: column;
+
+    .balanceItem {
+        display: flex;
+    }
+}
+
+.bigIcon {
+    scale: 2;
 }

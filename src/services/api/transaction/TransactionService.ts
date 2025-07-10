@@ -3,13 +3,14 @@ import axios from 'axios';
 import { isSignerError, isSignerErrorByCode, isWavesError } from '$shared/domain/exceptions';
 import { SIGNER_ERROR_CODE } from '$shared/enums';
 import CommonTransactionService from '$shared/services/transaction';
-import type { CacheApi, EntityResponse, ITransaction, ITransferTransaction } from '$shared/types';
+import type { CacheApi, EntityResponse, ITransaction, ITransferTransaction, Pagination } from '$shared/types';
 import { attempt, isDevEnv, urlString } from '$shared/utils';
 
 import { API_URL, DATA_SERVICE_URL, NODE_URL } from '$/constants';
 import type { IMassTransfer } from '$/types';
 
 import helperService from '../helper';
+import { Paged } from '$shared/types/cache-api';
 
 export const parseTx = <T extends ITransaction>(tx: T | stringed<T>): T => {
     if (typeof tx !== 'string') {
@@ -48,6 +49,27 @@ class TransactionService extends CommonTransactionService {
             `${this.API_URL}/v1/transactions/${txId}/status`,
         );
 
+        return data;
+    };
+
+    fetchInvokeScripts = async (
+        options: {
+            dApp?: string[];
+            sender?: string;
+            from?: number;
+            to?: number;
+            functionName?: string[];
+            txId?: string[];
+            limit?: number;
+        },
+        pagination?: Pagination,
+    ) => {
+        const { data } = await this.helperService.http.get<Paged<CacheApi.InvokeTransaction>>(
+            urlString(`${this.API_URL}/v1/transactions/invoke-script`, {
+                ...options,
+                ...pagination,
+            }),
+        );
         return data;
     };
 

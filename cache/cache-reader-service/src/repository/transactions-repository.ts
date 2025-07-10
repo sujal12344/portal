@@ -1,4 +1,8 @@
 import { TransactionDetailsModel, type TransactionDetails } from '../../../cache-common/models';
+import { InvokeTransactionParams } from '../../../cache-common/types';
+import { Pagination, Sort } from '../types';
+import { TransactionDetailsProperPagination } from '../types/internal-entities';
+import { order, paginateNew } from '../utils/aggregate-helpers';
 import { configService } from '../../../cache-common/ConfigService';
 
 const EXCLUDE = {
@@ -34,6 +38,45 @@ const transactionsRepository = {
         const exist = await TransactionDetailsModel.exists({ txId }).lean().exec();
 
         return !!exist;
+    },
+
+    async getInvokeScripts(
+        { dApp, sender, functionName, txId, from, to, limit = 100 }: InvokeTransactionParams,
+        sort?: Sort,
+        pagination?: Pagination,
+    ): Promise<TransactionDetailsProperPagination[]> {
+        const { page = 1, size = 16 } = pagination ?? {};
+
+        const query: any = {
+            type: 'invoke_script',
+        };
+        if (dApp?.length) query['invoke.dApp'] = { $in: dApp };
+        if (functionName?.length) query['invoke.functionName'] = { $in: functionName };
+        if (txId?.length) query.txId = { $in: txId };
+        if (sender) query.sender = sender;
+
+        if (from || to) {
+            query.timestamp = {};
+            if (from) query.timestamp.$gte = from;
+            if (to) query.timestamp.$lte = to;
+        }
+
+        return TransactionDetailsModel.aggregate([
+            { $match: query },
+            {
+                $project: {
+                    'assetUpdates': 0,
+                    'balanceUpdates._id': 0,
+                    'dataEntryUpdates._id': 0,
+                    'invoke.subCalls': 0,
+                    '__v': 0,
+                    '_id': 0,
+                },
+            },
+            ...order(sort),
+            { $limit: limit },
+            ...paginateNew({ page, size }),
+        ]).exec();
     },
 
     async fetchWalletsWithNftsCreationCount(): Promise<{

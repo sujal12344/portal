@@ -40,12 +40,6 @@
     "tasks": {
         "title": "Задачи"
     },
-    "history": {
-        "amount": "Количество",
-        "operation": "Операция",
-        "time_and_date": "Время и дата",
-        "token": "Токен"
-    },
     "metaverse": {
         "title": "Играй и зарабатывай",
         "message": "Если вы разработчик игр и хотите интегрироваться с Arkimals Metaverse, напишите нам на hi@wavesducks.com",

@@ -43,3 +43,13 @@ export interface SubCall {
     args: InvokeArgument[];
     payments: Amount[];
 }
+
+export interface InvokeTransactionParams {
+    dApp?: string[];
+    sender?: string;
+    functionName?: string[];
+    txId?: string[];
+    from?: number;
+    to?: number;
+    limit?: number;
+}

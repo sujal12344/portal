@@ -1,4 +1,4 @@
-import type { Nft } from '../../../cache-common/models';
+import type { Nft, TransactionDetails } from '../../../cache-common/models';
 
 export interface BidEntity {
     bidId: string;
@@ -228,4 +228,9 @@ export interface FarmStats {
     rarity: number;
     canBreed: boolean;
     exists: boolean;
+}
+
+export interface TransactionDetailsProperPagination {
+    data: TransactionDetails[];
+    metadata: Metadata[];
 }

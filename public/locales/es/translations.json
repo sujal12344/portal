@@ -40,12 +40,6 @@
     "tasks": {
         "title": "Tasks"
     },
-    "history": {
-        "amount": "Cantidad",
-        "operation": "Operación",
-        "time_and_date": "Hora y fecha",
-        "token": "Token"
-    },
     "metaverse": {
         "title": "Juegue&Gané",
         "message": "Si eres un desarrollador de juegos y quieres integrarte con WAVES pato Metaverse, escríbenos a hi@wavesducks.com",

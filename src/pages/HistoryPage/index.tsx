@@ -1,26 +1,23 @@
 import cn from 'classnames';
 import dayjs from 'dayjs';
-import { FC, useEffect, useState } from 'react';
+import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import Preloader from '$/components/common/Preloader';
-import userPageService, { IUserPageHistory } from '$/services/api/user-page';
-import { authService } from '$/services/authentication';
 import getWavesExplorerLink from '$/utils/links';
 
 import HEADER_ITEMS from './config';
 import st from './HistoryPage.module.scss';
+import useAuth from '$/hooks/useAuth';
+import useUserPageHistory from './hooks/useUserPageHistory';
 
 const HistoryPage: FC = () => {
     const { t } = useTranslation();
 
-    const [history, setHistory] = useState<IUserPageHistory[] | null>(null);
+    const { userAddress } = useAuth();
+    const { data: history = [], isFetched } = useUserPageHistory(userAddress);
 
-    useEffect(() => {
-        userPageService.getUserPageHistory(authService.getAccountAddress()).then(setHistory);
-    }, []);
-
-    if (!history) {
+    if (!isFetched) {
         return <Preloader isFullSize />;
     }
 
@@ -34,7 +31,7 @@ const HistoryPage: FC = () => {
                 ))}
             </ul>
 
-            {history.map(({ id, amount, date, img, token, operation }) => (
+            {history.map(({ id, date, operation, balance }) => (
                 <a
                     key={id}
                     className={st.row}
@@ -43,14 +40,24 @@ const HistoryPage: FC = () => {
                     rel="noreferrer noopener"
                 >
                     <div className={st.mobileWrapper}>
-                        <div className={st.item}>{amount > 0 ? `+${amount.toFixed(8)}` : amount}</div>
+                        <div className={st.balanceWrapper}>
+                            {balance.map(({ amount, token }) => (
+                                <div className={st.balanceItem}>
+                                    <span className={st.item}>{amount > 0 ? `+${amount.toFixed(8)}` : amount}</span>
 
-                        <div className={st.item}>
-                            <img src={img} className={st.icon} alt={`Token ${token} transaction`} />
-                            {token}
+                                    <div className={st.item}>
+                                        <img
+                                            src={`currencies/${token.toLowerCase()}${token === 'PUZZLE' ? '.png' : '.svg'}`}
+                                            className={cn(st.icon, { [st.bigIcon]: token === 'PETE' })}
+                                            alt={`Token ${token} transaction`}
+                                        />
+                                        <span>{token}</span>
+                                    </div>
+                                </div>
+                            ))}
                         </div>
 
-                        <div className={cn(st.item, st.operation)}>{operation}</div>
+                        <div className={cn(st.item, st.operation)}>{t(operation)}</div>
                     </div>
 
                     <div className={cn(st.item, st.dateCell)}>
