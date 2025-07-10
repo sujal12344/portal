@@ -50,7 +50,7 @@ class VotingPowerService {
         const previousValuesRecord = toRecord(previousVotes, getDataKeyPart(1), ({ value }) => value);
 
         const votePowerMap = ducks.data.reduce(
-            (map, { owner, oldRarity }) => map.set(owner, map.has(owner) ? map.get(owner) + oldRarity : oldRarity),
+            (map, { owner, rarity }) => map.set(owner, map.has(owner) ? map.get(owner) + rarity : rarity),
             new Map(),
         );
 

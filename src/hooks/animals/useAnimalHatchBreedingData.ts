@@ -57,6 +57,7 @@ const useAnimalHatchBreedingData = (
                 ? await animalIncubatorService[animalType].fetchHatchingAnimalParams(address)
                 : await animalBreedingService[animalType].fetchBreedingAnimalsParams(address),
         {
+            enabled: !!animalType,
             keepPreviousData: true,
             placeholderData: () => {
                 const queryData = queryClient.getQueryData(

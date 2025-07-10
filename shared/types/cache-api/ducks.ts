@@ -3,7 +3,7 @@ import type { Auction } from './auctions';
 import type { CommonNft, Connection, Lock } from './common';
 
 export interface Duck extends CommonNft {
-    oldRarity: number;
+    huntRarity: number;
     rarity: number;
     canBreed: boolean;
     offspring?: duckId;

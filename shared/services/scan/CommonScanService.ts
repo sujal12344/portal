@@ -64,7 +64,7 @@ abstract class CommonScanService {
                 const genes: string[] = [];
 
                 ducksBatch.forEach((duck) => {
-                    rarities.push(Math.round(duck.oldRarity ?? 0));
+                    rarities.push(Math.round(duck.rarity ?? 0));
                     canBreed.push(duck.canBreed ? duck.canBreed : false);
                     hasAchievement.push(duck.achievements.length > 0);
                     genes.push(duck.name.split('-')[1]);

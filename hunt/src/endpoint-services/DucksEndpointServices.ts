@@ -88,8 +88,8 @@ class DucksEndpointServices {
     getOneV2 = async (duckId: string): Promise<ApiDuckV2 & WithPartialHuntParams> => {
         const duck = await apiService.getOneDuckDetailsV2(duckId);
         if (!duck.huntPower) {
-            duck.huntPower = duck.rarity;
-            duck.rarity = duck.oldRarity;
+            duck.huntPower = duck.huntRarity;
+            duck.rarity = duck.rarity;
         }
         const duckWithInjectedHuntParams = await this.injectHuntParams(duck);
         return duckWithInjectedHuntParams;

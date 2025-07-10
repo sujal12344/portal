@@ -54,7 +54,7 @@ export interface NftEntity {
 
 export interface DuckProps {
     assetId: string;
-    oldRarity: number;
+    huntRarity: number;
     rarity: number;
     canBreed: boolean;
     issueNumber: number;
@@ -149,8 +149,8 @@ export interface DucklingEntity extends NftEntity {
 }
 
 export interface FarmStats {
-    oldRarity: number;
     rarity: number;
+    huntRarity: number;
     canBreed: boolean;
     exists: boolean;
 }

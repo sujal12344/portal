@@ -42,7 +42,7 @@ class DucksStorage {
         const ducksOnXmasStable = await apiService.getAllXmasStbleDucks(XMAS_STBLE_DAPP_ADDRESS);
 
         const duckOnXmasStableNormalizedToOldApi = ducksOnXmasStable.map((duck) => {
-            return { ...duck, huntPower: duck.rarity, rarity: duck.oldRarity };
+            return { ...duck, huntPower: duck.rarity, rarity: duck.rarity };
         });
 
         const ducksOnHunt = [...ducksOnContract, ...duckOnXmasStableNormalizedToOldApi];

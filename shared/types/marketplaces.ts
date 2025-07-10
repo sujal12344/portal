@@ -100,7 +100,7 @@ export interface ICachedMarketplaceDuckV2 extends WithHuntParams {
     assetId: string;
     name: string;
     canBreed: boolean;
-    oldRarity: number;
+    huntRarity: number;
     rarity: number;
     farmingPower: number;
     eggProduction: string;

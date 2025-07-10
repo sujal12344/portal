@@ -41,7 +41,7 @@ export interface IProps {
     buttonText?: ReactNode;
     buttonSize?: ButtonProps['size'];
     overlay?: ReactNode;
-    params: IDuckDetailsLocked | (IDuckDetailsLocked & WithHuntParams);
+    params: IDuckDetailsLocked & Partial<WithHuntParams>;
     onClick?: (params: IDuckDetailsV2) => Promise<void>;
     className?: string;
     to?: string;
@@ -78,7 +78,7 @@ const DuckV2: FC<IProps> = (props) => {
             onFarmingVegg,
             onSale,
             rarity,
-            oldRarity,
+            huntRarity,
             inRental,
             inHunt,
             farmingParams,
@@ -86,6 +86,7 @@ const DuckV2: FC<IProps> = (props) => {
             achievements,
             veggFarmingParams,
             basePower,
+            hunt,
         },
         secondSection,
         secondSectionClassName,
@@ -93,6 +94,7 @@ const DuckV2: FC<IProps> = (props) => {
         onClick,
         refetch,
     } = props;
+
     const [cacheTs, setCacheTs] = useState(0);
     const { t } = useTranslation('PortfolioPage');
 
@@ -126,12 +128,12 @@ const DuckV2: FC<IProps> = (props) => {
         generationName: data?.generationName,
         generationNumber: data?.generationNumber,
         name,
-        rarity: oldRarity,
-        rarityColor: getRarityColor(oldRarity),
+        rarity,
+        rarityColor: getRarityColor(rarity),
         withoutGeneration,
-        huntCapacityTotal: 'hunt' in params ? params.hunt.totalCapacity : -1,
-        huntCapacityLeft: 'hunt' in params ? params.hunt.totalCapacity - params.hunt.laidEggs : -1,
-        huntPower: rarity || -1234,
+        huntCapacityTotal: hunt ? hunt.totalCapacity : -1,
+        huntCapacityLeft: hunt ? hunt.totalCapacity - hunt.laidEggs : -1,
+        huntPower: huntRarity || -1234,
         farmingPower: fp || 0,
         stakedBefore: Boolean(basePower),
         veggFarmingPower: params.veggFarmingPower,

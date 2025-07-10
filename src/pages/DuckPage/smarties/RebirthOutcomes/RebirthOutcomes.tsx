@@ -15,7 +15,6 @@ const feedLimit15Img = artefactService.getItemImage('ART-FEED15');
 const feedLimit20Img = artefactService.getItemImage('ART-FEED20');
 const feedLimit25Img = artefactService.getItemImage('ART-FEED25');
 const feedLimit50Img = artefactService.getItemImage('ART-FEED50');
-const eastArmour = artefactService.getItemImage('ART-EAST_HELMET');
 const feedLimit100Img = artefactService.getItemImage('ART-FEED100');
 const snakeArtefactImg = staticsService.get('REBIRTH_OUTCOMES', 'SNAKE');
 const roboduckArtefactImg = staticsService.get('REBIRTH_OUTCOMES', 'ROBODUCK');
@@ -35,9 +34,9 @@ const builtbodyArtefactImg = staticsService.get('REBIRTH_OUTCOMES', 'BUILT_BODY'
 const RebirthOutcomes = (): JSX.Element => {
     const { t } = useTranslation('AnimalPage');
     const { nftId } = useRouteParams();
-    const { data: { oldRarity = 0 } = {} } = useDuckDetailsV2(nftId);
+    const { data: { rarity = 0 } = {} } = useDuckDetailsV2(nftId);
 
-    const MUTARIUM_D_OUTCOMES_BY_RARITY = oldRarity > 50 ? `${(11 + 5 + 6).toString()}%` : '6%';
+    const MUTARIUM_D_OUTCOMES_BY_RARITY = rarity > 50 ? `${(11 + 5 + 6).toString()}%` : '6%';
     return (
         <div className={classes.items}>
             <RebirthOutcomeWrapper>
@@ -79,7 +78,7 @@ const RebirthOutcomes = (): JSX.Element => {
             <RebirthOutcomeWrapper>
                 <RebirthOutcome title={t('rebirth_tab.chances.genesis')} img={imgGenesis} chance="4%" />
             </RebirthOutcomeWrapper>
-            {oldRarity <= 50 && (
+            {rarity <= 50 && (
                 <RebirthOutcomeWrapper>
                     <RebirthOutcome
                         title={t('rebirth_tab.chances.art_builtbody')}
@@ -97,7 +96,7 @@ const RebirthOutcomes = (): JSX.Element => {
             <RebirthOutcomeWrapper>
                 <RebirthOutcome title={t('rebirth_tab.chances.art_katana')} img={katanaArtefactImg} chance="9%" />
             </RebirthOutcomeWrapper>
-            {oldRarity <= 50 && (
+            {rarity <= 50 && (
                 <RebirthOutcomeWrapper>
                     <RebirthOutcome title={t('rebirth_tab.chances.art_scepter')} img={scepterArtefactImg} chance="5%" />
                 </RebirthOutcomeWrapper>

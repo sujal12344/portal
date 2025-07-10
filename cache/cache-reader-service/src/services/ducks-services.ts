@@ -7,8 +7,8 @@ import type { External, Internal, Paged, Pagination, Sort, UserAnimalsFilters } 
 
 const convertDuckProps = (duckProps: Internal.DuckProps): External.DuckProps => ({
     assetId: duckProps.assetId,
-    oldRarity: duckProps.generation === 'J' ? 100 : calculateRarity(duckProps.animalWithSameGenotype),
-    rarity: duckProps.generation === 'J' ? 100 : calculateRarity(duckProps.animalWithSameGenesTemplate),
+    rarity: duckProps.generation === 'J' ? 100 : calculateRarity(duckProps.animalWithSameGenotype),
+    huntRarity: duckProps.generation === 'J' ? 100 : calculateRarity(duckProps.animalWithSameGenesTemplate),
     canBreed: duckProps.canBreed,
     offspring: duckProps.offspring,
     parents: duckProps.parents,

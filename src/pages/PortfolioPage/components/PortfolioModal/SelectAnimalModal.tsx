@@ -64,8 +64,7 @@ const SelectAnimalModal = (): JSX.Element => {
             const stakeItemLetter: string = itemProperties;
             return (unlockedNfts as IDuckDetailsLocked[])?.filter(
                 (nft) =>
-                    nft.oldRarity >= 70 &&
-                    (nft.name.endsWith('-JU') || nft.name[nft.name.length - 1] === stakeItemLetter),
+                    nft.rarity >= 70 && (nft.name.endsWith('-JU') || nft.name[nft.name.length - 1] === stakeItemLetter),
             );
         }
         if (filterAction === ModalConfigsFilterActions.WEAR) {

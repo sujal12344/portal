@@ -41,7 +41,7 @@ export interface ApiDuck {
 
 export interface ApiDuckV2 {
     assetId: string;
-    oldRarity: number;
+    huntRarity: number;
     rarity: number;
     canBreed: boolean;
     offSpring: string | undefined;

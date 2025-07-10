@@ -204,7 +204,7 @@ abstract class CommonFarmingService extends AbstractDataFetcher {
                     : 0;
             const estimatedBasePowerFromHeight = calculateFpWithBasePower(
                 estimatedBasePower,
-                duck.oldRarity,
+                duck.rarity,
                 woredItemsBoost,
                 specialFPBonus,
             );

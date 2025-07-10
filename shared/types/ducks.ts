@@ -126,7 +126,7 @@ export interface IDucksDetails {
 //Used for V2 calls like /v2/address/{address}/ducks
 export interface IDuckDetailsV2 {
     assetId: string;
-    oldRarity: number;
+    huntRarity: number;
     rarity: number;
     canBreed: boolean;
     offspring: string | null;

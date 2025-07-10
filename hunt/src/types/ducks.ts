@@ -165,7 +165,7 @@ export interface HuntDuckDetails extends DuckDetails {
 
 export interface DuckProps {
     assetId: string;
-    oldRarity: number;
+    huntRarity: number;
     rarity: number;
     canBreed: boolean;
     issueNumber: number;

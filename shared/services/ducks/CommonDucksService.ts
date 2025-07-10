@@ -483,7 +483,6 @@ abstract class CommonDucksService {
         //rarity in api is actually huntpower, and olrarity is actually rarity
         const duckDetails: IDuckDetailsLocked = {
             ...duck,
-            rarity: duck.oldRarity,
             onFarming: duck.locks.some(
                 (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.farming,
             ),

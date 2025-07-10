@@ -224,7 +224,7 @@ export interface RentalDuckProperPagination {
 }
 
 export interface FarmStats {
-    oldRarity: number;
+    huntRarity: number;
     rarity: number;
     canBreed: boolean;
     exists: boolean;
