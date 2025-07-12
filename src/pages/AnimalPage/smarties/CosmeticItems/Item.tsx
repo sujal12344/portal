@@ -88,7 +88,7 @@ const CosmeticItem: FC<IProps> = ({
                 ) : null}
                 {assetId && name ? (
                     <>
-                        <span className={st.boostText}>+{boostValue ?? 0 / 10}%</span>
+                        <span className={st.boostText}>+{(boostValue ?? 0) / 10}%</span>
                         <img src={artefactService.getItemImage(name)} alt={group} />
                     </>
                 ) : (
