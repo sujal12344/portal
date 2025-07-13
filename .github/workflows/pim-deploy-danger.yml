@@ -11,7 +11,7 @@ jobs:
     name: Prepare for build
     runs-on: all
     container:
-      image: tkhoa2711/debian-curl
+      image: debian:latest
     permissions:
       contents: write
       pull-requests: write
@@ -217,12 +217,14 @@ jobs:
       ${{ success() && !cancelled()}}
     runs-on: waves
     container:
-      image: tkhoa2711/debian-curl
+      image: debian:latest
     permissions:
       contents: write
       pull-requests: write
       repository-projects: write
     steps:
+      - name: Install curl
+        run: apt-get update && apt-get install -y curl
       - name: Stop web tag
         uses: appleboy/ssh-action@master
         continue-on-error: true

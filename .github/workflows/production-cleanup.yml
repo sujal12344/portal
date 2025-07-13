@@ -11,7 +11,7 @@ jobs:
     name: Clean up production server
     runs-on: waves
     container:
-      image: tkhoa2711/debian-curl
+      image: debian:latest
     steps:
       - name: Executing remote commands
         uses: appleboy/ssh-action@master

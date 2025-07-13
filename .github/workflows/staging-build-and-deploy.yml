@@ -10,7 +10,7 @@ jobs:
     name: Changes
     runs-on: all
     container:
-      image: tkhoa2711/debian-curl
+      image: debian:latest
     steps:
       - name: Install git
         run: apt-get update && apt-get install -y git && git config --global --add safe.directory /__w/portal/portal
@@ -131,7 +131,7 @@ jobs:
     name: Prepare for build
     runs-on: all
     container:
-      image: tkhoa2711/debian-curl
+      image: debian:latest
     permissions:
       contents: write
       pull-requests: write
@@ -342,7 +342,7 @@ jobs:
       ]
     runs-on: checks
     container:
-      image: tkhoa2711/debian-curl
+      image: debian:latest
     steps:
       - name: Install git
         run: apt-get update && apt-get install -y git && git config --global --add safe.directory /__w/portal/portal
@@ -381,12 +381,14 @@ jobs:
       )}}
     runs-on: waves
     container:
-      image: tkhoa2711/debian-curl
+      image: debian:latest
     permissions:
       contents: write
       pull-requests: write
       repository-projects: write
     steps:
+      - name: Install curl
+        run: apt-get update && apt-get install -y curl
       - name: Stop web tag
         #if: needs.check-changes.outputs.web-has-changes == 'true'
         uses: appleboy/ssh-action@master

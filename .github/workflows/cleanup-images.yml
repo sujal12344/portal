@@ -11,7 +11,7 @@ jobs:
     name: 'Clean staging Arkimals'
     runs-on: waves
     container:
-      image: tkhoa2711/debian-curl
+      image: debian:latest
     steps:
       - uses: actions/delete-package-versions@v5
         with: 
@@ -23,7 +23,7 @@ jobs:
     name: 'Clean staging waves hunt'
     runs-on: waves
     container:
-      image: tkhoa2711/debian-curl
+      image: debian:latest
     steps:
       - uses: actions/delete-package-versions@v5
         with: 

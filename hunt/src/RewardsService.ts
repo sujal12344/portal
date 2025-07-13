@@ -340,7 +340,7 @@ export class RewardsService {
         const [blockHeader, duck, easterEggChance, minRewardSpreadPercentage, maxRewardSpreadPercentage] =
             await Promise.all([
                 blockchainService.getEntropyBlockHeader(),
-                apiService.getOneDuckDetailsV2(goldenEggDetails.createdByDuckId),
+                apiService.getOneDuckDetails(goldenEggDetails.createdByDuckId),
                 appConfigService.getEasterEggChance(),
                 appConfigService.getEggMinRewardSpreadPercent(),
                 appConfigService.getEggMaxRewardSpreadPercent(),

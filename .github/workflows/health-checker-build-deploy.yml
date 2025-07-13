@@ -10,7 +10,7 @@ jobs:
     name: Check changes
     runs-on: waves
     container:
-      image: tkhoa2711/debian-curl
+      image: debian:latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -45,7 +45,7 @@ jobs:
     if: needs.check-changes.outputs.health-checker-has-changes == 'true'
     runs-on: waves
     container:
-      image: tkhoa2711/debian-curl
+      image: debian:latest
     permissions:
       packages: write
       contents: read
@@ -98,7 +98,7 @@ jobs:
         )
       runs-on: waves
       container:
-        image: tkhoa2711/debian-curl
+        image: debian:latest
       steps:
         - name: Deploy
           uses: appleboy/ssh-action@master

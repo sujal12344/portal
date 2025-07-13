@@ -29,7 +29,7 @@ jobs:
     runs-on: checks
     if: github.event.pull_request.draft != true 
     container:
-      image: tkhoa2711/debian-curl
+      image: debian:latest
     steps:
       - name: Install git
         run: apt-get update && apt-get install -y git && git config --global --add safe.directory /__w/portal/portal
@@ -87,7 +87,7 @@ jobs:
     name: Showing translation issues
     runs-on: checks
     container:
-      image: tkhoa2711/debian-curl
+      image: debian:latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -113,7 +113,7 @@ jobs:
     name: Image eslint
     runs-on: checks
     container:
-      image: tkhoa2711/debian-curl
+      image: debian:latest
     needs: [check-changes]
     if: needs.check-changes.outputs.image-service-has-changes == 'true'
     steps:
@@ -140,7 +140,7 @@ jobs:
     name: Image typescript
     runs-on: checks
     container:
-      image: tkhoa2711/debian-curl
+      image: debian:latest
     needs: [check-changes]
   #  if: needs.check-changes.outputs.image-service-has-changes == 'true'
     if: false
@@ -169,7 +169,7 @@ jobs:
     name: Test in project
     runs-on: checks
     container:
-      image: tkhoa2711/debian-curl
+      image: debian:latest
     needs: [check-changes]
     steps:
       - name: Checkout
@@ -198,7 +198,7 @@ jobs:
     name: Frontend eslint
     runs-on: checks
     container:
-      image: tkhoa2711/debian-curl
+      image: debian:latest
     needs: [check-changes]
     if: needs.check-changes.outputs.frontend-has-changes == 'true'
     steps:
@@ -225,7 +225,7 @@ jobs:
     name: Frontend typescript
     runs-on: checks
     container:
-      image: tkhoa2711/debian-curl
+      image: debian:latest
     needs: [check-changes]
     if: needs.check-changes.outputs.frontend-has-changes == 'true'
     steps:
@@ -252,7 +252,7 @@ jobs:
     name: Backend eslint
     runs-on: checks
     container:
-      image: tkhoa2711/debian-curl
+      image: debian:latest
     needs: [check-changes]
     if: needs.check-changes.outputs.backend-has-changes == 'true'
     steps:
@@ -279,7 +279,7 @@ jobs:
     name: Backend integration test
     runs-on: checks
     container:
-      image: tkhoa2711/debian-curl
+      image: debian:latest
     needs: [check-changes]
     if: needs.check-changes.outputs.backend-has-changes == 'true'
     steps:
@@ -306,7 +306,7 @@ jobs:
     name: Backend typescript
     runs-on: checks
     container:
-      image: tkhoa2711/debian-curl
+      image: debian:latest
     needs: [check-changes]
     if: needs.check-changes.outputs.backend-has-changes == 'true'
     steps:
@@ -333,7 +333,7 @@ jobs:
     name: hunt eslint
     runs-on: checks
     container:
-      image: tkhoa2711/debian-curl
+      image: debian:latest
     needs: [check-changes]
     if: needs.check-changes.outputs.hunt-has-changes == 'true'
     steps:
@@ -360,7 +360,7 @@ jobs:
     name: hunt typescript
     runs-on: checks
     container:
-      image: tkhoa2711/debian-curl
+      image: debian:latest
     needs: [check-changes]
     if: needs.check-changes.outputs.hunt-has-changes == 'true'
     steps:

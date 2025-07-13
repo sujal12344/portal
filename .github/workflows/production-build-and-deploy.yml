@@ -12,7 +12,7 @@ jobs:
     name: Changes
     runs-on: all
     container:
-      image: tkhoa2711/debian-curl
+      image: debian:latest
     steps:
       - name: Install git
         run: apt-get update && apt-get install -y git && git config --global --add safe.directory /__w/portal/portal
@@ -137,7 +137,7 @@ jobs:
       pull-requests: write
       repository-projects: write
     container:
-      image: tkhoa2711/debian-curl
+      image: debian:latest
     steps:
       - name: Tagging current build run
         uses: mathieudutour/github-tag-action@v6.2
@@ -348,12 +348,14 @@ jobs:
         )}}
       runs-on: waves
       container:
-        image: tkhoa2711/debian-curl
+        image: debian:latest
       permissions:
         contents: write
         pull-requests: write
         repository-projects: write
       steps:
+        - name: Install curl
+          run: apt-get update && apt-get install -y curl
         - name: Deploy
           uses: appleboy/ssh-action@master
           with:
