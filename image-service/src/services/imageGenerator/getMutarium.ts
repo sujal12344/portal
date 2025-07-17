@@ -1,5 +1,6 @@
 import { AnimalPaths } from '../../types/animals';
 import MutariumImageGenerator from '../StakeItemImageGenerator';
+import wrapper from './wrapper';
 
 const getMutarium = (color: string): string => {
     const mutariumProperties = new MutariumImageGenerator({
@@ -7,16 +8,10 @@ const getMutarium = (color: string): string => {
         animalPath: AnimalPaths.MUTANTS,
     }).getProperties();
 
-    return `<?xml version="1.0" encoding="utf-8"?>
-  <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
-  \t viewBox="0 0 510.24 595.28" style="enable-background:new 0 0 510.24 595.28;" xml:space="preserve">
-  
-  <style type="text/css">
-  ${mutariumProperties.styles}
-  </style>
-  
-  ${mutariumProperties.image}
-  </svg>`;
+    return wrapper({
+        styles: mutariumProperties.styles,
+        contents: mutariumProperties.image,
+    });
 };
 
 export default getMutarium;

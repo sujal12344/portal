@@ -10,6 +10,7 @@ export { default as getMutarium } from './getMutarium';
 export { default as generateCanineFromGenotype } from './generateCaninesFromGenotype';
 export { default as generateFelineFromGenotype } from './generateFelinesFromGenotype';
 export { default as generateEagleFromGenotype } from './generateEagleFromGenotype';
+export { default as generateBullFromGenotype } from './generateBullFromGenotype';
 export { default as getDocking } from './getDocking';
 export { default as getBattleground } from './getBattleground';
 export { default as getGarage } from './getGarage';

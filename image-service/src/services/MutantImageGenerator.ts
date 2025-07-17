@@ -7,6 +7,7 @@ import { fileResolver, folderContents, readFile } from '../utils';
 import { CANINE_PARAMETER, COMMON_CANINE_STYLE } from './imageGenerator/constantsCanine';
 import { COMMON_FELINE_STYLE, FELINE_PARAMETER } from './imageGenerator/constantsFeline';
 import { COMMON_EAGLE_STYLE, EAGLE_PARAMETER } from './imageGenerator/constantsEagle';
+import { COMMON_BULL_STYLE, BULL_PARAMETER } from './imageGenerator/constantsBull';
 
 enum GeneClass {
     D = 'D',
@@ -14,6 +15,7 @@ enum GeneClass {
     C = 'C',
     F = 'F',
     E = 'E',
+    B = 'B',
 }
 
 const STYLES = folderContents('/styles');
@@ -89,6 +91,8 @@ class MutantImageGenerator {
                 return FELINE_PARAMETER;
             case GeneClass.E:
                 return EAGLE_PARAMETER;
+            case GeneClass.B:
+                return BULL_PARAMETER;
         }
     }
 
@@ -167,6 +171,7 @@ class MutantImageGenerator {
             [GeneClass.C]: COMMON_CANINE_STYLE,
             [GeneClass.F]: COMMON_FELINE_STYLE,
             [GeneClass.E]: COMMON_EAGLE_STYLE,
+            [GeneClass.B]: COMMON_BULL_STYLE,
         };
 
         const getPairStyles = (geneParts, index) => {

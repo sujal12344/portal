@@ -227,6 +227,28 @@ const generateEaglesImage = async (eagleName: string, params: ParsedQs): Promise
     });
 };
 
+const generateBullsImage = async (bullName: string, params: ParsedQs): Promise<string> => {
+    const grayscale = params.grayscale?.toString().toLowerCase() === 'true';
+    const items: DuckConnections = wearablesService.collect(params.items?.toString().split(',') ?? []);
+
+    const genotype = bullName.split('.')[0].toUpperCase();
+
+    if (genotype.length !== 8) {
+        throw new Error('Filename is not 8 genes');
+    }
+
+    for (let k = 0; k < genotype.length; k++) {
+        if (possibleGenes.indexOf(genotype[k]) === -1) {
+            throw new Error('Not existing duck genome');
+        }
+    }
+
+    return generator.generateBullFromGenotype(genotype, {
+        items,
+        grayscale,
+    });
+};
+
 const isMutarium = (name: string): boolean => name.startsWith('ART-MUTARIUM');
 
 const getWorld = (locks: CacheApi.Lock[]): Worlds => {
@@ -267,6 +289,10 @@ const getSvg = async (name: string, queryParams: ParsedQs): Promise<string> => {
     if (name.startsWith('EAGL')) {
         const [, genotype] = name.split('-');
         return generateEaglesImage(genotype, queryParams);
+    }
+    if (name.startsWith('BULL')) {
+        const [, genotype] = name.split('-');
+        return generateBullsImage(genotype, queryParams);
     }
 
     throw new Error('Not supported NFT type');

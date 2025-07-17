@@ -11,6 +11,7 @@ import felineBreedingService from '$/services/api/feline-breeding';
 import mutantsBreedingService from '$/services/api/mutants-breeding';
 import productionService from '$/services/api/production';
 import turtlesBreedingService from '$/services/api/turtles-breeding';
+import eagleBreedingService from '$/services/api/eagles-breeding';
 
 export const chanceToGetAnimalQueryKey = (firstAnimalName: string, secondAnimalName: string): string[] => [
     'chances-to-get-animal-from',
@@ -31,7 +32,11 @@ const getService = (prefix: ANIMAL_PREFIXES) => {
         case ANIMAL_PREFIXES.MTNT:
             return mutantsBreedingService;
         case ANIMAL_PREFIXES.EAGL:
-            return breedingService; // TODO: should be changed to eagle breeding asap
+            return eagleBreedingService;
+        case ANIMAL_PREFIXES.BULL:
+            return eagleBreedingService; // TODO: should be changed to eagle breeding asap
+        default:
+            return breedingService;
     }
 };
 

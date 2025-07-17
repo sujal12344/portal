@@ -1,0 +1,905 @@
+.A_st0 {
+    fill: #c15323;
+}
+.A_st1 {
+    fill: #685047;
+}
+.A_st2 {
+    fill: #91634e;
+}
+.A_st3 {
+    fill: #434449;
+}
+.A_st4 {
+    fill: #979797;
+}
+.A_st5 {
+    opacity: 0.6;
+    fill: #ffffff;
+}
+.A_st6 {
+    opacity: 0.5;
+    fill: #ffffff;
+}
+.A_st7 {
+    opacity: 0.5;
+}
+.A_st8 {
+    fill: #1e1f23;
+}
+.A_st9 {
+    opacity: 0.5;
+    fill: #202123;
+}
+.A_st10 {
+    fill: none;
+    stroke: #000000;
+    stroke-width: 3;
+    stroke-miterlimit: 10;
+}
+.A_st11 {
+    fill: #ffffff;
+}
+.A_st12 {
+    fill: #2e2d32;
+}
+.A_st13 {
+    fill: #57585b;
+}
+.A_st14 {
+    fill: #6f7177;
+}
+.A_st15 {
+    fill: #434347;
+}
+.A_st16 {
+    opacity: 0.4;
+    fill: #ffffff;
+}
+.A_st17 {
+    opacity: 0.2;
+    fill: #ffffff;
+}
+.A_st18 {
+    opacity: 0.6;
+    fill: #daac89;
+}
+.A_st19 {
+    fill: #daac89;
+}
+.A_st20 {
+    fill: #303440;
+}
+.A_st21 {
+    fill: #405d70;
+}
+.A_st22 {
+    opacity: 0.5;
+    fill: #405d70;
+}
+.A_st23 {
+    fill: #667b87;
+}
+.A_st24 {
+    fill: #b27c6b;
+}
+.A_st25 {
+    opacity: 0.5;
+    fill: #c15323;
+}
+.A_st26 {
+    fill: #37322f;
+}
+.A_st27 {
+    opacity: 0.5;
+    fill: #37322f;
+}
+.A_st28 {
+    fill: #c19876;
+}
+.A_st29 {
+    fill: #2e2d32;
+    stroke: #000000;
+    stroke-width: 3;
+    stroke-miterlimit: 10;
+}
+.A_st30 {
+    fill: #575559;
+}
+.A_st31 {
+    fill: #4f414a;
+}
+.A_st32 {
+    fill: #2c343a;
+}
+.A_st33 {
+    fill: #82381e;
+}
+.A_st34 {
+    opacity: 0.6;
+    fill: #4c4645;
+}
+.A_st35 {
+    fill: #f48346;
+}
+.A_st36 {
+    opacity: 0.35;
+    fill: #f48346;
+}
+.A_st37 {
+    fill: #1d1d1d;
+}
+.A_st38 {
+    fill: #75564e;
+}
+.A_st39 {
+    fill: #333540;
+}
+.A_st40 {
+    fill: #494b56;
+}
+.A_st41 {
+    fill: none;
+    stroke: #1b1d26;
+    stroke-width: 2;
+    stroke-miterlimit: 10;
+}
+.A_st42 {
+    fill: #704536;
+}
+.A_st43 {
+    fill: #4f3318;
+}
+.A_st44 {
+    fill: #935828;
+    stroke: #843f06;
+    stroke-width: 2;
+    stroke-miterlimit: 10;
+}
+.A_st45 {
+    fill: #bf5e16;
+    stroke: #4f3318;
+    stroke-width: 2;
+    stroke-miterlimit: 10;
+}
+.A_st46 {
+    opacity: 0.6;
+    fill: #f29220;
+}
+.A_st47 {
+    opacity: 0.5;
+    fill: #3f3a38;
+}
+.A_st48 {
+    fill: #4e6282;
+}
+.A_st49 {
+    fill: none;
+    stroke: #2c394c;
+    stroke-width: 3;
+    stroke-miterlimit: 10;
+}
+.A_st50 {
+    fill: #213836;
+}
+.A_st51 {
+    fill: #779eb9;
+}
+.A_st52 {
+    fill: #597484;
+}
+.A_st53 {
+    fill: #502003;
+}
+.A_st54 {
+    fill: #c3ac90;
+}
+.A_st55 {
+    fill: #5c5c63;
+}
+.A_st56 {
+    opacity: 0.7;
+    fill: #a58484;
+}
+.A_st57 {
+    fill: #916246;
+}
+.A_st58 {
+    fill: #968868;
+}
+.A_st59 {
+    fill: #e40000;
+}
+.A_st60 {
+    fill: #6d5f43;
+}
+.A_st61 {
+    fill: #965b2f;
+}
+.A_st62 {
+    fill: #e0862d;
+}
+.A_st63 {
+    fill: #ffb878;
+}
+.A_st64 {
+    opacity: 0.3;
+}
+.A_st65 {
+    fill: #384c26;
+}
+.A_st66 {
+    fill: #59664c;
+}
+.A_st67 {
+    fill: #8e8e55;
+}
+.A_st68 {
+    fill: #252628;
+}
+.A_st69 {
+    fill: #604936;
+}
+.A_st70 {
+    fill: #a06637;
+}
+.A_st71 {
+    fill: #ce8125;
+}
+.A_st72 {
+    opacity: 0.6;
+    fill: #ffff7e;
+}
+.A_st73 {
+    fill: #423226;
+    stroke: #000000;
+    stroke-miterlimit: 10;
+}
+.A_st74 {
+    fill: #39353a;
+}
+.A_st75 {
+    fill: #7f6747;
+}
+.A_st76 {
+    fill: #916e4c;
+}
+.A_st77 {
+    opacity: 0.6;
+    fill: #ffa44e;
+}
+.A_st78 {
+    fill: #ffa44e;
+}
+.A_st79 {
+    fill: #3f2f2e;
+}
+.A_st80 {
+    fill: #59463e;
+}
+.A_st81 {
+    fill: #7c6152;
+}
+.A_st82 {
+    fill: #5b402a;
+}
+.A_st83 {
+    fill: #232528;
+}
+.A_st84 {
+    fill: #33363a;
+}
+.A_st85 {
+    fill: #393b3d;
+}
+.A_st86 {
+    opacity: 0.6;
+    fill: #232528;
+}
+.A_st87 {
+    fill: #434547;
+}
+.A_st88 {
+    fill: #565a5e;
+}
+.A_st89 {
+    fill: #717577;
+}
+.A_st90 {
+    fill: #5c2e21;
+    stroke: #3a221c;
+    stroke-width: 2;
+    stroke-miterlimit: 10;
+}
+.A_st91 {
+    fill: #3a221c;
+}
+.A_st92 {
+    fill: #ad6631;
+    stroke: #513819;
+    stroke-width: 2;
+    stroke-miterlimit: 10;
+}
+.A_st93 {
+    fill: #fa8f33;
+}
+.A_st94 {
+    fill: #564d53;
+    stroke: #332830;
+    stroke-width: 3;
+    stroke-miterlimit: 10;
+}
+.A_st95 {
+    fill: #332830;
+}
+.A_st96 {
+    opacity: 0.5;
+    fill: #332830;
+}
+.A_st97 {
+    fill: #dac6a2;
+}
+.A_st98 {
+    fill: #a91534;
+}
+.A_st99 {
+    fill: #a19880;
+}
+.A_st100 {
+    fill: #68162a;
+}
+.A_st101 {
+    fill: #f7e4c4;
+}
+.A_st102 {
+    fill: #c94c6a;
+}
+.A_st103 {
+    opacity: 0.5;
+    fill: #373f4c;
+}
+.A_st104 {
+    fill: #486273;
+}
+.A_st105 {
+    opacity: 0.5;
+    fill: #8fadc1;
+}
+.A_st106 {
+    fill: #8fadc1;
+}
+.A_st107 {
+    fill: #3a4e59;
+}
+.A_st108 {
+    opacity: 0.5;
+    fill: #3a4e59;
+}
+.A_st109 {
+    opacity: 0.2;
+    fill: #8fadc1;
+}
+.A_st110 {
+    fill: #9e8d87;
+    stroke: #394851;
+    stroke-miterlimit: 10;
+}
+.A_st111 {
+    fill: #d3c5c1;
+}
+.A_st112 {
+    fill: #bf5e16;
+}
+.A_st113 {
+    fill: #f29220;
+}
+.A_st114 {
+    fill: #1b1d26;
+}
+.A_st115 {
+    fill: #2c323f;
+}
+.A_st116 {
+    fill: #686868;
+}
+.A_st117 {
+    opacity: 0.7;
+    fill: #979797;
+}
+.A_st118 {
+    opacity: 0.4;
+}
+.A_st119 {
+    fill: #140907;
+}
+.A_st120 {
+    opacity: 0.5;
+    fill: #75645d;
+}
+.A_st121 {
+    opacity: 0.5;
+    fill: #2e2d32;
+}
+.A_st122 {
+    opacity: 0.6;
+}
+.A_st123 {
+    fill: #597272;
+    stroke: #000000;
+    stroke-miterlimit: 10;
+}
+.A_st124 {
+    fill: #b00000;
+    stroke: #000000;
+    stroke-miterlimit: 10;
+}
+.A_st125 {
+    fill: #699696;
+}
+.A_st126 {
+    opacity: 0.4;
+    fill: #c15323;
+}
+.A_st127 {
+    opacity: 0.5;
+    fill: #685047;
+}
+.A_st128 {
+    fill: #91634e;
+    stroke: #3a2821;
+    stroke-width: 3;
+    stroke-miterlimit: 10;
+}
+.A_st129 {
+    fill: #3a2821;
+}
+.A_st130 {
+    opacity: 0.5;
+    fill: #434449;
+}
+.A_st131 {
+    fill: #c6724e;
+}
+.A_st132 {
+    fill: #c69a89;
+}
+.A_st133 {
+    fill: #403936;
+}
+.A_st134 {
+    opacity: 0.3;
+    fill: #333333;
+}
+.A_st135 {
+    fill: #333333;
+}
+.A_st136 {
+    fill: #79726f;
+    stroke: #000000;
+    stroke-width: 4;
+    stroke-miterlimit: 10;
+}
+.A_st137 {
+    fill: #35302d;
+}
+.A_st138 {
+    opacity: 0.3;
+    fill: #ffffff;
+}
+.A_st139 {
+    opacity: 0.1;
+    fill: #ffffff;
+}
+.A_st140 {
+    opacity: 0.7;
+    fill: #2e2d32;
+}
+.A_st141 {
+    opacity: 0.6;
+    fill: #93847f;
+}
+.A_st142 {
+    fill: #93847f;
+}
+.A_st143 {
+    opacity: 0.6;
+    fill: #575559;
+}
+.A_st144 {
+    fill: #49382e;
+}
+.A_st145 {
+    fill: #283032;
+}
+.A_st146 {
+    fill: #875a35;
+}
+.A_st147 {
+    fill: #f39133;
+}
+.A_st148 {
+    fill: #5b4a40;
+    stroke: #000000;
+    stroke-width: 3;
+    stroke-miterlimit: 10;
+}
+.A_st149 {
+    fill: #221f1e;
+}
+.A_st150 {
+    opacity: 0.3;
+    fill: #ffffac;
+}
+.A_st151 {
+    opacity: 0.5;
+    fill: #896481;
+}
+.A_st152 {
+    fill: #dcbcac;
+    stroke: #000000;
+    stroke-width: 3;
+    stroke-miterlimit: 10;
+}
+.A_st153 {
+    fill: #5b4635;
+}
+.A_st154 {
+    fill: #2d241c;
+}
+.A_st155 {
+    fill: #0c0a08;
+}
+.A_st156 {
+    opacity: 0.3;
+    fill: #b0714f;
+}
+.A_st157 {
+    fill: #cacfc9;
+    stroke: #000000;
+    stroke-width: 3;
+    stroke-miterlimit: 10;
+}
+.A_st158 {
+    opacity: 0.6;
+    fill: #393d44;
+}
+.A_st159 {
+    fill: #2d2c30;
+}
+.A_st160 {
+    fill: #18181a;
+}
+.A_st161 {
+    fill: #e5e4e9;
+    stroke: #000000;
+    stroke-width: 3;
+    stroke-miterlimit: 10;
+}
+.A_st162 {
+    fill: #aeadb2;
+}
+.A_st163 {
+    fill: #565656;
+}
+.A_st164 {
+    fill: #7a7a7f;
+}
+.A_st165 {
+    opacity: 0.6;
+    fill: #18181a;
+}
+.A_st166 {
+    fill: #e5e4e9;
+}
+.A_st167 {
+    opacity: 0.5;
+    fill: #575559;
+}
+.A_st168 {
+    opacity: 0.8;
+    fill: #575559;
+}
+.A_st169 {
+    opacity: 0.4;
+    fill: #18181a;
+}
+.A_st170 {
+    fill: #939393;
+}
+.A_st171 {
+    fill: #cacfc9;
+    stroke: #000000;
+    stroke-miterlimit: 10;
+}
+.A_st172 {
+    opacity: 0.5;
+    fill: #515761;
+}
+.A_st173 {
+    opacity: 0.7;
+    fill: #393d44;
+}
+.A_st174 {
+    opacity: 0.3;
+    fill: #daac89;
+}
+.A_st175 {
+    fill: #e9d8c9;
+}
+.A_st176 {
+    opacity: 0.2;
+    fill: #e9d8c9;
+}
+.A_st177 {
+    fill: #d8bcad;
+}
+.A_st178 {
+    fill: #3f3936;
+}
+.A_st179 {
+    fill: #222428;
+}
+.A_st180 {
+    opacity: 0.7;
+    fill: #222428;
+}
+.A_st181 {
+    fill: #4d4d4f;
+}
+.A_st182 {
+    fill: #c1bbb0;
+}
+.A_st183 {
+    opacity: 0.5;
+    fill: #828282;
+}
+.A_st184 {
+    opacity: 0.7;
+    fill: #ffffff;
+}
+.A_st185 {
+    opacity: 0.4;
+    fill: #828282;
+}
+.A_st186 {
+    opacity: 0.2;
+}
+.A_st187 {
+    fill: #656568;
+}
+.A_st188 {
+    fill: #295624;
+}
+.A_st189 {
+    fill: #299824;
+}
+.A_st190 {
+    fill: #15f908;
+}
+.A_st191 {
+    fill: #6b4a39;
+}
+.A_st192 {
+    fill: #4c4645;
+}
+.A_st193 {
+    fill: #b0714f;
+}
+.A_st194 {
+    fill: #b29a8e;
+    stroke: #000000;
+    stroke-width: 3;
+    stroke-miterlimit: 10;
+}
+.A_st195 {
+    opacity: 0.3;
+    fill: #686a6e;
+}
+.A_st196 {
+    opacity: 0.5;
+    fill: #5a5b5e;
+}
+.A_st197 {
+    opacity: 0.5;
+    fill: #e2c7ba;
+}
+.A_st198 {
+    fill: #2c343a;
+    stroke: #000000;
+    stroke-width: 3;
+    stroke-miterlimit: 10;
+}
+.A_st199 {
+    fill: #656a6f;
+}
+.A_st200 {
+    fill: #384147;
+}
+.A_st201 {
+    fill: #17191b;
+}
+.A_st202 {
+    fill: #635a55;
+    stroke: #000000;
+    stroke-width: 3;
+    stroke-miterlimit: 10;
+}
+.A_st203 {
+    opacity: 0.5;
+    fill: #211c18;
+}
+.A_st204 {
+    opacity: 0.4;
+    fill: #937f73;
+}
+.A_st205 {
+    opacity: 0.5;
+    fill: #c6b29e;
+}
+.A_st206 {
+    opacity: 0.4;
+    fill: #daac89;
+}
+.A_st207 {
+    opacity: 0.3;
+    fill: #2c343a;
+}
+.A_st208 {
+    fill: #c4bdba;
+}
+.A_st209 {
+    fill: #888384;
+}
+.A_st210 {
+    fill: #302f34;
+}
+.A_st211 {
+    opacity: 0.6;
+    fill: #eeedec;
+}
+.A_st212 {
+    opacity: 0.3;
+    fill: #eeedec;
+}
+.A_st213 {
+    fill: #eeedec;
+}
+.A_st214 {
+    fill: #58575c;
+}
+.A_st215 {
+    fill: #3b3b3f;
+}
+.A_st216 {
+    opacity: 0.7;
+    fill: #f39133;
+}
+.A_st217 {
+    fill: #bab39b;
+}
+.A_st218 {
+    fill: #eee8d2;
+}
+.A_st219 {
+    opacity: 0.4;
+    fill: #e2dcd3;
+}
+.A_st220 {
+    fill: #6c5244;
+}
+.A_st221 {
+    fill: #36322f;
+}
+.A_st222 {
+    fill: #e2dcd3;
+}
+.A_st223 {
+    fill: #b3724f;
+}
+.A_st224 {
+    opacity: 0.43;
+    fill: #6b615c;
+}
+.A_st225 {
+    fill: #383331;
+}
+.A_st226 {
+    opacity: 0.4;
+    fill: #fffbee;
+}
+.A_st227 {
+    fill: #6b615c;
+}
+.A_st228 {
+    opacity: 0.4;
+    fill: #663333;
+}
+.A_st229 {
+    fill: #ea9447;
+}
+.A_st230 {
+    opacity: 0.5;
+    fill: #e2dcd3;
+}
+.A_st231 {
+    opacity: 0.5;
+    fill: #ea9447;
+}
+.A_st232 {
+    fill: #ffb311;
+    stroke: #000000;
+    stroke-width: 3;
+    stroke-miterlimit: 10;
+}
+.A_st233 {
+    opacity: 0.45;
+}
+.A_st234 {
+    fill: #584e4b;
+}
+.A_st235 {
+    opacity: 0.7;
+    fill: #584e4b;
+}
+.A_st236 {
+    opacity: 0.6;
+    fill: #f39133;
+}
+.A_st237 {
+    opacity: 0.4;
+    fill: #f39133;
+}
+.A_st238 {
+    opacity: 0.5;
+    fill: #939393;
+}
+.A_st239 {
+    fill: #404b51;
+}
+.A_st240 {
+    fill: #60686f;
+}
+.A_st241 {
+    opacity: 0.3;
+    fill: #404b51;
+}
+.A_st242 {
+    opacity: 0.4;
+    fill: #404b51;
+}
+.A_st243 {
+    opacity: 0.4;
+    fill: #2c343a;
+}
+.A_st244 {
+    fill: #7b92a3;
+}
+.A_st245 {
+    fill: #b29a8e;
+}
+.A_st246 {
+    opacity: 0.4;
+    fill: #686a6e;
+}
+.A_st247 {
+    opacity: 0.4;
+    fill: #e2c7ba;
+}
+.A_st248 {
+    fill: #e2c7ba;
+}
+.A_st249 {
+    fill: #ffb871;
+}
+.A_st250 {
+    fill: #5b5b60;
+}
+.A_st251 {
+    fill: #484849;
+}
+.A_st252 {
+    fill: #e4d7ca;
+}
+.A_st253 {
+    fill: #a85835;
+}

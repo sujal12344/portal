@@ -5,6 +5,7 @@ export enum AnimalPaths {
     FELINE = 'felines',
     MUTANTS = 'mutants',
     EAGLE = 'eagles',
+    BULL = 'bulls',
 }
 
 export enum StakingItemName {
