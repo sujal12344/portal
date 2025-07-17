@@ -8,8 +8,6 @@ import felineShadow from '$/assets/svg/feline-shadow.svg';
 import eagleShadow from '$/assets/svg/eagle-shadow.svg';
 
 import '@/styles/app/common/utils.scss';
-import imageShelf from './utils/ImageShelf';
-import titleShelf from './utils/TitleShelf';
 import { ANIMAL_GENERATION_NAMES } from '$shared/constants';
 
 const renderAnimal = (
@@ -40,12 +38,6 @@ const parentType = {
     [AnimalType.CANINES]: (t, shelf, canine) => renderAnimal(t, shelf, canine, 'canine', canineShadow),
     [AnimalType.FELINES]: (t, shelf, feline) => renderAnimal(t, shelf, feline, 'feline', felineShadow),
     [AnimalType.EAGLES]: (t, shelf, eagle) => renderAnimal(t, shelf, eagle, 'eagle', eagleShadow),
-    [AnimalType.MUTANTS]: (t, shelf, animal: IAnimalsParamsFromGenotype | undefined) => (
-        <>
-            {titleShelf(t, shelf, animal)}
-            {imageShelf(t, shelf, animal)}
-        </>
-    ),
 };
 
 export default parentType;

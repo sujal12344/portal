@@ -11,7 +11,6 @@ import styles from './styles.module.scss';
 
 const BreedingCalculator = (): JSX.Element => {
     const [genotypesInShelf, setGenotypesInShelf] = useState<string[]>([]);
-
     return (
         <BreedingProvider>
             <ContentWrapper>
