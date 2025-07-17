@@ -137,7 +137,7 @@
             "farming_egg": "Farming Power <span>{{value}}</span> est: ~{{est}} EGG/mo",
             "farming": "Farming {{asset}}",
             "farming_mutants": "Farm Rewards",
-            "trade": "Trade <span>est {{price}}</span>",
+            "trade": "Trade",
             "rent": "Send <span>to rental</span>",
             "rent_subtitle": "Get rewards by renting a duck",
             "rebirth": "Rebirth",

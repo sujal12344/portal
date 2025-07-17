@@ -137,7 +137,7 @@
             "farming_egg": "Сила фермы <span>{{value}}</span> ~{{est}} EGG/мес",
             "farming": "Ферма {{asset}}",
             "farming_mutants": "Награды фермы",
-            "trade": "Торговать <span>примерно {{price}}</span>",
+            "trade": "Торговать",
             "rent": "Отправить <span>в аренду</span>",
             "rent_subtitle": "Получайте награды, сдавая утку в аренду",
             "rebirth": "Перерождение",

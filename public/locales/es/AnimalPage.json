@@ -137,7 +137,7 @@
             "farming_egg": "Poder de farming <span>{{value}}</span> est: ~{{est}} EGG/mes",
             "farming": "Farming {{asset}}",
             "farming_mutants": "Recompensas de farming",
-            "trade": "Comerciar <span>est {{price}}</span>",
+            "trade": "Comerciar",
             "rent": "Enviar <span>a alquiler</span>",
             "rent_subtitle": "Obtén recompensas alquilando un pato",
             "rebirth": "Renacimiento",
