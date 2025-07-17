@@ -8,3 +8,5 @@ export type {
     Argument,
 } from './arguments';
 export type { StateChange } from './stateChange';
+
+export type BinaryData = Buffer | Uint8Array;

@@ -26,7 +26,7 @@ export const sortItemsDefault = {
 export const sortItemsDuck = {
     eggProduction: 'filters.egg_production',
     ...sortItemsDefault,
-     huntRarity: 'filters.hunt_rarity',
+    huntRarity: 'filters.hunt_rarity',
     rarity: 'filters.rarity',
 };
 

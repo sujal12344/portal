@@ -33,6 +33,7 @@ export const attempt = <R>(
             status.rejected = true;
             clearTimeout(timerId);
             rej(status.error);
+            return undefined;
         }
 
         const oneAttempt = async (attemptNumber = 1): Promise<R | undefined> => {

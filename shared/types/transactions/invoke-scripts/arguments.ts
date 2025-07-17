@@ -1,3 +1,5 @@
+import { BinaryData } from '.';
+
 export type BinaryArgument = {
     type: 'binary';
     value: Uint8Array;
