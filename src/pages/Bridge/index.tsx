@@ -3,8 +3,6 @@ import useAuth from '$/hooks/useAuth';
 import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 import { useTranslation } from 'react-i18next';
 import st from './UnitSwap.module.scss';
-import MMLogo from './assets/metamask.svg';
-import KLogo from './assets/keeper.svg';
 import { withdraw, swap, tokenSwap, sendToM, switchOrAddMMChain } from './utils/functions';
 import { RPC_URL } from '$/constants';
 import { useBalance } from '../BalancePage/hooks';
@@ -15,6 +13,9 @@ import TransactionHashInput from './components/TransactionHashInput';
 import AmountInput from './components/AmountInput';
 import { metamaskService } from '$/services/api/metamask';
 import { BridgeTransactionData } from '$/services/api/metamask/MetamaskService';
+
+const WAVES_LOGO = './static/img/token/waves.svg';
+const UNIT0_LOGO = './static/img/token/unit0.png';
 
 const UnitTokenSwap: React.FC = () => {
     const { userAddress: wavesAddress, authType } = useAuth();
@@ -40,12 +41,12 @@ const UnitTokenSwap: React.FC = () => {
     const [processAmount, setProcessAmount] = useState(0);
 
     const [from, setFrom] = useState({
-        logo: MMLogo,
+        logo: WAVES_LOGO,
         address: '',
         name: 'Metamask',
     });
     const [to, setTo] = useState({
-        logo: KLogo,
+        logo: UNIT0_LOGO,
         address: '',
         name: 'Keeper',
     });
@@ -66,12 +67,12 @@ const UnitTokenSwap: React.FC = () => {
             const isNative = tx.type === 'native';
 
             setFrom({
-                logo: MMLogo,
+                logo: UNIT0_LOGO,
                 name: 'Metamask',
                 address: tx.userAddress,
             });
             setTo({
-                logo: KLogo,
+                logo: WAVES_LOGO,
                 name: 'Keeper',
                 address: wavesAddress,
             });
@@ -98,7 +99,7 @@ const UnitTokenSwap: React.FC = () => {
                 setCurrentTxBlockData(undefined);
                 setIsLoading(false);
                 setFrom({
-                    logo: MMLogo,
+                    logo: UNIT0_LOGO,
                     name: 'Metamask',
                     address: metamaskAddress,
                 });
@@ -211,8 +212,8 @@ const UnitTokenSwap: React.FC = () => {
             ecApi.transactionPollingInterval = 3000;
 
             const user = metamaskService.getUser();
-            setFrom({ logo: KLogo, name: 'Keeper', address: wavesAddress });
-            setTo({ logo: MMLogo, name: 'Metamask', address: user.address });
+            setFrom({ logo: WAVES_LOGO, name: 'Keeper', address: wavesAddress });
+            setTo({ logo: UNIT0_LOGO, name: 'Metamask', address: user.address });
 
             const tx = metamaskService.getTransaction();
             if (tx) {
