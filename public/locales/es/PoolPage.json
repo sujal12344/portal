@@ -32,6 +32,12 @@
         "fees": "Tarifas",
         "APY": "APY"
     },
+    "pool": {
+        "chart_button": {
+            "show_annual": "Mostrar Anual",
+            "show_monthly": "Mostrar Mensual"
+        }
+    },
     "main": {
         "my_pool_balance": {
             "title": "Mi balance del pool",

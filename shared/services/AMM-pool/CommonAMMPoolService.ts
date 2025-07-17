@@ -172,27 +172,162 @@ abstract class CommonAMMPoolService {
         return data[0].value;
     };
 
-    getPoolMonthlyVolume = async (amm: string, tokenWeights, globalBalances) => {
-        const monthlyVolumeData: [number, number][] = [];
+    getPoolAnnualVolume = async (amm: string, tokenWeights, globalBalances) => {
         const { data } = await this.helperService.fetchData(
             urlString(`addresses/data/${amm}`, { matches: `volume_day_.*_.*` }),
             false,
         );
-        const today = this.helperService.getDaysPassed(await this.getPoolDailyStartTimer(amm));
-        for (let index = 0; index < 7; index++) {
-            const pattern = `volume_day_.*_${today - index}`;
-            const matchingItems = data.filter((item: any) => {
-                return item.key.match(new RegExp(pattern));
-            });
-            const day = this.helperService.getConvertedDay(today, today - index);
-            if (matchingItems.length === 0) {
-                monthlyVolumeData.push([day, 0]);
+        const poolStartTsMs = await this.getPoolDailyStartTimer(amm);
+
+        // Helper function to format month label
+        const formatMonthLabel = (yearMonth: string) => {
+            const year = yearMonth.slice(0, 4);
+            const month = yearMonth.slice(4, 6);
+            const date = new Date(Number(year), Number(month) - 1);
+            const monthName = date.toLocaleString('default', { month: 'short' });
+            const cleanMonth = monthName.charAt(0).toUpperCase() + monthName.slice(1).replace('.', '');
+            return `${cleanMonth}/${year}`;
+        };
+
+        // Helper function to parse volume data
+        const parseVolumeData = (item: any) => {
+            if (!item.key) return null;
+            const parts = item.key.split('_');
+            if (parts.length < 4) return null;
+
+            const tokenId = parts[2];
+            const dayNumber = parseInt(parts[3], 10);
+            if (isNaN(dayNumber)) return null;
+
+            const dayDate = new Date(Number(poolStartTsMs) + dayNumber * 24 * 60 * 60 * 1000);
+            return { date: dayDate, tokenId, value: Number(item.value) || 0 };
+        };
+
+        // Get date range (12 months from today)
+        const today = new Date();
+        const twelveMonthsAgo = new Date(today);
+        twelveMonthsAgo.setMonth(today.getMonth() - 11);
+
+        // Parse and filter volume data
+        const volumeData = data
+            .map(parseVolumeData)
+            .filter((item) => item && item.date >= twelveMonthsAgo && item.date <= today);
+
+        // Group by month
+        const monthlyData = new Map<string, Map<string, number>>();
+
+        volumeData.forEach(({ date, tokenId, value }) => {
+            const year = date.getFullYear();
+            const month = (date.getMonth() + 1).toString().padStart(2, '0');
+            const yearMonth = `${year}${month}`;
+
+            if (!monthlyData.has(yearMonth)) {
+                monthlyData.set(yearMonth, new Map());
             }
-            const dailyVolume = this.getAssetIdToken(matchingItems);
-            const valueAllVolume = await this.calculateAllAssetsCurrentValue(dailyVolume, tokenWeights, globalBalances);
-            monthlyVolumeData.push([day, parseFloat(valueAllVolume.toFixed(2))]);
+
+            const monthTokens = monthlyData.get(yearMonth)!;
+            monthTokens.set(tokenId, (monthTokens.get(tokenId) || 0) + value);
+        });
+
+        // Generate all 12 months with data
+        const result: [string, number][] = [];
+        for (let i = 11; i >= 0; i--) {
+            const date = new Date(today);
+            date.setMonth(today.getMonth() - i);
+            const year = date.getFullYear();
+            const month = (date.getMonth() + 1).toString().padStart(2, '0');
+            const yearMonth = `${year}${month}`;
+            const label = formatMonthLabel(yearMonth);
+
+            const monthTokens = monthlyData.get(yearMonth) || new Map();
+            const volumeList = Array.from(monthTokens.entries()).map(([tokenId, value]) => ({
+                tokenId,
+                value,
+            }));
+
+            const filteredVolumeList = volumeList.filter((item) =>
+                globalBalances.find((b) => b.key === `global_${item.tokenId}_balance`),
+            );
+
+            const volume = await this.calculateAllAssetsCurrentValue(filteredVolumeList, tokenWeights, globalBalances);
+
+            result.push([label, isNaN(volume) ? 0 : parseFloat(volume.toFixed(2))]);
         }
-        return monthlyVolumeData;
+
+        return result;
+    };
+
+    getPoolMonthlyVolume = async (amm: string, tokenWeights, globalBalances) => {
+        const { data } = await this.helperService.fetchData(
+            urlString(`addresses/data/${amm}`, { matches: `volume_day_.*_.*` }),
+            false,
+        );
+        const poolStartTsMs = await this.getPoolDailyStartTimer(amm);
+
+        // Helper function to format date label
+        const formatDateLabel = (date: Date) => {
+            const monthName = date.toLocaleString('default', { month: 'short' });
+            const cleanMonth = monthName.charAt(0).toUpperCase() + monthName.slice(1).replace('.', '');
+            const day = date.getDate().toString().padStart(2, '0');
+            return `${cleanMonth}/${day}`;
+        };
+
+        // Helper function to parse volume data
+        const parseVolumeData = (item: any) => {
+            if (!item.key) return null;
+            const parts = item.key.split('_');
+            if (parts.length < 4) return null;
+
+            const tokenId = parts[2];
+            const dayNumber = parseInt(parts[3], 10);
+            if (isNaN(dayNumber)) return null;
+
+            const dayDate = new Date(Number(poolStartTsMs) + dayNumber * 24 * 60 * 60 * 1000);
+            return { date: dayDate, tokenId, value: Number(item.value) || 0 };
+        };
+
+        // Get date range (30 days from today)
+        const today = new Date();
+        const thirtyDaysAgo = new Date(today);
+        thirtyDaysAgo.setDate(today.getDate() - 29);
+
+        // Parse and filter volume data
+        const volumeData = data
+            .map(parseVolumeData)
+            .filter((item) => item && item.date >= thirtyDaysAgo && item.date <= today);
+
+        // Group by day
+        const groupedByDay = new Map<string, { label: string; tokens: { tokenId: string; value: number }[] }>();
+
+        volumeData.forEach(({ date, tokenId, value }) => {
+            const iso = date.toISOString().slice(0, 10);
+            const label = formatDateLabel(date);
+
+            if (!groupedByDay.has(iso)) {
+                groupedByDay.set(iso, { label, tokens: [] });
+            }
+            groupedByDay.get(iso)!.tokens.push({ tokenId, value });
+        });
+
+        // Generate all 30 days with data
+        const result: [string, number][] = [];
+        for (let i = 29; i >= 0; i--) {
+            const date = new Date(today);
+            date.setDate(today.getDate() - i);
+            const iso = date.toISOString().slice(0, 10);
+            const label = formatDateLabel(date);
+            const dayData = groupedByDay.get(iso) || { label, tokens: [] };
+
+            const filteredTokens = dayData.tokens.filter((item) =>
+                globalBalances.find((b) => b.key === `global_${item.tokenId}_balance`),
+            );
+
+            const volume = await this.calculateAllAssetsCurrentValue(filteredTokens, tokenWeights, globalBalances);
+
+            result.push([label, isNaN(volume) ? 0 : parseFloat(volume.toFixed(2))]);
+        }
+
+        return result;
     };
 
     getPoolDailyVolume = async (amm: string, tokenWeights, globalBalances) => {

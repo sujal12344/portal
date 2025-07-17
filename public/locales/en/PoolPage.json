@@ -32,6 +32,12 @@
         "fees": "Fees - Today",
         "APY": "APY"
     },
+    "pool": {
+        "chart_button": {
+            "show_annual": "Show Annual",
+            "show_monthly": "Show Monthly"
+        }
+    },
     "main": {
         "my_pool_balance": {
             "title": "My Pool Balance",

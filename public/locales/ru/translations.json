@@ -239,6 +239,67 @@
         "other": "Другие настройки",
         "btn": "Перейти на Waves Exchange"
     },
+    "pool": {
+        "header": {
+            "trade": "Торговля",
+            "select": "Выберите пул"
+        },
+        "trade_modal": {
+            "title": "Торговля",
+            "submit": "Обменять",
+            "price_impact": "Влияние на цену",
+            "minimum_to_receive": "Минимум к получению",
+            "price_impact_tooltip": "Разница между ценой обменника и расчетной ценой из-за размера сделки",
+            "fromLabel": "Продать",
+            "toLabel": "Купить"
+        },
+        "deposit_modal": {
+            "title": "Депозит",
+            "submit": "Депозит $ {{depositAmount}}",
+            "input_label": "Выберите процент ваших активов",
+            "share": "Доля: {{share}} %",
+            "available": "Доступно: {{available}}"
+        },
+        "withdraw_modal": {
+            "title": "Вывести ликвидность",
+            "submit": "Вывести $ {{withdrawAmount}}",
+            "input_label": "Выберите процент активов, который хотите вывести из пула",
+            "share": "Доля: {{share}} %",
+            "in_usd": "$ {{available}}"
+        },
+        "total_item": {
+            "liquidity": "Ликвидность",
+            "volume": "Объем — сегодня",
+            "fees": "Комиссии — сегодня",
+            "APY": "APY"
+        },
+        "main": {
+            "my_pool_balance": {
+                "title": "Мой баланс в пуле",
+                "total_value": "Общая стоимость",
+                "share_of_pool": "Доля пула",
+                "withdraw": "Вывести",
+                "deposit": "Депозит"
+            },
+            "pool_composition": {
+                "title": "Состав пула",
+                "asset": "Актив",
+                "weight": "Вес",
+                "balance": "Баланс",
+                "value": "Стоимость"
+            },
+            "lp_reward": {
+                "title": "Награда LP",
+                "claimed": "Получено",
+                "available": "Доступно к получению",
+                "claim": "Получить"
+            }
+        },
+        "chart_button": {
+            "show_annual": "Показать за год",
+            "show_monthly": "Показать за месяц"
+        }
+    },
     "common": {
         "loading_data": "Loading data from the blockchain – may take up to 30 seconds",
         "and": "и",

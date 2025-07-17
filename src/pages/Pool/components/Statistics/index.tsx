@@ -1,6 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import { FC, useContext, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import React, { useState } from 'react';
 
 import { sleep } from '$shared/utils';
 
@@ -16,7 +17,7 @@ import Chart from './Chart';
 import LPReward from './LPReward';
 import MyPoolBalance from './MyPoolBalance';
 import PoolComposition from './PoolComposition';
-import st from './Statistics.module.css';
+import st from './Statistics.module.scss';
 import TotalItem from './TotalItem';
 
 const Statistics: FC = () => {
@@ -37,6 +38,7 @@ const Statistics: FC = () => {
         dailyRevenue,
         dailyVolume,
         monthlyVolume,
+        annualVolume,
     } = useAMMStats({ pool: selectedPool, detailsAssets });
 
     const { deposit } = useDeposit();
@@ -71,6 +73,8 @@ const Statistics: FC = () => {
         refetch();
     }, [selectedPool, detailsAssets]);
 
+    // Estado para alternar entre anual e mensal
+    const [chartType, setChartType] = useState<'annual' | 'monthly'>('monthly');
     return (
         <div className={st.container}>
             <div className={st.totals}>
@@ -83,7 +87,14 @@ const Statistics: FC = () => {
                 />
             </div>
             <div className={st.main}>
-                <Chart volumeData={monthlyVolume} />
+                <Chart volumeData={chartType === 'annual' ? annualVolume : monthlyVolume}>
+                    <button
+                        className={st.toggleButton}
+                        onClick={() => setChartType(chartType === 'annual' ? 'monthly' : 'annual')}
+                    >
+                        {t(chartType === 'annual' ? 'pool.chart_button.show_annual' : 'pool.chart_button.show_monthly')}
+                    </button>
+                </Chart>
                 <MyPoolBalance
                     balances={balances}
                     share={userShare}

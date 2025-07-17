@@ -9,7 +9,7 @@ import useAuth from '$/hooks/useAuth';
 import AMMPoolService from '$/services/api/AMM-pool';
 
 import { TokenList } from '../types';
-import { ONE_SECOND } from '$shared/constants';
+import { ONE_MINUTE, ONE_SECOND } from '$shared/constants';
 import { fixFloat } from '$/utils/formatNumber';
 
 export const AMMStatsQueryKey = (): string[] => ['AMM-stats'];
@@ -33,7 +33,8 @@ export const useAMMStats = ({
     alreadyClaimedByAsset: Array<{ assetKey: string; value: number }>;
     dailyRevenue: number;
     dailyVolume: number;
-    monthlyVolume: Array<[number, number]>;
+    monthlyVolume: Array<[number, number]> | Array<[string, number]>;
+    annualVolume: Array<[number, number]> | Array<[string, number]>;
     refetch: () => void;
 } => {
     const { userAddress, isAuth } = useAuth();
@@ -154,7 +155,26 @@ export const useAMMStats = ({
             );
         },
         enabled: Boolean(pool?.address && poolStateQuery.data),
-        refetchInterval: 10 * ONE_SECOND,
+        refetchInterval: 10 * ONE_MINUTE,
+    });
+
+    const annualVolumeQuery = useQuery({
+        queryKey: [
+            'annualVolume',
+            pool?.address,
+            poolStateQuery.data?.tokenWeights,
+            poolStateQuery.data?.globalBalances,
+        ],
+        queryFn: async () => {
+            if (!pool?.address || !poolStateQuery.data) return [[0, 0]] as Array<[number, number]>;
+
+            return AMMPoolService.getPoolAnnualVolume(
+                pool.address,
+                poolStateQuery.data.tokenWeights,
+                poolStateQuery.data.globalBalances,
+            );
+        },
+        enabled: Boolean(pool?.address && poolStateQuery.data),
     });
 
     const balances = useMemo(() => balancesQuery.data || [], [balancesQuery.data]);
@@ -280,6 +300,7 @@ export const useAMMStats = ({
         dailyRevenue: dailyRevenueQuery.data || 0,
         dailyVolume: dailyVolumeQuery.data || 0,
         monthlyVolume: monthlyVolumeQuery.data || [[0, 0]],
+        annualVolume: annualVolumeQuery.data || [[0, 0]],
         refetch,
     };
 };

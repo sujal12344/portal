@@ -32,6 +32,12 @@
         "fees": "Комиссии - Сегодня",
         "APY": "Годовая доходность (APY)"
     },
+    "pool": {
+        "chart_button": {
+            "show_annual": "Показать Годовой",
+            "show_monthly": "Показать Месячный"
+        }
+    },
     "main": {
         "my_pool_balance": {
             "title": "Мой баланс пула",

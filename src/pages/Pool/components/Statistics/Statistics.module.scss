@@ -1,3 +1,5 @@
+@import 'src/styles/mixins';
+
 .totals {
     display: grid;
     justify-content: space-between;
@@ -31,4 +33,20 @@
 
 .container {
     margin-bottom: 200px;
+}
+
+.toggleButton {
+    position: absolute;
+    top: 5px;
+    right: 10px;
+    z-index: 1000;
+    padding: 0 20px;
+    color: $color-white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+
+    &:hover {
+        background: rgba(255, 255, 255, 0.1);
+    }
 }
