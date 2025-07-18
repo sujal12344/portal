@@ -1,10 +1,10 @@
 import { ANIMAL_PREFIXES, Worlds } from '$shared/enums';
 import { DuckConnections } from '$shared/types';
 import { unique } from '$shared/utils';
-import { StakingItemProperties } from '../types';
-import { AnimalPaths } from '../types/animals';
-import { fileResolver, folderContents, isInWars, readFile } from '../utils';
-import { ITEM_PARTS, JACKPOT_ALIAS, WORLD } from './imageGenerator/constants';
+import { StakingItemProperties } from '../../../types';
+import { AnimalPaths } from '../../../types/animals';
+import { fileResolver, folderContents, isInWars, readFile } from '../../../utils';
+import { ITEM_PARTS, JACKPOT_ALIAS, WORLD } from '../../constants/constantsDuck';
 
 const JACKPOTS = (animalPath: AnimalPaths) => folderContents(`/${animalPath}/complete`);
 const STYLES = folderContents('/styles');
@@ -76,7 +76,9 @@ abstract class AnimalImageGenerator {
         this.isStaked = !isInWorld && !!options.perchColor;
         this.isVPerched = options.perchColor === 'P';
         this.perchColor = this.isVPerched ? 'P' : (options.perchColor ?? null);
-        this.stakingItemProperties = !isInWorld ? options.stakingItemProperties : { styles: '', front: '', back: '' };
+        this.stakingItemProperties = !isInWorld
+            ? options.stakingItemProperties || { styles: '', front: '', back: '' }
+            : { styles: '', front: '', back: '' };
 
         this.items = options.items ?? {};
         this.grayscale = options.grayscale;
@@ -102,31 +104,64 @@ abstract class AnimalImageGenerator {
         if (isInWars(this.world)) {
             return '';
         }
-        if ('LEFT_WING' in this.items) {
-            return getItem(this.items.LEFT_WING) ?? this.ANIMAL_PARAMETER.leftWing[this.geneParts[5]];
+        const partObj = this.ANIMAL_PARAMETER.leftWing;
+        const gene = this.geneParts[5];
+        if (!partObj) {
+            throw new Error('leftWing part not found for this animal');
         }
-
-        return this.ANIMAL_PARAMETER.leftWing[this.geneParts[5]];
+        const svg = partObj[gene];
+        if (!svg) {
+            throw new Error(`Variant ${gene} not found for leftWing`);
+        }
+        if ('LEFT_WING' in this.items) {
+            return getItem(this.items.LEFT_WING) ?? svg;
+        }
+        return svg;
     }
 
     protected getTail(): string {
-        if ('TAIL' in this.items) {
-            return getItem(this.items.TAIL) ?? this.ANIMAL_PARAMETER.tail[this.geneParts[7]];
+        const partObj = this.ANIMAL_PARAMETER.tail;
+        const gene = this.geneParts[7];
+        if (!partObj) {
+            throw new Error('tail part not found for this animal');
         }
-
-        return this.ANIMAL_PARAMETER.tail[this.geneParts[7]];
+        const svg = partObj[gene];
+        if (!svg) {
+            throw new Error(`Variant ${gene} not found for tail`);
+        }
+        if ('TAIL' in this.items) {
+            return getItem(this.items.TAIL) ?? svg;
+        }
+        return svg;
     }
 
     protected getRightWing(): string {
-        if ('RIGHT_WING' in this.items) {
-            return getItem(this.items.RIGHT_WING) ?? this.ANIMAL_PARAMETER.rightWing[this.geneParts[6]];
+        const partObj = this.ANIMAL_PARAMETER.rightWing;
+        const gene = this.geneParts[6];
+        if (!partObj) {
+            throw new Error('rightWing part not found for this animal');
         }
-
-        return this.ANIMAL_PARAMETER.rightWing[this.geneParts[6]];
+        const svg = partObj[gene];
+        if (!svg) {
+            throw new Error(`Variant ${gene} not found for rightWing`);
+        }
+        if ('RIGHT_WING' in this.items) {
+            return getItem(this.items.RIGHT_WING) ?? svg;
+        }
+        return svg;
     }
 
     protected getEyes(): string {
-        return this.ANIMAL_PARAMETER.eyes[this.geneParts[2]];
+        const partObj = this.ANIMAL_PARAMETER.eyes;
+        const gene = this.geneParts[2];
+        if (!partObj) {
+            throw new Error('eyes part not found for this animal');
+        }
+        const svg = partObj[gene];
+        if (!svg) {
+            throw new Error(`Variant ${gene} not found for eyes`);
+        }
+        return svg;
     }
 
     protected getBeak(): string {
@@ -134,13 +169,22 @@ abstract class AnimalImageGenerator {
     }
 
     protected getEyebrows(): string {
+        const partObj = this.ANIMAL_PARAMETER.eyebrows;
+        const gene = this.geneParts[1];
+        if (!partObj) {
+            throw new Error('eyebrows part not found for this animal');
+        }
+        const svg = partObj[gene];
+        if (!svg) {
+            throw new Error(`Variant ${gene} not found for eyebrows`);
+        }
         if ('HELMET' in this.items) {
             return '';
         }
         if ('MASK' in this.items) {
-            return getItem(this.items.MASK) ?? this.ANIMAL_PARAMETER.eyebrows[this.geneParts[1]];
+            return getItem(this.items.MASK) ?? svg;
         }
-        return this.ANIMAL_PARAMETER.eyebrows[this.geneParts[1]];
+        return svg;
     }
 
     protected getBody(): string {
@@ -152,22 +196,38 @@ abstract class AnimalImageGenerator {
     }
 
     protected getAccessory(): string {
-        if ('TOP' in this.items) {
-            return getItem(this.items.TOP) ?? this.ANIMAL_PARAMETER.body[this.geneParts[4]];
+        const partObj = this.ANIMAL_PARAMETER.accessories;
+        const gene = this.geneParts[4];
+        if (!partObj) {
+            throw new Error('accessories part not found for this animal');
         }
-
-        return this.ANIMAL_PARAMETER.accessories[this.geneParts[4]];
+        const svg = partObj[gene];
+        if (!svg) {
+            throw new Error(`Variant ${gene} not found for accessories`);
+        }
+        if ('TOP' in this.items) {
+            return getItem(this.items.TOP) ?? this.ANIMAL_PARAMETER.body[gene];
+        }
+        return svg;
     }
 
     protected getOnHead(): string {
+        const partObj = this.ANIMAL_PARAMETER.onHead;
+        const gene = this.geneParts[0];
+        if (!partObj) {
+            throw new Error('onHead part not found for this animal');
+        }
+        const svg = partObj[gene];
+        if (!svg) {
+            throw new Error(`Variant ${gene} not found for onHead`);
+        }
         if ('HELMET' in this.items) {
-            return getItem(this.items.HELMET) ?? this.ANIMAL_PARAMETER.onHead[this.geneParts[0]];
+            return getItem(this.items.HELMET) ?? svg;
         }
         if ('HEAD' in this.items) {
-            return getItem(this.items.HEAD) ?? this.ANIMAL_PARAMETER.onHead[this.geneParts[0]];
+            return getItem(this.items.HEAD) ?? svg;
         }
-
-        return this.ANIMAL_PARAMETER.onHead[this.geneParts[0]];
+        return svg;
     }
 
     protected getAnimalStyles(): string {
@@ -189,10 +249,10 @@ abstract class AnimalImageGenerator {
         }
 
         const items = Object.values(this.items);
-        const stylesArray =
-            items.length > 0
-                ? items.map(getStyles)
-                : this.geneParts.map((gens) => getStyles(`${this.ANIMAL_PREFIXES}-${gens}`));
+
+        const stylesArray = this.geneParts
+            .map((gens) => getStyles(`${this.ANIMAL_PREFIXES}-${gens}`))
+            .concat(items.map(getStyles)); // Always include base animal styles
 
         return unique(this.geneParts)
             .map((part) => this.COMMON_ANIMAL_STYLE[part])
@@ -223,7 +283,7 @@ abstract class AnimalImageGenerator {
     getComputedStyles(): string {
         return `
         ${this.getAnimalStyles()}
-            ${this.stakingItemProperties.styles}
+            ${this.stakingItemProperties?.styles || ''}
             ${getStyles(WORLD[this.world]) ?? ''}
             `;
     }
@@ -249,15 +309,15 @@ abstract class AnimalImageGenerator {
         return this.ANIMAL_PATH === AnimalPaths.DUCK
             ? `
             ${this.getBackground()}
-            ${this.stakingItemProperties.back}
+            ${this.stakingItemProperties?.back || ''}
             ${this.getBodyParts()}
-            ${this.stakingItemProperties.front}
+            ${this.stakingItemProperties?.front || ''}
             ${this.getFirstLayer()}
             ${getItem(this.items.PET) ?? ''}
             `
             : `
             ${this.getBackground()}
-            ${this.stakingItemProperties.image}
+            ${this.stakingItemProperties?.image || ''}
             ${this.getBodyParts()}
             ${this.getFirstLayer()}
             ${getItem(this.items.PET) ?? ''}

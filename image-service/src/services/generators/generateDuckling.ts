@@ -1,4 +1,4 @@
-import DucklingImageGenerator from '../DucklingImageGenerator';
+import DucklingImageGenerator from './animals/DucklingImageGenerator';
 
 const generateDuckling = (name: string, params: { stage: number }): string => {
     const ducklingImageGenerator = new DucklingImageGenerator(name, params);

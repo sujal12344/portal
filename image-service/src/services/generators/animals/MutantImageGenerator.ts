@@ -1,13 +1,13 @@
 import type { DuckConnections } from '$shared/types';
 
-import type { MutariumProperties, StakingItemProperties } from '../types';
-import { COMMON_TURTLE_STYLE, TURTLE_PARAMETER } from './imageGenerator/constantsTurtle';
-import { COMMON_DUCK_STYLE, DUCK_PARAMETER } from './imageGenerator/constants';
-import { fileResolver, folderContents, readFile } from '../utils';
-import { CANINE_PARAMETER, COMMON_CANINE_STYLE } from './imageGenerator/constantsCanine';
-import { COMMON_FELINE_STYLE, FELINE_PARAMETER } from './imageGenerator/constantsFeline';
-import { COMMON_EAGLE_STYLE, EAGLE_PARAMETER } from './imageGenerator/constantsEagle';
-import { COMMON_BULL_STYLE, BULL_PARAMETER } from './imageGenerator/constantsBull';
+import type { MutariumProperties, StakingItemProperties } from '../../../types';
+import { COMMON_TURTLE_STYLE, TURTLE_PARAMETER } from '../../constants/constantsTurtle';
+import { COMMON_DUCK_STYLE, DUCK_PARAMETER } from '../../constants/constantsDuck';
+import { fileResolver, folderContents, readFile } from '../../../utils';
+import { CANINE_PARAMETER, COMMON_CANINE_STYLE } from '../../constants/constantsCanine';
+import { COMMON_FELINE_STYLE, FELINE_PARAMETER } from '../../constants/constantsFeline';
+import { COMMON_EAGLE_STYLE, EAGLE_PARAMETER } from '../../constants/constantsEagle';
+import { COMMON_BULL_STYLE, BULL_PARAMETER } from '../../constants/constantsBull';
 
 enum GeneClass {
     D = 'D',
@@ -107,61 +107,141 @@ class MutantImageGenerator {
     protected getLeftWing(): string {
         const geneClass = this.geneParts[10] as GeneClass;
         const gene = this.geneParts[11];
-        return this.selectGeneParameter(geneClass).leftWing[gene.toUpperCase()];
+        const partObj = this.selectGeneParameter(geneClass)?.leftWing;
+        if (!partObj) {
+            throw new Error('leftWing part not found for this animal');
+        }
+        const svg = partObj[gene?.toUpperCase?.() ?? ''];
+        if (!svg) {
+            throw new Error(`Variant ${gene?.toUpperCase?.() ?? ''} not found for leftWing`);
+        }
+        return svg;
     }
 
     protected getTail(): string {
         const geneClass = this.geneParts[14] as GeneClass;
         const gene = this.geneParts[15];
-        return this.selectGeneParameter(geneClass).tail[gene.toUpperCase()];
+        const partObj = this.selectGeneParameter(geneClass)?.tail;
+        if (!partObj) {
+            throw new Error('tail part not found for this animal');
+        }
+        const svg = partObj[gene?.toUpperCase?.() ?? ''];
+        if (!svg) {
+            throw new Error(`Variant ${gene?.toUpperCase?.() ?? ''} not found for tail`);
+        }
+        return svg;
     }
 
     protected getRightWing(): string {
         const geneClass = this.geneParts[12] as GeneClass;
         const gene = this.geneParts[13];
-        return this.selectGeneParameter(geneClass).rightWing[gene.toUpperCase()];
+        const partObj = this.selectGeneParameter(geneClass)?.rightWing;
+        if (!partObj) {
+            throw new Error('rightWing part not found for this animal');
+        }
+        const svg = partObj[gene?.toUpperCase?.() ?? ''];
+        if (!svg) {
+            throw new Error(`Variant ${gene?.toUpperCase?.() ?? ''} not found for rightWing`);
+        }
+        return svg;
     }
 
     protected getEyes(): string {
         const geneClass = this.geneParts[4] as GeneClass;
         const gene = this.geneParts[5];
-        return this.selectGeneParameter(geneClass).eyes[gene.toUpperCase()];
+        const partObj = this.selectGeneParameter(geneClass)?.eyes;
+        if (!partObj) {
+            throw new Error('eyes part not found for this animal');
+        }
+        const svg = partObj[gene?.toUpperCase?.() ?? ''];
+        if (!svg) {
+            throw new Error(`Variant ${gene?.toUpperCase?.() ?? ''} not found for eyes`);
+        }
+        return svg;
     }
 
     protected getBeak(): string {
         const geneClass = this.geneParts[6] as GeneClass;
         const gene = this.geneParts[7];
-        return this.selectGeneParameter(geneClass).beak[gene.toUpperCase()];
+        const partObj = this.selectGeneParameter(geneClass)?.beak;
+        if (!partObj) {
+            throw new Error('beak part not found for this animal');
+        }
+        const svg = partObj[gene?.toUpperCase?.() ?? ''];
+        if (!svg) {
+            throw new Error(`Variant ${gene?.toUpperCase?.() ?? ''} not found for beak`);
+        }
+        return svg;
     }
 
     protected getEyebrows(): string {
         const geneClass = this.geneParts[2] as GeneClass;
         const gene = this.geneParts[3];
-        return this.selectGeneParameter(geneClass).eyebrows[gene.toUpperCase()];
+        const partObj = this.selectGeneParameter(geneClass)?.eyebrows;
+        if (!partObj) {
+            throw new Error('eyebrows part not found for this animal');
+        }
+        const svg = partObj[gene?.toUpperCase?.() ?? ''];
+        if (!svg) {
+            throw new Error(`Variant ${gene?.toUpperCase?.() ?? ''} not found for eyebrows`);
+        }
+        return svg;
     }
 
     protected getBody(): string {
         const geneClass = this.geneParts[8] as GeneClass;
         const gene = this.geneParts[9];
-        return this.selectGeneParameter(geneClass).body[gene.toUpperCase()];
+        const partObj = this.selectGeneParameter(geneClass)?.body;
+        if (!partObj) {
+            throw new Error('body part not found for this animal');
+        }
+        const svg = partObj[gene?.toUpperCase?.() ?? ''];
+        if (!svg) {
+            throw new Error(`Variant ${gene?.toUpperCase?.() ?? ''} not found for body`);
+        }
+        return svg;
     }
 
     protected getHead(): string {
         const geneClass = this.geneParts[8] as GeneClass;
         const gene = this.geneParts[9];
-        return this.selectGeneParameter(geneClass).head[gene.toUpperCase()];
+        const partObj = this.selectGeneParameter(geneClass)?.head;
+        if (!partObj) {
+            throw new Error('head part not found for this animal');
+        }
+        const svg = partObj[gene?.toUpperCase?.() ?? ''];
+        if (!svg) {
+            throw new Error(`Variant ${gene?.toUpperCase?.() ?? ''} not found for head`);
+        }
+        return svg;
     }
 
     protected getAccessory(): string {
         const geneClass = this.geneParts[8] as GeneClass;
         const gene = this.geneParts[9];
-        return this.selectGeneParameter(geneClass).accessories[gene.toUpperCase()];
+        const partObj = this.selectGeneParameter(geneClass)?.accessories;
+        if (!partObj) {
+            throw new Error('accessories part not found for this animal');
+        }
+        const svg = partObj[gene?.toUpperCase?.() ?? ''];
+        if (!svg) {
+            throw new Error(`Variant ${gene?.toUpperCase?.() ?? ''} not found for accessories`);
+        }
+        return svg;
     }
 
     protected getOnHead(): string {
         const geneClass = this.geneParts[0] as GeneClass;
         const gene = this.geneParts[1];
-        return this.selectGeneParameter(geneClass).onHead[gene.toUpperCase()];
+        const partObj = this.selectGeneParameter(geneClass)?.onHead;
+        if (!partObj) {
+            throw new Error('onHead part not found for this animal');
+        }
+        const svg = partObj[gene?.toUpperCase?.() ?? ''];
+        if (!svg) {
+            throw new Error(`Variant ${gene?.toUpperCase?.() ?? ''} not found for onHead`);
+        }
+        return svg;
     }
 
     protected getMutantStyles(): string {

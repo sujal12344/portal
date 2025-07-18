@@ -4,7 +4,7 @@ import { log } from '$shared/services/log';
 import type { CacheApi, UrlParams } from '$shared/types';
 import { isDevEnv, isDevOnlyEnv, singleton, urlString } from '$shared/utils';
 
-import { isPortTaken } from '../utils';
+import { isPortTaken } from '../../utils';
 
 class CacheService {
     protected MAIN_CACHE_READER_URL =

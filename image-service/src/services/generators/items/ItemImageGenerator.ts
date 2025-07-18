@@ -1,4 +1,4 @@
-import { fileResolver, folderContents, readFile } from '../utils';
+import { fileResolver, folderContents, readFile } from '../../../utils';
 
 const ITEMS = folderContents('/items');
 const STYLES = folderContents('/styles');

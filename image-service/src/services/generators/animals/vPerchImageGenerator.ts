@@ -1,4 +1,4 @@
-import { fileResolver, folderContents, readFile } from '../utils';
+import { fileResolver, folderContents, readFile } from '../../../utils';
 
 const JACKPOTS = folderContents('/ducks/complete');
 const PERCH_PART = folderContents('/vPerches');

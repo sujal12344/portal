@@ -1,4 +1,4 @@
-import { fileResolver, folderContents, readFile } from '../utils';
+import { fileResolver, folderContents, readFile } from '../../../utils';
 
 const DUCKLINGS = folderContents('/ducklings');
 

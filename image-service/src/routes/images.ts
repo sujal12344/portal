@@ -1,7 +1,14 @@
 import express from 'express';
 import type { ParsedQs } from 'qs';
 
-import { CANINE_COLORS, DUCK_COLORS, FELINE_COLORS, TURTLE_COLORS, possibleGenes } from '$shared/constants';
+import {
+    CANINE_COLORS,
+    DUCK_COLORS,
+    FELINE_COLORS,
+    TURTLE_COLORS,
+    possibleGenes,
+    DuckColorNames,
+} from '$shared/constants';
 import { getAddress } from '$shared/domain/constants';
 import { Worlds } from '$shared/enums';
 import type { CacheApi, DuckConnections } from '$shared/types';
@@ -13,9 +20,9 @@ import { getDruckParam, getDuckColor, onFarming, onVeggFarming } from '../domain
 import { getFelineColor, onFarmingFelines } from '../domain/felines';
 import { getMutantColor, onFarmingMutants } from '../domain/mutants';
 import { getTurtleColor, onFarmingTurtles } from '../domain/turtles';
-import cacheService from '../services/CacheService';
-import wearablesService from '../services/WearablesService';
-import * as generator from '../services/imageGenerator';
+import cacheService from '../services/core/CacheService';
+import wearablesService from '../services/core/WearablesService';
+import * as generator from '../services/generators';
 import { render } from '../utils';
 import { EAGLE_COLORS } from '$shared/constants/eagles';
 import { getEagleColor, onFarmingEagles } from '../domain/eagles';
@@ -39,8 +46,24 @@ const generateDucksImage = async (duckName: string, params: ParsedQs): Promise<s
     }
 
     if (parseBoolean(params.onPerch)) {
-        if (params.color && DUCK_COLORS[params.color as string].toUpperCase()) {
-            perchColor = (params.color as string).toUpperCase();
+        const colorParam = params.color?.toString();
+        if (colorParam) {
+            // Check if it's a single letter code (like 'G')
+            if (DUCK_COLORS[colorParam.toUpperCase()]) {
+                perchColor = colorParam.toUpperCase();
+            } else {
+                // Check if it's a full color name (like 'green')
+                const colorName = colorParam.toLowerCase();
+                const colorCode = Object.entries(DuckColorNames).find(
+                    ([code, name]) => name.toLowerCase() === colorName,
+                )?.[0];
+
+                if (colorCode && DUCK_COLORS[colorCode]) {
+                    perchColor = colorCode;
+                } else {
+                    throw new Error('Bad color type for perch');
+                }
+            }
         } else {
             throw new Error('Bad color type for perch');
         }
@@ -67,7 +90,7 @@ const generateDucksImage = async (duckName: string, params: ParsedQs): Promise<s
     }
 
     return generator.generateDuckFromGenotype(genotype, {
-        perchColor,
+        stakingItemColor: perchColor,
         world,
         druck: params.druck?.toString(),
         items,
@@ -101,7 +124,7 @@ const generateTurtleImage = async (turtleName: string, params: ParsedQs): Promis
     }
 
     return generator.generateTurtleFromGenotype(genotype, {
-        beachColor,
+        stakingItemColor: beachColor,
         items,
         grayscale,
     });
@@ -132,7 +155,7 @@ const generateCaninesImage = async (canineName: string, params: ParsedQs): Promi
     }
 
     return generator.generateCanineFromGenotype(genotype, {
-        dockingColor,
+        stakingItemColor: dockingColor,
         items,
         grayscale,
     });
@@ -163,7 +186,7 @@ const generateFelinesImage = async (felineName: string, params: ParsedQs): Promi
     }
 
     return generator.generateFelineFromGenotype(genotype, {
-        battlegroundColor,
+        stakingItemColor: battlegroundColor,
         items,
         grayscale,
     });
@@ -338,7 +361,7 @@ imageRoutes.get('/ducks/:assetId.:type', async (req: express.Request, res: expre
         const world = getWorld(duckLocks);
 
         const svgBody = generator.generateDuckFromGenotype(genotype, {
-            perchColor,
+            stakingItemColor: perchColor,
             world,
             druck,
             items,
@@ -372,7 +395,7 @@ imageRoutes.get('/turtles/:assetId.:type', async (req: express.Request, res: exp
         const beachColor = onFarmingTurtles(turtle) ? getTurtleColor(turtle) : null;
 
         const svgBody = generator.generateTurtleFromGenotype(genotype, {
-            beachColor,
+            stakingItemColor: beachColor,
             items,
             grayscale,
         });
@@ -436,7 +459,7 @@ imageRoutes.get('/felines/:assetId.:type', async (req: express.Request, res: exp
         const battlegroundColor = onFarmingFelines(felines) && getFelineColor(felines);
 
         const svgBody = generator.generateFelineFromGenotype(genotype, {
-            battlegroundColor,
+            stakingItemColor: battlegroundColor,
             items,
             grayscale,
         });
@@ -469,7 +492,7 @@ imageRoutes.get('/canines/:assetId.:type', async (req: express.Request, res: exp
         const dockingColor = onFarmingCanines(canines) && getCanineColor(canines);
 
         const svgBody = generator.generateCanineFromGenotype(genotype, {
-            dockingColor,
+            stakingItemColor: dockingColor,
             items,
             grayscale,
         });
