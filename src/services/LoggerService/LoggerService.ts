@@ -35,31 +35,75 @@ const loggerService = {
                     matchRoutes,
                 }),
                 Sentry.browserProfilingIntegration(),
-                Sentry.captureConsoleIntegration({ levels: ['error'] }),
+                Sentry.captureConsoleIntegration({ levels: ['error'] }), // Only errors
                 Sentry.replayIntegration({
-                    // Additional SDK configuration goes in here, for example:
                     maskAllText: true,
                     blockAllMedia: true,
                 }),
                 Sentry.contextLinesIntegration(),
-                Sentry.debugIntegration(),
                 Sentry.httpClientIntegration(),
                 Sentry.replayCanvasIntegration(),
-                Sentry.sessionTimingIntegration(),
-                Sentry.extraErrorDataIntegration(),
+                Sentry.extraErrorDataIntegration({
+                    captureErrorCause: true,
+                }),
             ],
             tracesSampleRate: 0.2,
             profilesSampleRate: 0.2,
             replaysSessionSampleRate: 0.2,
             replaysOnErrorSampleRate: 0.2,
-            debug: isDevEnv(),
             environment: process.env.NODE_ENV,
             attachStacktrace: true,
             sendDefaultPii: true,
+            maxBreadcrumbs: 10, // Limits breadcrumbs to reduce verbose logs
+
+            // Replaces deprecated sessionTimingIntegration (already automatic in React)
+            autoSessionTracking: true, // Enables automatic session tracking
+            release: process.env.npm_package_version || '1.0.0', // Version for Release Health
+
             initialScope: {
                 tags: {
                     service: 'web',
                 },
+            },
+            beforeSend(event) {
+                // Filters events with excessive/unnecessary information
+                if (!event.level || event.modules || event.contexts) {
+                    return null;
+                }
+
+                // Removes logs with integration information (always unnecessary)
+                if (event.extra && event.extra.integrations) {
+                    return null;
+                }
+
+                // Removes logs with very verbose request data
+                if (event.request && event.request.headers && Object.keys(event.request.headers).length > 10) {
+                    return null;
+                }
+
+                // Removes logs that are just data dumps without useful messages
+                if (event.breadcrumbs && event.breadcrumbs.length > 20) {
+                    return null;
+                }
+
+                // Removes logs containing only module/dependency information
+                if (event.modules && Object.keys(event.modules).length > 50) {
+                    return null;
+                }
+
+                // In development, blocks debug/info logs
+                if (isDevEnv() && process.env.SENTRY !== 'enabled') {
+                    if (event.level === 'debug' || event.level === 'info') {
+                        return null;
+                    }
+                }
+
+                // Removes logs without a useful error message
+                if (!event.message && !event.exception && !event.logentry) {
+                    return null;
+                }
+
+                return event;
             },
         });
         // eslint-disable-next-line no-console
