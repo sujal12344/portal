@@ -100,7 +100,6 @@ const Animal: FC<IProps> = (props) => {
     const { t } = useTranslation(['PortfolioPage', 'AnimalPage', 'translations'], { nsMode: 'fallback' });
     const { authType } = useAuth();
     const { data } = useAnimalParamsV2(params as IUseAnimalParams, animalType, { cacheTs }) || {};
-
     const animalProps = ANIMAL_PROPERTIES[animalType];
     const href = to || getUrl(ROUTES[animalType], { nftId: assetId, tab: EAnimalTabs.MAIN });
     const { name: title, image } = data?.animalDetails || {};

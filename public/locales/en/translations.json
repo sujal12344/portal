@@ -539,7 +539,9 @@
         "garage": "Garage"
     },
     "jackpot": {
-        "title": "All Jackpot",
-        "noData": "No Jackpots available"
+        "title": "Jackpot Overview",
+        "noData": "No Jackpots available",
+        "details": "Details",
+        "search_placeholder": "Search by name ..."
     }
 }
