@@ -12,6 +12,7 @@ import st from '../HatchPage/HatchPage.module.scss';
 import { cardsData } from './config';
 import usePageData from './hooks/usePageData';
 import useArtefactUserV2 from '$/hooks/items/useArtefactUserV2';
+import { HatchCanineLinks } from '$shared/utils/links';
 
 const HatchCaninePage = (): JSX.Element => {
     const { t } = useTranslation('HatchPage');
@@ -63,7 +64,12 @@ const HatchCaninePage = (): JSX.Element => {
         </>
     );
 
-    const links = [];
+    const links = [
+        {
+            title: 'hatch_canine.links.about_canines.title',
+            url: HatchCanineLinks.AboutCanines,
+        },
+    ];
 
     return <HatchPage Texts={introductionTexts} links={links} Buttons={buyCanineButton} cardsData={cardsData} />;
 };

@@ -6,6 +6,7 @@ import st from '../HatchPage/HatchPage.module.scss';
 import { cardsData } from './config';
 import babyEagle from '$/assets/svg/eagle-hatching.svg';
 import usePageData from './hooks/usePageData';
+import { HatchEagleLinks } from '$shared/utils/links';
 
 const HatchEaglePage = (): JSX.Element => {
     const { t } = useTranslation('HatchPage');
@@ -35,7 +36,12 @@ const HatchEaglePage = (): JSX.Element => {
         </>
     );
 
-    const links = [];
+    const links = [
+        {
+            title: 'hatch_eagle.links.about_eagles.title',
+            url: HatchEagleLinks.AboutEagles,
+        },
+    ];
 
     return <HatchPage Texts={introductionTexts} links={links} Buttons={buyEagleButton} cardsData={cardsData} />;
 };

@@ -6,6 +6,18 @@ export enum HatchTurtleLinks {
     AboutTurtles = 'https://waves-ducks-1.gitbook.io/guides/everything-about-turtles#how-to-hatch-a-turtle',
 }
 
+export enum HatchCanineLinks {
+    AboutCanines = 'https://arkimals.gitbook.io/guides/canines#hatching',
+}
+
+export enum HatchFelineLinks {
+    AboutFelines = 'https://arkimals.gitbook.io/guides/felines#hatching',
+}
+
+export enum HatchEagleLinks {
+    AboutEagles = 'https://arkimals.gitbook.io/guides/eagles#hatching',
+}
+
 export enum BreedingLinks {
     HowToBreed = 'https://waves-ducks-1.gitbook.io/guides/everything-about-ducks/breeding-how-to-create-a-unique-duck',
 }
