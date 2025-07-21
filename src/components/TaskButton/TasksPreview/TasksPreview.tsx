@@ -1,5 +1,4 @@
 import React from 'react';
-import { useTranslation } from 'react-i18next';
 
 import CircularProgressBar from '$/components/common/CircularProgressBar/CircularProgressBar';
 import Text from '$/components/common/Text';
@@ -14,7 +13,6 @@ interface ITaskPreview {
 }
 
 const TasksPreview: React.FC<ITaskPreview> = ({ actions, taskConfig, isDaily }): React.ReactElement => {
-    const { t } = useTranslation();
     const taskComponents = taskConfig.map((config) => {
         const task = actions.find((action) => action.name === (isDaily ? config.name.split('_')[0] : config.name));
         const completedTasks = task ? task.value : 0;

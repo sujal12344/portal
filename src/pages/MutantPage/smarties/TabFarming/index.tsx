@@ -4,6 +4,7 @@ import { useParams } from 'react-router-dom';
 
 import { toEggs } from '$shared/domain/amounts';
 import { MutantLinks } from '$shared/utils/links';
+import { int } from '$shared/utils';
 
 import Button from '$/components/common/Button';
 import ExternalLink from '$/components/common/ExternalLink';
@@ -11,6 +12,7 @@ import Text from '$/components/common/Text';
 import Title from '$/components/common/Title';
 import { MutariumContext } from '$/hooks/items/useMutariums';
 import useMutantDetails from '$/hooks/mutant/useMutantDetailsV2';
+import useCoupons from '$/hooks/balances/useCoupons';
 
 import BulletList from '../../../DuckPage/components/BulletList';
 import ContentBlock from '../../../DuckPage/components/ContentBlock';
@@ -42,6 +44,14 @@ const TabFarming: FC = () => {
     const isOwnedByCurrentAddress = userAddress === data?.owner;
     const [diffrence, setDiffrence] = useState<undefined | string>();
     const [listNumber, setListNumber] = useState(0);
+    const { data: vEggsBalance = int(0) } = useCoupons();
+    const value = Number(toEggs(mutariumPrice as integer).toFixed(2));
+    let spentValue: number;
+    if (vEggsBalance > value) {
+        spentValue = vEggsBalance - value;
+    } else {
+        spentValue = value;
+    }
 
     const totalPrice = isMistleToeStaked ? originalPrice * 0.9 : originalPrice;
 

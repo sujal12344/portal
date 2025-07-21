@@ -38,7 +38,9 @@
         "bridge": "Units Puente"
     },
     "tasks": {
-        "title": "Tasks"
+        "title": "Tareas",
+        "daily": "Diarias",
+        "weekly": "Semanales"
     },
     "metaverse": {
         "title": "Juegue&Gané",

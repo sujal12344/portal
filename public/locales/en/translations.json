@@ -38,7 +38,9 @@
         "bridge": "Units Bridge"
     },
     "tasks": {
-        "title": "Tasks"
+        "title": "Tasks",
+        "daily": "Daily",
+        "weekly": "Weekly"
     },
     "metaverse": {
         "title": "Play&Earn",
