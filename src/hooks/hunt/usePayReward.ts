@@ -1,15 +1,14 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-import { useMutation, UseMutationResult } from 'react-query';
+import { useMutation } from '@tanstack/react-query';
 
 import useAuth from '$/hooks/useAuth';
 import duckHuntService from '$/services/api/duck-hunt';
 import { showErrorMessage } from '$/services/utils';
 
-const usePayReward = (): UseMutationResult<any, unknown, { huntEggRewardId: string }> => {
+const usePayReward = () => {
     const { requireSignature, publicKey } = useAuth();
 
-    return useMutation(
-        async ({ huntEggRewardId }) => {
+    return useMutation({
+        mutationFn: async ({ huntEggRewardId }: { huntEggRewardId: string }) => {
             const { signature, timestamp } = await requireSignature();
 
             return duckHuntService.payReward({
@@ -17,12 +16,10 @@ const usePayReward = (): UseMutationResult<any, unknown, { huntEggRewardId: stri
                 authSignature: { publicKey, signature, timestamp },
             });
         },
-        {
-            onError: (e: Error) => {
-                showErrorMessage(null, e?.message, e);
-            },
+        onError: (e: Error) => {
+            showErrorMessage(null, e?.message, e);
         },
-    );
+    });
 };
 
 export default usePayReward;

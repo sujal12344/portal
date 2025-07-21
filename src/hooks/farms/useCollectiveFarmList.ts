@@ -1,13 +1,13 @@
-import { useQuery, UseQueryResult } from 'react-query';
-
-import type { ICollectiveFarms } from '$shared/types';
+import { useQuery } from '@tanstack/react-query';
 
 import collectiveFarmsService from '$/services/api/collective-farm';
 
 const collectiveFarmListQueryKey = (): string[] => ['collective-farms'];
 
-const useCollectiveFarmList = (): UseQueryResult<ICollectiveFarms[]> =>
-    useQuery(collectiveFarmListQueryKey(), async () => collectiveFarmsService.getActiveCollectiveFarms(), {
+const useCollectiveFarmList = () =>
+    useQuery({
+        queryKey: collectiveFarmListQueryKey(),
+        queryFn: async () => collectiveFarmsService.getActiveCollectiveFarms(),
         staleTime: Infinity,
     });
 

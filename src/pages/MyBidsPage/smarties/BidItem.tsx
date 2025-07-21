@@ -12,7 +12,7 @@ import { ITurtleDetailsLocked } from '$shared/types/turtles';
 import { IAnimalDetailsLocked } from '$shared/types/animals';
 
 interface Props {
-    item: AuctionData & { type: string };
+    item: AuctionData;
 }
 
 const BidItem: React.FC<Props> = ({ item }) => {

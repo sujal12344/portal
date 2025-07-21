@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { useQueryClient } from 'react-query';
+import { useQueryClient } from '@tanstack/react-query';
 import { useSelector } from 'react-redux';
 import { useParams } from 'react-router-dom';
 
@@ -33,8 +33,8 @@ const useBidsData = (): { bids: IAuctionBidForAsset[]; cancelBid: (auctionId: st
             );
 
             await waitForTransaction();
-            await queryClient.invalidateQueries(['duck-details', nftId]);
-            await queryClient.invalidateQueries(['bids-for-asset', nftId]);
+            await queryClient.invalidateQueries({ queryKey: ['duck-details', nftId] });
+            await queryClient.invalidateQueries({ queryKey: ['bids-for-asset', nftId] });
 
             showSuccessMessage(t, 'auction.canceled_bid');
         } catch (err) {

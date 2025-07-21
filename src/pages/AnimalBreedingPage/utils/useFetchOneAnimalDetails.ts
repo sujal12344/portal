@@ -1,4 +1,4 @@
-import { useQuery, UseQueryResult } from 'react-query';
+import { useQuery, UseQueryResult } from '@tanstack/react-query';
 
 import { AnimalType, IAnimalDetailsLocked } from '$shared/types/animals';
 import { singularize } from '$shared/utils';
@@ -37,8 +37,9 @@ const useFetchOneAnimalDetails = (
         }
     }
 
-    return useQuery(animalDetailsQueryKey(nftId), () => animalDetails, {
-        cacheTime: 0,
+    return useQuery({
+        queryKey: animalDetailsQueryKey(nftId),
+        queryFn: () => animalDetails,
     });
 };
 

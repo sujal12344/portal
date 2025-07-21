@@ -1,16 +1,16 @@
-import { useQuery, UseQueryResult } from 'react-query';
+import { useQuery } from '@tanstack/react-query';
 
 import auctionService from '$/services/api/auctions';
-import { ICachedMarketplaceDuckV2 } from '$shared/types/marketplaces';
+import { ONE_MINUTE } from '$shared/constants';
 
-const useMarketplaceDucks = (): UseQueryResult<ICachedMarketplaceDuckV2[]> =>
-    useQuery(
-        'duck-hunt-marketplace-ducks',
-        async () =>
+const useMarketplaceDucks = () =>
+    useQuery({
+        queryKey: ['duck-hunt-marketplace-ducks'],
+        queryFn: async () =>
             auctionService
                 .fetchCachedMarketplace()
                 .then(({ ducks }) => ducks?.filter(({ auction }) => auction.currency !== 'WAVES') ?? []),
-        { cacheTime: 0 },
-    );
+        staleTime: 2 * ONE_MINUTE,
+    });
 
 export default useMarketplaceDucks;

@@ -1,4 +1,4 @@
-import { useQuery, type UseQueryResult } from 'react-query';
+import { useQuery, type UseQueryResult } from '@tanstack/react-query';
 
 import { ONE_HOUR } from '$shared/constants';
 
@@ -11,7 +11,9 @@ type DappsListProps = {
 };
 
 const useCraftData = (): UseQueryResult<DappsListProps> =>
-    useQuery(dappsListKey, async () => Promise.resolve({ data: ADDRESS.PRODUCTION }), {
+    useQuery({
+        queryKey: dappsListKey,
+        queryFn: async () => Promise.resolve({ data: ADDRESS.PRODUCTION }),
         staleTime: ONE_HOUR,
         select: (response) => response.data,
     });

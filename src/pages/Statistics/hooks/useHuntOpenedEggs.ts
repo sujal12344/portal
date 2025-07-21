@@ -1,5 +1,5 @@
 import dayjs from 'dayjs';
-import { UseQueryResult, useQuery } from 'react-query';
+import { UseQueryResult, useQuery } from '@tanstack/react-query';
 
 import { ONE_HOUR } from '$shared/constants';
 
@@ -17,7 +17,9 @@ const useHuntOpenedEggs = (): UseQueryResult<AdminHuntCaughtEggsStatsForCalendar
     const from = dayjs(currentFrom.getTime()).format(DATE);
     const to = dayjs(currentTo.getTime()).format(DATE);
 
-    return useQuery(huntOpenedEggsKey, async () => duckHuntService.fetchOpenedEggsCalendar({ from, to }), {
+    return useQuery({
+        queryKey: huntOpenedEggsKey,
+        queryFn: async () => duckHuntService.fetchOpenedEggsCalendar({ from, to }),
         staleTime: ONE_HOUR,
         refetchOnMount: false,
     });

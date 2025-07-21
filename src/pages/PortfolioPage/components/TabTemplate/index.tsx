@@ -34,14 +34,12 @@ const TabTemplate = ({ address, nftType, authType }: Props): JSX.Element => {
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const [claimedNftsId, setClaimedNftsId] = useRecoilState(claimedNftsIdAtom);
     const previousNftType = useRecoilValue(previousNftTypeAtom);
-    const [claimedPreviousIds, setClaimedPreviousIds] = useState('');
     const setPortfolioIsFetched = useSetRecoilState(isPortfolioFetchedAtom);
-    const { data, isLoading, isFetched, isPreviousData, isError, refetch } = useUserPageNfts(nftType, address, {
+    const { data, isLoading, isFetched, isError, refetch, isPlaceholderData } = useUserPageNfts(nftType, address, {
         claimedNftsId,
-        claimedPreviousIds,
         ducksWithHuntData: true,
     });
-    const nftTypeToRender = isPreviousData && previousNftType ? previousNftType : nftType;
+    const nftTypeToRender = isPlaceholderData && previousNftType ? previousNftType : nftType;
     const { tab, page } = useRouteParams();
     const location = useLocation();
     const navigate = useNavigate();
@@ -79,8 +77,6 @@ const TabTemplate = ({ address, nftType, authType }: Props): JSX.Element => {
             setTabLocked(getLockedByUrl(nftType, tab));
         }
         if (isFetched) {
-            setClaimedPreviousIds(claimedNftsId);
-
             if (page) {
                 localStorage.setItem('previousPage', page);
             }

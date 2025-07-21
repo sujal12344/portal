@@ -1,4 +1,4 @@
-import { useQuery } from 'react-query';
+import { useQuery } from '@tanstack/react-query';
 
 import { Assets, ONE_MINUTE } from '$shared/constants';
 
@@ -9,7 +9,9 @@ const usePrice = (pair: keyof PricesContextType): { price: number; error: string
     let price = 0;
     let error: string | null = null;
     const [assetA, assetB] = pair.split('/') as Array<keyof Assets>;
-    const { data } = useQuery(pair, async () => pricesAndBalanceService.getAssetPrice(assetA, assetB), {
+    const { data } = useQuery({
+        queryKey: [pair],
+        queryFn: async () => pricesAndBalanceService.getAssetPrice(assetA, assetB),
         staleTime: ONE_MINUTE,
     });
 

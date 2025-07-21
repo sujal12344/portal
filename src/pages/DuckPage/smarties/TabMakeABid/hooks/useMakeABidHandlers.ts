@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
-import { useQueryClient } from 'react-query';
+import { useQueryClient } from '@tanstack/react-query';
 import { useSelector } from 'react-redux';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 import { WAVES_DECIMALS } from '$shared/constants';
 import { AnimalType } from '$shared/types/animals';
@@ -16,6 +16,7 @@ import { EDuckTabs } from '$/types/duck';
 import getUrl from '$/utils/getUrl';
 import showError from '$/utils/showError';
 import useAuctionData from '$/hooks/animals/useAuctionData';
+import { useRouteParams } from '$/hooks/react-router';
 
 const useMakeABidHandlers = ({
     bid,
@@ -26,7 +27,7 @@ const useMakeABidHandlers = ({
 }): { handleMakeBid: () => void } => {
     const navigate = useNavigate();
     const queryClient = useQueryClient();
-    const { nftId } = useParams<{ nftId: string }>();
+    const { nftId } = useRouteParams();
     const { t } = useTranslation('AnimalPage');
     const { data } = useAuctionData(nftId!);
 
@@ -51,8 +52,8 @@ const useMakeABidHandlers = ({
             );
 
             await waitForTransaction();
-            await queryClient.invalidateQueries(['bids-for-asset', nftId]);
-            await queryClient.invalidateQueries(['duck-details', nftId]);
+            await queryClient.invalidateQueries({ queryKey: ['bids-for-asset', nftId] });
+            await queryClient.invalidateQueries({ queryKey: ['duck-details', nftId] });
 
             navigate(getUrl(ROUTES[animalType], { nftId, tab: EDuckTabs.MAIN }));
 

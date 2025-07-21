@@ -16,7 +16,7 @@ const TypeFilters = ({ isDesktop }: { isDesktop?: boolean }): JSX.Element => {
     const location = useLocation();
     const navigate = useNavigate();
     const { address } = useRouteParams();
-    const { data, error } = useUserHasAnimals(address);
+    const { data } = useUserHasAnimals(address);
     const setPreviousNftType = useSetRecoilState(previousNftTypeAtom);
     const pathname = location.pathname.split('/');
     const classRoutes = Object.values(PortfolioClassRoutesNames).filter((route) => {

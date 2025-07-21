@@ -1,4 +1,4 @@
-import { useQuery } from 'react-query';
+import { useQuery } from '@tanstack/react-query';
 
 import { int } from '$shared/utils';
 
@@ -12,17 +12,17 @@ const calculateFinalPrice = (hatchPrice: eggint): eggint => (hatchPrice * 150000
 
 const useEagleHatchPrice = (): eggint => {
     const { data: coupons } = useCoupons();
-    const { data: eagleData } = useQuery(
-        eagleHatchPriceQueryKey(),
-        async () => {
+    const { data: eagleData } = useQuery({
+        queryKey: eagleHatchPriceQueryKey(),
+        queryFn: async () => {
             const [lastEagleHatchPrice, eagleAmount] = await Promise.all([
                 eaglesIncubatorService.fetchLastAnimalHatchPrice(),
                 eaglesIncubatorService.fetchAnimalAmount(),
             ]);
             return { lastEagleHatchPrice, eagleAmount };
         },
-        { staleTime: ONE_SECOND },
-    );
+        staleTime: ONE_SECOND,
+    });
 
     const { lastEagleHatchPrice, eagleAmount } = eagleData || {};
     if (eagleAmount === 0) {

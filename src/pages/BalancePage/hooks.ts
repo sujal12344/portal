@@ -1,6 +1,6 @@
 import { ChangeEvent, RefObject, SyntheticEvent, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useQuery } from 'react-query';
+import { useQuery } from '@tanstack/react-query';
 import { useSelector } from 'react-redux';
 import { useSetRecoilState } from 'recoil';
 
@@ -36,9 +36,9 @@ const userTokenBalanceQueryKey = (currency: keyof Assets, authAddress: addressId
 export const useBalance = (assetName: keyof Assets, prop?: { withoutPrice: boolean }) => {
     const { userAddress } = useAuth();
 
-    return useQuery(
-        userTokenBalanceQueryKey(assetName, userAddress),
-        async () => {
+    return useQuery({
+        queryKey: userTokenBalanceQueryKey(assetName, userAddress),
+        queryFn: async () => {
             const tokenBalance = await pricesBalanceService.getTokenBalance(assetName, userAddress);
 
             if (prop?.withoutPrice) {
@@ -48,11 +48,9 @@ export const useBalance = (assetName: keyof Assets, prop?: { withoutPrice: boole
             const { price, decimals } = await pricesBalanceService.getAssetPrice(assetName);
             return { ...tokenBalance, price: price / decimals };
         },
-        {
-            placeholderData: { ...pricesBalanceService.getTokenInfo(assetName), balance: 0, price: 0 },
-            staleTime: ONE_MINUTE,
-        },
-    );
+        placeholderData: { ...pricesBalanceService.getTokenInfo(assetName), balance: 0, price: 0 },
+        staleTime: ONE_MINUTE,
+    });
 };
 
 export const useRefreshCFTokensBalance = (): (() => Promise<void[]>) => {

@@ -1,7 +1,6 @@
-import { useQuery, type UseQueryResult } from 'react-query';
+import { useQuery } from '@tanstack/react-query';
 
 import { ONE_MINUTE } from '$shared/constants';
-import { ITurtleDetailsLocked } from '$shared/types/turtles';
 
 import turtlesService from '$/services/api/turtles';
 
@@ -10,10 +9,10 @@ export const obstinateTurtlesForBreedingQueryKey = (userAddress: addressId): str
     userAddress,
 ];
 
-const useObstinateTurtlesForBreeding = (userAddress: addressId): UseQueryResult<ITurtleDetailsLocked[]> =>
-    useQuery(
-        obstinateTurtlesForBreedingQueryKey(userAddress),
-        async () => {
+const useObstinateTurtlesForBreeding = (userAddress: addressId) =>
+    useQuery({
+        queryKey: obstinateTurtlesForBreedingQueryKey(userAddress),
+        queryFn: async () => {
             const turtles = await turtlesService.fetchUserPageTurtleV2(userAddress);
 
             const filterObstinateTurtles = turtles.filter(
@@ -25,7 +24,7 @@ const useObstinateTurtlesForBreeding = (userAddress: addressId): UseQueryResult<
             );
             return filterObstinateTurtles;
         },
-        { staleTime: ONE_MINUTE },
-    );
+        staleTime: ONE_MINUTE,
+    });
 
 export default useObstinateTurtlesForBreeding;

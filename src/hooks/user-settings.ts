@@ -1,4 +1,4 @@
-import { useMutation, UseMutationResult, useQuery, UseQueryResult } from 'react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 
 import type { UserSettings } from '$shared/types';
 
@@ -8,23 +8,23 @@ import userSettingsService from '$/services/api/user-settings';
 
 const userSettingsQueryKey = (address: string): string[] => ['user-settings', address];
 
-export const useUserSettings = (): UseQueryResult<Partial<UserSettings>> => {
+export const useUserSettings = () => {
     const { userAddress } = useAuth();
 
-    return useQuery(userSettingsQueryKey(userAddress), async () => userSettingsService.getAll(userAddress), {
+    return useQuery({
+        queryKey: userSettingsQueryKey(userAddress),
+        queryFn: async () => userSettingsService.getAll(userAddress),
         staleTime: Infinity,
     });
 };
 
-export const useChangeUserSetting = (): UseMutationResult<Partial<UserSettings>, unknown, Partial<UserSettings>> => {
+export const useChangeUserSetting = () => {
     const { userAddress } = useAuth();
     const invalidateQueryCache = useInvalidateQueryCache(userSettingsQueryKey(userAddress));
 
-    return useMutation(
-        userSettingsQueryKey(userAddress),
-        async (settings) => userSettingsService.set(userAddress, settings),
-        {
-            onSuccess: async () => invalidateQueryCache(),
-        },
-    );
+    return useMutation({
+        mutationKey: userSettingsQueryKey(userAddress),
+        mutationFn: async (settings: Partial<UserSettings>) => userSettingsService.set(userAddress, settings),
+        onSuccess: async () => invalidateQueryCache(),
+    });
 };

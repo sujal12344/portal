@@ -1,4 +1,4 @@
-import { useQuery } from 'react-query';
+import { useQuery } from '@tanstack/react-query';
 
 import { CommonCollectiveFarms } from '$shared/services/prices-and-balance';
 
@@ -10,11 +10,11 @@ interface UseCommonCollectiveFarms {
 }
 
 const useCommonCollectiveFarms = (): UseCommonCollectiveFarms => {
-    const { isLoading, data: farms = [] } = useQuery(
-        'common-collective-farms-data',
-        async () => pricesBalanceService.getCommonCollectiveFarms(),
-        { staleTime: Infinity },
-    );
+    const { isLoading, data: farms = [] } = useQuery({
+        queryKey: ['common-collective-farms-data'],
+        queryFn: async () => pricesBalanceService.getCommonCollectiveFarms(),
+        staleTime: Infinity,
+    });
 
     return {
         isLoading,

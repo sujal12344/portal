@@ -1,13 +1,13 @@
-import { useQuery, UseQueryResult } from 'react-query';
-
-import type { HatchingTurtlesParams } from '$shared/types';
+import { useQuery } from '@tanstack/react-query';
 
 import turtlesIncubatorService from '$/services/api/turtles-incubator';
 
 export const hatchingTurtlesQueryKey = (address: addressId): string[] => ['hatching-turtles', address];
 
-const useHatchingTurtles = (address: addressId): UseQueryResult<HatchingTurtlesParams[]> =>
-    useQuery(hatchingTurtlesQueryKey(address), async () => turtlesIncubatorService.fetchHatchingAnimalParams(address), {
+const useHatchingTurtles = (address: addressId) =>
+    useQuery({
+        queryKey: hatchingTurtlesQueryKey(address),
+        queryFn: async () => turtlesIncubatorService.fetchHatchingAnimalParams(address),
         staleTime: Infinity,
     });
 

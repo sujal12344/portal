@@ -1,19 +1,14 @@
-import { useMutation, UseMutationResult } from 'react-query';
+import { useMutation } from '@tanstack/react-query';
 
 import useAuth from '$/hooks/useAuth';
 import duckHuntService from '$/services/api/duck-hunt';
 import { showErrorMessage } from '$/services/utils';
-import { AdminHuntDailyCaughtEggsReward } from '$/types/duck';
 
-const useHuntEggRewardMonthly = (): UseMutationResult<
-    AdminHuntDailyCaughtEggsReward[],
-    unknown,
-    { from?: string; to?: string }
-> => {
+const useHuntEggRewardMonthly = () => {
     const { requireSignature, publicKey } = useAuth();
 
-    return useMutation(
-        async ({ from, to }) => {
+    return useMutation({
+        mutationFn: async ({ from, to }: { from?: string; to?: string }) => {
             const { signature, timestamp } = await requireSignature();
 
             return duckHuntService.fetchHuntEggRewardsMonthly({
@@ -22,12 +17,10 @@ const useHuntEggRewardMonthly = (): UseMutationResult<
                 authSignature: { publicKey, signature, timestamp },
             });
         },
-        {
-            onError: (e: Error) => {
-                showErrorMessage(null, e?.message, e);
-            },
+        onError: (e: Error) => {
+            showErrorMessage(null, e?.message, e);
         },
-    );
+    });
 };
 
 export default useHuntEggRewardMonthly;

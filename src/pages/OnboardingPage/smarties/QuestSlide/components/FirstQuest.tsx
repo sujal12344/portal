@@ -16,7 +16,6 @@ import { getReferrerAddressAndStore, setReferrerAddress } from '$/browser/localS
 import useAuth from '$/hooks/useAuth';
 import Spinner from '$/components/common/Spinner';
 import useUserPageNfts from '$/pages/PortfolioPage/hooks/useUserPageNfts';
-import { useQueryClient } from 'react-query';
 import { Animal } from '$/components/Cards';
 import { ANIMAL_TYPE_BY_PREFIX } from '$shared/constants';
 import OnboardingFirstQuestFooter from './OnboardingFirstQuestFooter';
@@ -44,7 +43,6 @@ const FirstQuest = (): JSX.Element => {
     const [userReferrer, setUserReferrer] = useState<string | undefined>();
     const [invalidWallet, setInvalidWallet] = useState(false);
     const [lookingCF, setLookingCF] = useState(false);
-    const queryClient = useQueryClient();
     const { data } = useUserPageNfts(availableClassesToPet, userReferrer || cfAddress, {}, { size: 30 });
 
     const addressHasAllClasses = async (address: string) => {

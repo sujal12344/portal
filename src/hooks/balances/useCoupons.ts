@@ -1,4 +1,4 @@
-import { useQuery, UseQueryResult } from 'react-query';
+import { useQuery } from '@tanstack/react-query';
 
 import { ONE_MINUTE } from '$shared/constants';
 
@@ -7,16 +7,14 @@ import couponsService from '$/services/api/coupons';
 
 export const couponsQueryKey = (address: addressId, lastProof = ''): string[] => ['coupons', address, lastProof];
 
-const useCoupons = (lastProof?: string): UseQueryResult<integer> => {
+const useCoupons = (lastProof?: string) => {
     const { userAddress } = useAuth();
 
-    return useQuery(
-        couponsQueryKey(userAddress, lastProof),
-        async () => couponsService.fetchAvailableCoupons(userAddress),
-        {
-            staleTime: ONE_MINUTE,
-        },
-    );
+    return useQuery({
+        queryKey: couponsQueryKey(userAddress, lastProof),
+        queryFn: async () => couponsService.fetchAvailableCoupons(userAddress),
+        staleTime: ONE_MINUTE,
+    });
 };
 
 export default useCoupons;

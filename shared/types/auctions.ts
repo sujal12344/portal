@@ -23,6 +23,7 @@ export interface AuctionData {
     startedAt: timestamp;
     status: AuctionStatusType;
     currency: string;
+    type: string;
 }
 
 export interface AuctionEntity {

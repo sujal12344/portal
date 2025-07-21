@@ -1,4 +1,4 @@
-import { useQuery } from 'react-query';
+import { useQuery } from '@tanstack/react-query';
 
 import { int } from '$shared/utils';
 
@@ -10,11 +10,11 @@ export const duckHatchPriceQueryKey = (): string[] => ['last-duck-hatch-price'];
 
 const useDuckHatchPrice = (): eggint => {
     const { data: coupons } = useCoupons();
-    const { data: lastDuckHatchPrice } = useQuery(
-        duckHatchPriceQueryKey(),
-        async () => incubatorService.fetchLastAnimalHatchPrice(),
-        { staleTime: Infinity },
-    );
+    const { data: lastDuckHatchPrice } = useQuery({
+        queryKey: duckHatchPriceQueryKey(),
+        queryFn: async () => incubatorService.fetchLastAnimalHatchPrice(),
+        staleTime: Infinity,
+    });
 
     if (!lastDuckHatchPrice || !coupons) {
         return lastDuckHatchPrice ?? int(0);
@@ -25,11 +25,11 @@ const useDuckHatchPrice = (): eggint => {
 
 export const useDuckHatchSpentCoupons = (): eggint => {
     const { data: coupons } = useCoupons();
-    const { data: lastDuckHatchPrice } = useQuery(
-        duckHatchPriceQueryKey(),
-        async () => incubatorService.fetchLastAnimalHatchPrice(),
-        { staleTime: Infinity },
-    );
+    const { data: lastDuckHatchPrice } = useQuery({
+        queryKey: duckHatchPriceQueryKey(),
+        queryFn: async () => incubatorService.fetchLastAnimalHatchPrice(),
+        staleTime: Infinity,
+    });
 
     if (!lastDuckHatchPrice || !coupons) {
         return lastDuckHatchPrice ?? int(0);

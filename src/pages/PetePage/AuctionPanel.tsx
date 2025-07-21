@@ -75,7 +75,10 @@ const AuctionPanel = (): JSX.Element | null => {
             </div>
             <div className="send-block">
                 <Alert color="info text-center" style={{ fontSize: '16px' }}>
-                    <Trans i18nKey="artefact.fee_warning" values={{ feeAmount: convertMarketplaceFee(feeAmount) }} />
+                    <Trans
+                        i18nKey="artefact.fee_warning"
+                        values={{ feeAmount: typeof feeAmount === 'number' ? convertMarketplaceFee(feeAmount) : '-' }}
+                    />
                 </Alert>
 
                 <label htmlFor="initial-price">
@@ -86,7 +89,7 @@ const AuctionPanel = (): JSX.Element | null => {
                         type="number"
                         placeholder="10,00000000"
                         id="initial-price"
-                        autoComplete="false"
+                        autoComplete="off"
                         className={`form-control send-block__recipient-address with-waves ${
                             initialPriceInvalid ? 'is-invalid' : ''
                         }`}
@@ -113,10 +116,8 @@ const AuctionPanel = (): JSX.Element | null => {
                         type="number"
                         placeholder="10,00000000"
                         id="instant-price"
-                        autoComplete="false"
-                        className={`form-control send-block__recipient-address with-waves ${
-                            instantPriceInvalid ? 'is-invalid' : ''
-                        }`}
+                        autoComplete="off"
+                        className={`form-control send-block__recipient-address with-waves ${instantPriceInvalid ? 'is-invalid' : ''}`}
                         disabled={disabledForm}
                         onChange={changeInstantPrice}
                         step="0.01"

@@ -1,6 +1,6 @@
 import { useContext } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useQueryClient } from 'react-query';
+import { useQueryClient } from '@tanstack/react-query';
 import { useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom';
 
@@ -48,7 +48,7 @@ const useFarmingHandlers = (buyPrice: number): { handleSend: () => void; handleB
 
             await waitForTransaction();
             imageCacheReset();
-            await queryClient.invalidateQueries(['mutant-details', nftId]);
+            await queryClient.invalidateQueries({ queryKey: ['mutant-details', nftId] });
 
             navigate(getUrl(ROUTES.MUTANT, { nftId, tab: EMutantTabs.MAIN }));
 

@@ -1,6 +1,5 @@
 import couponsService from '$/services/api/coupons';
-import { ContractBooleanData } from '$shared/types';
-import { useQuery, UseQueryResult } from 'react-query';
+import { useQuery } from '@tanstack/react-query';
 
 const useCheckUserQuestProgressQueryKey = (lastProof: string, questNumber: string) => [
     'checkUserQuestProgress',
@@ -8,15 +7,12 @@ const useCheckUserQuestProgressQueryKey = (lastProof: string, questNumber: strin
     questNumber,
 ];
 
-const useCheckUserQuestProgress = (
-    userAddress: string,
-    lastProof: string,
-    questNumber?: number | string,
-): UseQueryResult<ContractBooleanData[]> => {
-    return useQuery(
-        useCheckUserQuestProgressQueryKey(lastProof, String(questNumber)),
-        async () => await couponsService.fetchUserQuestProgress(userAddress, String(questNumber ?? '')),
-    );
+const useCheckUserQuestProgress = (userAddress: string, lastProof: string, questNumber?: number | string) => {
+    return useQuery({
+        queryKey: useCheckUserQuestProgressQueryKey(lastProof, String(questNumber)),
+        queryFn: async () => couponsService.fetchUserQuestProgress(userAddress, String(questNumber ?? '')),
+        enabled: !!userAddress && !!questNumber,
+    });
 };
 
 export default useCheckUserQuestProgress;

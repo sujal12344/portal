@@ -1,4 +1,4 @@
-import { useMutation, UseMutationResult } from 'react-query';
+import { useMutation } from '@tanstack/react-query';
 
 import { ICheat } from '$shared/types/hunt';
 
@@ -6,11 +6,11 @@ import useAuth from '$/hooks/useAuth';
 import duckHuntService from '$/services/api/duck-hunt';
 import { showErrorMessage } from '$/services/utils';
 
-const useBlockUser = (): UseMutationResult<ICheat, unknown, { cheat: ICheat; date: string }> => {
+const useBlockUser = () => {
     const { requireSignature, publicKey } = useAuth();
 
-    return useMutation(
-        async ({ cheat, date }) => {
+    return useMutation({
+        mutationFn: async ({ cheat, date }: { cheat: ICheat; date: string }) => {
             const { signature, timestamp } = await requireSignature();
 
             return duckHuntService.blockUser({
@@ -19,12 +19,10 @@ const useBlockUser = (): UseMutationResult<ICheat, unknown, { cheat: ICheat; dat
                 authSignature: { publicKey, signature, timestamp },
             });
         },
-        {
-            onError: (e: Error) => {
-                showErrorMessage(null, e?.message, e);
-            },
+        onError: (e: Error) => {
+            showErrorMessage(null, e?.message, e);
         },
-    );
+    });
 };
 
 export default useBlockUser;

@@ -1,4 +1,4 @@
-import { useQuery, UseQueryResult } from 'react-query';
+import { useQuery, UseQueryResult } from '@tanstack/react-query';
 
 import { AnimalType, IAnimalDetailsV2 } from '$shared/types/animals';
 import { IDuckDetailsV2 } from '$shared/types/ducks';
@@ -68,7 +68,9 @@ const useFetchAnimalsToBreeding = (
             break;
     }
 
-    return useQuery(['animal-to-breeding-query-key', animalType, shelf, claimedNftsId], async () => animals, {
+    return useQuery({
+        queryKey: ['animal-to-breeding-query-key', animalType, shelf, claimedNftsId],
+        queryFn: async () => animals,
         staleTime: Infinity,
     });
 };

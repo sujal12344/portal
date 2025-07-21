@@ -1,6 +1,6 @@
 import { FC, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useQueryClient } from 'react-query';
+import { useQueryClient } from '@tanstack/react-query';
 import { generatePath, useLocation } from 'react-router';
 import { useNavigate, useParams } from 'react-router-dom';
 
@@ -40,7 +40,7 @@ const Marketplace: FC = () => {
         disabled,
         onTradeSendStart: () => setDisabled(true),
         onTradeSendSuccess: async () => {
-            await queryClient.invalidateQueries(['mutant-details', nftId]);
+            await queryClient.invalidateQueries({ queryKey: ['mutant-details', nftId] });
             navigate(generatePath(ROUTES.MUTANT, { nftId: nftId ?? '', tab: EMutantTabs.MAIN }));
         },
         onTradeSendEnd: () => setDisabled(false),

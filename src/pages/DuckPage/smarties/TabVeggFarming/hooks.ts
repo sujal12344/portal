@@ -1,8 +1,8 @@
 import { useContext } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useQueryClient } from 'react-query';
+import { useQueryClient } from '@tanstack/react-query';
 import { useSelector } from 'react-redux';
-import { useNavigate, useLocation, useParams } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 
 import { ROUTES } from '$/constants';
 import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
@@ -19,11 +19,12 @@ import getUrl from '$/utils/getUrl';
 import showError from '$/utils/showError';
 import { useSetRecoilState } from 'recoil';
 import { duckPageRefetchAtom } from '../../config';
+import { useRouteParams } from '$/hooks/react-router';
 
 const useVeggFarmingHandlers = (): { handleSend: () => void; handleBuyAndSend: () => void } => {
     const navigate = useNavigate();
     const queryClient = useQueryClient();
-    const { nftId } = useParams<{ nftId: string }>();
+    const { nftId } = useRouteParams();
     const { t } = useTranslation(['AnimalPage', 'PortfolioPage'], { nsMode: 'fallback' });
     const setTs = useSetRecoilState(duckPageRefetchAtom);
     const { data, data: { assetId, name } = {} } = useDuckDetailsV2(nftId || '');
@@ -53,7 +54,7 @@ const useVeggFarmingHandlers = (): { handleSend: () => void; handleBuyAndSend: (
 
             await waitForTransaction();
             setTs(Date.now());
-            await queryClient.invalidateQueries(['duck-details', nftId]);
+            await queryClient.invalidateQueries({ queryKey: ['duck-details', nftId] });
 
             if (isDuck) {
                 navigate(getUrl(ROUTES.DUCK, { nftId, tab: EDuckTabs.MAIN }));

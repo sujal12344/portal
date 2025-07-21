@@ -1,29 +1,7 @@
-import { PossibleDuck, PossibleTurtle, WithRarityParams } from '$shared/types';
-import { PossibleAnimal } from '$shared/types/animals';
-import { PossibleMutant } from '$shared/types/mutants';
-import { WithFarmPowerParams } from '$shared/types/turtles';
-
-import useChanceToGetDuck from './duck/useChanceToGetDuck';
-import useChanceToGetTurtle from './duck/useChanceToGetTurtle';
-import useChanceToGetMutant from './mutant/useChanceToGetMutant';
+import useChanceToGetAnimal from './animals/useChanceToGetAnimal';
 
 const useGetUniqueGenes = (firstGenotype: string, secondGenotype: string): Record<string, number> => {
-    let genotypes: Array<
-        (PossibleDuck & WithRarityParams) | (PossibleTurtle & WithFarmPowerParams) | PossibleMutant | PossibleAnimal
-    >;
-
-    if (firstGenotype.includes('DUCK') && secondGenotype.includes('TURTLE')) {
-        const { data: possibleMutants = [] } = useChanceToGetMutant(firstGenotype, secondGenotype);
-        genotypes = possibleMutants;
-    }
-    if (firstGenotype.includes('DUCK')) {
-        const { data: possibleDucks = [] } = useChanceToGetDuck(firstGenotype, secondGenotype);
-        genotypes = possibleDucks;
-    } else {
-        const { data: possibleTurtle = [] } = useChanceToGetTurtle(firstGenotype, secondGenotype);
-        genotypes = possibleTurtle;
-    }
-
+    const { data: genotypes = [] } = useChanceToGetAnimal(firstGenotype, secondGenotype);
     const genotypeArr = genotypes.map((gene) => ({
         genotype: gene.genotype.replace(/\d/g, '').replace(/–.*$/, ''),
         probability: gene.probability,
@@ -31,8 +9,14 @@ const useGetUniqueGenes = (firstGenotype: string, secondGenotype: string): Recor
 
     const uniqueGenotypeProbabilities = genotypeArr.reduce((a, b) => {
         const acc = { ...a };
-        acc[b.genotype.length] = (acc[b.genotype.length] || 0) + b.probability;
-        acc[b.genotype.length] = parseFloat(acc[b.genotype.length].toFixed(2));
+        const key = b.genotype.includes(':')
+            ? b.genotype // condition to check if genotype is from mutant
+                  .replace(/[A-Z]:/g, '') // remove any letter followed by colon
+                  .replace(/[_\-]/g, '') // remove underscores and hyphens
+                  .replace(/[A-Z]$/, '') // remove last letter if present
+            : b.genotype;
+        acc[key.length] = (acc[key.length] || 0) + b.probability;
+        acc[key.length] = parseFloat(acc[key.length].toFixed(2));
         return acc;
     }, {});
     return uniqueGenotypeProbabilities;

@@ -1,7 +1,6 @@
-import { useQuery, type UseQueryResult } from 'react-query';
+import { useQuery } from '@tanstack/react-query';
 
 import { ONE_MINUTE } from '$shared/constants';
-import { IDuckDetailsV2 } from '$shared/types/ducks';
 
 import ducksService from '$/services/api/ducks';
 
@@ -10,17 +9,17 @@ export const obstinateDucksForBreedingQueryKey = (userAddress: addressId): strin
     userAddress,
 ];
 
-const useObstinateDucksForBreeding = (userAddress: addressId): UseQueryResult<IDuckDetailsV2[]> =>
-    useQuery(
-        obstinateDucksForBreedingQueryKey(userAddress),
-        async () => {
+const useObstinateDucksForBreeding = (userAddress: addressId) =>
+    useQuery({
+        queryKey: obstinateDucksForBreedingQueryKey(userAddress),
+        queryFn: async () => {
             const ducks = await ducksService.fetchUserPageDucksV2(userAddress);
             const filterObstinateDucks = ducks.filter(
                 (duck) => !duck.onSale && !duck.onFarming && duck.canBreed && ducksService.isLastGeneration(duck.name),
             );
             return filterObstinateDucks;
         },
-        { staleTime: ONE_MINUTE },
-    );
+        staleTime: ONE_MINUTE,
+    });
 
 export default useObstinateDucksForBreeding;

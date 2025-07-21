@@ -1,5 +1,5 @@
 import dayjs from 'dayjs';
-import { useMutation, UseMutationResult } from 'react-query';
+import { useMutation } from '@tanstack/react-query';
 import { useLocation } from 'react-router-dom';
 
 import { DATE } from '$/constants';
@@ -16,13 +16,13 @@ const useToggleAddressTrust = (
     }: {
         trustworthy: boolean;
     },
-): UseMutationResult => {
+) => {
     const { requireSignature, publicKey } = useAuth();
     const { search } = useLocation();
     const invalidateQueryCache = useInvalidateQueryCache();
 
-    return useMutation(
-        async () => {
+    return useMutation({
+        mutationFn: async () => {
             const { signature, timestamp } = await requireSignature();
             const auth = { signature, timestamp, publicKey };
 
@@ -30,26 +30,24 @@ const useToggleAddressTrust = (
                 ? adminService.trustAddress(address, { authSignature: auth })
                 : adminService.disTrustAddress(address, { authSignature: auth });
         },
-        {
-            onSuccess: async () => {
-                const searchParams = new URLSearchParams(search);
-                const date = searchParams.getAll('date')[0];
-                const addressId = searchParams.getAll('addressId')[0];
-                const deviceId = searchParams.getAll('deviceId')[0];
+        onSuccess: async () => {
+            const searchParams = new URLSearchParams(search);
+            const date = searchParams.getAll('date')[0];
+            const addressId = searchParams.getAll('addressId')[0];
+            const deviceId = searchParams.getAll('deviceId')[0];
 
-                await invalidateQueryCache(
-                    caughtEggsByPeriodQueryKey({
-                        userAddressOrDeviceId: addressId ?? deviceId,
-                        from: date,
-                        to: dayjs(date).add(1, 'day').format(DATE),
-                    }),
-                );
-            },
-            onError: (e: Error) => {
-                showErrorMessage(null, e?.message, e);
-            },
+            await invalidateQueryCache(
+                caughtEggsByPeriodQueryKey({
+                    userAddressOrDeviceId: addressId ?? deviceId,
+                    from: date,
+                    to: dayjs(date).add(1, 'day').format(DATE),
+                }),
+            );
         },
-    );
+        onError: (e: Error) => {
+            showErrorMessage(null, e?.message, e);
+        },
+    });
 };
 
 export default useToggleAddressTrust;

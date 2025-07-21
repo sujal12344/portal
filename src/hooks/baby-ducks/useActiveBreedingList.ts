@@ -1,4 +1,4 @@
-import { useQuery, UseQueryResult } from 'react-query';
+import { useQuery, UseQueryResult } from '@tanstack/react-query';
 
 import type BiMap from '$shared/structures/BiMap';
 
@@ -14,11 +14,11 @@ export const activeBreedingListQueryKey = (userAddress: addressId): string[] => 
 const useActiveBreedingList = (): UseQueryResult<BiMap<txId, ducklingId>> => {
     const { userAddress } = useAuth();
 
-    return useQuery(
-        activeBreedingListQueryKey(userAddress),
-        async () => breedingService.fetchActiveBreedingList(userAddress),
-        { staleTime: Infinity },
-    );
+    return useQuery({
+        queryKey: activeBreedingListQueryKey(userAddress),
+        queryFn: async () => breedingService.fetchActiveBreedingList(userAddress),
+        staleTime: Infinity,
+    });
 };
 
 export default useActiveBreedingList;

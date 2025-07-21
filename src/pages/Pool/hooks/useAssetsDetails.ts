@@ -1,4 +1,4 @@
-import { useQuery, UseQueryResult } from 'react-query';
+import { useQuery, UseQueryResult } from '@tanstack/react-query';
 
 import { AssetDetails } from '$shared/types';
 
@@ -39,10 +39,14 @@ const assetsDetails = async ({ assets }: TokensDetails) => {
         return null;
     } catch (error) {
         console.error('Error fetching assets details', error);
+        return null;
     }
 };
 
 const useAssetsDetails = (assets: string[]): UseQueryResult<AssetDetails[] | null> =>
-    useQuery(['assetsDetails', assets], async () => assetsDetails({ assets }));
+    useQuery({
+        queryKey: ['assetsDetails', assets],
+        queryFn: async () => assetsDetails({ assets }),
+    });
 
 export default useAssetsDetails;

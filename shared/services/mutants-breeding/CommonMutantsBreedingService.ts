@@ -1,5 +1,6 @@
 import { MutariumProb } from '$shared/constants/mutants';
 import { isAddress } from '$shared/domain/guards';
+import { PossibleAnimal } from '$shared/types/animals';
 import { BreedingMutantParams, PossibleMutant } from '$shared/types/mutants';
 import { calculateRarityMutant } from '$shared/utils/calculateRarity';
 import { getAddress } from '../../domain/constants';
@@ -155,14 +156,7 @@ abstract class CommonMutantsBreedingService extends AbstractDataFetcher {
         return mutantDNA;
     }
 
-    getPossibleMutantChildrenNames = (
-        duckOneName: string,
-        turtleTwoName: string,
-    ): {
-        name: string;
-        issuer: string;
-        genotype: string;
-    }[] => {
+    getPossibleMutantChildrenNames = (duckOneName: string, turtleTwoName: string) => {
         const _genes: string[] = [];
         const [, duckOneGenes, generationColorOne] = duckOneName.split('-');
         const [, turtleTwoGenes, generationColorTwo] = turtleTwoName.split('-');
@@ -174,6 +168,7 @@ abstract class CommonMutantsBreedingService extends AbstractDataFetcher {
         const possibleMutants = _genes.map((mtnt) => {
             return {
                 name: mtnt,
+                description: mtnt,
                 issuer: MUTANTS_BREEDER_DAPP_ADDRESS,
                 genotype: this.helperService.genotypePatternMutant(this.helperService.getGenotypeMutant(mtnt)),
             };
@@ -209,10 +204,11 @@ abstract class CommonMutantsBreedingService extends AbstractDataFetcher {
         const totalValue = Object.values(MutariumProb).reduce((acc, val) => acc + val, 0);
         const newProbabilityMutantList = listMutants.flatMap((genotype) => {
             return Object.entries(MutariumProb).map(([key, value]) => {
-                const newName = genotype.name.slice(0, -1) + key;
+                const newName = genotype.description.slice(0, -1) + key;
                 const newProbability = genotype.probability * (value / totalValue);
                 return {
                     name: newName,
+                    description: newName,
                     issuer: genotype.issuer,
                     genotype: `${genotype.genotype}-${key}`,
                     probability: newProbability,
@@ -313,7 +309,9 @@ abstract class CommonMutantsBreedingService extends AbstractDataFetcher {
         return genFamily;
     };
 
-    addRarityMutants = async (listMutants: any[]): Promise<Array<AssetDetails & { rarity: number }>> => {
+    addRarityMutants = async <T extends { issuer: addressId; description: string }>(
+        listMutants: T[],
+    ): Promise<Array<T & { rarity: number; name: string; description: string }>> => {
         const [allMutantsAmount] = await Promise.all([this.getRarityAmounts()]);
         const countFunc = (list, value) => {
             let count = 1;
@@ -324,7 +322,7 @@ abstract class CommonMutantsBreedingService extends AbstractDataFetcher {
             return count;
         };
         const mutantName = listMutants.map((mutant) => {
-            return mutant.name.length < 16 ? mutant.name : mutant.name;
+            return mutant.description.length < 16 ? mutant.description : mutant.description;
         });
 
         const mutantNameBc = allMutantsAmount.map((mutant) => {
@@ -334,13 +332,13 @@ abstract class CommonMutantsBreedingService extends AbstractDataFetcher {
             const amount = countFunc(mutantNameBc, obj);
             return {
                 amount: amount,
-                name: obj,
+                description: obj,
             };
         });
         const updatedMutants = listMutants.map((obj) => {
-            const mutantName = obj.name.length < 16 ? obj.name : obj.name;
+            const mutantName = obj.description.length < 16 ? obj.description : obj.description;
             const newCalMutant = newAmountMutant.find((mutant) => {
-                return mutant.name === mutantName;
+                return mutant.description === mutantName;
             });
             return {
                 ...obj,

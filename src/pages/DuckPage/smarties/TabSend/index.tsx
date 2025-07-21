@@ -1,8 +1,8 @@
 import { FC, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useQueryClient } from 'react-query';
+import { useQueryClient } from '@tanstack/react-query';
 import { useSelector } from 'react-redux';
-import { Navigate, useNavigate, useLocation, useParams } from 'react-router-dom';
+import { Navigate, useNavigate, useLocation } from 'react-router-dom';
 
 import { isAddress } from '$shared/domain/guards';
 
@@ -25,11 +25,12 @@ import LockedIfBusy from '../../components/LockedIfBusy';
 import { DuckTabsProps } from '../../config';
 import { useOwnedByCurrentAddress } from '../../hooks';
 import st from './TabSend.module.scss';
+import { useRouteParams } from '$/hooks/react-router';
 
 const TabSend: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
     const navigate = useNavigate();
     const queryClient = useQueryClient();
-    const { nftId } = useParams<{ nftId: string }>();
+    const { nftId } = useRouteParams();
     const { t } = useTranslation('AnimalPage');
 
     const [recipient, setRecipient] = useState('');
@@ -55,7 +56,7 @@ const TabSend: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
                 );
 
                 await waitForTransaction();
-                await queryClient.invalidateQueries(['duck-details', nftId]);
+                await queryClient.invalidateQueries({ queryKey: ['duck-details', nftId] });
 
                 if (isDuck) {
                     navigate(getUrl(ROUTES.DUCK, { nftId, tab: EDuckTabs.MAIN }));

@@ -1,4 +1,4 @@
-import { UseQueryResult, useQuery } from 'react-query';
+import { UseQueryResult, useQuery } from '@tanstack/react-query';
 
 import { ONE_MINUTE } from '$shared/constants';
 
@@ -10,9 +10,9 @@ const farmingStatsQueryKey = (address: addressId): string[] => ['farming-stats-t
 const useTurtleFarmingStats = (): UseQueryResult<number> => {
     const { userAddress } = useAuth();
 
-    return useQuery(
-        farmingStatsQueryKey(userAddress),
-        async () => {
+    return useQuery({
+        queryKey: farmingStatsQueryKey(userAddress),
+        queryFn: async () => {
             const totalResponse = await TurtlesFarmingService.fetchDataByKeys([
                 `${userAddress}_claimed`,
                 'total_staked',
@@ -36,10 +36,8 @@ const useTurtleFarmingStats = (): UseQueryResult<number> => {
                     : 0;
             return reward;
         },
-        {
-            staleTime: ONE_MINUTE,
-        },
-    );
+        staleTime: ONE_MINUTE,
+    });
 };
 
 export default useTurtleFarmingStats;

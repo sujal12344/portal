@@ -1,4 +1,4 @@
-import { useQuery } from 'react-query';
+import { useQuery } from '@tanstack/react-query';
 
 import { int } from '$shared/utils';
 
@@ -10,11 +10,11 @@ const canineHatchPriceQueryKey = (): string[] => ['last-canine-hatch-price'];
 
 const useCanineHatchPrice = (): eggint => {
     const { data: coupons } = useCoupons();
-    const { data: lastCanineHatchPrice } = useQuery(
-        canineHatchPriceQueryKey(),
-        async () => caninesIncubatorService.fetchLastAnimalHatchPrice(),
-        { staleTime: Infinity },
-    );
+    const { data: lastCanineHatchPrice } = useQuery({
+        queryKey: canineHatchPriceQueryKey(),
+        queryFn: async () => caninesIncubatorService.fetchLastAnimalHatchPrice(),
+        staleTime: Infinity,
+    });
 
     if (!lastCanineHatchPrice || !coupons) {
         return lastCanineHatchPrice ?? int(1);

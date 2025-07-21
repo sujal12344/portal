@@ -1,4 +1,4 @@
-import { useQuery } from 'react-query';
+import { useQuery } from '@tanstack/react-query';
 import { generatePath } from 'react-router';
 import { Navigate } from 'react-router-dom';
 
@@ -7,11 +7,11 @@ import { ROUTES } from '$/constants';
 import geoIpService from '$/services/api/geo-ip';
 
 const DuckHuntLandingRedirect = (): JSX.Element => {
-    const { data: countryCode = '', isLoading } = useQuery(
-        'user-country-code',
-        async () => geoIpService.getUserCountryCode(),
-        { staleTime: Infinity },
-    );
+    const { data: countryCode = '', isLoading } = useQuery({
+        queryKey: ['user-country-code'],
+        queryFn: async () => geoIpService.getUserCountryCode(),
+        staleTime: Infinity,
+    });
 
     if (isLoading) {
         return <PageLoader />;

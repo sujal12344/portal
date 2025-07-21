@@ -171,7 +171,7 @@ const AdminHuntDashboardPage = (): JSX.Element => {
                     {!submittedOrFailed && (
                         <Button
                             className={cn(st.submitButton, 'card__button')}
-                            disabled={isFetching || (eggReward && eggReward.status !== EHuntEggRewardStatus.Pending)}
+                            disabled={isFetching || (!!eggReward && eggReward.status !== EHuntEggRewardStatus.Pending)}
                             onClick={onSubmitBtn}
                         >
                             {t('admin_dashboard.buttons.submit')}

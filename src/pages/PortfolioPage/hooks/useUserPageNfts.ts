@@ -1,4 +1,4 @@
-import { useQuery, useQueryClient, UseQueryResult } from 'react-query';
+import { useQuery, UseQueryResult } from '@tanstack/react-query';
 
 import { ONE_HOUR } from '$shared/constants';
 import { AllAnimalProps, AnimalType, UserPageAnimalsParamsProps } from '$shared/types/animals';
@@ -51,8 +51,8 @@ function useUserPageNfts<
     },
     params?: UserPageAnimalsParamsProps<H>,
 ): UseQueryResult<UseUserPageNftsReturn<T, H>> {
-    const queryClient = useQueryClient();
     const { claimedNftsId = '', claimedPreviousIds = '', ducksWithHuntData } = options || {};
+
     const fetchNftsByType = async (type: PortfolioType | 'ALL-CLASSES') => {
         switch (type) {
             case AnimalType.DUCKS:
@@ -143,15 +143,12 @@ function useUserPageNfts<
         }
     };
 
-    return useQuery(nftsUserPageQueryKey(nftType, userAddress, options?.claimedNftsId), fetchNfts, {
+    return useQuery({
+        queryKey: nftsUserPageQueryKey(nftType, userAddress, options?.claimedNftsId),
+        queryFn: fetchNfts,
         staleTime: ONE_HOUR,
-        keepPreviousData: !(claimedNftsId !== claimedPreviousIds && claimedNftsId),
-        placeholderData: () => {
-            const queryData = queryClient.getQueryData(
-                nftsUserPageQueryKey(nftType, userAddress, options?.claimedPreviousIds),
-            );
-            return queryData;
-        },
+
+        placeholderData: (previousData, previousQuery) => previousData,
     });
 }
 

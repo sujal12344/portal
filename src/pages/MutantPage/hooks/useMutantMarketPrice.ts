@@ -1,4 +1,4 @@
-import { useQuery, UseQueryResult } from 'react-query';
+import { useQuery, UseQueryResult } from '@tanstack/react-query';
 
 import type { IMarketPrice } from '$shared/types';
 
@@ -15,11 +15,11 @@ interface IUseDuckMarketPrice {
 const useMutantMarketPrice = (params: IUseDuckMarketPrice): UseQueryResult<IMarketPrice> => {
     const { rarity, canBreed, hasAchievements, genes, nftId } = params;
 
-    return useQuery(
-        ['mutant-market-price', nftId],
-        async () => scanService.fetchDuckMarketPrice(rarity, canBreed, hasAchievements, genes),
-        { staleTime: Infinity },
-    );
+    return useQuery({
+        queryKey: ['mutant-market-price', nftId],
+        queryFn: async () => scanService.fetchDuckMarketPrice(rarity, canBreed, hasAchievements, genes),
+        staleTime: Infinity,
+    });
 };
 
 export default useMutantMarketPrice;

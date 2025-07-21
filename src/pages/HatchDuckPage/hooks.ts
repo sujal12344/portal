@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-import { type HatchingDuckParams, type ILastBlockHeader } from '$shared/types';
+import { type ILastBlockHeader } from '$shared/types';
 import { HatchingAnimalsParams } from '$shared/types/animals';
 
 import { useBreedingDucks } from '$/hooks/animals/useBreeding';
@@ -14,7 +14,7 @@ import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
 import babyDuckService from '$/services/api/baby-duck';
 
 interface PageData {
-    hatchingDucks: HatchingDuckParams[] | undefined;
+    hatchingDucks: HatchingAnimalsParams[] | undefined;
     breedingDucks: HatchingAnimalsParams[] | undefined;
     lastBlock: ILastBlockHeader | undefined | null;
     loading: boolean;

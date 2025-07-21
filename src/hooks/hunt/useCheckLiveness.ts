@@ -1,25 +1,18 @@
-import { useQuery, UseQueryResult } from 'react-query';
+import { useQuery } from '@tanstack/react-query';
 
 import useAuth from '$/hooks/useAuth';
 import duckHuntService from '$/services/api/duck-hunt';
-import { LivenessCheck } from '$/types/hunt';
 
 export const checkLivenessQueryKey = (userAddress: addressId): string[] => ['hunt-check-liveness', userAddress];
 
-function useCheckLiveness({
-    isLivenessVerificationEnabled,
-}: {
-    isLivenessVerificationEnabled: boolean;
-}): UseQueryResult<LivenessCheck> {
+function useCheckLiveness({ isLivenessVerificationEnabled }: { isLivenessVerificationEnabled: boolean }) {
     const { userAddress } = useAuth();
 
-    return useQuery(
-        checkLivenessQueryKey(userAddress),
-        async () => duckHuntService.checkLiveness({ address: userAddress }),
-        {
-            enabled: !!userAddress && isLivenessVerificationEnabled,
-        },
-    );
+    return useQuery({
+        queryKey: checkLivenessQueryKey(userAddress),
+        queryFn: async () => duckHuntService.checkLiveness({ address: userAddress }),
+        enabled: !!userAddress && isLivenessVerificationEnabled,
+    });
 }
 
 export default useCheckLiveness;

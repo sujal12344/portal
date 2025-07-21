@@ -202,12 +202,12 @@ class FrontendDuckHuntService extends CommonThirdPartyService {
         authSignature: AuthSignature;
         from?: string;
         to?: string;
-    }): Promise<AdminEgg[]> => {
+    }) => {
         const url = isAddress(userAddressOrDeviceId)
             ? `${API_URL}/hunt/v1/address/${userAddressOrDeviceId}/eggs`
             : `${API_URL}/hunt/v1/devices/${userAddressOrDeviceId}/eggs`;
 
-        const { data } = await helperService.http.get<AdminEgg[]>(url, {
+        const { data } = await helperService.http.get<{ eggs: AdminEgg[]; next?: string; prev?: string }>(url, {
             params: {
                 ...this.getAuthParams(authSignature),
                 from,
@@ -263,10 +263,10 @@ class FrontendDuckHuntService extends CommonThirdPartyService {
     }: {
         date?: string;
         authSignature: AuthSignature;
-    }): Promise<AdminHuntDailyCaughtEggsReward | null> => {
+    }): Promise<AdminHuntDailyCaughtEggsReward | undefined> => {
         const url = `${API_URL}/hunt/v1/egg-reward/${date}`;
 
-        const { data } = await helperService.http.get<AdminHuntDailyCaughtEggsReward | null>(url, {
+        const { data } = await helperService.http.get<AdminHuntDailyCaughtEggsReward | undefined>(url, {
             params: this.getAuthParams(authSignature),
         });
 

@@ -1,15 +1,16 @@
-import { useQuery, UseQueryResult } from 'react-query';
+import { useQuery } from '@tanstack/react-query';
 
 import { ONE_SECOND } from '$shared/constants';
-import type { ITurtlesDetails } from '$shared/types';
 
 import turtlesService from '$/services/api/turtles';
 import { isAssetId } from '$/utils/assets';
 
 const turtleDetailsQueryKey = (nftId: turtleId): string[] => ['turtle-details', nftId];
 
-const useTurtleDetailsV2 = (nftId: string): UseQueryResult<ITurtlesDetails> =>
-    useQuery(turtleDetailsQueryKey(nftId), async () => turtlesService.fetchOneTurtleDetails(nftId), {
+const useTurtleDetailsV2 = (nftId: string) =>
+    useQuery({
+        queryKey: turtleDetailsQueryKey(nftId),
+        queryFn: async () => turtlesService.fetchOneTurtleDetails(nftId),
         enabled: isAssetId(nftId),
         staleTime: 20 * ONE_SECOND,
     });

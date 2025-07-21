@@ -1,4 +1,4 @@
-import { useQuery, UseQueryResult } from 'react-query';
+import { useQuery, UseQueryResult } from '@tanstack/react-query';
 
 import { getAddress } from '$shared/domain/constants';
 
@@ -44,6 +44,9 @@ const AMMTokens = async () => {
     return poolArray;
 };
 const useAMMTokens = (): UseQueryResult<Array<{ address: string; details: AMMDetails }>> =>
-    useQuery('AMMTokens', AMMTokens);
+    useQuery({
+        queryKey: ['AMMTokens'],
+        queryFn: AMMTokens,
+    });
 
 export default useAMMTokens;

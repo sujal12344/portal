@@ -1,9 +1,11 @@
-import { useQuery } from 'react-query';
+import { useQuery } from '@tanstack/react-query';
 
 import duckHuntService from '$/services/api/duck-hunt';
 
 const useFetchDuckUnlockTime = (duckId: string, address: string): integer | undefined => {
-    const { data } = useQuery(['unlock-time', address], async () => duckHuntService.fetchDuckUnlockTime(duckId), {
+    const { data } = useQuery({
+        queryKey: ['unlock-time', address],
+        queryFn: async () => duckHuntService.fetchDuckUnlockTime(duckId),
         staleTime: Infinity,
     });
 

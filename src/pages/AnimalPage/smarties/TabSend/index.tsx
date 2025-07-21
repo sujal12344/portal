@@ -1,6 +1,6 @@
 import { FC, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useQueryClient } from 'react-query';
+import { useQueryClient } from '@tanstack/react-query';
 import { useSelector } from 'react-redux';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
 
@@ -56,7 +56,7 @@ const TabSend: FC<PropsTabSend> = ({ animal }) => {
                 );
 
                 await waitForTransaction();
-                await queryClient.invalidateQueries([`${animal}-details`, nftId]);
+                await queryClient.invalidateQueries({ queryKey: [`${animal}-details`, nftId] });
 
                 navigate(getUrl(ROUTES[animal], { nftId, tab: ETurtleTabs.MAIN }));
 

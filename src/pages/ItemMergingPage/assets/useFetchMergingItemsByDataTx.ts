@@ -1,12 +1,13 @@
-import { useQuery } from 'react-query';
+import { useQuery } from '@tanstack/react-query';
 
 import { PropsType, RecipeDataProps, SmartContractDataProps } from './types';
 import artefactService from '$/services/api/artefact';
 
 const useFetchMergingItemsByDataTx = (): { data: RecipeDataProps[] | []; isFetched: boolean } => {
-    const { data = [], isFetched } = useQuery(['merging-items', 'available'], async () =>
-        artefactService.fetchDataMatch('.*(merge_).*'),
-    );
+    const { data = [], isFetched } = useQuery({
+        queryKey: ['merging-items', 'available'],
+        queryFn: async () => artefactService.fetchDataMatch('.*(merge_).*'),
+    });
 
     const relevantKeys = new Set<keyof PropsType>([
         'baseItem',

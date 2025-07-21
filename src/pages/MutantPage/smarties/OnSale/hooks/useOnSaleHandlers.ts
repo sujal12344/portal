@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { useQueryClient } from 'react-query';
+import { useQueryClient } from '@tanstack/react-query';
 import { useSelector } from 'react-redux';
 import { useNavigate, useLocation, useParams } from 'react-router-dom';
 
@@ -62,7 +62,7 @@ const useOnSaleHandlers = (): TUseOnSaleHandlers => {
             );
 
             await waitForTransaction();
-            await queryClient.invalidateQueries(['mutant-details', nftId]);
+            await queryClient.invalidateQueries({ queryKey: ['mutant-details', nftId] });
 
             showSuccessMessage(t, 'auction.canceled_auction');
         } catch (err) {
@@ -96,7 +96,7 @@ const useOnSaleHandlers = (): TUseOnSaleHandlers => {
             );
 
             await waitForTransaction();
-            await queryClient.invalidateQueries(['mutant-details', nftId]);
+            await queryClient.invalidateQueries({ queryKey: ['mutant-details', nftId] });
 
             showSuccessMessage(t, 'auction.bid_accepted');
         } catch (err) {
@@ -120,7 +120,7 @@ const useOnSaleHandlers = (): TUseOnSaleHandlers => {
             );
 
             await waitForTransaction();
-            await queryClient.invalidateQueries(['duck-details', nftId]);
+            await queryClient.invalidateQueries({ queryKey: ['mutant-details', nftId] });
             const route = selectRoute(nftId, isDuck, isTurtle);
             navigate(route);
 

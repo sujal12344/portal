@@ -129,11 +129,11 @@ const HuntDailyCaughtEggsTableRow = ({
                                 </Button>
                             )}
                             {user.trustworthy ? (
-                                <Button color="darkGray" onClick={toggleAddressTrust}>
+                                <Button color="darkGray" onClick={async () => toggleAddressTrust()}>
                                     Distrust
                                 </Button>
                             ) : (
-                                <Button color="green" onClick={toggleAddressTrust}>
+                                <Button color="green" onClick={async () => toggleAddressTrust()}>
                                     Trust
                                 </Button>
                             )}
@@ -197,11 +197,11 @@ const HuntDailyCaughtEggsTableRow = ({
                             !linkToPlayerInfo && (
                                 <div className={st.buttons}>
                                     {user.referrerTrustworthy ? (
-                                        <Button color="darkGray" onClick={toggleReferrerAddressTrust}>
+                                        <Button color="darkGray" onClick={async () => toggleReferrerAddressTrust()}>
                                             Distrust
                                         </Button>
                                     ) : (
-                                        <Button color="green" onClick={toggleReferrerAddressTrust}>
+                                        <Button color="green" onClick={async () => toggleReferrerAddressTrust()}>
                                             Trust
                                         </Button>
                                     )}

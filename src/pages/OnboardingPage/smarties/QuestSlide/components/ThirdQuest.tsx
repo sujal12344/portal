@@ -53,7 +53,7 @@ const ThirdQuest = (): JSX.Element => {
                     <LoginWarning />
                     {userAddress && (
                         <div className={st.cardContainer}>
-                            <BuyDucklingCard authType={authType} setLastProof={setLastProof} questData={questData} />
+                            <BuyDucklingCard authType={authType} setLastProof={setLastProof} questData={!!questData} />
                         </div>
                     )}
                 </TextBlock>

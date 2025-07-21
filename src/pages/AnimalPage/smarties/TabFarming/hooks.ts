@@ -1,6 +1,6 @@
 import { useContext } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useQueryClient } from 'react-query';
+import { useQueryClient } from '@tanstack/react-query';
 import { useNavigate, useParams } from 'react-router-dom';
 import { AnimalCalls, AnimalType } from '$shared/types/animals';
 
@@ -53,7 +53,7 @@ const useFarmingHandlers = (animalType: AnimalType): { handleSend: () => void; h
             );
 
             await waitForTransaction();
-            await queryClient.invalidateQueries([`${animalType.toLowerCase()}-details`, nftId]);
+            await queryClient.invalidateQueries({ queryKey: [`${animalType.toLowerCase()}-details`, nftId] });
 
             navigate(getUrl(ROUTES[animalType], { nftId, tab: ETurtleTabs.MAIN }));
 
