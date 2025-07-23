@@ -107,7 +107,9 @@ jobs:
 
       - name: Run check 
         continue-on-error: true
-        run: yarn i18n:check --locales public/locales/ -s en -f i18next -u src/
+        run: | 
+          export NODE_OPTIONS=--max_old_space_size=8192
+          yarn i18n:check --locales public/locales/ -s en -f i18next -u src/
 
   image-lint:
     name: Image eslint
