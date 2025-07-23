@@ -101,6 +101,10 @@ export class ApiService {
 
         try {
             const { data } = await axios.get<ApiDuckEntity>(`${BACKEND_URL}/api/v2/ducks/${duckId}`);
+            if (!data.entity.huntPower) {
+                data.entity.huntPower = data.entity.rarity;
+                data.entity.rarity = data.entity.oldRarity;
+            }
             return data.entity;
         } catch (e) {
             log('[ERROR][GET DUCK DETAILS V2]', e);

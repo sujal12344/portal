@@ -55,6 +55,7 @@ export interface ApiDuckV2 {
     locks: NftLocks[];
     huntPower: number | undefined;
     issueTimestamp: number | undefined;
+    createdAt: number | undefined;
 }
 
 export interface ApiDuckEntity {

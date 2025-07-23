@@ -16,6 +16,7 @@ export type DuckLike = {
     issueTimestamp: number;
     huntPower: number;
     owner: string;
+    createdAt?: number;
 };
 
 class DucksEndpointServices {

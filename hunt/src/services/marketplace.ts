@@ -24,6 +24,7 @@ class MarketplaceService {
                 issueTimestamp: duck.issueTimestamp,
                 canBreed: duckProps[duck.assetId]?.canBreed,
                 huntPower: duckProps[duck.assetId]?.rarity,
+                createdAt: duck.issueTimestamp,
             };
 
             const [totalCapacity, dailyCapacity] = await Promise.all([

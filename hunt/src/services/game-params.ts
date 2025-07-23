@@ -7,8 +7,9 @@ type DuckLike = {
     assetId: string;
     name: string;
     canBreed: boolean;
-    issueTimestamp: number;
+    createdAt?: number;
     huntPower?: number;
+    issueTimestamp?: number;
 };
 
 class GameParamsServices {
@@ -23,6 +24,7 @@ class GameParamsServices {
         const generations = getIsDuckBonusesEnabled
             ? GameParamsServices.DUCK_GENERATIONS_NEW
             : GameParamsServices.DUCK_GENERATIONS;
+        log('[SPICE_UPGRADE][getGenerationNumber]', duck.name, generationType, getIsDuckBonusesEnabled);
         return generations.indexOf(generationType) + 1; // G = 1, O = 9
     }
 
@@ -52,7 +54,7 @@ class GameParamsServices {
         const getIsDuckBonusesEnabled = appConfigService.getIsDuckBonusesEnabled();
         const generationNumber = this.getGenerationNumber(duck);
         const degradationQuotient = this.getDuckDegrationQuotient(generationNumber);
-        const timeDiff = getTimeDiffInHours(new Date(), new Date(duck.issueTimestamp));
+        const timeDiff = getTimeDiffInHours(new Date(), new Date(duck.createdAt));
 
         // TODO: Remove after testing
         const oldK = 10 / (29 + Math.sqrt((degradationQuotient * timeDiff) / 60) - generationNumber);
@@ -66,7 +68,20 @@ class GameParamsServices {
         const result = huntPowerQuotient * duck.huntPower ** K * spiceBonus;
 
         log('[SPICE_UPGRADE][getDuckDesiredSpice][spiceBonus]', spiceBonus);
-        log('[SPICE_UPGRADE][getDuckDesiredSpice][oldK]', oldK);
+        log(
+            '[SPICE_UPGRADE][getDuckDesiredSpice][oldK]',
+            oldK,
+            degradationQuotient,
+            generationNumber,
+            huntPowerQuotient,
+            canBreedCoefficient,
+            getIsDuckBonusesEnabled,
+            generationNumber,
+            generationCoefficient,
+            timeDiff,
+            duck.createdAt,
+            duck,
+        );
         log('[SPICE_UPGRADE][getDuckDesiredSpice][K]', K);
 
         log('[SPICE_UPGRADE][getDuckDesiredSpice][before]', oldResult, duck.assetId);
@@ -77,7 +92,7 @@ class GameParamsServices {
 
     private getDuckAdditionalSpice(duck: DuckLike, additionalCapacity: number, desiredSpice: number): number {
         const generationNumber = this.getGenerationNumber(duck);
-        const timeDiff = getTimeDiffInHours(new Date(), new Date(duck.issueTimestamp)) ?? 1;
+        const timeDiff = getTimeDiffInHours(new Date(), new Date(duck.createdAt)) ?? 1;
 
         const k = (duck.huntPower * generationNumber * (timeDiff + 1)) / (5000 * timeDiff);
 
