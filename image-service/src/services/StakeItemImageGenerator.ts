@@ -1,6 +1,6 @@
-import { StakingItemProperties } from '../../../types';
-import { AnimalPaths, AnimalSubPaths, FileNames } from '../../../types/animals';
-import { fileResolver, folderContents, readFile } from '../../../utils';
+import { StakingItemProperties } from '../types';
+import { AnimalPaths, AnimalSubPaths, FileNames } from '../types/animals';
+import { fileResolver, folderContents, readFile } from '../utils';
 
 const STAKING_ITEM_PART = (animalPath: AnimalPaths) => folderContents(AnimalSubPaths[animalPath].stakingItemPath);
 

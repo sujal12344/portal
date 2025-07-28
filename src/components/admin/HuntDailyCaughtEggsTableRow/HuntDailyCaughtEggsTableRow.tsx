@@ -55,6 +55,7 @@ const HuntDailyCaughtEggsTableRow = ({
 
     const onBlock = useEffectiveCallback(() => onBlockUser(user));
     const onUnblock = useEffectiveCallback(() => onUnblockUser(user));
+
     const { mutateAsync: toggleAddressTrust } = useToggleAddressTrust(user.userAddress, {
         trustworthy: !user.trustworthy,
     });
@@ -68,6 +69,16 @@ const HuntDailyCaughtEggsTableRow = ({
     const parentReferrer = user?.levelOneReference;
     const rewardReffer = user?.referrerRewardAmount ? user.referrerRewardAmount / DECIMAL.SPICE : 0;
     const parentReferrerPaymentAmount = parentReferrer ? rewardReffer * 0.05 : 0;
+
+    const handleClickAddressTrust = (e: React.SyntheticEvent) => {
+        e.preventDefault();
+        toggleAddressTrust();
+    };
+
+    const handleClickReferrerAddressTrust = (e: React.SyntheticEvent) => {
+        e.preventDefault();
+        toggleAddressTrust();
+    };
 
     return (
         <tr
@@ -129,11 +140,11 @@ const HuntDailyCaughtEggsTableRow = ({
                                 </Button>
                             )}
                             {user.trustworthy ? (
-                                <Button color="darkGray" onClick={async () => toggleAddressTrust()}>
+                                <Button color="darkGray" onClick={handleClickAddressTrust}>
                                     Distrust
                                 </Button>
                             ) : (
-                                <Button color="green" onClick={async () => toggleAddressTrust()}>
+                                <Button color="green" onClick={handleClickAddressTrust}>
                                     Trust
                                 </Button>
                             )}
@@ -197,11 +208,11 @@ const HuntDailyCaughtEggsTableRow = ({
                             !linkToPlayerInfo && (
                                 <div className={st.buttons}>
                                     {user.referrerTrustworthy ? (
-                                        <Button color="darkGray" onClick={async () => toggleReferrerAddressTrust()}>
+                                        <Button color="darkGray" onClick={handleClickReferrerAddressTrust}>
                                             Distrust
                                         </Button>
                                     ) : (
-                                        <Button color="green" onClick={async () => toggleReferrerAddressTrust()}>
+                                        <Button color="green" onClick={handleClickReferrerAddressTrust}>
                                             Trust
                                         </Button>
                                     )}

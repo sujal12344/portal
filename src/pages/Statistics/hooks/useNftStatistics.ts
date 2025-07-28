@@ -1,4 +1,4 @@
-import { useQuery, type UseQueryResult } from '@tanstack/react-query';
+import { useQuery, type UseQueryResult } from 'react-query';
 
 import { ONE_HOUR } from '$shared/constants';
 import { NftStatistic } from '$shared/types/cache-api';

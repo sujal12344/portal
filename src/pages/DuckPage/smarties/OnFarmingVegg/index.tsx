@@ -45,8 +45,9 @@ const OnFarmingVegg: FC<{ owner: string }> = ({ owner }) => {
                     size="big"
                     onClick={handleClaim}
                 >
-                    {t('main_tab.on_farming.claim_btn_vegg', {
+                    {t('main_tab.on_farming.claim_btn', {
                         value: (getToClaim(veggFarmingParams?.toClaim) / 1e6).toFixed(4),
+                        asset: 'vEGG',
                     })}
                 </Button>
             )}

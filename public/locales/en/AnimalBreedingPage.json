@@ -26,10 +26,11 @@
         },
         "select_animal_modal": {
             "title": "Select a {{animalType}} for breeding",
-            "title_2": "Selecciona una {{animalType}} para criar",
+            "title_2": "Select an {{animalType}} for breeding",
             "mutant_title": "Select a Obstinate Arkimal for breeding",
             "card_button": {
                 "title": "Select a {{animalType}}",
+                "title_2": "Select an {{animalType}}",
                 "mutant_title": "Select an Arkimal"
             }
         }

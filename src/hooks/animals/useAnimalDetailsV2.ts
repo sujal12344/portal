@@ -1,4 +1,4 @@
-import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { useQuery, UseQueryResult } from 'react-query';
 
 import { ONE_MINUTE } from '$shared/constants';
 import { AllAnimalProps, AnimalType } from '$shared/types/animals';
@@ -38,19 +38,22 @@ const changeServiceTypeAnimal = (animal: AnimalType) => {
     }
 };
 
-const useAnimalDetails = (nftId: string, animalType: AnimalType, refetchQuery?: string | number) => {
+const useAnimalDetails = (
+    nftId: string,
+    animalType: AnimalType,
+    refetchQuery?: string | number,
+): UseQueryResult<Exclude<AllAnimalProps, IMutantDetailsLocked | IDuckDetailsLocked>> => {
+    // we exclude this types here because this hook don't add these services.
     const animalService = changeServiceTypeAnimal(animalType);
-    return useQuery({
-        queryKey: animalDetailsQueryKey(nftId, String(refetchQuery)),
-        queryFn: async () =>
-            (await animalService.fetchOneAnimalDetailsV2(nftId)) as Exclude<
-                AllAnimalProps,
-                IMutantDetailsLocked | IDuckDetailsLocked
-            >,
-        enabled: isAssetId(nftId),
-        staleTime: 5 * ONE_MINUTE,
-        placeholderData: !!refetchQuery ? keepPreviousData : undefined,
-    });
+    return useQuery(
+        animalDetailsQueryKey(nftId, String(refetchQuery)),
+        async () => await animalService.fetchOneAnimalDetailsV2(nftId),
+        {
+            enabled: isAssetId(nftId),
+            staleTime: 5 * ONE_MINUTE,
+            keepPreviousData: !!refetchQuery,
+        },
+    );
 };
 
 export default useAnimalDetails;

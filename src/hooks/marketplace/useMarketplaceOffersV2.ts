@@ -2,8 +2,9 @@ import auctionService from '$/services/api/auctions';
 import oracleService from '$/services/api/oracle';
 import pricesAndBalanceService from '$/services/api/prices-and-balance';
 import { EGG_DECIMALS, ONE_MINUTE } from '$shared/constants';
+import { ICachedMarketplace } from '$shared/types';
 import { ICachedMarketplaceDuckV2, IDuckStrategy } from '$shared/types/marketplaces';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, UseQueryResult } from 'react-query';
 import farmingService from '$/services/api/farming';
 import { fixFloat } from '$/utils/formatNumber';
 import duckHuntService from '$/services/api/duck-hunt';
@@ -87,13 +88,13 @@ const getDucksMarketplaceStrategy = async (
 
 export const marketplaceOffersQueryKeyV2 = ['marketplace-offers-v2'];
 
-const useMarketplaceOffersV2 = () => {
+const useMarketplaceOffersV2 = (): UseQueryResult<ICachedMarketplace> => {
     const { userAddress } = useAuth();
     const { data: glassesPrice = 0 } = useDappStatic(duckHuntService, 'accessItemPrice');
 
-    return useQuery({
-        queryKey: marketplaceOffersQueryKeyV2,
-        queryFn: async () => {
+    return useQuery(
+        marketplaceOffersQueryKeyV2,
+        async () => {
             const perchFee = await oracleService.getStatic('perchFee');
             const wavesPrice = await pricesAndBalanceService.getWavesPrice();
             const eggPrice = await pricesAndBalanceService.getEggPrice();
@@ -109,8 +110,10 @@ const useMarketplaceOffersV2 = () => {
                 glassesPrice,
             });
         },
-        staleTime: ONE_MINUTE,
-    });
+        {
+            staleTime: ONE_MINUTE,
+        },
+    );
 };
 
 export default useMarketplaceOffersV2;

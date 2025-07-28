@@ -1,4 +1,4 @@
-import { useQuery, UseQueryResult } from '@tanstack/react-query';
+import { useQuery, UseQueryResult } from 'react-query';
 
 import { AnimalType, IAnimalDetailsLocked } from '$shared/types/animals';
 import { singularize } from '$shared/utils';

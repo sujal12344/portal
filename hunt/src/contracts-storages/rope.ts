@@ -4,7 +4,7 @@ import { configService } from '../config/ConfigService';
 import goldenEggRepository from '../repository/golden-eggs';
 import ContractDataStorage from '../structures/ContractDataStorage';
 import type { ContractDataUpdate, RopedEgg } from '../types';
-import huntService from '../HuntService';
+import boostersService from '../BoostersService';
 
 function extractBoosterData(key: string): { userAddress: string; boosterType: string } {
     // Split the key by underscore
@@ -80,7 +80,7 @@ class RopeContractDataStorage extends ContractDataStorage<RopedEgg> {
             ({ key }) => key?.startsWith('booster_'),
             async ({ key, value: boosterId }) => {
                 const { boosterType, userAddress } = extractBoosterData(key);
-                await huntService.activateBooster({
+                await boostersService.activateBooster({
                     userAddress,
                     boosterType,
                     boosterId,

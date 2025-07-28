@@ -1,5 +1,4 @@
 import { FC, useEffect, useState } from 'react';
-import useDappsList from '../../hooks/useDappsList';
 import useWindowSize from '$/hooks/useWindowSize';
 
 import TotalItem from '../TotalItem';
@@ -11,12 +10,14 @@ import { filteredAndSortedDapps, formatDappTitle } from '../../utils';
 import { Trans } from 'react-i18next';
 import { Tooltip } from 'reactstrap';
 import React from 'react';
+import { ADDRESS } from '$shared/constants';
+import { getEnv } from '$shared/utils';
 
 const DappsList: FC = () => {
-    const { data: dapps = {} } = useDappsList();
+    const dapps = ADDRESS[getEnv().toUpperCase()];
     const [currentPage, setCurrentPage] = useState(1);
     const location = useLocation();
-    const [tooltipOpen, setTooltipOpen] = useState(false);
+    const [tooltipOpen, setTooltipOpen] = useState('');
     const { isMobile } = useWindowSize();
     const ITEMS_PER_PAGE = isMobile ? 4 : 12;
 
@@ -33,7 +34,7 @@ const DappsList: FC = () => {
     useEffect(() => {
         if (tooltipOpen) {
             const timer = setTimeout(() => {
-                setTooltipOpen(false);
+                setTooltipOpen('');
             }, 2000);
 
             return () => clearTimeout(timer);
@@ -55,13 +56,13 @@ const DappsList: FC = () => {
                             <TotalItem
                                 title={formatDappTitle(key)}
                                 value={value}
-                                id="address-item"
+                                id={`address-item-${value}`}
                                 onClick={() => {
-                                    setTooltipOpen(true);
+                                    setTooltipOpen(key);
                                     navigator.clipboard.writeText(value);
                                 }}
                             />
-                            <Tooltip target="address-item" isOpen={tooltipOpen}>
+                            <Tooltip target={`address-item-${value}`} isOpen={tooltipOpen === key}>
                                 <Trans i18nKey="tooltips.address_copied" ns="PortfolioPage" />
                             </Tooltip>
                         </React.Fragment>

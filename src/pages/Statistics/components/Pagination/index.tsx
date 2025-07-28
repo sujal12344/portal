@@ -11,7 +11,7 @@ const Pagination = ({
     setCurrentPage: (page: number) => void;
     totalPages: number | undefined;
 }) => {
-    const { t } = useTranslation('StatisticsPage');
+    const { t } = useTranslation(['StatisticsPage', 'translations'], { nsMode: 'fallback' });
 
     const handlePrevPage = () => {
         const newPage = Math.max(currentPage - 1, 1);

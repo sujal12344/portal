@@ -17,7 +17,7 @@ import { getSuccessClaimMessage } from '../config';
 
 const useClaimHandlers = (): (() => void) => {
     const { nftId } = useParams<{ nftId: string }>();
-    const { t } = useTranslation('AnimalPage');
+    const { t } = useTranslation(['AnimalPage', 'translations'], { nsMode: 'fallback' });
 
     const { data } = useMutantDetails(nftId || '');
 

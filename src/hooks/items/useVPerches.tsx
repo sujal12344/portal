@@ -1,5 +1,5 @@
 import React, { FC, useCallback, useEffect, useMemo, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, UseQueryResult } from 'react-query';
 import { useSelector } from 'react-redux';
 
 import { DUCK_COLORS } from '$shared/constants';
@@ -11,21 +11,17 @@ import { authAddressSelector } from '$/store/selectors';
 import useOracleStaticValue from '../oracle/useOracleStaticValue';
 import useDuckDetailsV2 from '../duck/useDuckDetailsV2';
 
-export const useVPerches = () => {
+export const useVPerches = (): UseQueryResult<Record<string, number>> => {
     const address = useSelector(authAddressSelector);
-    return useQuery({
-        queryKey: ['vperches', address],
-        queryFn: async () => veggFarmingService.getEmptyPerches(address),
+    return useQuery(['vperches', address], async () => veggFarmingService.getEmptyPerches(address), {
         staleTime: Infinity,
     });
 };
 
-export const useVPerchPrice = () => {
+export const useVPerchPrice = (): UseQueryResult<eggint> => {
     const address = useSelector(authAddressSelector);
     const { data: vPerchPrice } = useOracleStaticValue('veggPerchFee');
-    return useQuery({
-        queryKey: ['vperch-price', address],
-        queryFn: () => vPerchPrice || null,
+    return useQuery(['vperch-price', address], () => vPerchPrice || null, {
         staleTime: 60000,
     });
 };

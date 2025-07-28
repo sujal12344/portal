@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, UseQueryResult } from 'react-query';
 
 import { IDappAddress } from '$shared/types/burnedEggs';
 
@@ -6,11 +6,7 @@ import AMMPoolService from '$/services/api/AMM-pool';
 
 const ammKey = (): string[] => ['amm-pool'];
 
-const useBurnedAmm = () =>
-    useQuery<IDappAddress[], Error>({
-        queryKey: ammKey(),
-        queryFn: async () => AMMPoolService.fetchAmmPool(),
-        staleTime: Infinity,
-    });
+const useBurnedAmm = (): UseQueryResult<IDappAddress[]> =>
+    useQuery(ammKey(), async () => AMMPoolService.fetchAmmPool(), { staleTime: Infinity });
 
 export default useBurnedAmm;

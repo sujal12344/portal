@@ -19,7 +19,7 @@ const useTasksHandler = (): useTaskHandlerType => {
             const rewardsTasks = await couponsService.getRewardTasks();
             const TasksSwal = withReactContent(Swal);
             TasksSwal.fire({
-                title: t('tasks.title'),
+                title: 'Tasks',
                 html: <Tasks userAddress={userAddress} tasksRewards={rewardsTasks} />,
                 showCloseButton: true,
                 showConfirmButton: false,

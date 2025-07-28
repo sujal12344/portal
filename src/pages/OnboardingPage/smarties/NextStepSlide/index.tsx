@@ -24,7 +24,7 @@ const NextStepSlide = (): JSX.Element => {
                     title={<Trans ns="OnboardingPage" i18nKey="slides.next_step.title" />}
                 >
                     <p>
-                        <Trans i18nKey={'slides.next_step.text_1'} />
+                        <Trans ns="OnboardingPage" i18nKey={'slides.next_step.text_1'} />
                     </p>
                     <br />
                     <div>

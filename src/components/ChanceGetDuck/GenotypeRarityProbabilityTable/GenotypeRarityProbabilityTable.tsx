@@ -1,13 +1,14 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import type { WithRarityParams } from '$shared/types';
 import { PossibleAnimal } from '$shared/types/animals';
 import './GenotypeRarityProbabilityTable.scss';
 
 import Pagination from './Pagination';
 
 interface Props {
-    data: Array<PossibleAnimal & { rarity: number }>;
+    data: Array<PossibleAnimal & WithRarityParams>;
 }
 
 const GenotypeRarityProbabilityTable = ({ data }: Props): JSX.Element => {
@@ -46,6 +47,7 @@ const GenotypeRarityProbabilityTable = ({ data }: Props): JSX.Element => {
             <table className="table rarity-probability-table">
                 <thead>
                     <tr>
+                        {/* <th scope="col"></th> */}
                         <th scope="col">{t('genotype_probabilty_table.genotype')}</th>
                         <th scope="col">{t('genotype_probabilty_table.rarity')}</th>
                         <th scope="col">{t('genotype_probabilty_table.probability')}</th>

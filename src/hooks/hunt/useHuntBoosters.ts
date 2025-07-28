@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query';
+import { useQuery } from 'react-query';
 
 import useAuth from '$/hooks/useAuth';
 import duckHuntService from '$/services/api/duck-hunt';
@@ -8,15 +8,21 @@ export const huntBoostersQueryKey = (address: string): string[] => ['hunt-booste
 
 type TUserBoosters = { [key in HuntBooster['name']]: number };
 
-const useHuntBoosters = () => {
+const useHuntBoosters = (): {
+    totalCount: number;
+    boosters: TUserBoosters;
+    boostersArray: HuntBooster[];
+} => {
     const { userAddress } = useAuth();
 
-    const { data = [] } = useQuery({
-        queryKey: huntBoostersQueryKey(userAddress),
-        queryFn: async () => duckHuntService.fetchHuntBoosters(userAddress),
-        staleTime: 1000,
-        refetchOnMount: false,
-    });
+    const { data = [] } = useQuery(
+        huntBoostersQueryKey(userAddress),
+        async () => duckHuntService.fetchHuntBoosters(userAddress),
+        {
+            staleTime: 1000,
+            refetchOnMount: false,
+        },
+    );
 
     return {
         totalCount: data?.length ?? 0,

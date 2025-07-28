@@ -1,4 +1,4 @@
-import { useQuery, UseQueryResult } from '@tanstack/react-query';
+import { useQuery, UseQueryResult } from 'react-query';
 
 import { AnimalType, IAnimalDetailsV2 } from '$shared/types/animals';
 import { IDuckDetailsV2 } from '$shared/types/ducks';
@@ -11,68 +11,49 @@ import turtlesService from '$/services/api/turtles';
 import eaglesService from '$/services/api/eagles';
 import useFeatureFlag from '$/hooks/features/useFeatureFlag';
 
+const serviceMap = {
+    [AnimalType.DUCKS]: ducksService,
+    [AnimalType.TURTLES]: turtlesService,
+    [AnimalType.CANINES]: caninesService,
+    [AnimalType.FELINES]: felinesService,
+    [AnimalType.EAGLES]: eaglesService,
+};
+
 const useFetchAnimalsToBreeding = (
     animalType: AnimalType,
     address: string,
-    shelf: number | undefined,
-    claimedNftsId?: string[],
+    claimedNftsId: string[] = [],
 ): UseQueryResult<Array<IDuckDetailsV2 | ITurtleDetailsV2 | IAnimalDetailsV2> | null> => {
     const isMutantCanineEnabled = useFeatureFlag('MUTANT_CANINE_ENABLED');
     const isMutantFelineEnabled = useFeatureFlag('MUTANT_FELINE_ENABLED');
     const isMutantEagleEnabled = useFeatureFlag('MUTANT_EAGLE_ENABLED');
-    let animals: Promise<Array<IDuckDetailsV2 | ITurtleDetailsV2 | IAnimalDetailsV2>> | null = null;
-    switch (animalType) {
-        case AnimalType.DUCKS:
-            animals = ducksService
-                .fetchFreeDucksBreeding(address)
-                .then((ducks) => ducks.filter((duck) => !duck.genotype.endsWith('O')));
-            break;
-        case AnimalType.TURTLES:
-            animals = turtlesService
-                .fetchFreeTurtlesBreeding(address)
-                .then((turtles) => turtles.filter((turtle) => !turtle.genotype.endsWith('O')));
-            break;
-        case AnimalType.CANINES:
-            animals = caninesService
-                .fetchFreeAnimalsBreeding(address)
-                .then((canines) => canines.filter((canine) => !canine.genotype.endsWith('O')));
-            break;
-        case AnimalType.FELINES:
-            animals = felinesService
-                .fetchFreeAnimalsBreeding(address)
-                .then((felines) => felines.filter((feline) => !feline.genotype.endsWith('O')));
-            break;
-        case AnimalType.EAGLES:
-            animals = eaglesService
-                .fetchFreeAnimalsBreeding(address)
-                .then((eagles) => eagles.filter((eagle) => !eagle.genotype.endsWith('O')));
-            break;
-        case AnimalType.MUTANTS:
-            animals = Promise.all([
-                ducksService.fetchFreeDucksBreeding(address, 'O'),
-                turtlesService.fetchFreeTurtlesBreeding(address, 'O'),
-                isMutantCanineEnabled ? caninesService.fetchFreeAnimalsBreeding(address, 'O') : Promise.resolve([]),
-                isMutantFelineEnabled ? felinesService.fetchFreeAnimalsBreeding(address, 'O') : Promise.resolve([]),
-                isMutantEagleEnabled ? eaglesService.fetchFreeAnimalsBreeding(address, 'O') : Promise.resolve([]),
-            ]).then((results) =>
-                results
+
+    return useQuery(
+        ['animal-to-breeding-query-key', animalType, claimedNftsId?.join(',')],
+        async () => {
+            if (animalType === AnimalType.MUTANTS) {
+                const promises = [
+                    ducksService.fetchFreeAnimalsBreeding(address, 'O'),
+                    turtlesService.fetchFreeAnimalsBreeding(address, 'O'),
+                    isMutantCanineEnabled ? caninesService.fetchFreeAnimalsBreeding(address, 'O') : Promise.resolve([]),
+                    isMutantFelineEnabled ? felinesService.fetchFreeAnimalsBreeding(address, 'O') : Promise.resolve([]),
+                    isMutantEagleEnabled ? eaglesService.fetchFreeAnimalsBreeding(address, 'O') : Promise.resolve([]),
+                ];
+                const results = await Promise.all(promises);
+                return results
                     .flat()
                     .filter((animal) => animal.genotype.endsWith('O'))
-                    .sort((a, b) => a.type.localeCompare(b.type)),
-            );
-            break;
-        default:
-            animals = ducksService
-                .fetchFreeDucksBreeding(address)
-                .then((ducks) => ducks.filter((duck) => !duck.genotype.endsWith('O')));
-            break;
-    }
+                    .sort((a, b) => a.type.localeCompare(b.type));
+            }
 
-    return useQuery({
-        queryKey: ['animal-to-breeding-query-key', animalType, shelf, claimedNftsId],
-        queryFn: async () => animals,
-        staleTime: Infinity,
-    });
+            const service = serviceMap[animalType];
+            const animals = await service.fetchFreeAnimalsBreeding(address);
+            return animals.filter((animal) => !animal.genotype.endsWith('O'));
+        },
+        {
+            staleTime: Infinity,
+        },
+    );
 };
 
 export default useFetchAnimalsToBreeding;

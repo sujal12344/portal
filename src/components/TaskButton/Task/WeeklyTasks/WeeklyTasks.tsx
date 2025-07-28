@@ -31,6 +31,8 @@ const WeeklyTasks = ({ userAddress, tasksRewards }: DailyTasksProps): React.Reac
         const grouped: Record<string, Record<string, number | boolean | string>> = {};
         const weeklyTasks: { name: string; text: string; reward: number; total: number; textSize?: TextSize }[] = [];
 
+        const currentLang = localStorage.getItem('i1nextlang') || 'en';
+
         scData.forEach((item) => {
             const keyWithoutPrefix = item.key.replace(/^TASK_/, '');
             const keyParts = keyWithoutPrefix.split('_');
@@ -66,34 +68,34 @@ const WeeklyTasks = ({ userAddress, tasksRewards }: DailyTasksProps): React.Reac
 
             if (task['enabled'] !== true) return;
 
-            if (lang !== 'en') {
+            if (currentLang !== 'en') {
                 delete task[`text_weekly_en`];
             }
-            if (lang !== 'ru') {
+            if (currentLang !== 'ru') {
                 delete task[`text_weekly_ru`];
             }
-            if (lang !== 'es') {
+            if (currentLang !== 'es') {
                 delete task[`text_weekly_es`];
             }
 
-            task['text'] = task[`text_${lang}`] || task['text'];
+            task['text'] = task[`text_${currentLang}`] || task['text'];
 
             const isWeekly = task['reward_weekly'] !== undefined;
 
             if (isWeekly) {
                 let size: string = 'medium';
 
-                if (task[`text_weekly_${lang}`]) {
-                    task[`text_weekly_${lang}`] = String(task[`text_weekly_${lang}`]).replace(
+                if (task[`text_weekly_${currentLang}`]) {
+                    task[`text_weekly_${currentLang}`] = String(task[`text_weekly_${currentLang}`]).replace(
                         '{{reward}}',
                         String(Number(task['reward_weekly'] || 0) / 1e8),
                     );
 
-                    size = String(task[`text_daily_${lang}`]).length > 80 ? 'small' : 'medium';
+                    size = String(task[`text_daily_${currentLang}`]).length > 80 ? 'small' : 'medium';
                 }
                 weeklyTasks.push({
                     name: baseKey,
-                    text: String(task[`text_weekly_${lang}`]),
+                    text: String(task[`text_weekly_${currentLang}`]),
                     reward: Number(task['reward_weekly']),
                     total: 7,
                     textSize: size as TextSize,

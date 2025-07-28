@@ -106,7 +106,7 @@ class FrontendDucksService extends CommonDucksService {
 
     fetchOneAnimalDetailsV2 = async (nftId: string) => this.fetchOneDuckDetailsV2(nftId);
 
-    fetchFreeDucksBreeding = async (address: addressId, generation?: string): Promise<IDuckDetailsV2[]> => {
+    fetchFreeAnimalsBreeding = async (address: addressId, generation?: string): Promise<IDuckDetailsV2[]> => {
         if (!isAddress(address)) {
             return [];
         }

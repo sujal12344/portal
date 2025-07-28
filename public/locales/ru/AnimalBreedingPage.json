@@ -30,6 +30,7 @@
             "mutant_title": "Выберите Упрямого Аркимала для разведения",
             "card_button": {
                 "title": "Выберите {{animalType}}",
+                "title_2": "Выберите {{animalType}}",
                 "mutant_title": "Выберите Аркимала"
             }
         }

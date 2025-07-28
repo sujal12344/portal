@@ -32,11 +32,10 @@ import { ANIMAL_PREFIXES } from '$shared/enums';
 
 const BreedingButton = ({ path }: { path: string }): JSX.Element => {
     const { t } = useTranslation('AnimalBreedingPage');
-    const { selectedShelf } = useContext(breedingContext);
     const animalName = singularize(path).toUpperCase() as AnimalType;
     const [isLoading, setIsLoading] = useState(false);
     const { authType, userAddress } = useAuth();
-    const { refetch: fetchAnimalsCanBreed } = useFetchAnimalsToBreeding(animalName, userAddress, selectedShelf);
+    const { refetch: fetchAnimalsCanBreed } = useFetchAnimalsToBreeding(animalName, userAddress);
     const { data: mutantIncubationPrice } = useBreedingPriceMutants();
     const discountedPriceObject = useAllBreedingDiscountedPrices();
     const animalPrices = discountedPriceObject[singularize(path)];

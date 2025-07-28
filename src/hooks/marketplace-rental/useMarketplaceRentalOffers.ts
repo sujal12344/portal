@@ -1,7 +1,8 @@
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, UseQueryResult } from 'react-query';
 import { useRecoilValue } from 'recoil';
 
 import { ONE_MINUTE } from '$shared/constants';
+import { ICachedRentalMarketplaceV2 } from '$shared/types/marketplaces';
 
 import usePagination from '$/pages/MarketplaceRental/hooks/usePagination';
 import useSorts from '$/pages/MarketplaceRental/hooks/useSorts';
@@ -17,7 +18,7 @@ export const getMarketplaceOffersQueryKey = (
     filters: Filters & { currentPage: number; userAddress: string },
 ): [string, Filters & { currentPage: number }] => [marketplaceOffersQueryKey[0], filters];
 
-const useMarketplaceRentalOffers = () => {
+const useMarketplaceRentalOffers = (): UseQueryResult<ICachedRentalMarketplaceV2> => {
     const filters = useRecoilValue(filtersAtomSelector);
     const { currentParam } = useSorts('orderBy');
     const { currentParam: currentPage = 1 } = usePagination('page');
@@ -29,11 +30,13 @@ const useMarketplaceRentalOffers = () => {
         orderByAsc: orderDirection === OrderDirection.ASC,
     };
 
-    return useQuery({
-        queryKey: getMarketplaceOffersQueryKey({ userAddress, ...filters, ...sort, currentPage }),
-        queryFn: async () => auctionService.fetchCachedMarketplaceRental(userAddress, filters, sort, currentPage),
-        staleTime: ONE_MINUTE,
-    });
+    return useQuery(
+        getMarketplaceOffersQueryKey({ userAddress, ...filters, ...sort, currentPage }),
+        async () => auctionService.fetchCachedMarketplaceRental(userAddress, filters, sort, currentPage),
+        {
+            staleTime: ONE_MINUTE,
+        },
+    );
 };
 
 export default useMarketplaceRentalOffers;

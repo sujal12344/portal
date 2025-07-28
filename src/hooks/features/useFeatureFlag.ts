@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery } from 'react-query';
 
 import { FEATURE, type FeatureKey } from '$shared/constants';
 
@@ -17,12 +17,14 @@ function useFeatureFlag(
     featureKey: FeatureKey,
     { defaultValue, withLoading }: { defaultValue?: boolean; withLoading?: true } = {},
 ): boolean | Return {
-    const { data = defaultFeatures, isLoading } = useQuery({
-        queryKey: ['features'],
-        queryFn: async () => featuresService.getActiveFeatures(),
-        staleTime: 20000,
-        refetchOnMount: false,
-    });
+    const { data = defaultFeatures, isLoading } = useQuery(
+        ['features'],
+        async () => featuresService.getActiveFeatures(),
+        {
+            staleTime: 20000,
+            refetchOnMount: false,
+        },
+    );
 
     return useMemo(() => {
         if (isLoading && defaultValue != null) {

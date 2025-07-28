@@ -18,7 +18,7 @@ import { useOwnedByCurrentAddress } from '../../hooks';
 import OnFarming from '../OnFarming';
 import st from './TabMain.module.scss';
 import { getActions, getStatistics } from './config';
-import { QueryObserverResult } from '@tanstack/react-query';
+import { QueryObserverResult } from 'react-query';
 import { useRecoilState } from 'recoil';
 import { animalPageRefetchAtom } from '../../config';
 

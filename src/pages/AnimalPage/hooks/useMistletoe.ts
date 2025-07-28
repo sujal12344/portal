@@ -1,5 +1,5 @@
 import accountBoosterService from '$/services/api/account-boosters';
-import { useQuery, UseQueryResult } from '@tanstack/react-query';
+import { useQuery, UseQueryResult } from 'react-query';
 
 const useMistletoe = (userAddress: string): UseQueryResult<boolean> => {
     return useQuery({

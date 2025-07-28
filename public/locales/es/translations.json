@@ -38,9 +38,7 @@
         "bridge": "Units Puente"
     },
     "tasks": {
-        "title": "Tareas",
-        "daily": "Diarias",
-        "weekly": "Semanales"
+        "title": "Tasks"
     },
     "metaverse": {
         "title": "Juegue&Gané",
@@ -539,8 +537,6 @@
     },
     "jackpot": {
         "title": "Todos los Jackpots",
-        "noData": "No hay Jackpots disponibles",
-        "details": "Detalles",
-        "search_placeholder": "Buscar por nombre o tipo..."
+        "noData": "No hay Jackpots disponibles"
     }
 }

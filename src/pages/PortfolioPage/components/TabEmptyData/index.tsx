@@ -43,9 +43,10 @@ const TabEmptyData = ({ isError, currentRoute }: Props): JSX.Element => {
             {questDataRes?.length < 9 && (
                 <WelcomeLink
                     href={generatePath(ROUTES.ONBOARDING)}
-                    title="portfolio.empty.onboarding"
+                    title="empty.onboarding"
                     icon={zeusJackpotDuck}
                     color="green"
+                    ns="PortfolioPage"
                 />
             )}
             <WelcomeLink

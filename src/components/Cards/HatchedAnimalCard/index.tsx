@@ -91,7 +91,7 @@ const HatchedAnimalCard: FC<IProps> = ({
                 ),
                 confirmButtonText: `${t('check_nft')} ${t(`animals.${animalType.toLowerCase()}`).toLowerCase()}`,
                 showDenyButton: true,
-                denyButtonText: t('breeding_vaccine.close'),
+                denyButtonText: t('common.close'),
                 className: 'swal-modal-footer-blue-center',
             })?.then((value) => {
                 switch (value?.isConfirmed) {

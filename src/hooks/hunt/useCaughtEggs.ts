@@ -1,4 +1,6 @@
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, UseQueryResult } from 'react-query';
+
+import { AdminEgg } from '$shared/types';
 
 import useAuth from '$/hooks/useAuth';
 import duckHuntService from '$/services/api/duck-hunt';
@@ -22,12 +24,12 @@ const useCaughtEggs = ({
     from?: string;
     to?: string;
     userAddressOrDeviceId?: addressId | string;
-}) => {
+}): UseQueryResult<{ eggs: AdminEgg[]; next: string; prev: string }> => {
     const { requireSignature, publicKey } = useAuth();
 
-    return useQuery({
-        queryKey: caughtEggsByPeriodQueryKey({ from, to, userAddressOrDeviceId }),
-        queryFn: async () => {
+    return useQuery(
+        caughtEggsByPeriodQueryKey({ from, to, userAddressOrDeviceId }),
+        async () => {
             const { signature, timestamp } = await requireSignature();
 
             return duckHuntService.fetchCaughtEggs({
@@ -37,14 +39,15 @@ const useCaughtEggs = ({
                 authSignature: { publicKey, signature, timestamp },
             });
         },
-        throwOnError: (e: Error) => {
-            showErrorMessage(null, e?.message, e);
-            return false;
+        {
+            onError: (e: Error) => {
+                showErrorMessage(null, e?.message, e);
+            },
+            refetchOnMount: false,
+            staleTime: Infinity,
+            enabled: !!publicKey && !!userAddressOrDeviceId,
         },
-        refetchOnMount: false,
-        staleTime: Infinity,
-        enabled: !!publicKey && !!userAddressOrDeviceId,
-    });
+    );
 };
 
 export default useCaughtEggs;

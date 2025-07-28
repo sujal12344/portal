@@ -10,6 +10,7 @@ import {
 import apiService from './ApiService';
 import appConfigService from './AppConfigService';
 import sentryLoggerService, { SentryLoggingTags } from './LoggerService';
+import rewardsService from './RewardsService';
 import userService from './UserService';
 import { configService } from './config/ConfigService';
 import { IDuck, LocationTypesEnum } from './config/types';
@@ -33,10 +34,6 @@ import userLocationsService from './services/user-locations';
 import { AuthorizationException, RequestException } from './structures/exceptions';
 import { BlockHeader, ContractDataUpdate } from './types';
 import { getRandomInteger, getRandomValue, getTimeDiffInHours, log, measureTimeSpent, randomFromSeed } from './utils';
-import userLocationsRepository from './repository/user-locations';
-import { BoosterTypeEnum, TINSEL_LAY_AMOUNT } from './types/boosters';
-import boostersRepository from './repository/boosters';
-import rewardsService from './RewardsService';
 
 const HUNT_DAPP_ADDRESS = configService.getValue('HUNT_DAPP');
 
@@ -213,70 +210,59 @@ export class HuntService {
         }
     }
 
-    async generateEggsForDuckWithoutChecks(
-        ducks: IDuck[],
-        blockchainEntropyHeader: BlockHeader,
-        generatingEggsAmount: number,
-    ) {
+    async generateEggsForDuckWithoutChecks(duck: IDuck, blockchainEntropyHeader: BlockHeader) {
         try {
-            const allEggsToInsert = [];
-
-            for (const duck of ducks) {
-                const totalCapacity = await gameParamsServices.getDuckTotalCapacity(duck);
-                const duckLaidEggs = await goldenEggRepository.getDuckLaidEggsCount(duck);
-                const duckCapacityLeft = totalCapacity - duckLaidEggs;
-
-                if (duckCapacityLeft <= 0) {
-                    console.log('no capacity for duck', duck.assetId);
-                    continue;
-                }
-                const eggsToGenerate = Math.min(duckCapacityLeft, generatingEggsAmount);
-                for (let i = 0; i < eggsToGenerate; i++) {
-                    const randomCoefficient = randomFromSeed({
-                        seed: getRandomInteger(duck.owner + duck.assetId, blockchainEntropyHeader, 4),
-                        min: 0.5,
-                        max: 1,
-                    });
-                    const validityLengthMs = Math.round(
-                        25 * Math.pow(duck.huntPower, 0.75 * randomCoefficient) * 60 * 1000,
-                    );
-
-                    if (!duck.nextLocation || !duck.currentLocation) {
-                        continue;
-                    }
-
-                    const coordinates: [number, number] = [...duck.nextLocation.coordinates];
-                    const location = {
-                        type: LocationTypesEnum.Point,
-                        coordinates,
-                    };
-                    const virtualLocations = [location];
-                    allEggsToInsert.push({
-                        eggId: `${duck.owner}-${duck.assetId}-${blockchainEntropyHeader.height}-${blockchainEntropyHeader.VRF}${(+new Date()).toString(36)}-${i}`,
-                        createdByDuckId: duck.assetId,
-                        createdByUserAddress: duck.owner,
-                        createdAt: new Date(),
-                        validTill: new Date(Date.now() + validityLengthMs),
-                        opened: false,
-                        tinsel: true,
-                        location,
-                        virtualLocations,
-                        virtualLocationsMultiPoint: {
-                            type: LocationTypesEnum.MultiPoint,
-                            coordinates: [coordinates],
-                        },
-                    });
-                }
+            const totalCapacity = await gameParamsServices.getDuckTotalCapacity(duck);
+            const duckLaidEggs = await goldenEggRepository.getDuckLaidEggsCount(duck);
+            if (totalCapacity - duckLaidEggs <= 0) {
+                console.log('no capacity for duck', duck.assetId);
+                return;
             }
 
-            if (allEggsToInsert.length > 0) {
-                await goldenEggRepository.bulkCreate(allEggsToInsert);
-                console.log(`${allEggsToInsert.length} eggs created in bulk for all ducks`);
+            const randomCoefficient = randomFromSeed({
+                seed: getRandomInteger(duck.owner + duck.assetId, blockchainEntropyHeader, 4),
+                min: 0.5,
+                max: 1,
+            });
+            console.log('validity length', duck.huntPower, randomCoefficient);
+            const validityLengthMs = Math.round(25 * Math.pow(duck.huntPower, 0.75 * randomCoefficient) * 60 * 1000);
+
+            if (!duck.nextLocation || !duck.currentLocation) {
+                return;
             }
+
+            const coordinates: [number, number] = [...duck.nextLocation.coordinates];
+            const location = {
+                type: LocationTypesEnum.Point,
+                coordinates,
+            };
+            const virtualLocations = [location];
+            await goldenEggRepository
+                .create({
+                    eggId: `${duck.owner}-${duck.assetId}-${blockchainEntropyHeader.height}-${
+                        blockchainEntropyHeader.VRF
+                    }${(+new Date()).toString(36)}`,
+                    createdByDuckId: duck.assetId,
+                    createdByUserAddress: duck.owner,
+                    createdAt: new Date(),
+                    validTill: new Date(Date.now() + validityLengthMs),
+                    opened: false,
+                    tinsel: true,
+                    location,
+                    virtualLocations,
+                    virtualLocationsMultiPoint: {
+                        type: LocationTypesEnum.MultiPoint,
+                        coordinates: [coordinates],
+                    },
+                })
+                .catch((e) => {
+                    console.log('error laying egg', e);
+                });
+            console.log('egg created');
         } catch (e) {
             sentryLoggerService.captureException(e, {
                 extra: {
-                    message: `Cannot generate GoldenEggs for ducks`,
+                    message: `Cannot generate GoldenEggs for duck ${duck.assetId}`,
                 },
             });
         }
@@ -299,32 +285,21 @@ export class HuntService {
         }
     }
 
-    async generateEggForUserDucks(userAddress: string, generatingEggsAmount: number) {
+    async generateEggForUserDucks(userAddress: string) {
         try {
             const blockchainEntropyHeader = await blockchainService.getEntropyBlockHeader();
 
             const ducks = await ducksStorage.getOwnedByUser(userAddress);
-            console.log('generating eggs for user', userAddress, 'ducks count:', ducks.length);
 
-            await this.generateEggsForDuckWithoutChecks(ducks, blockchainEntropyHeader, generatingEggsAmount).catch(
-                (e) => console.error('error laying egg', e),
-            );
+            for (let i = 0; i < ducks.length; i++) {
+                const duck = ducks[i];
+                console.log(`lay egg for duck: ${i + 1} / ${ducks.length}`);
+                await this.generateEggsForDuckWithoutChecks(duck, blockchainEntropyHeader).catch((e) =>
+                    console.log('error laying egg', e),
+                );
+            }
         } catch (e) {
             log('[ERROR][GENERATE EGGS]', e);
-        }
-    }
-
-    async activateBooster({ userAddress, boosterId, boosterType }) {
-        const { location } = await userLocationsRepository.getUserLastLocation(userAddress);
-
-        await boostersRepository.activateBooster({ boosterId, location });
-
-        if (boosterType === BoosterTypeEnum.Snowball) {
-            await goldenEggRepository.freezeEggsInLocation({ boosterId, location });
-        }
-
-        if (Object.keys(TINSEL_LAY_AMOUNT).includes(boosterType)) {
-            await huntService.generateEggForUserDucks(userAddress, TINSEL_LAY_AMOUNT[boosterType]);
         }
     }
 
@@ -349,8 +324,6 @@ export class HuntService {
             log('No last active users found, skipping virtual locations generation');
             return;
         }
-        const bulkUpdates = [];
-
         for (const egg of eggsWithoutVirtualLocations) {
             const virtualLocationsCount = egg.virtualLocations.length;
             const knownUserLocations = [];
@@ -389,14 +362,7 @@ export class HuntService {
                     coordinates: move(userLocationToAdd.location.coordinates, distance, angle),
                 });
             }
-            bulkUpdates.push({
-                eggId: egg.eggId,
-                virtualLocations: egg.virtualLocations,
-            });
-        }
-
-        if (bulkUpdates.length > 0) {
-            await goldenEggRepository.bulkSetVirtualLocations(bulkUpdates);
+            await goldenEggRepository.setVirtualLocations(egg.eggId, egg.virtualLocations);
         }
     }
 

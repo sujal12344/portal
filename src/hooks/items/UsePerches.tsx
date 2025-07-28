@@ -1,5 +1,5 @@
 import React, { FC, useCallback, useEffect, useMemo, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, UseQueryResult } from 'react-query';
 import { useSelector } from 'react-redux';
 
 import { DUCK_COLORS } from '$shared/constants';
@@ -17,16 +17,12 @@ interface PerchPriceData {
     perchPriceForUser: number;
     saved: number;
 }
-export const usePerches = () => {
+export const usePerches = (): UseQueryResult<Record<string, number>> => {
     const address = useSelector(authAddressSelector);
-    return useQuery({
-        queryKey: ['perches', address],
-        queryFn: async () => farmingService.getEmptyPerches(address),
-        staleTime: Infinity,
-    });
+    return useQuery(['perches', address], async () => farmingService.getEmptyPerches(address), { staleTime: Infinity });
 };
 
-export const usePerchPrice = () => {
+export const usePerchPrice = (): UseQueryResult<PerchPriceData | null> => {
     const address = useSelector(authAddressSelector);
     const { data: price } = useOracleStaticValue('perchFee');
     const [perchPriceData, setPerchPriceData] = useState<PerchPriceData | null>(null);
@@ -42,9 +38,7 @@ export const usePerchPrice = () => {
 
         fetchData();
     }, [address, price]);
-    const queryResult = useQuery({
-        queryKey: ['perch-price', address],
-        queryFn: async () => perchPriceData,
+    const queryResult = useQuery(['perch-price', address], async () => perchPriceData, {
         enabled: perchPriceData !== null,
     });
 

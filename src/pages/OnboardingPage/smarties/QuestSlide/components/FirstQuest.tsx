@@ -39,7 +39,7 @@ const FirstQuest = (): JSX.Element => {
     const { data: questDataRes, isFetched } = useCheckUserQuestProgress(userAddress, lastProof, 1);
     const questData = (questDataRes?.map((quest) => quest.key.split('_')[1]) as AnimalType[]) || [];
     const userFinishedQuest = availableClassesToPet.every((animal) => questData?.includes(animal));
-    const { t } = useTranslation('OnboardingPage');
+    const { t } = useTranslation(['OnboardingPage', 'translations'], { nsMode: 'fallback' });
     const [userReferrer, setUserReferrer] = useState<string | undefined>();
     const [invalidWallet, setInvalidWallet] = useState(false);
     const [lookingCF, setLookingCF] = useState(false);

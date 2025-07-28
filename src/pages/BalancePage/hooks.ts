@@ -1,6 +1,6 @@
 import { ChangeEvent, RefObject, SyntheticEvent, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery } from 'react-query';
 import { useSelector } from 'react-redux';
 import { useSetRecoilState } from 'recoil';
 

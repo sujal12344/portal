@@ -1,5 +1,5 @@
 import dayjs from 'dayjs';
-import { UseQueryResult, useQuery } from '@tanstack/react-query';
+import { UseQueryResult, useQuery } from 'react-query';
 
 import { ONE_HOUR } from '$shared/constants';
 

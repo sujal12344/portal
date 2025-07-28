@@ -1,4 +1,4 @@
-import { useQuery, type UseQueryResult } from '@tanstack/react-query';
+import { useQuery, type UseQueryResult } from 'react-query';
 
 import { ONE_MINUTE } from '$shared/constants';
 import { urlString } from '$shared/utils';

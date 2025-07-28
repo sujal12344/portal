@@ -1,6 +1,9 @@
 {
     "full_guide": "To a Full Guide",
     "click_me": "Click me",
+    "duck_hunt_landing": {
+        "login": "Login"
+    },
     "controls": {
         "complete_first": "Complete the quest first",
         "need_waves": "You don't have enough WAVES to complete the quests",

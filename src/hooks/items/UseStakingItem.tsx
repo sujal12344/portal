@@ -1,5 +1,5 @@
 import React, { FC, useCallback, useEffect, useMemo, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, UseQueryResult } from 'react-query';
 import { useSelector } from 'react-redux';
 import { useLocation } from 'react-router';
 
@@ -17,7 +17,7 @@ import eaglesFarmingService from '$/services/api/eagles-farming/instance';
 import turtlesFarmingService from '$/services/api/turtles-farming';
 import farmingService from '$/services/api/farming';
 
-export const useStakingItem = (animalType: AnimalType) => {
+export const useStakingItem = (animalType: AnimalType): UseQueryResult<Record<string, number>> => {
     const address = useSelector(authAddressSelector);
     let animalFarmingService;
 
@@ -41,20 +41,20 @@ export const useStakingItem = (animalType: AnimalType) => {
             throw new Error(`Unsupported animal type: ${animalType}`);
     }
 
-    return useQuery({
-        queryKey: ['StakingItem', address],
-        queryFn: () => animalFarmingService.getEmptyFarmingItem(address),
+    return useQuery(['StakingItem', address], () => animalFarmingService.getEmptyFarmingItem(address), {
         staleTime: Infinity,
     });
 };
 
-export const useStakingItemPrice = (price: number) => {
+export const useStakingItemPrice = (price: number): UseQueryResult<eggint> => {
     const address = useSelector(authAddressSelector);
-    return useQuery({
-        queryKey: ['StakingItem-price', address, price],
-        queryFn: async () => pricesAndBalanceService.getPerchPriceForUser(address, price),
-        staleTime: Infinity,
-    });
+    return useQuery(
+        ['StakingItem-price', address, price],
+        async () => pricesAndBalanceService.getPerchPriceForUser(address, price),
+        {
+            staleTime: Infinity,
+        },
+    );
 };
 
 type TUserStakingItems = {

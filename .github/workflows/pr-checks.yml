@@ -103,6 +103,7 @@ jobs:
         run: |
           if ! command -v yarn; then npm -g install yarn; fi
           yarn install
+          export NODE_OPTIONS="--max-old-space-size=8192"
           yarn build
 
       - name: Run check 

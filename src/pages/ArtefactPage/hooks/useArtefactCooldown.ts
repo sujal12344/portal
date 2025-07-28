@@ -1,4 +1,4 @@
-import { useQuery, type UseQueryResult } from '@tanstack/react-query';
+import { useQuery, type UseQueryResult } from 'react-query';
 
 import accountBoosterService from '$/services/api/account-boosters';
 import { ArtefactCooldown, ArtefactType } from '$shared/types';

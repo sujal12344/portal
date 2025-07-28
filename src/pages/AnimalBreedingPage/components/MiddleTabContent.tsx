@@ -1,4 +1,4 @@
-import { useContext } from 'react';
+import { useContext, useEffect } from 'react';
 import { useLocation } from 'react-router';
 
 import UniqueGenesTable from '$/pages/CalculatorPage/components/UniqueGenesTable';
@@ -14,8 +14,25 @@ import SelectAnimalModal from './SelectAnimalModal';
 const MiddleTabContent = (): JSX.Element => {
     const fullPath = useLocation().pathname.split('/');
     const path = fullPath[fullPath.length - 1];
-    const { selectedFirstAnimal, selectedSecondAnimal, setSelectedFirstAnimal, setSelectedSecondAnimal } =
-        useContext(breedingContext);
+    const {
+        selectedFirstAnimal,
+        selectedSecondAnimal,
+        setSelectedFirstAnimal,
+        setSelectedSecondAnimal,
+        openAnimalModal,
+        setBornDuckling,
+    } = useContext(breedingContext);
+
+    const refetchAnimals = () => {
+        setSelectedFirstAnimal(null);
+        setSelectedSecondAnimal(null);
+        setBornDuckling(null);
+    };
+
+    useEffect(() => {
+        refetchAnimals();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [path]);
 
     return (
         <div className={st.middleContainer}>
@@ -43,7 +60,7 @@ const MiddleTabContent = (): JSX.Element => {
                     </div>
                 </div>
             )}
-            <SelectAnimalModal path={path} />
+            {openAnimalModal && <SelectAnimalModal path={path} />}
             <BornDucklingModal />
         </div>
     );

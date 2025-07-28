@@ -1,4 +1,4 @@
-import { useQuery, UseQueryResult } from '@tanstack/react-query';
+import { useQuery, UseQueryResult } from 'react-query';
 
 import { ONE_SECOND } from '$shared/constants';
 import { urlString } from '$shared/utils';
@@ -10,17 +10,15 @@ import { API_URL } from '$/constants';
 
 const auctionDataQueryKey = (nftId: animalId): string[] => ['auction-data', nftId];
 
-const useAuctionData = (nftId: string): UseQueryResult<AuctionData, Error> =>
-    useQuery<AuctionData, Error>({
-        queryKey: auctionDataQueryKey(nftId),
-        queryFn: async () => {
-            const response = await helperService.http.get<AuctionData>(
-                urlString(`${API_URL}/v1/auctions/${nftId}?status=open`),
-            );
-            return response.data;
+const useAuctionData = (nftId: string): UseQueryResult<AuctionData> =>
+    useQuery(
+        auctionDataQueryKey(nftId),
+        async () => helperService.http.get<AuctionData>(urlString(`${API_URL}/v1/auctions/${nftId}?status=open`)),
+        {
+            enabled: isAssetId(nftId),
+            staleTime: 20 * ONE_SECOND,
+            select: (data) => data.data,
         },
-        enabled: isAssetId(nftId),
-        staleTime: 20 * ONE_SECOND,
-    });
+    );
 
 export default useAuctionData;

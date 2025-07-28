@@ -1,6 +1,9 @@
 {
     "full_guide": "A una Guía Completa",
     "click_me": "Haz clic en mí",
+    "duck_hunt_landing": {
+        "login": "Conectarse"
+    },
     "controls": {
         "complete_first": "Completa la misión primero",
         "need_waves": "No tienes WAVES para completar las misiones",

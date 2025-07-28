@@ -30,6 +30,7 @@
             "mutant_title": "Selecciona un Arkimal Obstinado para la cría",
             "card_button": {
                 "title": "Selecciona un {{animalType}}",
+                "title_2": "Selecciona una {{animalType}}",
                 "mutant_title": "Selecciona un Arkimal"
             }
         }

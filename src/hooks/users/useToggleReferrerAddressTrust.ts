@@ -1,5 +1,5 @@
 import dayjs from 'dayjs';
-import { useMutation } from '@tanstack/react-query';
+import { useMutation } from 'react-query';
 import { useLocation } from 'react-router-dom';
 
 import { DATE } from '$/constants';

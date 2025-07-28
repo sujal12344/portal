@@ -1,6 +1,7 @@
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, UseQueryResult } from 'react-query';
 
 import { ONE_SECOND } from '$shared/constants';
+import { WithHuntParams } from '$shared/types/hunt';
 
 import ducksService from '$/services/api/ducks';
 import { isAssetId } from '$/utils/assets';
@@ -11,12 +12,14 @@ const duckHuntDetailsQueryKey = (nftId: duckId, refetchQuery?: string): string[]
     refetchQuery || '',
 ];
 
-const useDuckHuntDetailsV2 = (nftId: string, refetchQuery?: string | number) =>
-    useQuery({
-        queryKey: duckHuntDetailsQueryKey(nftId, String(refetchQuery)),
-        queryFn: async () => ducksService.fetchOneDuckHuntDetailsV2(nftId),
-        enabled: isAssetId(nftId),
-        staleTime: 2 * ONE_SECOND,
-    });
+const useDuckHuntDetailsV2 = (nftId: string, refetchQuery?: string | number): UseQueryResult<WithHuntParams> =>
+    useQuery(
+        duckHuntDetailsQueryKey(nftId, String(refetchQuery)),
+        async () => ducksService.fetchOneDuckHuntDetailsV2(nftId),
+        {
+            enabled: isAssetId(nftId),
+            staleTime: 2 * ONE_SECOND,
+        },
+    );
 
 export default useDuckHuntDetailsV2;

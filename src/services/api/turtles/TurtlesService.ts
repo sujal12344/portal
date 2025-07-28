@@ -154,7 +154,7 @@ class FrontendTurtleService extends CommonTurtlesService {
         }
     };
 
-    fetchFreeTurtlesBreeding = async (address: addressId, generation?: string): Promise<ITurtleDetailsV2[]> => {
+    fetchFreeAnimalsBreeding = async (address: addressId, generation?: string): Promise<ITurtleDetailsV2[]> => {
         if (!isAddress(address)) {
             return [];
         }

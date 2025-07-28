@@ -1,8 +1,9 @@
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, UseQueryResult } from 'react-query';
 
 import useAuth from '$/hooks/useAuth';
 import duckHuntService from '$/services/api/duck-hunt';
 import { showErrorMessage } from '$/services/utils';
+import type { AdminHuntDailyCaughtEggsReward } from '$/types/duck';
 
 interface HuntEggRewardParams {
     date?: string;
@@ -10,12 +11,12 @@ interface HuntEggRewardParams {
 
 export const huntEggRewardQueryKey = (params: HuntEggRewardParams): unknown[] => ['hunt-egg-reward', params];
 
-const useHuntEggReward = (params: HuntEggRewardParams) => {
+const useHuntEggReward = (params: HuntEggRewardParams): UseQueryResult<AdminHuntDailyCaughtEggsReward> => {
     const { requireSignature, publicKey } = useAuth();
 
-    return useQuery({
-        queryKey: huntEggRewardQueryKey(params),
-        queryFn: async () => {
+    return useQuery(
+        huntEggRewardQueryKey(params),
+        async () => {
             const { signature, timestamp } = await requireSignature();
 
             return duckHuntService.fetchHuntEggRewards({
@@ -23,13 +24,14 @@ const useHuntEggReward = (params: HuntEggRewardParams) => {
                 authSignature: { publicKey, signature, timestamp },
             });
         },
-        enabled: !!publicKey,
-        refetchOnMount: true,
-        throwOnError: (e: Error) => {
-            showErrorMessage(null, e?.message, e);
-            return false;
+        {
+            enabled: !!publicKey,
+            refetchOnMount: true,
+            onError: (e: Error) => {
+                showErrorMessage(null, e?.message, e);
+            },
         },
-    });
+    );
 };
 
 export default useHuntEggReward;

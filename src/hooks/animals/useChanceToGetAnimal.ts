@@ -1,8 +1,8 @@
 import { uniqBy } from 'ramda';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, UseQueryResult } from 'react-query';
 
 import { ANIMAL_PREFIXES } from '$shared/enums';
-import { PossibleMutant, WithRarityParams } from '$shared/types';
+import { WithRarityParams } from '$shared/types';
 import { PossibleAnimal } from '$shared/types/animals';
 
 import breedingService from '$/services/api/breeding';
@@ -40,34 +40,26 @@ const getService = (prefix: ANIMAL_PREFIXES) => {
     }
 };
 
-const useChanceToGetAnimal = (firstAnimalName: string, secondAnimalName: string) => {
+const useChanceToGetAnimal = (
+    firstAnimalName: string,
+    secondAnimalName: string,
+): UseQueryResult<Array<PossibleAnimal & WithRarityParams>> => {
     const type =
         firstAnimalName.split('-')[0] === secondAnimalName.split('-')[0]
             ? (firstAnimalName.split('-')[0] as ANIMAL_PREFIXES)
             : ANIMAL_PREFIXES.MTNT;
     const animalBreedingService = getService(type);
-    return useQuery({
-        queryKey: chanceToGetAnimalQueryKey(firstAnimalName, secondAnimalName),
-        queryFn: async () => {
+    return useQuery(
+        chanceToGetAnimalQueryKey(firstAnimalName, secondAnimalName),
+        async () => {
             const possibleAnimals = await animalBreedingService.getPossibleAnimals(firstAnimalName, secondAnimalName);
-            const uniqueAnimals = uniqBy(({ genotype }) => genotype, possibleAnimals);
-            let result: Array<(PossibleAnimal | PossibleMutant) & { rarity: number }>;
+            uniqBy(({ genotype }) => genotype, possibleAnimals);
             if (type === ANIMAL_PREFIXES.MTNT) {
-                const newProbMutantList = mutantsBreedingService.addMutarionProb(uniqueAnimals as PossibleMutant[]);
-                const rarityMutantList = await mutantsBreedingService.addRarityMutants(
-                    newProbMutantList as PossibleMutant[],
-                );
-                result = rarityMutantList;
-            } else {
-                result = (await productionService.addRarityCleanAnimals(
-                    uniqueAnimals,
-                    { newDucks: true },
-                    type,
-                )) as Array<PossibleAnimal & WithRarityParams>;
+                return mutantsBreedingService.addRarityMutants(possibleAnimals);
             }
-            return result;
+            return productionService.addRarityCleanAnimals(possibleAnimals, { newDucks: true }, type);
         },
-        staleTime: Infinity,
-    });
+        { staleTime: Infinity },
+    );
 };
 export default useChanceToGetAnimal;

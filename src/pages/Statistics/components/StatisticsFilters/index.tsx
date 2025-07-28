@@ -1,7 +1,7 @@
 import { ChangeEvent } from 'react';
 import st from '../../Statistics.module.scss';
 import { useSearchParams } from 'react-router-dom';
-import { useTranslation, Trans } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 
 const StatisticsFilters = ({
     sortOptArr,
@@ -15,7 +15,7 @@ const StatisticsFilters = ({
     filterByTimePeriod?: boolean;
 }) => {
     const [searchParams, setSearchParams] = useSearchParams();
-    const { t } = useTranslation('StatisticsPage');
+    const { t } = useTranslation(['StatisticsPage', 'PortfolioPage'], { nsMode: 'fallback' });
 
     const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLSelectElement>, param: string) => {
         const newParams = new URLSearchParams(searchParams);
@@ -64,7 +64,7 @@ const StatisticsFilters = ({
                     >
                         {sortOptArr.map((option) => (
                             <option key={option} value={option.toLowerCase()}>
-                                <Trans i18nKey="filters.sort_by" ns="PortfolioPage" /> {t(`filters.${option}`)}
+                                {t('filters.sort_by')} {t(`filters.${option}`)}
                             </option>
                         ))}
                     </select>
@@ -76,7 +76,7 @@ const StatisticsFilters = ({
                         value={searchParams.get('filter') || 'all'}
                         onChange={(e) => handleChange(e, 'filter')}
                     >
-                        <option value="all">All Types</option>
+                        <option value="all">{t('filters.all_types')}</option>
                         {filterOptArr.map((option) => (
                             <option key={option} value={option.toLowerCase()}>
                                 {t(`filters.${option}`)}

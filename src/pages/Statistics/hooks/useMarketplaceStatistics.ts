@@ -1,7 +1,7 @@
 import { API_URL } from '$/constants';
 import helperService from '$/services/api/helper';
 import { MarketplaceStatisticsResult } from '$shared/types/cache-api';
-import { useQuery, UseQueryResult } from '@tanstack/react-query';
+import { useQuery, UseQueryResult } from 'react-query';
 
 const useMarketplaceStatistics = (): UseQueryResult<MarketplaceStatisticsResult> =>
     useQuery({

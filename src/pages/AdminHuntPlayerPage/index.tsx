@@ -19,7 +19,7 @@ import { showSuccessMessage } from '$/services/utils';
 import st from './AdminHuntPlayerPage.module.css';
 
 const AdminHuntPlayerPage = (): JSX.Element => {
-    const { mutateAsync: fetchPlayerInfo, data, isPending } = useHuntPlayerInfo();
+    const { mutateAsync: fetchPlayerInfo, data, isLoading } = useHuntPlayerInfo();
     const { mutateAsync: removeCheat } = useRemoveSubmittedCheat();
     const { mutateAsync: payRewards } = usePayPlayerRewards();
 
@@ -90,12 +90,12 @@ const AdminHuntPlayerPage = (): JSX.Element => {
 
             <div className={st.buttons}>
                 {data?.isSubmittedCheater && (
-                    <Button color="yellow" onClick={onUnblock} className={st.button} disabled={isPending}>
+                    <Button color="yellow" onClick={onUnblock} className={st.button} disabled={isLoading}>
                         {t('admin_hunt_player_page.remove_from_cheats')}
                     </Button>
                 )}
 
-                <Button color="rose" onClick={onPay} disabled={isPending || data?.isSubmittedCheater}>
+                <Button color="rose" onClick={onPay} disabled={isLoading || data?.isSubmittedCheater}>
                     {t('admin_hunt_player_page.pay_unpaid_rewards')}
                 </Button>
             </div>

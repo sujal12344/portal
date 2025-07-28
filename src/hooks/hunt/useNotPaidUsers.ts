@@ -1,30 +1,32 @@
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, UseQueryResult } from 'react-query';
 
 import useAuth from '$/hooks/useAuth';
 import duckHuntService from '$/services/api/duck-hunt';
 import { showErrorMessage } from '$/services/utils';
+import type { AdminUserWithEggs } from '$/types/duck';
 
 const useNotPaidUsersQueryKey = (): unknown[] => ['not-paid-users'];
 
-const useNotPaidUsers = () => {
+const useNotPaidUsers = (): UseQueryResult<AdminUserWithEggs[]> => {
     const { requireSignature, publicKey } = useAuth();
 
-    return useQuery({
-        queryKey: useNotPaidUsersQueryKey(),
-        queryFn: async () => {
+    return useQuery(
+        useNotPaidUsersQueryKey(),
+        async () => {
             const { signature, timestamp } = await requireSignature();
 
             return duckHuntService.fetchNotPaidUserWithDucks({
                 authSignature: { publicKey, signature, timestamp },
             });
         },
-        enabled: !!publicKey,
-        refetchOnMount: false,
-        throwOnError: (e: Error) => {
-            showErrorMessage(null, e?.message, e);
-            return false;
+        {
+            enabled: !!publicKey,
+            refetchOnMount: false,
+            onError: (e: Error) => {
+                showErrorMessage(null, e?.message, e);
+            },
         },
-    });
+    );
 };
 
 export default useNotPaidUsers;

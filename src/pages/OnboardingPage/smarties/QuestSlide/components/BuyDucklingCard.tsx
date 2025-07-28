@@ -19,7 +19,7 @@ type Props = {
 };
 
 const BuyDucklingCard = ({ authType, setLastProof, questData, disabled }: Props): JSX.Element => {
-    const { t } = useTranslation(['OnboardingPage', 'translations'], { nsMode: 'fallback' });
+    const { t } = useTranslation(['OnboardingPage', 'translations', 'HatchPage'], { nsMode: 'fallback' });
 
     const onboardingBuyDuckling = useEffectiveCallback(async () => {
         try {
@@ -29,7 +29,7 @@ const BuyDucklingCard = ({ authType, setLastProof, questData, disabled }: Props)
             );
             await waitForTransaction();
             setLastProof('duckling-bought');
-            showSuccessMessage(t, 'ducklings.hatch_success');
+            showSuccessMessage(t, 'hatch_duck.hatch_success');
         } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
         }

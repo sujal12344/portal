@@ -41,7 +41,7 @@ export interface ApiDuck {
 
 export interface ApiDuckV2 {
     assetId: string;
-    huntRarity: number;
+    oldRarity: number;
     rarity: number;
     canBreed: boolean;
     offSpring: string | undefined;
@@ -76,7 +76,6 @@ export interface IDuck {
     unlockRequestAt?: Date;
     lastSeen: number;
     assetOwner?: string;
-    locks?: NftLocks[];
 }
 
 export enum LocationTypesEnum {

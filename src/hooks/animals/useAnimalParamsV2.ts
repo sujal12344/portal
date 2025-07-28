@@ -1,4 +1,4 @@
-import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { useQuery, UseQueryResult } from 'react-query';
 
 import { AnimalConnection, AnimalType, IAnimalsParamsFromGenotype } from '$shared/types/animals';
 import { ONE_HOUR } from '$shared/constants';
@@ -28,7 +28,11 @@ const animalParamsQueryKey = (assetId = '', connections: string, locks: string, 
     refetchQuery || '',
 ];
 
-const useAnimalParams = (details: IUseAnimalParams, animalsType?: AnimalType, options: { cacheTs?: number } = {}) => {
+const useAnimalParams = (
+    details: IUseAnimalParams,
+    animalsType?: AnimalType,
+    options: { cacheTs?: number } = {},
+): UseQueryResult<IAnimalsParamsFromGenotype> => {
     const { assetId, name, connections = [], locks = [] } = details ?? {};
     const { cacheTs } = options;
     let animalService;
@@ -56,19 +60,15 @@ const useAnimalParams = (details: IUseAnimalParams, animalsType?: AnimalType, op
             throw new Error('Unknown animal type');
     }
 
-    return useQuery({
-        queryKey: animalParamsQueryKey(assetId, String(connections), String(locks), String(cacheTs)),
-        queryFn: async () =>
-            (await (animalService as AllAnimalServices).getAnimalParameters(
-                name,
-                assetId,
-                connections,
-                locks,
-            )) as IAnimalsParamsFromGenotype,
-        enabled: (!!assetId || !!name) && !!animalsType,
-        staleTime: ONE_HOUR,
-        placeholderData: cacheTs ? keepPreviousData : undefined,
-    });
+    return useQuery(
+        animalParamsQueryKey(assetId, String(connections), String(locks), String(cacheTs)),
+        () => (animalService as AllAnimalServices).getAnimalParameters(name, assetId, connections, locks),
+        {
+            enabled: (!!assetId || !!name) && !!animalsType,
+            staleTime: ONE_HOUR,
+            keepPreviousData: !!cacheTs,
+        },
+    );
 };
 
 export default useAnimalParams;

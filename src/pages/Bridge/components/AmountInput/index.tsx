@@ -44,7 +44,7 @@ const AmountInput: React.FC<AmountInputProps> = ({
     processAmount,
     onSwap,
 }) => {
-    const { t } = useTranslation('BridgePage');
+    const { t } = useTranslation(['BridgePage', 'BalancePage']);
     const limit =
         from.name === 'Metamask' && !!metamaskService.userBalance
             ? metamaskService.getTokenBalance(token).amount
@@ -80,7 +80,7 @@ const AmountInput: React.FC<AmountInputProps> = ({
             >
                 {isLoading ? (
                     <div className={st.loader}>
-                        <p>{t(`bridge.swap_button.process_${message}`)}</p>
+                        <p>{t(`swap_button.process_${message}`)}</p>
                         <Spinner />
                     </div>
                 ) : (
@@ -91,7 +91,7 @@ const AmountInput: React.FC<AmountInputProps> = ({
                 )}
             </Button>
             <span style={{ fontSize: '12px', opacity: 0.6, textAlign: 'end' }}>
-                {t('balance.leasing.text_fee')} 0.1 {from.name === 'Metamask' ? 'UNIT0' : 'WAVES'}
+                {t('leasing.text_fee', { ns: 'BalancePage' })} 0.1 {from.name === 'Metamask' ? 'UNIT0' : 'WAVES'}
             </span>
         </div>
     );

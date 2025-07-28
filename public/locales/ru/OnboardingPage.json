@@ -1,6 +1,9 @@
 {
     "full_guide": "К полному руководству",
     "click_me": "Нажми на меня",
+    "duck_hunt_landing": {
+        "login": "Войти"
+    },
     "controls": {
         "complete_first": "Сначала выполните задание",
         "need_waves": "У вас нет WAVES для выполнения заданий",

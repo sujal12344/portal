@@ -255,7 +255,8 @@
         "raise": "Criar un patito",
         "metaverse": "Explora el Metaverso",
         "guide": "Lee la guía",
-        "buy_items_text": "Puedes obtener algunos ítems comprándolos en el mercado, al renacer algunos animales o al agitar algunos ítems especiales"
+        "buy_items_text": "Puedes obtener algunos ítems comprándolos en el mercado, al renacer algunos animales o al agitar algunos ítems especiales",
+        "onboarding": "Completa misiones en la introducción"
     },
     "error": {
         "title": "¡Vaya! No pudimos encontrar los datos.",

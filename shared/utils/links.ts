@@ -10,12 +10,12 @@ export enum HatchCanineLinks {
     AboutCanines = 'https://arkimals.gitbook.io/guides/canines#hatching',
 }
 
-export enum HatchFelineLinks {
-    AboutFelines = 'https://arkimals.gitbook.io/guides/felines#hatching',
-}
-
 export enum HatchEagleLinks {
     AboutEagles = 'https://arkimals.gitbook.io/guides/eagles#hatching',
+}
+
+export enum HatchFelineLinks {
+    AboutFelines = 'https://arkimals.gitbook.io/guides/felines#hatching',
 }
 
 export enum BreedingLinks {

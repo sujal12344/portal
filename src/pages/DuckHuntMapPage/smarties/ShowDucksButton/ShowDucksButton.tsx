@@ -13,7 +13,7 @@ const ShowDucksButton = (): JSX.Element => {
     const { t } = useTranslation('DuckHunt');
     const { data: { showMyDucks } = {}, isFetching } = useHuntUserSettings();
     const { value: theme } = useHuntTheme();
-    const { mutateAsync: changeUserSetting, isPending: isMutating } = useChangeHuntUserSetting();
+    const { mutateAsync: changeUserSetting, isLoading: isMutating } = useChangeHuntUserSetting();
     const isFeatureEnabled = useFeatureFlag('HUNT_SHOW_DUCKS_ENABLED');
 
     const toggle = useEffectiveCallback(async () => {

@@ -1,5 +1,5 @@
 import React, { FC, useCallback, useEffect, useMemo, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { UseQueryResult, useQuery } from 'react-query';
 import { useSelector } from 'react-redux';
 
 import { MUTANT_COLORS } from '$shared/constants/mutants';
@@ -10,16 +10,18 @@ import { authAddressSelector } from '$/store/selectors';
 import useMutantDetailsV2 from '../mutant/useMutantDetailsV2';
 import useMutantParams from '../mutant/useMutantParams';
 
-export const useMutarium = () => {
+export const useMutarium = (): UseQueryResult<Record<string, number>> => {
     const address = useSelector(authAddressSelector);
-    return useQuery({
-        queryKey: ['mutarium', address],
-        queryFn: async () => {
+    return useQuery(
+        ['mutarium', address],
+        async () => {
             const res = await mutantsFarmingService.getEmptyMutariums(address);
             return res;
         },
-        staleTime: Infinity,
-    });
+        {
+            staleTime: Infinity,
+        },
+    );
 };
 
 type TUserMutariums = {
@@ -145,5 +147,4 @@ const MutariumProvider: FC<MutariumProviderProps> = (props) => {
 
     return <MutariumContext.Provider value={contextValue}>{props.children}</MutariumContext.Provider>;
 };
-
 export { MutariumContext, MutariumProvider };

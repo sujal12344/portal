@@ -2,7 +2,7 @@ import Color from 'color';
 import { useState } from 'react';
 import { Trans, useTranslation, withTranslation } from 'react-i18next';
 
-import type { PossibleMutant } from '$shared/types';
+import type { WithRarityParams } from '$shared/types';
 import { PossibleAnimal } from '$shared/types/animals';
 
 import ButtonGroup from '$/components/common/ButtonGroup';
@@ -16,7 +16,7 @@ import RarityProbabilityTable from './RarityProbabilityTable';
 import './ChanceGetDuck.scss';
 
 interface Props {
-    data: Array<(PossibleAnimal | PossibleMutant) & { rarity: number }>;
+    data: Array<PossibleAnimal & WithRarityParams>;
 }
 
 const ChanceGetDuck = ({ data }: Props): JSX.Element => {
@@ -44,7 +44,7 @@ const ChanceGetDuck = ({ data }: Props): JSX.Element => {
         );
     });
 
-    const groupByRarity = (possiblePatternsWithRarity: Array<PossibleAnimal & { rarity: number }>) => {
+    const groupByRarity = (possiblePatternsWithRarity: Array<PossibleAnimal & WithRarityParams>) => {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const groupedByRarity: Record<string, any> = {};
         const color = Color('#41a4ff');

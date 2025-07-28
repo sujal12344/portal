@@ -255,7 +255,8 @@
         "raise": "Raise a duckling",
         "metaverse": "Explore the Metaverse",
         "guide": "Read the guide",
-        "buy_items_text": "You can get some itens by buying from the marketplace, on rebirth some animals or shaking some special items"
+        "buy_items_text": "You can get some itens by buying from the marketplace, on rebirth some animals or shaking some special items",
+        "onboarding": "Complete quests in the onboarding"
     },
     "error": {
         "title": "Oops! We couldn't find the data.",

@@ -50,7 +50,7 @@ const NewsModal = (): JSX.Element => {
 
     const handleClose = useEffectiveCallback(() => {
         setOpen(false);
-        viewAll();
+        viewAll({});
     });
 
     const handleSeeAllUpdates = useEffectiveCallback(() => {

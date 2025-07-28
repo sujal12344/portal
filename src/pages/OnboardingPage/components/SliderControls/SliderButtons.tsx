@@ -24,7 +24,7 @@ const SliderButtons = () => {
                         sessionStorage.setItem('ONBOARDING_CURRENT_SLIDE', String(Slides.QUESTS_INTRODUCTION))
                     }
                 >
-                    <Trans ns="OnboardingPage" i18nKey="duck_hunt_landing.login" />
+                    <Trans ns="DuckHunt" i18nKey="login" />
                 </Button>
             ) : (
                 userAddress &&

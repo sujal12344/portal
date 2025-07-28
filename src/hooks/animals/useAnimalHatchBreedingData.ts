@@ -4,7 +4,7 @@ import useAuth from '$/hooks/useAuth';
 import caninesBreedingService from '$/services/api/canines-breeding/instance';
 import eaglesBreedingService from '$/services/api/eagles-breeding';
 import felineBreedingService from '$/services/api/feline-breeding';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, UseQueryResult } from 'react-query';
 import turtlesBreedingService from '$/services/api/turtles-breeding';
 import breedingService from '$/services/api/breeding';
 import mutantsBreedingService from '$/services/api/mutants-breeding';
@@ -20,7 +20,7 @@ const useAnimalBreedingDataQueryKey = (
     animalType: AnimalType,
     dataType: 'hatching' | 'breeding',
     address: string,
-    claimedNftsId: string[] | undefined = [],
+    claimedNftsId: string | undefined = '',
 ) => [dataType, animalType, address, claimedNftsId];
 
 const useAnimalHatchBreedingData = (
@@ -30,7 +30,7 @@ const useAnimalHatchBreedingData = (
         claimedNftsId?: string[];
         claimedPreviousId?: string[];
     },
-) => {
+): UseQueryResult<HatchingAnimalsParams[]> => {
     const { userAddress: address } = useAuth();
 
     const animalBreedingService = {
@@ -50,21 +50,23 @@ const useAnimalHatchBreedingData = (
         [AnimalType.EAGLES]: eaglesIncubatorService,
     };
 
-    return useQuery({
-        queryKey: useAnimalBreedingDataQueryKey(animalType, dataType, address, options?.claimedNftsId),
-        queryFn: async () =>
-            (dataType === 'hatching'
+    return useQuery(
+        useAnimalBreedingDataQueryKey(animalType, dataType, address, options?.claimedNftsId?.join(',')),
+        async () =>
+            dataType === 'hatching'
                 ? await animalIncubatorService[animalType].fetchHatchingAnimalParams(address)
-                : await animalBreedingService[animalType].fetchBreedingAnimalsParams(
-                      address,
-                  )) as HatchingAnimalsParams[],
-        placeholderData: () => {
-            const queryData = queryClient.getQueryData(
-                useAnimalBreedingDataQueryKey(animalType, dataType, address, options?.claimedPreviousId),
-            );
-            return queryData as HatchingAnimalsParams[] | undefined;
+                : await animalBreedingService[animalType].fetchBreedingAnimalsParams(address),
+        {
+            enabled: !!animalType,
+            keepPreviousData: options.claimedNftsId && options.claimedNftsId.length > 0,
+            placeholderData: () => {
+                const queryData = queryClient.getQueryData(
+                    useAnimalBreedingDataQueryKey(animalType, dataType, address, options?.claimedNftsId?.join(',')),
+                );
+                return queryData;
+            },
         },
-    });
+    );
 };
 
 export default useAnimalHatchBreedingData;

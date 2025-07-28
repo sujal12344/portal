@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query';
+import { useQuery } from 'react-query';
 
 import { PropsType, RecipeDataProps, SmartContractDataProps } from './types';
 import artefactService from '$/services/api/artefact';

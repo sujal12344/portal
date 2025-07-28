@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query';
+import { useQuery } from 'react-query';
 
 import { AnimalType, IAnimalsParamsFromGenotype } from '$shared/types/animals';
 import { ONE_HOUR } from '$shared/constants';
@@ -69,12 +69,14 @@ const useAnimalParams = (
         else if (shelf === 2) animalTypeWithMtnt = AnimalType.TURTLES;
     } else animalTypeWithMtnt = animalsType;
 
-    const { data } = useQuery<IAnimalsParamsFromGenotype | undefined, Error>({
-        queryKey: animalParamsQueryKey(cacheTs, assetId),
-        queryFn: async () => fetchAnimalParams(animalTypeWithMtnt, assetId, cacheTs, name),
-        enabled: (!!assetId || !!name) && !!animalsType,
-        staleTime: ONE_HOUR,
-    });
+    const { data } = useQuery(
+        animalParamsQueryKey(cacheTs, assetId),
+        async () => fetchAnimalParams(animalTypeWithMtnt, assetId, cacheTs, name),
+        {
+            enabled: (!!assetId || !!name) && !!animalsType,
+            staleTime: ONE_HOUR,
+        },
+    );
 
     return data;
 };

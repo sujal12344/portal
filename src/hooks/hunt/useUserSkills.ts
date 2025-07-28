@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, UseQueryResult } from 'react-query';
 
 import useAuth from '$/hooks/useAuth';
 import userService from '$/services/api/user';
@@ -18,11 +18,10 @@ const initialData: ActivatedSkills = {
 
 export const activatedSkillsQueryKey = (address: string): string[] => ['activated-skills', address];
 
-export default function useUserSkills() {
+export default function useUserSkills(): UseQueryResult<ActivatedSkills> {
     const { isAuth, userAddress } = useAuth();
-    return useQuery({
-        queryKey: activatedSkillsQueryKey(userAddress),
-        queryFn: async () => userService.getActivatedSkills(userAddress),
+
+    return useQuery(activatedSkillsQueryKey(userAddress), async () => userService.getActivatedSkills(userAddress), {
         enabled: isAuth,
         refetchOnMount: false,
         placeholderData: initialData,
