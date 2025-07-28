@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, Suspense } from 'react';
 import { useRecoilValue } from 'recoil';
 
 import HiddenBeautyView from '$/components/HiddenBeautyView';
@@ -110,7 +110,8 @@ const DuckHuntMapContent = (): JSX.Element => {
             )}
 
             {error && <ErrorView />}
-            {reward && <Reward />}
+
+            <Suspense fallback={<div>Loading...</div>}>{reward && <Reward />}</Suspense>
 
             <Onboarding
                 canShow={isMapLoaded}

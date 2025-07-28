@@ -6,7 +6,7 @@ import ErrorFooter from './ErrorFooter';
 
 const ErrorView = (): JSX.Element => {
     const error = useRecoilValue(rewardErrorAtom);
-
+    console.error('ErrorView:', error); // Debugging line to check the error value
     return (
         <SplashView
             cover={<img src="/img/landingMain/communityCards/crack.svg" height={200} alt="crack" />}

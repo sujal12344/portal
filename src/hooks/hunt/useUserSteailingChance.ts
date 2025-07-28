@@ -6,7 +6,6 @@ const BASE_STEALING_CHANCE = 30;
 
 function useUserStealingChance(): number {
     const { data: skills } = useUserSkills();
-
     const bonus =
         skills?.skills
             ?.filter((item) => item.skill === SkillType.Stealing)

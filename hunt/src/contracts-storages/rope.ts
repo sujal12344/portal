@@ -23,15 +23,18 @@ function extractBoosterData(key: string): { userAddress: string; boosterType: st
 
 class RopeContractDataStorage extends ContractDataStorage<RopedEgg> {
     protected override ADDRESS = configService.getValue('ROPE_DAPP_ADDRESS');
-
     private byEggId = new Map<string, RopedEgg['key']>();
 
     protected override index(entry: ContractDataUpdate<RopedEgg['key']>) {
+        console.log('RopeContractDataStorage initialized', this.ADDRESS);
+
         super.index(entry);
         if (!entry.key.startsWith('eggId_')) {
+            console.log('RopeContractDataStorage: skipping entry', entry.key);
             return;
         }
         const [, eggId] = entry.key.split('_');
+        console.log('RopeContractDataStorage: indexing entry', entry.key, eggId, entry.key.split('_'));
         if (entry.value === null) {
             this.byEggId.delete(eggId);
         } else {
@@ -48,10 +51,13 @@ class RopeContractDataStorage extends ContractDataStorage<RopedEgg> {
     }
 
     getRopedEgg = (eggId: string, owner: string): { amount: number; distance: number } | null => {
+        console.log('RopeContractDataStorage: getRopedEgg', eggId, owner);
         const ropeData = this.get(`eggId_${eggId}_${owner}`);
         if (ropeData === null) {
+            console.log('RopeContractDataStorage: no rope data found for', eggId, owner);
             return null;
         }
+        console.log('RopeContractDataStorage: rope data found', ropeData);
         const [amount, distance] = ropeData.split(';');
 
         return {

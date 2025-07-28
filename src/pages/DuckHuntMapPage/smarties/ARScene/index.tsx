@@ -32,7 +32,7 @@ const ARScene = ({ egg }: Props): JSX.Element => {
     const setNearestEgg = useSetRecoilState(nearestEggAtom);
     const setArSceneCanCaptureAtom = useSetRecoilState(arSceneCanCaptureAtom);
     const setError = useSetRecoilState(rewardErrorAtom);
-
+    console.log('ARScene component rendered'); // Debugging line to check if the component is rendering
     const {
         id: eggId,
         location: [pointLong, pointLat],
@@ -66,7 +66,7 @@ const ARScene = ({ egg }: Props): JSX.Element => {
                 loggerService.captureException(e);
             }),
     );
-
+    console.log('ARScene component state initialized'); // Debugging line to check if the state is initialized
     useEffect(() => arSceneEventBus.on('EGG_CAPTURED_ANIMATION_END', setReward), [setReward]);
 
     return (

@@ -363,9 +363,9 @@ abstract class CommonArtefactService extends AbstractDataFetcher {
     getStakingItemImage = <T extends keyof ItemMap>(item: T, name: ItemName<T>): string =>
         `${this.helperService.API_URL}/v1/${item}/${getUrlToSVGWithTimeStamp(name)}`;
 
-    getItemTitle = (name: string): string => `${name.replace('-', '_').toLowerCase()}.title`;
+    getItemTitle = (name: string): string => `${name.replace(/-/g, '_').toLowerCase()}.title`;
 
-    getItemDescription = (name: string): string => `${name.replace('-', '_').toLowerCase()}.description`;
+    getItemDescription = (name: string): string => `${name.replace(/-/g, '_').toLowerCase()}.description`;
 
     fetchDirectMarketItems = async (): Promise<CosmeticItemData[]> => {
         return this.fetchDataMatch<CosmeticItemData>('direct_cosmetic_.*?');

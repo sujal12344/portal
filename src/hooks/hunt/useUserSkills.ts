@@ -20,7 +20,6 @@ export const activatedSkillsQueryKey = (address: string): string[] => ['activate
 
 export default function useUserSkills() {
     const { isAuth, userAddress } = useAuth();
-
     return useQuery({
         queryKey: activatedSkillsQueryKey(userAddress),
         queryFn: async () => userService.getActivatedSkills(userAddress),

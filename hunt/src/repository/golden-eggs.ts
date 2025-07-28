@@ -1084,6 +1084,7 @@ const goldenEggRepository = {
         if (isReadonly()) {
             return;
         }
+        console.log('[SET_ROPE_USAGE]', eggId, userAddress);
         await goldenEggModel
             .findOneAndUpdate({ eggId }, { $set: { ropeUsed: true, ropedByUserAddress: userAddress } })
             .lean()
