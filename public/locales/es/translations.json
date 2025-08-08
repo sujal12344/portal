@@ -26,7 +26,7 @@
         "copy_referral_link": "Copiar enlace de referencia",
         "logout": "Cerrar sesión",
         "search_placeholder": "Pegue la dirección del usuario y presione Enter",
-        "buy_egg": "Conseguir Egg",
+        "buy_egg": "Conseguir EGG",
         "admin_hunt_caught_eggs": "Buscar Eggs capturados",
         "raffle": "Rifa",
         "marketplace_rent": "Alquiler",
@@ -308,7 +308,7 @@
         "nav": {
             "portfolio": "Mi granja",
             "turtle_farm": "Mi granja de tortugas",
-            "hatch_duck": "Incubar un animal",
+            "hatch_duck": "Eclosiona un Arkimal",
             "hatch_turtle": "Incubar una tortuga",
             "turtles_breeding": "Cría de tortugas",
             "mutants_breeding": "Cría de mutantes",
@@ -483,7 +483,7 @@
         "buy_variants": {
             "buy_with_crypto": "Comprar con Cripto",
             "buy_with_bank_card": "Comprar con Tarjeta Bancaria",
-            "buy_in_pool": "Comprar EGG en Pool",
+            "buy_in_pool": "Comprar EGG en la piscina",
             "exchanges": "Exchanges"
         },
         "steps": {

@@ -26,7 +26,7 @@
         "copy_referral_link": "Copy Referral Link",
         "logout": "Log out",
         "search_placeholder": "Paste user address and hit Enter",
-        "buy_egg": "Get Egg",
+        "buy_egg": "Get EGG",
         "admin_hunt_caught_eggs": "Search Caught Eggs",
         "raffle": "Raffle",
         "marketplace_rent": "Rental",
@@ -309,7 +309,7 @@
         "nav": {
             "portfolio": "My farm",
             "turtle_farm": "My turtle farm",
-            "hatch_duck": "Hatch an Animal",
+            "hatch_duck": "Hatch an Arkimal",
             "hatch_turtle": "Hatch a Turtle",
             "turtles_breeding": "Turtles Breeding",
             "mutants_breeding": "Mutants Breeding",
@@ -484,7 +484,7 @@
         "buy_variants": {
             "buy_with_crypto": "Buy with Crypto",
             "buy_with_bank_card": "Buy with Bank Card",
-            "buy_in_pool": "Buy Egg in Pool",
+            "buy_in_pool": "Buy EGG in Pool",
             "exchanges": "Exchanges"
         },
         "steps": {
