@@ -38,9 +38,9 @@
         "rebirths": "Rebirths",
         "hatches": "Hatches",
         "breeding": "Breeding",
-        "circulating_eggs": "Circulating eggs",
-        "total_circulating_eggs": "Total circulating eggs",
-        "max_eggs_supply": "max eggs supply",
+        "circulating_eggs": "Circulating EGG",
+        "total_circulating_eggs": "Total circulating EGG",
+        "max_eggs_supply": "Max EGG supply",
         "hunt_opened_eggs": "Opened eggs"
     },
     "marketplace": {

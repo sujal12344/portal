@@ -59,5 +59,9 @@
             "available": "Available to claim",
             "claim": "Claim"
         }
+    },
+    "select_pool": {
+        "pool_option": "Pool #{{index}} - {{name}}",
+        "confirm": "Confirm"
     }
 }

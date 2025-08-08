@@ -59,5 +59,9 @@
             "available": "Disponible para reclamar",
             "claim": "Reclamar"
         }
+    },
+    "select_pool": {
+        "pool_option": "Piscina #{{index}} - {{name}}",
+        "confirm": "Confirmar"
     }
 }

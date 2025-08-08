@@ -44,7 +44,7 @@
         "hatch": "Hatch a duck",
         "raise": "Raise a duckling",
         "metaverse": "Explore the Metaverse",
-        "guide": "How to Breed",
+        "guide": "How to breed",
         "calculator": "Breeding calculator"
     },
     "hatching_success_message": "Hooray, you have claimed your {{animalType}}!",

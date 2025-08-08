@@ -59,5 +59,9 @@
             "available": "Доступно к получению",
             "claim": "Получить"
         }
+    },
+    "select_pool": {
+        "pool_option": "Бассейн №{{index}} – {{name}}",
+        "confirm": "Подтвердить"
     }
 }

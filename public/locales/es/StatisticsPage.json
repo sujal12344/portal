@@ -38,9 +38,9 @@
         "rebirths": "Renacimientos",
         "hatches": "Eclosiones",
         "breeding": "Crianza",
-        "circulating_eggs": "Huevos en circulación",
-        "total_circulating_eggs": "Total de huevos en circulación",
-        "max_eggs_supply": "Suministro máximo de huevos",
+        "circulating_eggs": "EGG en circulación",
+        "total_circulating_eggs": "EGG total en circulación",
+        "max_eggs_supply": "Suministro máximo de EGG",
         "hunt_opened_eggs": "Huevos abiertos"
     },
     "marketplace": {

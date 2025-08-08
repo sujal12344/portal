@@ -38,9 +38,9 @@
         "rebirths": "Перерождения",
         "hatches": "Вылупления",
         "breeding": "Разведение",
-        "circulating_eggs": "В обращении яиц",
-        "total_circulating_eggs": "Всего яиц в обращении",
-        "max_eggs_supply": "макс. предложение яиц",
+        "circulating_eggs": "EGG в обращении",
+        "total_circulating_eggs": "Общее количество EGG в обращении",
+        "max_eggs_supply": "Максимальное предложение EGG",
         "hunt_opened_eggs": "Открытые яйца"
     },
     "marketplace": {
