@@ -69,14 +69,13 @@ const SelectAnimalModal = ({ path }: { path: string }): JSX.Element => {
 
     return (
         <Modal isOpen={openAnimalModal} size="xl" toggle={onCloseModal}>
-            <ModalHeader>
-                <h3>{headerTitle}</h3>
-            </ModalHeader>
+            <ModalHeader tag="h3">{headerTitle}</ModalHeader>
             <ModalBody>
                 <CardsContainer>
                     {!loading ? (
                         <AnimalModalBody selectableAnimal={selectableAnimal} selectAnimal={selectAnimal} />
                     ) : (
+                        // <p>Animal</p>
                         <div>
                             <Spinner />
                             <br />

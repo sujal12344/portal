@@ -205,6 +205,9 @@ export interface IDuckMarketplaceDetails {
     basePower?: number;
 }
 
+/**
+ * @deprecated Use `HatchingParamsNew` instead.
+ */
 export interface HatchingDuckParams {
     txId: txId;
     address: addressId;
@@ -212,6 +215,16 @@ export interface HatchingDuckParams {
     finishHeight: blocksHeight;
     status: 'HATCHING_STARTED' | 'HATCHING_FINISHED';
 }
+
+export interface HatchingParams<T = string> {
+    txId: txId;
+    address: addressId;
+    itemId: T; // Could be duckId or animalId
+    finishHeight: blocksHeight;
+    status: 'HATCHING_STARTED' | 'HATCHING_FINISHED';
+}
+
+export type HatchingDuckParamsNew = HatchingParams<duckId>;
 
 export interface IDuckParamsFromGenotype {
     genoType: string;

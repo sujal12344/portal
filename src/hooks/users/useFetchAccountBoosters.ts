@@ -1,4 +1,4 @@
-import { useQuery } from 'react-query';
+import { useQuery } from '@tanstack/react-query';
 
 import { ONE_HOUR } from '$shared/constants';
 import { AccountBoosterType } from '$shared/types/artefacts';

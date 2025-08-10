@@ -1,9 +1,9 @@
-import { useQuery, UseQueryResult } from 'react-query';
+import { useQuery } from '@tanstack/react-query';
+import { useEffect } from 'react';
 
 import useAuth from '$/hooks/useAuth';
 import duckHuntService from '$/services/api/duck-hunt';
 import { showErrorMessage } from '$/services/utils';
-import type { AdminUserWithEggs } from '$/types/duck';
 
 interface CaughtEggsByPeriodParams {
     userAddressOrDeviceId?: addressId | string;
@@ -16,12 +16,12 @@ export const caughtEggsByPeriodQueryKey = (params: CaughtEggsByPeriodParams): un
     params,
 ];
 
-const useCaughtEggsByPeriod = (params: CaughtEggsByPeriodParams): UseQueryResult<AdminUserWithEggs[]> => {
+const useCaughtEggsByPeriod = (params: CaughtEggsByPeriodParams) => {
     const { requireSignature, publicKey } = useAuth();
 
-    return useQuery(
-        caughtEggsByPeriodQueryKey(params),
-        async () => {
+    const queryResult = useQuery({
+        queryKey: caughtEggsByPeriodQueryKey(params),
+        queryFn: async () => {
             const { signature, timestamp } = await requireSignature();
 
             return duckHuntService.fetchCaughtEggsByPeriod({
@@ -29,14 +29,18 @@ const useCaughtEggsByPeriod = (params: CaughtEggsByPeriodParams): UseQueryResult
                 authSignature: { publicKey, signature, timestamp },
             });
         },
-        {
-            enabled: !!publicKey,
-            refetchOnMount: false,
-            onError: (e: Error) => {
-                showErrorMessage(null, e?.message, e);
-            },
-        },
-    );
+        enabled: !!publicKey,
+        refetchOnMount: false,
+    });
+
+    // Handling errors manually
+    useEffect(() => {
+        if (queryResult.error) {
+            showErrorMessage(null, queryResult.error.message, queryResult.error);
+        }
+    }, [queryResult.error]);
+
+    return queryResult;
 };
 
 export default useCaughtEggsByPeriod;

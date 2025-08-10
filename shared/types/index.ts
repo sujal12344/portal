@@ -28,7 +28,7 @@ export type {
     IDuckDetails,
     IDuckParamsFromGenotype,
     IDucksDetails,
-    HatchingDuckParams,
+    HatchingDuckParamsNew,
     PossibleDuck,
     WithFertility,
     WithRarityParams,

@@ -48,8 +48,11 @@
         "calculator": "Calculadora de cria"
     },
     "hatching_success_message": "¡Hurra, has reclamado tu {{animalType}}!",
+    "breeding_success_message": "¡Se reprodujo con éxito!",
     "modal_empty_animal": "No tienes un animal para criar",
     "fix_gene_apply": "Aplicar y reclamar el {{animalType}}",
     "close": "Cerrar",
-    "check_nft": "Mira tu"
+    "check_nft": "Mira tu",
+    "pomp_warning": "Applying this item will delete this duck alongside all its items and make a new one. Continue?"
+
 }

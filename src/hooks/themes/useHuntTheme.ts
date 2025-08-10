@@ -15,7 +15,7 @@ const useHuntTheme = (): AsyncState<HuntTheme> => {
         isFetching,
         isLoading,
     } = useHuntUserSettings();
-    const { mutateAsync: changeUserSetting, isLoading: isMutating } = useChangeHuntUserSetting();
+    const { mutateAsync: changeUserSetting, isPending: isMutating } = useChangeHuntUserSetting();
 
     const setSetting = useEffectiveCallback(async (theme: HuntTheme) => {
         await changeUserSetting({ theme });

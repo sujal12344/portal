@@ -68,7 +68,7 @@ const AuctionPanel = (): JSX.Element | null => {
     return (
         <div className="main-info">
             <div className="main-info__header">
-                <h2 className="main-info__title">{t('start_auction')}</h2>
+                <h2 className="main-info__title">{t('auction.start_auction')}</h2>
             </div>
             <div className="main-info__address">
                 {t('common.for')} {t(itemTitleKey)}

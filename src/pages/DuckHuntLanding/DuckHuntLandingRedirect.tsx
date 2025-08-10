@@ -1,4 +1,4 @@
-import { useQuery } from 'react-query';
+import { useQuery } from '@tanstack/react-query';
 import { generatePath } from 'react-router';
 import { Navigate } from 'react-router-dom';
 

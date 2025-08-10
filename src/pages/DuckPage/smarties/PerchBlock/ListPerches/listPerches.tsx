@@ -1,7 +1,7 @@
 import cn from 'classnames';
 import React, { FC, useContext, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { UseQueryResult } from 'react-query';
+import { UseQueryResult } from '@tanstack/react-query';
 import { useParams } from 'react-router-dom';
 
 import { DUCK_COLORS } from '$shared/constants';

@@ -1,4 +1,4 @@
-import { useQuery, UseQueryResult } from 'react-query';
+import { useQuery, UseQueryResult, keepPreviousData } from '@tanstack/react-query';
 
 import { ONE_MINUTE } from '$shared/constants';
 import { AllAnimalProps, AnimalType } from '$shared/types/animals';
@@ -11,6 +11,8 @@ import eaglesService from '$/services/api/eagles';
 import ducksService from '$/services/api/ducks';
 import { IMutantDetailsLocked } from '$shared/types/mutants';
 import { IDuckDetailsLocked } from '$shared/types/ducks';
+import { WithHuntParams } from '$shared/types';
+import { WithRentalParams } from '$shared/types/hunt';
 import mutantsService from '$/services/api/mutants';
 
 export const animalDetailsQueryKey = (nftId: animalId, refetchQuery?: string): string[] => [
@@ -18,6 +20,11 @@ export const animalDetailsQueryKey = (nftId: animalId, refetchQuery?: string): s
     nftId,
     refetchQuery || '',
 ];
+
+type AnimalProps = Exclude<
+    AllAnimalProps,
+    IMutantDetailsLocked | IDuckDetailsLocked | (IDuckDetailsLocked & WithHuntParams & WithRentalParams)
+>;
 
 const changeServiceTypeAnimal = (animal: AnimalType) => {
     switch (animal) {
@@ -42,18 +49,18 @@ const useAnimalDetails = (
     nftId: string,
     animalType: AnimalType,
     refetchQuery?: string | number,
-): UseQueryResult<Exclude<AllAnimalProps, IMutantDetailsLocked | IDuckDetailsLocked>> => {
-    // we exclude this types here because this hook don't add these services.
+): UseQueryResult<AnimalProps> => {
     const animalService = changeServiceTypeAnimal(animalType);
-    return useQuery(
-        animalDetailsQueryKey(nftId, String(refetchQuery)),
-        async () => await animalService.fetchOneAnimalDetailsV2(nftId),
-        {
-            enabled: isAssetId(nftId),
-            staleTime: 5 * ONE_MINUTE,
-            keepPreviousData: !!refetchQuery,
+    return useQuery({
+        queryKey: animalDetailsQueryKey(nftId, String(refetchQuery)),
+        queryFn: async (): Promise<AnimalProps> => {
+            const result = await animalService.fetchOneAnimalDetailsV2(nftId);
+            return result as AnimalProps;
         },
-    );
+        enabled: isAssetId(nftId),
+        staleTime: 5 * ONE_MINUTE,
+        placeholderData: keepPreviousData,
+    });
 };
 
 export default useAnimalDetails;

@@ -129,8 +129,8 @@ const AbstractArtefact: FC<IProps> = ({
             {!!boostValue && (
                 <p className={st.boosterValueText}>
                     <Trans
-                        ns="PortfolioPage"
-                        i18nKey={`artefact_boost_text`}
+                        ns="translations"
+                        i18nKey={'artefacts.artefact_boost_text'}
                         values={{ boostValue: `${boostValue / 10}%` }}
                     />
                 </p>

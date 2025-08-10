@@ -1,6 +1,6 @@
 import turtlesFarmingService from '$/services/api/turtles-farming';
 import { ONE_HOUR } from '$shared/constants';
-import { useQuery } from 'react-query';
+import { useQuery } from '@tanstack/react-query';
 
 const useTurtleStatsDataQueryKey = (userAddress: string) => ['turtle-stats-data', userAddress];
 

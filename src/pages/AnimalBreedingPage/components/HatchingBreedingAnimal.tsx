@@ -12,7 +12,7 @@ import {
 } from '$shared/constants';
 import { ANIMAL_PREFIXES } from '$shared/enums';
 import type { AssetDetails, NftName, WithRarityParams } from '$shared/types';
-import { AnimalType, HatchingAnimalsParams } from '$shared/types/animals';
+import { AnimalType, HatchingAnimalsParamsNew } from '$shared/types/animals';
 import { singularize } from '$shared/utils';
 
 import openSwalWrapper from '$/components/common/SwalWrapper/SwalWrapper';
@@ -47,7 +47,7 @@ interface State {
 }
 
 interface Props {
-    animal: HatchingAnimalsParams;
+    animal: HatchingAnimalsParamsNew;
     animalType: string;
     setClaimedNftsId: Dispatch<SetStateAction<string[]>>;
 }
@@ -125,7 +125,7 @@ const HatchingBreedingAnimal: FC<Props> = ({ animal, animalType, setClaimedNftsI
             setClaimedNftsId([txId]);
             animalData = await animalService.getOneBreedingAnimal(address, txId);
             animalImage = animalService.getAnimalImageByAssetId(animalData.assetId);
-            showSuccessMessage(t, 'Bred successfully!');
+            showSuccessMessage(t, 'breeding_success_message');
             let diedParents: (NftName | null)[] = [];
             if (animalName === AnimalType.MUTANTS) {
                 const tr = await fetchDetails();
@@ -143,7 +143,9 @@ const HatchingBreedingAnimal: FC<Props> = ({ animal, animalType, setClaimedNftsI
             if (animalData) {
                 openSwalWrapper(SwalType.Simple, {
                     title: t('hatching_success_message', {
-                        animalType: singularize(t(`animals.${animalType}`, { ns: 'translations' })).toLowerCase(),
+                        animalType: singularize(
+                            t(`animals.${animalName.toLowerCase()}`, { ns: 'translations' }),
+                        ).toLowerCase(),
                     }),
                     html: (
                         <AnimalPreview

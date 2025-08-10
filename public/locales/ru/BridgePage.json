@@ -8,7 +8,7 @@
     "loading": "Этот процесс может занять несколько минут",
     "balance": "баланс",
     "swap_button": {
-        "current_progress": "Progreso actual:",
+        "current_progress": "Текущий прогресс:",
         "process_1": "Поменять {{amount}} {{token}}",
         "process_2": "Ожидает подтверждения",
         "process_3": "Обработка транзакции",

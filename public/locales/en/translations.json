@@ -1,4 +1,4 @@
-{
+{   
     "header": {
         "farm": "Farm",
         "marketplace": "Marketplace",
@@ -278,6 +278,7 @@
         "choose_duck": "Choose the duck",
         "choose_Arkimal": "Choose Arkimal",
         "choose_artefact": "Choose an Artefact to copy.",
+        "used_successfully": "Used successfully!",
         "rarity": {
             "common": "Common",
             "unique": "Absolutely Unique",
@@ -413,7 +414,8 @@
     "artefacts": {
         "upgrade_level": "Upgrade mantle level",
         "mantle_upgraded": "Mantle level upgraded",
-        "art_feed_with_boost_description": "Adds <span>+{{value}}</span> to your feed limit"
+        "art_feed_with_boost_description": "Adds <span>+{{value}}</span> to your feed limit",
+        "artefact_boost_text": "increases farming power by {{boostValue}}"
     },
     "farmingItems": {
         "perch": "Perch",
@@ -539,5 +541,6 @@
     "jackpot": {
         "title": "All Jackpot",
         "noData": "No Jackpots available"
-    }
+    },
+    "check_nft": "Check your"
 }

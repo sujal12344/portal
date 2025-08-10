@@ -1,4 +1,4 @@
-import { useQuery, type UseQueryResult } from 'react-query';
+import { useQuery, UseQueryResult } from '@tanstack/react-query';
 
 import { ONE_MINUTE } from '$shared/constants';
 import type { IMaxToFeedWithSignature } from '$shared/types';
@@ -14,13 +14,11 @@ const useMaxToFeedWithSignature = (
     address: addressId,
     options: { deferred } = { deferred: false },
 ): UseQueryResult<IMaxToFeedWithSignature> =>
-    useQuery(
-        maxToFeedWithSignatureQueryKey(address),
-        async () => babyDuckService.fetchMaxToFeedWithSignature(address),
-        {
-            enabled: !options.deferred,
-            staleTime: ONE_MINUTE,
-        },
-    );
+    useQuery({
+        queryKey: maxToFeedWithSignatureQueryKey(address),
+        queryFn: async () => babyDuckService.fetchMaxToFeedWithSignature(address),
+        enabled: !options.deferred,
+        staleTime: ONE_MINUTE,
+    });
 
 export default useMaxToFeedWithSignature;

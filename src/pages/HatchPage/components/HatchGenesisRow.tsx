@@ -4,7 +4,7 @@ import { Dispatch, SetStateAction, useEffect, useState } from 'react';
 import useLastBlock from '$/hooks/blockchain/useLastBlock';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import { authTypeSelector } from '$/store/selectors';
-import { HatchingAnimalsParams, AnimalType } from '$shared/types/animals';
+import { HatchingAnimalsParamsNew, AnimalType } from '$shared/types/animals';
 import HatchedCardPlaceholder from '$/components/Cards/HatchedCardPlaceHolder';
 import st from '../HatchPage.module.scss';
 import HatchingCard from './HatchingAnimalCard/HatchingCard';
@@ -22,7 +22,7 @@ import { ANIMAL_PREFIXES } from '$shared/enums';
 import { claimAllAnimals } from './HatchingAnimalCard/helpers/claimAllAnimals';
 
 type HatchGenesisRowProps = {
-    hatchingAnimals: HatchingAnimalsParams[];
+    hatchingAnimals: HatchingAnimalsParamsNew[];
     setClaimedNftsIds: Dispatch<SetStateAction<string[]>>;
     t: TFunction<'translation', undefined>;
     refetchHatchingAnimals: () => void;
@@ -59,7 +59,7 @@ const HatchGenesisRow = ({
 
     const animalService = animalServiceMap[animalType];
 
-    const [hatchingAnimalsSorted, setHatchingAnimalsSorted] = useState<HatchingAnimalsParams[]>([]);
+    const [hatchingAnimalsSorted, setHatchingAnimalsSorted] = useState<HatchingAnimalsParamsNew[]>([]);
     useEffect(() => {
         setHatchingAnimalsSorted([...hatchingAnimals].sort((a, b) => a.finishHeight - b.finishHeight).slice(0, 3));
     }, [hatchingAnimals]);
@@ -123,7 +123,7 @@ const HatchGenesisRow = ({
                     >
                         {isClaiming
                             ? t('hatch_animal.hatching_cards.claiming_animals')
-                            : t('hatch_animal.hatching_cards.claim_animals')}
+                            : t('hatch_animal.hatching_cards.claim_animals', { animal: animalName })}
                     </Button>
                     {hatchingAnimalsSorted.map((params) => (
                         <HatchingCard key={params.txId} setClaimedNftsId={setClaimedNftsIds} animal={params} />

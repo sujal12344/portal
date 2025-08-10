@@ -1,4 +1,4 @@
-import { QueryKey, useMutation, UseMutationResult, useQuery, UseQueryResult } from 'react-query';
+import { QueryKey, useMutation, UseMutationResult, useQuery, UseQueryResult } from '@tanstack/react-query';
 
 import type { UserAnnouncement } from '$shared/types';
 
@@ -36,21 +36,20 @@ export const useUserAnnouncements = (
 ): UseQueryResult<Announcement[]> => {
     const { userAddress } = useAuth();
 
-    return useQuery(
-        userAnnouncementsQueryKey(userAddress, params),
-        async () => userAnnouncementsService.getAll(userAddress, params),
-        {
-            select: transformToAnnouncements,
-            staleTime: Infinity,
+    return useQuery({
+        queryKey: userAnnouncementsQueryKey(userAddress, params),
+        queryFn: async (): Promise<Announcement[]> => {
+            const data = await userAnnouncementsService.getAll(userAddress, params);
+            return transformToAnnouncements(data);
         },
-    );
+        staleTime: Infinity,
+    });
 };
 
+const unseenAnnouncementsParams = { isNew: true, isViewed: false };
+
 export const useUnseenAnnouncements = (): UseQueryResult<Announcement[]> =>
-    useUserAnnouncements({
-        isNew: true,
-        isViewed: false,
-    });
+    useUserAnnouncements(unseenAnnouncementsParams);
 
 export const useChangeUserAnnouncement = (): UseMutationResult<
     Partial<UserAnnouncement>,
@@ -60,29 +59,25 @@ export const useChangeUserAnnouncement = (): UseMutationResult<
     const { userAddress, isAuth } = useAuth();
     const invalidateQueryCache = useInvalidateQueryCache(['user', userAddress, 'announcements']);
 
-    return useMutation(
-        userAnnouncementsQueryKey(userAddress),
-        async ({ announcementKey, isViewed }) => {
+    return useMutation({
+        mutationKey: userAnnouncementsQueryKey(userAddress),
+        mutationFn: async ({ announcementKey, isViewed }) => {
             if (!isAuth) {
                 return {};
             }
             return userAnnouncementsService.set(userAddress, announcementKey, isViewed);
         },
-        {
-            onSuccess: async () => invalidateQueryCache(),
-        },
-    );
+        onSuccess: async () => invalidateQueryCache(),
+    });
 };
 
 export const useViewAllUserAnnouncements = (): UseMutationResult<UserAnnouncement[]> => {
     const { userAddress } = useAuth();
     const invalidateQueryCache = useInvalidateQueryCache(['user', userAddress, 'announcements']);
 
-    return useMutation(
-        userAnnouncementsQueryKey(userAddress),
-        async () => userAnnouncementsService.viewAll(userAddress),
-        {
-            onSuccess: async () => invalidateQueryCache(),
-        },
-    );
+    return useMutation({
+        mutationKey: userAnnouncementsQueryKey(userAddress),
+        mutationFn: async () => userAnnouncementsService.viewAll(userAddress),
+        onSuccess: async () => invalidateQueryCache(),
+    });
 };

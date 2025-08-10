@@ -1,5 +1,5 @@
 /*eslint-disable*/
-import { HatchingAnimalsParams, AnimalColorsProps } from '$shared/types/animals';
+import { HatchingAnimalsParamsNew, AnimalColorsProps } from '$shared/types/animals';
 import { ANIMAL_PREFIXES } from '$shared/enums';
 import openSwalWrapper from '$/components/common/SwalWrapper/SwalWrapper';
 import { SwalType } from '$/components/common/SwalWrapper/interface';
@@ -10,8 +10,6 @@ import caninesService from '$/services/api/canines';
 import felinesService from '$/services/api/felines';
 import eaglesService from '$/services/api/eagles';
 import styles from './claimAllAnimals.module.scss';
-import { Trans } from 'react-i18next';
-import { singularize } from '$shared/utils';
 
 const animalServiceMap = {
     ducks: ducksService,
@@ -22,7 +20,7 @@ const animalServiceMap = {
 };
 
 type ClaimAllAnimalsParams = {
-    animals: HatchingAnimalsParams[];
+    animals: HatchingAnimalsParamsNew[];
     lastBlockHeight: number;
     authType: any;
     extraFee: number;

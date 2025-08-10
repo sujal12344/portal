@@ -1,6 +1,6 @@
 import { collectContractDataToObject } from '$shared/domain/contract-data';
 import { isAddress } from '$shared/domain/guards';
-import { AnimalCalls, AnimalType, HatchingAnimalsParams } from '$shared/types/animals';
+import { AnimalCalls, AnimalType, HatchingAnimalsParamsNew } from '$shared/types/animals';
 import { int, urlString, withCache } from '$shared/utils';
 import AbstractDataFetcher from '../AbstractDataFetcher';
 import {
@@ -24,7 +24,7 @@ abstract class CommonAnimalsIncubatorService extends AbstractDataFetcher {
     fetchAnimalIdByHatchTx = async (address: addressId, hatchTxId: txId): Promise<AnimalId | undefined> =>
         this.fetchDataByKey<AnimalId>(`${address}_${hatchTxId}_di`);
 
-    fetchHatchingAnimalParams = async (address: addressId): Promise<HatchingAnimalsParams[]> => {
+    fetchHatchingAnimalParams = async (address: addressId): Promise<HatchingAnimalsParamsNew[]> => {
         if (!isAddress(address)) {
             return [];
         }
@@ -34,14 +34,14 @@ abstract class CommonAnimalsIncubatorService extends AbstractDataFetcher {
 
         const paramsObject = collectContractDataToObject(params);
 
-        return params.reduce((res: HatchingAnimalsParams[], { key, value }) => {
+        return params.reduce((res: HatchingAnimalsParamsNew[], { key, value }) => {
             const [, txId, param] = key.split('_');
 
             if (param === 'status' && value === 'HATCHING_STARTED') {
                 res.push({
                     txId,
                     address,
-                    animalId: paramsObject[`${address}_${txId}_di`],
+                    itemId: paramsObject[`${address}_${txId}_di`],
                     finishHeight: paramsObject[`${address}_${txId}_fh`],
                     status: paramsObject[`${address}_${txId}_status`],
                 });

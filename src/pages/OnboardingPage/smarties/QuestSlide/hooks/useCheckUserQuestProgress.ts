@@ -1,5 +1,5 @@
 import couponsService from '$/services/api/coupons';
-import { useQuery } from 'react-query';
+import { useQuery } from '@tanstack/react-query';
 
 const useCheckUserQuestProgressQueryKey = (lastProof: string, questNumber: string) => [
     'checkUserQuestProgress',

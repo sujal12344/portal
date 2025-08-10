@@ -180,7 +180,7 @@ const ApplyFixGeneModalContent = ({ activeBreedingTx, animalHatchedId, animalTyp
             if (animalImage) {
                 setOpenFixGeneModal(false);
                 openSwalWrapper(SwalType.Simple, {
-                    title: t('breeding.hatching_success_message', {
+                    title: t('hatching_success_message', {
                         animalType: t(`animals.${animalTypeTranslation}`).toLowerCase(),
                     }),
                     html: (
@@ -212,7 +212,7 @@ const ApplyFixGeneModalContent = ({ activeBreedingTx, animalHatchedId, animalTyp
 
             setIsLoading(false);
             showSuccessMessage(t, 'hatching_success_message', {
-                animalType: t(`animals.${animalType}`, { ns: 'translations' }).toLowerCase(),
+                animalType: t(`animals.${animalTypeTranslation.toLowerCase()}`, { ns: 'translations' }),
             });
         } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));

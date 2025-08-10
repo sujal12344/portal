@@ -12,7 +12,7 @@ i18n.use(HttpApi)
             loadPath: '/locales/{{lng}}/{{ns}}.json',
         },
         defaultNS: 'translations',
-        debug: true,
+        debug: false,
         react: {
             useSuspense: true,
         },

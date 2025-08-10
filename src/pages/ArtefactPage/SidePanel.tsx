@@ -106,9 +106,9 @@ const SidePanel = (): JSX.Element | null => {
 
                 {boostValue && (
                     <Trans
-                        i18nKey="artefact_boost_text"
+                        i18nKey="artefacts.artefact_boost_text"
                         values={{ boostValue: `${boostValue / 10}%` }}
-                        ns="PortfolioPage"
+                        ns="translations"
                     />
                 )}
 

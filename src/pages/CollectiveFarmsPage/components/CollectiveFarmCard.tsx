@@ -19,7 +19,7 @@ interface IProps {
 }
 
 const CollectiveFarmCard: FC<IProps> = (props) => {
-    const { t } = useTranslation();
+    const { t } = useTranslation(['translation', 'CollectiveFarmsPage'], { nsMode: 'fallback' });
     const thresholdPassed = props.farm.totalLiquidity > props.farm.threshold * 1e8;
     const collectiveFarmLink = urlString(`/portfolio/${props.farm.contract}`, { pageTitle: props.farm.title });
 

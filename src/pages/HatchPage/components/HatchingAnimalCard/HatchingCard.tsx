@@ -4,7 +4,7 @@ import { useSelector } from 'react-redux';
 
 import { ANIMAL_PROPERTIES, ANIMAL_TYPE_BY_PREFIX } from '$shared/constants';
 import { ANIMAL_PREFIXES } from '$shared/enums';
-import { AnimalType, type HatchingAnimalsParams } from '$shared/types/animals';
+import { AnimalType, type HatchingAnimalsParamsNew } from '$shared/types/animals';
 
 import HatchedAnimalCard from '$/components/Cards/HatchedAnimalCard';
 import HatchingAnimalCard from '$/components/Cards/HatchingAnimalCard';
@@ -37,7 +37,7 @@ interface State {
 }
 
 interface Props {
-    animal: HatchingAnimalsParams;
+    animal: HatchingAnimalsParamsNew;
     setClaimedNftsId: Dispatch<SetStateAction<string[]>>;
     onClaimAll?: () => void;
 }

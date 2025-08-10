@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router';
-
+import { HatchingAnimalsParamsNew } from '$shared/types/animals';
 import MobileScrollerContainer from '$/components/common/MobileScrollerContainer';
 
 import PreviewCard from '../HatchTurtlePage/PreviewCard';
@@ -44,7 +44,7 @@ const HatchPage = ({ Texts, links, Buttons, cardsData, babies, BabyCard }: Hatch
     const { data: hatchingAnimals = [], isFetched } = useAnimalHatchBreedingData(animalType, 'hatching', {
         claimedNftsId,
         claimedPreviousId,
-    });
+    }) as { data: HatchingAnimalsParamsNew[]; isFetched: boolean };
 
     const fetchHatchingAnimals = () => {
         const newId = Date.now().toString();

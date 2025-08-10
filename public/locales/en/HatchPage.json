@@ -108,5 +108,6 @@
             "buy": "Buy an Eagle for {{puzzleValue}} PUZZLE",
             "buy_with_cpn": "Buy an Eagle using a coupon for {{puzzleValue}} PUZZLE"
         }
-    }
+    },
+    "close": "Close"
 }

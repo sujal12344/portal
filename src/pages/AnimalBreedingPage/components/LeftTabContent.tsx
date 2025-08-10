@@ -26,7 +26,6 @@ const LeftTabContent = ({ url, isClassEnabled }: LeftTabContentProps): JSX.Eleme
     const { t } = useTranslation(['ArtefactsTypes', 'AnimalBreedingPage', 'translations'], { nsMode: 'fallback' });
     const { openFixGeneModal, setOpenFixGeneModal } = useContext(claimContext);
     const { animal } = useContext(claimContext);
-
     const commonAnimalsDescription = (
         <p>
             <Trans

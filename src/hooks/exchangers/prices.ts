@@ -1,18 +1,22 @@
-import { useQuery, UseQueryResult } from 'react-query';
+import { useQuery } from '@tanstack/react-query';
 
 import { ONE_HOUR } from '$shared/constants';
 
 import pricesBalanceService from '$/services/api/prices-and-balance';
 
-export const useWavesPrice = (): UseQueryResult<number> =>
-    useQuery('waves-price', async () => pricesBalanceService.getWavesPrice(), {
+export const useWavesPrice = () =>
+    useQuery({
+        queryKey: ['waves-price'],
+        queryFn: async () => pricesBalanceService.getWavesPrice(),
         placeholderData: 0,
         staleTime: Infinity,
         refetchInterval: ONE_HOUR,
     });
 
-export const useEggPrice = (): UseQueryResult<number> =>
-    useQuery('egg-price', async () => pricesBalanceService.getEggPrice(), {
+export const useEggPrice = () =>
+    useQuery({
+        queryKey: ['egg-price'],
+        queryFn: async () => pricesBalanceService.getEggPrice(),
         placeholderData: 0,
         staleTime: Infinity,
         refetchInterval: ONE_HOUR,

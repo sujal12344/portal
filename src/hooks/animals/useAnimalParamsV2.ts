@@ -1,4 +1,4 @@
-import { useQuery, UseQueryResult } from 'react-query';
+import { useQuery, UseQueryResult } from '@tanstack/react-query';
 
 import { AnimalConnection, AnimalType, IAnimalsParamsFromGenotype } from '$shared/types/animals';
 import { ONE_HOUR } from '$shared/constants';
@@ -60,15 +60,13 @@ const useAnimalParams = (
             throw new Error('Unknown animal type');
     }
 
-    return useQuery(
-        animalParamsQueryKey(assetId, String(connections), String(locks), String(cacheTs)),
-        () => (animalService as AllAnimalServices).getAnimalParameters(name, assetId, connections, locks),
-        {
-            enabled: (!!assetId || !!name) && !!animalsType,
-            staleTime: ONE_HOUR,
-            keepPreviousData: !!cacheTs,
-        },
-    );
+    return useQuery({
+        queryKey: animalParamsQueryKey(assetId, String(connections), String(locks), String(cacheTs)),
+        queryFn: () => (animalService as AllAnimalServices).getAnimalParameters(name, assetId, connections, locks),
+        enabled: (!!assetId || !!name) && !!animalsType,
+        staleTime: ONE_HOUR,
+        gcTime: ONE_HOUR,
+    });
 };
 
 export default useAnimalParams;

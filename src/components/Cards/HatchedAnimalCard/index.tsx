@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { generatePath, useLocation } from 'react-router';
 
 import { ANIMAL_PROPERTIES } from '$shared/constants';
-import { AnimalType, HatchingAnimalsParams } from '$shared/types/animals';
+import { AnimalType, HatchingAnimalsParamsNew } from '$shared/types/animals';
 
 import turtleShadow from '$/assets/svg/turtles/turtle-shadow.svg';
 import canineShadow from '$/assets/svg/canine-shadow.svg';
@@ -34,7 +34,7 @@ interface IProps {
     imgClassName?: string;
     onClick: () => void;
     animalType: string;
-    animal: HatchingAnimalsParams;
+    animal: HatchingAnimalsParamsNew;
     setClaimedNftsIds: Dispatch<SetStateAction<string[]>>;
 }
 
@@ -89,7 +89,7 @@ const HatchedAnimalCard: FC<IProps> = ({
                         color={animalProps.colors}
                     />
                 ),
-                confirmButtonText: `${t('check_nft')} ${t(`animals.${animalType.toLowerCase()}`).toLowerCase()}`,
+                confirmButtonText: t('check_nft') + `${t(`animals.${animalType.toLowerCase()}`)}`,
                 showDenyButton: true,
                 denyButtonText: t('common.close'),
                 className: 'swal-modal-footer-blue-center',
@@ -107,7 +107,7 @@ const HatchedAnimalCard: FC<IProps> = ({
             });
 
             showSuccessMessage(t, 'hatching_success_message', {
-                animalType: t(`animals.${animalType}`, { ns: 'translations' }).toLowerCase(),
+                animalType: `${t(`animals.${animalType.toLowerCase()}`, { ns: 'translations' })}`,
             });
         }
 

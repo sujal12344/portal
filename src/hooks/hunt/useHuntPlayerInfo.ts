@@ -1,19 +1,21 @@
-import { useMutation, UseMutationResult } from 'react-query';
+import { useMutation } from '@tanstack/react-query';
 
 import useAuth from '$/hooks/useAuth';
 import duckHuntService from '$/services/api/duck-hunt';
-import { AdminPlayerInfo } from '$/types/duck';
 
-const useHuntPlayerInfo = (): UseMutationResult<AdminPlayerInfo, unknown, addressId | string> => {
+const useHuntPlayerInfo = () => {
     const { requireSignature, publicKey } = useAuth();
 
-    return useMutation('duck-hunt-player-info', async (address: addressId | string) => {
-        const { signature, timestamp } = await requireSignature();
+    return useMutation({
+        mutationKey: ['duck-hunt-player-info'],
+        mutationFn: async (address: string) => {
+            const { signature, timestamp } = await requireSignature();
 
-        return duckHuntService.fetchHuntUserInfo({
-            address,
-            authSignature: { publicKey, signature, timestamp },
-        });
+            return duckHuntService.fetchHuntUserInfo({
+                address,
+                authSignature: { publicKey, signature, timestamp },
+            });
+        },
     });
 };
 

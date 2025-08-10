@@ -1,5 +1,4 @@
-import { FormEventHandler, SyntheticEvent, useState } from 'react';
-import { Return } from 'react-cool-onclickoutside';
+import { FormEventHandler, SyntheticEvent, useState, useRef, RefObject } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 
@@ -7,13 +6,12 @@ import { isAddress } from '$shared/domain/guards';
 
 import ROUTES from '$/constants/routes';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import { useToggleOpen } from '$/hooks/useToggleOpen';
 import getUrl from '$/utils/getUrl';
 
 type TUseSearch = {
     isShowSearch: boolean;
     search: string;
-    searchRef: Return;
+    searchRef: RefObject<HTMLDivElement>;
     handleToggleSearch: () => void;
     handleChangeSearch: (event: SyntheticEvent<HTMLInputElement>) => void;
     handleSearchSubmit: FormEventHandler<HTMLFormElement>;
@@ -24,7 +22,8 @@ const useSearch = (): TUseSearch => {
 
     const [search, setSearch] = useState('');
 
-    const { isOpen: isShowSearch, ref: searchRef, setOpen } = useToggleOpen();
+    const [isShowSearch, setOpen] = useState(false);
+    const searchRef = useRef<HTMLDivElement>(null);
 
     const handleSearchSubmit = useEffectiveCallback((event) => {
         if (isAddress(search)) {

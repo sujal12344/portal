@@ -1,11 +1,13 @@
-import { useQuery, type UseQueryResult } from 'react-query';
+import { useQuery, type UseQueryResult } from '@tanstack/react-query';
 
 import { PossibleAnimal } from '$shared/types/animals';
-import type { WithFarmPowerParams } from '$shared/types/turtles';
+import type { WithRarityParams } from '$shared/types';
 
 import productionService from '$/services/api/production';
 import turtlesBreedingService from '$/services/api/turtles-breeding';
 import { uniqBy } from '$/utils/functional';
+
+type TurtleWithRarity = PossibleAnimal & WithRarityParams;
 
 const chanceToGetTurtleQueryKey = (firstTurtleName: string, secondTurtleName: string): string[] => [
     'chances-to-get-turtle-from',
@@ -13,20 +15,15 @@ const chanceToGetTurtleQueryKey = (firstTurtleName: string, secondTurtleName: st
     secondTurtleName,
 ];
 
-const useChanceToGetTurtle = (
-    firstTurtleName: string,
-    secondTurtleName: string,
-): UseQueryResult<Array<PossibleAnimal & WithFarmPowerParams>> =>
-    useQuery(
-        chanceToGetTurtleQueryKey(firstTurtleName, secondTurtleName),
-        async () =>
-            uniqBy(
-                ({ genotype }) => genotype,
-                await turtlesBreedingService
-                    .getPossibleAnimals(firstTurtleName, secondTurtleName)
-                    .then(async (turtles) => productionService.addAnimalRarity(turtles)), // TODO: turtles
-            ),
-        { staleTime: Infinity },
-    );
+const useChanceToGetTurtle = (firstTurtleName: string, secondTurtleName: string): UseQueryResult<TurtleWithRarity[]> =>
+    useQuery<TurtleWithRarity[]>({
+        queryKey: chanceToGetTurtleQueryKey(firstTurtleName, secondTurtleName),
+        queryFn: async () => {
+            const turtles = await turtlesBreedingService.getPossibleAnimals(firstTurtleName, secondTurtleName);
+            const turtlesWithRarity = await productionService.addAnimalRarity(turtles);
+            return uniqBy(({ genotype }) => genotype, turtlesWithRarity);
+        },
+        staleTime: Infinity,
+    });
 
 export default useChanceToGetTurtle;

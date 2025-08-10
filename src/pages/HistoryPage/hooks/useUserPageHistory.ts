@@ -1,7 +1,14 @@
-import userPageService, { IUserPageHistory } from '$/services/api/user-page';
-import { useQuery, UseQueryResult } from 'react-query';
+import userPageService from '$/services/api/user-page';
+import { useQuery } from '@tanstack/react-query';
 
-const useUserPageHistory = (address: string): UseQueryResult<IUserPageHistory[]> =>
-    useQuery(['user-page-history'], async () => userPageService.getUserPageHistory(address));
+export const userPageHistoryQueryKey = (address: string) => ['user-page-history', address] as const;
+
+const useUserPageHistory = (address: string) =>
+    useQuery({
+        queryKey: userPageHistoryQueryKey(address),
+        queryFn: async () => userPageService.getUserPageHistory(address),
+        enabled: !!address,
+        staleTime: Infinity,
+    });
 
 export default useUserPageHistory;

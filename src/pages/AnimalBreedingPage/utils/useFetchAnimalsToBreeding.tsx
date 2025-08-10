@@ -1,4 +1,4 @@
-import { useQuery, UseQueryResult } from 'react-query';
+import { useQuery, UseQueryResult } from '@tanstack/react-query';
 
 import { AnimalType, IAnimalDetailsV2 } from '$shared/types/animals';
 import { IDuckDetailsV2 } from '$shared/types/ducks';
@@ -28,9 +28,9 @@ const useFetchAnimalsToBreeding = (
     const isMutantFelineEnabled = useFeatureFlag('MUTANT_FELINE_ENABLED');
     const isMutantEagleEnabled = useFeatureFlag('MUTANT_EAGLE_ENABLED');
 
-    return useQuery(
-        ['animal-to-breeding-query-key', animalType, claimedNftsId?.join(',')],
-        async () => {
+    return useQuery({
+        queryKey: ['animal-to-breeding-query-key', animalType, claimedNftsId?.join(',')],
+        queryFn: async () => {
             if (animalType === AnimalType.MUTANTS) {
                 const promises = [
                     ducksService.fetchFreeAnimalsBreeding(address, 'O'),
@@ -50,10 +50,8 @@ const useFetchAnimalsToBreeding = (
             const animals = await service.fetchFreeAnimalsBreeding(address);
             return animals.filter((animal) => !animal.genotype.endsWith('O'));
         },
-        {
-            staleTime: Infinity,
-        },
-    );
+        staleTime: Infinity,
+    });
 };
 
 export default useFetchAnimalsToBreeding;

@@ -26,7 +26,7 @@ import Feeding from '../../../components/Feeding';
 import { isFeedingAtom } from '../../../state';
 
 const Feed = (): JSX.Element => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('DucklingPage');
     const { userAddress, authType } = useAuth();
     const { nftId } = useRouteParams();
     const { data: duckling } = useBabyDuckDetails(nftId);

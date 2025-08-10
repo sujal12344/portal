@@ -1,15 +1,19 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-import { useMutation, UseMutationResult } from 'react-query';
+import { useMutation } from '@tanstack/react-query';
 
 import useAuth from '$/hooks/useAuth';
 import duckHuntService from '$/services/api/duck-hunt';
 import { showErrorMessage } from '$/services/utils';
 
-const useUnblockUser = (): UseMutationResult<any, unknown, { userAddress: string; date: string }> => {
+type UnblockUserParams = {
+    userAddress: string;
+    date: string;
+};
+
+const useUnblockUser = () => {
     const { requireSignature, publicKey } = useAuth();
 
-    return useMutation(
-        async ({ userAddress, date }) => {
+    return useMutation({
+        mutationFn: async ({ userAddress, date }: UnblockUserParams) => {
             const { signature, timestamp } = await requireSignature();
 
             return duckHuntService.unblockUser({
@@ -18,12 +22,10 @@ const useUnblockUser = (): UseMutationResult<any, unknown, { userAddress: string
                 authSignature: { publicKey, signature, timestamp },
             });
         },
-        {
-            onError: (e: Error) => {
-                showErrorMessage(null, e?.message, e);
-            },
+        onError: (e: Error) => {
+            showErrorMessage(null, e?.message, e);
         },
-    );
+    });
 };
 
 export default useUnblockUser;

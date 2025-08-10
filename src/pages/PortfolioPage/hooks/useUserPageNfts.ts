@@ -1,4 +1,4 @@
-import { useQuery, UseQueryResult } from 'react-query';
+import { useQuery, UseQueryResult } from '@tanstack/react-query';
 
 import { ONE_HOUR } from '$shared/constants';
 import { AllAnimalProps, AnimalType, UserPageAnimalsParamsProps } from '$shared/types/animals';

@@ -2,7 +2,7 @@ import { FC, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 
-import type { HatchingDuckParams } from '$shared/types';
+import type { HatchingDuckParamsNew } from '$shared/types';
 
 import { HatchedCard, HatchingCard } from '$/components/Cards';
 import openSwalWrapper from '$/components/common/SwalWrapper/SwalWrapper';
@@ -25,7 +25,7 @@ interface State {
 }
 
 interface Props {
-    duck: HatchingDuckParams;
+    duck: HatchingDuckParamsNew;
     updatePageData: () => void;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     lastBlock: any;

@@ -26,6 +26,9 @@ export enum StakingItemName {
 
 export type AnimalTypeAcronyms = 'DUCK' | 'TRTL' | 'CANI' | 'FELI' | 'MTNT' | 'EAGL';
 
+/**
+ * @deprecated Use `HatchingParams<animalId>` instead.
+ */
 export interface HatchingAnimalsParams {
     txId: txId;
     address: addressId;
@@ -33,6 +36,16 @@ export interface HatchingAnimalsParams {
     finishHeight: blocksHeight;
     status: 'HATCHING_STARTED' | 'HATCHING_FINISHED';
 }
+
+export interface HatchingParams<T = string> {
+    txId: txId;
+    address: addressId;
+    itemId: T; // Could be duckId or animalId
+    finishHeight: blocksHeight;
+    status: 'HATCHING_STARTED' | 'HATCHING_FINISHED';
+}
+
+export type HatchingAnimalsParamsNew = HatchingParams<animalId>;
 
 export enum AnimalType {
     DUCKS = 'DUCK',

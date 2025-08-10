@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
-import { HatchingDuckParams, type ILastBlockHeader } from '$shared/types';
-import { HatchingAnimalsParams } from '$shared/types/animals';
+import { HatchingDuckParamsNew, type ILastBlockHeader } from '$shared/types';
+import { HatchingAnimalsParamsNew } from '$shared/types/animals';
 
 import { useBreedingDucks } from '$/hooks/animals/useBreeding';
 import { userEGGBalanceQueryKey, userWavesBalanceQueryKey } from '$/hooks/balances';
@@ -14,8 +14,8 @@ import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
 import babyDuckService from '$/services/api/baby-duck';
 
 interface PageData {
-    hatchingDucks: HatchingDuckParams[] | undefined;
-    breedingDucks: HatchingAnimalsParams[] | undefined;
+    hatchingDucks: HatchingDuckParamsNew[] | undefined;
+    breedingDucks: HatchingAnimalsParamsNew[] | undefined;
     lastBlock: ILastBlockHeader | undefined | null;
     loading: boolean;
     updatePageData: () => void;
@@ -39,7 +39,7 @@ export const usePageData = (): PageData => {
     const { data: lastBlock, isLoading: isLastBlockLoading } = useLastBlock({
         enabled: hatchingDucks.length + breedingDucks.length > 0,
     });
-    const [ducks, setDucks] = useState<HatchingAnimalsParams[] | []>([]);
+    const [ducks, setDucks] = useState<HatchingAnimalsParamsNew[]>([]);
     const invalidateQueryCache = useInvalidateQueryCache(
         lastBlockQueryKey(),
         hatchingDucksQueryKey(address),
@@ -59,22 +59,24 @@ export const usePageData = (): PageData => {
 
         if (ducks.length === 0 && !isBreedingDucksLoading && !isRefetching) {
             (async () => {
-                const data = breedingDucks.map(async (duckling) => {
-                    try {
-                        await babyDuckService.fetchBabyDuckDetails(duckling.txId);
-                    } catch (err) {
-                        return duckling;
-                    }
-                });
-                const ducks = await Promise.all(data);
-                setDucks(ducks.filter((duck) => !!duck) as HatchingAnimalsParams[]);
+                const data = await Promise.all(
+                    breedingDucks.map(async (duckling) => {
+                        try {
+                            await babyDuckService.fetchBabyDuckDetails(duckling.txId);
+                        } catch (err) {
+                            return duckling;
+                        }
+                    }),
+                );
+                setDucks(data.filter((duck): duck is HatchingAnimalsParamsNew => !!duck));
             })();
         }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [isBreedingDucksLoading, isRefetching]);
+    }, [isBreedingDucksLoading, isRefetching, breedingDucks, ducks.length]);
+
+    const typedHatchingDucks = hatchingDucks as HatchingDuckParamsNew[];
 
     return {
-        hatchingDucks,
+        hatchingDucks: typedHatchingDucks,
         breedingDucks: ducks,
         lastBlock,
         loading: isHatchingDucksLoading || isLastBlockLoading || isBreedingDucksLoading,

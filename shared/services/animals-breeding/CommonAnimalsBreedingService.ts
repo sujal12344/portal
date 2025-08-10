@@ -2,7 +2,7 @@
 import { ANIMAL_GENERATION_NAMES } from '$shared/constants';
 import { isAddress } from '$shared/domain/guards';
 import { ANIMAL_PREFIXES } from '$shared/enums';
-import { AnimalBreedingDataMatch, HatchingAnimalsParams, PossibleAnimal } from '$shared/types/animals';
+import { AnimalBreedingDataMatch, HatchingAnimalsParamsNew, PossibleAnimal } from '$shared/types/animals';
 import { collectContractDataToObject, getDataKeyPart, getKeyPart } from '../../domain/contract-data';
 import { isJackpot } from '../../domain/ducks';
 import BiMap from '../../structures/BiMap';
@@ -51,7 +51,7 @@ abstract class CommonAnimalsBreedingService extends AbstractDataFetcher {
         return breedings.filter((breeding) => breeding.value === 'BREEDING_STARTED').map(getDataKeyPart(1));
     };
 
-    fetchBreedingAnimalsParams = async (address: addressId): Promise<HatchingAnimalsParams[]> => {
+    fetchBreedingAnimalsParams = async (address: addressId): Promise<HatchingAnimalsParamsNew[]> => {
         if (!isAddress(address)) {
             return [];
         }
@@ -62,14 +62,14 @@ abstract class CommonAnimalsBreedingService extends AbstractDataFetcher {
 
         const paramsObject = collectContractDataToObject(params) as any;
 
-        return params.reduce((res: HatchingAnimalsParams[], { key, value }) => {
+        return params.reduce((res: HatchingAnimalsParamsNew[], { key, value }) => {
             const [, txId, param] = split(key, '_');
 
             if (param === 'status' && value === 'BREEDING_STARTED') {
                 res.push({
                     txId,
                     address,
-                    animalId: paramsObject[`${address}_${txId}_di`],
+                    itemId: paramsObject[`${address}_${txId}_di`],
                     finishHeight: paramsObject[`${address}_${txId}_fh`],
                     status: paramsObject[`${address}_${txId}_status`],
                 });

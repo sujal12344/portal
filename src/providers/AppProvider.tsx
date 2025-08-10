@@ -1,5 +1,5 @@
 import { ReactNode, useEffect, useState } from 'react';
-import { QueryClient } from 'react-query';
+import { QueryClient } from '@tanstack/react-query';
 import type { Store } from 'redux';
 
 import { ErrorBoundary } from '$/services/LoggerService';

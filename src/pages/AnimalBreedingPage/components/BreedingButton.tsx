@@ -121,7 +121,7 @@ const BreedingButton = ({ path }: { path: string }): JSX.Element => {
             }
 
             const { fetchDetails } = await transaction;
-            showSuccessMessage(t, 'Bred successfully!');
+            showSuccessMessage(t, 'breeding_success_message');
             await invalidateQueryCache();
             const transactionDetails = await fetchDetails();
             const { assetId } =

@@ -1,6 +1,5 @@
-import { useQuery, UseQueryResult } from 'react-query';
-
-import { AdminEgg } from '$shared/types';
+import { useQuery } from '@tanstack/react-query';
+import { useEffect } from 'react';
 
 import useAuth from '$/hooks/useAuth';
 import duckHuntService from '$/services/api/duck-hunt';
@@ -24,12 +23,12 @@ const useCaughtEggs = ({
     from?: string;
     to?: string;
     userAddressOrDeviceId?: addressId | string;
-}): UseQueryResult<{ eggs: AdminEgg[]; next: string; prev: string }> => {
+}) => {
     const { requireSignature, publicKey } = useAuth();
 
-    return useQuery(
-        caughtEggsByPeriodQueryKey({ from, to, userAddressOrDeviceId }),
-        async () => {
+    const queryResult = useQuery({
+        queryKey: caughtEggsByPeriodQueryKey({ from, to, userAddressOrDeviceId }),
+        queryFn: async () => {
             const { signature, timestamp } = await requireSignature();
 
             return duckHuntService.fetchCaughtEggs({
@@ -39,15 +38,19 @@ const useCaughtEggs = ({
                 authSignature: { publicKey, signature, timestamp },
             });
         },
-        {
-            onError: (e: Error) => {
-                showErrorMessage(null, e?.message, e);
-            },
-            refetchOnMount: false,
-            staleTime: Infinity,
-            enabled: !!publicKey && !!userAddressOrDeviceId,
-        },
-    );
+        refetchOnMount: false,
+        staleTime: Infinity,
+        enabled: !!publicKey && !!userAddressOrDeviceId,
+    });
+
+    // Handling errors manually
+    useEffect(() => {
+        if (queryResult.error) {
+            showErrorMessage(null, queryResult.error.message, queryResult.error);
+        }
+    }, [queryResult.error]);
+
+    return queryResult;
 };
 
 export default useCaughtEggs;

@@ -1,6 +1,6 @@
 import duckHuntService from '$/services/api/duck-hunt';
 import { TUserLocation } from '$shared/types/hunt';
-import { useQuery, UseQueryResult } from 'react-query';
+import { useQuery, UseQueryResult } from '@tanstack/react-query';
 
 const useUserLastLocation = (userAddress: string): UseQueryResult<TUserLocation, Error> =>
     useQuery<TUserLocation, Error>({

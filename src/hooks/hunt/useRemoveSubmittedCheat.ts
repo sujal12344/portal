@@ -1,14 +1,14 @@
-import { useMutation, UseMutationResult } from 'react-query';
+import { useMutation } from '@tanstack/react-query';
 
 import useAuth from '$/hooks/useAuth';
 import duckHuntService from '$/services/api/duck-hunt';
 import { showErrorMessage } from '$/services/utils';
 
-const useRemoveSubmittedCheat = (): UseMutationResult<void, unknown, { userAddress: string }> => {
+const useRemoveSubmittedCheat = () => {
     const { requireSignature, publicKey } = useAuth();
 
-    return useMutation(
-        async ({ userAddress }) => {
+    return useMutation({
+        mutationFn: async ({ userAddress }: { userAddress: string }) => {
             const { signature, timestamp } = await requireSignature();
 
             return duckHuntService.removeSubmittedCheat({
@@ -16,12 +16,10 @@ const useRemoveSubmittedCheat = (): UseMutationResult<void, unknown, { userAddre
                 authSignature: { publicKey, signature, timestamp },
             });
         },
-        {
-            onError: (e: Error) => {
-                showErrorMessage(null, e?.message, e);
-            },
+        onError: (e: Error) => {
+            showErrorMessage(null, e?.message, e);
         },
-    );
+    });
 };
 
 export default useRemoveSubmittedCheat;

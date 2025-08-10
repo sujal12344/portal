@@ -1,7 +1,7 @@
 import { API_URL } from '$/constants';
 import helperService from '$/services/api/helper';
 import { ONE_HOUR } from '$shared/constants';
-import { useQuery, UseQueryResult } from 'react-query';
+import { useQuery, UseQueryResult } from '@tanstack/react-query';
 import { UserHasAnimal } from '../utils/types';
 
 const userHasAnimalsQueryKey = (userAddress: string) => ['user-has-animals', userAddress];

@@ -1,7 +1,7 @@
 import farmingService from '$/services/api/farming';
 import { AllAnimalProps } from '$shared/types/animals';
 import { IDuckDetailsLocked } from '$shared/types/ducks';
-import { useQuery } from 'react-query';
+import { useQuery } from '@tanstack/react-query';
 
 const useCalculateFPAfterPotionQueryKey = (number: number) => ['calculate-fp-after-potion', number];
 

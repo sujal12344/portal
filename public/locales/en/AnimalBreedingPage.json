@@ -10,7 +10,8 @@
         "eagle_description": "Select 2 eagles to check your probability of getting a new unique eagle."
     },
     "common": {
-        "loading": "Loading"
+        "loading": "Loading",
+        "close": "Close"
     },
     "components": {
         "animal_card": {
@@ -48,8 +49,10 @@
         "calculator": "Breeding calculator"
     },
     "hatching_success_message": "Hooray, you have claimed your {{animalType}}!",
+    "breeding_success_message": "Bred successfully!",
     "modal_empty_animal": "You don't have an animal to breed",
     "fix_gene_apply": "Apply and claim the {{animalType}}",
     "close": "Close",
-    "check_nft": "See your"
+    "check_nft": "See your",
+    "pomp_warning": "Applying this item will delete this duck alongside all its items and make a new one. Continue?"
 }

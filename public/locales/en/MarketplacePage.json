@@ -218,6 +218,7 @@
     "cataloguePlacement": "Catalogue",
     "uniqueGenes": "Unique Genes",
     "auction": {
+        "start_auction": "Start auction",
         "confirm_auction_cancel": "Are you sure you want to cancel current auction? You won't be able to accept any bids.",
         "confirm_auction_cancel_btn": "Yes, cancel auction!",
         "started": "An auction has successfully started!",

@@ -1,4 +1,4 @@
-import { useQuery, type UseQueryResult } from 'react-query';
+import { useQuery, type UseQueryResult } from '@tanstack/react-query';
 
 import type { WithRarityParams } from '$shared/types';
 import { PossibleAnimal } from '$shared/types/animals';
@@ -16,16 +16,15 @@ const chanceToGetDuckQueryKey = (firstDuckName: string, secondDuckName: string):
 const useChanceToGetDuck = (
     firstDuckName: string,
     secondDuckName: string,
-): UseQueryResult<Array<PossibleAnimal & WithRarityParams>> =>
-    useQuery(
-        chanceToGetDuckQueryKey(firstDuckName, secondDuckName),
-        async () =>
-            uniqBy(
-                ({ genotype }) => genotype,
-                await breedingService
-                    .getPossibleAnimals(firstDuckName, secondDuckName)
-                    .then(async (ducks) => productionService.addRarityClean(ducks, { newDucks: true })),
-            ),
-        { staleTime: Infinity },
-    );
+): UseQueryResult<Array<PossibleAnimal & WithRarityParams>, Error> =>
+    useQuery({
+        queryKey: chanceToGetDuckQueryKey(firstDuckName, secondDuckName),
+        queryFn: async () => {
+            const ducks = await breedingService.getPossibleAnimals(firstDuckName, secondDuckName);
+            const ducksWithRarity = await productionService.addRarityClean(ducks, { newDucks: true });
+            return uniqBy(({ genotype }) => genotype, ducksWithRarity) as Array<PossibleAnimal & WithRarityParams>;
+        },
+        staleTime: Infinity,
+    });
+
 export default useChanceToGetDuck;

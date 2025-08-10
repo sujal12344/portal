@@ -59,7 +59,7 @@ const getTags = (params: IGetTags): TGetTags[] => {
             content: generationName,
             id: `generation_${assetId}`,
             mod: bgColor,
-            tooltipText: t('common.generation_tooltip', { number: generationNumber }),
+            tooltipText: t('common.generation_tooltip', { number: generationNumber ?? 'N/A' }),
         },
         {
             isRender: true,

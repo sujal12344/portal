@@ -39,7 +39,7 @@ const useFeedLimitHandler = <A extends Artefact>(artefact: A, params?: HandlerPa
             await waitForTransaction();
             await invalidateQueryCache();
             await params?.onUse?.(artefact);
-            showSuccessMessage(t, 'Used successfully!');
+            showSuccessMessage(t, 'common.used_successfully');
         } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
         }

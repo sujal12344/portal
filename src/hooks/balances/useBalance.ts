@@ -1,4 +1,4 @@
-import { useQuery, UseQueryResult } from 'react-query';
+import { useQuery, UseQueryResult } from '@tanstack/react-query';
 import { useSelector } from 'react-redux';
 
 import type { Assets } from '$shared/constants';
@@ -33,7 +33,14 @@ const createUserBalance =
     (): UseQueryResult<wavesint> => {
         const authAddress = useSelector(authAddressSelector);
 
-        return useQuery(queryKey(authAddress), async () => getter(authAddress), { staleTime: ONE_MINUTE });
+        return useQuery({
+            queryKey: queryKey(authAddress),
+            queryFn: async () => {
+                const result = await getter(authAddress);
+                return int(result);
+            },
+            staleTime: ONE_MINUTE,
+        });
     };
 
 const createTokenDetailBalance =
@@ -58,9 +65,17 @@ export const usePeteBalance = createUserBalance(userPETEBalanceQueryKey, pricesB
 export const usePuzzleBalance = createUserBalance(userPUZZLEBalanceQueryKey, pricesBalanceService.getPuzzleBalance);
 
 export const useWavesPrice = (): UseQueryResult<number> =>
-    useQuery(wavesPriceQueryKey(), pricesBalanceService.getWavesPrice, { staleTime: ONE_MINUTE });
+    useQuery({
+        queryKey: wavesPriceQueryKey(),
+        queryFn: pricesBalanceService.getWavesPrice,
+        staleTime: ONE_MINUTE,
+    });
 
 export const useEggPrice = (): UseQueryResult<number> =>
-    useQuery(eggPriceQueryKey(), pricesBalanceService.getEggPrice, { staleTime: ONE_MINUTE });
+    useQuery({
+        queryKey: eggPriceQueryKey(),
+        queryFn: pricesBalanceService.getEggPrice,
+        staleTime: ONE_MINUTE,
+    });
 
 export const useEGGTokenDetailsBalance = createTokenDetailBalance('EGG', useEggBalance, useEggPrice);

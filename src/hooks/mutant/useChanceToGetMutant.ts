@@ -1,24 +1,15 @@
 import { uniqBy } from 'ramda';
-import { useQuery, type UseQueryResult } from 'react-query';
-
-import type { WithRarityParams } from '$shared/types';
-import { PossibleMutant } from '$shared/types/mutants';
+import { useQuery } from '@tanstack/react-query';
 
 import mutantsBreedingService from '$/services/api/mutants-breeding';
 
-export const chanceToGetMutantQueryKey = (firstDuckName: string, secondTurtleName: string): string[] => [
-    'chances-to-get-mutant-from',
-    firstDuckName,
-    secondTurtleName,
-];
+export const chanceToGetMutantQueryKey = (firstDuckName: string, secondTurtleName: string) =>
+    ['chances-to-get-mutant-from', firstDuckName, secondTurtleName] as const;
 
-const useChanceToGetMutant = (
-    firstDuckName: string,
-    secondTurtleName: string,
-): UseQueryResult<Array<PossibleMutant & WithRarityParams>> =>
-    useQuery(
-        chanceToGetMutantQueryKey(firstDuckName, secondTurtleName),
-        async () => {
+const useChanceToGetMutant = (firstDuckName: string, secondTurtleName: string) =>
+    useQuery({
+        queryKey: chanceToGetMutantQueryKey(firstDuckName, secondTurtleName),
+        queryFn: async () => {
             const possibleMutants = await mutantsBreedingService.getPossibleAnimals(firstDuckName, secondTurtleName);
             const uniqueMutants = uniqBy(({ genotype }) => genotype, possibleMutants);
 
@@ -27,7 +18,7 @@ const useChanceToGetMutant = (
 
             return rarityMutantList;
         },
-        { staleTime: Infinity },
-    );
+        staleTime: Infinity,
+    });
 
 export default useChanceToGetMutant;

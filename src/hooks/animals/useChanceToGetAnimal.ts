@@ -1,5 +1,5 @@
 import { uniqBy } from 'ramda';
-import { useQuery, UseQueryResult } from 'react-query';
+import { useQuery, UseQueryResult } from '@tanstack/react-query';
 
 import { ANIMAL_PREFIXES } from '$shared/enums';
 import { WithRarityParams } from '$shared/types';
@@ -49,17 +49,37 @@ const useChanceToGetAnimal = (
             ? (firstAnimalName.split('-')[0] as ANIMAL_PREFIXES)
             : ANIMAL_PREFIXES.MTNT;
     const animalBreedingService = getService(type);
-    return useQuery(
-        chanceToGetAnimalQueryKey(firstAnimalName, secondAnimalName),
-        async () => {
+    return useQuery<Array<PossibleAnimal & WithRarityParams>>({
+        queryKey: chanceToGetAnimalQueryKey(firstAnimalName, secondAnimalName),
+        queryFn: async (): Promise<Array<PossibleAnimal & WithRarityParams>> => {
             const possibleAnimals = await animalBreedingService.getPossibleAnimals(firstAnimalName, secondAnimalName);
-            uniqBy(({ genotype }) => genotype, possibleAnimals);
+            const uniqueAnimals = uniqBy(({ genotype }) => genotype, possibleAnimals);
+
             if (type === ANIMAL_PREFIXES.MTNT) {
-                return mutantsBreedingService.addRarityMutants(possibleAnimals);
+                const mutantsWithRarity = await mutantsBreedingService.addRarityMutants(uniqueAnimals);
+                return mutantsWithRarity.map((animal, index) => ({
+                    ...animal,
+                    genotype: uniqueAnimals[index].genotype,
+                    probability: uniqueAnimals[index].probability,
+                    eggProduction: '0',
+                }));
             }
-            return productionService.addRarityCleanAnimals(possibleAnimals, { newDucks: true }, type);
+
+            const animalsWithRarity = await productionService.addRarityCleanAnimals(
+                uniqueAnimals,
+                { newDucks: true },
+                type,
+            );
+
+            const result = animalsWithRarity.map((animal, index) => ({
+                ...animal,
+                genotype: uniqueAnimals[index].genotype,
+                probability: uniqueAnimals[index].probability,
+            }));
+
+            return result as Array<PossibleAnimal & WithRarityParams>;
         },
-        { staleTime: Infinity },
-    );
+        staleTime: Infinity,
+    });
 };
 export default useChanceToGetAnimal;

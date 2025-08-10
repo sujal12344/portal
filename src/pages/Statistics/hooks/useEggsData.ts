@@ -1,4 +1,4 @@
-import { useQuery, type UseQueryResult } from 'react-query';
+import { useQuery, type UseQueryResult } from '@tanstack/react-query';
 
 import { ONE_HOUR } from '$shared/constants';
 import { EggsData } from '$shared/types/statistics';

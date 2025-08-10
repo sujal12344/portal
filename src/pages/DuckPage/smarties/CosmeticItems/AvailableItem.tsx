@@ -27,7 +27,7 @@ const AvailableItem = ({ name, assetId }: Props): JSX.Element => {
     const { userAddress, authType } = useAuth();
     const navigate = useNavigate();
     const { nftId: duckId } = useRouteParams();
-    const { t } = useTranslation(['ArtefactsTypes', 'AnimalPage'], { nsMode: 'fallback' });
+    const { t } = useTranslation(['ArtefactsTypes', 'AnimalPage', 'translations'], { nsMode: 'fallback' });
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const setTs = useSetRecoilState(duckPageRefetchAtom);
     const addArtefacts = ['ART-POMP'];
@@ -37,7 +37,7 @@ const AvailableItem = ({ name, assetId }: Props): JSX.Element => {
             if (addArtefacts.includes(name)) {
                 const result = await swal.fire({
                     title: t('art_pomp.title'),
-                    text: t('pomp_warning'),
+                    text: t('art_pomp.warning'),
                     showCancelButton: true,
                     confirmButtonText: t('common.confirm'),
                 });

@@ -1,22 +1,18 @@
-import { useQuery, UseQueryResult } from 'react-query';
-
-import type { ICollectiveFarmReward } from '$shared/types';
+import { useQuery } from '@tanstack/react-query';
 
 import collectiveFarmsService from '$/services/api/collective-farm';
 import useAuth from '../useAuth';
 
 const collectiveFarmRewardsQueryKey = (): string[] => ['collective-farms-rewards'];
 
-const useCollectiveFarmRewards = (): UseQueryResult<ICollectiveFarmReward[]> => {
+const useCollectiveFarmRewards = () => {
     const { userAddress } = useAuth();
 
-    return useQuery(
-        collectiveFarmRewardsQueryKey(),
-        async () => collectiveFarmsService.getCollectiveFarmRewards(userAddress),
-        {
-            staleTime: Infinity,
-        },
-    );
+    return useQuery({
+        queryKey: collectiveFarmRewardsQueryKey(),
+        queryFn: async () => collectiveFarmsService.getCollectiveFarmRewards(userAddress),
+        staleTime: Infinity,
+    });
 };
 
 export default useCollectiveFarmRewards;
