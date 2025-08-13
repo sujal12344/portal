@@ -36,6 +36,7 @@ const useClaimHandlers = (): (() => void) => {
             const swal = withReactContent(Swal);
             await waitForTransaction();
             await swal.fire(getSuccessClaimMessage({ transaction, t }));
+            window.location.reload();
         } catch (err) {
             showError(err, t);
         }

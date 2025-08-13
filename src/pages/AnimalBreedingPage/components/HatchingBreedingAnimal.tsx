@@ -157,7 +157,7 @@ const HatchingBreedingAnimal: FC<Props> = ({ animal, animalType, setClaimedNftsI
                             diedParents={diedParents}
                         />
                     ),
-                    confirmButtonText: `${t('check_nft')} ${t(`animals.${animalName.toLowerCase()}`).toLowerCase()}`,
+                    confirmButtonText: t('check_nft') + ' ' + `${t(`animals.${animalName.toLowerCase()}`)}`,
                     showDenyButton: true,
                     denyButtonText: t('close'),
                     className: 'swal-modal-footer-blue-center',

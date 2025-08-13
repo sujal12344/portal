@@ -50,6 +50,11 @@
                 "total_claimed": "Всего получено",
                 "to_be_claimed": "К получению",
                 "estimated_earning": "Ожидаемый доход"
+            },
+            "farming_data": {
+                "reward_type": "Тип награды: {{typeReward}}",
+                "claimed": "Заявлено: {{claimed}}",
+                "to_claim": "К получению: {{toClaim}}"
             }
         },
         "on_sale": {

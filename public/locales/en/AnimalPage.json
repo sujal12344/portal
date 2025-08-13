@@ -50,6 +50,11 @@
                 "total_claimed": "Total claimed",
                 "to_be_claimed": "To be claimed",
                 "estimated_earning": "Estimated earning"
+            },
+            "farming_data":{
+                "reward_type": "Reward Type: {{typeReward}}",
+                "claimed": "Claimed: {{claimed}}",
+                "to_claim": "To Claim: {{toClaim}}"
             }
         },
         "on_sale": {

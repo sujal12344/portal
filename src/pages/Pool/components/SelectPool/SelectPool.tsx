@@ -49,7 +49,6 @@ const SelectPool: FC<Props> = ({ isOpen, setIsOpen, pools }) => {
 
     return (
         <Modal isShown={isOpen} onClose={closeModal} className={classes.content} overlayClassName={classes.overlay}>
-            <Title className={classes.title}>Select a Pool</Title>
             <Title className={classes.title}>{t('header.select')}</Title>
 
             <div className={classes.select}>
@@ -60,7 +59,6 @@ const SelectPool: FC<Props> = ({ isOpen, setIsOpen, pools }) => {
                     {pools.map((pool, index) => (
                         <option key={pool.address} value={pool.address}>
                             Pool #{index + 1} - {pool.details.name}
-                            {t('select_pool.pool_option', { index: index + 1, name: pool.details.name })}
                         </option>
                     ))}
                 </select>
@@ -68,7 +66,6 @@ const SelectPool: FC<Props> = ({ isOpen, setIsOpen, pools }) => {
 
             <div className={classes.button}>
                 <Button color="green" onClick={closeModal}>
-                    Confirm
                     {t('select_pool.confirm')}
                 </Button>
             </div>

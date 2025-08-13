@@ -192,7 +192,7 @@ const ApplyFixGeneModalContent = ({ activeBreedingTx, animalHatchedId, animalTyp
                             description={animalData.description}
                         />
                     ),
-                    confirmButtonText: `${t('check_nft')} ${t(`animals.${animalTypeTranslation}`).toLowerCase()}`,
+                    confirmButtonText: t('check_nft') + ' ' + `${t(`animals.${animalTypeTranslation}`).toLowerCase()}`,
                     showDenyButton: true,
                     denyButtonText: t('close'),
                     className: 'swal-modal-footer-blue-center',

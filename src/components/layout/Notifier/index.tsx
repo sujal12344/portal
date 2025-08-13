@@ -70,7 +70,6 @@ const Notifier: FC<Props> = ({ className }) => {
                 type="button"
                 className={cn(st.bell, { [st.active]: isOpen }, 'header-actions-item-event')}
                 onClick={handleToggle}
-                ref={ref}
             >
                 <img src={icoBell} alt="bell" className={st.icoBell} />
 

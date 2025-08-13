@@ -14,22 +14,25 @@ import st from './OnFarming.module.scss';
 import useClaimHandlers from './hooks/useClaimHandlers';
 import useUnstakeHandler from './hooks/useUnstakeHandler';
 
-const farmingData = (typeReward: string, claimed: number, toClaim: number) => {
-    const typeRewardData = `Reward Type: ${typeReward}`;
-    const claimedData = `Claimed: ${typeReward === 'FEED' ? claimed.toFixed(0) : (claimed / 1e8).toFixed(2)}`;
-    const toClaimData = `To claim: ${typeReward === 'FEED' ? toClaim.toFixed(0) : (toClaim / 1e8).toFixed(2)}`;
-    const join = `${claimedData} | ${toClaimData}`;
-    return (
-        <div className={st.farm_data}>
-            <p className={st.farm_data_item}>{typeRewardData} </p>
-            <p className={st.farm_data_item}>{join}</p>
-        </div>
-    );
-};
-
 const OnFarming: FC = () => {
     const { nftId } = useRouteParams();
     const { t } = useTranslation('AnimalPage');
+    const farmingData = (typeReward: string, claimed: number, toClaim: number) => {
+        const typeRewardData = t('main_tab.on_farming.farming_data.reward_type', { typeReward: typeReward });
+        const claimedData = t('main_tab.on_farming.farming_data.claimed', {
+            claimed: typeReward === 'FEED' ? claimed.toFixed(0) : (claimed / 1e8).toFixed(2),
+        });
+        const toClaimData = t('main_tab.on_farming.farming_data.to_claim', {
+            toClaim: typeReward === 'FEED' ? toClaim.toFixed(0) : (toClaim / 1e8).toFixed(2),
+        });
+        const join = `${claimedData} | ${toClaimData}`;
+        return (
+            <div className={st.farm_data}>
+                <p className={st.farm_data_item}>{typeRewardData} </p>
+                <p className={st.farm_data_item}>{join}</p>
+            </div>
+        );
+    };
     const { data } = useMutantDetailsV2(nftId);
     const handleUnstake = useUnstakeHandler();
     const handleClaim = useClaimHandlers();

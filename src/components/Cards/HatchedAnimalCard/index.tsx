@@ -89,7 +89,7 @@ const HatchedAnimalCard: FC<IProps> = ({
                         color={animalProps.colors}
                     />
                 ),
-                confirmButtonText: t('check_nft') + `${t(`animals.${animalType.toLowerCase()}`)}`,
+                confirmButtonText: t('check_nft') + ' ' + `${t(`animals.${animalType.toLowerCase()}`)}`,
                 showDenyButton: true,
                 denyButtonText: t('common.close'),
                 className: 'swal-modal-footer-blue-center',

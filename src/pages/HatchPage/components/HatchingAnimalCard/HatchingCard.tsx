@@ -99,7 +99,7 @@ const HatchingCard: FC<Props> = ({ animal, setClaimedNftsId }) => {
                             color={animalProps.colors}
                         />
                     ),
-                    confirmButtonText: `${t('check_nft')} ${t(`animals.${animalName}`).toLowerCase()}`,
+                    confirmButtonText: t('check_nft') + ' ' + `${t(`animals.${animalName}`).toLowerCase()}`,
                     showDenyButton: true,
                     denyButtonText: t('close'),
                     className: 'swal-modal-footer-blue-center',

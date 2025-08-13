@@ -50,6 +50,11 @@
                 "total_claimed": "Total reclamado",
                 "to_be_claimed": "Por reclamar",
                 "estimated_earning": "Ganancia estimada"
+            },
+            "farming_data": {
+                "reward_type": "Tipo de recompensa: {{typeReward}}",
+                "claimed": "Reclamado: {{claimed}}",
+                "to_claim": "Por reclamar: {{toClaim}}"
             }
         },
         "on_sale": {
