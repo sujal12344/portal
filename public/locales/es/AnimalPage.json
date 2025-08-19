@@ -55,6 +55,10 @@
                 "reward_type": "Tipo de recompensa: {{typeReward}}",
                 "claimed": "Reclamado: {{claimed}}",
                 "to_claim": "Por reclamar: {{toClaim}}"
+            },
+            "locked": {
+                "text": "{{animalType}} está bloqueado en otro contrato inteligente. ¡Para continuar, desbloquéalo primero!",
+                "link": "Volver a la pestaña principal"
             }
         },
         "on_sale": {

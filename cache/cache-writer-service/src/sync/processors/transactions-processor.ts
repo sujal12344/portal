@@ -4,9 +4,13 @@ import type { _waves_events_BlockchainUpdated_Append } from 'waves-grpc-services
 import transactionsRepository from '../../repositories/transactions';
 import sentryLoggerService, { SentryLoggingTags } from '../../services/logger';
 
+// Normalize Buffer -> Uint8Array for base58Encode
+const b58 = (v: Buffer | Uint8Array | string): string =>
+    base58Encode(typeof v === 'string' ? v : Buffer.isBuffer(v) ? new Uint8Array(v) : v);
+
 const processTransactions = async (update: _waves_events_BlockchainUpdated_Append): Promise<void> => {
     const transactions = update.transaction_ids.map((id) => ({
-        id: base58Encode(id),
+        id: b58(id),
         timestamp: Date.now(),
     }));
 

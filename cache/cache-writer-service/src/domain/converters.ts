@@ -26,6 +26,12 @@ import type {
     Token,
 } from '../types';
 
+// Ensuring inputs to base58Encode are compatible with its TBinaryIn type (ArrayBuffer vs ArrayBufferLike) so normalize Buffer -> Uint8Array.
+const toBinaryIn = (v: Buffer | Uint8Array | string): string | Uint8Array =>
+    typeof v === 'string' ? v : Buffer.isBuffer(v) ? new Uint8Array(v) : v;
+
+const b58 = (v: Buffer | Uint8Array | string): string => base58Encode(toBinaryIn(v));
+
 export const valueFromDataEntry = (
     kv: _waves_DataTransactionData_DataEntry,
 ): {
@@ -60,7 +66,7 @@ export const valueFromDataEntry = (
 export const getNumberValue = (entry: DataEntryUpdate): number | undefined => (entry ? Number(entry.value) : undefined);
 
 const convertAssetId = (assetId?: Buffer | Uint8Array | string | null) =>
-    !assetId || assetId.length === 0 ? null : base58Encode(assetId);
+    !assetId || (typeof assetId !== 'string' && assetId.length === 0) ? null : b58(assetId);
 
 const convertArgument = (arg: _waves_InvokeScriptResult_Call_Argument): InvokeArgument => {
     if (arg.value === 'list') {
@@ -77,7 +83,7 @@ const getSubCalls = (invokeScriptResult: InvokeScriptResult): SubCall[] => {
     return (
         invokeScriptResult.invokes?.reduce((result, { dApp, payments, call, stateChanges }) => {
             result.push({
-                dApp: base58Encode(dApp),
+                dApp: b58(dApp),
                 functionName: call.function,
                 payments: payments.map(({ amount, asset_id }) => ({ assetId: convertAssetId(asset_id), amount })),
                 args: call.args.map(convertArgument),
@@ -99,7 +105,7 @@ const convertInvoke = (meta: TransactionMetadata): InvokeMethod | undefined => {
     const { payments, result } = method;
 
     return {
-        dApp: base58Encode(method.d_app_address),
+        dApp: b58(method.d_app_address),
         functionName: method.function_name,
         payments: payments.map(({ amount, asset_id }) => ({ assetId: convertAssetId(asset_id), amount })),
         args: method.arguments.map(convertArgument),
@@ -119,21 +125,21 @@ const convertAssetDetails = (assetDetails: _waves_events_StateUpdate_AssetDetail
         name: assetDetails.name as NftName,
         decimals: assetDetails.decimals,
         description: assetDetails.description,
-        issuer: address(base58Encode(assetDetails.issuer), char),
+        issuer: address(b58(assetDetails.issuer), char),
         lastUpdatedHeight: assetDetails.last_updated,
         volume: Number(assetDetails.volume),
     };
 };
 
 const convertBalanceUpdate = (balanceUpdate: _waves_events_StateUpdate_BalanceUpdate): BalanceUpdate => ({
-    address: base58Encode(balanceUpdate.address),
+    address: b58(balanceUpdate.address),
     assetId: convertAssetId(balanceUpdate.amount_after?.asset_id ?? ''),
     after: Number(balanceUpdate.amount_after?.amount),
     before: Number(balanceUpdate.amount_before),
 });
 
 const convertDataEntryUpdate = (dataEntryUpdate: _waves_events_StateUpdate_DataEntryUpdate): DataEntryUpdate => ({
-    address: base58Encode(dataEntryUpdate.address),
+    address: b58(dataEntryUpdate.address),
     key: dataEntryUpdate.data_entry.key,
     value: (dataEntryUpdate.data_entry[dataEntryUpdate.data_entry.value] as string) ?? null,
     oldValue: (dataEntryUpdate.data_entry_before[dataEntryUpdate.data_entry_before.value] as string) ?? null,
@@ -164,7 +170,7 @@ export const convertTransactions = (
     const { append: update, height, referenced_assets } = event;
 
     const tokens = referenced_assets.reduce((res: Record<string, Token>, { id, name, decimals }) => {
-        const assetId = base58Encode(id);
+        const assetId = b58(id);
         res[assetId] = {
             assetId,
             name,
@@ -175,9 +181,9 @@ export const convertTransactions = (
     }, {});
 
     const transactions = update.transaction_ids.map((transaction_id, i) => {
-        const id = base58Encode(transaction_id);
+        const id = b58(transaction_id);
         const { metadata: txType, sender_address } = update.transactions_metadata[i];
-        const sender = base58Encode(sender_address);
+        const sender = b58(sender_address);
         if (['lease'].includes(txType)) {
             return {
                 id,

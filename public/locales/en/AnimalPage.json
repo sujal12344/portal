@@ -55,6 +55,10 @@
                 "reward_type": "Reward Type: {{typeReward}}",
                 "claimed": "Claimed: {{claimed}}",
                 "to_claim": "To Claim: {{toClaim}}"
+            },
+            "locked": {
+                "text": "{{animalType}} is locked in another smart contract. To continue, unlock it first!",
+                "link": "Back to the main tab"
             }
         },
         "on_sale": {

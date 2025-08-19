@@ -9,6 +9,10 @@ import { valueFromDataEntry } from '../../domain/converters';
 import localCache from '../../services/local-cache';
 import { rollbarLoggerService } from '../../services/logger';
 
+// Normalize Buffer -> Uint8Array for base58Encode
+const b58 = (v: Buffer | Uint8Array | string): string =>
+    base58Encode(typeof v === 'string' ? v : Buffer.isBuffer(v) ? new Uint8Array(v) : v);
+
 const processDataEntries = async (stateUpdates: StateUpdate[]): Promise<void> => {
     const allDataEntries = stateUpdates.reduce(
         (acc: _waves_events_StateUpdate_DataEntryUpdate[], item) => acc.concat(item.data_entries),
@@ -24,7 +28,7 @@ const processDataEntries = async (stateUpdates: StateUpdate[]): Promise<void> =>
 
     const keysToSave: IOneContractStateKey[] = [];
     allDataEntries.forEach(({ address, data_entry }) => {
-        const dappAddress = base58Encode(address);
+        const dappAddress = b58(address);
         if (!dApps.includes(dappAddress) && !collectiveFarms.includes(dappAddress)) {
             return;
         }

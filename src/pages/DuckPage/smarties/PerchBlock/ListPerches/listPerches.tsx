@@ -26,7 +26,7 @@ interface ListPerchesProps {
 
 const ListPerches: FC<ListPerchesProps> = ({ perchesList, perchContext, isVeggFarming }) => {
     const { nftId } = useParams<{ nftId: string }>();
-    const { data: duckDetails } = nftId ? useDuckDetailsV2(nftId) : { data: undefined };
+    const { data: duckDetails, isLoading } = useDuckDetailsV2(nftId ?? '');
     const { t } = useTranslation('AnimalPage');
     const { userHasPerches, perchColor: backgroundColor, changePerchColorLetter } = useContext(perchContext);
     const { data: perches } = perchesList();
@@ -37,7 +37,6 @@ const ListPerches: FC<ListPerchesProps> = ({ perchesList, perchContext, isVeggFa
     const [selectedValue, setSelectedValue] = useState('');
     const imgVPerch = getVPerchUrl();
     const isTypePerch = isVeggFarming ? imgVPerch : imgPerch;
-    if (!duckDetails?.name) throw Error('missing duck');
 
     const titleInfoPerchJackpot = isVeggFarming
         ? t('farming_tab.vperch.with_vperch_select')
@@ -57,11 +56,15 @@ const ListPerches: FC<ListPerchesProps> = ({ perchesList, perchContext, isVeggFa
         if (perches) {
             const listP = Object.keys(perches).filter((key) => perches[key] > 0);
             setAvailablePerch(listP);
-            if (listP.length === 0 && isJackpot(duckDetails)) {
+            if (listP.length === 0 && duckDetails && isJackpot(duckDetails)) {
                 setAvailablePerch(['B', 'R', 'Y', 'G']);
             }
         }
     }, [duckDetails, perches]);
+
+    if (isLoading || !duckDetails?.name) {
+        return null;
+    }
 
     const handleButtonClick = (value: string) => {
         setSelectedValue(value);
