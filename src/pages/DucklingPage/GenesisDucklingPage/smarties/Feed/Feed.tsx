@@ -24,8 +24,12 @@ import { fixFloat, omitZeros } from '$/utils/formatNumber';
 
 import Feeding from '../../../components/Feeding';
 import { isFeedingAtom } from '../../../state';
+interface Props {
+    maxToFeedState: number;
+    onFeedUsed?: () => Promise<void>;
+}
 
-const Feed = (): JSX.Element => {
+const Feed = ({ maxToFeedState, onFeedUsed }: Props): JSX.Element => {
     const { t } = useTranslation('DucklingPage');
     const { userAddress, authType } = useAuth();
     const { nftId } = useRouteParams();
@@ -35,7 +39,6 @@ const Feed = (): JSX.Element => {
     const setFeeding = useSetRecoilState(isFeedingAtom);
 
     const { assetId: ducklingId = '', growth = 0, feedNeeded = 0, blacklisted = false } = duckling ?? {};
-    const { maxToFeed = int(0) } = serverSignature ?? {};
     const { data: extraFee } = useOracleStaticValue('extraFee');
 
     const invalidateQueryCache = useInvalidateQueryCache(
@@ -56,7 +59,7 @@ const Feed = (): JSX.Element => {
                 authService.feedGenesisDuckling,
                 authType,
                 {
-                    maxToFeed,
+                    maxToFeed: int(maxToFeedState * DECIMAL.SPICE),
                     ducklingId,
                     signature,
                     userNonce,
@@ -74,11 +77,11 @@ const Feed = (): JSX.Element => {
     });
     const calculateNewLevel = useEffectiveCallback((spiceValue: number) => omitZeros(growth + spiceValue, 2));
     const maxSpiceValue = limit(0, feedNeeded, fixFloat(feedNeeded - growth, { maxDecimals: 14 }));
-    const feedLimit = limit(0, maxToFeed / DECIMAL.SPICE, maxSpiceValue);
+    const feedLimit = limit(0, maxToFeedState, maxSpiceValue);
     const feedLimitForCurrentBalance = limit(0, feedLimit, balance ?? 0);
-
     return (
         <Feeding
+            onFeedUsed={onFeedUsed}
             tokenName="$SPICE"
             feedLimit={feedLimitForCurrentBalance}
             onFeed={startFeedProcess}

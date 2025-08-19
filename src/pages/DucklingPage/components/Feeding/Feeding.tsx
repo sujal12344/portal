@@ -1,5 +1,4 @@
 import cn from 'classnames';
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useRecoilValue } from 'recoil';
 
@@ -13,6 +12,7 @@ import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import { isFeedingAtom } from '../../state';
 import classes from './Feeding.module.css';
 import { omitZeros } from '$/utils/formatNumber';
+import { useState } from 'react';
 
 interface Props {
     tokenName: string;
@@ -20,38 +20,42 @@ interface Props {
     isHidden: boolean;
     calculateNewLevel: (paymentValue: number) => string | number;
     onFeed: (paymentValue: number) => void;
+    onFeedUsed?: () => Promise<void>;
 }
 
 const SCALE = 1e12;
 
-const Feeding = ({ tokenName, feedLimit, calculateNewLevel, isHidden, onFeed }: Props): JSX.Element => {
+const Feeding = ({ tokenName, feedLimit, calculateNewLevel, isHidden, onFeed, onFeedUsed }: Props): JSX.Element => {
     const { t } = useTranslation('DucklingPage');
-    const [intValue, setIntValue] = useState(0);
     const isFeeding = useRecoilValue(isFeedingAtom);
     const { data: balanceWithDecimals = 0 } = useSpiceBalance();
     const balance = balanceWithDecimals / DECIMALS.SPICE;
 
-    const max = Math.min(feedLimit, balance);
-    const maxInt = Math.floor(max * SCALE);
-    const paymentValue = intValue / SCALE;
+    const maxWithoutDecimals = Math.min(feedLimit, balance);
+    const maxWithDecimals = maxWithoutDecimals * SCALE;
+
+    const [desiredFeedValue, setDesiredFeedValue] = useState<number>(maxWithDecimals);
+
+    const feed = useEffectiveCallback(async () => {
+        onFeed(desiredFeedValue / SCALE);
+        await onFeedUsed?.();
+    });
+
+    const formDisabled = feedLimit === 0;
+    const buttonText = maxWithoutDecimals
+        ? `${t('grow_up_to')} ${calculateNewLevel(desiredFeedValue / SCALE)}`
+        : t('grow_up');
 
     const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const val = parseFloat(e.target.value);
         if (!val) return;
         const scaled = Math.floor(val * SCALE);
-        setIntValue(Math.min(scaled, maxInt));
+        setDesiredFeedValue(Math.min(scaled, maxWithDecimals));
     };
 
     const handleRangeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        setIntValue(parseInt(e.currentTarget.value, 10));
+        setDesiredFeedValue(parseInt(e.currentTarget.value, 10) * SCALE);
     };
-
-    const feed = useEffectiveCallback(() => {
-        onFeed(paymentValue);
-    });
-
-    const formDisabled = feedLimit === 0;
-    const buttonText = paymentValue ? `${t('grow_up_to')} ${calculateNewLevel(paymentValue)}` : t('grow_up');
 
     return (
         <div className={cn(classes.feedBlock, { [classes.feedDisabled]: formDisabled })} hidden={isHidden}>
@@ -65,7 +69,7 @@ const Feeding = ({ tokenName, feedLimit, calculateNewLevel, isHidden, onFeed }: 
                         className={classes.input}
                         type="number"
                         step="0.000000000001"
-                        value={omitZeros(paymentValue, 8)}
+                        value={omitZeros(desiredFeedValue / SCALE, 8)}
                         onChange={handleInputChange}
                     />
                 </div>
@@ -74,16 +78,16 @@ const Feeding = ({ tokenName, feedLimit, calculateNewLevel, isHidden, onFeed }: 
             <Range
                 className="mt-3 w-full"
                 min={0}
-                max={maxInt}
+                max={maxWithoutDecimals}
                 step={1}
-                value={intValue}
+                value={desiredFeedValue / SCALE}
                 onChange={handleRangeChange}
                 color="blue"
             />
 
             <Button
                 className={cn(classes.growButton, 'mt-3')}
-                disabled={formDisabled || intValue === 0 || isFeeding}
+                disabled={formDisabled || desiredFeedValue === 0 || isFeeding}
                 onClick={feed}
             >
                 {isFeeding ? <Spinner /> : buttonText}

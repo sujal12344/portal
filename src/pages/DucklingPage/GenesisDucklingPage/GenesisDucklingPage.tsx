@@ -20,6 +20,8 @@ import Feed from './smarties/Feed';
 import TurnIntoDuck from './smarties/TurnIntoDuck';
 
 import './GenesisDucklingPage.scss';
+import { useEffect, useState } from 'react';
+import { sleep } from '$shared/utils';
 
 const GenesisDucklingPage = (): JSX.Element => {
     const { nftId } = useRouteParams();
@@ -28,9 +30,15 @@ const GenesisDucklingPage = (): JSX.Element => {
     const { maxToFeed, refetch: refetchFeedLimit } = useFeedLimit();
 
     const refreshMaxToFeed = async () => {
+        await sleep(5000);
         const { data } = await refetchFeedLimit();
-        return data?.maxToFeed ? data.maxToFeed / 1e8 : 0;
+        const calc = data?.maxToFeed ? data.maxToFeed / 1e8 : 0;
+        setMaxToFeedState(calc);
     };
+    const [maxToFeedState, setMaxToFeedState] = useState(maxToFeed);
+    useEffect(() => {
+        setMaxToFeedState(maxToFeed);
+    }, [maxToFeed]);
 
     const { data: duckling, isLoading } = useBabyDuckDetails(nftId);
     const {
@@ -55,7 +63,6 @@ const GenesisDucklingPage = (): JSX.Element => {
     if (grown && grownInto) {
         return <Navigate to={generatePath(ROUTES.DUCK, { nftId: grownInto, tab: '' })} />;
     }
-
     return (
         <div className="genesis-duckling">
             <div className="container-fluid">
@@ -81,13 +88,13 @@ const GenesisDucklingPage = (): JSX.Element => {
                         <LevelBlock growth={growth} feedNeeded={feedNeeded} />
                         {isOwner && (
                             <FeedLimitBlock
-                                maxToFeed={maxToFeed}
+                                maxToFeed={maxToFeedState}
                                 growth={growth}
                                 feedNeeded={feedNeeded}
                                 onFeedUsed={refreshMaxToFeed}
                             />
                         )}
-                        {isOwner && <Feed />}
+                        {isOwner && <Feed maxToFeedState={maxToFeedState} onFeedUsed={refreshMaxToFeed} />}
                         <Probabilities />
                         {isOwner && growth >= feedNeeded && !blacklisted && <TurnIntoDuck />}
                     </div>

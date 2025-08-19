@@ -23,7 +23,7 @@ interface Props {
     maxToFeed: number;
     growth: number;
     feedNeeded: number;
-    onFeedUsed?: () => Promise<number>;
+    onFeedUsed?: () => Promise<void>;
 }
 
 const FeedLimitBlock = ({ maxToFeed, growth, feedNeeded, onFeedUsed }: Props): JSX.Element => {
@@ -36,14 +36,6 @@ const FeedLimitBlock = ({ maxToFeed, growth, feedNeeded, onFeedUsed }: Props): J
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const [userAllFeedLimits, setUserAllFeedLimits] = useState<IArtefactV2[] | undefined>(undefined);
     const [amountOfEachFeed, setAmountOfEachFeed] = useState<{ name: string; count: number }[]>([]);
-    const [maxToFeedState, setMaxToFeedState] = useState<number>(0);
-    const [hasManuallyUpdated, setHasManuallyUpdated] = useState<boolean>(false);
-
-    useEffect(() => {
-        if (!hasManuallyUpdated && maxToFeed > 0) {
-            setMaxToFeedState(maxToFeed);
-        }
-    }, [maxToFeed, hasManuallyUpdated]);
 
     const queryClient = useQueryClient();
 
@@ -100,16 +92,6 @@ const FeedLimitBlock = ({ maxToFeed, growth, feedNeeded, onFeedUsed }: Props): J
           )
         : [];
 
-    const FEED_VALUES: Record<string, number> = {
-        'ART-FEED10': 10,
-        'ART-FEED15': 15,
-        'ART-FEED20': 20,
-        'ART-FEED25': 25,
-        'ART-FEED50': 50,
-        'ART-FEED100': 100,
-        'ART-FEED500': 500,
-    };
-
     const useFeed = useEffectiveCallback(async () => {
         try {
             const amount = parseInt(inputValue, 10);
@@ -134,12 +116,6 @@ const FeedLimitBlock = ({ maxToFeed, growth, feedNeeded, onFeedUsed }: Props): J
             }
 
             await authService.massUseFeed(authType, selectedFeedLimits, extraFee as number);
-
-            const feedValue = FEED_VALUES[selectedFeedLimitName] ?? 0;
-            if (feedValue > 0) {
-                setMaxToFeedState((prev) => prev + feedValue * amount);
-                setHasManuallyUpdated(true);
-            }
 
             await Promise.all([
                 invalidateQueryCache(),
@@ -178,7 +154,7 @@ const FeedLimitBlock = ({ maxToFeed, growth, feedNeeded, onFeedUsed }: Props): J
             classNames={classes.withQuickMenu}
         >
             <div className={classes.defaultBlock}>
-                <span>{maxToFeedState}</span>
+                <span>{maxToFeed}</span>
                 <span className="yellow-color">
                     <Link to="/hunt" className={classes.increaseLink}>
                         {t('blocks.feed_limit.duck_hunt')}
