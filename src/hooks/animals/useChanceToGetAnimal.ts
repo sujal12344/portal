@@ -53,8 +53,8 @@ const useChanceToGetAnimal = (
         queryKey: chanceToGetAnimalQueryKey(firstAnimalName, secondAnimalName),
         queryFn: async (): Promise<Array<PossibleAnimal & WithRarityParams>> => {
             const possibleAnimals = await animalBreedingService.getPossibleAnimals(firstAnimalName, secondAnimalName);
+            //TODO: fix up this unique filtering, it kills everything
             const uniqueAnimals = uniqBy(({ genotype }) => genotype, possibleAnimals);
-
             if (type === ANIMAL_PREFIXES.MTNT) {
                 const mutantsWithRarity = await mutantsBreedingService.addRarityMutants(uniqueAnimals);
                 return mutantsWithRarity.map((animal, index) => ({

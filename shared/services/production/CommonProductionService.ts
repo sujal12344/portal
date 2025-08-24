@@ -114,7 +114,6 @@ abstract class CommonProductionService {
 
         [...breedingGenotypeAmount].forEach(({ key, value }) => {
             const fullGenome = getKeyPart(key, 1);
-            const genotypeAndMutarium = this.helperService.getGenotypeMutant(fullGenome);
             const genotypeAndGeneration = this.helperService.getGenotypePattern(fullGenome);
 
             if (!byGenotypeAndGeneration[genotypeAndGeneration]) {
@@ -388,7 +387,6 @@ abstract class CommonProductionService {
                     ? 1000
                     : 0;
 
-            console.log(duck.basePower, specialFPBonus, woredItemsBoost, duck.rarity);
             const estimatedFarmingPower = calculateFpWithBasePower(
                 estimatedBasePower as number,
                 duck.rarity,

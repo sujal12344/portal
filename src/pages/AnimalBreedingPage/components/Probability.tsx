@@ -12,7 +12,6 @@ interface Props {
 
 const Probability = ({ firstAnimal, secondAnimal }: Props): JSX.Element | null => {
     const { data: possibleAnimals = [] } = useChanceToGetAnimal(firstAnimal?.name, secondAnimal?.name);
-
     return <ChanceGetAnimal data={possibleAnimals} />;
 };
 

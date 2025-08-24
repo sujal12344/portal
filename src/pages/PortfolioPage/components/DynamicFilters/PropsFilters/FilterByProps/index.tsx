@@ -41,7 +41,7 @@ const FilterByProps = ({
         <div className={st.filterByContainer}>
             <h5 className={st.filterHeaders}>{t('filters.filter_by')}:</h5>
             {Object.entries(filterItemsDefault).map(([key, value]) => {
-                if (key === 'canBreed' && animal === AnimalType.MUTANTS) return null;
+                if ((key === 'canBreed' || key === 'sterile') && animal === AnimalType.MUTANTS) return null;
                 return (
                     <div key={key}>
                         <Checkbox

@@ -22,7 +22,7 @@ import { sendMessage } from '../../../services/telegram';
 import eaglesRepository from '../../../repositories/eagles';
 import { AnimalPrefixes } from '../../../../../cache-common/types';
 import mutantsRepository from '../../../repositories/mutants';
-import { getGenesMutantTemplate } from '../../../domain/mutants';
+import { normalizeFunc } from '../../../domain/mutants';
 
 const BATCH_SIZE = 100;
 
@@ -69,10 +69,10 @@ async function processNftsWithNoProps() {
 
 async function processAnimal({ animal, repository, lastIssuedNumber }) {
     if (isMutant({ name: animal.name })) {
-        const genesTemplate = getGenesMutantTemplate(animal.description);
+        const genesTemplate = normalizeFunc(animal.description);
         const color = getDuckColor(animal.description);
         const generation = getDuckGeneration(animal.description);
-        const genotype = `${genesTemplate}-${generation}`;
+        const genotype = `${genesTemplate}`;
         const issueNumber = lastIssuedNumber + 1;
         const props = {
             assetId: animal.assetId,

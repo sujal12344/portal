@@ -323,16 +323,16 @@ abstract class CommonHelperService {
         return utcTime;
     };
 
-    getGenotypeMutant = (name: string): [string[], string[], string] => {
+    getGenotypeMutant = (name: string, classParent1, classParent2): [string[], string[], string] => {
         const genotype = name.split('-')[1];
         const duckGenes: string[] = [];
         const turtleGenes: string[] = [];
         for (let i = 0; i < 15; i++) {
             if (i % 2 === 0) {
-                if (genotype[i] === 'D') {
+                if (genotype[i] === classParent1) {
                     duckGenes.push(genotype[i + 1]);
                 }
-                if (genotype[i] === 'T') {
+                if (genotype[i] === classParent2) {
                     turtleGenes.push(genotype[i + 1]);
                 }
             }
@@ -341,12 +341,55 @@ abstract class CommonHelperService {
         return [turtleGenes, duckGenes, name.split('-')[2].split('')[1]];
     };
 
-    genotypePatternMutant = (animalGenes) => {
-        const genotypePatternMutant = `T:${this.joinChar(this.getCountChar(animalGenes[0]))}_D:${this.joinChar(
+    genotypePatternMutant = (animalGenes, classParent1, classParent2, colorChar) => {
+        const genotypePatternMutant = `${classParent1}:${this.joinChar(this.getCountChar(animalGenes[0]))}_${classParent2}:${this.joinChar(
             this.getCountChar(animalGenes[1]),
         )}`;
-        return genotypePatternMutant;
+        return `${genotypePatternMutant}-${colorChar}`;
     };
+
+    genotypePatternMutantNew(
+        input: string,
+        classA: string, // e.g. "T"
+        classB: string, // e.g. "E"
+    ): string {
+        const parts = input.split('-');
+        if (parts.length !== 3 || parts[0] !== 'MTNT') {
+            throw new Error("Input must be 'MTNT-<16 chars>-<suffix>'");
+        }
+
+        const middle = parts[1];
+        const last = parts[2];
+
+        // Count letters per class from the 8 (class, letter) pairs
+        const countsA: Record<string, number> = {};
+        const countsB: Record<string, number> = {};
+
+        for (let i = 0; i <= 14; i += 2) {
+            const cls = middle[i];
+            const ch = middle[i + 1];
+            if (cls === classA) {
+                countsA[ch] = (countsA[ch] || 0) + 1;
+            } else if (cls === classB) {
+                countsB[ch] = (countsB[ch] || 0) + 1;
+            }
+            // else: pair belongs to another class → ignore
+        }
+
+        const fmt = (m: Record<string, number>) =>
+            Object.keys(m)
+                .sort((a, b) => a.localeCompare(b))
+                .map((k) => `${m[k]}${k}`)
+                .join('');
+
+        const outA = fmt(countsA);
+        const outB = fmt(countsB);
+
+        const suffix = last.substring(last.length - 1);
+
+        // Keep the trailing section exactly like your examples: `..._E:<...>:-<suffix>`
+        return `${classA}:${outA}_${classB}:${outB}-${suffix}`;
+    }
 
     rarityPatternMutant = (animalGenes) => {
         const allGenes = [...animalGenes[0], ...animalGenes[1]];

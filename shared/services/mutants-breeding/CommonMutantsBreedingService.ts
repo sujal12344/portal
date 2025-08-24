@@ -4,7 +4,6 @@ import { BreedingMutantParams, PossibleMutant } from '$shared/types/mutants';
 import { calculateRarityMutant } from '$shared/utils/calculateRarity';
 import { getAddress } from '../../domain/constants';
 import { collectContractDataToObject, getDataKeyPart, getKeyPart } from '../../domain/contract-data';
-import { isJackpot } from '../../domain/ducks';
 import BiMap from '../../structures/BiMap';
 import Cache from '../../structures/Cache';
 import type { AssetDetails, ContractStringData, ITransaction } from '../../types';
@@ -126,7 +125,7 @@ abstract class CommonMutantsBreedingService extends AbstractDataFetcher {
         return this.assetsService.fetchAssetDetails(mutantNftId?.value ?? '');
     };
 
-    generateGeneCombinations(parent1: string, parent2: string): string[] {
+    generateGeneCombinations(parent1: string, parent2: string, classParent1: string, classParent2: string): string[] {
         const mutantDNA: string[] = [];
         if (parent1.length !== 8 || parent2.length !== 8) {
             throw new Error('The sequence needs to have 8 genes');
@@ -139,13 +138,13 @@ abstract class CommonMutantsBreedingService extends AbstractDataFetcher {
             }
 
             if (position % 2 === 0) {
-                combineGenes(position + 1, currentDNA + 'D');
-                combineGenes(position + 1, currentDNA + 'T');
+                combineGenes(position + 1, currentDNA + classParent1);
+                combineGenes(position + 1, currentDNA + classParent2);
             } else {
                 const geneIndex = Math.floor(position / 2);
-                if (currentDNA[position - 1] === 'D') {
+                if (currentDNA[position - 1] === classParent1) {
                     combineGenes(position + 1, currentDNA + parent1[geneIndex]);
-                } else if (currentDNA[position - 1] === 'T') {
+                } else if (currentDNA[position - 1] === classParent2) {
                     combineGenes(position + 1, currentDNA + parent2[geneIndex]);
                 }
             }
@@ -164,21 +163,25 @@ abstract class CommonMutantsBreedingService extends AbstractDataFetcher {
         genotype: string;
     }[] => {
         const _genes: string[] = [];
-        const [, duckOneGenes, generationColorOne] = duckOneName.split('-');
-        const [, turtleTwoGenes, generationColorTwo] = turtleTwoName.split('-');
+        const [, duckOneGenes] = duckOneName.split('-');
+        const [, turtleTwoGenes] = turtleTwoName.split('-');
+        const classParent1 = duckOneName.substring(0, 1);
+        const classParent2 = turtleTwoName.substring(0, 1);
         const animals = [duckOneGenes, turtleTwoGenes];
-
-        this.generateGeneCombinations(animals[0], animals[1]).map((mutantGenes) => {
+        this.generateGeneCombinations(animals[0], animals[1], classParent1, classParent2).map((mutantGenes) => {
+            _genes.push(`MTNT-${mutantGenes}-GA`);
             _genes.push(`MTNT-${mutantGenes}-GB`);
+            _genes.push(`MTNT-${mutantGenes}-GC`);
+            _genes.push(`MTNT-${mutantGenes}-GD`);
+            _genes.push(`MTNT-${mutantGenes}-GG`);
         });
         const possibleMutants = _genes.map((mtnt) => {
             return {
                 name: mtnt,
                 issuer: MUTANTS_BREEDER_DAPP_ADDRESS,
-                genotype: this.helperService.genotypePatternMutant(this.helperService.getGenotypeMutant(mtnt)),
+                genotype: this.helperService.genotypePatternMutantNew(mtnt, classParent1, classParent2),
             };
         });
-
         return possibleMutants;
     };
 
@@ -188,7 +191,6 @@ abstract class CommonMutantsBreedingService extends AbstractDataFetcher {
      */
     getPossibleAnimals = async (firstDuckName: string, secondTurtleName: string): Promise<PossibleMutant[]> => {
         const possibleMutantNames = this.getPossibleMutantChildrenNames(firstDuckName, secondTurtleName);
-
         const genoTypeList = {};
         possibleMutantNames.forEach((mutant) => {
             if (mutant.genotype in genoTypeList) {
@@ -315,37 +317,54 @@ abstract class CommonMutantsBreedingService extends AbstractDataFetcher {
 
     addRarityMutants = async (listMutants: any[]): Promise<Array<AssetDetails & { rarity: number }>> => {
         const [allMutantsAmount] = await Promise.all([this.getRarityAmounts()]);
-        const countFunc = (list, value) => {
-            let count = 1;
-            list.forEach((obj) => {
-                obj === value;
-                count += obj === value ? 1 : 0;
-            });
-            return count;
-        };
-        const mutantName = listMutants.map((mutant) => {
-            return mutant.name.length < 16 ? mutant.name : mutant.name;
-        });
 
-        const mutantNameBc = allMutantsAmount.map((mutant) => {
-            return mutant.key.split('_')[1];
-        });
-        const newAmountMutant = mutantName.map((obj) => {
-            const amount = countFunc(mutantNameBc, obj);
+        const cleanList = allMutantsAmount.map((obj) => {
+            const key = obj.key.split('_')[1];
             return {
-                amount: amount,
-                name: obj,
+                key,
+                value: obj.value,
             };
         });
+
+        function normalizeFunc(input: string): string {
+            const parts = input.split('-');
+            if (parts.length !== 3 || parts[0] !== 'MTNT') {
+                throw new Error(`Input must start with MTNT- and contain two dashes ${input}`);
+            }
+
+            const middle = parts[1];
+            const lastPart = parts[2];
+
+            // Step 1: Take exactly 8 positions: 1,3,5,7,9,11,13,15 (0-based)
+            const selectedIndices = [1, 3, 5, 7, 9, 11, 13, 15];
+            const selectedChars: string[] = [];
+            for (const idx of selectedIndices) {
+                if (idx < middle.length) selectedChars.push(middle[idx]);
+            }
+
+            // Step 2: Count occurrences only among these 8 selected characters
+            const freqMap: Record<string, number> = {};
+            for (const char of selectedChars) {
+                freqMap[char] = (freqMap[char] || 0) + 1;
+            }
+
+            // Step 3: Remove duplicates, sort alphabetically, and prepend counts
+            const uniqueChars = Array.from(new Set(selectedChars)).sort();
+            const result = uniqueChars.map((c) => `${freqMap[c]}${c}`).join('');
+
+            // Step 4: Append last character of the last part
+            return `${result}-${lastPart.slice(-1)}`;
+        }
         const updatedMutants = listMutants.map((obj) => {
-            const mutantName = obj.name.length < 16 ? obj.name : obj.name;
-            const newCalMutant = newAmountMutant.find((mutant) => {
-                return mutant.name === mutantName;
+            const newCalMutant = cleanList.find((mutant) => {
+                const stringToNormalize = obj.name.length === 24 ? obj.name : obj.description;
+                return mutant.key === normalizeFunc(stringToNormalize);
             });
+
             return {
                 ...obj,
                 name: obj.description, // mutants on transaction get their name with description property
-                rarity: calculateRarityMutant(newCalMutant?.amount || 1),
+                rarity: calculateRarityMutant((newCalMutant?.value || 0) + 1),
             };
         });
 
@@ -355,8 +374,11 @@ abstract class CommonMutantsBreedingService extends AbstractDataFetcher {
     getAllMuntantsMinted = withCache(() => this.fetchDataMatch<MutantsMinted>('stats_amount'), 60_000);
 
     getMutantBreedingPrice = async () => {
-        const [allMutantsAmount, mutantsMinted] = await Promise.all([
-            this.getGenotypeAmounts(),
+        const [
+            //allMutantsAmount,
+            mutantsMinted,
+        ] = await Promise.all([
+            //this.getGenotypeAmounts(),
             this.getAllMuntantsMinted(),
         ]);
 

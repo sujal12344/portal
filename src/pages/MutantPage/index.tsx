@@ -37,6 +37,7 @@ const MutantPage: FC<Props> = ({ withoutHeader }) => {
     const { nftId } = useRouteParams();
     const { isLoading, data } = useMutantDetailsV2(nftId);
     const mutantData = useMutantParams(data, { cacheTs });
+    console.log('mutantData', mutantData, data);
     const { color = '', animalDetails, genoType } = mutantData || {};
     const contextValue = useMemo(() => ({ resetImageCache: () => setCacheTs(Date.now()) }), [setCacheTs]);
     const isMainTab = useMatch(ROUTES.MUTANT_MAIN_TAB);

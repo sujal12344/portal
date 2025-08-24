@@ -246,9 +246,18 @@ abstract class CommonMutantsFarmingService extends AbstractDataFetcher {
         return result;
     };
 
+    getTwoUniqueChars = (input: string): [string?, string?] => {
+        const [a, b] = [...new Set([0, 2, 4, 6, 8, 10, 12, 14, 16].map((i) => input.split('-')[1][i]))]
+            .filter(Boolean)
+            .sort();
+        return [a, b];
+    };
+
     addMutantsFarmPower = async (name) => {
+        //TOOD: cleanup this method. I believe we can just take the chars at uneven position and create a set from it.
         const height = await this.helperService.getBlockchainHeight();
-        const turtleAndDuckGenes = this.helperService.getGenotypeMutant(name);
+        const parents = this.getTwoUniqueChars(name);
+        const turtleAndDuckGenes = this.helperService.getGenotypeMutant(name, parents[0], parents[1]);
         const countOfUniqueGenes = uniqueGenesFromMutants(turtleAndDuckGenes[0], turtleAndDuckGenes[1]);
         return calculateFarmPowerMutants(height, countOfUniqueGenes, this.FARMING_CALCULATION_VALUE);
     };

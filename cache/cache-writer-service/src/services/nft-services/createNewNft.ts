@@ -23,7 +23,7 @@ import getDucksParents from './getDucksParents';
 import setDucklingsParentingRelations from './setDucklingsParentingRelations';
 import setDucksParentingRelations from './setDucksParentingRelations';
 
-import { getGenesMutantTemplate } from '../../domain/mutants';
+import { normalizeFunc } from '../../domain/mutants';
 import mutantsRepository from '../../repositories/mutants';
 import { adaptAnimalRepository } from '../../utils/adaptAnimalRepository';
 import calculateTurtleBasePower from '../../utils/calculateTurtleBasePower';
@@ -228,10 +228,10 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
         );
     }
     if (isMutant({ name })) {
-        const genesTemplate = getGenesMutantTemplate(description);
+        const genesTemplate = normalizeFunc(description);
         const color = getDuckColor(description);
         const generation = getDuckGeneration(description);
-        const genotype = `${genesTemplate}-${generation}`;
+        const genotype = `${genesTemplate}`;
         const issueNumber = (await mutantsRepository.getLastIssuedNumber()) + 1;
         const finishMutantHatching = ifInvokedBy(MUTANT_BREEDING_DAPP_ADDRESS).methods('finishMutantHatching').get();
         const startHatchingTxId = finishMutantHatching?.args[0]?.toString();

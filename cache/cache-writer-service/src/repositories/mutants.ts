@@ -3,7 +3,7 @@ import { AnimalProps } from '../../../cache-common/models/animal-props';
 import { LocalCacheAnimal } from '../types';
 
 const mutantsRepository = {
-    getLastIssuedNumber: async (assetId?: string) => {
+    getLastIssuedNumber: async () => {
         const mutant = await MutantPropsModel.findOne().sort({ issueNumber: -1 }).select('issueNumber').exec();
         return mutant?.issueNumber ?? 0;
     },

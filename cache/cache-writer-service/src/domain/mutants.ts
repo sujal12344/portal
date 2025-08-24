@@ -1,19 +1,31 @@
-export function getGenesMutantTemplate(name: string): string {
-    const genotype = name.split('-')[1];
-    const duckGenes: string[] = [];
-    const turtleGenes: string[] = [];
-    for (let i = 0; i < 15; i++) {
-        if (i % 2 === 0) {
-            if (genotype[i] === 'D') {
-                duckGenes.push(genotype[i + 1]);
-            }
-            if (genotype[i] === 'T') {
-                turtleGenes.push(genotype[i + 1]);
-            }
-        }
+export function normalizeFunc(input: string): string {
+    const parts = input.split('-');
+    if (parts.length !== 3 || parts[0] !== 'MTNT') {
+        throw new Error(`Input must start with MTNT- and contain two dashes ${input}`);
     }
-    const genotypePatternMutant = `T:${joinChar(getCountChar(turtleGenes))}_D:${joinChar(getCountChar(duckGenes))}`;
-    return genotypePatternMutant;
+
+    const middle = parts[1];
+    const lastPart = parts[2];
+
+    // Step 1: Take exactly 8 positions: 1,3,5,7,9,11,13,15 (0-based)
+    const selectedIndices = [1, 3, 5, 7, 9, 11, 13, 15];
+    const selectedChars: string[] = [];
+    for (const idx of selectedIndices) {
+        if (idx < middle.length) selectedChars.push(middle[idx]);
+    }
+
+    // Step 2: Count occurrences only among these 8 selected characters
+    const freqMap: Record<string, number> = {};
+    for (const char of selectedChars) {
+        freqMap[char] = (freqMap[char] || 0) + 1;
+    }
+
+    // Step 3: Remove duplicates, sort alphabetically, and prepend counts
+    const uniqueChars = Array.from(new Set(selectedChars)).sort();
+    const result = uniqueChars.map((c) => `${freqMap[c]}${c}`).join('');
+
+    // Step 4: Append last character of the last part
+    return `${result}-${lastPart.slice(-1)}`;
 }
 
 export function getCountChar(genes: string[]): { [char: string]: number } {
