@@ -10,7 +10,8 @@ import Footer from './components/Footer';
 import GradientSection from './components/GradientSection';
 import Header from './components/Header';
 import InGameNumbers from './components/InGameNumbers';
-import Intro from './components/Intro';
+// import Intro from './components/Intro';
+import EnhancedHero from './components/EnhancedHero';
 import ProgressBar from './components/ProgressBar';
 
 const LandingMain = (): JSX.Element => {
@@ -33,7 +34,8 @@ const LandingMain = (): JSX.Element => {
 
             <Header />
 
-            <Intro />
+            {/* <Intro /> */}
+            <EnhancedHero />
 
             <GradientSection />
 

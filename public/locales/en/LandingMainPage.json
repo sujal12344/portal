@@ -3,6 +3,24 @@
         "RARITY": "RARITY",
         "round": "round"
     },
+    "hero": {
+        "badge": "Arkimals Gaming Ecosystem",
+        "title": {
+            "welcome": "Welcome to Arkimals",
+            "sub": "Build your unique animal empire"
+        },
+        "description": "Join thousands of players in the ultimate Arkimals NFT gaming experience. Collect diverse creatures from ducks to eagles, breed powerful combinations, and battle your way to victory while earning real rewards.",
+        "stats": {
+            "accounts_registered": "Accounts Registered",
+            "arkimals_minted": "Arkimals Minted",
+            "auctions_finished": "Auctions Finished"
+        },
+        "cta": {
+            "primary": "Start Playing",
+            "secondary": "Learn More"
+        },
+        "scroll": "Scroll to explore"
+    },
     "intro": {
         "intro__textBlock--first": "Secret NFT society, granting you access to unique experiences",
         "intro__textBlock--second": "Each animal is a collectible, a source of rewards, and a mighty character in the sprawling network of online and offline games",

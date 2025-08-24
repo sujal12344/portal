@@ -3,6 +3,24 @@
         "RARITY": "RAREZA",
         "round": "ronda"
     },
+    "hero": {
+        "badge": "Ecosistema de juegos Arkimals",
+        "title": {
+            "welcome": "Bienvenido a Arkimals",
+            "sub": "Construye tu imperio animal único"
+        },
+        "description": "Únete a miles de jugadores en la mejor experiencia de juego NFT de Arkimals. Colecciona criaturas diversas, desde patos hasta águilas, cría combinacPiones poderosas y lucha por la victoria mientras ganas recompensas reales.",
+        "stats": {
+            "accounts_registered": "Cuentas registradas",
+            "arkimals_minted": "Arkimals acuñados",
+            "auctions_finished": "Subastas finalizadas"
+        },
+        "cta": {
+            "primary": "Comenzar a jugar",
+            "secondary": "Aprender más"
+        },
+        "scroll": "Desliza para explorar"
+    },
     "intro": {
         "intro__textBlock--first": "Sociedad de NFT secreta , que le otorga acceso a experiencias únicas",
         "intro__textBlock--second": "Cada pato es un objeto coleccionable, una fuente de recompensas y un personaje poderoso en la extensa red de juegos online y offline.",
