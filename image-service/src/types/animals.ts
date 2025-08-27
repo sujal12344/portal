@@ -15,6 +15,7 @@ export enum StakingItemName {
     FELINE = 'battlegrounds',
     MUTANTS = 'mutariums',
     EAGLE = 'garages',
+    BULL = 'ranches',
 }
 
 export const AnimalSubPaths: Record<AnimalPaths, { stakingItemPath: `/${AnimalPaths}/${StakingItemName}` }> =

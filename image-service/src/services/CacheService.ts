@@ -58,6 +58,8 @@ class CacheService {
     fetchEagle = async (eagleId: animalId): Promise<CacheApi.Animal> =>
         this.get<CacheApi.Animal>(`/v1/eagles/${eagleId}`);
 
+    fetchBull = async (bullId: animalId): Promise<CacheApi.Animal> => this.get<CacheApi.Animal>(`/v1/bulls/${bullId}`);
+
     fetchItem = async (itemId: string): Promise<CacheApi.Nft> => this.get<CacheApi.Item>(`/v1/items/nft/${itemId}`);
 }
 

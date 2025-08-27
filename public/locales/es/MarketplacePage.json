@@ -92,7 +92,11 @@
         "ratty": "A (Ratty Rocoso)",
         "blackie": "B (Blackie Picos)",
         "wild": "C (Pájaro Salvaje)",
-        "chip": "D (Plumas de Chip)"
+        "chip": "D (Plumas de Chip)",
+        "taurus": "A (Taurus Tormenta eléctrica)",
+        "minotaur": "B (Minotauro Destructor)",
+        "bison": "C (Bisonte Desenfrenado)",
+        "brahma": "D (Brahma Destructor)"
     },
     "has_achievements": {
         "title": "Tiene logros",

@@ -1,13 +1,21 @@
 import express from 'express';
 import type { ParsedQs } from 'qs';
 
-import { CANINE_COLORS, DUCK_COLORS, FELINE_COLORS, TURTLE_COLORS, possibleGenes } from '$shared/constants';
+import {
+    CANINE_COLORS,
+    DUCK_COLORS,
+    FELINE_COLORS,
+    TURTLE_COLORS,
+    MUTANT_COLORS,
+    BULL_COLORS,
+    EAGLE_COLORS,
+    possibleGenes,
+} from '$shared/constants';
 import { getAddress } from '$shared/domain/constants';
 import { Worlds } from '$shared/enums';
 import type { CacheApi, DuckConnections } from '$shared/types';
 import { limit } from '$shared/utils';
 
-import { MUTANT_COLORS } from '$shared/constants/mutants';
 import { getCanineColor, onFarmingCanines } from '../domain/canines';
 import { getDruckParam, getDuckColor, onFarming, onVeggFarming } from '../domain/ducks';
 import { getFelineColor, onFarmingFelines } from '../domain/felines';
@@ -17,8 +25,8 @@ import cacheService from '../services/CacheService';
 import wearablesService from '../services/WearablesService';
 import * as generator from '../services/imageGenerator';
 import { render } from '../utils';
-import { EAGLE_COLORS } from '$shared/constants/eagles';
 import { getEagleColor, onFarmingEagles } from '../domain/eagles';
+import { getBullColor, onFarmingBulls } from '../domain/bulls';
 import { parseBoolean, parseString } from '../utils/parsers';
 
 const WORLD = {
@@ -231,10 +239,19 @@ const generateBullsImage = async (bullName: string, params: ParsedQs): Promise<s
     const grayscale = params.grayscale?.toString().toLowerCase() === 'true';
     const items: DuckConnections = wearablesService.collect(params.items?.toString().split(',') ?? []);
 
+    let ranchColor = null;
     const genotype = bullName.split('.')[0].toUpperCase();
 
     if (genotype.length !== 8) {
         throw new Error('Filename is not 8 genes');
+    }
+
+    if (parseBoolean(params.onPerch)) {
+        if (params.color && BULL_COLORS[params.color as string].toUpperCase()) {
+            ranchColor = parseString(params.color);
+        } else {
+            throw new Error('Bad color type for ranch');
+        }
     }
 
     for (let k = 0; k < genotype.length; k++) {
@@ -244,6 +261,7 @@ const generateBullsImage = async (bullName: string, params: ParsedQs): Promise<s
     }
 
     return generator.generateBullFromGenotype(genotype, {
+        ranchColor,
         items,
         grayscale,
     });
@@ -516,6 +534,42 @@ imageRoutes.get('/eagles/:assetId.:type', async (req: express.Request, res: expr
     }
 });
 
+imageRoutes.get('/bulls/:assetId.:type', async (req: express.Request, res: express.Response) => {
+    const { assetId, type } = req.params;
+    const encodedData = req.query.data as string;
+
+    try {
+        let bulls;
+
+        if (encodedData) {
+            const decodedData = JSON.parse(decodeURIComponent(Buffer.from(encodedData, 'base64').toString('utf-8')));
+            bulls = { ...decodedData, exists: true };
+        } else {
+            bulls = await cacheService.fetchBull(assetId);
+            if (!bulls) throw new Error('Bulls not found.');
+        }
+
+        const { name: bullName, connections: bullConnections, exists } = bulls;
+        const grayscale = exists === false || req.query.filter === 'grayscale';
+        const genotype = bullName.split('-')[1];
+        const items = bullConnections.reduce(
+            (res: DuckConnections, { item, type }) => ({ ...res, [type]: item.name }),
+            {},
+        );
+        const ranchColor = onFarmingBulls(bulls) && getBullColor(bulls);
+
+        const svgBody = generator.generateBullFromGenotype(genotype, {
+            ranchColor,
+            items,
+            grayscale,
+        });
+
+        await render(svgBody, type, res);
+    } catch (e) {
+        return res.status(404).send(e.message);
+    }
+});
+
 imageRoutes.get('/ducklings/:assetId.:type', async (req: express.Request, res: express.Response) => {
     const { assetId, type } = req.params;
     const { name, growth, feedNeeded } = req.query;
@@ -616,6 +670,13 @@ imageRoutes.get('/garages/:color.:type', async (req, res) => {
     const { color, type } = req.params;
 
     const svgBody = generator.getGarage(color);
+    await render(svgBody, type, res);
+});
+
+imageRoutes.get('/ranches/:color.:type', async (req, res) => {
+    const { color, type } = req.params;
+
+    const svgBody = generator.getRanch(color);
     await render(svgBody, type, res);
 });
 

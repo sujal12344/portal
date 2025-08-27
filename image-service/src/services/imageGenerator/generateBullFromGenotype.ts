@@ -6,14 +6,14 @@ import wrapper from './wrapper';
 
 const generateBullFromGenotype = (
     bullGenotype: string,
-    options: { garageColor?: string; world?: any; items?: any; grayscale?: boolean } = {},
+    options: { ranchColor?: string; world?: any; items?: any; grayscale?: boolean } = {},
 ): string => {
     try {
         const bullImageGenerator = new BullsImageGenerator(bullGenotype, {
             ...options,
             stakingItemProperties: new StakeItemImageGenerator({
                 animalGenotype: bullGenotype,
-                stakingItemColor: options.garageColor,
+                stakingItemColor: options.ranchColor,
                 animalPath: AnimalPaths.BULL,
             }).getProperties(),
         });

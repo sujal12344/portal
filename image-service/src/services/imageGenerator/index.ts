@@ -14,3 +14,4 @@ export { default as generateBullFromGenotype } from './generateBullFromGenotype'
 export { default as getDocking } from './getDocking';
 export { default as getBattleground } from './getBattleground';
 export { default as getGarage } from './getGarage';
+export { default as getRanch } from './getRanch';

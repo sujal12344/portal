@@ -93,7 +93,11 @@
         "ratty": "A (Ratty Rocky)",
         "blackie": "B (Blackie Beaks)",
         "wild": "C (Wild Birdie)",
-        "chip": "D (Chip Feathers)"
+        "chip": "D (Chip Feathers)",
+        "taurus": "A (Taurus Thunderstorm)",
+        "minotaur": "B (Minotaur Crusher)",
+        "bison": "C (Bison Rampage)",
+        "brahma": "D (Brahma Destroyer)"
     },
     "has_achievements": {
         "title": "Has Achievements",
