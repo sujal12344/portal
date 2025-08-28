@@ -120,7 +120,6 @@ class LocalCache {
         configService.getValue('DUCK_HOUSE_DAPP_ADDRESS'),
         configService.getValue('XMAS_STBLE_DAPP_ADDRESS'),
         configService.getValue('RENT_DAPP_ADDRESS'),
-        configService.getValue('MUTANT_BREEDING_DAPP_ADDRESS'),
         configService.getValue('MUTANT_FARMING_DAPP_ADDRESS'),
     ];
 
