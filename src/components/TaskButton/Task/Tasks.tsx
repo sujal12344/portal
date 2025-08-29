@@ -1,6 +1,7 @@
 import cn from 'classnames';
 import { useState } from 'react';
 import { Nav, NavItem, NavLink, TabContent, TabPane } from 'reactstrap';
+import { useTranslation } from 'react-i18next';
 
 import { ContractIntegerData } from '$shared/types';
 
@@ -13,6 +14,7 @@ interface TasksProps {
     tasksRewards: ContractIntegerData[];
 }
 const Tasks = ({ userAddress, tasksRewards }: TasksProps): React.ReactElement => {
+    const { t } = useTranslation('translations');
     const [activeTab, setActiveTab] = useState('1');
 
     const toggleTab = (tab: string) => {
@@ -26,12 +28,12 @@ const Tasks = ({ userAddress, tasksRewards }: TasksProps): React.ReactElement =>
             <Nav tabs className={st.navContainer}>
                 <NavItem className={st.navItem}>
                     <NavLink className={cn(st.navLink, { active: activeTab === '1' })} onClick={() => toggleTab('1')}>
-                        Daily
+                        {t('tasks.daily')}
                     </NavLink>
                 </NavItem>
                 <NavItem className={st.navItem}>
                     <NavLink className={cn(st.navLink, { active: activeTab === '2' })} onClick={() => toggleTab('2')}>
-                        Weekly
+                        {t('tasks.weekly')}
                     </NavLink>
                 </NavItem>
             </Nav>
