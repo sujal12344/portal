@@ -31,7 +31,7 @@ import st from './AdminHuntDashboardPage.module.css';
 
 const AdminHuntDashboardPage = (): JSX.Element => {
     const { userAddress, requireSignature } = useAuth();
-    const { t } = useTranslation('AdminHuntDashboardPage');
+    const { t } = useTranslation('AdminPages');
     const { date, setDate, addressId, deviceId, setAddressOrDeviceId } = useAdminSearchParams();
     const [selectedUser, setSelectedUser] = useState<AdminUserWithEggs | null>(null);
     const caughtEggsParams = useMemo(
@@ -153,9 +153,7 @@ const AdminHuntDashboardPage = (): JSX.Element => {
                 <div className={st.topBar}>
                     <FormGroup disabled={isFetching}>
                         <Label for="dashboard-date-picker">
-                            <Link to={`${ROUTES.ADMIN_HUNT_CALENDAR}?date=${date}`}>
-                                ← {t('admin_dashboard.go_to_calendar')}
-                            </Link>
+                            <Link to={`${ROUTES.ADMIN_HUNT_CALENDAR}?date=${date}`}>← {t('go_to_calendar')}</Link>
                         </Label>
                         <Input
                             className={cn(st.calendar, 'form-control')}
@@ -174,7 +172,7 @@ const AdminHuntDashboardPage = (): JSX.Element => {
                             disabled={isFetching || (!!eggReward && eggReward.status !== EHuntEggRewardStatus.Pending)}
                             onClick={onSubmitBtn}
                         >
-                            {t('admin_dashboard.buttons.submit')}
+                            {t('buttons.submit')}
                         </Button>
                     )}
 
@@ -185,17 +183,17 @@ const AdminHuntDashboardPage = (): JSX.Element => {
                             color="rose"
                             disabled={isFetching}
                         >
-                            {t('admin_dashboard.buttons.pay')}
+                            {t('buttons.pay')}
                         </Button>
                     )}
                 </div>
                 <div className={st.dataInfo}>
                     <span className={st.blockedUsersCount}>
-                        {t('admin_dashboard.blocked_users')} {blockedUsersCount}
+                        {t('blocked_users')} {blockedUsersCount}
                     </span>
                     <span className={st.status}>{eggReward?.status}</span>
                     <span>
-                        {t('admin_dashboard.showing')} {data.length} {t('admin_dashboard.entries')}
+                        {t('showing')} {data.length} {t('entries')}
                     </span>
                 </div>
             </div>

@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import useAuth from '$/hooks/useAuth';
 import duckHuntService from '$/services/api/duck-hunt';
 import { showErrorMessage } from '$/services/utils';
+import { useTranslation } from 'react-i18next';
 
 interface CaughtEggsByPeriodParams {
     userAddressOrDeviceId?: addressId | string;
@@ -18,6 +19,7 @@ export const caughtEggsByPeriodQueryKey = (params: CaughtEggsByPeriodParams): un
 
 const useCaughtEggsByPeriod = (params: CaughtEggsByPeriodParams) => {
     const { requireSignature, publicKey } = useAuth();
+    const { t } = useTranslation('AdminPages');
 
     const queryResult = useQuery({
         queryKey: caughtEggsByPeriodQueryKey(params),
@@ -36,9 +38,9 @@ const useCaughtEggsByPeriod = (params: CaughtEggsByPeriodParams) => {
     // Handling errors manually
     useEffect(() => {
         if (queryResult.error) {
-            showErrorMessage(null, queryResult.error.message, queryResult.error);
+            showErrorMessage(t, queryResult.error.message, queryResult.error);
         }
-    }, [queryResult.error]);
+    }, [queryResult.error, t]);
 
     return queryResult;
 };

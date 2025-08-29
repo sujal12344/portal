@@ -6,7 +6,18 @@ export const shortAddress = (address) =>
 export const showErrorMessage = (t, text, params, options) => {
     console.error(text);
 
-    toast(t(text, params), {
+    let message = text;
+
+    try {
+        if (typeof t === 'function') {
+            message = t(text, params);
+        }
+    } catch (error) {
+        console.warn('Translation function failed, using fallback text:', error);
+        message = text;
+    }
+
+    toast(message, {
         type: 'error',
         position: 'top-right',
         ...options,
@@ -14,7 +25,18 @@ export const showErrorMessage = (t, text, params, options) => {
 };
 
 export const showSuccessMessage = (t, text, params, options) => {
-    toast(t(text, params), {
+    let message = text;
+
+    try {
+        if (typeof t === 'function') {
+            message = t(text, params);
+        }
+    } catch (error) {
+        console.warn('Translation function failed, using fallback text:', error);
+        message = text;
+    }
+
+    toast(message, {
         type: 'success',
         position: 'top-right',
         ...options,
@@ -22,7 +44,18 @@ export const showSuccessMessage = (t, text, params, options) => {
 };
 
 export const showInfoMessage = (t, text, params, options) => {
-    toast(t(text, params), {
+    let message = text;
+
+    try {
+        if (typeof t === 'function') {
+            message = t(text, params);
+        }
+    } catch (error) {
+        console.warn('Translation function failed, using fallback text:', error);
+        message = text;
+    }
+
+    toast(message, {
         type: 'info',
         position: 'top-right',
         ...options,

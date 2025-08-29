@@ -132,11 +132,11 @@ const HuntDailyCaughtEggsTableRow = ({
                     !linkToPlayerInfo && (
                         <div className={st.buttons}>
                             <Button className={st.blockButton} color="rose" onClick={onBlock}>
-                                <Trans i18nKey="admin_dashboard.buttons.block" />
+                                <Trans i18nKey="buttons.block" ns="AdminPages" />
                             </Button>
                             {!!user.cheats.length && isUserBlocked && (
                                 <Button color="yellow" onClick={onUnblock}>
-                                    <Trans i18nKey="admin_dashboard.buttons.unblock" />
+                                    <Trans i18nKey="buttons.unblock" />
                                 </Button>
                             )}
                             {user.trustworthy ? (
