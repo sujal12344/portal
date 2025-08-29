@@ -64,18 +64,15 @@ const RebirthGates: FC<IProps> = ({ assetId, animalType, onRebirthClaim }) => {
     const [rebirth, setRebirth] = useState<RebirthProps | null>(null);
     const [canBeClaimed, setCanBeClaimed] = useState(false);
     const [footerText, setFooterText] = useState<string>(t('common.loading'));
+    const [footerLocked, setFooterLocked] = useState(false);
+    const [claimInProgress, setClaimInProgress] = useState(false);
     const [openHweraseModal, setOpenHweraseModal] = useState(false);
     const [hwerase, setHwerase] = useState<IArtefactV2 | null>(null);
-
-    const getSecondsRemaining = (finishBlock: number, lastBlockHeight: number, lastBlockTimestamp: number) => {
-        const currentTimestamp = Date.now();
-        const timeDiff = Math.ceil((currentTimestamp - lastBlockTimestamp) / 1000);
-        return Math.max((finishBlock + 1 - lastBlockHeight) * 60 - timeDiff, 0);
-    };
 
     const claimRebirth = async (artefactId?: string, code?: string, giftDouble: boolean = false) => {
         if (!rebirth || !canBeClaimed || !userAddress) return;
         try {
+            setClaimInProgress(true);
             const { waitForTransaction } = await transactionService.invokeAuthService(
                 authService.finishRebirth,
                 authType,
@@ -111,6 +108,9 @@ const RebirthGates: FC<IProps> = ({ assetId, animalType, onRebirthClaim }) => {
             }
         } catch (error) {
             console.error('Error claiming rebirth:', error);
+        } finally {
+            setClaimInProgress(false);
+            setFooterLocked(false);
         }
     };
 
@@ -131,26 +131,39 @@ const RebirthGates: FC<IProps> = ({ assetId, animalType, onRebirthClaim }) => {
 
     const openClaimOptions = async () => {
         setCanBeClaimed(false);
+        setFooterLocked(true);
         setFooterText(t('common.loading'));
+        setClaimInProgress(false);
         const { hwRescue, giftDouble, hwErase } = await fetchItems();
 
         if (!hwErase && !giftDouble && !hwRescue) {
+            setClaimInProgress(true);
             claimRebirth();
             return;
         }
 
         const swal = withReactContent(Swal);
-        await swal.fire({
+        const result = await swal.fire({
             title: t('common.select'),
             html: (
                 <div className={st.claimOptions}>
-                    <Button className={st.claimButton} onClick={async () => claimRebirth()} shape="rounded">
+                    <Button
+                        className={st.claimButton}
+                        onClick={async () => {
+                            setClaimInProgress(true);
+                            claimRebirth();
+                        }}
+                        shape="rounded"
+                    >
                         {t('rebirth.claim_btn_text')}
                     </Button>
                     <Button
                         className={st.claimButton}
                         disabled={!giftDouble}
-                        onClick={async () => claimRebirth(giftDouble?.assetId, undefined, true)}
+                        onClick={async () => {
+                            setClaimInProgress(true);
+                            claimRebirth(giftDouble?.assetId, undefined, true);
+                        }}
                         shape="rounded"
                     >
                         {t('rebirth.claim_using')}
@@ -159,7 +172,10 @@ const RebirthGates: FC<IProps> = ({ assetId, animalType, onRebirthClaim }) => {
                     <Button
                         className={st.claimButton}
                         disabled={!hwRescue}
-                        onClick={async () => claimRebirth(hwRescue?.assetId)}
+                        onClick={async () => {
+                            setClaimInProgress(true);
+                            claimRebirth(hwRescue?.assetId);
+                        }}
                         shape="rounded"
                     >
                         {t('rebirth.claim_using')}
@@ -182,6 +198,9 @@ const RebirthGates: FC<IProps> = ({ assetId, animalType, onRebirthClaim }) => {
             confirmButtonText: t('common.close'),
         });
         setCanBeClaimed(true);
+        if (!claimInProgress && !openHweraseModal) {
+            setFooterLocked(false);
+        }
     };
 
     useEffect(() => {
@@ -197,50 +216,87 @@ const RebirthGates: FC<IProps> = ({ assetId, animalType, onRebirthClaim }) => {
                 setLastBlock(lastBlock);
                 setRebirth(rebirth);
 
-                const timeLeft = getSecondsRemaining(rebirth.finishBlock, lastBlock.height, lastBlock.timestamp);
-                setSecondsRemaining(timeLeft);
+                const canClaimByBlock = lastBlock.height >= rebirth.finishBlock;
+                const rawBlocksRemaining = Math.max(rebirth.finishBlock - lastBlock.height, 0);
+                const adjustedBlocksRemaining = rawBlocksRemaining > 0 ? rawBlocksRemaining + 1 : 0;
+                const remaining = adjustedBlocksRemaining * 60;
+                setSecondsRemaining(remaining);
+                setCanBeClaimed(canClaimByBlock || remaining <= 0);
+
+                if (!footerLocked) {
+                    const rebirthText = `${t('rebirth.progress', {
+                        animalType: singularize(t(`animals.${animalType.toLocaleLowerCase()}s`)),
+                    })}`;
+                    const timer = `~${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, '0')}`;
+                    setFooterText(`${rebirthText} ${timer}`);
+                }
             } catch (error) {
                 console.error('Error fetching rebirth data:', error);
             }
         };
         fetchData();
-    }, [assetId, userAddress, animalType]);
+    }, [assetId, userAddress, animalType, t, footerLocked]);
 
     useEffect(() => {
-        if (!rebirth?.finishBlock || canBeClaimed) return;
-        const checkBlock = async () => {
+        if (!rebirth?.finishBlock || !lastBlock || canBeClaimed) return;
+
+        const TARGET_BLOCK = rebirth.finishBlock;
+        const initialBlocksRemaining = Math.max(TARGET_BLOCK - lastBlock.height, 0);
+        const adjustedBlocksRemaining = initialBlocksRemaining > 0 ? initialBlocksRemaining + 1 : 0;
+        let secondsCounter = adjustedBlocksRemaining * 60;
+        let refetchInterval = 120;
+
+        // Initialize
+        setSecondsRemaining(secondsCounter);
+        if (!footerLocked) {
+            const rebirthText = `${t('rebirth.progress', {
+                animalType: singularize(t(`animals.${animalType.toLocaleLowerCase()}s`)),
+            })}`;
+            const timer = `~${Math.floor(secondsCounter / 60)}:${String(secondsCounter % 60).padStart(2, '0')}`;
+            setFooterText(`${rebirthText} ${timer}`);
+        }
+
+        const interval = setInterval(async () => {
             try {
-                const currentBlock = await helperService.getBlockchainLastBlockHeader();
-                if (!rebirth?.finishBlock || !currentBlock) return;
+                secondsCounter--;
+                refetchInterval--;
 
-                setLastBlock(currentBlock);
+                setSecondsRemaining(Math.max(secondsCounter, 0));
+                if (!footerLocked) {
+                    const rebirthText = `${t('rebirth.progress', {
+                        animalType: singularize(t(`animals.${animalType.toLocaleLowerCase()}s`)),
+                    })}`;
+                    const timer = `~${Math.floor(secondsCounter / 60)}:${String(secondsCounter % 60).padStart(2, '0')}`;
+                    setFooterText(`${rebirthText} ${timer}`);
+                }
 
-                const timeLeft = getSecondsRemaining(
-                    rebirth.finishBlock ?? 0,
-                    currentBlock.height,
-                    currentBlock.timestamp,
-                );
-                setSecondsRemaining(timeLeft);
-                setCanBeClaimed(currentBlock.height >= rebirth.finishBlock);
+                if (secondsCounter <= 0) {
+                    setCanBeClaimed(true);
+                    clearInterval(interval);
+                    return;
+                }
 
-                const rebirthText = `${t('rebirth.progress', {
-                    animalType: singularize(t(`animals.${animalType.toLocaleLowerCase()}s`)),
-                })}`;
+                if (refetchInterval <= 0) {
+                    const currentBlock = await helperService.getBlockchainLastBlockHeader();
+                    setLastBlock(currentBlock);
+                    if (currentBlock.height >= TARGET_BLOCK) {
+                        setCanBeClaimed(true);
+                        clearInterval(interval);
+                        return;
+                    }
+                    refetchInterval = 30;
+                }
+            } catch (_) {}
+        }, 1000);
 
-                const timer = `~${Math.floor((timeLeft ?? 0) / 60)}:${String((timeLeft ?? 0) % 60).padStart(2, '0')}`;
-                setFooterText(`${rebirthText} ${timer}`);
-            } catch (error) {
-                console.error('Error checking block:', error);
-            }
-        };
+        return () => clearInterval(interval);
+    }, [rebirth, lastBlock, t, animalType, assetId, canBeClaimed, footerLocked]);
 
-        if (!rebirth?.finishBlock) return;
-        checkBlock();
-    }, [rebirth, t, animalType, lastBlock, secondsRemaining, canBeClaimed]);
-
-    const buttonText = !canBeClaimed
+    const buttonText = footerLocked
         ? footerText
-        : t('rebirth.claim_rebirth', { animalType: singularize(t(`animals.${animalType.toLocaleLowerCase()}s`)) });
+        : !canBeClaimed
+          ? footerText
+          : t('rebirth.claim_rebirth', { animalType: singularize(t(`animals.${animalType.toLocaleLowerCase()}s`)) });
 
     return (
         <>
@@ -252,7 +308,7 @@ const RebirthGates: FC<IProps> = ({ assetId, animalType, onRebirthClaim }) => {
                     text: buttonText,
                     className: st.button,
                     onClick: openClaimOptions,
-                    disabled: !canBeClaimed,
+                    disabled: !canBeClaimed || footerLocked || claimInProgress,
                 }}
                 background="#363B46"
             />

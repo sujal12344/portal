@@ -52,7 +52,7 @@ const RebirthPage = (): JSX.Element => {
     const [animal, setAnimal] = useState<any>(null);
     const [hideDuck, setHideDuck] = useState(false);
     const [redirectToDuck, setRedirectToDuck] = useState(false);
-    const [secondsRemaining, setSecondsRemaining] = useState(180);
+    const [secondsRemaining, setSecondsRemaining] = useState(0);
     const [canBeClaimed, setCanBeClaimed] = useState(false);
     const [rebirth, setRebirth] = useState<RebirthProps | undefined>();
     const [artDouble, setArtDouble] = useState<IArtefactV2 | null>(null);
@@ -83,15 +83,6 @@ const RebirthPage = (): JSX.Element => {
 
     const onCloseHweraseModal = () => {
         setOpenHweraseModal(false);
-    };
-
-    const getSecondsRemaining = (finishBlock: number) => {
-        if (!lastBlock) {
-            return 180;
-        }
-        const currentTimestamp = Date.now();
-        const timeDiff = Math.ceil((currentTimestamp - lastBlock.timestamp) / 1000);
-        return (finishBlock + 1 - lastBlock.height) * 60 - timeDiff;
     };
 
     const finishRebirth = async (artefactId?: string, code?: string, giftDouble: boolean = false) => {
@@ -200,6 +191,13 @@ const RebirthPage = (): JSX.Element => {
             setLastBlock(lastBlockData);
             setCanBeClaimed(canBeClaimedStatus);
 
+            // Set initial timer based on remaining blocks; start at 3 minutes by rounding up to next block
+            if (!canBeClaimedStatus && rebirth?.finishBlock && lastBlockData?.height != null) {
+                const rawBlocksRemaining = Math.max(rebirth.finishBlock - lastBlockData.height, 0);
+                const adjustedBlocksRemaining = rawBlocksRemaining > 0 ? rawBlocksRemaining + 1 : 0;
+                setSecondsRemaining(adjustedBlocksRemaining * 60);
+            }
+
             setTimeout(() => setHideDuck(true), 2900);
         } catch (error) {
             console.error(error);
@@ -218,29 +216,45 @@ const RebirthPage = (): JSX.Element => {
     }, [animal, rebirth]);
 
     useEffect(() => {
-        if (canBeClaimed) return;
-        const checkClaimTime = setInterval(async () => {
-            const currentLastBlock = await helperService.getBlockchainLastBlockHeader();
-            if (!rebirth || !rebirth.finishBlock) {
-                setLastBlock(currentLastBlock);
-                setCanBeClaimed(rebirth?.finishBlock ? currentLastBlock.height >= rebirth.finishBlock : false);
-            } else {
-                setCanBeClaimed(rebirth?.finishBlock ? currentLastBlock.height >= rebirth.finishBlock : false);
-            }
-        }, 5000);
+        if (!rebirth?.finishBlock || !lastBlock || canBeClaimed) return;
 
-        const claimTimeInterval = setInterval(async () => {
-            let secondsRemainingValue = getSecondsRemaining(rebirth?.finishBlock ?? 0);
-            secondsRemainingValue = secondsRemainingValue < 0 ? 0 : secondsRemainingValue;
-            setSecondsRemaining(secondsRemainingValue);
+        const TARGET_BLOCK = rebirth.finishBlock;
+        const initialBlocksRemaining = Math.max(TARGET_BLOCK - lastBlock.height, 0);
+        const adjustedBlocksRemaining = initialBlocksRemaining > 0 ? initialBlocksRemaining + 1 : 0;
+        let secondsCounter = adjustedBlocksRemaining * 60;
+        let refetchInterval = 120;
+
+        // Initialize current seconds
+        setSecondsRemaining(secondsCounter);
+
+        const interval = setInterval(async () => {
+            try {
+                secondsCounter--;
+                refetchInterval--;
+
+                setSecondsRemaining(Math.max(secondsCounter, 0));
+
+                // Periodically refresh the last block and check claimability
+                if (refetchInterval <= 0) {
+                    const currentLastBlock = await helperService.getBlockchainLastBlockHeader();
+                    setLastBlock(currentLastBlock);
+                    if (currentLastBlock.height >= TARGET_BLOCK) {
+                        setCanBeClaimed(true);
+                    }
+                    refetchInterval = 30;
+                }
+
+                if (secondsCounter <= 0) {
+                    // Keep behavior allowing claim after timer elapses
+                    setCanBeClaimed(true);
+                    clearInterval(interval);
+                }
+            } catch (e) {}
         }, 1000);
 
-        return () => {
-            clearInterval(checkClaimTime);
-            clearInterval(claimTimeInterval);
-        };
+        return () => clearInterval(interval);
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [canBeClaimed, lastBlock]);
+    }, [rebirth, lastBlock, canBeClaimed]);
 
     if (redirectToDuck) {
         return <Navigate to={getUrl(ROUTES.DUCK, { nftId, tab: EDuckTabs.MAIN })} />;
