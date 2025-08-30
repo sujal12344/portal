@@ -17,6 +17,7 @@ import { getVPerchUrl } from '$/utils/cards';
 
 import SelectedButton from '../SelectButton/SelectButton';
 import st from './listPerches.module.scss';
+import useDiscountedPrice from '$/hooks/balances/useDiscountedPrice';
 
 interface ListPerchesProps {
     perchesList: () => UseQueryResult<Record<string, number>>;
@@ -32,6 +33,8 @@ const ListPerches: FC<ListPerchesProps> = ({ perchesList, perchContext, isVeggFa
     const { data: perches } = perchesList();
     const { data: perchPrice } = usePerchPrice();
     const { data: vPerchPrice } = useVPerchPrice();
+    const { discountedPrice = 0, originalPrice = 0, spentCoupons = 0 } = useDiscountedPrice(vPerchPrice);
+    const veggDiscountedPrice = originalPrice - discountedPrice;
 
     const [availablePerch, setAvailablePerch] = useState<string[]>([]);
     const [selectedValue, setSelectedValue] = useState('');
@@ -49,7 +52,10 @@ const ListPerches: FC<ListPerchesProps> = ({ perchesList, perchContext, isVeggFa
         ? t('farming_tab.vperch.without_vperch_title')
         : t('farming_tab.perch.without_perch_title');
     const userHasNoPerchText = isVeggFarming
-        ? t('farming_tab.vperch.without_vperch_text', { eggValue: Number(vPerchPrice) / 1e8 })
+        ? t('farming_tab.vperch.without_vperch_text', {
+              eggValue: Number(discountedPrice) / 1e8,
+              vEggsValue: veggDiscountedPrice / 1e8,
+          })
         : t('farming_tab.perch.without_perch_text', { eggValue: Number(perchPrice?.perchPriceForUser) / 1e8 });
 
     useEffect(() => {

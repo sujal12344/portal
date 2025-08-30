@@ -396,7 +396,7 @@
             "with_vperch_select": "Выберите цвет vPerch:",
             "with_vperch_title": "У вас есть доступный vPerch.",
             "without_vperch_title": "У вас нет vPerch.",
-            "without_vperch_text": "Стоимость vPerch {{eggValue}} EGG. vPerch нельзя продать"
+            "without_vperch_text": "Стоимость vPerch {{eggValue}} EGGи {{vEggsValue}} vEGG. vPerch нельзя продать"
         },
         "beach": {
             "with_beach_title": "У вас есть доступный пляж.",

@@ -92,7 +92,7 @@
         }
     },
     "hatch_eagle": {
-        "hatch_success": "You just successfully hatched a eagle!",
+        "hatch_success": "You just successfully hatched an eagle!",
         "p1": "eagles are unique NFTs, collectible items serving as a source of passive or active income. Each eagle has a set of genes determining their farming power.",
         "p2_pink": "https://waves-ducks-1.gitbook.io/guides/everything-about-eagles#breeding-how-to-get-a-unique-eagle",
         "p2_white": "There are 4 first-generation eagles available in the incubator, all of which have 8 genes of one kind. The probability of each eagles hatching is 25%. The background color also plays a role and is selected randomly.",

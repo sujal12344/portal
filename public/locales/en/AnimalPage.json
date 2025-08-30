@@ -396,7 +396,7 @@
             "with_vperch_select": "Select vPerch color :",
             "with_vperch_title": "You have an available vPerch.",
             "without_vperch_title": "You have no vPerch.",
-            "without_vperch_text": "Cost of the vPerch is {{eggValue}} EGG. The vPerch cannot be sold"
+            "without_vperch_text": "Cost of the vPerch is {{eggValue}} EGG and {{vEggsValue}} vEGG. The vPerch cannot be sold"
         },
         "beach": {
             "with_beach_title": "You have an available beach.",

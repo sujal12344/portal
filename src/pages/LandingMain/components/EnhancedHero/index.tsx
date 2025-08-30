@@ -132,7 +132,7 @@ const EnhancedHero = (): JSX.Element => {
                     </div>
 
                     <div className={st.actions}>
-                        <button className={st.primaryButton} onClick={() => window.open(ROUTES.WELCOME)}>
+                        <button className={st.primaryButton} onClick={() => (window.location.href = ROUTES.WELCOME)}>
                             {t('hero.cta.primary')}
                         </button>
                         <button className={st.secondaryButton} onClick={() => window.open(ROUTES.GUIDE, '_blank')}>

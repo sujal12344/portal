@@ -208,7 +208,7 @@ const DuckV2: FC<IProps> = (props) => {
 
     const selectedFooter = (() => {
         if (footerEl) return footerEl;
-        if (isStaked) return stakedFooter;
+        if (isStaked && !onFarmingVegg) return stakedFooter;
     })();
 
     return (

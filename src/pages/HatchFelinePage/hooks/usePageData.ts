@@ -8,9 +8,9 @@ import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
-import { showErrorMessage } from '$/services/utils';
 import { hatchPageRefetchAtom } from '$/pages/HatchPage/smarties/atoms';
 import { useSetRecoilState } from 'recoil';
+import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 
 interface PageData {
     buyFeline: (couponAssetId?: string) => void;
@@ -39,6 +39,7 @@ const usePageData = (): PageData => {
             );
             const { tx } = await waitForTransaction();
             setClaimedNftsId(tx);
+            showSuccessMessage(t, 'hatch_feline.hatch_success');
         } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
         }

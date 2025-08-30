@@ -191,8 +191,8 @@
     },
     "garages": {
         "name": "Garage",
-        "put_eagle": "Put a eagle in it to farm PUZZLE",
-        "select_eagle": "Select a Eagle",
+        "put_eagle": "Put an eagle in it to farm PUZZLE",
+        "select_eagle": "Select an Eagle",
         "select_eagle_alt": "Empty garage with a color"
     },
     "ar_glasses": {

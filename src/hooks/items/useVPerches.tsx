@@ -23,11 +23,12 @@ export const useVPerches = () => {
 export const useVPerchPrice = () => {
     const address = useSelector(authAddressSelector);
     const { data: vPerchPrice } = useOracleStaticValue('veggPerchFee');
-    return useQuery({
+    const queryResult = useQuery({
         queryKey: ['vperch-price', address],
         queryFn: () => vPerchPrice || null,
         staleTime: 60000,
     });
+    return queryResult;
 };
 
 export type TUserPerches = {

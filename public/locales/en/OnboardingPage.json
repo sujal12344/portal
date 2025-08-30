@@ -113,7 +113,7 @@
         "rarity": {
             "title": "Rarity",
             "text_1": "An indicator of Arkimal uniqueness. For example, an eagle with 4% rarity means that there are a lot of eagles with the same gene set. The rarer the eagle, the higher its value in all aspects of the game.",
-            "text_2": "However, it’s not a fixed value. When a eagle with the same genes appears, your eagle’s rarity decreases. Therefore, your mission is to get an Arkimal with the most unique gene set of all."
+            "text_2": "However, it’s not a fixed value. When an eagle with the same genes appears, your eagle’s rarity decreases. Therefore, your mission is to get an Arkimal with the most unique gene set of all."
         },
         "breedability": {
             "title": "Breedability",
