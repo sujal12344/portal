@@ -45,7 +45,7 @@ const SecondQuest = (): JSX.Element => {
         const key = ANIMAL_PROPERTIES[animalType].stakingItemSingular;
         setLastProof(`${key}-${color}`);
         showSuccessMessage(t, 'slides.quests.second_quest.successfully_bought', {
-            stakingItem: t(`${key}.name`),
+            stakingItem: key,
         });
     };
 
