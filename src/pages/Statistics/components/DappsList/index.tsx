@@ -51,22 +51,26 @@ const DappsList: FC = () => {
 
             {paginatedDapps.length > 0 ? (
                 <div className={st.totals}>
-                    {paginatedDapps.map(([key, value]) => (
-                        <React.Fragment key={key}>
-                            <TotalItem
-                                title={formatDappTitle(key)}
-                                value={value}
-                                id={`address-item-${value}`}
-                                onClick={() => {
-                                    setTooltipOpen(key);
-                                    navigator.clipboard.writeText(value);
-                                }}
-                            />
-                            <Tooltip target={`address-item-${value}`} isOpen={tooltipOpen === key}>
-                                <Trans i18nKey="tooltips.address_copied" ns="PortfolioPage" />
-                            </Tooltip>
-                        </React.Fragment>
-                    ))}
+                    {paginatedDapps.map(([key, value]) => {
+                        const safeId = `address-item-${String(value).replace(/[^a-zA-Z0-9_-]/g, '')}`;
+
+                        return (
+                            <React.Fragment key={key}>
+                                <TotalItem
+                                    title={formatDappTitle(key)}
+                                    value={value}
+                                    id={safeId}
+                                    onClick={() => {
+                                        setTooltipOpen(key);
+                                        navigator.clipboard.writeText(value);
+                                    }}
+                                />
+                                <Tooltip target={safeId} isOpen={tooltipOpen === key}>
+                                    <Trans i18nKey="tooltips.address_copied" ns="PortfolioPage" />
+                                </Tooltip>
+                            </React.Fragment>
+                        );
+                    })}
                 </div>
             ) : (
                 <div className={st.noResults}>No dapps found. Try adjusting your filters.</div>
