@@ -1,0 +1,21 @@
+{
+    "common": {
+        "select": "Выбрать"
+    },
+    "animals": {
+        "ducks": "Утки",
+        "turtles": "Черепахи",
+        "mutants": "Мутанты",
+        "canines": "Псовые",
+        "felines": "Кошачьи",
+        "ducklings": "Утята",
+        "eagles": "Орлы",
+        "duck": "Утка",
+        "turtle": "Черепаха",
+        "mutant": "Мутант",
+        "canine": "Псовый",
+        "feline": "Кошачий",
+        "duckling": "Утёнок",
+        "eagle": "Орёл"
+    }
+}

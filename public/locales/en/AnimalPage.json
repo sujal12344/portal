@@ -51,7 +51,7 @@
                 "to_be_claimed": "To be claimed",
                 "estimated_earning": "Estimated earning"
             },
-            "farming_data":{
+            "farming_data": {
                 "reward_type": "Reward Type: {{typeReward}}",
                 "claimed": "Claimed: {{claimed}}",
                 "to_claim": "To Claim: {{toClaim}}"
@@ -351,6 +351,8 @@
             "beach_s": "Beach S",
             "beach_r": "Beach R",
             "beach_g": "Beach G",
+            "garage": "Garage",
+            "vperch": "Vprech",
             "turtle_genesis": "Turtle Genesis",
             "art_cracker": "Nutcracker",
             "xmas_turtle_23": "XMAS Turtle 2023",
@@ -363,9 +365,11 @@
             "genesis_turtle": "Genesis Turtle",
             "genesis_feline": "Genesis Feline",
             "genesis_canine": "Genesis Canine",
+            "genesis_eagle": "Genesis Eagle",
             "art_free_gene": "Free Gene Artefact",
             "art_fix_gene": "Fix Gene Artefact",
             "art_potion": "Potion",
+            "art_mirror": "Mirror",
             "battleground": "Battleground",
             "battleground_a": "Battleground A",
             "battleground_b": "Battleground B",

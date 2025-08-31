@@ -9,7 +9,7 @@ type Props = {
     code: string;
     url: string;
     title: string;
-    onClick: (any) => Promise<void>;
+    onClick: () => Promise<void>;
     t: TFunction<'translation', undefined>;
 };
 
@@ -19,7 +19,7 @@ const HweraseArtefactCard = ({ code, url, title, onClick, t }: Props): JSX.Eleme
         className={st.cardContainer}
         cover={<img src={url} alt={code} />}
         onClick={onClick}
-        footer={{ text: t('cosmetic.select') }}
+        footer={{ text: t('common.select') }}
     >
         <CardTitle className={st.cardTitle}>{title}</CardTitle>
     </Card>

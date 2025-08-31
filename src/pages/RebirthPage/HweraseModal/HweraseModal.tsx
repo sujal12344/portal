@@ -24,7 +24,7 @@ type Props = {
 const stakingItems = ['beach', 'perch', 'vperch', 'docking', 'battleground', 'garage'];
 
 const HweraseModal = ({ isOpen, onClose, animalType, hweraseId, finishRebirth }: Props): JSX.Element => {
-    const { t } = useTranslation();
+    const { t } = useTranslation(['AnimalPage', 'CommonPage'], { nsMode: 'fallback' });
     const hasVPerch = rebirthOutcomes[animalType].some((item) => item.title === 'vperch');
     const availablePrizesNames = rebirthOutcomes[animalType].filter((item) => !stakingItems.includes(item.title));
     const stakingPrize =
@@ -60,12 +60,12 @@ const HweraseModal = ({ isOpen, onClose, animalType, hweraseId, finishRebirth }:
                 }
 
                 stakingKey = `${key}-${item.code?.split('_')[1]}`;
-                const stakingTranslation = t(`rebirth.rebirth_tab.chances.${item.title}`, {
+                const stakingTranslation = t(`rebirth_tab.chances.${item.title}`, {
                     type: stakingKey.split('-')[0],
                 });
                 itemTitle = stakingTranslation;
             } else {
-                itemTitle = t(`rebirth.rebirth_tab.chances.${item.title}`);
+                itemTitle = t(`rebirth_tab.chances.${item.title}`);
             }
             return {
                 ...item,

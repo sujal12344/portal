@@ -70,7 +70,7 @@ const RebirthPage = (): JSX.Element => {
     const basePath = path.split('/')[1] as RebirthPaths;
     const animalType = basePath.split('-')[1].toUpperCase() as AnimalType;
 
-    const { t } = useTranslation();
+    const { t } = useTranslation(['ArtefactsTypes', 'CommonPage'], { nsMode: 'fallback' });
     const { userAddress, authType } = useAuth();
 
     const animalRebirthService = {

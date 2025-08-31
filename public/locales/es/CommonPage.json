@@ -1,0 +1,21 @@
+{
+    "common": {
+        "select": "Seleccionar"
+    },
+    "animals": {
+        "ducks": "Patos",
+        "turtles": "Tortugas",
+        "mutants": "Mutantes",
+        "canines": "Caninos",
+        "felines": "Felinos",
+        "ducklings": "Patitos",
+        "eagles": "Águilas",
+        "duck": "Pato",
+        "turtle": "Tortuga",
+        "mutant": "Mutante",
+        "canine": "Canino",
+        "feline": "Felino",
+        "duckling": "Patito",
+        "eagle": "Águila"
+    }
+}
