@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import keeperImg from '../../static/keeper.svg';
-import telegramImg from '../../static/telegram.svg';
 import keepermobileImg from '../../static/keepermobile.svg';
 import metaMaskImg from '../../static/metamask.svg';
 import mobileKeeperNotInstalledImg from '../../static/mobilekeepernotinstalled.svg';
@@ -17,7 +16,6 @@ type Props = {
     doLogin: () => void;
     startKeeperLogin: (e) => void;
     startMMLogin: (e) => void;
-    startTelegramLogin: (e) => void;
     startMobileKeeperLogin: (e) => void;
 };
 
@@ -28,7 +26,6 @@ const LinkSection = ({
     doLogin,
     startKeeperLogin,
     startMMLogin,
-    startTelegramLogin,
     startMobileKeeperLogin,
 }: Props): JSX.Element => {
     const LOGIN_ROUTE = '/login';
@@ -84,15 +81,6 @@ const LinkSection = ({
 
                         <a id="metamask-a" href="#" onClick={startMMLogin}>
                             <img className="img-icon-svg" src={metaMaskImg} alt="Use_Metamask" title={t('MM_link')} />
-                        </a>
-
-                        <a
-                            id="telegram_link"
-                            href="#"
-                            className="login-page__authorization_method"
-                            onClick={startTelegramLogin}
-                        >
-                            <img className="img-icon-svg" src={telegramImg} alt="telegram_link" title="telegram link" />
                         </a>
 
                         <div id="mobile-keeper">

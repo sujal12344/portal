@@ -1,4 +1,5 @@
-FROM python:3.10-slim
+#
+FROM python@sha256:cc91315c3561d0b87d0525cb814d430cfbc70f10ca54577def184da80e87c1db
 
 WORKDIR /usr/src/app
 

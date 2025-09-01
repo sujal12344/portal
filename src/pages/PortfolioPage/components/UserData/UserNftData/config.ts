@@ -142,7 +142,8 @@ export const getItems = ({ nfts, nftType, tab, turtleData, availableToClaimTurtl
                 classNames: st.totalFP,
             };
         });
-
+    //For the idiots that dont know feed limit has no 8 decimals and so line 158 will kill it, here it is.
+    allMutantsDataFarming.totalToClaim['FEED'] = allMutantsDataFarming.totalToClaim['FEED'] * 1e8;
     const mutantsAssetsToClaimData = Object.entries(allMutantsDataFarming.totalToClaim)
         .sort(([assetA], [assetB]) => assetA.localeCompare(assetB))
         .map(([asset, value]) => {

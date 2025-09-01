@@ -1,7 +1,6 @@
 /* eslint-disable */
 import { ProviderCloud as ExchangeCloud } from '@waves.exchange/provider-cloud';
 import { ProviderWeb as ExchangeWeb } from '@waves.exchange/provider-web';
-import { ProviderTelegram } from 'waves-provider-telegram';
 import { Signer, UserData } from '@waves/signer';
 import { base58Encode, base64Encode, stringToBytes } from '@waves/ts-lib-crypto';
 import axios from 'axios';
@@ -22,19 +21,17 @@ import {
     KEEPER_LOGIN,
     MM_LOGIN,
     MOBILE_KEEPER_LOGIN,
-    TELEGRAM_LOGIN,
     WX_EMAIL_LOGIN,
     WX_WEB_LOGIN,
 } from '$/store/actions/auth.actions';
 import reachGoal from '$/utils/reachGoal';
 
-import { AnimalType, IAnimalDetailsLocked } from '$shared/types/animals';
+import { AnimalType } from '$shared/types/animals';
 import mutantsFarmingService from '../api/mutants-farming';
 import AuthDataSignStore from './AuthDataSignStore';
 import typeHouse from './utils/utils';
 import { ProviderKeeper } from '@waves/provider-keeper';
 import ducksService from '../api/ducks';
-import { auth } from '@waves/waves-transactions';
 
 const PETE_ASSET_ID = getAssetID('PETE');
 const WAVES_ASSET_ID = null;
@@ -228,12 +225,6 @@ class AuthenticationService {
             await this.signer[MOBILE_KEEPER_LOGIN].setProvider(new ProviderKeeperMobile());
             return;
         }
-
-        if (authType === TELEGRAM_LOGIN && !(TELEGRAM_LOGIN in this.signer)) {
-            this.signer[TELEGRAM_LOGIN] = new Signer({ NODE_URL });
-            await this.signer[TELEGRAM_LOGIN].setProvider(new ProviderTelegram({ linkDeliveryMethod: 'both' }));
-            return;
-        }
     }
 
     startWxEmailLogin = async (): Promise<UserData | void> => {
@@ -251,11 +242,6 @@ class AuthenticationService {
     startMMLogin = async (): Promise<UserData> => {
         await this.init(MM_LOGIN);
         return this.signer[MM_LOGIN].login();
-    };
-
-    startTelegramLogin = async (): Promise<UserData> => {
-        await this.init(TELEGRAM_LOGIN);
-        return this.signer[TELEGRAM_LOGIN].login();
     };
 
     startKeeperLogin = async (): Promise<any> => {

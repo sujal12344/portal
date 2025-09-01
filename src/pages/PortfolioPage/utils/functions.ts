@@ -133,7 +133,6 @@ export const allMutantFarmData = (mutants: IMutantDetailsLocked[]) => {
             });
         }
     });
-
     const filteredToClaim = Object.fromEntries(Object.entries(mutantsToClaim).filter(([_, value]) => value !== 0));
 
     return {

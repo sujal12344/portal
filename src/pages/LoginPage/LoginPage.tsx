@@ -12,10 +12,8 @@ import {
     startMobileKeeperLogin,
     startKeeperLogin,
     startMMLogin,
-    startTelegramLogin,
 } from '$/store/actions/actions';
 import keeperImg from './static/keeper.svg';
-import telegramImg from './static/telegram.svg';
 import metaMaskImg from './static/metamask.svg';
 import TextBox from './components/TextBox/TextBox';
 import keepermobileImg from './static/keepermobile.svg';
@@ -67,11 +65,6 @@ function LoginPage(props: {
     const startMMLogin = (e: React.MouseEvent<HTMLButtonElement>) => {
         e.preventDefault();
         actions.startMMLogin();
-    };
-
-    const startTelegramLogin = (e: React.MouseEvent<HTMLButtonElement>) => {
-        e.preventDefault();
-        actions.startTelegramLogin();
     };
 
     const isSafariBrowser = () => {
@@ -184,10 +177,6 @@ function LoginPage(props: {
                         <img className="img-icon-svg" src={metaMaskImg} alt="Use_Metamask" title={t('MM_link')} />
                         {t('MM_link')}
                     </button>
-                    <button className="telegram" onClick={startTelegramLogin}>
-                        <img className="img-icon-svg" src={telegramImg} alt="Use_Metamask" title={t('MM_link')} />
-                        {t('telegram_link')}
-                    </button>
                 </div>
                 <div>
                     <div className="text-box-comp">
@@ -207,7 +196,6 @@ const mapDispatchToProps = (dispatch) => ({
             startMobileKeeperLogin,
             startKeeperLogin,
             startMMLogin,
-            startTelegramLogin,
         },
         dispatch,
     ),

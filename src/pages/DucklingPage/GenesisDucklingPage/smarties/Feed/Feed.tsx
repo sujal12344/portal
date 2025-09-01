@@ -49,17 +49,17 @@ const Feed = ({ maxToFeedState, onFeedUsed }: Props): JSX.Element => {
 
     const startFeedProcess = useEffectiveCallback(async (spiceValue: number) => {
         if (!serverSignature || blacklisted) {
+            console.log('No server signature or duckling is blacklisted, cannot feed.');
             return;
         }
         const { userNonce, signature } = serverSignature;
-
         setFeeding(true);
         try {
             const { waitForTransaction } = await transactionService.invokeAuthService(
                 authService.feedGenesisDuckling,
                 authType,
                 {
-                    maxToFeed: int(maxToFeedState * DECIMAL.SPICE),
+                    maxToFeed: int(Math.round(maxToFeedState * DECIMAL.SPICE)),
                     ducklingId,
                     signature,
                     userNonce,
@@ -71,6 +71,7 @@ const Feed = ({ maxToFeedState, onFeedUsed }: Props): JSX.Element => {
             await invalidateQueryCache();
             showSuccessMessage(t, 'ducklings.feed_success');
         } catch (e) {
+            console.error('Error during feeding process:', e);
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
         }
         setFeeding(false);

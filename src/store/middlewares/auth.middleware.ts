@@ -10,7 +10,6 @@ import {
     LOGOUT,
     MM_LOGIN,
     MOBILE_KEEPER_LOGIN,
-    TELEGRAM_LOGIN,
     UPDATE_BALANCES,
     WX_EMAIL_LOGIN,
     WX_WEB_LOGIN,
@@ -57,19 +56,6 @@ const auth: Middleware = (store) => (next) => (action) => {
             break;
         }
 
-        case TELEGRAM_LOGIN: {
-            removePublicKey();
-            authService.startTelegramLogin().then((authData) => {
-                store.dispatch({
-                    type: FINISH_LOGIN,
-                    payload: {
-                        type: TELEGRAM_LOGIN,
-                        ...authData,
-                    },
-                });
-            });
-            break;
-        }
         case WX_WEB_LOGIN: {
             removePublicKey();
             authService
