@@ -14,16 +14,18 @@ const SliderButtons = () => {
     const [skipQuests, setSkipQuests] = useRecoilState(onboardingUsersSkipQuests);
     const setSlideIsLocked = useSetRecoilState(onboardingSliderIsLocked);
 
+    const handleLoginClick = () => {
+        try {
+            sessionStorage.setItem('ONBOARDING_CURRENT_SLIDE', String(Slides.QUESTS_INTRODUCTION));
+        } catch {}
+        const returnUrl = encodeURIComponent(window.location.pathname + window.location.search + window.location.hash);
+        window.location.href = `${ROUTES.LOGIN}?returnUrl=${returnUrl}`;
+    };
+
     return (
         <div className={st.buttonsContainer}>
             {!userAddress ? (
-                <Button
-                    href={ROUTES.LOGIN}
-                    className={st.loginBtn}
-                    onClick={() =>
-                        sessionStorage.setItem('ONBOARDING_CURRENT_SLIDE', String(Slides.QUESTS_INTRODUCTION))
-                    }
-                >
+                <Button className={st.loginBtn} onClick={handleLoginClick}>
                     <Trans ns="DuckHunt" i18nKey="login" />
                 </Button>
             ) : (

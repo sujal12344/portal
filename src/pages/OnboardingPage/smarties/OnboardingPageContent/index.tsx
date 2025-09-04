@@ -77,7 +77,7 @@ const OnboardingPageContent = (): JSX.Element => {
             </header>
 
             <div className={st.content}>
-                <Slider slides={slides} />
+                <Slider slides={slides} initialIndex={0} />
             </div>
         </Overlay>
     );

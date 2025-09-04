@@ -36,6 +36,7 @@ function LoginPage(props: {
     const { actions, auth } = props;
     const qs = new URLSearchParams(window.location.search);
     const [redirectToPortfolio, setRedirectToPortfolio] = useState(false);
+    const [redirectUrl, setRedirectUrl] = useState<string | null>(null);
     const returnUrl = qs.get('returnUrl');
 
     const startWXEmailLogin = () => {
@@ -95,15 +96,19 @@ function LoginPage(props: {
     useEffect(() => {
         if (auth && auth.address) {
             getReferrerAddressAndStore(auth.type, auth.publicKey);
+            setRedirectUrl(returnUrl ? decodeURIComponent(returnUrl) : null);
             setRedirectToPortfolio(true);
             return;
         }
         if (window.location.pathname === '/login/seed') {
             doLogin();
         }
-    }, [auth, doLogin]);
+    }, [auth, doLogin, returnUrl]);
 
     if (redirectToPortfolio) {
+        if (redirectUrl) {
+            return <Navigate to={redirectUrl} replace />;
+        }
         return (
             <Navigate
                 to={generatePath(ROUTES.NEW_FARM, {

@@ -68,7 +68,6 @@ const FirstQuest = (): JSX.Element => {
 
     const searchForCFs = async () => {
         const allFarms = await collectiveFarmService.getCollectiveFarms();
-
         const searchFarm = async (remainingFarms: typeof allFarms): Promise<void> => {
             setLookingCF(true);
 
@@ -83,6 +82,7 @@ const FirstQuest = (): JSX.Element => {
 
             if (hasAllClasses) {
                 setCfAddress(cfAddress);
+                setLookingCF(false);
             } else {
                 return searchFarm(remainingFarms);
             }
@@ -264,7 +264,7 @@ const FirstQuest = (): JSX.Element => {
                     comment={
                         <>
                             <span>{t('slides.quests.you_have_text')}</span> <img src={icoVEGG} alt="vEGG" />{' '}
-                            <span>{vEggsBalance / 1e8} vEGG</span>
+                            <span>{(vEggsBalance / 1e8).toFixed(2)} vEGG</span>
                         </>
                     }
                     commentClassName={st.comment}

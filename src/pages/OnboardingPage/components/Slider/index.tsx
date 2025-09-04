@@ -1,4 +1,4 @@
-import { ReactNode, useCallback } from 'react';
+import { ReactNode, useCallback, useMemo } from 'react';
 import { useRecoilValue, useSetRecoilState } from 'recoil';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/css';
@@ -15,9 +15,10 @@ import { skipSlides } from '../../constants';
 
 interface Props {
     slides: Partial<Record<number, ReactNode>>;
+    initialIndex?: number;
 }
 
-const Slider = ({ slides }: Props): JSX.Element => {
+const Slider = ({ slides, initialIndex }: Props): JSX.Element => {
     const { isMobile } = useWindowSize();
     const { hideMobileNav } = useOnboarding();
     const setActiveIndex = useSetRecoilState(onboardingSliderActiveIndex);
@@ -27,9 +28,22 @@ const Slider = ({ slides }: Props): JSX.Element => {
         (swiper) => {
             hideMobileNav();
             setActiveIndex(swiper.activeIndex);
+            try {
+                sessionStorage.setItem('ONBOARDING_CURRENT_SLIDE', String(swiper.activeIndex));
+            } catch {}
         },
         [hideMobileNav, setActiveIndex],
     );
+
+    const initialSlide = useMemo(() => {
+        if (typeof initialIndex === 'number') return initialIndex;
+        try {
+            const saved = sessionStorage.getItem('ONBOARDING_CURRENT_SLIDE');
+            return saved ? Number(saved) : 0;
+        } catch {
+            return 0;
+        }
+    }, [initialIndex]);
 
     return (
         <Swiper
@@ -37,6 +51,7 @@ const Slider = ({ slides }: Props): JSX.Element => {
             fadeEffect={{ crossFade: true }}
             effect="fade"
             onSlideChange={handleSlideChange}
+            initialSlide={initialSlide}
             slidesPerView={1}
             className={st.slider}
             touchMoveStopPropagation

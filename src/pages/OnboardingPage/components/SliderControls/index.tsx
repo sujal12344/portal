@@ -1,6 +1,6 @@
 import cn from 'classnames';
 import { useCallback, useEffect } from 'react';
-import { useRecoilValue } from 'recoil';
+import { useRecoilValue, useSetRecoilState } from 'recoil';
 
 import { useSwiper } from 'swiper/react';
 
@@ -29,15 +29,21 @@ const SliderControls = (): JSX.Element => {
     const swiper = useSwiper();
     const activeIndex = useRecoilValue(onboardingSliderActiveIndex);
     const lockedSlide = useRecoilValue(onboardingSliderIsLocked);
+    const setLockedSlides = useSetRecoilState(onboardingSliderIsLocked);
+
     const skipQuests = useRecoilValue(onboardingUsersSkipQuests);
     const { userAddress } = useAuth();
     const isNavigationHidden =
         activeIndex === Object.values(SlidesEnum)[0] || activeIndex === Object.values(SlidesEnum).length;
-    const slideIsLocked = lockedSlide.includes(swiper.activeIndex);
+
+    const nextButtonText = getNextButtonText(activeIndex, userAddress);
+    const isNeedWavesText = nextButtonText === 'controls.need_waves';
+    const isLocked = !skipQuests && lockedSlide.includes(swiper.activeIndex);
+
     const handleGoNext = useCallback(() => {
-        if (slideIsLocked) return;
+        if (isLocked) return;
         swiper.slideNext();
-    }, [slideIsLocked, swiper]);
+    }, [isLocked, swiper]);
 
     const handleGoPrev = useCallback(() => {
         swiper.slidePrev();
@@ -72,7 +78,17 @@ const SliderControls = (): JSX.Element => {
     const isLastSlide = skipQuests
         ? swiper.activeIndex === SlidesEnum.NEXT_STEP - skipSlides.length
         : swiper.activeIndex === SlidesEnum.NEXT_STEP;
-    const nextButtonText = getNextButtonText(activeIndex, userAddress);
+
+    useEffect(() => {
+        const QUESTS_INTRO = SlidesEnum.QUESTS_INTRODUCTION;
+        const shouldLockQuestIntro = !skipQuests && isNeedWavesText;
+        setLockedSlides((prev) => {
+            const has = prev.includes(QUESTS_INTRO);
+            if (shouldLockQuestIntro && !has) return [...prev, QUESTS_INTRO];
+            if (!shouldLockQuestIntro && has) return prev.filter((i) => i !== QUESTS_INTRO);
+            return prev;
+        });
+    }, [isNeedWavesText, skipQuests, setLockedSlides]);
 
     return (
         <footer className={cn(st.container, { [st.isHidden]: isNavigationHidden })}>
@@ -83,18 +99,23 @@ const SliderControls = (): JSX.Element => {
 
                 <div style={{ display: 'flex', gap: '20px' }}>
                     {swiper.activeIndex === SlidesEnum.QUESTS_INTRODUCTION && <SliderButtons />}
-                    {!isLastSlide && (
-                        <button
-                            type="button"
-                            onClick={handleGoNext}
-                            className={cn(st.button, st.control, {
-                                [st.locked]: Boolean(nextButtonText && slideIsLocked && !skipQuests),
-                            })}
-                        >
-                            {slideIsLocked && nextButtonText && <Trans i18nKey={nextButtonText} ns="OnboardingPage" />}
-                            {!slideIsLocked && <Icon item={icoFullArrowLeft} className={st.next} />}
-                        </button>
-                    )}
+                    {!isLastSlide &&
+                        (isLocked && isNeedWavesText ? (
+                            <span style={{ color: 'white' }}>
+                                <Trans i18nKey={nextButtonText as string} ns="OnboardingPage" />
+                            </span>
+                        ) : (
+                            <button
+                                type="button"
+                                onClick={handleGoNext}
+                                className={cn(st.button, st.control, {
+                                    [st.locked]: isLocked && Boolean(nextButtonText),
+                                })}
+                            >
+                                {isLocked && nextButtonText && <Trans i18nKey={nextButtonText} ns="OnboardingPage" />}
+                                {!isLocked && <Icon item={icoFullArrowLeft} className={st.next} />}
+                            </button>
+                        ))}
                 </div>
             </div>
         </footer>

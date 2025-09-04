@@ -167,7 +167,7 @@
                 "text_3": "If you choose to complete them, you will need to finish the quests before moving forward. However, you may choose not to complete them now and continue with the rest of our tutorial.",
                 "buttons": {
                     "ignore_quests": "I don't want to do quests",
-                    "unignore_quests": "I do want to do quests"
+                    "unignore_quests": "I want to do quests"
                 }
             },
             "first_quest": {

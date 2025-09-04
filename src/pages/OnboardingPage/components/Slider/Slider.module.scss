@@ -1,6 +1,7 @@
 @import '/src/styles/mixins';
 
 .slider {
+    margin-top: 2rem;
     height: calc(100dvh - 100px);
     display: flex;
     flex-direction: column;

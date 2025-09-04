@@ -79,3 +79,4 @@ errorIds.json
 .idea/
 
 /dist
+.env.development
