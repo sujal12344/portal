@@ -63,7 +63,9 @@ class DuckImageGenerator extends AnimalImageGenerator {
         }
 
         if (this.genotype in JACKPOT_ALIAS) {
-            return readFile(getStylesPath, JACKPOT_ALIAS[this.genotype]);
+            return readFile(getStylesPath, JACKPOT_ALIAS[this.genotype]).concat(
+                ...Object.values(this.items).map(getStyles).join('\n'),
+            );
         }
         if (this.isVPerched && STYLES.includes(`${this.genotype}_ON_VPERCH.css`)) {
             return readFile(getStylesPath, `${this.genotype}_ON_VPERCH`).concat(
@@ -71,11 +73,20 @@ class DuckImageGenerator extends AnimalImageGenerator {
             );
         }
         if (this.isVPerched && STYLES.includes(`${this.genotype}_VPERCHED.css`)) {
-            return readFile(getStylesPath, `${this.genotype}_VPERCHED`);
+            return readFile(getStylesPath, `${this.genotype}_VPERCHED`).concat(
+                ...Object.values(this.items).map(getStyles).join('\n'),
+            );
         }
+
+        const items = Object.values(this.items);
+        const stylesArray =
+            items.length > 0
+                ? items.map(getStyles)
+                : this.geneParts.map((gens) => getStyles(`${this.ANIMAL_PREFIXES}-${gens}`));
+
         return unique(this.geneParts)
             .map((part) => COMMON_DUCK_STYLE[part])
-            .concat(Object.values(this.items).map(getStyles))
+            .concat(stylesArray)
             .join('\n');
     }
 }

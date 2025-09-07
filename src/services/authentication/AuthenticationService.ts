@@ -1699,8 +1699,9 @@ class AuthenticationService {
         const txOptions = animals.map((animal) => {
             const duckHouseType =
                 animalType === AnimalType.DUCKS ? ducksService.getDuckHouseByLock(animal.locks) : null;
+            const publicKey = getPublicKey();
 
-            return {
+            const object = {
                 type: 16,
                 dApp: duckHouseType ? typeHouse(duckHouseType.type) : dappAnimalMap,
 
@@ -1720,6 +1721,11 @@ class AuthenticationService {
                     },
                 ],
             };
+            if (publicKey) {
+                object['senderPublicKey'] = base58Encode(publicKey);
+            }
+
+            return object;
         }) as any;
 
         return this.signer[authType].batch(txOptions).broadcast();
