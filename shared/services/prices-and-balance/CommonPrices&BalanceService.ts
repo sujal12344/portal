@@ -293,21 +293,48 @@ abstract class CommonPricesBalanceService {
                     if (ofAssetName === 'WAVES') {
                         return data.key === `WAVES_lastPrices`;
                     }
-
                     return data.key === `${ASSET['PRODUCTION'][ofAssetName]}_lastPrices`;
                 });
 
                 if (!assetData) {
-                    console.error(`getAssetPrice Fallback: Price for ${ofAssetName} not found`);
+                    const msg = `getAssetPrice Fallback: Price for ${ofAssetName} not found`;
+                    console.error(msg);
+                    price = 0;
+                    decimals = 1;
+                    error = msg;
+                    // Throw to trigger secondary fallback for assets
+                    throw new Error(msg);
+                } else {
+                    const assetPrice = assetData.value.split(',')[0];
+                    price = assetPrice;
+                    decimals = 1e6;
+                    error = null;
                 }
-
-                const assetPrice = assetData.value.split(',')[0];
-
-                price = assetPrice;
-                decimals = 1e6;
-                error = null;
             } catch (err: any) {
-                log('[ERROR] getAssetPrice FALLBACK', ofAssetName, this.API_URL, error.message);
+                log('[ERROR] getAssetPrice FALLBACK', ofAssetName, this.API_URL, err.message);
+                // Secondary fallback: fetch from wavescap.com for non-WAVES assets
+                try {
+                    const wavescapResp = await this.helperService.http.get(
+                        'https://wavescap.com/api/assets.json?v=0.5693390297074556',
+                    );
+                    const assetsArr = Array.isArray(wavescapResp.data)
+                        ? wavescapResp.data
+                        : Object.values(wavescapResp.data);
+                    const assetInfo = assetsArr.find((a) => a.shortcode === ofAssetName);
+                    if (assetInfo && assetInfo.data && assetInfo.data.lastPrice_usd) {
+                        price = assetInfo.data['lastPrice_usdt-ppt'];
+                        decimals = 1;
+                        error = null;
+                    } else {
+                        const msg = `getAssetPrice Wavescap: Price for ${ofAssetName} not found`;
+                        console.error(msg);
+                        price = 0;
+                        decimals = 1;
+                        error = msg;
+                    }
+                } catch (wavescapErr: any) {
+                    log('[ERROR] getAssetPrice WAVESCAP', ofAssetName, this.API_URL, wavescapErr.message);
+                }
             }
         } finally {
             return { price, decimals, error };
@@ -512,8 +539,11 @@ abstract class CommonPricesBalanceService {
         });
 
     getTokenBalance = async (asset: keyof Assets, address: addressId): Promise<TokenBalance> => {
-        const [balance] = await Promise.all([this.getAssetBalance(getAssetID(asset), address)]);
-        return TOKEN_BALANCE[asset](balance, balance / DECIMALS[asset]);
+        const [balance, usdPrice] = await Promise.all([
+            this.getAssetBalance(getAssetID(asset), address),
+            this.getAssetToDollarPrice(asset),
+        ]);
+        return TOKEN_BALANCE[asset](balance, usdPrice);
     };
 
     getTokenInfo = (asset: keyof Assets): TokenInfo => TOKEN_INFO[asset];

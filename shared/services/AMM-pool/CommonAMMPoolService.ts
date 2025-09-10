@@ -92,17 +92,24 @@ abstract class CommonAMMPoolService {
                 const assetId = key.split('_')[1];
                 const assetKey = ASSETS_BIMAP.getByValue(assetId)!;
                 const weight = tokenWeights.find(({ key }) => key === `static_${assetId}_weight`)?.value;
-                const price = await this.getCalculatePrice(assetId, eggWeight, eggBalance, weight, value, 8, 8);
                 const decimal = detailsAssets.find((asset) => asset.assetId === assetId)?.decimals ?? 0;
-
                 const decimals = Math.pow(10, decimal);
+
+                let usdPrice = 0;
+                try {
+                    usdPrice = await this.pricesAndBalanceService.getAssetToDollarPrice(assetKey);
+                } catch (e) {
+                    const errorMessage = e instanceof Error ? e.message : String(e);
+                    console.error(`[AMM] Failed to fetch price for ${assetKey} (${assetId}):`, errorMessage);
+                }
+
                 return {
                     title: TOKEN_INFO[assetKey].title,
                     cover: TOKEN_INFO[assetKey].cover,
                     weight,
                     balance: value / decimals,
-                    value: (value / decimals) * price,
-                    price,
+                    value: (value / decimals) * usdPrice,
+                    price: usdPrice,
                     assetId,
                     assetKey,
                     decimals,
@@ -341,9 +348,32 @@ abstract class CommonAMMPoolService {
             return 0;
         }
         const volumeList = this.getAssetIdToken(data);
-        const valueAllVolume = await this.calculateAllAssetsCurrentValue(volumeList, tokenWeights, globalBalances);
 
-        return valueAllVolume;
+        // Calculate USD value for each asset in volumeList
+        let totalUSD = 0;
+        let hasValidPrices = false;
+
+        for (const { tokenId, value } of volumeList) {
+            let usdPrice = 0;
+            try {
+                const assetKey = ASSETS_BIMAP.getByValue(tokenId);
+                if (!assetKey) {
+                    console.warn(`[AMM] No asset key found for tokenId: ${tokenId}`);
+                    continue;
+                }
+
+                usdPrice = await this.pricesAndBalanceService.getAssetToDollarPrice(assetKey);
+                if (usdPrice > 0) {
+                    hasValidPrices = true;
+                    totalUSD += (value / 1e8) * usdPrice;
+                }
+            } catch (e) {
+                const errorMessage = e instanceof Error ? e.message : String(e);
+                console.error(`[AMM] Error fetching price for token ${tokenId}:`, errorMessage);
+            }
+        }
+
+        return hasValidPrices ? totalUSD : 0;
     };
 
     calculateAllAssetsCurrentValue = async (

@@ -75,16 +75,25 @@ const Statistics: FC = () => {
 
     // Estado para alternar entre anual e mensal
     const [chartType, setChartType] = useState<'annual' | 'monthly'>('monthly');
+
+    // Fallback helpers
+    const safeDisplay = (value: number, prefix = '$') => {
+        if (isNaN(value)) return 'N/A';
+        if (value === 0) return `${prefix}0.00`;
+        return `${prefix}${value.toFixed(2)}`;
+    };
+    const safeAPY = (revenue: number, liq: number) => {
+        if (liq === 0 || isNaN(revenue) || isNaN(liq)) return 'N/A';
+        return `${((revenue / liq) * 365 * 100).toFixed(2)}%`;
+    };
+
     return (
         <div className={st.container}>
             <div className={st.totals}>
-                <TotalItem title={t('total_item.liquidity')} value={`$ ${liquidity.toFixed(2)}`} />
-                <TotalItem title={t('total_item.volume')} value={`$ ${dailyVolume.toFixed(2)}`} />
-                <TotalItem title={t('total_item.fees')} value={`$ ${dailyRevenue.toFixed(2)}`} />
-                <TotalItem
-                    title={t('total_item.APY')}
-                    value={`${((dailyRevenue / liquidity) * 365 * 100).toFixed(2)}%`}
-                />
+                <TotalItem title={t('total_item.liquidity')} value={safeDisplay(liquidity)} />
+                <TotalItem title={t('total_item.volume')} value={safeDisplay(dailyVolume)} />
+                <TotalItem title={t('total_item.fees')} value={safeDisplay(dailyRevenue)} />
+                <TotalItem title={t('total_item.APY')} value={safeAPY(dailyRevenue, liquidity)} />
             </div>
             <div className={st.main}>
                 <Chart volumeData={chartType === 'annual' ? annualVolume : monthlyVolume}>

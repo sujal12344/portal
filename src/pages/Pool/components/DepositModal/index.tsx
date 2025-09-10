@@ -73,11 +73,25 @@ const DepositModal: FC<Props> = ({ isOpen, setIsOpen, balances, onDeposit }) => 
     };
 
     useEffect(() => {
+        if (options.length > 0) {
+            const priceZero = options.every((opt) => opt.price === 0);
+            if (priceZero) {
+                console.warn('[DepositModal] All asset prices are zero', { options });
+            }
+            if (options.some((opt) => isNaN(opt.price))) {
+                console.warn('[DepositModal] Some asset prices are NaN', { options });
+            }
+        }
+    }, [options]);
+
+    useEffect(() => {
         const totalBalance = options.reduce((acc, option) => {
             const amount = defineAssetAmount(option);
             return acc + amount * option.price;
         }, 0);
-
+        if (isNaN(totalBalance) || totalBalance === 0) {
+            console.warn('[DepositModal] Deposit amount is NaN or zero', { options, totalBalance });
+        }
         setDepositAmount(totalBalance);
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [percentage, options, smallerIndexAsset, findLowestPriceRange]);
@@ -171,7 +185,16 @@ const DepositModal: FC<Props> = ({ isOpen, setIsOpen, balances, onDeposit }) => 
                 ))}
             </div>
 
-            {priceIsBroken && <h6 className={classes.priceError}>{t('marketplace.exchange_error')}</h6>}
+            {priceIsBroken && (
+                <h6 className={classes.priceError}>
+                    {t('marketplace.exchange_error')}
+                    <br />
+                    <span style={{ color: 'orange' }}>
+                        Unable to load dollar values for assets. Please check your internet connection or try again
+                        later.
+                    </span>
+                </h6>
+            )}
 
             <Button
                 className={cn(classes.button, { [classes.smallText]: priceIsBroken })}

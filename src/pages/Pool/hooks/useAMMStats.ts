@@ -177,8 +177,19 @@ export const useAMMStats = ({
         enabled: Boolean(pool?.address && poolStateQuery.data),
     });
 
-    const balances = useMemo(() => balancesQuery.data || [], [balancesQuery.data]);
-    const liquidity = useMemo(() => balances.reduce((acc, { value }) => acc + value, 0), [balances]);
+    const balances = useMemo(() => {
+        if (!balancesQuery.data) {
+            console.warn('[useAMMStats] No balances data', { balancesQuery });
+        }
+        return balancesQuery.data || [];
+    }, [balancesQuery]);
+    const liquidity = useMemo(() => {
+        const value = balances.reduce((acc, { value }) => acc + value, 0);
+        if (isNaN(value) || value === 0) {
+            console.warn('[useAMMStats] Liquidity is NaN or zero', { balances });
+        }
+        return value;
+    }, [balances]);
 
     const poolState = useMemo(() => poolStateQuery.data?.dataMap || new Map(), [poolStateQuery.data]);
     const blockchainBalances = useMemo(() => blockchainBalancesQuery.data || new Map(), [blockchainBalancesQuery.data]);
