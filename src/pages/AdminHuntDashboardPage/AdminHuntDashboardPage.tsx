@@ -1,6 +1,7 @@
 import cn from 'classnames';
 import dayjs from 'dayjs';
 import { useEffect, useMemo, useState } from 'react';
+import { formatInCalendarTZ } from '$/utils/timezone';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { Link } from 'react-router-dom';
@@ -34,14 +35,17 @@ const AdminHuntDashboardPage = (): JSX.Element => {
     const { t } = useTranslation('AdminPages');
     const { date, setDate, addressId, deviceId, setAddressOrDeviceId } = useAdminSearchParams();
     const [selectedUser, setSelectedUser] = useState<AdminUserWithEggs | null>(null);
-    const caughtEggsParams = useMemo(
-        () => ({
+    const caughtEggsParams = useMemo(() => {
+        // Ensure dates are in the correct timezone for the API
+        const fromDate = formatInCalendarTZ(date, DATE);
+        const toDate = formatInCalendarTZ(dayjs(date).add(1, 'day').toDate(), DATE);
+
+        return {
             userAddressOrDeviceId: addressId ?? deviceId,
-            from: date,
-            to: dayjs(date).add(1, 'day').format(DATE),
-        }),
-        [addressId, date, deviceId],
-    );
+            from: fromDate,
+            to: toDate,
+        };
+    }, [addressId, date, deviceId]);
 
     const { data = [], isFetching } = useCaughtEggsByPeriod(caughtEggsParams);
     const { data: eggReward } = useHuntEggReward({ date });

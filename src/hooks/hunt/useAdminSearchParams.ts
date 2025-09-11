@@ -1,6 +1,12 @@
 import dayjs from 'dayjs';
+import utc from 'dayjs/plugin/utc';
+import timezone from 'dayjs/plugin/timezone';
 import { useEffect, useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
+import * as timezoneUtils from '$/utils/timezone';
+
+dayjs.extend(utc);
+dayjs.extend(timezone);
 
 import { isAddress } from '$shared/domain/guards';
 
@@ -21,19 +27,20 @@ const useAdminSearchParams = (): {
 
     const [date, setDate] = useState(() => {
         const searchParams = new URLSearchParams(search);
-        const newDate = searchParams.getAll('date')[0];
+        const newDate = searchParams.get('date');
 
-        return newDate || dayjs().subtract(1, 'day').format(DATE);
+        return newDate || dayjs().tz(timezoneUtils.CALENDAR_TIMEZONE).subtract(1, 'day').format(DATE);
     });
 
     useEffect(() => {
         const searchParams = new URLSearchParams(search);
-        const newDate = searchParams.getAll('date')[0];
-        const newAddressId = searchParams.getAll('addressId')[0];
-        const newDeviceId = searchParams.getAll('deviceId')[0];
+        const newDate = searchParams.get('date');
+        const newAddressId = searchParams.get('addressId');
+        const newDeviceId = searchParams.get('deviceId');
 
         if (newDate) {
-            setDate(newDate);
+            const formattedDate = dayjs.tz(newDate, timezoneUtils.CALENDAR_TIMEZONE).format(DATE);
+            setDate(formattedDate);
         }
 
         if (newAddressId) {

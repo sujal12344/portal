@@ -9,6 +9,8 @@ import { getAuthParams } from '../domain/auth';
 import { isAddress } from '../domain/guards';
 import { middleware } from '../domain/server-helpers';
 import { AuthorizationException, RequestException } from '../structures/exceptions';
+import { isStageEnv } from '../utils/env';
+
 const serializerFromSchema = binary.serializerFromSchema(schemas.txFields.data[1]);
 
 export const validateAuthorization = (userAddress: string, authorization: IAuthorization) => {
@@ -21,7 +23,8 @@ export const validateAuthorization = (userAddress: string, authorization: IAutho
     if (!authorization.timestamp) {
         throw new AuthorizationException('Unauthorized', 'timestamp is required');
     }
-    const addressFromPublicKey = address({ publicKey: authorization.publicKey });
+    const networkByte = isStageEnv() ? 'T' : 'W';
+    const addressFromPublicKey = address({ publicKey: authorization.publicKey }, networkByte);
     const data = [
         { type: 'string', key: 'address', value: userAddress },
         { type: 'integer', key: 'ts', value: parseInt(authorization.timestamp) },
@@ -51,7 +54,10 @@ export const authGuardMiddleware = middleware((context) => {
     if (!publicKey) {
         throw new AuthorizationException('Forbidden', 'Public key is not defined, authGuardMiddleware');
     }
-    checkAuthorization(address({ publicKey }), { publicKey, signature, timestamp });
+
+    // Use the same network byte as in admin check
+    const networkByte = isStageEnv() ? 'T' : 'W';
+    checkAuthorization(address({ publicKey }, networkByte), { publicKey, signature, timestamp });
     return context;
 });
 
@@ -63,8 +69,9 @@ export const playAbilityMiddleware = middleware(async (context) => {
     if (!publicKey) {
         return context;
     }
-    const userAddress = address({ publicKey });
-
+    // Use the same network byte as in other checks
+    const networkByte = isStageEnv() ? 'T' : 'W';
+    const userAddress = address({ publicKey }, networkByte);
     checkAuthorization(userAddress, auth);
 
     const canAddressPlay = await cheatsDetectionService.canAddressPlay(userAddress);
@@ -113,7 +120,10 @@ export const adminAuthGuardMiddleware = middleware(async (context, res) => {
         throw new AuthorizationException('Forbidden', 'Public key is not defined, adminAuthGuardMiddleware');
     }
 
-    const isAdmin = await adminService.isAdmin(address({ publicKey }));
+    // Determine network based on NODE_ENV - use testnet for non-production environments
+    const networkByte = isStageEnv() ? 'T' : 'W';
+
+    const isAdmin = await adminService.isAdmin(address({ publicKey }, networkByte));
 
     if (!isAdmin) {
         throw new AuthorizationException('Unauthorized', 'Only admins can use this');

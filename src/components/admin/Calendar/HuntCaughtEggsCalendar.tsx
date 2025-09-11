@@ -10,6 +10,7 @@ import CalendarCells from './CalendarCells';
 import CalendarDays from './CalendarDays';
 import CalendarFooter from './CalendarFooter';
 import CalendarHeader from './CalendarHeader';
+import TimezoneInfo from './TimezoneInfo';
 import styles from './HuntCaughtEggsCalendar.module.css';
 
 interface Props {
@@ -44,6 +45,7 @@ const Calendar = ({ initialMonth, caughtEggs, onDayClick, onMonthChange, rewards
         <>
             <div className={styles.calendar}>
                 <CalendarHeader currentMonth={currentMonth} nextMonth={nextMonth} prevMonth={prevMonth} />
+                <TimezoneInfo />
                 <CalendarDays currentMonth={currentMonth} />
                 <CalendarCells
                     currentMonth={currentMonth}

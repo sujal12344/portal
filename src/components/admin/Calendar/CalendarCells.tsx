@@ -1,9 +1,10 @@
 import dayjs from 'dayjs';
+import utc from 'dayjs/plugin/utc';
 import { memo } from 'react';
 
 import { DATE, SHORT_DAY } from '$/constants';
 import { AdminHuntCaughtEggsStatsForCalendar, AdminHuntDailyCaughtEggsReward } from '$/types/duck';
-import utc from 'dayjs/plugin/utc';
+import { formatInCalendarTZ } from '$/utils/timezone';
 
 import CalendarCell from './CalendarCell';
 import styles from './HuntCaughtEggsCalendar.module.css';
@@ -18,8 +19,21 @@ interface Props {
 }
 
 const CalendarCells = ({ currentMonth, caughtEggs, rewards, onDayClick }: Props): JSX.Element => {
-    const getCaughtEggs = (date) => caughtEggs.find((caughtEgg) => date.isSame(caughtEgg._id, 'day'));
-    const getReward = (date) => rewards.find((reward) => date.isSame(reward.date, 'day'));
+    const getCaughtEggs = (date) => {
+        const formattedDate = formatInCalendarTZ(date, 'YYYY-MM-DD');
+        return caughtEggs.find((caughtEgg) => {
+            const caughtEggDate = formatInCalendarTZ(caughtEgg._id, 'YYYY-MM-DD');
+            return caughtEggDate === formattedDate;
+        });
+    };
+
+    const getReward = (date) => {
+        const formattedDate = formatInCalendarTZ(date, 'YYYY-MM-DD');
+        return rewards.find((reward) => {
+            const rewardDate = formatInCalendarTZ(reward.date, 'YYYY-MM-DD');
+            return rewardDate === formattedDate;
+        });
+    };
 
     const monthStart = dayjs(currentMonth).startOf('month');
     const monthEnd = dayjs(monthStart).endOf('month');
@@ -33,7 +47,7 @@ const CalendarCells = ({ currentMonth, caughtEggs, rewards, onDayClick }: Props)
         for (let i = 0; i < 7; i++) {
             const formattedDate = day.format(SHORT_DAY);
             const caughtEgg = getCaughtEggs(day);
-            const reward = getReward(day.utc());
+            const reward = getReward(day);
             const cheatsCount = reward?.cheats.length;
 
             days.push(

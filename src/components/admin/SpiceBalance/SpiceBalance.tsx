@@ -6,7 +6,7 @@ import useSpiceAccountBalance from '$/hooks/hunt/useSpiceAccountBalance';
 import st from './SpiceBalance.module.css';
 
 const SpiceBalance = (): JSX.Element => {
-    const { t } = useTranslation('AdminPages');
+    const { t } = useTranslation(['AdminPages', 'translations'], { nsMode: 'fallback' });
     const { data: balance = 0 } = useSpiceAccountBalance();
 
     return (

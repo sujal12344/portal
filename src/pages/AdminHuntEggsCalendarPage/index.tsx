@@ -1,6 +1,7 @@
 import dayjs from 'dayjs';
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { formatInCalendarTZ } from '$/utils/timezone';
 
 import Calendar from '$/components/admin/Calendar';
 import SpiceBalance from '$/components/admin/SpiceBalance';
@@ -19,17 +20,24 @@ const AdminHuntEggsCalendarPage = (): JSX.Element => {
     const navigate = useNavigate();
     const { date, setDate } = useAdminSearchParams();
 
+    // Use the calendar's timezone for API requests
     const getEggs = useEffectiveCallback((date) => {
+        const fromDate = formatInCalendarTZ(dayjs(date).startOf('month').toDate(), DATE);
+        const toDate = formatInCalendarTZ(dayjs(date).add(1, 'month').toDate(), DATE);
+
         fetchCaughtEggs({
-            from: dayjs(date).startOf('month').format(DATE),
-            to: dayjs(date).add(1, 'month').format(DATE),
+            from: fromDate,
+            to: toDate,
         });
     });
 
     const getEggReward = useEffectiveCallback((date) => {
+        const fromDate = formatInCalendarTZ(dayjs(date).startOf('month').toDate(), DATE);
+        const toDate = formatInCalendarTZ(dayjs(date).add(1, 'month').toDate(), DATE);
+
         fetchEggReward({
-            from: dayjs(date).startOf('month').format(DATE),
-            to: dayjs(date).add(1, 'month').format(DATE),
+            from: fromDate,
+            to: toDate,
         });
     });
 
@@ -42,7 +50,8 @@ const AdminHuntEggsCalendarPage = (): JSX.Element => {
     }, [getEggReward, date]);
 
     const onDayClick = useEffectiveCallback((day) => {
-        navigate(`/admin/hunt/dashboard?date=${day}`);
+        const formattedDate = formatInCalendarTZ(day, DATE);
+        navigate(`/admin/hunt/dashboard?date=${formattedDate}`);
     });
 
     return (
