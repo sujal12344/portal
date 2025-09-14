@@ -13,8 +13,11 @@
 }
 
 .desktopOnly {
+    justify-content: space-between;
     display: flex;
-    gap: 430px;
+    gap: 50px;
+    margin-bottom: 5rem;
+    flex-direction: column;
 }
 
 /* Mobile-specific styles */
@@ -23,13 +26,18 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        gap: 15px;
-        position: absolute;
-        bottom: 1px;
-        left: 20%;
-        transform: translateX(-40%);
-        width: auto;
-        border-radius: 10px;
+        gap: 12px;
+        position: fixed;
+        bottom: 10px;
+        left: 0;
+        right: 0;
+        padding: 0 16px;
+        box-sizing: border-box;
+        z-index: 1000;
+    }
+
+    .mapFooter > * {
+        flex: 0 0 auto;
     }
 
     .desktopOnly {
@@ -37,11 +45,11 @@
     }
 
     .rightButtons {
-        position: absolute;
-        right: 10px;
-        bottom: 100px;
+        position: fixed;
+        right: 16px;
+        bottom: 120px;
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        gap: 12px;
     }
 }

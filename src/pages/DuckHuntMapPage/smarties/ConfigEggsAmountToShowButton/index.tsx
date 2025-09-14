@@ -1,9 +1,10 @@
 import Range from '$/components/common/Range';
 import { RoundButton } from '$/components/duck-hunt/controls';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import st from './ConfigEggsAmountToShowButton.module.scss';
-import { useRecoilState } from 'recoil';
-import { goldenEggsToShownAtom, purpleEggsToShownAtom } from '../../state';
+import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
+import { goldenEggsToShownAtom, purpleEggsToShownAtom, currentBottomDialogAtom } from '../../state';
+import { isEggsModalOpenAtom, isAnyModalOpenAtom } from '../../state/modals';
 import { useTranslation } from 'react-i18next';
 import egg from '$/assets/svg/inline-egg.svg';
 
@@ -12,10 +13,45 @@ const ConfigEggsAmountToShowButton = (): JSX.Element => {
     const [showSlider, setShowSlider] = useState(false);
     const [gEggsValue, setGEggsValue] = useRecoilState(goldenEggsToShownAtom);
     const [pEggsValue, setPEggsValue] = useRecoilState(purpleEggsToShownAtom);
+    const [isEggsModalOpen, setIsEggsModalOpen] = useRecoilState(isEggsModalOpenAtom);
+    const setCurrentBottomDialog = useSetRecoilState(currentBottomDialogAtom);
+    const isAnyModalOpen = useRecoilValue(isAnyModalOpenAtom);
 
-    const toggle = () => {
-        setShowSlider(!showSlider);
+    useEffect(() => {
+        if (isAnyModalOpen && !isEggsModalOpen) {
+            setShowSlider(false);
+        }
+    }, [isAnyModalOpen, isEggsModalOpen]);
+
+    useEffect(() => {
+        setIsEggsModalOpen(showSlider);
+
+        if (showSlider) {
+            setCurrentBottomDialog(null);
+        }
+
+        return () => {
+            setIsEggsModalOpen(false);
+        };
+    }, [showSlider, setIsEggsModalOpen, setCurrentBottomDialog]);
+
+    const toggle = (e: React.MouseEvent) => {
+        e.stopPropagation();
+        setShowSlider((prev) => !prev);
     };
+
+    useEffect(() => {
+        const handleClickOutside = (e: MouseEvent) => {
+            if (showSlider && !(e.target as HTMLElement).closest(`.${st.modal}`)) {
+                setShowSlider(false);
+            }
+        };
+
+        document.addEventListener('mousedown', handleClickOutside);
+        return () => {
+            document.removeEventListener('mousedown', handleClickOutside);
+        };
+    }, [showSlider]);
 
     return (
         <div className={st.mainContainer}>

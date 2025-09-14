@@ -2,17 +2,28 @@
 
 .mainContainer {
     position: relative;
+    display: flex;
+    justify-content: center;
 }
 
 .modal {
     background: $color-yellow;
-    position: absolute;
-    bottom: 80px;
+    position: fixed;
     left: 50%;
-    translate: -50%;
-    min-width: 200px;
-    padding: 8px;
-    border-radius: 20px;
+    transform: translateX(-50%);
+    bottom: 80px;
+    width: 90%;
+    max-width: 320px;
+    padding: 16px;
+    border-radius: 16px;
+    box-sizing: border-box;
+    z-index: 1001;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+
+    @media (max-height: 700px) {
+        max-height: 60vh;
+        overflow-y: auto;
+    }
 
     &::after {
         content: '';
@@ -21,13 +32,77 @@
         height: 0;
         border-left: 12px solid transparent;
         border-right: 12px solid transparent;
-        border-top: 24px solid $color-yellow;
+        border-top: 12px solid $color-yellow;
         left: 50%;
-        translate: -50%;
+        bottom: -12px;
+        transform: translateX(-50%);
+
+        @media (max-width: 480px) {
+            display: none;
+        }
     }
 
-    p,
-    span {
+    p {
+        margin: 0 0 16px 0;
         font-size: 14px;
+        font-weight: bold;
+        text-align: center;
+        color: #333;
+    }
+
+    > div {
+        margin-bottom: 16px;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+
+        span {
+            display: block;
+            font-size: 12px;
+        }
+    }
+
+    @media (min-width: 769px) {
+        position: absolute;
+        bottom: calc(100% + 10px);
+        left: 50%;
+        transform: translateX(-50%);
+        width: 280px;
+        z-index: 1001;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    @media (max-width: 768px) {
+        position: fixed;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 120px;
+        top: auto;
+        max-height: 60vh;
+        overflow-y: auto;
+        width: 90%;
+        max-width: 320px;
+        margin: 0 auto;
+        z-index: 1002;
+
+        &::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: -1;
+            opacity: 0.5;
+        }
+    }
+
+    @media (min-width: 769px) {
+        width: 400px;
+        bottom: calc(100% + 10px);
+        left: 50%;
+        transform: translateX(-50%);
     }
 }
