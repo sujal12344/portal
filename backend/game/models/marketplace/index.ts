@@ -45,6 +45,9 @@ const MarketplaceSchema = new Schema<IMarketplaceDocument>(
     { strict: false },
 );
 
+const MAX_RETRIES = 3;
+const RETRY_DELAY = 1000; // 1 second
+
 MarketplaceSchema.statics.set = async (data: {
     ducks: any[];
     turtles: any[];
@@ -54,30 +57,51 @@ MarketplaceSchema.statics.set = async (data: {
     felines: any[];
     eagles: any[];
 }) => {
-    const document = await MarketplaceModel.findOne({});
-    if (document) {
-        document.ducks = data.ducks;
-        document.items = data.items;
-        document.turtles = data.turtles;
-        document.mutants = data.mutants;
-        document.canines = data.canines;
-        document.felines = data.felines;
-        document.eagles = data.eagles;
-        document.updatedAt = Date.now();
-        await document.save();
-    } else {
-        const { ducks, turtles, canines, felines, items, mutants, eagles } = data;
-        await MarketplaceModel.create({
-            ducks,
-            turtles,
-            canines,
-            felines,
-            mutants,
-            eagles,
-            items,
-            updatedAt: Date.now(),
-        } as any);
+    let lastError: Error | null = null;
+
+    for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
+        try {
+            const document = await MarketplaceModel.findOne({});
+
+            if (document) {
+                document.ducks = data.ducks;
+                document.items = data.items;
+                document.turtles = data.turtles;
+                document.mutants = data.mutants;
+                document.canines = data.canines;
+                document.felines = data.felines;
+                document.eagles = data.eagles;
+                document.updatedAt = Date.now();
+                await document.save();
+            } else {
+                const { ducks, turtles, canines, felines, items, mutants, eagles } = data;
+                await MarketplaceModel.create({
+                    ducks,
+                    turtles,
+                    canines,
+                    felines,
+                    mutants,
+                    eagles,
+                    items,
+                    updatedAt: Date.now(),
+                } as any);
+            }
+
+            // If we got here, the operation was successful
+            return;
+        } catch (error) {
+            lastError = error as Error;
+            console.error(`[MarketplaceModel.set] Attempt ${attempt} failed:`, error);
+
+            if (attempt < MAX_RETRIES) {
+                // Wait before retrying
+                await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY * attempt));
+            }
+        }
     }
+
+    // If we've exhausted all retries, throw the last error
+    throw new Error(`Failed to update marketplace after ${MAX_RETRIES} attempts. Last error: ${lastError?.message}`);
 };
 
 MarketplaceSchema.statics.get = async (): Promise<any[]> => MarketplaceModel.findOne({}).then((d: any) => d.toJSON());

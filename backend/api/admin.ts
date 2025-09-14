@@ -4,6 +4,8 @@ import { adminHuntAuthGuard } from '../middlewares/authGuard';
 import huntServiceGuard from '../middlewares/hunt-service-guard';
 import adminService from '../services/AdminService';
 import ducklingsService from '../services/DucklingsService';
+import { updateMarketplaceJob } from '../cron';
+import { log } from 'console';
 
 const adminRouter = express.Router();
 
@@ -16,6 +18,24 @@ adminRouter.get('/admin/known-addresses/:address', huntServiceGuard, async (req,
         res.status(200).json({ entity: knownAddress });
     } catch (e) {
         res.status(500).json({ entity: null, error: e });
+    }
+});
+
+adminRouter.get('/trigger-marketplace-update', async (req, res) => {
+    try {
+        log('Admin: Manually triggering marketplace update job');
+        updateMarketplaceJob.start();
+        res.json({
+            success: true,
+            message: 'Marketplace update job triggered successfully',
+        });
+    } catch (error) {
+        const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+        log('Admin: Error triggering marketplace update:', error);
+        res.status(500).json({
+            success: false,
+            error: errorMessage,
+        });
     }
 });
 

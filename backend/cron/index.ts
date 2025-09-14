@@ -47,65 +47,98 @@ const updateCollectiveFarmRewardsJob = new CronJob('30 2 * * *', () => {
         });
 });
 
-const updateMarketplaceJob = new CronJob('*/2 * * * *', async () => {
+export const updateMarketplaceJob = new CronJob('*/2 * * * *', async () => {
+    if (marketplaceUpdateInProgress) {
+        const timeSinceLastUpdate = Date.now() - marketplaceUpdateStartedTs;
+        if (timeSinceLastUpdate < 120000) {
+            log(`(UMJ) Marketplace update already in progress, skipping. Elapsed: ${timeSinceLastUpdate}ms`);
+            return;
+        } else {
+            log(`(UMJ) Stale update detected (${timeSinceLastUpdate}ms), forcing new update`);
+        }
+    }
+
+    marketplaceUpdateStartedTs = Date.now();
+    const jobStartTime = Date.now();
+    const jobId = `${process.env.pm_id || 'standalone'}-${Date.now()}`;
+
+    log(`(UMJ) [${jobId}] Marketplace update started`);
+    marketplaceUpdateInProgress = true;
+
     try {
-        if (marketplaceUpdateInProgress && Date.now() - marketplaceUpdateStartedTs < 120000) return;
-        marketplaceUpdateStartedTs = Date.now();
-        log(`(UMJ) Marketplace update started ${marketplaceUpdateStartedTs} - ${process.env.pm_id}`);
-        marketplaceUpdateInProgress = true;
-        const ducks = await ducksService.fetchDucksOnSale({ size: 200_000 });
-        const turtles = await turtlesService.fetchTurtlesOnSale({ size: 200_000 });
-        const mutants = await mutantsService.fetchMutantsOnSale({ size: 200_000 });
-        const canines = await caninesService.fetchCaninesOnSale({ size: 200_000 });
-        const felines = await felinesService.fetchFelinesOnSale({ size: 200_000 });
-        const eagles = await eaglesService.fetchEaglesOnSale({ size: 200_000 });
-        const rawItems = await artefactService.fetchArtefactsOnSale({ size: 200_000 });
-
-        /**const petesDetails = await peteService.fetchPeteDetailsForAddress(AUCTION_DAPP_ADDRESS).then((petes) =>
-            petes.map((pete) => {
-                const originalName = pete.name;
-                const manipulateAssetDetails = { ...pete, name: 'ART-PETE' };
-                return peteService.formatPeteData({
-                    assetDetails: manipulateAssetDetails,
-                    owner: AUCTION_DAPP_ADDRESS,
-                    onSale: true,
-                    type: 'ART-PETE',
-                    title: originalName,
-                });
-            }),
-        );**/
-
-        const allNfts = [
-            ...rawItems,
-            ...ducks,
-            ...turtles,
-            ...canines,
-            ...felines,
-            ...eagles,
-            //...petesDetails,
-            ...mutants,
-        ];
-        const items = rawItems.map((nft) => {
-            let name = nft.name;
-            if (peteService.isPete(nft.issuer)) {
-                name = 'PETE';
+        const fetchWithRetry = async <T>(fetchFn: () => Promise<T>, name: string, retries = 2): Promise<T> => {
+            for (let i = 0; i <= retries; i++) {
+                try {
+                    return await fetchFn();
+                } catch (error) {
+                    if (i === retries) throw error;
+                    log(`(UMJ) [${jobId}] Retry ${i + 1} for ${name}:`, error.message);
+                    await new Promise((resolve) => setTimeout(resolve, 1000 * (i + 1)));
+                }
             }
-            return {
-                ...nft,
-                name,
-            };
-        });
-        log(`\x1b[32m$${`(UMJ) Marketplace update, got ${allNfts.length} auctions`}\x1b[0m`);
+            throw new Error(`Failed to fetch ${name} after ${retries} retries`);
+        };
 
-        //const petes = petesDetails.filter((item) => item.issuer === PETE_DAPP_ADDRESS);
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        return MarketplaceModel.set({ ducks, items, turtles, canines, felines, eagles, mutants } as any);
-    } catch (e) {
-        customLog('(UMJ) [ERROR] updateMarketplaceJob', 'brightRed');
-        sendMessage({
-            text: `[${process.env.NODE_ENV.toUpperCase()} MARKETPLACE ERROR]: updateMarketplaceJob: ${e.message}`,
-        });
-        console.error(e);
+        log(`(UMJ) [${jobId}] Fetching marketplace data...`);
+
+        const [ducks, turtles, mutants, canines, felines, eagles, rawItems] = await Promise.all([
+            fetchWithRetry(() => ducksService.fetchDucksOnSale({ size: 200_000 }), 'ducks'),
+            fetchWithRetry(() => turtlesService.fetchTurtlesOnSale({ size: 200_000 }), 'turtles'),
+            fetchWithRetry(() => mutantsService.fetchMutantsOnSale({ size: 200_000 }), 'mutants'),
+            fetchWithRetry(() => caninesService.fetchCaninesOnSale({ size: 200_000 }), 'canines'),
+            fetchWithRetry(() => felinesService.fetchFelinesOnSale({ size: 200_000 }), 'felines'),
+            fetchWithRetry(() => eaglesService.fetchEaglesOnSale({ size: 200_000 }), 'eagles'),
+            fetchWithRetry(() => artefactService.fetchArtefactsOnSale({ size: 200_000 }), 'artifacts'),
+        ]);
+
+        const items = rawItems.map((nft) => ({
+            ...nft,
+            name: peteService.isPete(nft.issuer) ? 'PETE' : nft.name,
+        }));
+
+        const stats = {
+            ducks: ducks.length,
+            turtles: turtles.length,
+            mutants: mutants.length,
+            canines: canines.length,
+            felines: felines.length,
+            eagles: eagles.length,
+            items: items.length,
+        };
+
+        const totalAuctions = Object.values(stats).reduce((a, b) => a + b, 0);
+
+        log(
+            `(UMJ) [${jobId}] Fetched ${Object.entries(stats)
+                .map(([k, v]) => `${k}: ${v}`)
+                .join(', ')}`,
+            totalAuctions,
+            'auctions',
+        );
+
+        await MarketplaceModel.set({ ducks, items, turtles, canines, felines, eagles, mutants } as any);
+
+        const duration = Date.now() - jobStartTime;
+        log(`(UMJ) [${jobId}] Update completed successfully in ${duration}ms`);
+    } catch (error) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        const duration = Date.now() - jobStartTime;
+
+        log(`(UMJ) [${jobId}] [ERROR] Failed after ${duration}ms:`, error);
+
+        try {
+            await sendMessage({
+                text:
+                    `[${process.env.NODE_ENV?.toUpperCase() || 'UNKNOWN'} MARKETPLACE ERROR]: updateMarketplaceJob failed after ${duration}ms\n` +
+                    `Error: ${errorMessage}\n` +
+                    `Job ID: ${jobId}`,
+            });
+        } catch (telegramError) {
+            log('(UMJ) Failed to send Telegram notification:', telegramError);
+        }
+
+        throw error;
+    } finally {
         marketplaceUpdateInProgress = false;
     }
 });
