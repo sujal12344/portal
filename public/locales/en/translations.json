@@ -278,7 +278,7 @@
         "generation_tooltip": "Generation Number: {{number}}",
         "mantle_tooltip": "Mantle level {{lvl}}",
         "choose_duck": "Choose the duck",
-        "choose_Arkimal": "Choose Arkimal",
+        "choose_arkimal": "Choose Arkimal",
         "choose_artefact": "Choose an Artefact to copy.",
         "used_successfully": "Used successfully!",
         "rarity": {
