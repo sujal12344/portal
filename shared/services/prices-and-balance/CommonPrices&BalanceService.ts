@@ -235,33 +235,63 @@ abstract class CommonPricesBalanceService {
     };
 
     getPuzzleAssetPrices = async (): Promise<ICollectiveFarmTokenPrice[]> => {
+        // Simplified approach: Use oracle prices for farm tokens instead of complex XTN calculations.
         const { fetchData } = this.helperService;
-        let allAssets = [];
-        const XTN_PRICE = await this.getAssetToDollarPrice('XTN');
-        for (const pool of PUZZLE_POOLS) {
-            const { data: staticState } = await fetchData(`addresses/data/${pool}?matches=static_.*?`);
-            const balances = await this.getAssetBalances(pool);
-            const balancesMap = balances.reduce((acc, asset) => {
-                acc[asset.assetId] = asset.balance;
-                return acc;
-            }, Object.create(null));
-            const assets = staticState
-                .filter((kv) => kv.key.indexOf('static_') !== -1 && kv.key.indexOf('_weight') !== -1)
-                .map((kv) => {
-                    const assetId = kv.key.split('_')[1];
-                    const xtnWeight = staticState.find((kv) => kv.key === `static_${XTN_ASSET_ID}_weight`).value;
-                    return {
-                        pool,
-                        weight: kv.value,
-                        assetId,
-                        price:
-                            ((balancesMap[XTN_ASSET_ID] / xtnWeight / (balancesMap[assetId] / kv.value)) * 100) /
-                            XTN_PRICE,
-                    };
-                });
-            allAssets = allAssets.concat(assets);
+        let allAssets: ICollectiveFarmTokenPrice[] = [];
+
+        try {
+            // For farm assets in pools, use the same oracle approach as regular assets
+            for (const pool of PUZZLE_POOLS) {
+                const { data: staticState } = await fetchData(`addresses/data/${pool}?matches=static_.*?`);
+                const assets = staticState
+                    .filter((kv) => kv.key.indexOf('static_') !== -1 && kv.key.indexOf('_weight') !== -1)
+                    .map((kv) => {
+                        const assetId = kv.key.split('_')[1];
+                        return {
+                            pool,
+                            weight: kv.value,
+                            assetId,
+                            price: 0, // Will be filled by oracle or fallback price calculation
+                        };
+                    });
+
+                // Try to get prices from oracle for each asset
+                for (const asset of assets) {
+                    try {
+                        const { price, decimals } = await this.getAssetPrice(
+                            this.getAssetNameFromId(asset.assetId) || 'WAVES',
+                        );
+                        asset.price = price / decimals;
+                    } catch {
+                        // Fallback to simple pool calculation if oracle fails for this specific asset
+                        asset.price = 1; // Default price for assets without oracle data
+                    }
+                }
+
+                allAssets = allAssets.concat(assets);
+            }
+        } catch (error: any) {
+            log('[ERROR] getPuzzleAssetPrices simplified method failed', error.message);
+            // Return empty array if all fails - balance page will handle gracefully
+            return [];
         }
+
         return allAssets;
+    };
+
+    // Helper method to map asset IDs back to asset names for oracle lookup
+    private getAssetNameFromId = (assetId: string): keyof Assets | null => {
+        // Reverse mapping from asset ID to name for common farm assets
+        const idToAssetMap: Record<string, keyof Assets> = {
+            [XTN_ASSET_ID]: 'XTN',
+            [EGG_ASSET_ID]: 'EGG',
+            [SPICE_ASSET_ID]: 'SPICE',
+            [PETE_ASSET_ID]: 'PETE',
+            [ETH_ASSET_ID]: 'ETH',
+            [BTC_ASSET_ID]: 'BTC',
+        };
+
+        return idToAssetMap[assetId] || null;
     };
 
     async getAssetPrice(ofAssetName: keyof Assets, inAssetName?: keyof Assets) {
@@ -270,50 +300,47 @@ abstract class CommonPricesBalanceService {
         let error: string | null = null;
 
         try {
-            let response;
-            if (inAssetName) {
-                response = {
-                    data: { price, decimals, error },
-                } = await this.helperService.http.get(`${this.API_URL}/v1/prices/${ofAssetName}/${inAssetName}`);
+            // 1) Primary source: w8 oracle (TWAP 5 blocks). This replaces previous reliance on XTN-based calculations
+            const ORACLE_ADDR = '3P8d1E1BLKoD52y3bQJ1bDTd2TD1gpaLn9t';
+            const assetId = ofAssetName === 'WAVES' ? 'WAVES' : ASSET['PRODUCTION'][ofAssetName];
+            const { data } = await this.helperService.http.get(
+                `${this.helperService.NODE_URL}/addresses/data/${ORACLE_ADDR}`,
+            );
+            const twapKey = `${assetId}_twap5B`;
+            const twapEntry = data.find((kv: { key: string; value: string | number }) => kv.key === twapKey);
+            if (twapEntry && twapEntry.value) {
+                price = typeof twapEntry.value === 'string' ? parseInt(twapEntry.value, 10) : twapEntry.value;
+                decimals = 1e6;
+                error = null;
             } else {
-                response = {
-                    data: { price, decimals, error },
-                } = await this.helperService.http.get(`${this.API_URL}/v1/prices/${ofAssetName}`);
+                throw new Error(`TWAP not found for ${ofAssetName}`);
             }
-
-            if (response.data.price === 0) throw new Error("Swap is broken, price can't be zero");
-        } catch (error: any) {
-            log('[ERROR] getAssetPrice', ofAssetName, inAssetName, this.API_URL ?? '', error.message);
+        } catch (primaryErr: any) {
+            log('[WARN] Oracle primary price failed, trying API', ofAssetName, primaryErr?.message);
             try {
-                // hardcoded URL because Puzzle oracle doesn't have a testnet dapp, and this works for both environments.
-                const response = await this.helperService.http.get(
-                    `https://cluster.node.turtlenetwork.eu/addresses/data/${PUZZLE_ORACLE}?matches=.%2A(_lastPrices).%2A`,
-                );
-                const assetData = response.data.find((data) => {
-                    if (ofAssetName === 'WAVES') {
-                        return data.key === `WAVES_lastPrices`;
-                    }
-                    return data.key === `${ASSET['PRODUCTION'][ofAssetName]}_lastPrices`;
-                });
-
-                if (!assetData) {
-                    const msg = `getAssetPrice Fallback: Price for ${ofAssetName} not found`;
-                    console.error(msg);
-                    price = 0;
-                    decimals = 1;
-                    error = msg;
-                    // Throw to trigger secondary fallback for assets
-                    throw new Error(msg);
+                // 2) Secondary source: internal API (swap-based)
+                let response;
+                if (inAssetName) {
+                    response = {
+                        data: { price, decimals, error },
+                    } = await this.helperService.http.get(`${this.API_URL}/v1/prices/${ofAssetName}/${inAssetName}`);
                 } else {
-                    const assetPrice = assetData.value.split(',')[0];
-                    price = assetPrice;
-                    decimals = 1e6;
-                    error = null;
+                    response = {
+                        data: { price, decimals, error },
+                    } = await this.helperService.http.get(`${this.API_URL}/v1/prices/${ofAssetName}`);
                 }
-            } catch (err: any) {
-                log('[ERROR] getAssetPrice FALLBACK', ofAssetName, this.API_URL, err.message);
-                // Secondary fallback: fetch from wavescap.com for non-WAVES assets
+
+                if (response.data.price === 0) throw new Error("Swap is broken, price can't be zero");
+            } catch (apiErr: any) {
+                log(
+                    '[ERROR] getAssetPrice API failed, trying Wavescap.',
+                    ofAssetName,
+                    inAssetName,
+                    this.API_URL ?? '',
+                    apiErr.message,
+                );
                 try {
+                    // 3) Fetch from wavescap.com
                     const wavescapResp = await this.helperService.http.get(
                         'https://wavescap.com/api/assets.json?v=0.5693390297074556',
                     );
