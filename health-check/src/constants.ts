@@ -24,8 +24,4 @@ export const SERVICES = [
         name: EServices.Cache,
         url: `https://cache.${DOMAIN}/health`,
     },
-    {
-        name: EServices.Game,
-        url: `https://game-server.${DOMAIN}/api/health`,
-    },
 ];

@@ -12,5 +12,4 @@ export enum EServices {
     Web = 'Web',
     Cache = 'Cache',
     Hunt = 'Hunt',
-    Game = 'Game',
 }
