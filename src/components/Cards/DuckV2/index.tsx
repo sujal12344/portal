@@ -30,6 +30,14 @@ import DuckCoverContent from './DuckCoverContent';
 import useAnimalParamsV2 from '$/hooks/animals/useAnimalParamsV2';
 import AnimalStakedFooter from './StakedFooter';
 import { WithHuntParams } from '$shared/types';
+import { generatePath, useNavigate } from 'react-router';
+import useAuth from '$/hooks/useAuth';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
+import useDiscountedPrice from '$/hooks/balances/useDiscountedPrice';
+import { toEggs } from '$shared/domain/amounts';
+import useDuckCardFarmingHandlers from './hooks';
+import { findRebirthFeeKey } from '$/pages/AnimalPage/config';
+import handleReborn from '$/pages/DuckPage/smarties/TabRebirth/HandleReborn';
 
 export interface IProps {
     isAuth?: boolean;
@@ -96,9 +104,26 @@ const DuckV2: FC<IProps> = (props) => {
     } = props;
 
     const [cacheTs, setCacheTs] = useState(0);
-    const { t } = useTranslation('PortfolioPage');
+    const { t } = useTranslation(['PortfolioPage', 'AnimalPage', 'CommonPage'], { nsMode: 'fallback' });
+    const { authType } = useAuth();
+    const navigate = useNavigate();
+    const { data: duckRebirthPrice } = useOracleStaticValue('duckRebirthAmount');
+
+    const { discountedPrice = 0, spentCoupons = 0 } = useDiscountedPrice(duckRebirthPrice, true);
+    const { data: secondRebirthPrice = 0 } = useOracleStaticValue(findRebirthFeeKey(AnimalType.DUCKS, 2));
+    const { data: thirdRebirthPrice = 0 } = useOracleStaticValue(findRebirthFeeKey(AnimalType.DUCKS, 3));
+    const { data: extraFee } = useOracleStaticValue('extraFee');
+    const rebirthPrice = toEggs(discountedPrice);
 
     const { data } = useAnimalParamsV2(params, AnimalType.DUCKS, { cacheTs }) || {};
+
+    // Use duck card farming handlers for instant updates
+    const { handleSend, handleBuyAndSend, userHasPerches } = useDuckCardFarmingHandlers(
+        assetId,
+        data?.color || '',
+        name || '',
+        refetch,
+    );
 
     const href = to || getUrl(ROUTES.DUCK, { nftId: assetId, tab: EDuckTabs.MAIN });
     const { name: title, image } = data?.animalDetails || {};
@@ -168,7 +193,7 @@ const DuckV2: FC<IProps> = (props) => {
         }
     }
 
-    const defaultFooter = {
+    const defaultFooter: TDuckCardFooter = {
         buttonSize,
         disabled: getButtonDisabled({
             disabled,
@@ -210,6 +235,35 @@ const DuckV2: FC<IProps> = (props) => {
         if (footerEl) return footerEl;
         if (isStaked && !onFarmingVegg) return stakedFooter;
     })();
+
+    if (!inRental && !onFarming && !onFarmingVegg && !onSale && !inWars && !inHunt) {
+        defaultFooter.rebirthButton = {
+            text: getButtonText({
+                claim: 0,
+                veggClaim: 0,
+                t,
+                rebirth: true,
+            }),
+            onClick: async () => {
+                handleReborn({
+                    navigate,
+                    generatePath,
+                    t,
+                    authType,
+                    rebirthPrice,
+                    secondRebirthPrice,
+                    thirdRebirthPrice,
+                    duckRebirthPrice,
+                    extraFee,
+                    assetId,
+                    spentCoupons,
+                    discountedPrice,
+                });
+            },
+        };
+        defaultFooter.text = t('farming_tab.button_free_text');
+        defaultFooter.onClick = userHasPerches ? handleSend : handleBuyAndSend;
+    }
 
     return (
         <Component

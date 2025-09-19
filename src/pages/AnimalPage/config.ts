@@ -78,6 +78,10 @@ export const findRebirthFeeKey = (animalType: AnimalType, newAsset?: 2 | 3): key
         return 'eagleRebirthPrice';
     }
 
+    if (animalType === AnimalType.DUCKS) {
+        return 'duckRebirthAmount';
+    }
+
     throw new Error(`Unsupported animal type: ${animalType}`);
 };
 
@@ -96,17 +100,31 @@ export const selectFarmingButtonText = (discountedPrice, spentCoupons) => {
 type priceProps = { discountedPrice; spentCoupons };
 
 export const selectRebirthButtonText = (animalType: AnimalType, thirdPrice?: priceProps) => {
-    let buttonTranslation = 'single_asset.btn_text';
+    switch (animalType) {
+        case AnimalType.TURTLES:
+            if (thirdPrice) {
+                if (thirdPrice.discountedPrice === 0 && thirdPrice.spentCoupons > 0) {
+                    return 'turtle.btn_free_text';
+                }
+                if (thirdPrice.spentCoupons === 0 && thirdPrice.discountedPrice > 0) {
+                    return 'turtle.btn_text';
+                }
+                if (thirdPrice.discountedPrice > 0 && thirdPrice.spentCoupons > 0) {
+                    return 'turtle.btn_discount_text';
+                }
+            }
+            break;
 
-    if (animalType === AnimalType.TURTLES && thirdPrice) {
-        if (thirdPrice.discountedPrice === 0 && thirdPrice.spentCoupons > 0) {
-            buttonTranslation = 'turtle.btn_free_text';
-        } else if (thirdPrice.spentCoupons === 0 && thirdPrice.discountedPrice > 0) {
-            buttonTranslation = 'turtle.btn_text';
-        } else if (thirdPrice.discountedPrice > 0 && thirdPrice.spentCoupons > 0) {
-            buttonTranslation = 'turtle.btn_discount_text';
-        }
+        case AnimalType.CANINES:
+            return 'canine.btn_text';
+
+        case AnimalType.FELINES:
+            return 'feline.btn_text';
+
+        case AnimalType.EAGLES:
+            return 'eagle.btn_text';
+
+        case AnimalType.DUCKS:
+            return 'duck.btn_text';
     }
-
-    return buttonTranslation;
 };

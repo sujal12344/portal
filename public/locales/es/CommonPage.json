@@ -1,6 +1,9 @@
 {
     "common": {
-        "select": "Seleccionar"
+        "select": "Seleccionar",
+        "cancel": "Cancelar",
+        "loading": "Cargando",
+        "close": "Cerrar"
     },
     "animals": {
         "ducks": "Patos",

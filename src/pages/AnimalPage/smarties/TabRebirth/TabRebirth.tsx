@@ -32,7 +32,7 @@ type TabRebirthProps = {
 const TabRebirth: FC<TabRebirthProps> = ({ animal }: { animal: AnimalType }) => {
     const navigate = useNavigate();
     const { nftId } = useParams<{ nftId: string }>();
-    const { t } = useTranslation(['AnimalPage', 'translations'], { nsMode: 'fallback' });
+    const { t } = useTranslation(['AnimalPage', 'CommonPage'], { nsMode: 'fallback' });
     const { authType } = useAuth();
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress(animal);
     const { data: { assetId } = {} } = useAnimalDetailsV2(nftId || '', animal);
@@ -48,18 +48,25 @@ const TabRebirth: FC<TabRebirthProps> = ({ animal }: { animal: AnimalType }) => 
     const rebirthButtonText = `rebirth_tab.buttons.${selectRebirthButtonText(animal, { discountedPrice, spentCoupons })}`;
     const rebirthButtonParams = {
         showWavesPrice,
-        rebirthPrice: toEggs(discountedPrice),
+        rebirthPrice: toEggs(firstRebirthPrice as integer),
         showSpicePrice: toEggs(secondRebirthPrice as integer),
         rebirthSpentCoupons: toEggs(spentCoupons),
     };
+
+    // if rebirth uses EGG, then can we use coupon for discount, else not
+    // currently only turtles use EGG(Expecting ducks since, for ducks we have separate page)
+    if (animal === AnimalType.TURTLES) {
+        rebirthButtonParams['rebirthPrice'] = toEggs(discountedPrice);
+        rebirthButtonParams['rebirthSpentCoupons'] = toEggs(spentCoupons);
+    }
 
     const handleReborn = useEffectiveCallback(async () => {
         if (!assetId) {
             return;
         }
         const confirmed = await Swal.fire({
-            title: t('common.are_you_sure'),
-            icon: 'info',
+            title: t('main_tab.actions.are_you_sure'),
+            icon: 'warning',
             confirmButtonText: t(rebirthButtonText, rebirthButtonParams),
             showCancelButton: true,
             cancelButtonText: t('common.cancel'),

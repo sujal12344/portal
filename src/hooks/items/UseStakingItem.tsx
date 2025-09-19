@@ -6,16 +6,16 @@ import { useLocation } from 'react-router';
 import { ANIMAL_PROPERTIES } from '$shared/constants';
 import { AnimalType } from '$shared/types/animals';
 
-import caninesFarmingService from '$/services/api/canines-farming/instance';
-import felinesFarmingService from '$/services/api/felines-farming/instance';
+import { useAnimalDetailsV2, useAnimalParams } from '../animals';
 import helperService from '$/services/api/helper/instance';
 import pricesAndBalanceService from '$/services/api/prices-and-balance';
 import { authAddressSelector } from '$/store/selectors';
-
-import { useAnimalDetailsV2, useAnimalParams } from '../animals';
-import eaglesFarmingService from '$/services/api/eagles-farming/instance';
-import turtlesFarmingService from '$/services/api/turtles-farming';
 import farmingService from '$/services/api/farming';
+import turtlesFarmingService from '$/services/api/turtles-farming';
+import caninesFarmingService from '$/services/api/canines-farming/instance';
+import felinesFarmingService from '$/services/api/felines-farming/instance';
+import eaglesFarmingService from '$/services/api/eagles-farming/instance';
+import mutantsFarmingService from '$/services/api/mutants-farming';
 
 export const useStakingItem = (animalType: AnimalType) => {
     const address = useSelector(authAddressSelector);
@@ -36,6 +36,9 @@ export const useStakingItem = (animalType: AnimalType) => {
             break;
         case AnimalType.EAGLES:
             animalFarmingService = eaglesFarmingService;
+            break;
+        case AnimalType.MUTANTS:
+            animalFarmingService = mutantsFarmingService;
             break;
         default:
             throw new Error(`Unsupported animal type: ${animalType}`);

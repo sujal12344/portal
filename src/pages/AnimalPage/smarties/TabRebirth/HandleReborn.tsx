@@ -1,0 +1,80 @@
+import { ROUTES } from '$/constants';
+import transactionService from '$/services/api/transaction';
+import { authService } from '$/services/authentication';
+import { showErrorMessage } from '$/services/utils';
+import Swal from 'sweetalert2';
+import { selectRebirthButtonText } from '../../config';
+import { toEggs } from '$shared/domain/amounts';
+import { AnimalType } from '$shared/types/animals';
+
+const handleReborn = async ({
+    navigate,
+    generatePath,
+    t,
+    authType,
+    extraFee,
+    assetId,
+    animal,
+    showWavesPrice,
+    firstRebirthPrice,
+    secondRebirthPrice,
+    discountedPrice,
+    spentCoupons,
+}) => {
+    if (!assetId) {
+        return;
+    }
+
+    const rebirthButtonText = `rebirth_tab.buttons.${selectRebirthButtonText(animal, { discountedPrice, spentCoupons })}`;
+
+    const rebirthButtonParams = {
+        showWavesPrice,
+        rebirthPrice: toEggs(firstRebirthPrice as integer),
+        showSpicePrice: toEggs(secondRebirthPrice as integer),
+    };
+
+    // if rebirth uses EGG, then can we use coupon for discount, else not
+    // currently only turtles use EGG(Expecting ducks since, for ducks we have separate page)
+    if (animal === AnimalType.TURTLES) {
+        rebirthButtonParams['rebirthPrice'] = toEggs(discountedPrice);
+        rebirthButtonParams['rebirthSpentCoupons'] = toEggs(spentCoupons);
+    }
+
+    const confirmed = await Swal.fire({
+        title: t('main_tab.actions.are_you_sure'),
+        icon: 'warning',
+        confirmButtonText: t(rebirthButtonText, rebirthButtonParams),
+        showCancelButton: true,
+        cancelButtonText: t('common.cancel'),
+        customClass: {
+            cancelButton: 'bg-danger',
+        },
+    });
+
+    if (!confirmed.isConfirmed) {
+        Swal.close();
+        return;
+    }
+
+    try {
+        const { waitForTransaction } = await transactionService.invokeAuthService(
+            authService.initRebirth,
+            authType,
+            assetId,
+            firstRebirthPrice as integer,
+            secondRebirthPrice as integer,
+            discountedPrice as integer,
+            extraFee as integer,
+            animal,
+        );
+
+        await waitForTransaction();
+        Swal.close();
+        navigate(generatePath(ROUTES[`REBIRTH_${animal}`], { nftId: assetId }));
+    } catch (e) {
+        Swal.close();
+        transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
+    }
+};
+
+export default handleReborn;

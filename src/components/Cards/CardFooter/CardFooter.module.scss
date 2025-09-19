@@ -5,6 +5,11 @@
     margin-top: auto;
 }
 
+.footer:has(:nth-child(2)) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
 .footer:has(:nth-child(3)) {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -63,4 +68,8 @@
 
 .bottomButton {
     width: 100%;
+}
+
+.rebirthButton {
+    background-color: #ff7f27;
 }

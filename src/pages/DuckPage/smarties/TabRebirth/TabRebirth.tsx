@@ -24,29 +24,40 @@ import { useOwnedByCurrentAddress } from '../../hooks';
 import RebirthOutcomes from '../RebirthOutcomes';
 import st from './TabRebirth.module.scss';
 import useDiscountedPrice from '$/hooks/balances/useDiscountedPrice';
+import { findRebirthFeeKey } from '$/pages/AnimalPage/config';
 
 const TabRebirth: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
     const navigate = useNavigate();
-    const { t } = useTranslation(['AnimalPage', 'translations'], { nsMode: 'fallback' });
+    const { t } = useTranslation(['AnimalPage', 'CommonPage'], { nsMode: 'fallback' });
     const { authType } = useAuth();
     const { data: duckRebirthPrice } = useOracleStaticValue('duckRebirthAmount');
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress(data.owner);
-    const { discountedPrice = 0, spentCoupons = 0 } = useDiscountedPrice(duckRebirthPrice, true);
+    const { discountedPrice = 0 } = useDiscountedPrice(duckRebirthPrice, true);
     const { assetId } = data;
+    const { data: secondRebirthPrice = 0 } = useOracleStaticValue(findRebirthFeeKey(AnimalType.DUCKS, 2));
+    const { data: thirdRebirthPrice = 0 } = useOracleStaticValue(findRebirthFeeKey(AnimalType.DUCKS, 3));
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const rebirthPrice = toEggs(discountedPrice);
-    const rebirthSpentCoupons = toEggs(spentCoupons);
+    const rebirthSpentCoupons = toEggs((duckRebirthPrice as integer) - discountedPrice); // vEGG(discounted price) = total(DuckRebirthPrice) - payablePrice //for eg. if user have 0.01 vEGG and total rebirthPrice is 0.5 EGG then user need to pay (0.5-0.01)=0.49 EGG
+
+    const rebirthButtonTextParams = {
+        rebirthPrice,
+        rebirthSpentCoupons,
+    };
+
+    const rebirthButtonText =
+        rebirthSpentCoupons === 0
+            ? t('rebirth_tab.buttons.duck.btn_text_full_price', rebirthButtonTextParams)
+            : t('rebirth_tab.buttons.duck.btn_text', rebirthButtonTextParams);
+
     const handleReborn = useEffectiveCallback(async () => {
         if (!assetId) {
             return;
         }
         const confirmed = await Swal.fire({
-            title: t('common.are_you_sure'),
-            icon: 'info',
-            confirmButtonText:
-                rebirthSpentCoupons === 0
-                    ? t('rebirth_tab.buttons.duck.btn_text_full_price', { rebirthPrice })
-                    : t('rebirth_tab.buttons.duck.btn_text', { rebirthPrice, rebirthSpentCoupons }),
+            title: t('main_tab.actions.are_you_sure'),
+            icon: 'warning',
+            confirmButtonText: rebirthButtonText,
             showCancelButton: true,
             cancelButtonText: t('common.cancel'),
             customClass: {
@@ -64,8 +75,8 @@ const TabRebirth: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
                 authType,
                 assetId,
                 discountedPrice,
-                0 as integer,
-                0 as integer,
+                secondRebirthPrice as integer,
+                thirdRebirthPrice as integer,
                 extraFee as integer,
                 AnimalType.DUCKS,
             );
@@ -90,9 +101,7 @@ const TabRebirth: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
                 {isOwnedByCurrentAddress && (
                     <LockedIfBusy data={data}>
                         <Button fluid size="medium" onClick={handleReborn}>
-                            {rebirthSpentCoupons === 0
-                                ? t('rebirth_tab.buttons.duck.btn_text_full_price', { rebirthPrice })
-                                : t('rebirth_tab.buttons.duck.btn_text', { rebirthPrice, rebirthSpentCoupons })}
+                            {rebirthButtonText}
                         </Button>
                     </LockedIfBusy>
                 )}

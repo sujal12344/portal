@@ -12,10 +12,11 @@ interface IGetButtonText {
     claim: number;
     buttonText?: ReactNode;
     t: TFunction;
+    rebirth?: boolean;
 }
 
 export const getButtonText = (data: IGetButtonText): ReactNode => {
-    const { animalType, onSale, onFarming, claim, buttonText = '', t } = data;
+    const { animalType, onSale, onFarming, claim, buttonText = '', t, rebirth } = data;
 
     switch (true) {
         case Boolean(buttonText): {
@@ -34,6 +35,10 @@ export const getButtonText = (data: IGetButtonText): ReactNode => {
             }
 
             return t('cards.claim', { claim: claim.toFixed(4), asset: AnimalCalls[animalType].farmingAsset });
+        }
+
+        case rebirth: {
+            return t('main_tab.actions.rebirth');
         }
 
         default: {

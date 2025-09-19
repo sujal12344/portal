@@ -151,7 +151,8 @@
             "rent_subtitle": "Get rewards by renting a duck",
             "rebirth": "Rebirth",
             "send": "Send to another user",
-            "hunt": "Duck Hunt <span>Earn $SPICE and NFT</span>"
+            "hunt": "Duck Hunt <span>Earn $SPICE and NFT</span>",
+            "are_you_sure": "Are you sure? The rebirth cannot be reversed."
         },
         "stats": {
             "owner": "Owner",
@@ -298,16 +299,22 @@
         "text": "Burn the {{animalName}} for a chance to get one of the following rewards. The rebirth cannot be reversed.",
         "buttons": {
             "duck": {
-                "btn_text": "Burn for {{rebirthPrice}} EGG and {{rebirthSpentCoupuns}} vEGG",
+                "btn_text": "Burn for {{rebirthPrice}} EGG and {{rebirthSpentCoupons}} vEGG",
                 "btn_text_full_price": "Burn for {{rebirthPrice}} EGG"
             },
             "turtle": {
                 "btn_text": "Burn for {{rebirthPrice}} EGG, {{showWavesPrice}} Waves, {{showSpicePrice}} $SPICE",
-                "btn_discount_text": "Burn for {{rebirthPrice}} EGG, {{showWavesPrice}} Waves, {{showSpicePrice}} $SPICE and {{rebirthSpentCoupuns}} vEGG",
-                "btn_free_text": "Burn for {{showWavesPrice}} WAVES, {{showSpicePrice}} $SPICE and {{rebirthSpentCoupuns}} vEGG"
+                "btn_discount_text": "Burn for {{rebirthPrice}} EGG, {{showWavesPrice}} Waves, {{showSpicePrice}} $SPICE and {{rebirthSpentCoupons}} vEGG",
+                "btn_free_text": "Burn for {{showWavesPrice}} WAVES, {{showSpicePrice}} $SPICE and {{rebirthSpentCoupons}} vEGG"
             },
-            "single_asset": {
-                "btn_text": "Burn for {{rebirthPrice}} {{asset}}"
+            "canine": {
+                "btn_text": "Burn for {{showWavesPrice}} WAVES"
+            },
+            "feline": {
+                "btn_text": "Burn for {{rebirthPrice}} PETE"
+            },
+            "eagle": {
+                "btn_text": "Burn for {{rebirthPrice}} PUZZLE"
             }
         },
         "chances": {

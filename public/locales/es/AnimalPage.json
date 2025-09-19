@@ -151,7 +151,8 @@
             "rent_subtitle": "Obtén recompensas alquilando un pato",
             "rebirth": "Renacimiento",
             "send": "Enviar a otro usuario",
-            "hunt": "Duck Hunt <span>Gana $SPICE y NFT</span>"
+            "hunt": "Duck Hunt <span>Gana $SPICE y NFT</span>",
+            "are_you_sure": "¿Estás seguro? El renacimiento no se puede deshacer."
         },
         "stats": {
             "owner": "Propietario",
@@ -298,16 +299,22 @@
         "text": "Quema el/la {{animalName}} para tener la oportunidad de obtener una de las siguientes recompensas. El renacimiento no se puede revertir.",
         "buttons": {
             "duck": {
-                "btn_text": "Quemar por {{rebirthPrice}} EGG y {{rebirthSpentCoupuns}} vEGG",
+                "btn_text": "Quemar por {{rebirthPrice}} EGG y {{rebirthSpentCoupons}} vEGG",
                 "btn_text_full_price": "Quemar por {{rebirthPrice}} EGG"
             },
             "turtle": {
                 "btn_text": "Quemar por {{rebirthPrice}} EGG, {{showWavesPrice}} WAVES, {{showSpicePrice}} $SPICE",
-                "btn_discount_text": "Quemar por {{rebirthPrice}} EGG, {{showWavesPrice}} WAVES, {{showSpicePrice}} $SPICE y {{rebirthSpentCoupuns}} vEGG",
-                "btn_free_text": "Quemar por {{showWavesPrice}} WAVES, {{showSpicePrice}} $SPICE y {{rebirthSpentCoupuns}} vEGG"
+                "btn_discount_text": "Quemar por {{rebirthPrice}} EGG, {{showWavesPrice}} WAVES, {{showSpicePrice}} $SPICE y {{rebirthSpentCoupons}} vEGG",
+                "btn_free_text": "Quemar por {{showWavesPrice}} WAVES, {{showSpicePrice}} $SPICE y {{rebirthSpentCoupons}} vEGG"
             },
-            "single_asset": {
-                "btn_text": "Quemar por {{rebirthPrice}} {{asset}}"
+            "canine": {
+                "btn_text": "Quemar por {{showWavesPrice}} WAVES"
+            },
+            "feline": {
+                "btn_text": "Quemar por {{rebirthPrice}} PETE"
+            },
+            "eagle": {
+                "btn_text": "Quemar por {{rebirthPrice}} PUZZLE"
             }
         },
         "chances": {

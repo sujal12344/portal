@@ -33,6 +33,10 @@ export type TDuckCardFooter = {
         to?: string;
         onClick?: () => void;
     };
+    rebirthButton?: {
+        text: string | ReactNode;
+        onClick?: () => void;
+    };
     bottomButton?: {
         disabled?: boolean;
         text: string | ReactNode;

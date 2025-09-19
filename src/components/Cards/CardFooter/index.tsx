@@ -15,6 +15,7 @@ const CardFooter: FC<TDuckCardFooter> = ({
     className,
     buttonClassName,
     secondButton,
+    rebirthButton,
     bottomButton,
     text,
     to,
@@ -34,6 +35,7 @@ const CardFooter: FC<TDuckCardFooter> = ({
     const asLink = !onClick && to;
 
     const { text: secondButtonText, to: secondButtonTo, onClick: onSecondButtonClick } = secondButton || {};
+    const { text: rebirthButtonText, onClick: onRebirthButtonClick } = rebirthButton || {};
     const { text: bottomButtonText, to: bottomButtonTo, onClick: onBottomButtonClick } = bottomButton || {};
 
     const btnProps = { fluid: true, disabled: !isAuth || disabled, size };
@@ -58,6 +60,15 @@ const CardFooter: FC<TDuckCardFooter> = ({
                     onClick={onSecondButtonClick}
                 >
                     {secondButtonText}
+                </Button>
+            )}
+            {rebirthButton && (
+                <Button
+                    {...btnProps}
+                    className={cn(st.btn, buttonClassName, st.rebirthButton)}
+                    onClick={onRebirthButtonClick}
+                >
+                    {rebirthButtonText}
                 </Button>
             )}
             {bottomButton && (

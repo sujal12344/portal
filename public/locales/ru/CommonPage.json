@@ -1,6 +1,9 @@
 {
     "common": {
-        "select": "Выбрать"
+        "select": "Выбрать",
+        "cancel": "Отмена",
+        "loading": "Загрузка",
+        "close": "Закрыть"
     },
     "animals": {
         "ducks": "Утки",

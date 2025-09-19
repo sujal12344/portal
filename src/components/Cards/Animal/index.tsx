@@ -31,6 +31,12 @@ import useAuth from '$/hooks/useAuth';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import transactionService from '$/services/api/transaction/instance';
 import { showSuccessMessage } from '$/services/utils';
+import { generatePath, useNavigate } from 'react-router';
+import useAnimalCardFarmingHandlers from './hooks';
+import useDiscountedPrice from '$/hooks/balances/useDiscountedPrice';
+import { findRebirthFeeKey } from '$/pages/AnimalPage/config';
+import { TDuckCardFooter } from '$/types/duck';
+import handleReborn from '$/pages/AnimalPage/smarties/TabRebirth/HandleReborn';
 
 export interface IProps {
     isAuth?: boolean;
@@ -99,7 +105,33 @@ const Animal: FC<IProps> = (props) => {
     const [cacheTs, setCacheTs] = useState(0);
     const { t } = useTranslation(['PortfolioPage', 'AnimalPage', 'translations'], { nsMode: 'fallback' });
     const { authType } = useAuth();
+    const navigate = useNavigate();
     const { data } = useAnimalParamsV2(params as IUseAnimalParams, animalType, { cacheTs }) || {};
+
+    const animalColor = data?.color || '';
+    const animalName = data?.animalDetails.name || '';
+
+    const { handleSend, handleBuyAndSend, userHasStakingItems } = useAnimalCardFarmingHandlers(
+        animalType,
+        assetId,
+        animalColor,
+        animalName,
+        refetch,
+    );
+
+    // Always call hooks - never conditionally, but only for non-mutants
+    const shouldShowRebirth = !onSale && !onFarming && animalType !== AnimalType.MUTANTS;
+    const rebirthFeeKey = shouldShowRebirth ? findRebirthFeeKey(animalType) : 'extraFee'; // fallback to valid key
+    const { data: firstRebirthPrice } = useOracleStaticValue(rebirthFeeKey);
+    const { data: secondRebirthPrice = 0 } = useOracleStaticValue(
+        shouldShowRebirth ? findRebirthFeeKey(animalType, 2) : 'extraFee',
+    );
+    const { data: thirdRebirthPrice = 0 } = useOracleStaticValue(
+        shouldShowRebirth ? findRebirthFeeKey(animalType, 3) : 'extraFee',
+    );
+    const { discountedPrice, spentCoupons } = useDiscountedPrice(
+        shouldShowRebirth && thirdRebirthPrice ? (thirdRebirthPrice as integer) : null,
+    );
 
     const animalProps = ANIMAL_PROPERTIES[animalType];
     const href = to || getUrl(ROUTES[animalType], { nftId: assetId, tab: EAnimalTabs.MAIN });
@@ -171,7 +203,9 @@ const Animal: FC<IProps> = (props) => {
             animalType,
         );
         await waitForTransaction();
-        refetch();
+        if (refetch) {
+            refetch();
+        }
         showSuccessMessage(t, 'success', { ns: 'translations' });
     };
 
@@ -183,7 +217,7 @@ const Animal: FC<IProps> = (props) => {
         buttonText,
         t,
     });
-    const defaultFooter = {
+    const defaultFooter: TDuckCardFooter = {
         buttonSize,
         disabled: getButtonDisabled({ disabled, withoutLink, toClaim, onFarming, onClick }),
         text: footerText,
@@ -202,6 +236,38 @@ const Animal: FC<IProps> = (props) => {
         if (footerEl) return footerEl;
         if (onFarming) return stakedFooter;
     })();
+
+    // Only set footer properties conditionally, not hooks
+    if (shouldShowRebirth && firstRebirthPrice) {
+        const showWavesPrice = ((firstRebirthPrice as integer) || 0) / 1e8;
+        const animalName = animalType.toLowerCase();
+        defaultFooter.rebirthButton = {
+            text: getButtonText({
+                animalType,
+                claim: 0,
+                t,
+                rebirth: true,
+            }),
+            onClick: async () => {
+                handleReborn({
+                    navigate,
+                    generatePath,
+                    t,
+                    authType,
+                    extraFee,
+                    assetId,
+                    animal: animalType,
+                    showWavesPrice,
+                    firstRebirthPrice,
+                    secondRebirthPrice,
+                    discountedPrice,
+                    spentCoupons,
+                });
+            },
+        };
+        defaultFooter.text = t('farming_tab.button_free_text');
+        defaultFooter.onClick = userHasStakingItems ? handleSend : handleBuyAndSend;
+    }
 
     return (
         <Component

@@ -151,7 +151,8 @@
             "rent_subtitle": "Получайте награды, сдавая утку в аренду",
             "rebirth": "Перерождение",
             "send": "Отправить другому пользователю",
-            "hunt": "Duck Hunt <span>Зарабатывайте $SPICE и NFT</span>"
+            "hunt": "Duck Hunt <span>Зарабатывайте $SPICE и NFT</span>",
+            "are_you_sure": "Вы уверены? Перерождение нельзя отменить."
         },
         "stats": {
             "owner": "Владелец",
@@ -298,16 +299,22 @@
         "text": "Сожгите {{animalName}}, чтобы получить шанс на одну из следующих наград. Перерождение необратимо.",
         "buttons": {
             "duck": {
-                "btn_text": "Сжечь за {{rebirthPrice}} EGG и {{rebirthSpentCoupuns}} vEGG",
+                "btn_text": "Сжечь за {{rebirthPrice}} EGG и {{rebirthSpentCoupons}} vEGG",
                 "btn_text_full_price": "Сжечь за {{rebirthPrice}} EGG"
             },
             "turtle": {
                 "btn_text": "Сжечь за {{rebirthPrice}} EGG, {{showWavesPrice}} Waves, {{showSpicePrice}} $SPICE",
-                "btn_discount_text": "Сжечь за {{rebirthPrice}} EGG, {{showWavesPrice}} Waves, {{showSpicePrice}} $SPICE и {{rebirthSpentCoupuns}} vEGG",
-                "btn_free_text": "Сжечь за {{showWavesPrice}} WAVES, {{showSpicePrice}} $SPICE и {{rebirthSpentCoupuns}} vEGG"
+                "btn_discount_text": "Сжечь за {{rebirthPrice}} EGG, {{showWavesPrice}} Waves, {{showSpicePrice}} $SPICE и {{rebirthSpentCoupons}} vEGG",
+                "btn_free_text": "Сжечь за {{showWavesPrice}} WAVES, {{showSpicePrice}} $SPICE и {{rebirthSpentCoupons}} vEGG"
             },
-            "single_asset": {
-                "btn_text": "Сжечь за {{rebirthPrice}} {{asset}}"
+            "canine": {
+                "btn_text": "Сжечь за {{showWavesPrice}} WAVES"
+            },
+            "feline": {
+                "btn_text": "Сжечь за {{rebirthPrice}} PETE"
+            },
+            "eagle": {
+                "btn_text": "Сжечь за {{rebirthPrice}} PUZZLE"
             }
         },
         "chances": {

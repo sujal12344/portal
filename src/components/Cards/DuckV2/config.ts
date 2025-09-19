@@ -25,6 +25,7 @@ interface IGetButtonText {
     inRental?: boolean;
     inHunt?: boolean;
     status?: RentalDuckStatus;
+    rebirth?: boolean;
 }
 
 export const getButtonText = (data: IGetButtonText): ReactNode => {
@@ -40,6 +41,7 @@ export const getButtonText = (data: IGetButtonText): ReactNode => {
         status = '',
         onFarmingVegg,
         onFarming,
+        rebirth,
     } = data;
 
     switch (true) {
@@ -83,6 +85,10 @@ export const getButtonText = (data: IGetButtonText): ReactNode => {
             }
 
             return t('cards.claim_vegg', { claim: (veggClaim / 1e8 || claim / 1e6).toFixed(4) });
+        }
+
+        case rebirth: {
+            return t('main_tab.actions.rebirth');
         }
 
         default: {
