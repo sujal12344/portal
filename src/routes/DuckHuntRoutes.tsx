@@ -4,6 +4,7 @@ import PageLoader from '$/components/common/PageLoader';
 import ROUTES from '$/constants/routes';
 import useFeatureFlag from '$/hooks/features/useFeatureFlag';
 import useHuntTheme from '$/hooks/themes/useHuntTheme';
+import { useTurnOffIntercom } from '$/hooks/useTurnOffIntercom';
 import DuckHuntGetEgg from '$/pages/DuckHuntGetEgg';
 import DuckHuntLanding from '$/pages/DuckHuntLanding';
 import DuckHuntLandingRedirect from '$/pages/DuckHuntLanding/DuckHuntLandingRedirect';
@@ -34,6 +35,7 @@ const DuckHuntLandingRoutes = () => (
 );
 
 const DuckHuntRoutes = (): JSX.Element | null => {
+    useTurnOffIntercom();
     const { isEnabled: isHuntDisabled, isLoading } = useFeatureFlag('HUNT_DISABLED', { withLoading: true });
     const { isLoading: isThemeLoading } = useHuntTheme();
     const isLeaderboardEnabled = useFeatureFlag('LEADERBOARD_ENABLED');

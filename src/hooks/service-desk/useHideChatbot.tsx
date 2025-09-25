@@ -1,30 +1,82 @@
 import { useEffect } from 'react';
 
-import useEffectiveCallback from '../useEffectiveCallback';
+declare global {
+  interface Window {
+    Tawk_API?: {
+      hideWidget?: () => void;
+      showWidget?: () => void;
+    };
+  }
+}
 
 const useHideChatbot = (): void => {
-    const getElement = useEffectiveCallback(
-        () => (document.getElementsByTagName('chat-widget') as HTMLCollectionOf<HTMLElement>)[0],
-    );
-
-    const hide = useEffectiveCallback(() => {
-        const chatbot = getElement();
-        if (chatbot) {
-            chatbot.style.display = 'none';
+  useEffect(() => {
+    const hideChat = () => {
+      if (window.Tawk_API && typeof window.Tawk_API.hideWidget === 'function') {
+        try {
+          window.Tawk_API.hideWidget();
+          return true;
+        } catch (error) {
+          console.warn('Tawk_API.hideWidget() failed:', error);
         }
-    });
+      }
 
-    const show = useEffectiveCallback(() => {
-        const chatbot = getElement();
-        if (chatbot) {
-            chatbot.style.display = 'initial';
+      const selectors = [
+        'iframe[title*="chat"]',
+        '.tawk-chat-container',
+        '#tawk-chat-container',
+        '[class*="tawk"]',
+        '[id*="tawk"]',
+        '.tawk-min-container',
+        '.tawk-max-container',
+        '.tawk-button',
+      ];
+      for (const selector of selectors) {
+        const element = document.querySelector<HTMLElement>(selector);
+        if (element) {
+          element.style.display = 'none';
+          return true;
         }
-    });
+      }
+      return false;
+    };
 
-    useEffect(() => {
-        hide();
-        return () => show();
-    }, [hide, show]);
+    const showChat = () => {
+      if (window.Tawk_API && typeof window.Tawk_API.showWidget === 'function') {
+        try {
+          window.Tawk_API.showWidget();
+          return true;
+        } catch (error) {
+          console.warn('Tawk_API.showWidget() failed:', error);
+        }
+      }
+
+      const selectors = [
+        'iframe[title*="chat"]',
+        '.tawk-chat-container',
+        '#tawk-chat-container',
+        '[class*="tawk"]',
+        '[id*="tawk"]',
+        '.tawk-min-container',
+        '.tawk-max-container',
+        '.tawk-button',
+      ];
+      for (const selector of selectors) {
+        const element = document.querySelector<HTMLElement>(selector);
+        if (element) {
+          element.style.display = 'block';
+          return true;
+        }
+      }
+      return false;
+    };
+
+    hideChat();
+
+    return () => {
+      showChat();
+    };
+  }, []);
 };
 
 export default useHideChatbot;
