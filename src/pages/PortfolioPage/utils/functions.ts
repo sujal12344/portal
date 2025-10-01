@@ -152,11 +152,13 @@ export const selectModalTexts = (
     let header = '';
     let description = '';
     const stakingItem = animalType ? ANIMAL_PROPERTIES[animalType].stakingItem : '';
-    const stakingItemName = singularize(stakingItem, true);
+    const stakingItemName = animalType
+        ? ANIMAL_PROPERTIES[animalType].stakingItemSingular || singularize(stakingItem, true)
+        : '';
     const artefactName = artefact?.name.toLowerCase().replaceAll('-', '_');
     if (configAction === ModalConfigsFilterActions.FARMING) {
         header = t(`modals.select.put_on_farming`, {
-            item: t(`farmingItems.${stakingItemName}`),
+            item: t(`animals.${ANIMAL_PROPERTIES[animalType || ''].animalType.toLowerCase()}`),
         });
     }
     if (configAction === ModalConfigsFilterActions.FEED) {
@@ -178,7 +180,9 @@ export const selectModalTexts = (
         if (artefact?.name === 'ART-SNW_GLBES') {
             // If include dog here maybe this can break UI (not sure).
             header = t(`modals.select.select_shake`, { item: t(`${artefactName}.title`, { ns: 'ArtefactsTypes' }) });
-            description = t(`modals.select.select_shake_description`);
+            description = t(`modals.select.select_shake_description`, {
+                item: t(`${artefactName}.title`, { ns: 'ArtefactsTypes' }),
+            });
         }
         if (artefact && STAKEABLE_ITEMS.includes(artefact.name)) {
             header = t(`modals.select.stake_item`, { item: t(`${artefactName}.title`, { ns: 'ArtefactsTypes' }) });

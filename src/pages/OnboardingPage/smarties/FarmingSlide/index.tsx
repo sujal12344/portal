@@ -65,6 +65,7 @@ const FarmingSlide = (): JSX.Element => {
                             imageUrl={imageUrl1}
                             params={defaultAnimalData}
                             withoutLink
+                            buttonText="Select"
                         />
                         <Text block as="span" className={st.bigText}>
                             =

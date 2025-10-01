@@ -54,7 +54,6 @@ class FrontendPricesBalanceService extends CommonPricesBalanceService {
                 wavesBalance: +(wavesBalance / 1e8).toFixed(3),
             };
         } catch (e) {
-            console.error('Error during balances update for', address, e);
             return {
                 eggsBalance: 0,
                 wavesBalance: 0,

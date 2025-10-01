@@ -178,16 +178,10 @@ export const useAMMStats = ({
     });
 
     const balances = useMemo(() => {
-        if (!balancesQuery.data) {
-            console.warn('[useAMMStats] No balances data', { balancesQuery });
-        }
         return balancesQuery.data || [];
     }, [balancesQuery]);
     const liquidity = useMemo(() => {
         const value = balances.reduce((acc, { value }) => acc + value, 0);
-        if (isNaN(value) || value === 0) {
-            console.warn('[useAMMStats] Liquidity is NaN or zero', { balances });
-        }
         return value;
     }, [balances]);
 

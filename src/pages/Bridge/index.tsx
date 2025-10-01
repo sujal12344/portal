@@ -166,16 +166,18 @@ const UnitTokenSwap: React.FC = () => {
             setEthAddress(metamaskAddress);
         }
 
+        const effectiveEthAddress = metamaskAddress || ethAddress;
+
         setTxHash('');
         if (to.name === 'Metamask') {
-            await sendToM(ethAddress, to.address, amountInput, token, authType, setIsLoading, setMessage, t);
+            await sendToM(effectiveEthAddress, to.address, amountInput, token, authType, setIsLoading, setMessage, t);
         } else if (to.name === 'Keeper' && token === 'UNIT0') {
             setProcessAmount(3);
-            await swap(ethAddress, to.address, amountInput, authType, setIsLoading, setMessage, setTxData, t);
+            await swap(effectiveEthAddress, to.address, amountInput, authType, setIsLoading, setMessage, setTxData, t);
         } else {
             setProcessAmount(4);
             await tokenSwap(
-                ethAddress,
+                effectiveEthAddress,
                 to.address,
                 amountInput,
                 token,

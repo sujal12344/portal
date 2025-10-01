@@ -73,7 +73,17 @@ export const swap = async (
 
         const previousAmount = metamaskService.getTokenBalance('UNIT0');
         const wdArgs = await metamaskService.sendNativeProof(output);
-        await metamaskService.waitForUpdatedTokenBalance('UNIT0', previousAmount.amount);
+        try {
+            await metamaskService.waitForUpdatedTokenBalance('UNIT0', previousAmount?.amount ?? 0);
+        } catch (balanceError) {
+            console.warn('Balance update detection failed, proceeding:', balanceError);
+        }
+
+        await metamaskService.getUserBalance();
+        setTimeout(() => {
+            metamaskService.getUserBalance().catch(() => {});
+        }, 4000);
+
         showSuccessMessage(t, 'messages.send_success', {
             amount: Number(amountInput).toFixed(2),
             token: 'UNIT0',
@@ -127,7 +137,17 @@ export const tokenSwap = async (
 
         const previousAmount = metamaskService.getTokenBalance(token);
         const wdArgs = await metamaskService.sendTokenProof(output);
-        await metamaskService.waitForUpdatedTokenBalance(token, previousAmount.amount);
+
+        try {
+            await metamaskService.waitForUpdatedTokenBalance(token, previousAmount?.amount ?? 0);
+        } catch (balanceError) {
+            console.warn('Balance update detection failed, proceeding:', balanceError);
+        }
+
+        await metamaskService.getUserBalance();
+        setTimeout(() => {
+            metamaskService.getUserBalance().catch(() => {});
+        }, 4000);
 
         showSuccessMessage(t, 'messages.send_success', { amount: Number(amountInput).toFixed(2), token });
 
@@ -170,8 +190,21 @@ export const sendToM = async (
         setMessage(3);
         const previousAmount = metamaskService.getTokenBalance(token);
         await waitForTransaction();
-        await metamaskService.waitForUpdatedTokenBalance(token, previousAmount.amount);
+
         showSuccessMessage(t, 'messages.send_success', { amount: Number(amountInput).toFixed(2), token });
+
+        (async () => {
+            try {
+                await metamaskService.waitForUpdatedTokenBalance(token, previousAmount?.amount ?? 0);
+            } catch (balanceError) {
+                console.warn('Balance update detection failed, but transaction succeeded:', balanceError);
+            }
+
+            await metamaskService.getUserBalance();
+            setTimeout(() => {
+                metamaskService.getUserBalance().catch(() => {});
+            }, 4000);
+        })();
 
         const storageKey = `ImportedAssets:${ethAddress}`;
         const importedRaw = localStorage.getItem(storageKey);
@@ -190,7 +223,14 @@ export const sendToM = async (
         setIsLoading(false);
     } catch (err: any) {
         console.error('Swap failed:', err);
-        showErrorMessage(t, JSON.parse(err.message).message);
+        let errorMessage = 'messages.swap_failed';
+        try {
+            const parsed = JSON.parse(err?.message);
+            errorMessage = parsed?.message || errorMessage;
+        } catch {
+            errorMessage = err?.message || errorMessage;
+        }
+        showErrorMessage(t, errorMessage);
     } finally {
         setIsLoading(false);
     }

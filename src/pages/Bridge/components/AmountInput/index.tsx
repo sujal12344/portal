@@ -7,7 +7,7 @@ import Select from '../Select';
 import st from './AmountInput.module.scss';
 import { inputMask } from '../../utils/inputMask';
 import ProcessProgress from '../ProcessProggress';
-import { metamaskService } from '$/services/api/metamask';
+import useMetamaskBalances from '../../hooks/useMetamaskBalances';
 
 interface AmountInputProps {
     token: string;
@@ -45,10 +45,8 @@ const AmountInput: React.FC<AmountInputProps> = ({
     onSwap,
 }) => {
     const { t } = useTranslation(['BridgePage', 'BalancePage']);
-    const limit =
-        from.name === 'Metamask' && !!metamaskService.userBalance
-            ? metamaskService.getTokenBalance(token).amount
-            : wavesBalance.balance;
+    const { balances } = useMetamaskBalances();
+    const limit = from.name === 'Metamask' ? (balances?.[token]?.amount ?? 0) : wavesBalance.balance;
 
     return (
         <div className={st.bottom}>

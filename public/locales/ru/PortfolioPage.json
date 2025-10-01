@@ -28,6 +28,9 @@
     "mutants_number": "Мутанты",
     "ducks_price": "Капитализация",
     "you_shaked_it": "Вы успешно потрясли {{itemName}}!",
+    "farming_tab": {
+        "sent_to_farming": "Вы успешно отправили {{animalName}} на фарминг!"
+    },
     "mutarium_activated": "Мутариум активирован!",
     "feed_used": "Лимит корма успешно использован",
     "stake_sucessfully": "Вы застейкали {{itemName}}",
@@ -64,6 +67,7 @@
     "modals": {
         "select": {
             "put_on_farming": "Выберите {{item}}, чтобы отправить на фарминг",
+            "put_mutant_on_farming": "Выберите Мутанта, чтобы отправить на фарминг",
             "use_feed": "Выберите лимит корма",
             "use_feed_description": "Лимит корма увеличит ваш доступный лимит кормления для утят",
             "more_items": "Выберите {{item}}",

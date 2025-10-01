@@ -38,7 +38,6 @@ const assetsDetails = async ({ assets }: TokensDetails) => {
 
         return null;
     } catch (error) {
-        console.error('Error fetching assets details', error);
         return null;
     }
 };

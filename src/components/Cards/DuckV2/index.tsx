@@ -236,7 +236,7 @@ const DuckV2: FC<IProps> = (props) => {
         if (isStaked && !onFarmingVegg) return stakedFooter;
     })();
 
-    if (!inRental && !onFarming && !onFarmingVegg && !onSale && !inWars && !inHunt) {
+    if (!inRental && !onFarming && !onFarmingVegg && !onSale && !inWars && !inHunt && !buttonText) {
         defaultFooter.rebirthButton = {
             text: getButtonText({
                 claim: 0,

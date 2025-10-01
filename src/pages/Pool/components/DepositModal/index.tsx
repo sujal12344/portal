@@ -73,25 +73,10 @@ const DepositModal: FC<Props> = ({ isOpen, setIsOpen, balances, onDeposit }) => 
     };
 
     useEffect(() => {
-        if (options.length > 0) {
-            const priceZero = options.every((opt) => opt.price === 0);
-            if (priceZero) {
-                console.warn('[DepositModal] All asset prices are zero', { options });
-            }
-            if (options.some((opt) => isNaN(opt.price))) {
-                console.warn('[DepositModal] Some asset prices are NaN', { options });
-            }
-        }
-    }, [options]);
-
-    useEffect(() => {
         const totalBalance = options.reduce((acc, option) => {
             const amount = defineAssetAmount(option);
             return acc + amount * option.price;
         }, 0);
-        if (isNaN(totalBalance) || totalBalance === 0) {
-            console.warn('[DepositModal] Deposit amount is NaN or zero', { options, totalBalance });
-        }
         setDepositAmount(totalBalance);
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [percentage, options, smallerIndexAsset, findLowestPriceRange]);

@@ -28,6 +28,9 @@
     "mutants_number": "Mutants",
     "ducks_price": "Capitalization",
     "you_shaked_it": "You successfully shook {{itemName}}!",
+    "farming_tab": {
+        "sent_to_farming": "You have successfully sent {{animalName}} to farming!"
+    },
     "mutarium_activated": "Mutarium Activated!",
     "feed_used": "Feed Limit used successfully",
     "stake_sucessfully": "You have staked the {{itemName}}",
@@ -64,6 +67,7 @@
     "modals": {
         "select": {
             "put_on_farming": "Select a {{item}} to put on farming",
+            "put_mutant_on_farming": "Select a Mutant to put on farming",
             "use_feed": "Select a feed limit",
             "use_feed_description": "The feed limit will increase your available feeding limit for ducklings",
             "more_items": "Select a {{item}}",

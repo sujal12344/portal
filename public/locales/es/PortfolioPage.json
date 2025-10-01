@@ -28,6 +28,9 @@
     "mutants_number": "Mutantes",
     "ducks_price": "Capitalización",
     "you_shaked_it": "¡Sacudiste {{itemName}} con éxito!",
+    "farming_tab": {
+        "sent_to_farming": "Has enviado correctamente {{animalName}} al farming!"
+    },
     "mutarium_activated": "¡Mutarium activado!",
     "feed_used": "Límite de alimento usado con éxito",
     "stake_sucessfully": "Has apostado el {{itemName}} con éxito",
@@ -64,6 +67,7 @@
     "modals": {
         "select": {
             "put_on_farming": "Selecciona un {{item}} para poner en farming",
+            "put_mutant_on_farming": "Selecciona un Mutante para poner en farming",
             "use_feed": "Selecciona un límite de alimento",
             "use_feed_description": "El límite de alimento aumentará el límite disponible para alimentar a los patitos",
             "more_items": "Selecciona un {{item}}",

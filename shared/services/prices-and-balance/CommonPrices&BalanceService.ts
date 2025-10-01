@@ -21,7 +21,6 @@ import {
 } from './utils';
 
 const PUZZLE_POOLS = getAddress('PUZZLE_POOLS');
-const PUZZLE_ORACLE = getAddress('PUZZLE_ORACLE');
 
 const XTN_ASSET_ID = getAssetID('XTN');
 const EGG_ASSET_ID = getAssetID('EGG');
@@ -229,18 +228,15 @@ abstract class CommonPricesBalanceService {
             .get(`${NODE_URL}/assets/balance/${address}`)
             .then((result) => result.data.balances)
             .catch((error) => {
-                console.log('An error occurred in method getAssetBalances:', error.message);
                 return 0;
             });
     };
 
     getPuzzleAssetPrices = async (): Promise<ICollectiveFarmTokenPrice[]> => {
-        // Simplified approach: Use oracle prices for farm tokens instead of complex XTN calculations.
         const { fetchData } = this.helperService;
         let allAssets: ICollectiveFarmTokenPrice[] = [];
 
         try {
-            // For farm assets in pools, use the same oracle approach as regular assets
             for (const pool of PUZZLE_POOLS) {
                 const { data: staticState } = await fetchData(`addresses/data/${pool}?matches=static_.*?`);
                 const assets = staticState
@@ -251,11 +247,10 @@ abstract class CommonPricesBalanceService {
                             pool,
                             weight: kv.value,
                             assetId,
-                            price: 0, // Will be filled by oracle or fallback price calculation
+                            price: 0,
                         };
                     });
 
-                // Try to get prices from oracle for each asset
                 for (const asset of assets) {
                     try {
                         const { price, decimals } = await this.getAssetPrice(
@@ -263,16 +258,13 @@ abstract class CommonPricesBalanceService {
                         );
                         asset.price = price / decimals;
                     } catch {
-                        // Fallback to simple pool calculation if oracle fails for this specific asset
-                        asset.price = 1; // Default price for assets without oracle data
+                        asset.price = 1;
                     }
                 }
 
                 allAssets = allAssets.concat(assets);
             }
         } catch (error: any) {
-            log('[ERROR] getPuzzleAssetPrices simplified method failed', error.message);
-            // Return empty array if all fails - balance page will handle gracefully
             return [];
         }
 
@@ -299,74 +291,169 @@ abstract class CommonPricesBalanceService {
         let decimals = 1;
         let error: string | null = null;
 
+        // Primary method: Use our own pool mathematics
+        if (ofAssetName !== 'EGG') {
+            const poolResult = await this.calculatePriceFromPools(ofAssetName);
+            if (poolResult.price > 0) {
+                console.log('poolResult', poolResult);
+                return poolResult;
+            }
+            error = poolResult.error;
+        }
+
+        // Fallback: Use external sources Wavescap for EGG or when pool calculation fails
         try {
-            // 1) Primary source: w8 oracle (TWAP 5 blocks). This replaces previous reliance on XTN-based calculations
-            const ORACLE_ADDR = '3P8d1E1BLKoD52y3bQJ1bDTd2TD1gpaLn9t';
-            const assetId = ofAssetName === 'WAVES' ? 'WAVES' : ASSET['PRODUCTION'][ofAssetName];
-            const { data } = await this.helperService.http.get(
-                `${this.helperService.NODE_URL}/addresses/data/${ORACLE_ADDR}`,
+            const wavescapResp = await this.helperService.http.get(
+                'https://wavescap.com/api/assets.json?v=0.5693390297074556',
             );
-            const twapKey = `${assetId}_twap5B`;
-            const twapEntry = data.find((kv: { key: string; value: string | number }) => kv.key === twapKey);
-            if (twapEntry && twapEntry.value) {
-                price = typeof twapEntry.value === 'string' ? parseInt(twapEntry.value, 10) : twapEntry.value;
-                decimals = 1e6;
+
+            if (!wavescapResp?.data) {
+                throw new Error('Invalid response from Wavescap');
+            }
+
+            const assetsArr = Array.isArray(wavescapResp.data) ? wavescapResp.data : Object.values(wavescapResp.data);
+            const assetInfo = assetsArr.find((a) => a.shortcode === ofAssetName);
+
+            if (assetInfo && assetInfo.data && assetInfo.data.lastPrice_usd) {
+                price = assetInfo.data['lastPrice_usdt-ppt'];
+                decimals = 1;
                 error = null;
             } else {
-                throw new Error(`TWAP not found for ${ofAssetName}`);
+                throw new Error(`Asset ${ofAssetName} not found in Wavescap data`);
             }
-        } catch (primaryErr: any) {
-            log('[WARN] Oracle primary price failed, trying API', ofAssetName, primaryErr?.message);
-            try {
-                // 2) Secondary source: internal API (swap-based)
-                let response;
-                if (inAssetName) {
-                    response = {
-                        data: { price, decimals, error },
-                    } = await this.helperService.http.get(`${this.API_URL}/v1/prices/${ofAssetName}/${inAssetName}`);
-                } else {
-                    response = {
-                        data: { price, decimals, error },
-                    } = await this.helperService.http.get(`${this.API_URL}/v1/prices/${ofAssetName}`);
-                }
+        } catch (wavescapErr: any) {
+            const fallbackPrices = {
+                EGG: 0.0,
+                WAVES: 0.0,
+                XTN: 0.0,
+                SPICE: 0.0,
+                PETE: 0.0,
+                BTC: 0.0,
+                ETH: 0.0,
+            };
 
-                if (response.data.price === 0) throw new Error("Swap is broken, price can't be zero");
-            } catch (apiErr: any) {
-                log(
-                    '[ERROR] getAssetPrice API failed, trying Wavescap.',
-                    ofAssetName,
-                    inAssetName,
-                    this.API_URL ?? '',
-                    apiErr.message,
-                );
-                try {
-                    // 3) Fetch from wavescap.com
-                    const wavescapResp = await this.helperService.http.get(
-                        'https://wavescap.com/api/assets.json?v=0.5693390297074556',
-                    );
-                    const assetsArr = Array.isArray(wavescapResp.data)
-                        ? wavescapResp.data
-                        : Object.values(wavescapResp.data);
-                    const assetInfo = assetsArr.find((a) => a.shortcode === ofAssetName);
-                    if (assetInfo && assetInfo.data && assetInfo.data.lastPrice_usd) {
-                        price = assetInfo.data['lastPrice_usdt-ppt'];
-                        decimals = 1;
-                        error = null;
-                    } else {
-                        const msg = `getAssetPrice Wavescap: Price for ${ofAssetName} not found`;
-                        console.error(msg);
-                        price = 0;
-                        decimals = 1;
-                        error = msg;
-                    }
-                } catch (wavescapErr: any) {
-                    log('[ERROR] getAssetPrice WAVESCAP', ofAssetName, this.API_URL, wavescapErr.message);
-                }
+            price = fallbackPrices[ofAssetName] || 0;
+            decimals = 1;
+            error = price > 0 ? `Using fallback price for ${ofAssetName}` : `No price available for ${ofAssetName}`;
+        }
+
+        return { price, decimals, error };
+    }
+
+    /**
+     * Calculates asset price using internal pool mathematics.
+     */
+    private async calculatePriceFromPools(
+        ofAssetName: keyof Assets,
+    ): Promise<{ price: number; decimals: number; error: string | null }> {
+        try {
+            const eggPrice = await this.getEggPriceFromExternal();
+            if (eggPrice === 0) {
+                throw new Error('Cannot calculate without EGG base price');
             }
-        } finally {
-            return { price, decimals, error };
+
+            const assetId = ASSET['PRODUCTION'][ofAssetName];
+            if (!assetId) {
+                throw new Error(`Asset ID not found for ${ofAssetName}`);
+            }
+
+            // Find a pool that contains both EGG and the target asset
+            const targetPool = await this.findPoolWithAssets(['EGG', ofAssetName]);
+            if (!targetPool) {
+                throw new Error(`No pool found containing both EGG and ${ofAssetName}`);
+            }
+
+            const poolState = await this.helperService.fetchData(`addresses/data/${targetPool}`, false);
+            const poolData = poolState.data;
+
+            // Extract balances
+            const eggAssetId = ASSET['PRODUCTION']['EGG'];
+            const eggBalance = poolData.find((kv) => kv.key === `global_${eggAssetId}_balance`)?.value || 0;
+            const assetBalance = poolData.find((kv) => kv.key === `global_${assetId}_balance`)?.value || 0;
+            const eggWeight = poolData.find((kv) => kv.key === `static_${eggAssetId}_weight`)?.value || 0;
+            const assetWeight = poolData.find((kv) => kv.key === `static_${assetId}_weight`)?.value || 0;
+
+            if (eggBalance === 0 || assetBalance === 0 || eggWeight === 0 || assetWeight === 0) {
+                throw new Error(`Invalid pool data for ${ofAssetName}`);
+            }
+
+            // Calculate price using pool math
+            const eggDecimals = DECIMALS.EGG;
+            const assetDecimals = DECIMALS[ofAssetName] || 1e8;
+
+            const normalizedEggBalance = eggBalance / Math.pow(10, eggDecimals);
+            const normalizedAssetBalance = assetBalance / Math.pow(10, assetDecimals);
+
+            const eggValueInPool = normalizedEggBalance * eggPrice;
+            const weightRatio = assetWeight / eggWeight;
+            const assetValueInPool = eggValueInPool * weightRatio;
+            const calculatedPrice = assetValueInPool / normalizedAssetBalance;
+
+            return { price: calculatedPrice, decimals: 1, error: null };
+        } catch (poolErr: any) {
+            return { price: 0, decimals: 1, error: `Pool calculation failed: ${poolErr.message}` };
         }
     }
+
+    /**
+     * Find a pool that contains the specified assets
+     */
+    private async findPoolWithAssets(assetNames: string[]): Promise<string | null> {
+        const knownPools = PUZZLE_POOLS;
+
+        for (const poolAddress of knownPools) {
+            try {
+                const availableAssets = await this.getPoolAssets(poolAddress);
+                const hasAllAssets = assetNames.every((assetName) =>
+                    availableAssets.includes(ASSET['PRODUCTION'][assetName]),
+                );
+
+                if (hasAllAssets) {
+                    return poolAddress;
+                }
+            } catch (error) {
+                continue;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Get assets available in a specific pool
+     */
+    private async getPoolAssets(poolAddress: string): Promise<string[]> {
+        try {
+            const { data: staticTokenIds } = await this.helperService.fetchData(
+                `addresses/data/${poolAddress}?key=static_tokenIds`,
+                false,
+            );
+            return staticTokenIds[0]?.value?.split(',') || [];
+        } catch (error) {
+            return [];
+        }
+    }
+
+    /**
+     * Get EGG price from external source (Wavescap) - this is our base price
+     */
+    private async getEggPriceFromExternal(): Promise<number> {
+        try {
+            const wavescapResp = await this.helperService.http.get(
+                'https://wavescap.com/api/assets.json?v=0.5693390297074556',
+            );
+            const assetsArr = Array.isArray(wavescapResp.data) ? wavescapResp.data : Object.values(wavescapResp.data);
+            const eggInfo = assetsArr.find((a) => a.shortcode === 'EGG');
+
+            if (eggInfo && eggInfo.data && eggInfo.data.lastPrice_usd) {
+                return eggInfo.data['lastPrice_usdt-ppt'];
+            }
+            return 0.01; // Fallback EGG price
+        } catch (error) {
+            // Fallback EGG price
+            return 0.01;
+        }
+    }
+
     /**
      * Returns the price of the egg price in dollars
      * @return Promise<number>

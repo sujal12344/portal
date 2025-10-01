@@ -90,7 +90,7 @@ class MetaMaskService extends EventEmitter {
     private tokenBridge = getEthAdress('UNIT0_TOKEN_BRIDGE');
     public userBalance;
     public unit0ChainId = getEthVars('UNIT0_CHAIN_ID');
-
+    private contractCache: Map<string, any> = new Map();
     private constructor() {
         super();
     }
@@ -102,6 +102,10 @@ class MetaMaskService extends EventEmitter {
 
         this.ethereum = window.ethereum;
         this.web3 = await getWeb3();
+
+        if (this.ethereum && typeof this.ethereum.setMaxListeners === 'function') {
+            this.ethereum.setMaxListeners(200);
+        }
 
         const { blake2b: wavesB2B } = await import('@waves/ts-lib-crypto');
         this.wavesBlake2b = wavesB2B;
@@ -115,6 +119,7 @@ class MetaMaskService extends EventEmitter {
             this.setUserAddress('');
             this.user.address = '';
             this.userBalance = undefined;
+            this.contractCache.clear();
         }
     }
 
@@ -282,13 +287,17 @@ class MetaMaskService extends EventEmitter {
             return { token, amount: Number(balance) / Math.pow(10, decimals) };
         });
         this.userBalance = await Promise.all(balances);
+        this.emit('balanceUpdated', this.userBalance);
     }
 
     private async getBalance(tokenAddress: string) {
         try {
-            const { Contract } = await import('web3-eth-contract');
-
-            const tokenContract = new Contract(ERC_20 as AbiItem[], tokenAddress, { provider: window.ethereum });
+            let tokenContract = this.contractCache.get(tokenAddress);
+            if (!tokenContract) {
+                const { Contract } = await import('web3-eth-contract');
+                tokenContract = new Contract(ERC_20 as AbiItem[], tokenAddress, { provider: window.ethereum });
+                this.contractCache.set(tokenAddress, tokenContract);
+            }
             const balance = await tokenContract.methods.balanceOf(this.user.address).call();
             return balance;
         } catch (error) {
@@ -298,7 +307,7 @@ class MetaMaskService extends EventEmitter {
     }
 
     public getTokenBalance(asset: string) {
-        return this.userBalance.find((token) => {
+        return this.userBalance?.find((token) => {
             return token.token === asset;
         });
     }
@@ -306,14 +315,18 @@ class MetaMaskService extends EventEmitter {
     public async waitForUpdatedTokenBalance(
         asset: string,
         previous: number,
-        retries = 20,
+        retries = 8,
         delay = 3000,
     ): Promise<number> {
         for (let i = 0; i < retries; i++) {
             await this.getUserBalance();
-            const current = this.getTokenBalance(asset).amount;
-            if (previous !== current) return current;
-            await new Promise((r) => setTimeout(r, delay));
+            const tokenBalance = this.getTokenBalance(asset);
+            if (tokenBalance) {
+                const current = tokenBalance.amount;
+                if (previous !== current) return current;
+            }
+            const currentDelay = i < 5 ? delay : delay * Math.min(2, 1 + i / 10);
+            await new Promise((r) => setTimeout(r, currentDelay));
         }
         throw new Error('Token balance did not update in time');
     }

@@ -238,7 +238,7 @@ const Animal: FC<IProps> = (props) => {
     })();
 
     // Only set footer properties conditionally, not hooks
-    if (shouldShowRebirth && firstRebirthPrice) {
+    if (shouldShowRebirth && firstRebirthPrice && !buttonText) {
         const showWavesPrice = ((firstRebirthPrice as integer) || 0) / 1e8;
         const animalName = animalType.toLowerCase();
         defaultFooter.rebirthButton = {

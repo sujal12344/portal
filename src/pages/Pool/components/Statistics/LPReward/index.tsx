@@ -55,7 +55,7 @@ const LPReward: FC<Props> = ({
                 >
                     <div className={st.column}>
                         {alreadyClaimedByAsset.map((item) => (
-                            <span>
+                            <span key={`claimed-${item.assetKey}`}>
                                 {item.assetKey}: {item.value}
                             </span>
                         ))}
@@ -76,7 +76,7 @@ const LPReward: FC<Props> = ({
                 >
                     <div className={st.column}>
                         {availableToClaimByAsset.map((item) => (
-                            <span>
+                            <span key={`available-${item.assetKey}`}>
                                 {item.assetKey}: {item.value}
                             </span>
                         ))}

@@ -1,6 +1,6 @@
 @import 'src/styles/mixins';
 
-.footer:has(:only-child) {
+.footer {
     display: flex;
     margin-top: auto;
 }

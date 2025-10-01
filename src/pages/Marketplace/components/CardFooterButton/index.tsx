@@ -28,11 +28,12 @@ const BuyoutButton: FC<IProps> = ({
     <span className={cn(st.content, { [st.leftText]: leftText, [st.centerText]: centerText })}>
         {topText && <span className={cn(st.topText, topTextClassName)}>{topText}</span>}
 
-        <Title as="span" size="h3" className={cn(st.title, titleClassName)}>
-            {children}
-        </Title>
-
-        {bottomText && <span className={cn(st.bottomText, bottomTextClassName)}>{bottomText}</span>}
+        <div>
+            <Title as="span" size="h3" className={cn(st.title, titleClassName)}>
+                {children}
+                {bottomText && <span className={cn(st.bottomText, bottomTextClassName)}>{bottomText}</span>}
+            </Title>
+        </div>
     </span>
 );
 

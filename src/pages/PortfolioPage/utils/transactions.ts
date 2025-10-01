@@ -262,6 +262,6 @@ export const onClaimAnimal = async (animal, nftType: PortfolioType, authType, t,
         );
 
         await waitForTransaction();
-        showSuccessMessage(t, 'successfully_claimed_vegg');
+        showSuccessMessage(t, 'successfully_claimed_asset', { asset: 'vEGG' });
     }
 };
