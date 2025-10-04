@@ -1,19 +1,16 @@
 import mongoose from 'mongoose';
 import { log } from '$shared/services/log';
 
-const mongoConnectionParams =
-    process.env.LOCAL_MONGO === 'true'
-        ? `mongodb://root:example@localhost:27017/cache?authSource=admin`
-        : process.env.MONGO_URL;
+const mongoConnectionParams = `mongodb://wavesadmin:APfoj2j8f89hso@mongo-ducks-htz-fsn1-1.wvservices.com:27018/testnet-staging?authSource=admin&proxyHost=bastion-ducks-htz-fsn1-1.wvservices.com&proxyUsername=access&proxyPort=14665&proxyPassword=Foke902ue9fioeg`;
 
 if (!mongoConnectionParams) {
     throw new Error('MongoDB connection URL is not configured. Please set MONGO_URL environment variable.');
 }
 
 const connectionOptions: mongoose.ConnectOptions = {
-    connectTimeoutMS: 10000,
-    socketTimeoutMS: 45000,
-    serverSelectionTimeoutMS: 5000,
+    connectTimeoutMS: 100000,
+    socketTimeoutMS: 450000,
+    serverSelectionTimeoutMS: 50000,
     retryWrites: true,
     w: 'majority',
 };

@@ -1,5 +1,5 @@
 import cors from 'cors';
-import express from 'express';
+import express, { Express } from 'express';
 import * as path from 'path';
 
 import { Canines, Ducks, Felines, Turtles } from '$shared/constants';
@@ -43,7 +43,7 @@ import banRequests from './middlewares/ban-requests';
 import eaglesRouter from './api/eagles';
 import allAnimalsRouter from './api/animals';
 
-const startApp = async (): Promise<void> => {
+const createApp = (): Express => {
     const app = express();
     const port = process.env.PORT || 8000;
 
@@ -94,20 +94,35 @@ const startApp = async (): Promise<void> => {
     app.use('/api/v1', auctionsRoutes);
     app.use(healthRouter);
 
+    // Catch-all route
+    app.get('*', IndexRoutes);
+
+    if (process.env.NODE_ENV !== 'development') {
+        Sentry.setupExpressErrorHandler(app);
+    }
+
+    return app;
+};
+
+const startApp = async () => {
+    const app = createApp();
+    const port = process.env.PORT || 8000;
+
     if (process.env.NODE_ENV === 'development') {
         console.log('Starting in development mode');
-        app.get('*', IndexRoutes);
         app.listen(port, () => {
             console.log(`dev backend at http://localhost:${port}`);
         });
     } else {
         console.log('Starting in production mode');
-        app.get('*', IndexRoutes);
-        Sentry.setupExpressErrorHandler(app);
         app.listen(port, () => {
             console.log(`Arkimals backend prd at http://localhost:${port}`);
         });
     }
+
+    return app;
 };
 
-export default startApp;
+// Export both for different use cases
+export { createApp }; // For testing
+export default startApp; // For production

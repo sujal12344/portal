@@ -14,7 +14,7 @@ import felinesService from '../../services/FelinesService';
 import cacheService from '../../services/CacheService';
 import { engLanguageCustomFile, engLanguageFile } from '../images/utils/importFiles';
 
-const indexPath = path.resolve(__dirname, '../build/index.html');
+const indexPath = path.resolve('../build/index.html');
 const indexFileContent = fs.readFileSync(indexPath, { encoding: 'utf8' });
 
 const getDomain = () =>

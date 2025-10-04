@@ -25,6 +25,7 @@ const imagesPromises = [];
 const __dirname = path.resolve();
 
 for (const filename of Object.keys(ACHIEVEMENT_TYPES)) {
+    console.log(path.resolve(__dirname, `../build/ducks/achievements/${filename}.png`));
     imagesPromises.push(
         imageToBase64(path.resolve(__dirname, `../build/ducks/achievements/${filename}.png`)).then(
             (img) => (achievementsBody[filename] = img),
