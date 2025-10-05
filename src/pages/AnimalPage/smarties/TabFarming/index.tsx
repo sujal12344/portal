@@ -41,10 +41,7 @@ const TabFarming: FC<TabFarmingProps> = ({ animal, data }: TabFarmingProps) => {
     const { userHasStakingItems, changeNftId } = useContext(StakingItemContext);
     const { data: price } = useOracleStaticValue(findFarmingFeeKey(animal));
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress(animal);
-    const { spentCoupons = 0, originalPrice = 0 } = useDiscountedPrice(
-        price as integer | undefined,
-        animal === AnimalType.TURTLES,
-    );
+    const { spentCoupons = 0, originalPrice = 0 } = useDiscountedPrice(price as integer | undefined);
     const { data: isMistleToeStaked } = useMistletoe(userAddress);
 
     const totalPrice = isMistleToeStaked && animal !== AnimalType.TURTLES ? originalPrice * 0.9 : originalPrice;

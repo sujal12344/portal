@@ -398,50 +398,56 @@
         "sent_to_farming": "Вы успешно отправили {{animalName}} на фарминг!",
         "stakeItem_bought": "Поздравляем! Вы купили новый {{stakeItem}}!",
         "perch": {
-            "with_perch_select": "Выберите цвет жердочки:",
-            "with_perch_title": "У вас есть доступная жердочка.",
-            "without_perch_title": "У вас нет жердочки.",
-            "without_perch_text": "Стоимость жердочки {{eggValue}} EGG. Жердочку нельзя продать, но можно использовать для другой утки."
+            "with_perch_select": "Выберите цвет насеста:",
+            "with_perch_title": "У вас есть доступный насест.",
+            "without_perch_title": "У вас нет насеста.",
+            "without_perch_text_no_discount": "Стоимость насеста составляет {{eggValue}} EGG. Насест нельзя продать, но можно использовать на другой утке.",
+            "without_perch_text_with_discount": "Стоимость насеста составляет {{eggValue}} EGG и {{vEggsValue}} vEGG. Насест нельзя продать, но можно использовать на другой утке.",
+            "without_perch_text_full_discount": "Стоимость насеста составляет {{vEggsValue}} vEGG. Насест нельзя продать, но можно использовать на другой утке."
         },
         "vperch": {
             "with_vperch_select": "Выберите цвет vPerch:",
             "with_vperch_title": "У вас есть доступный vPerch.",
             "without_vperch_title": "У вас нет vPerch.",
-            "without_vperch_text": "Стоимость vPerch {{eggValue}} EGGи {{vEggsValue}} vEGG. vPerch нельзя продать"
+            "without_vperch_text_no_discount": "Стоимость vPerch составляет {{eggValue}} EGG. vPerch нельзя продать",
+            "without_vperch_text_with_discount": "Стоимость vPerch составляет {{eggValue}} EGG и {{vEggsValue}} vEGG. vPerch нельзя продать",
+            "without_vperch_text_full_discount": "Стоимость vPerch составляет {{vEggsValue}} vEGG. vPerch нельзя продать"
         },
         "beach": {
             "with_beach_title": "У вас есть доступный пляж.",
-            "with_beach_select": "Выберите цвет пляжа: ",
+            "with_beach_select": "Выберите цвет пляжа:",
             "without_beach_title": "У вас нет пляжа.",
-            "without_beach_text": "Стоимость пляжа {{eggValue}} EGG и {{vEggsValue}} vEGG. Пляж нельзя продать, но можно использовать для другой черепахи.",
-            "without_beach_text_single": "Стоимость пляжа {{value}} {{asset}}. Пляж нельзя продать, но можно использовать для другой черепахи."
+            "without_beach_text": "Стоимость пляжа составляет {{eggValue}} EGG и {{vEggsValue}} vEGG. Пляж нельзя продать, но можно использовать на другой черепахе.",
+            "without_beach_text_single": "Стоимость пляжа составляет {{value}} {{asset}}. Пляж нельзя продать, но можно использовать на другой черепахе."
         },
         "docking": {
-            "with_docking_title": "У вас есть доступный док.",
-            "with_docking_select": "Выберите цвет дока: ",
-            "without_docking_title": "У вас нет дока.",
-            "without_docking_text": "Стоимость дока {{eggValue}} EGG и {{vEggsValue}} vEGG. Док нельзя продать, но можно использовать для другого канина.",
-            "without_docking_text_single": "Стоимость дока {{value}} {{asset}}. Док нельзя продать, но можно использовать для другого канина."
+            "with_docking_title": "У вас есть доступный причал.",
+            "with_docking_select": "Выберите цвет причала:",
+            "without_docking_title": "У вас нет причала.",
+            "without_docking_text": "Стоимость причала составляет {{eggValue}} EGG и {{vEggsValue}} vEGG. Причал нельзя продать, но можно использовать на другом псе.",
+            "without_docking_text_single": "Стоимость причала составляет {{value}} {{asset}}. Причал нельзя продать, но можно использовать на другом псе."
         },
         "battleground": {
             "with_battleground_title": "У вас есть доступное поле битвы.",
-            "with_battleground_select": "Выберите цвет поля битвы: ",
+            "with_battleground_select": "Выберите цвет поля битвы:",
             "without_battleground_title": "У вас нет поля битвы.",
-            "without_battleground_text": "Стоимость поля битвы {{eggValue}} EGG и {{vEggsValue}} vEGG. Поле битвы нельзя продать, но можно использовать для другого фелина.",
-            "without_battleground_text_single": "Стоимость поля битвы {{value}} {{asset}}. Поле битвы нельзя продать, но можно использовать для другого фелина."
+            "without_battleground_text": "Стоимость поля битвы составляет {{eggValue}} EGG и {{vEggsValue}} vEGG. Поле битвы нельзя продать, но можно использовать на другом коте.",
+            "without_battleground_text_single": "Стоимость поля битвы составляет {{value}} {{asset}}. Поле битвы нельзя продать, но можно использовать на другом коте."
         },
         "garage": {
             "with_garage_title": "У вас есть доступный гараж.",
-            "with_garage_select": "Выберите цвет гаража: ",
+            "with_garage_select": "Выберите цвет гаража:",
             "without_garage_title": "У вас нет гаража.",
-            "without_garage_text": "Стоимость гаража {{eggValue}} EGG и {{vEggsValue}} vEGG. Гараж нельзя продать, но можно использовать для другого орла.",
-            "without_garage_text_single": "Стоимость гаража {{value}} {{asset}}. Гараж нельзя продать, но можно использовать для другого орла."
+            "without_garage_text": "Стоимость гаража составляет {{eggValue}} EGG и {{vEggsValue}} vEGG. Гараж нельзя продать, но можно использовать на другом орле.",
+            "without_garage_text_single": "Стоимость гаража составляет {{value}} {{asset}}. Гараж нельзя продать, но можно использовать на другом орле."
         },
         "mutarium": {
-            "with_mutarium_select": "Выберите цвет мутариума:",
-            "with_mutarium_title": "У вас есть доступный мутариум.",
-            "without_mutarium_title": "У вас нет мутариума.",
-            "without_mutarium_text": "Стоимость мутариума 4 EGG. Мутариум нельзя продать, но можно использовать для другого мутанта."
+            "with_mutarium_select": "Выберите цвет мукариума:",
+            "with_mutarium_title": "У вас есть доступный мукариум.",
+            "without_mutarium_title": "У вас нет мукариума.",
+            "without_mutarium_text_no_discount": "Стоимость мукариума составляет {{eggValue}} EGG. Мукариум нельзя продать, но можно использовать на другом мутанте.",
+            "without_mutarium_text_with_discount": "Стоимость мукариума составляет {{eggValue}} EGG и {{vEggsValue}} vEGG. Мукариум нельзя продать, но можно использовать на другом мутанте.",
+            "without_mutarium_text_full_discount": "Стоимость мукариума составляет {{vEggsValue}} vEGG. Мукариум нельзя продать, но можно использовать на другом мутанте."
         },
         "rules": {
             "title": "Правила",

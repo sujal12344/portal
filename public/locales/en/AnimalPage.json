@@ -401,13 +401,17 @@
             "with_perch_select": "Select perch color :",
             "with_perch_title": "You have an available perch.",
             "without_perch_title": "You have no perch.",
-            "without_perch_text": "Cost of the perch is {{eggValue}} EGG. The perch cannot be sold, but can be used on another duck."
+            "without_perch_text_no_discount": "Cost of the perch is {{eggValue}} EGG. The perch cannot be sold, but can be used on another duck.",
+            "without_perch_text_with_discount": "Cost of the perch is {{eggValue}} EGG and {{vEggsValue}} vEGG. The perch cannot be sold, but can be used on another duck.",
+            "without_perch_text_full_discount": "Cost of the perch is {{vEggsValue}} vEGG. The perch cannot be sold, but can be used on another duck."
         },
         "vperch": {
             "with_vperch_select": "Select vPerch color :",
             "with_vperch_title": "You have an available vPerch.",
             "without_vperch_title": "You have no vPerch.",
-            "without_vperch_text": "Cost of the vPerch is {{eggValue}} EGG and {{vEggsValue}} vEGG. The vPerch cannot be sold"
+            "without_vperch_text_no_discount": "Cost of the vPerch is {{eggValue}} EGG. The vPerch cannot be sold",
+            "without_vperch_text_with_discount": "Cost of the vPerch is {{eggValue}} EGG and {{vEggsValue}} vEGG. The vPerch cannot be sold",
+            "without_vperch_text_full_discount": "Cost of the vPerch is {{vEggsValue}} vEGG. The vPerch cannot be sold"
         },
         "beach": {
             "with_beach_title": "You have an available beach.",
@@ -441,7 +445,9 @@
             "with_mutarium_select": "Select mutarium color :",
             "with_mutarium_title": "You have an available mutarium.",
             "without_mutarium_title": "You have no mutarium.",
-            "without_mutarium_text": "Cost of the mutarium is 4 EGG. The mutarium cannot be sold, but can be used on another mutant."
+            "without_mutarium_text_no_discount": "Cost of the mutarium is {{eggValue}} EGG. The mutarium cannot be sold, but can be used on another mutant.",
+            "without_mutarium_text_with_discount": "Cost of the mutarium is {{eggValue}} EGG and {{vEggsValue}} vEGG. The mutarium cannot be sold, but can be used on another mutant.",
+            "without_mutarium_text_full_discount": "Cost of the mutarium is {{vEggsValue}} vEGG. The mutarium cannot be sold, but can be used on another mutant."
         },
         "rules": {
             "title": "Rules",
