@@ -1,5 +1,5 @@
 import cn from 'classnames';
-import { FC, ReactNode, useMemo, useState } from 'react';
+import { FC, ReactNode, useMemo, useState, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ANIMAL_PROPERTIES } from '$shared/constants';
@@ -103,13 +103,117 @@ const Animal: FC<IProps> = (props) => {
     } = props;
 
     const [cacheTs, setCacheTs] = useState(0);
+    const [isButtonClicked, setIsButtonClicked] = useState(false);
+    const [stableAnimalData, setStableAnimalData] = useState<any>(null);
+    const persistentDataRef = useRef<any>(null);
+    const buttonClickTimeoutRef = useRef<NodeJS.Timeout | null>(null);
     const { t } = useTranslation(['PortfolioPage', 'AnimalPage', 'translations'], { nsMode: 'fallback' });
     const { authType } = useAuth();
     const navigate = useNavigate();
     const { data } = useAnimalParamsV2(params as IUseAnimalParams, animalType, { cacheTs }) || {};
 
-    const animalColor = data?.color || '';
-    const animalName = data?.animalDetails.name || '';
+    // Storage key for this specific animal
+    const storageKey = `animal-cache-${assetId}-${animalType}`;
+
+    // Load cached data from localStorage on mount
+    useEffect(() => {
+        try {
+            const cachedData = localStorage.getItem(storageKey);
+            if (cachedData) {
+                const parsed = JSON.parse(cachedData);
+                setStableAnimalData(parsed);
+                persistentDataRef.current = parsed;
+            }
+        } catch (error) {
+            console.log('Failed to load cached animal data:', error);
+        }
+    }, [storageKey]);
+
+    // Cache valid data to prevent flickering during button clicks
+    useEffect(() => {
+        if (data && data.animalDetails && !isButtonClicked) {
+            const dataToCache = {
+                ...data,
+                animalDetails: { ...data.animalDetails },
+                color: data.color,
+                fullColor: data.fullColor,
+                bgColor: data.bgColor,
+                timestamp: Date.now(),
+            };
+
+            // Update both state and ref
+            setStableAnimalData(dataToCache);
+            persistentDataRef.current = dataToCache;
+
+            // Store in localStorage
+            try {
+                localStorage.setItem(storageKey, JSON.stringify(dataToCache));
+            } catch (error) {
+                console.warn('Failed to cache animal data:', error);
+            }
+        }
+    }, [data, isButtonClicked, storageKey]);
+
+    // Reset button clicked state after a delay
+    useEffect(() => {
+        if (isButtonClicked) {
+            // Clear existing timeout
+            if (buttonClickTimeoutRef.current) {
+                clearTimeout(buttonClickTimeoutRef.current);
+            }
+
+            // Set new timeout
+            buttonClickTimeoutRef.current = setTimeout(() => {
+                setIsButtonClicked(false);
+                buttonClickTimeoutRef.current = null;
+            }, 5000); // Increased to 5 seconds for better stability
+
+            return () => {
+                if (buttonClickTimeoutRef.current) {
+                    clearTimeout(buttonClickTimeoutRef.current);
+                }
+            };
+        }
+    }, [isButtonClicked]);
+
+    // Cleanup on unmount
+    useEffect(() => {
+        return () => {
+            // Save current stable data before unmount
+            if (stableAnimalData) {
+                try {
+                    localStorage.setItem(storageKey, JSON.stringify(stableAnimalData));
+                } catch (error) {
+                    console.warn('Failed to save data on unmount:', error);
+                }
+            }
+        };
+    }, [storageKey, stableAnimalData]);
+
+    // Use stable data - priority: current stable state > cached ref > fresh data > fallback
+    const getStableData = () => {
+        if (isButtonClicked) {
+            return stableAnimalData || persistentDataRef.current || data;
+        }
+        return data || stableAnimalData || persistentDataRef.current;
+    };
+
+    const stableData = getStableData();
+
+    // Use stable fallback values to prevent flickering
+    const animalColor = stableData?.color || '';
+    const animalName = stableData?.animalDetails?.name || name || '';
+
+    // Centralized button click handler
+    const handleButtonClick = useEffectiveCallback(() => {
+        if (!isButtonClicked) {
+            setIsButtonClicked(true);
+            // Force cache current stable data
+            if (stableAnimalData) {
+                persistentDataRef.current = stableAnimalData;
+            }
+        }
+    });
 
     const { handleSend, handleBuyAndSend, userHasStakingItems } = useAnimalCardFarmingHandlers(
         animalType,
@@ -118,6 +222,25 @@ const Animal: FC<IProps> = (props) => {
         animalName,
         refetch,
     );
+
+    // Wrap handlers to set button clicked state
+    const wrappedHandleSend = useEffectiveCallback(() => {
+        handleButtonClick();
+        try {
+            handleSend();
+        } catch (error) {
+            console.error('Send failed:', error);
+        }
+    });
+
+    const wrappedHandleBuyAndSend = useEffectiveCallback(() => {
+        handleButtonClick();
+        try {
+            handleBuyAndSend();
+        } catch (error) {
+            console.error('Buy and send failed:', error);
+        }
+    });
 
     // Always call hooks - never conditionally, but only for non-mutants
     const shouldShowRebirth = !onSale && !onFarming && animalType !== AnimalType.MUTANTS;
@@ -135,7 +258,9 @@ const Animal: FC<IProps> = (props) => {
 
     const animalProps = ANIMAL_PROPERTIES[animalType];
     const href = to || getUrl(ROUTES[animalType], { nftId: assetId, tab: EAnimalTabs.MAIN });
-    const { name: title, image } = data?.animalDetails || {};
+
+    const title = stableData?.animalDetails?.name || name;
+    const image = stableData?.animalDetails?.image || imageUrl;
     const animalNumber = issueNumber;
 
     let farmingPower = 0;
@@ -160,10 +285,10 @@ const Animal: FC<IProps> = (props) => {
 
     const tagsParams = {
         assetId,
-        bgColor: data?.bgColor,
+        bgColor: stableData?.bgColor,
         animalNumber,
-        generationName: data?.generationName,
-        generationNumber: data?.generationNumber,
+        generationName: stableData?.generationName,
+        generationNumber: stableData?.generationNumber,
         name,
         farmingPower,
         farmingColor: getFPColor(farmingPower),
@@ -185,16 +310,23 @@ const Animal: FC<IProps> = (props) => {
         return Number((toClaim / 100).toFixed(4));
     }, [toClaim, onFarming, animalType, params.farmingParams]);
     const clickHandler = useEffectiveCallback(async () => {
+        handleButtonClick(); // Use centralized handler
         await onClick?.(params);
         setCacheTs(Date.now());
     });
     const Component = withoutAuth ? CardTemplate : Card;
     const isMutant = animalType === AnimalType.MUTANTS;
-    const bg = data?.color ? `#${animalProps.colors[data.color]}` : '';
+    // Use fallback color to prevent flickering during data loading
+    const bg = stableData?.fullColor
+        ? `#${stableData.fullColor}`
+        : stableData?.color && animalProps?.colors?.[stableData.color]
+          ? `#${animalProps.colors[stableData.color]}`
+          : '#ffffff';
     const { data: extraFee } = useOracleStaticValue('extraFee');
 
     const onUnstake = async () => {
         if (!refetch) return;
+        handleButtonClick(); // Use centralized handler
         const { waitForTransaction } = await transactionService.invokeAuthService(
             authService.unstakeAnimalNFT,
             authType,
@@ -209,14 +341,20 @@ const Animal: FC<IProps> = (props) => {
         showSuccessMessage(t, 'success', { ns: 'translations' });
     };
 
-    const footerText = getButtonText({
-        animalType,
-        onSale,
-        onFarming,
-        claim,
-        buttonText,
-        t,
-    });
+    // Memoize footer text to prevent unnecessary recalculations during re-renders
+    const footerText = useMemo(
+        () =>
+            getButtonText({
+                animalType,
+                onSale,
+                onFarming,
+                claim,
+                buttonText,
+                t,
+            }),
+        [animalType, onSale, onFarming, claim, buttonText, t],
+    );
+
     const defaultFooter: TDuckCardFooter = {
         buttonSize,
         disabled: getButtonDisabled({ disabled, withoutLink, toClaim, onFarming, onClick }),
@@ -240,7 +378,6 @@ const Animal: FC<IProps> = (props) => {
     // Only set footer properties conditionally, not hooks
     if (shouldShowRebirth && firstRebirthPrice && !buttonText) {
         const showWavesPrice = ((firstRebirthPrice as integer) || 0) / 1e8;
-        const animalName = animalType.toLowerCase();
         defaultFooter.rebirthButton = {
             text: getButtonText({
                 animalType,
@@ -249,6 +386,7 @@ const Animal: FC<IProps> = (props) => {
                 rebirth: true,
             }),
             onClick: async () => {
+                handleButtonClick(); // Use centralized handler
                 handleReborn({
                     navigate,
                     generatePath,
@@ -266,11 +404,12 @@ const Animal: FC<IProps> = (props) => {
             },
         };
         defaultFooter.text = t('farming_tab.button_free_text');
-        defaultFooter.onClick = userHasStakingItems ? handleSend : handleBuyAndSend;
+        defaultFooter.onClick = userHasStakingItems ? wrappedHandleSend : wrappedHandleBuyAndSend;
     }
 
     return (
         <Component
+            key={`${assetId}-${animalType}`}
             className={className}
             secondSectionClassName={secondSectionClassName}
             isAuth={isAuth}
