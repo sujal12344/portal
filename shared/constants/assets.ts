@@ -166,4 +166,4 @@ export const ETH_DECIMALS: Record<keyof EthereumAssets, integer> = {
     TN: 18 as integer,
 };
 
-export const PRD_ONLY_ETH_ASSETS = ['SPICE', 'UNIT0', 'WAVES'];
+export const PRD_ONLY_ETH_ASSETS = ['SPICE', 'UNIT0', 'WAVES', 'EGG', 'TN'];
