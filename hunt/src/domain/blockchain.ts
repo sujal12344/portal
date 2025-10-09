@@ -35,7 +35,7 @@ export const transformDataEntryUpdates = (
     dataEntryUpdates: _waves_events_StateUpdate_DataEntryUpdate[],
 ): ContractDataUpdate[] => {
     return dataEntryUpdates.map(({ address, data_entry_before, data_entry }) => ({
-        address: base58Encode(address),
+        address: base58Encode(address as Uint8Array),
         key: data_entry.key,
         value: transformDataEntry(data_entry),
         oldValue: transformDataEntry(data_entry_before),

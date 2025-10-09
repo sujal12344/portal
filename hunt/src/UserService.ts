@@ -162,7 +162,13 @@ export class UserService {
                 !meta.metadata ||
                 meta.metadata !== 'invoke_script' ||
                 !meta?.invoke_script?.d_app_address ||
-                base58Encode(meta.invoke_script.d_app_address) !== configService.getValue('SKILL_TREE_DAPP')
+                base58Encode(
+                    Uint8Array.from(
+                        Buffer.isBuffer(meta.invoke_script.d_app_address)
+                            ? meta.invoke_script.d_app_address
+                            : Buffer.from(meta.invoke_script.d_app_address),
+                    ),
+                ) !== configService.getValue('SKILL_TREE_DAPP')
             ) {
                 continue;
             }

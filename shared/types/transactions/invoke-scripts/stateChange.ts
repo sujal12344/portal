@@ -1,5 +1,3 @@
-import { BinaryData } from '.';
-
 export type BinaryEntry = {
     key: string;
     type: 'binary';
