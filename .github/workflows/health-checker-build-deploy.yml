@@ -68,15 +68,39 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GH_TOKEN }}
-      -
-        name: Build and push
-        uses: docker/build-push-action@v6
-        with:
-          context: ./health-check
-          platforms: linux/amd64
-          push: true
-          tags: ghcr.io/waves-ducks-core/health-checker:latest
-          file: ./health-check/Dockerfile
+      container:
+      image: gcr.io/kaniko-project/executor:v1.23.2-debug # the kaniko image
+      - name: Build and Push Image to GHCR with kaniko
+        run: |
+          cat <<EOF > /kaniko/.docker/config.json
+          {
+            "auths": {
+              "ghcr.io": {
+                "auth": "$(echo -n "$GIT_USERNAME:$GIT_PASSWORD" | base64 -w0)"
+              }
+            }
+          }
+          EOF
+
+          /kaniko/executor --dockerfile="./health-check/Dockerfile" \
+            --context="${{ github.repositoryUrl }}#${{ github.ref }}#${{ github.sha }}"  \
+            --context-sub-path="./health-check" \
+            --destination="$IMAGE_NAME" \
+            ${{ env.KANIKO_CACHE_ARGS }} \
+        env: # needed to authenticate to github and download the repo
+          GIT_USERNAME: ${{ github.repository_owner }}
+          GIT_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
+          GH_REGISTRY: "ghcr.io"
+          IMAGE_NAME: "ghcr.io/waves-ducks-core/health-checker:latest"
+      #-
+      #  name: Build and push
+      #  uses: docker/build-push-action@v6
+      #  with:
+      #    context: ./health-check
+      #    platforms: linux/amd64
+      #    push: true
+      #    tags: ghcr.io/waves-ducks-core/health-checker:latest
+      #    file: ./health-check/Dockerfile
       - name: Bump version and push version tag
         uses: mathieudutour/github-tag-action@v6.2
         if: needs.check-changes.outputs.health-checker-has-changes == 'true'
