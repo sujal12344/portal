@@ -79,7 +79,7 @@ const LeftTabContent = ({ url, isClassEnabled }: LeftTabContentProps): JSX.Eleme
                         return (
                             <Link key={animal} className={st.breedingLinks} to={`/breeding/${animalName}`}>
                                 {`${t('breeding')} `}
-                                <span className={st.lowercase}>
+                                <span>
                                     <Trans i18nKey={`animals.${animalName}`.toLowerCase()} />
                                 </span>
                             </Link>
