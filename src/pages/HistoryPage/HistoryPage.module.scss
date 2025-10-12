@@ -50,14 +50,14 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 65px;
-    padding: 0 $desktop-padding;
+    min-height: 65px;
+    padding: 12px $desktop-padding;
     margin: 0 -#{$desktop-padding};
     border-bottom: 1px solid $border-color;
 
     @include media_1024() {
         font-size: $s-font-size;
-        height: auto;
+        min-height: auto;
         padding: 12px $mobile-padding;
     }
 
@@ -117,6 +117,7 @@
 .balanceWrapper {
     display: flex;
     flex-direction: column;
+    gap: 4px;
 
     .balanceItem {
         display: flex;
