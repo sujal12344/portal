@@ -7,6 +7,8 @@
     "connect_metamask": "Connect Metamask",
     "loading": "This process may take some minutes",
     "balance": "balance",
+    "max": "Max",
+    "no_balance_available": "No balance available",
     "swap_button": {
         "current_progress": "Current progress:",
         "process_1": "Swap {{amount}} {{token}}",
