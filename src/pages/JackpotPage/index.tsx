@@ -160,7 +160,7 @@ const JackpotPage = () => {
         <div className={styles.jackpotPageContainer}>
             <div className={styles.header}>
                 <h1 className={styles.title}>{t('jackpot.title')}</h1>
-                <div className={styles.searchBoxWrapper} style={{ display: 'flex', gap: 8 }}>
+                <div className={styles.searchBoxWrapper}>
                     <input
                         className={styles.searchBox}
                         type="text"

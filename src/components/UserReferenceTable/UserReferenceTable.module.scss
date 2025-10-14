@@ -1,48 +1,156 @@
 @import 'src/styles/mixins';
+
 .container {
-    border-top: 1px solid $border-color;
     color: $color-white;
+    margin: 30px 0;
+
+    @include media_768() {
+        margin: 20px 0;
+    }
 }
+
 .text {
     text-align: center;
+    font-size: 22px;
+    margin-bottom: 20px;
+    padding: 0 10px;
+
+    @include media_1024() {
+        font-size: 20px;
+    }
+
+    @include media_768() {
+        font-size: 18px;
+        margin-bottom: 15px;
+    }
+
+    @media (max-width: 480px) {
+        font-size: 16px;
+        margin-bottom: 12px;
+    }
 }
+
 .sectionTable {
-    display: flex;
+    width: 100%;
     padding: 22px 20px 28px;
     border-bottom: solid #353b47;
     border-width: 1px 0;
-    justify-content: center;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+
+    @include media_1024() {
+        padding: 20px 15px 25px;
+    }
 
     @include media_768() {
-        padding: 20px $mobile-padding;
+        padding: 15px $mobile-padding 20px;
+    }
+
+    @media (max-width: 480px) {
+        padding: 12px 5px 15px;
     }
 
     table {
-        width: 80%;
+        width: 100%;
+        min-width: 600px;
         border-collapse: collapse;
         font-size: 16px;
         border: 1px solid gray;
+        margin: 0 auto;
+
+        @include media_1024() {
+            font-size: 15px;
+            min-width: 550px;
+        }
+
+        @include media_768() {
+            font-size: 14px;
+            min-width: 500px;
+        }
+
+        @media (max-width: 480px) {
+            font-size: 12px;
+            min-width: 450px;
+        }
     }
 
     thead {
-        font-size: 24px;
+        font-size: 20px;
         font-family: 'Suisse Intl', 'Arial', sans-serif;
 
+        @include media_1024() {
+            font-size: 18px;
+        }
+
+        @include media_768() {
+            font-size: 16px;
+        }
+
+        @media (max-width: 480px) {
+            font-size: 14px;
+        }
+
         th {
-            width: fit-content;
-            padding: 10px;
+            padding: 12px 10px;
             border: 1px solid gray;
+            text-align: left;
+            white-space: nowrap;
+
+            @include media_768() {
+                padding: 10px 8px;
+            }
+
+            @media (max-width: 480px) {
+                padding: 8px 6px;
+            }
+
+            &:first-child {
+                width: 50px;
+                text-align: center;
+
+                @media (max-width: 480px) {
+                    width: 40px;
+                }
+            }
         }
     }
 
     tbody {
         tr {
             background-color: var(--color-dark-gray);
+
+            &:hover {
+                background-color: rgba(255, 255, 255, 0.05);
+            }
         }
     }
 
     td {
-        padding: 10px;
+        padding: 12px 10px;
         border: 1px solid gray;
+        word-break: break-word;
+
+        @include media_768() {
+            padding: 10px 8px;
+        }
+
+        @media (max-width: 480px) {
+            padding: 8px 6px;
+        }
+
+        &:first-child {
+            text-align: center;
+            font-weight: 500;
+        }
+
+        a {
+            color: #4a9eff;
+            text-decoration: none;
+            word-break: break-all;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
     }
 }

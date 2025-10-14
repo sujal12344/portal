@@ -3,32 +3,80 @@
 .container {
     border-top: 1px solid $border-color;
     color: $color-white;
+    max-width: 100%;
+    overflow-x: hidden;
+    padding: 0 $desktop-padding;
+
+    @include media_1024() {
+        padding: 0 15px;
+    }
+
+    @include media_768() {
+        padding: 0 $mobile-padding;
+    }
 }
 
 .content {
-    padding: 20px $desktop-padding 0;
-
-    @include media_768() {
-        padding: 20px $mobile-padding 0;
-    }
+    padding: 20px 0;
 }
+
 .group {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    gap: 20px;
+    margin: 30px 0;
+
+    @include media_768() {
+        gap: 15px;
+        margin: 20px 0;
+    }
 }
+
 .text {
     margin-bottom: 20px;
     text-align: center;
+    font-size: 24px;
+    line-height: 1.4;
+    padding: 0 10px;
+
+    @include media_1024() {
+        font-size: 22px;
+    }
+
+    @include media_768() {
+        font-size: 20px;
+        margin-bottom: 15px;
+    }
+
+    @media (max-width: 480px) {
+        font-size: 18px;
+        margin-bottom: 12px;
+    }
 }
 
 .button {
-    max-width: 50%;
-    margin-bottom: 40px;
+    max-width: 600px;
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 12px 24px;
+    font-size: 16px;
+
+    @include media_1024() {
+        max-width: 500px;
+        padding: 10px 20px;
+    }
+
     @include media_768() {
+        max-width: 100%;
         font-size: $m-font-size;
-        padding: 0;
+        padding: 10px 16px;
+    }
+
+    @media (max-width: 480px) {
+        font-size: 14px;
+        padding: 10px 12px;
     }
 }
 
@@ -36,20 +84,66 @@
     width: 100%;
     border: solid $border-color;
     border-width: 1px 0;
+    padding: 20px 0;
+    margin: 30px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    @include media_1024() {
+        padding: 18px 0;
+        margin: 25px 0;
+    }
+
     @include media_768() {
-        gap: 40px;
+        padding: 15px 0;
+        margin: 20px 0;
+        gap: 12px;
+    }
+
+    @media (max-width: 480px) {
+        padding: 12px 0;
+        margin: 15px 0;
+        gap: 10px;
+    }
+
+    h4 {
+        margin-bottom: 15px;
+
+        @include media_768() {
+            margin-bottom: 10px;
+        }
     }
 }
 
 .statsTitle {
     opacity: 1;
     margin-bottom: 8px;
+    font-size: 14px;
+
+    @include media_768() {
+        font-size: 13px;
+        margin-bottom: 6px;
+    }
+
+    @media (max-width: 480px) {
+        font-size: 12px;
+    }
 }
 
 .icon {
     height: 30px;
+    width: auto;
+
+    @include media_1024() {
+        height: 26px;
+    }
 
     @include media_768() {
         height: 24px;
+    }
+
+    @media (max-width: 480px) {
+        height: 20px;
     }
 }

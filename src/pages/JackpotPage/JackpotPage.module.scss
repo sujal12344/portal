@@ -15,6 +15,26 @@
     padding-bottom: 14px;
     border-bottom: 1px solid #2a303c;
     padding-left: 40px;
+    gap: 16px;
+    flex-wrap: wrap;
+
+    @media (max-width: 1024px) {
+        padding-left: 20px;
+        padding-right: 10px;
+    }
+
+    @media (max-width: 768px) {
+        padding-left: 10px;
+        padding-right: 0;
+        gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+        flex-direction: column;
+        align-items: flex-start;
+        padding-left: 0;
+        gap: 15px;
+    }
 }
 
 .title {
@@ -22,6 +42,18 @@
     font-weight: 600;
     color: #ffffff;
     margin: 0;
+
+    @media (max-width: 1024px) {
+        font-size: 20px;
+    }
+
+    @media (max-width: 768px) {
+        font-size: 18px;
+    }
+
+    @media (max-width: 480px) {
+        font-size: 16px;
+    }
 }
 
 .filters {
@@ -82,7 +114,7 @@
     cursor: pointer;
     position: relative;
     min-width: 120px;
-    margin-left: 8px;
+    flex-shrink: 0;
     transition:
         border-color 0.2s,
         background 0.2s;
@@ -98,11 +130,37 @@
     background-repeat: no-repeat;
     background-position: right 12px center;
     background-size: 18px 18px;
+
+    @media (max-width: 768px) {
+        padding: 8px 32px 8px 12px;
+        font-size: 14px;
+        min-width: 100px;
+        background-position: right 8px center;
+        background-size: 16px 16px;
+    }
+
+    @media (max-width: 640px) {
+        min-width: 90px;
+    }
+
+    @media (max-width: 480px) {
+        font-size: 13px;
+        padding: 8px 28px 8px 10px;
+        min-width: 80px;
+    }
 }
 
 .searchBoxWrapper {
     display: flex;
     justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+
+    @media (max-width: 640px) {
+        width: 100%;
+        justify-content: stretch;
+    }
 }
 
 .searchBox {
@@ -114,6 +172,7 @@
     color: #fff;
     font-size: 16px;
     transition: border-color 0.2s;
+    flex-shrink: 1;
 
     &::placeholder {
         color: #7a7a7a;
@@ -124,6 +183,27 @@
         outline: none;
         border-color: #2196f3;
         background: #23283a;
+    }
+
+    @media (max-width: 1024px) {
+        width: 280px;
+    }
+
+    @media (max-width: 768px) {
+        width: 220px;
+        padding: 8px 12px;
+        font-size: 14px;
+    }
+
+    @media (max-width: 640px) {
+        width: auto;
+        flex: 1;
+        min-width: 150px;
+    }
+
+    @media (max-width: 480px) {
+        font-size: 13px;
+        padding: 8px 10px;
     }
 }
 
