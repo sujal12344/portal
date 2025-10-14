@@ -13,6 +13,7 @@ export const ACHIEVEMENT_TYPES = {
     'valentine': { color: 'golden' },
     'hween23': { color: 'golden' },
     'hween24': { color: 'golden' },
+    'hween25': { color: 'golden' },
     'xmas23': { color: 'golden' },
     'xmas24': { color: 'golden' },
     'first': { color: 'platinum' },
