@@ -49,6 +49,7 @@ const AbstractArtefact: FC<IProps> = ({
     const { data: accountBoosters } = useFetchAccountBoosters(userAddress || '');
 
     let imgName: string | undefined = name;
+
     const defaultFooter = useMemo(() => {
         if (disabled) {
             return { disabled: getButtonDisabled({ disabled }) };

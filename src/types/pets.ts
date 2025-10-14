@@ -22,4 +22,5 @@ export const PETS_NAMES = {
     'ART-CUPID': 'CUPID',
     'ART-BUNNY': 'BUNNY',
     'ART-LAMB': 'LAMB',
+    'ART-GHOSTY': 'GHOSTY',
 };

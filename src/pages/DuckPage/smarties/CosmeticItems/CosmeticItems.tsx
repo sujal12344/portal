@@ -22,6 +22,7 @@ const CosmeticItems = ({ duckDetails }: { duckDetails: IDuckDetailsLocked }): JS
     const animalConnections = duckConnections ?? DEFAULT_CONNECTIONS;
 
     const connections = useConnections(AnimalType.DUCKS, animalConnections, usersCosmetics);
+
     const filteredConnections = connections.map((connection) => {
         if (connection.group === 'head') {
             return {

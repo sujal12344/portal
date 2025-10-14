@@ -19,7 +19,6 @@ const wrapper = ({
     y="0px"
     viewBox="${isLarge ? '0 0 510.24 595.28' : '0 0 368.5 368.5'}"
     xml:space="preserve"
-    fill="none"
 >
 <style type="text/css">
 ${styles}

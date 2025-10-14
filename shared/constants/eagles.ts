@@ -4,6 +4,7 @@ export const Eagles = {
     BBBBBBBB: { name: 'Blackie Beaks' },
     CCCCCCCC: { name: 'Wild Birdie' },
     DDDDDDDD: { name: 'Chip Feathers' },
+    WWWMUMMY: { name: 'Crest Mummy', unique: true },
     A: ['Ra', 't', 'ty', ' ', 'Ro', 'c', 'k', 'y'],
     B: ['Bl', 'a', 'ck', 'e', ' ', 'Be', 'a', 'ks'],
     C: ['W', 'i', 'ld', ' ', 'Bi', 'r', 'di', 'e'],
