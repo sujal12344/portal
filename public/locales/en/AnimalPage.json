@@ -49,7 +49,8 @@
                 "farming_power": "Farming power",
                 "total_claimed": "Total claimed",
                 "to_be_claimed": "To be claimed",
-                "estimated_earning": "Estimated earning"
+                "estimated_earning": "Estimated earning",
+                "mantle_boost": "Mantle boost"
             },
             "farming_data": {
                 "reward_type": "Reward Type: {{typeReward}}",
@@ -209,6 +210,22 @@
         "title": "Send to farming $vEGG",
         "important": "The duck is going to be locked forever in the smart contract. It will not be possible to unstake it!",
         "automatically_purchase": "vPerch will be purchased automatically.",
+        "farming_power": "Farming power",
+        "mantle_boost": {
+            "title": "Mantle boost",
+            "level": "Level {{level}}",
+            "boost": "Boost: {{boost}}%",
+            "multiplier": "{{multiplier}}x multiplier",
+            "farming_power_change": "Farming power: {{current}} → {{boosted}} (+{{increase}})",
+            "current_farming_power": "Current farming power: {{power}}",
+            "no_mantle_equipped": "No mantle equipped",
+            "boost_info": "Boost up to {{maxBoost}}% for max level",
+            "equip_mantle": "Equip mantle",
+            "success": {
+                "title": "Mantle equipped!",
+                "message": "Mantle {{mantleId}} has been successfully equipped on the duck!"
+            }
+        },
         "rules": {
             "title": "Rules",
             "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs/how-to-produce-veggs",
@@ -497,10 +514,96 @@
                 "text_2": "The mutant's FarmPower formula is the same as in Ducks Farms V2.",
                 "text_farm_explanation": "Mutants farm <span>$EGG/$SPICE</span> from the non-burning AMM pool based on their FarmPower.",
                 "text_spice": "<span>10% of the $SPICE </span> fed to Genesis ducklings goes to mutants.",
-                "text_other_assets": "<span>{{value}}% of the {{asset}} </span> spent by all users goes to farming mutants.",
-                "text_5": "<span>15% of vEGG</span> spent by all users goes to farming mutants.",
-                "text_feed_limit": "<span>50% of the boosted Feed limit</span> item by any user is allocated to mutants.",
-                "text_7": "<span>Mutariums Red and Golden cannot be purchased!</span> You can only obtain them through rebirth or by purchasing through the marketplace."
+                "text_other_assets": "<span>{{value}}% of the {{asset}} </span> spent by all users goes to farming mutants."
+            }
+        }
+    },
+    "chances": {
+        "phoenix": "Phoenix Jackpot duck",
+        "genesis": "Genesis duck",
+        "gene_artefact": "Free Gene Artefact",
+        "feed_5": "+5 Feed limit Artefact",
+        "feed_10": "+10 Feed limit Artefact",
+        "feed_15": "+15 Feed limit Artefact",
+        "feed_20": "+20 Feed limit Artefact",
+        "feed_25": "+25 Feed limit Artefact",
+        "feed_50": "+50 Feed limit Artefact",
+        "feed_100": "+100 Feed limit Artefact",
+        "feed_500": "+500 Feed limit Artefact",
+        "art_snake": "Snake pet",
+        "art_roboduck": "Roboduck pet",
+        "art_crown": "Crown",
+        "art_katana": "Katana",
+        "art_scepter": "Scepter",
+        "art_builtbody": "Built body",
+        "glasses": "AR Glasses",
+        "duckling": "{{ level }} $SPICE Duckling",
+        "duckling_one": "20% Duckling",
+        "duckling_two": "40% Duckling",
+        "duckling_three": "80% Duckling",
+        "perch": "Perch",
+        "art_fire_armour": "Fire Suit Armour",
+        "art_sledge": "Sledge",
+        "art_item_dupli": "Item Duplicator",
+        "art_gngr_bread": "Gingerbread",
+        "art_snowball": "Snowball",
+        "art_xmas_stble": "XMAS Stable",
+        "xmas_duck_23": "XMAS Duck 2023",
+        "art_mutarium_d": "Mutarium D",
+        "art_mutarium_g": "Mutarium G",
+        "art_east_helmet": "Easter Helmet",
+        "art_fire_shield": "Fire Suit Shield",
+        "art_fire_tail": "Fire Suit Tail",
+        "beach": "Beach",
+        "beach_d": "Beach D",
+        "beach_s": "Beach S",
+        "beach_r": "Beach R",
+        "beach_g": "Beach G",
+        "garage": "Garage",
+        "vperch": "Vprech",
+        "turtle_genesis": "Turtle Genesis",
+        "art_cracker": "Nutcracker",
+        "xmas_turtle_23": "XMAS Turtle 2023",
+        "docking": "Docking",
+        "docking_a": "Docking A",
+        "docking_b": "Docking B",
+        "docking_c": "Docking C",
+        "docking_d": "Docking D",
+        "genesis_duck": "Genesis Duck",
+        "genesis_turtle": "Genesis Turtle",
+        "genesis_feline": "Genesis Feline",
+        "genesis_canine": "Genesis Canine",
+        "genesis_eagle": "Genesis Eagle",
+        "art_free_gene": "Free Gene Artefact",
+        "art_fix_gene": "Fix Gene Artefact",
+        "art_potion": "Potion",
+        "art_mirror": "Mirror",
+        "battleground": "Battleground",
+        "battleground_a": "Battleground A",
+        "battleground_b": "Battleground B",
+        "battleground_c": "Battleground C",
+        "battleground_d": "Battleground D"
+    },
+    "vegg_farming": {
+        "mantle_boost": {
+            "title": "Mantle Boost",
+            "current_mantle": "Current Mantle",
+            "level": "Level {{level}}",
+            "boost": "+{{boost}}% Farming Power",
+            "no_mantle_equipped": "No mantle equipped",
+            "boost_info": "Equip a mantle to boost farming power up to +{{maxBoost}}%",
+            "equip_mantle": "Equip Mantle",
+            "change_mantle": "Change Mantle",
+            "select_mantle": "Select Mantle",
+            "select_mantle_description": "Choose a mantle from your inventory to equip on this duck for farming power boost.",
+            "no_mantles_available": "No mantles available in your inventory.",
+            "enter_mantle_id": "Enter mantle ID to equip:",
+            "success": {
+                "title": "Mantle Equipped!",
+                "message": "Successfully equipped mantle {{mantleId}}"
+            },
+            "error": {
+                "message": "Failed to equip mantle. Please try again."
             }
         }
     }

@@ -334,27 +334,29 @@ const PortfolioItemCard = ({
         if (itemType === 'mantles') {
             return (
                 <>
-                    {reduceListItemsWar(params).map(
-                        ({ assetId, count, artefact }) =>
-                            count > 0 && (
-                                <FreeMantle
-                                    key={assetId}
-                                    artefact={artefact}
-                                    num={count}
-                                    onMantleUpgraded={() => setClaimedNftsId(`${artefact.id} ${artefact.level}`)} // add here a show success message (component)
-                                    onClick={() =>
-                                        onClick
-                                            ? onClick()
-                                            : handleOpenModalDefault(
-                                                  AnimalType.DUCKS,
-                                                  ModalConfigsFilterActions.MANTLE,
-                                                  artefact.id,
-                                              )
-                                    }
-                                    updateState={setClaimedNftsId}
-                                />
-                            ),
-                    )}
+                    {reduceListItemsWar(params)
+                        .filter(({ artefact }) => !artefact.blacklisted)
+                        .map(
+                            ({ assetId, count, artefact }) =>
+                                count > 0 && (
+                                    <FreeMantle
+                                        key={assetId}
+                                        artefact={artefact}
+                                        num={count}
+                                        onMantleUpgraded={() => setClaimedNftsId(`${artefact.id} ${artefact.level}`)}
+                                        onClick={() =>
+                                            onClick
+                                                ? onClick()
+                                                : handleOpenModalDefault(
+                                                      AnimalType.DUCKS,
+                                                      ModalConfigsFilterActions.MANTLE,
+                                                      artefact.id,
+                                                  )
+                                        }
+                                        updateState={setClaimedNftsId}
+                                    />
+                                ),
+                        )}
                 </>
             );
         }

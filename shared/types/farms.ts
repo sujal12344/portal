@@ -90,6 +90,8 @@ export type IFarmingEntriesV2 = {
     lastCheckInterest: integer;
     claimed: integer;
     perchColor?: string;
+    mantleId?: string;
+    mantleLevel?: integer;
 };
 export interface IFarmingGlobalsMutants {
     SPICE: {
@@ -140,6 +142,7 @@ export interface IFarmingParamsV2 {
     farmingPower: integer;
     globalFarmingPower: number;
     globalLastCheck: number;
+    mantleBoost?: number;
 }
 export interface IFarmingParamsV3 {
     farmingPower: number;
@@ -152,4 +155,7 @@ export interface IFarmingDetailsV2 {
     toClaim: number;
     farmingPower?: number;
     perchColor?: string;
+    mantleId?: string;
+    mantleLevel?: integer;
+    mantleBoost?: number;
 }

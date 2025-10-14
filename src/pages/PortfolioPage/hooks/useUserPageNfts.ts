@@ -135,11 +135,17 @@ function useUserPageNfts<
     };
 
     const fetchNfts = async () => {
-        if (Array.isArray(nftType)) {
-            const allResults = await Promise.all(nftType.map(async (type) => fetchNftsByType(type)));
-            return allResults.flat();
-        } else {
-            return fetchNftsByType(nftType);
+        try {
+            if (Array.isArray(nftType)) {
+                const allResults = await Promise.all(nftType.map(async (type) => fetchNftsByType(type)));
+                return allResults.flat() || [];
+            } else {
+                const result = await fetchNftsByType(nftType);
+                return result || [];
+            }
+        } catch (error) {
+            console.error('Error fetching NFTs in useUserPageNfts:', error);
+            return [];
         }
     };
 

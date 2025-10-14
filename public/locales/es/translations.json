@@ -103,6 +103,13 @@
         "joined_referrals": "Referidos unidos",
         "reward": "Tu recompensa"
     },
+    "vegg_farming": {
+        "mantle_boost": {
+            "success": {
+                "message": "Manto equipado exitosamente."
+            }
+        }
+    },
     "duck": {
         "rarity": "Rareza: ",
         "capacity": "Capacidad: ",

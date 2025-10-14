@@ -1,5 +1,6 @@
 import { getAddress } from '$shared/domain/constants';
 import type { CacheApi } from '$shared/types';
+import axios from 'axios';
 
 import { assetIdAsFloat } from '../utils';
 
@@ -21,3 +22,22 @@ export const onFarming = ({ locks }: { locks: CacheApi.Lock[] }): boolean =>
 
 export const onVeggFarming = ({ locks }: { locks: CacheApi.Lock[] }): boolean =>
     locks.some(({ dApp }) => VEGG_FARMING_SCS.includes(dApp));
+
+export const getMantleId = async (duckId: string, queryMantleId?: string | null): Promise<string | null> => {
+    const VEGG_FARMING_DAPP_ADDRESS = getAddress('VEGG_FARMING_DAPP');
+    const mantleKey = `${duckId}_mantleId`;
+    const CACHE_READER_URL = process.env.CACHE_READER_URL || 'https://cache.staging.wavesducks.com';
+
+    if (queryMantleId && queryMantleId.trim()) {
+        return queryMantleId.trim();
+    }
+
+    try {
+        const cacheUrl = `${CACHE_READER_URL}/addresses/data/${VEGG_FARMING_DAPP_ADDRESS}?key=${mantleKey}`;
+        const { data } = await axios.get<Array<{ key: string; value: string }>>(cacheUrl);
+        const entry = Array.isArray(data) ? data[0] : null;
+        if (entry?.value) {
+            return entry.value;
+        }
+    } catch (error) {}
+};

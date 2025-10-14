@@ -4072,6 +4072,41 @@ class AuthenticationService {
     private isMutant(name: string) {
         return /(MTNT-)([A-z]{16})-([A-z]{2})/.test(name);
     }
+
+    wearMantle = async (authType: string, assetId: string, mantleId: string, extraFee: number) => {
+        if (authType === KEEPER_LOGIN && !(KEEPER_LOGIN in this.signer)) {
+            this.signer[KEEPER_LOGIN] = new Signer({ NODE_URL });
+            await this.signer[KEEPER_LOGIN].setProvider(new ProviderKeeper());
+        } else {
+            await this.init(authType);
+        }
+
+        const txOptions = {
+            type: 16,
+            dApp: VEGG_FARMING_DAPP_ADDRESS,
+            call: {
+                function: 'wearMantle',
+                args: [
+                    {
+                        type: 'string',
+                        value: assetId,
+                    },
+                    {
+                        type: 'string',
+                        value: mantleId,
+                    },
+                ],
+            },
+            payment: [
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
+                },
+            ],
+        };
+
+        return this.doSign(authType, txOptions);
+    };
 }
 
 export default AuthenticationService;

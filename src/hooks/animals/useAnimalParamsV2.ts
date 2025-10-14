@@ -62,7 +62,8 @@ const useAnimalParams = (
 
     return useQuery({
         queryKey: animalParamsQueryKey(assetId, String(connections), String(locks), String(cacheTs)),
-        queryFn: () => (animalService as AllAnimalServices).getAnimalParameters(name, assetId, connections, locks),
+        queryFn: () =>
+            (animalService as AllAnimalServices).getAnimalParameters(name, assetId, connections, locks, cacheTs),
         enabled: (!!assetId || !!name) && !!animalsType,
         staleTime: ONE_HOUR,
         gcTime: ONE_HOUR,

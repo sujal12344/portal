@@ -17,7 +17,7 @@ import type { CacheApi, DuckConnections } from '$shared/types';
 import { limit } from '$shared/utils';
 
 import { getCanineColor, onFarmingCanines } from '../domain/canines';
-import { getDruckParam, getDuckColor, onFarming, onVeggFarming } from '../domain/ducks';
+import { getDruckParam, getDuckColor, getMantleId, onFarming, onVeggFarming } from '../domain/ducks';
 import { getFelineColor, onFarmingFelines } from '../domain/felines';
 import { getMutantColor, onFarmingMutants } from '../domain/mutants';
 import { getTurtleColor, onFarmingTurtles } from '../domain/turtles';
@@ -32,6 +32,7 @@ import { parseBoolean, parseString } from '../utils/parsers';
 const WORLD = {
     [getAddress('HUNT_DAPP')]: Worlds.Hunt,
     [getAddress('MANTLE_DAPP')]: Worlds.Wars,
+    [getAddress('VEGG_FARMING_DAPP')]: Worlds.VeggFarming,
 };
 
 const imageRoutes = express.Router();
@@ -72,6 +73,8 @@ const generateDucksImage = async (duckName: string, params: ParsedQs): Promise<s
         world = Worlds.Wars;
     } else if (params.world === 'hunt') {
         world = Worlds.Hunt;
+    } else if (params.world === 'vegg') {
+        world = Worlds.VeggFarming;
     }
 
     return generator.generateDuckFromGenotype(genotype, {
@@ -269,7 +272,7 @@ const generateBullsImage = async (bullName: string, params: ParsedQs): Promise<s
 
 const isMutarium = (name: string): boolean => name.startsWith('ART-MUTARIUM');
 
-const getWorld = (locks: CacheApi.Lock[]): Worlds => {
+const getWorld = async (locks: CacheApi.Lock[]): Promise<Worlds> => {
     const lock = locks.find(({ dApp }) => dApp in WORLD);
     return WORLD[lock?.dApp] ?? Worlds.None;
 };
@@ -353,7 +356,17 @@ imageRoutes.get('/ducks/:assetId.:type', async (req: express.Request, res: expre
         const perchColor = determinePerchColor(duck);
 
         const druck = getDruckParam(assetId);
-        const world = getWorld(duckLocks);
+        let world = await getWorld(duckLocks);
+
+        if (world === Worlds.VeggFarming) {
+            const mantleIdFromQuery = req.query.mantleId?.toString();
+            const mantleIdFromDuck = (duck as any).mantleId || (duck as any).artefacts?.mantle?.id; // Cache Fallback
+            const mantleId = mantleIdFromQuery || mantleIdFromDuck || (await getMantleId(assetId, mantleIdFromQuery));
+
+            if (!mantleId) {
+                world = Worlds.None;
+            }
+        }
 
         const svgBody = generator.generateDuckFromGenotype(genotype, {
             perchColor,
@@ -364,7 +377,8 @@ imageRoutes.get('/ducks/:assetId.:type', async (req: express.Request, res: expre
         });
         await render(svgBody, type, res);
     } catch (e) {
-        return res.status(404).send(e.message);
+        res.status(404).send(e.message);
+        return;
     }
 });
 
@@ -397,7 +411,8 @@ imageRoutes.get('/turtles/:assetId.:type', async (req: express.Request, res: exp
 
         await render(svgBody, type, res);
     } catch (e) {
-        return res.status(404).send(e.message);
+        res.status(404).send(e.message);
+        return;
     }
 });
 
@@ -428,7 +443,8 @@ imageRoutes.get('/mutants/:assetId.:type', async (req: express.Request, res: exp
 
         await render(svgBody, type, res);
     } catch (e) {
-        return res.status(404).send(e.message);
+        res.status(404).send(e.message);
+        return;
     }
 });
 
@@ -461,7 +477,8 @@ imageRoutes.get('/felines/:assetId.:type', async (req: express.Request, res: exp
 
         await render(svgBody, type, res);
     } catch (e) {
-        return res.status(404).send(e.message);
+        res.status(404).send(e.message);
+        return;
     }
 });
 
@@ -494,7 +511,8 @@ imageRoutes.get('/canines/:assetId.:type', async (req: express.Request, res: exp
 
         await render(svgBody, type, res);
     } catch (e) {
-        return res.status(404).send(e.message);
+        res.status(404).send(e.message);
+        return;
     }
 });
 
@@ -530,7 +548,8 @@ imageRoutes.get('/eagles/:assetId.:type', async (req: express.Request, res: expr
 
         await render(svgBody, type, res);
     } catch (e) {
-        return res.status(404).send(e.message);
+        res.status(404).send(e.message);
+        return;
     }
 });
 
@@ -566,7 +585,8 @@ imageRoutes.get('/bulls/:assetId.:type', async (req: express.Request, res: expre
 
         await render(svgBody, type, res);
     } catch (e) {
-        return res.status(404).send(e.message);
+        res.status(404).send(e.message);
+        return;
     }
 });
 
@@ -595,7 +615,8 @@ imageRoutes.get('/ducklings/:assetId.:type', async (req: express.Request, res: e
 
         await render(svgBody, type, res);
     } catch (e) {
-        return res.status(404).send(e.message);
+        res.status(404).send(e.message);
+        return;
     }
 });
 
@@ -613,7 +634,8 @@ imageRoutes.get('/items/:assetId.:type', async (req: express.Request, res: expre
 
         await render(svgBody, type, res);
     } catch (e) {
-        return res.status(404).send(e.message);
+        res.status(404).send(e.message);
+        return;
     }
 });
 
@@ -691,9 +713,11 @@ imageRoutes.get('/images/:name.:type', async (req: express.Request, res: express
             svgBody = await getSvg(name, req.query);
         }
 
-        return await render(svgBody, type, res);
+        await render(svgBody, type, res);
+        return;
     } catch (e) {
-        return res.status(404).send(e.message);
+        res.status(404).send(e.message);
+        return;
     }
 });
 

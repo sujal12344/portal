@@ -648,12 +648,18 @@ abstract class CommonDucksService {
         name: string,
         connections: Omit<DuckConnection, 'duckId'>[],
         locks: NftLocks[],
-        params: { filter?: 'grayscale' } = {},
+        params: { filter?: 'grayscale'; cacheTs?: number } = {},
     ) => {
         const payload = { name, connections, locks, filter: params.filter };
         const encodedPayload = encodeBase64(payload);
 
-        return `${this.IMAGES_SERVICE_URL}/api/ducks/${assetId}.svg?data=${encodedPayload}`;
+        const baseUrl = `${this.IMAGES_SERVICE_URL}/api/ducks/${assetId}.svg?data=${encodedPayload}`;
+
+        if (params.cacheTs) {
+            return `${baseUrl}&t=${params.cacheTs}`;
+        }
+
+        return baseUrl;
     };
 
     /**
@@ -798,6 +804,7 @@ abstract class CommonDucksService {
         assetId: string,
         connections: Omit<DuckConnection, 'duckId'>[],
         locks: NftLocks[],
+        cacheTs?: number,
     ): IAnimalsParamsFromGenotype => {
         const [, genoType, generationColor] = name.split('-');
         const generation = generationColor[0];
@@ -811,7 +818,7 @@ abstract class CommonDucksService {
             : { name: generation, number: 'N/A', color: 'bg-inverse' };
 
         const animalDetails = {
-            image: this.getAnimalImageByData(assetId, name, connections, locks),
+            image: this.getAnimalImageByData(assetId, name, connections, locks, { cacheTs }),
             name: this.getDuckNameFromGene(genoType),
         };
         const fullColor = DUCK_COLORS[color];

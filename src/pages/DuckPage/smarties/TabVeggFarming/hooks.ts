@@ -68,7 +68,7 @@ const useVeggFarmingHandlers = (): { handleSend: () => void; handleBuyAndSend: (
     });
 
     const handleBuyAndSend = useEffectiveCallback(async () => {
-        if (!vPerchPriceInfo?.vPerchPriceForUser) {
+        if (!vPerchPriceInfo?.price) {
             return;
         }
 
@@ -77,7 +77,7 @@ const useVeggFarmingHandlers = (): { handleSend: () => void; handleBuyAndSend: (
                 authService.buyVPerch,
                 authType,
                 perchColorLetter,
-                vPerchPriceInfo.vPerchPriceForUser as integer,
+                vPerchPriceInfo.price as integer,
                 extraFee,
             );
 

@@ -49,7 +49,8 @@
                 "farming_power": "Poder de farming",
                 "total_claimed": "Total reclamado",
                 "to_be_claimed": "Por reclamar",
-                "estimated_earning": "Ganancia estimada"
+                "estimated_earning": "Ganancia estimada",
+                "mantle_boost": "Aumento del manto"
             },
             "farming_data": {
                 "reward_type": "Tipo de recompensa: {{typeReward}}",
@@ -209,6 +210,22 @@
         "title": "Enviar a farming $vEGG",
         "important": "El pato quedará bloqueado para siempre en el contrato inteligente. ¡No será posible desbloquearlo!",
         "automatically_purchase": "vPerch se comprará automáticamente.",
+        "farming_power": "Poder de farming",
+        "mantle_boost": {
+            "title": "Aumento del manto",
+            "level": "Nivel {{level}}",
+            "boost": "Aumento: {{boost}}%",
+            "multiplier": "{{multiplier}}x multiplicador",
+            "farming_power_change": "Poder de farming: {{current}} → {{boosted}} (+{{increase}})",
+            "current_farming_power": "Poder de farming actual: {{power}}",
+            "no_mantle_equipped": "Manto no equipado",
+            "boost_info": "Aumento hasta {{maxBoost}}% para nivel máximo",
+            "equip_mantle": "Equipar manto",
+            "success": {
+                "title": "¡Manto equipado!",
+                "message": "¡El manto {{mantleId}} se ha equipado exitosamente en el pato!"
+            }
+        },
         "rules": {
             "title": "Reglas",
             "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs/how-to-produce-veggs",

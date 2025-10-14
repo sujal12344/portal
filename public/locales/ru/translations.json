@@ -103,6 +103,13 @@
         "joined_referrals": "Присоединившиеся рефералы",
         "reward": "Ваша награда"
     },
+    "vegg_farming": {
+        "mantle_boost": {
+            "success": {
+                "message": "Мантия успешно экипирована."
+            }
+        }
+    },
     "duck": {
         "rarity": "Редкость: ",
         "capacity": "Вместимость: ",

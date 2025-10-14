@@ -13,3 +13,13 @@
     font-size: 14px;
     font-weight: 500;
 }
+
+.duckCardFooter {
+    border-top: 1px solid var(--color-grey);
+    color: var(--color-grey);
+}
+
+.duckCardFooter:hover {
+    cursor: pointer;
+    background-color: var(--color-blue);
+}

@@ -49,7 +49,8 @@
                 "farming_power": "Сила фермы",
                 "total_claimed": "Всего получено",
                 "to_be_claimed": "К получению",
-                "estimated_earning": "Ожидаемый доход"
+                "estimated_earning": "Ожидаемый доход",
+                "mantle_boost": "Усиление мантии"
             },
             "farming_data": {
                 "reward_type": "Тип награды: {{typeReward}}",
@@ -209,6 +210,22 @@
         "title": "Отправить на ферму $vEGG",
         "important": "Утка будет навсегда заблокирована в смарт-контракте. Отозвать её будет невозможно!",
         "automatically_purchase": "vPerch будет куплен автоматически.",
+        "farming_power": "Сила фермы",
+        "mantle_boost": {
+            "title": "Усиление мантии",
+            "level": "Уровень {{level}}",
+            "boost": "Усиление: {{boost}}%",
+            "multiplier": "{{multiplier}}x множитель",
+            "farming_power_change": "Сила фермы: {{current}} → {{boosted}} (+{{increase}})",
+            "current_farming_power": "Текущая сила фермы: {{power}}",
+            "no_mantle_equipped": "Мантия не надета",
+            "boost_info": "Усиление до {{maxBoost}}% для максимального уровня",
+            "equip_mantle": "Надеть мантию",
+            "success": {
+                "title": "Мантия надета!",
+                "message": "Мантия {{mantleId}} успешно надета на утку!"
+            }
+        },
         "rules": {
             "title": "Правила",
             "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs/how-to-produce-veggs",
