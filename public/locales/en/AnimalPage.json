@@ -398,7 +398,9 @@
             "battleground_a": "Battleground A",
             "battleground_b": "Battleground B",
             "battleground_c": "Battleground C",
-            "battleground_d": "Battleground D"
+            "battleground_d": "Battleground D",
+            "art_hwerase": "Witchcraft Rebirth",
+            "art_hwrescue": "Witchcraft Protection"
         }
     },
     "farming_tab": {

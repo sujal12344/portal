@@ -53,6 +53,8 @@ const itemNames = {
     'ART-FREEGENE': 'Free Gene',
     'ART-FIXGENE': 'Fix Gene',
     'ART-POTION': 'Potion',
+    'ART-HWERASE': 'Witchcraft Rebirth',
+    'ART-HWRESCUE': 'Witchcraft Protection',
 };
 
 const RebirthPreview: React.FC<IRebirthPreview> = ({ rebirthType, prize, rebirthDetails, giftDouble }) => {
@@ -63,6 +65,7 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ rebirthType, prize, rebirth
     const [img1, setImg1] = useState('');
     const [bg, setBg] = useState({ type: '', color: '' });
     const [bg1, setBg1] = useState({ type: '', color: '' });
+    const [bonusItemName, setBonusItemName] = useState<string | undefined>(undefined);
     const animalType = rebirthType.split('-')[1].toUpperCase() as AnimalType;
     const serviceMap = {
         [AnimalType.DUCKS]: ducksService,
@@ -86,13 +89,28 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ rebirthType, prize, rebirth
     };
 
     useEffect(() => {
+        const fetchBonusItem = async () => {
+            if (rebirthDetails.bonusItem && !rebirthDetails.win1) {
+                try {
+                    const bonusAssetDetails = await artefactService.fetchOneArtefactDetails(rebirthDetails.bonusItem);
+                    if (bonusAssetDetails && bonusAssetDetails.name) {
+                        setBonusItemName(bonusAssetDetails.name);
+                    }
+                } catch (err) {
+                    console.error('[RebirthPreview] Error fetching bonus item details:', err);
+                }
+            }
+        };
+        fetchBonusItem();
+    }, [rebirthDetails.bonusItem, rebirthDetails.win1]);
+
+    useEffect(() => {
         let itemName = '';
         let itemImg = '';
         let itemBg = { type: '', color: '' };
         const prizeRebirth = (prize, imageFunction, char, type) => {
             if (prize) {
                 const itemNameArr = prize.split(char);
-
                 const itemNamePrize = itemNameArr ? itemNameArr[itemNameArr.length - 1].toUpperCase() : itemNameArr[0];
                 try {
                     const itemImg = type ? imageFunction(type, itemNamePrize) : imageFunction(itemNamePrize);
@@ -352,8 +370,13 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ rebirthType, prize, rebirth
 
         const getResult = async () => {
             const primaryResult = await getPrize(prize, rebirthDetails.result, giftDouble);
-            const secundaryResult = giftDouble
-                ? await getPrize(rebirthDetails.win1, rebirthDetails.result1, giftDouble, true)
+
+            const secondaryPrize = rebirthDetails.win1 || bonusItemName;
+            const secondaryResult = rebirthDetails.result1 || rebirthDetails.bonusItem;
+            const shouldFetchSecondary = giftDouble || secondaryPrize;
+
+            const secundaryResult = shouldFetchSecondary
+                ? await getPrize(secondaryPrize, secondaryResult, giftDouble, true)
                 : null;
 
             if (primaryResult || secundaryResult) {
@@ -371,7 +394,7 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ rebirthType, prize, rebirth
         };
         getResult();
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [rebirthType, giftDouble, prize, rebirthDetails, rebirthDetails.result, animalService]);
+    }, [rebirthType, giftDouble, prize, rebirthDetails, rebirthDetails.result, animalService, bonusItemName]);
     const animalProps = bg?.type ? ANIMAL_PROPERTIES[bg.type] : undefined;
     const animalProps1 = bg1?.type ? ANIMAL_PROPERTIES[bg1.type] : undefined;
     const bgColor = animalProps?.colors[bg.color];
@@ -386,10 +409,11 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ rebirthType, prize, rebirth
                     {itemNames[name] || name}
                 </Title>
             </div>
-            {giftDouble && name1 !== '' && (
+            {name1 !== '' && (
                 <div className={st.imageContainer} style={{ background: `#${bgColor1}` }}>
                     <img className={st.rebirthImage} src={img1} alt={name1} />
                     <Title size="h2" className={st.title}>
+                        {(rebirthDetails.win1 || rebirthDetails.bonusItem) && 'Bonus: '}
                         {itemNames[name1] || name1}
                     </Title>
                 </div>

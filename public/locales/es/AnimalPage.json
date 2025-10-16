@@ -398,7 +398,9 @@
             "battleground_a": "Campo de batalla A",
             "battleground_b": "Campo de batalla B",
             "battleground_c": "Campo de batalla C",
-            "battleground_d": "Campo de batalla D"
+            "battleground_d": "Campo de batalla D",
+            "art_hwerase": "Renacimiento de Brujería",
+            "art_hwrescue": "Protección de Brujería"
         }
     },
     "farming_tab": {

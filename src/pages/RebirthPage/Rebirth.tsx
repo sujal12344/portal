@@ -105,10 +105,23 @@ const RebirthPage = (): JSX.Element => {
 
             const rebirthData = await animalRebirthService[animalType].getRebirthByAssetOnAddress(userAddress, nftId);
 
+            if (rebirthData && rebirthData.bonusItem && !rebirthData.win1) {
+                try {
+                    const bonusAssetDetails = await artefactService.fetchOneArtefactDetails(rebirthData.bonusItem);
+                    if (bonusAssetDetails && bonusAssetDetails.name) {
+                        rebirthData.win1 = bonusAssetDetails.name;
+                        rebirthData.result1 = rebirthData.bonusItem;
+                    }
+                } catch (err) {
+                    console.error('[Rebirth] Error fetching bonus item details:', err);
+                }
+            }
+
             if (rebirthData?.win) {
                 const swal = withReactContent(Swal);
+                const animalName = singularize(t(`animals.${animalType?.toLocaleLowerCase()}s`));
                 openSwalWrapper(SwalType.Simple, {
-                    title: 'Congratulations',
+                    title: `Congratulations! Your ${animalName} rebirth gave you:`,
                     html: (
                         <RebirthPreview
                             prize={rebirthData?.win}

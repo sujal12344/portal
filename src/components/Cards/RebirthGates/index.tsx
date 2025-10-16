@@ -90,8 +90,9 @@ const RebirthGates: FC<IProps> = ({ assetId, animalType, onRebirthClaim }) => {
                 assetId,
             );
             if (rebirthData?.win) {
+                const animalName = singularize(t(`animals.${animalType?.toLocaleLowerCase()}s`));
                 openSwalWrapper(SwalType.Simple, {
-                    title: 'Congratulations',
+                    title: `Congratulations! Your ${animalName} rebirth gave you:`,
                     html: (
                         <RebirthPreview
                             prize={rebirthData?.win}

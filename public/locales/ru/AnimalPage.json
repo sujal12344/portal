@@ -398,7 +398,9 @@
             "battleground_a": "Поле битвы A",
             "battleground_b": "Поле битвы B",
             "battleground_c": "Поле битвы C",
-            "battleground_d": "Поле битвы D"
+            "battleground_d": "Поле битвы D",
+            "art_hwerase": "Возрождение Колдовства",
+            "art_hwrescue": "Защита от Колдовства"
         }
     },
     "farming_tab": {
