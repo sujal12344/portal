@@ -28,13 +28,15 @@ const WalletSection: React.FC<WalletSectionProps> = ({ from, to, isLoading, onSw
                 <p>{t('from')}</p>
                 <WalletInput logo={from.logo} value={from.address} />
             </div>
+            <div className={st.switchButtonContainer}>
+                <Button onClick={onSwitchWallets} shape="rounded" disabled={isLoading} className={st.switchButton}>
+                    ↕
+                </Button>
+            </div>
             <div className={st.inputContainer}>
                 <p>{t('to')}</p>
                 <WalletInput logo={to.logo} value={to.address} />
             </div>
-            <Button onClick={onSwitchWallets} shape="rounded" disabled={isLoading}>
-                {t('switch')}
-            </Button>
         </div>
     );
 };

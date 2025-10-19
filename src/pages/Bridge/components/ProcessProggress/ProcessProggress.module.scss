@@ -86,3 +86,37 @@
         animation-delay: 0.4s;
     }
 }
+
+@media (max-width: 768px) {
+    .progressStatus {
+        width: 22px;
+        height: 22px;
+        font-size: 0.85rem;
+    }
+
+    .progressContainer {
+        gap: 16px;
+    }
+
+    .dootContainer {
+        gap: 8px;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .progressStatus {
+        width: 20px;
+        height: 20px;
+        font-size: 0.75rem;
+    }
+
+    .progressContainer {
+        gap: 12px;
+    }
+
+    .dootContainer {
+        gap: 6px;
+        font-size: 0.85rem;
+    }
+}

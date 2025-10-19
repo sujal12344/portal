@@ -863,9 +863,7 @@ class AuthenticationService {
 
         if (await this.getIsCollectiveFarm()) {
             //TODO
-            console.log('triggering sign data');
             const marketSignData = await this.getMarketSignData(nftId, animalType);
-            console.log('sign data', marketSignData);
             dappAddress = MARKETPLACE_PROXY_ADDRESS;
             dappArgs = [
                 { type: 'string', value: functionToCall },
@@ -4006,7 +4004,6 @@ class AuthenticationService {
         if (animalType && Object.values(AnimalType).includes(animalType)) {
             assetData = (await axios.get(`${API_URL}/v2/${animalType.toLowerCase()}s/${assetId}`)).data.entity;
         } else {
-            console.log('hitting default');
             assetData = (await axios.get(`${API_URL}/v1/ducks/nft/${assetId}`)).data;
         }
 

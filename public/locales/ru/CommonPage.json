@@ -3,7 +3,9 @@
         "select": "Выбрать",
         "cancel": "Отмена",
         "loading": "Загрузка",
-        "close": "Закрыть"
+        "close": "Закрыть",
+        "transaction_fee": "Комиссия за транзакцию",
+        "are_you_sure": "Вы уверены?"
     },
     "animals": {
         "ducks": "Утки",

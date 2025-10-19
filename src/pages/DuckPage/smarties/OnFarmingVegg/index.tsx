@@ -88,6 +88,7 @@ const OnFarmingVegg: FC<{ owner: string }> = ({ owner }) => {
                 baseFarmingPower={data.veggFarmingPower}
                 onWearMantle={handleOpenMantleSelector}
                 isOwner={isOwnedByCurrentAddress}
+                isLoadingMantle={isCheckingMantle}
             />
 
             {isOwnedByCurrentAddress && (

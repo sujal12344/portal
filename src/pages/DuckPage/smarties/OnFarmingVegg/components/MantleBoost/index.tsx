@@ -17,9 +17,17 @@ interface MantleBoostProps {
     baseFarmingPower?: number;
     onWearMantle?: () => void;
     isOwner: boolean;
+    isLoadingMantle?: boolean;
 }
 
-const MantleBoost: React.FC<MantleBoostProps> = ({ mantleId, mantleLevel, mantleBoost, baseFarmingPower, isOwner }) => {
+const MantleBoost: React.FC<MantleBoostProps> = ({
+    mantleId,
+    mantleLevel,
+    mantleBoost,
+    baseFarmingPower,
+    isOwner,
+    isLoadingMantle,
+}) => {
     const { t } = useTranslation('AnimalPage');
     const { handleOpenMantleSelector, handleCloseMantleSelector, handleSelectMantle, isMantleSelectorOpen } =
         useMantleHandlers();
@@ -39,7 +47,15 @@ const MantleBoost: React.FC<MantleBoostProps> = ({ mantleId, mantleLevel, mantle
             </Title>
 
             <div className={st.boostInfo}>
-                {mantleId ? (
+                {isLoadingMantle ? (
+                    <div className={st.loading}>
+                        <Text>
+                            {t('vegg_farming_tab.mantle_boost.checking_mantle', {
+                                defaultValue: 'Checking mantle status...',
+                            })}
+                        </Text>
+                    </div>
+                ) : mantleId ? (
                     <>
                         <div className={st.mantleDetails}>
                             <Text>{t('vegg_farming_tab.mantle_boost.level', { level: mantleLevel || 0 })}</Text>
@@ -82,7 +98,7 @@ const MantleBoost: React.FC<MantleBoostProps> = ({ mantleId, mantleLevel, mantle
                 )}
             </div>
 
-            {isOwner && !mantleId && (
+            {isOwner && !mantleId && !isLoadingMantle && (
                 <Button
                     color="default"
                     fluid={true}

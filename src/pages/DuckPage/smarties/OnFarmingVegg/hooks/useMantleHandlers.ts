@@ -9,18 +9,18 @@ import { useRouteParams } from '$/hooks/react-router';
 import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
 import showError from '$/utils/showError';
-
-const TRANSACTION_FEE = 500000; // 0.005 WAVES
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 
 const useMantleHandlers = () => {
     const { t } = useTranslation('AnimalPage');
     const { nftId } = useRouteParams();
     const { authType } = useAuth();
+    const { data: extraFee } = useOracleStaticValue('extraFee');
     const [isMantleSelectorOpen, setIsMantleSelectorOpen] = useState(false);
 
     const handleWearMantle = useCallback(
         async (mantleId: string) => {
-            if (!authType || !nftId) {
+            if (!authType || !nftId || !extraFee) {
                 const swal = withReactContent(Swal);
                 swal.fire({
                     title: t('common.error'),
@@ -32,11 +32,11 @@ const useMantleHandlers = () => {
 
             try {
                 const { waitForTransaction } = await transactionService.invokeAuthService(
-                    (authService as any).wearMantle,
+                    authService.wearMantle,
                     authType,
                     nftId,
                     mantleId,
-                    TRANSACTION_FEE,
+                    extraFee,
                 );
 
                 const swal = withReactContent(Swal);
@@ -62,7 +62,7 @@ const useMantleHandlers = () => {
                 showError(error, t);
             }
         },
-        [authType, nftId, t],
+        [authType, nftId, t, extraFee],
     );
 
     const handleOpenMantleSelector = useCallback(() => {

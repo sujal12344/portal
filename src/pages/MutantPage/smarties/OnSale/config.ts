@@ -36,11 +36,11 @@ export const getStatistics = (params: IGetStatistics): StatisticsProps['items'] 
 
 export const getCancelOptions = (t: TFunction): TSwalOptions => ({
     title: t('common.are_you_sure'),
-    text: t('auction.confirm_auction_cancel'),
+    text: t('auction.confirm_auction_cancel', { ns: 'AnimalPage' }),
     icon: 'info',
     showCancelButton: true,
     cancelButtonText: t('common.cancel'),
-    confirmButtonText: t('auction.confirm_auction_cancel_btn'),
+    confirmButtonText: t('auction.confirm_auction_cancel_btn', { ns: 'AnimalPage' }),
     customClass: {
         confirmButton: 'bg-success',
         cancelButton: 'bg-danger',

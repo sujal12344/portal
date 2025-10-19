@@ -115,16 +115,45 @@
     }
 }
 
+@media (max-width: 768px) {
+    .selectContainer {
+        min-width: 140px;
+        max-width: 180px;
+    }
+
+    .selectButton {
+        padding: 18px 10px;
+
+        .selectedContent {
+            margin-left: 16px;
+        }
+    }
+
+    .balanceText {
+        font-size: 12px !important;
+        left: 30px !important;
+    }
+
+    .logo {
+        width: 18px;
+        height: 18px;
+    }
+
+    .dropdown {
+        width: 85%;
+    }
+}
+
 @media (max-width: 504px) {
     .selectContainer {
         min-width: 100%;
         max-width: 100%;
-        // border: 1px solid #ccc;
     }
 
     .selectButton {
         border-radius: 6px 6px 0px 0px;
         border: none;
+        padding: 16px 10px;
     }
 
     .selectedContent {
@@ -133,5 +162,15 @@
 
     .balanceText {
         left: 15px !important;
+        font-size: 11px !important;
+    }
+
+    .logo {
+        width: 16px;
+        height: 16px;
+    }
+
+    .dropdownItem {
+        padding: 16px 10px;
     }
 }

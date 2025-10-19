@@ -102,7 +102,7 @@ export type EthereumAssets = {
     SPICE: string;
     UNIT0: string;
     WAVES: string;
-    TRANSITUM: string;
+    TRANSITUM?: string;
     TN: string;
 };
 
@@ -118,9 +118,8 @@ export const ETHEREUM_ASSETS: RecordByEnv<EthereumAssets> = {
     PRODUCTION: {
         EGG: '0x3f496696aa4A55acc3b2EEaa433912d11b74452E',
         SPICE: '0x6E9C81Dc479Ef3a69B336F72a78f7427945Cc50b',
-        UNIT0: '0x86962661059B0eee859f2869CBB1a780ee1a74E8',
+        UNIT0: '',
         WAVES: '0x2c8b6bbe3e110282508036dd5782776de98a84ab',
-        TRANSITUM: '',
         TN: '0x86962661059B0eee859f2869CBB1a780ee1a74E8',
     },
     TEST: {

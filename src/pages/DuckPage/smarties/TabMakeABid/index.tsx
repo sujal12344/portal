@@ -27,7 +27,7 @@ interface PropsTabMakeABid {
 
 const TabMakeABid: FC<PropsTabMakeABid> = ({ animal, setTs }) => {
     const { nftId } = useParams<{ nftId: string }>();
-    const { t } = useTranslation(['AnimalPage', 'MarketplacePage', 'PortfolioPage']);
+    const { t } = useTranslation(['AnimalPage', 'MarketplacePage', 'PortfolioPage', 'translations']);
 
     const { highestBidValue } = useBids();
 

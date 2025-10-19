@@ -573,7 +573,8 @@
         "description": "Combine this with 4 other parts to give your arkimal a unique farm power bonus"
     },
     "art_ghosty":{
-        "title": "Ghosty"
+        "title": "Ghosty",
+        "description": ""
     },
     "pete": {
         "title": "Pete nft",

@@ -26,6 +26,7 @@ import { ANIMAL_PREFIXES } from '$shared/enums';
 import { IDuckDetailsLocked } from '$shared/types/ducks';
 import useCalculateFPAfterPotion from '../../hooks/useCalculateFPAfterPotion';
 import mantleService from '$/services/api/mantle';
+import { getAddress } from '$shared/domain/constants';
 
 const SelectAnimalModal = (): JSX.Element => {
     const { userAddress, authType } = useAuth();
@@ -63,12 +64,12 @@ const SelectAnimalModal = (): JSX.Element => {
 
             setIsCheckingMantles(true);
             try {
+                const VEGG_FARMING_DAPP = getAddress('VEGG_FARMING_DAPP');
                 const veggFarmingDucks = (nfts as IDuckDetailsLocked[]).filter((duck) => {
                     const isJackpot = duck.name.endsWith('-JU');
-                    const hasVeggFarmingPower =
-                        duck.veggFarmingParams?.globalFarmingPower && duck.veggFarmingParams.globalFarmingPower > 0;
+                    const isInVeggFarming = duck.locks?.some((lock) => lock.dApp === VEGG_FARMING_DAPP);
 
-                    return duck.rarity >= 70 && (isJackpot || hasVeggFarmingPower);
+                    return duck.rarity >= 70 && (isJackpot || isInVeggFarming);
                 });
 
                 const ducksWithoutMantlesPromises = veggFarmingDucks.map(async (duck) => {
@@ -318,11 +319,13 @@ const SelectAnimalModal = (): JSX.Element => {
                     <Spinner />
                 )}
 
-                {filteredNfts?.length === 0 && isFetched && (
-                    <Alert color="warning text-center">
-                        <Trans i18nKey="no_proper_arkimal" ns="PortfolioPage" />
-                    </Alert>
-                )}
+                {filteredNfts?.length === 0 &&
+                    isFetched &&
+                    !(filterAction === ModalConfigsFilterActions.MANTLE && isCheckingMantles) && (
+                        <Alert color="warning text-center">
+                            <Trans i18nKey="no_proper_arkimal" ns="PortfolioPage" />
+                        </Alert>
+                    )}
             </ModalBody>
         </Modal>
     );

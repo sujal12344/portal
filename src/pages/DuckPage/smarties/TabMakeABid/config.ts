@@ -31,7 +31,7 @@ const getStatisticsItems = (params: IGetStatisticsItems): StatisticsProps['items
             value: getPrice(eggSell ? eggBalance : wavesBalance, eggSell),
         },
         {
-            title: t('common.transaction_fee'),
+            title: t('common.transaction_fee', { ns: 'translations' }),
             value: '0.005 WAVES',
         },
     ];

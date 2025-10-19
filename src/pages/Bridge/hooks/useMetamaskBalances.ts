@@ -18,6 +18,7 @@ const useMetamaskBalances = () => {
 
     useEffect(() => {
         let mounted = true;
+        let refreshInterval: NodeJS.Timeout;
 
         const refresh = async () => {
             try {
@@ -44,11 +45,16 @@ const useMetamaskBalances = () => {
             refresh();
         }
 
+        refreshInterval = setInterval(() => {
+            refresh();
+        }, 10000);
+
         metamaskService.on('balanceUpdated', handleBalanceUpdated);
         metamaskService.on('addressChanged', handleAddressChanged);
 
         return () => {
             mounted = false;
+            clearInterval(refreshInterval);
             metamaskService.removeListener('balanceUpdated', handleBalanceUpdated);
             metamaskService.removeListener('addressChanged', handleAddressChanged);
         };

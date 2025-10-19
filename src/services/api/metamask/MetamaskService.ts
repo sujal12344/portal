@@ -106,16 +106,33 @@ class MetaMaskService extends EventEmitter {
         if (this.ethereum && typeof this.ethereum.setMaxListeners === 'function') {
             this.ethereum.setMaxListeners(200);
         }
-
         const { blake2b: wavesB2B } = await import('@waves/ts-lib-crypto');
         this.wavesBlake2b = wavesB2B;
         this.ethereum.on('connect', this.handleConnect);
         this.ethereum.on('accountsChanged', this.handleAccountsChanged);
         this.ethereum.on('chainChanged', this.handleChainChanged);
+        this.ethereum.on('message', this.handleBlockUpdate);
+    }
+
+    public async connectWallet() {
+        try {
+            // Step 1: Ask MetaMask to re-prompt for permission
+            await window.ethereum.request({
+                method: 'wallet_requestPermissions',
+                params: [{ eth_accounts: {} }],
+            });
+
+            // Step 2: Get the current account (now guaranteed to be the selected one)
+            const accounts = await window.ethereum.request({ method: 'eth_accounts' });
+            const currentAccount = accounts[0];
+        } catch (err) {
+            console.error('Connection error:', err);
+        }
     }
 
     public disconnect() {
         if (this.ethereum) {
+            this.ethereum.removeListener('message', this.handleBlockUpdate);
             this.setUserAddress('');
             this.user.address = '';
             this.userBalance = undefined;
@@ -128,7 +145,6 @@ class MetaMaskService extends EventEmitter {
         if (currentChainId !== this.unit0ChainId) {
             await this.switchOrAddChain();
         }
-
         if (!accounts.length) return;
         this.setUserAddress(accounts[0]);
     };
@@ -145,6 +161,12 @@ class MetaMaskService extends EventEmitter {
         const currentChainId = this.getChainId();
         if (currentChainId !== this.unit0ChainId) {
             await this.switchOrAddChain();
+        }
+    };
+
+    private handleBlockUpdate = async (message: any) => {
+        if (message.type === 'eth_subscription' && this.user.address) {
+            await this.getUserBalance();
         }
     };
 
@@ -407,7 +429,7 @@ class MetaMaskService extends EventEmitter {
         await this.repeat(async () => {
             const currFinalizedBlock = await chainContractCurrFinalizedBlock(wavesApi, this.chainContractAddress);
             return currFinalizedBlock.chainHeight < withdrawBlockMeta.chainHeight ? null : true;
-        }, 2000);
+        }, 10_000);
 
         const amountBigInt = BigInt(tx.amount);
         const adjustedAmount = Number(amountBigInt / 10n ** 10n); // 10^10
@@ -508,7 +530,7 @@ class MetaMaskService extends EventEmitter {
             // console.log('Current finalized block:', currFinalizedBlock.chainHeight);
             // console.log('Waiting to finalize the block:', withdrawBlockMeta.chainHeight);
             return currFinalizedBlock.chainHeight < withdrawBlockMeta.chainHeight ? null : true;
-        }, 2000);
+        }, 10_000);
 
         const args = [
             { type: 'string', value: tx.blockHash.slice(2) },

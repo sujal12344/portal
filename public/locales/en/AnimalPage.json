@@ -1,6 +1,8 @@
 {
     "start_auction": "Start auction",
     "rebirth": "Rebirth",
+    "confirm_auction_cancel": "Are you sure you want to cancel current auction? You won't be able to accept any bids.",
+    "confirm_auction_cancel_btn": "Yes, cancel auction!",
     "upgrade_mantle": "Upgrade mantle",
     "send_text": "Please note that you will lose an access to the NFT",
     "send_placeholder": "Paste recipients' WAVES Address",

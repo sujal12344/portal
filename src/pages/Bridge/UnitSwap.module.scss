@@ -45,6 +45,34 @@
     background-color: #242c3d !important;
 }
 
+.walletCard {
+    background-color: rgba(255, 255, 255, 0.02);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.changeWalletButton {
+    margin-top: 1rem;
+    margin-left: auto;
+    display: block;
+    padding: 0.5rem 1.5rem !important;
+    height: auto !important;
+    font-size: 0.9rem !important;
+    background-color: transparent !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    color: rgba(255, 255, 255, 0.8) !important;
+    border-radius: 8px !important;
+    transition: all 0.2s ease;
+
+    &:hover {
+        background-color: rgba(255, 255, 255, 0.05) !important;
+        border-color: rgba(255, 255, 255, 0.4) !important;
+        color: white !important;
+    }
+}
+
 @media (max-width: 768px) {
     .top {
         flex-direction: column;
@@ -53,5 +81,51 @@
 
     .mainPage {
         margin: 1rem;
+        margin-top: 2rem;
+        gap: 1.5rem;
+    }
+
+    .container {
+        padding: 1.5rem;
+        width: 100%;
+        border-radius: 8px;
+
+        h1 {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+        }
+    }
+
+    .walletCard {
+        padding: 1rem;
+        margin-bottom: 1.5rem;
+        border-radius: 10px;
+    }
+
+    .changeWalletButton {
+        width: 100%;
+        text-align: center;
+        font-size: 0.85rem !important;
+        padding: 0.6rem 1rem !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .mainPage {
+        margin: 0.5rem;
+        margin-top: 1.5rem;
+    }
+
+    .container {
+        padding: 1rem;
+
+        h1 {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+    }
+
+    .walletCard {
+        padding: 0.75rem;
     }
 }

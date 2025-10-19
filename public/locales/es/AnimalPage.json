@@ -1,6 +1,8 @@
 {
     "start_auction": "Iniciar subasta",
     "rebirth": "Renacimiento",
+    "confirm_auction_cancel": "¿Está seguro de que desea cancelar la subasta actual? No podrá aceptar ninguna oferta.",
+    "confirm_auction_cancel_btn": "¡Sí, cancelar subasta!",
     "upgrade_mantle": "Mejorar manto",
     "send_text": "Tenga en cuenta que perderá el acceso al NFT",
     "send_placeholder": "Pegue la dirección WAVES del destinatario",

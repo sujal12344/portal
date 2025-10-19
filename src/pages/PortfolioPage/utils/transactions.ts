@@ -53,9 +53,9 @@ export const selectTransactionByCode = async ({
             showSuccessMessage(t, 'sent_to_duck_hunt', {
                 animalName: itemName,
             });
-        } else if (transactionCode === ModalConfigsFilterActions.MANTLE) {
+        } else if (transactionCode === ModalConfigsFilterActions.MANTLE && animalId && artefactId) {
             const { waitForTransaction } = await transactionService.invokeAuthService(
-                (authService as any).wearMantle,
+                authService.wearMantle,
                 authType,
                 animalId,
                 artefactId,

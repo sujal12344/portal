@@ -1,9 +1,10 @@
 {
-    "title": "Units Puente",
+    "title": "Unit0 Puente",
     "from": "Desde",
     "to": "Hasta",
     "amount": "Importe",
-    "switch": "Cambiar",
+    "switch": "Cambiar Dirección",
+    "change_wallet": "Cambiar Cartera Conectada",
     "connect_metamask": "Conectar Metamask",
     "loading": "Este proceso puede tardar unos minutos",
     "balance": "saldo",

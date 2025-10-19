@@ -49,7 +49,6 @@ const Feed = ({ maxToFeedState, onFeedUsed }: Props): JSX.Element => {
 
     const startFeedProcess = useEffectiveCallback(async (spiceValue: number) => {
         if (!serverSignature || blacklisted) {
-            console.log('No server signature or duckling is blacklisted, cannot feed.');
             return;
         }
         const { userNonce, signature } = serverSignature;
