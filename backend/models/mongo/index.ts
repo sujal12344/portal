@@ -11,9 +11,12 @@ if (!mongoConnectionParams) {
 }
 
 const connectionOptions: mongoose.ConnectOptions = {
+    maxPoolSize: 50,
+    minPoolSize: 10,
     connectTimeoutMS: 10000,
-    socketTimeoutMS: 45000,
-    serverSelectionTimeoutMS: 5000,
+    socketTimeoutMS: 60000,
+    serverSelectionTimeoutMS: 10000,
+    maxIdleTimeMS: 30000,
     retryWrites: true,
     w: 'majority',
 };
