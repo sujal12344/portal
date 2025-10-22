@@ -73,15 +73,24 @@ const RebirthGates: FC<IProps> = ({ assetId, animalType, onRebirthClaim }) => {
         if (!rebirth || !canBeClaimed || !userAddress) return;
         try {
             setClaimInProgress(true);
-            const { waitForTransaction } = await transactionService.invokeAuthService(
-                authService.finishRebirth,
-                authType,
-                rebirth.initTx,
-                extraFee,
-                animalType,
-                artefactId,
-                code,
-            );
+            const { waitForTransaction } = giftDouble
+                ? await transactionService.invokeAuthService(
+                      authService.finishRebirthDouble,
+                      authType,
+                      rebirth.initTx,
+                      artefactId,
+                      extraFee,
+                      animalType,
+                  )
+                : await transactionService.invokeAuthService(
+                      authService.finishRebirth,
+                      authType,
+                      rebirth.initTx,
+                      extraFee,
+                      animalType,
+                      artefactId,
+                      code,
+                  );
             openSwalWrapper(SwalType.ClaimLoader);
             showSuccessMessage(t, 'common.loading');
             await waitForTransaction();

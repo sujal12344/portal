@@ -89,15 +89,24 @@ const RebirthPage = (): JSX.Element => {
         if (!rebirth || !animal || !animalType) return;
 
         try {
-            const { waitForTransaction } = await transactionService.invokeAuthService(
-                authService.finishRebirth,
-                authType,
-                rebirth.initTx,
-                extraFee,
-                animalType,
-                artefactId,
-                code,
-            );
+            const { waitForTransaction } = giftDouble
+                ? await transactionService.invokeAuthService(
+                      authService.finishRebirthDouble,
+                      authType,
+                      rebirth.initTx,
+                      artefactId,
+                      extraFee,
+                      animalType,
+                  )
+                : await transactionService.invokeAuthService(
+                      authService.finishRebirth,
+                      authType,
+                      rebirth.initTx,
+                      extraFee,
+                      animalType,
+                      artefactId,
+                      code,
+                  );
             openSwalWrapper(SwalType.ClaimLoader);
             setClaimedResult(true);
             showSuccessMessage(t, 'common.loading');
