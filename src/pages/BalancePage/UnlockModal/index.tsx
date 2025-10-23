@@ -22,7 +22,7 @@ interface IProps {
 
 const UnlockModal: FC<IProps> = ({ collectiveFarmBalance }) => {
     const { contract, cover, staked = 0, title } = collectiveFarmBalance;
-    const { t } = useTranslation();
+    const { t } = useTranslation('BalancePage');
 
     const { value, rangeRef, inputRef, onRangeChange, onInputChange } = useSliderHandler({ limit: staked });
 

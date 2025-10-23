@@ -105,7 +105,7 @@ const LeaseTransaction = ({ balance, cover }: LeaseTransactionProps): JSX.Elemen
                             <div className={styles.containerInput}>
                                 <div className={`${styles.inputNumber} balance-page-lease-input-container`}>
                                     <button onClick={maxValue} type="button">
-                                        MAX
+                                        {t('leasing.button_max')}
                                     </button>
                                     <input
                                         type="text"
@@ -131,7 +131,7 @@ const LeaseTransaction = ({ balance, cover }: LeaseTransactionProps): JSX.Elemen
                                             {cover && <img src={cover} className={styles.ico} alt="cover" />}
                                         </div>
                                         <div className={styles.value}>
-                                            <p>Waves: </p>
+                                            <p>{t('leasing.label_waves')}</p>
                                             <span>{lease.amount / 1e8}</span>
                                         </div>
                                     </div>

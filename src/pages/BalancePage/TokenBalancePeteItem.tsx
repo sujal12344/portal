@@ -16,6 +16,7 @@ import ClaimPeteButton from './buttons/ClaimPeteButton';
 import PeteStakeButton from './buttons/PeteStakeButton';
 import { useBalance, useIsMobile } from './hooks';
 import icoPete from '$/assets/svg/DUCK-GGGGGGGG.svg';
+import DECIMALS from '$shared/domain/decimals';
 
 interface Props {
     assetName: keyof Assets;
@@ -35,7 +36,7 @@ const TokenBalancePeteItem = ({ assetName }: Props): JSX.Element => {
     const unstaked = 0;
     const { data: staked } = usePeteStakedToken(userAddress);
     const { data: claimValue } = usePeteClaimStakedToken(userAddress);
-    const claimValueFormated = claimValue ? claimValue / 1e8 : 0;
+    const claimValueFormated = claimValue ? claimValue / DECIMALS.PETE : 0;
     return (
         <BalanceItemTemplate
             title={title}
@@ -48,7 +49,7 @@ const TokenBalancePeteItem = ({ assetName }: Props): JSX.Element => {
         >
             <div className={classes.row}>
                 <Detail id="staked" title={t('details.staked')} tooltip={t('tooltips.staked')}>
-                    {typeof staked === 'number' ? toFixed8(staked / 1e8) : toFixed8(0)}
+                    {typeof staked === 'number' ? toFixed8(staked / DECIMALS.PETE) : toFixed8(0)}
                 </Detail>
 
                 {!isMobile && (typeof staked === 'number' || unstaked) && (
