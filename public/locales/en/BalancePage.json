@@ -8,7 +8,7 @@
         "text_fee": "*Transaction fee",
         "label_waves": "Waves:",
         "success_leasing": "Successfully Leasing",
-        "succes_cancel_leasing": "Successfully Cancel Leasing",
+        "success_cancel_leasing": "Successfully Cancel Leasing",
         "button_max": "MAX"
     },
     "buttons": {

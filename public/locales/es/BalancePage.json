@@ -8,7 +8,7 @@
         "text_fee": "*Tarifa de transacción",
         "label_waves": "Waves:",
         "success_leasing": "Arrendamiento exitoso",
-        "succes_cancel_leasing": "Cancelación de arrendamiento exitosa",
+        "success_cancel_leasing": "Cancelación de arrendamiento exitosa",
         "button_max": "MÁX"
     },
     "buttons": {

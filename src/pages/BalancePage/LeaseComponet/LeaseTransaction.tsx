@@ -48,7 +48,7 @@ const LeaseTransaction = ({ balance, cover }: LeaseTransactionProps): JSX.Elemen
         try {
             await transactionService.invokeAuthService(authService.cancelLease, authType, leaseId);
 
-            showSuccessMessage(t, 'leasing.succes_cancel_leasing');
+            showSuccessMessage(t, 'leasing.success_cancel_leasing');
             await getLeases();
         } catch (err) {
             const error = err as Error;
