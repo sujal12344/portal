@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next';
 
 import { DECIMAL } from '$shared/constants';
 
-import imgGlasses from '$/assets/svg/optic-glasses.svg';
 import Title from '$/components/common/Title';
 import useDappStatic from '$/hooks/dapp/useDappStatic';
 import { useGlasses } from '$/hooks/items';
@@ -13,6 +12,7 @@ import duckHuntService from '$/services/api/duck-hunt';
 import ContentBlock from '../../components/ContentBlock';
 import st from './GlassesBlock.module.scss';
 
+const imgGlasses = '/svg/optic-glasses.svg';
 const GlassesBlock: FC = () => {
     const { t } = useTranslation('AnimalPage');
 

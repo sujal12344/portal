@@ -1,9 +1,10 @@
 import { ReactNode } from 'react';
 
-import arrowLeftIcon from '$/assets/sprite/full-arrow-left.svg';
 import Icon from '$/components/common/Icon';
 
 import st from './Page.module.scss';
+
+const arrowLeftIcon = '/img/assets/sprite/full-arrow-left.svg';
 
 interface Props {
     title?: ReactNode;

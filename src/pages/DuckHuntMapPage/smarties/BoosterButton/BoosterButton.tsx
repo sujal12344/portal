@@ -1,6 +1,5 @@
 import { useSetRecoilState } from 'recoil';
 
-import energySocket from '$/assets/svg/energy-socket.svg';
 import { RoundButton } from '$/components/duck-hunt/controls';
 import useHuntBoosters from '$/hooks/hunt/useHuntBoosters';
 import useHuntTheme from '$/hooks/themes/useHuntTheme';
@@ -8,6 +7,7 @@ import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
 import { currentBottomDialogAtom } from '../../state';
 
+const energySocket = '/svg/energy-socket.svg';
 const BoosterButton = (): JSX.Element => {
     const { value: theme } = useHuntTheme();
 

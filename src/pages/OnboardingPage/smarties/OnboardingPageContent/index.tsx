@@ -2,7 +2,6 @@ import cn from 'classnames';
 
 import { noop } from '$shared/utils';
 
-import icoClose from '$/assets/sprite/close.svg';
 import Overlay from '$/components/Overlay';
 import ExternalLink from '$/components/common/ExternalLink';
 import Icon from '$/components/common/Icon';
@@ -31,6 +30,8 @@ import SecondQuest from '../QuestSlide/components/SecondQuest';
 import ThirdQuest from '../QuestSlide/components/ThirdQuest';
 import WavesSlide from '../WavesSlide';
 import QuestsIntroduction from '../QuestSlide/components/QuestsIntroduction';
+
+const icoClose = '/img/assets/sprite/close.svg';
 
 const animalSlides = Object.fromEntries(
     Object.values(AnimalType).map((key, index) => [[Slides.CORE_TEAM_1 + index + 1], <AnimalSlide animalType={key} />]),

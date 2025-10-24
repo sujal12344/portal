@@ -5,7 +5,7 @@ import useAuth from '$/hooks/useAuth';
 import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
 import userService from '$/services/api/user';
 import { showErrorMessage } from '$/services/utils';
-import type { ActivatedSkill } from '$/types/hunt';
+import { ActivatedSkill } from '$/types/hunt';
 
 const useActivateSkill = () => {
     const { userAddress, requireSignature, publicKey } = useAuth();

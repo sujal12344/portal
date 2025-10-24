@@ -6,11 +6,6 @@ import { generatePath, useLocation } from 'react-router';
 import { ANIMAL_PROPERTIES } from '$shared/constants';
 import { AnimalType, HatchingAnimalsParamsNew } from '$shared/types/animals';
 
-import turtleShadow from '$/assets/svg/turtles/turtle-shadow.svg';
-import canineShadow from '$/assets/svg/canine-shadow.svg';
-import felineShadow from '$/assets/svg/feline-shadow.svg';
-import mutantShadow from '$/assets/svg/mutant-shadow.svg';
-import eagleShadow from '$/assets/svg/eagle-shadow.svg';
 import Swal from '$/components/Swal';
 import openSwalWrapper from '$/components/common/SwalWrapper/SwalWrapper';
 import { SwalType } from '$/components/common/SwalWrapper/interface';
@@ -21,8 +16,13 @@ import useFreeGene from '$/hooks/useFreeGene';
 import { claimContext } from '$/pages/AnimalBreedingPage/context';
 import AnimalPreview from '$/pages/HatchAnimalPage/AnimalPreview';
 import { showSuccessMessage } from '$/services/utils';
-import questionMark from '$/assets/svg/tooltip.svg';
 
+const questionMark = '/img/assets/svg/tooltip.svg';
+const turtleShadow = '/img/assets/svg/turtles/turtle-shadow.svg';
+const canineShadow = '/img/assets/svg/canine-shadow.svg';
+const felineShadow = '/img/assets/svg/feline-shadow.svg';
+const mutantShadow = '/img/assets/svg/mutant-shadow.svg';
+const eagleShadow = '/img/assets/svg/eagle-shadow.svg';
 import { Card } from '../Card';
 import st from './HatchedAnimalCard.module.scss';
 import useArtefactUserV2 from '$/hooks/items/useArtefactUserV2';

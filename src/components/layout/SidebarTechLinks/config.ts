@@ -1,7 +1,3 @@
-import icoHistory from '$/assets/svg/history.svg';
-import icoLogout from '$/assets/svg/logout.svg';
-import icoReferrals from '$/assets/svg/referrals.svg';
-import icoSettings from '$/assets/svg/settings.svg';
 import ROUTES from '$/constants/routes';
 import getUrl from '$/utils/getUrl';
 
@@ -17,6 +13,10 @@ type TGetAdditionalItems = Array<{
     onClick?: () => void;
 }>;
 
+const icoHistory = '/svg/history.svg';
+const icoReferrals = '/svg/referrals.svg';
+const icoSettings = '/svg/settings.svg';
+const icoLogout = '/svg/logout.svg';
 const getAdditionalItems = ({ address, logOut }: IGetAdditionalItems): TGetAdditionalItems => {
     const items: TGetAdditionalItems = [
         {

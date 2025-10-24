@@ -1,5 +1,5 @@
 import { uniqBy } from 'ramda';
-import { useQuery, UseQueryResult } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 
 import { ANIMAL_PREFIXES } from '$shared/enums';
 import { WithRarityParams } from '$shared/types';
@@ -40,10 +40,7 @@ const getService = (prefix: ANIMAL_PREFIXES) => {
     }
 };
 
-const useChanceToGetAnimal = (
-    firstAnimalName: string,
-    secondAnimalName: string,
-): UseQueryResult<Array<PossibleAnimal & WithRarityParams>> => {
+const useChanceToGetAnimal = (firstAnimalName: string, secondAnimalName: string) => {
     const type =
         firstAnimalName.split('-')[0] === secondAnimalName.split('-')[0]
             ? (firstAnimalName.split('-')[0] as ANIMAL_PREFIXES)

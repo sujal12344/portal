@@ -4,8 +4,9 @@ import { ROUTES } from '$/constants';
 import useLevelInfo from '$/hooks/hunt/useLevelInfo';
 import useHuntTheme from '$/hooks/themes/useHuntTheme';
 
-import imgAvatar from '../../../assets/svg/duckling.svg';
 import { RoundLink } from '../controls';
+
+const imgAvatar = '/svg/duckling.svg';
 
 const ProfileLink = forwardRef<HTMLAnchorElement>((_, ref) => {
     const { value: theme } = useHuntTheme();

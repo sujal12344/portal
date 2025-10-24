@@ -1,6 +1,5 @@
 import { Dispatch, FC, SetStateAction, SyntheticEvent, useCallback, useMemo } from 'react';
 
-import eggIcon from '$/assets/svg/egg.svg';
 import InputWithIcon, { getComputedWidth } from '$/components/common/InputWithIcon';
 import Range from '$/components/common/Range';
 import useRangeWithInput from '$/hooks/useRangeWithInput';
@@ -16,6 +15,7 @@ interface Props {
     setCount: Dispatch<SetStateAction<number>>;
 }
 
+const eggIcon = '/svg/egg.svg';
 const RangeWithInput: FC<Props> = ({ count, setCount, eggPrice }) => {
     const { rangeRef, inputRef, onRangeChange, onInputChange } = useRangeWithInput();
 

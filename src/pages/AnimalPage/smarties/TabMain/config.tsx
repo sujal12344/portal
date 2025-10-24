@@ -12,14 +12,15 @@ import Text from '$/components/common/Text';
 import ROUTES from '$/constants/routes';
 import getUrl from '$/utils/getUrl';
 // import { getPrice } from '$/utils/ducks';
-import iconFarming from '$/assets/svg/turtles/turtle-farming.svg';
-import iconRebirth from '$/assets/svg/turtles/turtle-rebirth.svg';
 import { EAnimalTabs } from '$/types/animal';
 
 import { IProps as StatisticsProps } from '../../../DuckPage/components/Statistics';
 import iconSend from '../../../DuckPage/smarties/TabMain/img/send.svg';
 import iconTrade from '../../../DuckPage/smarties/TabMain/img/trade.svg';
 import st from './TabMain.module.scss';
+
+const iconFarming = '/svg/turtles/turtle-farming.svg';
+const iconRebirth = '/svg/turtles/turtle-rebirth.svg';
 
 interface IGetActions {
     isOwnedByCurrentAddress: boolean;

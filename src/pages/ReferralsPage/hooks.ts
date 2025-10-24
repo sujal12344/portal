@@ -4,10 +4,10 @@ import { useParams } from 'react-router-dom';
 
 import { ReferralRanking, UserReference } from '$shared/services/referrals/data-types';
 
-import egg from '$/assets/svg/egg.svg';
 import referralService from '$/services/api/referral';
 import { showSuccessMessage } from '$/services/utils';
 
+const egg = '/svg/egg.svg';
 export const usePageData = (): Array<{ title: string; icon?: string; value: string }> => {
     const { address } = useParams<Record<string, string>>();
     const { t } = useTranslation();

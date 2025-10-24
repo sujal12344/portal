@@ -1,9 +1,9 @@
 import { useQuery, keepPreviousData } from '@tanstack/react-query';
+import { isAssetId } from '$/utils/assets';
 
 import { ONE_MINUTE } from '$shared/constants';
 
 import ducksService from '$/services/api/ducks';
-import { isAssetId } from '$/utils/assets';
 
 export const duckDetailsQueryKey = (nftId: duckId, refetchQuery?: string): string[] => [
     'duck-details-v2',

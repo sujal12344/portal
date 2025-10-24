@@ -202,6 +202,7 @@ abstract class CommonMutantsBreedingService extends AbstractDataFetcher {
 
         const allMutantsWithProb = possibleMutantNames.map((mutant) => ({
             ...mutant,
+            description: mutant.name, // Added description just because is required by PossibleMutant type
             probability: (genoTypeList[mutant.genotype] / possibleMutantNames.length) * 100,
         }));
         return allMutantsWithProb;

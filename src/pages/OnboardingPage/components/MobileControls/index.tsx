@@ -1,12 +1,13 @@
 import cn from 'classnames';
 import { Trans } from 'react-i18next';
 
-import icoFullArrowLeft from '$/assets/sprite/full-arrow-left.svg';
 import Icon from '$/components/common/Icon';
 import Text from '$/components/common/Text';
 import Title from '$/components/common/Title';
 
 import st from './MobileControls.module.scss';
+
+const icoFullArrowLeft = '/img/assets/sprite/full-arrow-left.svg';
 
 interface Props {
     show: boolean;

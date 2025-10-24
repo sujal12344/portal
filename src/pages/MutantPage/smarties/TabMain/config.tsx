@@ -6,7 +6,6 @@ import { generatePath } from 'react-router-dom';
 
 import { IMutantDetailsLocked } from '$shared/types/mutants';
 
-import iconFarming from '$/assets/svg/turtles/turtle-farming.svg';
 import { Props as ButtonProps } from '$/components/common/Button';
 import ExternalLink from '$/components/common/ExternalLink';
 import Text from '$/components/common/Text';
@@ -40,6 +39,8 @@ type TGetActions = Array<{
     title: string | ReactNode;
     subtitle?: string | ReactNode;
 }>;
+
+const iconFarming = '/svg/turtles/turtle-farming.svg';
 
 export const getActions = ({ isOwnedByCurrentAddress, data, nftId, t, marketPrice }: IGetActions): TGetActions => {
     const { onFarming = false, onSale = false } = data;

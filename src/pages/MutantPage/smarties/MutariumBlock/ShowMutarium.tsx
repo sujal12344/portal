@@ -1,8 +1,8 @@
-import A from '$/assets/svg/mutarium/A.svg';
-import B from '$/assets/svg/mutarium/B.svg';
-import C from '$/assets/svg/mutarium/C.svg';
-import D from '$/assets/svg/mutarium/D.svg';
-import G from '$/assets/svg/mutarium/G.svg';
+const A = '/svg/mutarium/A.svg';
+const B = '/svg/mutarium/B.svg';
+const C = '/svg/mutarium/C.svg';
+const D = '/svg/mutarium/D.svg';
+const G = '/svg/mutarium/G.svg';
 
 const ShowMutarium = ({ mutariumColorLetter }: { mutariumColorLetter: string }): JSX.Element => {
     if (mutariumColorLetter === 'A') {

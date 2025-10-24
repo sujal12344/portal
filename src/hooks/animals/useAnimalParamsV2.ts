@@ -1,6 +1,6 @@
-import { useQuery, UseQueryResult } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 
-import { AnimalConnection, AnimalType, IAnimalsParamsFromGenotype } from '$shared/types/animals';
+import { AnimalConnection, AnimalType } from '$shared/types/animals';
 import { ONE_HOUR } from '$shared/constants';
 
 import caninesService from '$/services/api/canines/instance';
@@ -28,11 +28,7 @@ const animalParamsQueryKey = (assetId = '', connections: string, locks: string, 
     refetchQuery || '',
 ];
 
-const useAnimalParams = (
-    details: IUseAnimalParams,
-    animalsType?: AnimalType,
-    options: { cacheTs?: number } = {},
-): UseQueryResult<IAnimalsParamsFromGenotype> => {
+const useAnimalParams = (details: IUseAnimalParams, animalsType?: AnimalType, options: { cacheTs?: number } = {}) => {
     const { assetId, name, connections = [], locks = [] } = details ?? {};
     const { cacheTs } = options;
     let animalService;

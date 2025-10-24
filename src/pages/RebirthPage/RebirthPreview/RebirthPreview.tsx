@@ -3,7 +3,6 @@ import React, { useEffect, useState } from 'react';
 import { RebirthProps } from '$shared/types';
 import { AnimalType } from '$shared/types/animals';
 
-import arGlasses from '$/assets/svg/optic-glasses.svg';
 import Title from '$/components/common/Title';
 import artefactService from '$/services/api/artefact';
 import ducksService from '$/services/api/ducks';
@@ -20,6 +19,8 @@ import mutantsService from '$/services/api/mutants';
 import { AllAnimalServices } from '$/types/animal';
 import { ANIMAL_PROPERTIES, ANIMAL_TYPE_BY_PREFIX } from '$shared/constants';
 import { useTranslation } from 'react-i18next';
+
+const arGlasses = '/svg/optic-glasses.svg';
 
 type RebirthPaths = 'rebirth-duck' | 'rebirth-turtle' | 'rebirth-canine' | 'rebirth-feline' | 'rebirth-eagle';
 

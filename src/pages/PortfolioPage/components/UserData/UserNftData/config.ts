@@ -1,25 +1,26 @@
 import DECIMALS from '$shared/domain/decimals';
-import duckIcon from '$/assets/svg/duck.svg';
-import canineIcon from '$/assets/svg/canineIcon.svg';
-import felineIcon from '$/assets/svg/felineIcon.svg';
-import eagleIcon from '$/assets/svg/eagleIcon.svg';
-import eggWithInfoIcon from '$/assets/svg/egg-with-info.svg';
-import eggIcon from '$/assets/svg/egg.svg';
-import mutantIcon from '$/assets/svg/mutantBreedingIcon.svg';
-import spiceIcon from '$/assets/svg/spice.svg';
-import turtleIcon from '$/assets/svg/turtles/turtle-icon.svg';
-import turtleSpiceIcon from '$/assets/svg/turtles/turtle-spice.svg';
-import veggWithInfoIcon from '$/assets/svg/vegg-with-info.svg';
-import veggIcon from '$/assets/svg/vegg.svg';
-import icoWaves from '$/assets/svg/waves.svg';
 import peteService from '$/services/api/pete';
-import puzzleIcon from '$/assets/svg/puzzle_logo.png';
 import { fixFloat, separateThousands } from '$/utils/formatNumber';
 import { allMutantFarmData } from '$/pages/PortfolioPage/utils/functions';
 import { AnimalType } from '$shared/types/animals';
-import ducklingIcon from '$/assets/svg/duckling.svg';
 import { PortfolioTabs } from '$/pages/PortfolioPage/utils/types';
 import st from '../UserData.module.scss';
+
+const puzzleIcon = '/svg/puzzle_logo.png';
+const ducklingIcon = '/svg/duckling.svg';
+const duckIcon = '/svg/duck.svg';
+const canineIcon = '/svg/canineIcon.svg';
+const felineIcon = '/svg/felineIcon.svg';
+const eagleIcon = '/svg/eagleIcon.svg';
+const eggWithInfoIcon = '/svg/egg-with-info.svg';
+const eggIcon = '/svg/egg.svg';
+const mutantIcon = '/svg/mutantBreedingIcon.svg';
+const spiceIcon = '/svg/spice.svg';
+const turtleIcon = '/svg/turtles/turtle-icon.svg';
+const turtleSpiceIcon = '/svg/turtles/turtle-spice.svg';
+const veggWithInfoIcon = '/svg/vegg-with-info.svg';
+const veggIcon = '/svg/vegg.svg';
+const icoWaves = '/svg/waves.svg';
 
 interface IGetItems {
     nfts: any[];

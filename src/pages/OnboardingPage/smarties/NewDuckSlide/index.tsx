@@ -1,13 +1,13 @@
 import { Trans } from 'react-i18next';
 
-import icoArrowRight from '$/assets/svg/colored-arrow-right.svg';
-import duckling from '$/assets/svg/ducks/duckling.svg';
-import duckElonQueen from '$/assets/svg/ducks/elon-queen.svg';
-import imgSpice from '$/assets/svg/spice.svg';
 import Text from '$/components/common/Text';
 
 import st from './NewDuckSlide.module.scss';
 
+const icoArrowRight = '/svg/colored-arrow-right.svg';
+const duckling = '/svg/ducks/duckling.svg';
+const duckElonQueen = '/svg/ducks/elon-queen.svg';
+const imgSpice = '/svg/spice.svg';
 const NewDuckSlide = (): JSX.Element => (
     <div className={st.container}>
         <div className={st.element}>

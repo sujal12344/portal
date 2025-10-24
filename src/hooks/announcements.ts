@@ -33,7 +33,7 @@ export const useUserAnnouncements = (
         isNew?: boolean;
         isViewed?: boolean;
     } = {},
-): UseQueryResult<Announcement[]> => {
+) => {
     const { userAddress } = useAuth();
 
     return useQuery({
@@ -71,7 +71,7 @@ export const useChangeUserAnnouncement = (): UseMutationResult<
     });
 };
 
-export const useViewAllUserAnnouncements = (): UseMutationResult<UserAnnouncement[]> => {
+export const useViewAllUserAnnouncements = (): UseMutationResult<UserAnnouncement[], Error, void> => {
     const { userAddress } = useAuth();
     const invalidateQueryCache = useInvalidateQueryCache(['user', userAddress, 'announcements']);
 

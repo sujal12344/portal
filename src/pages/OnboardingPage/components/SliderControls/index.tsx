@@ -4,7 +4,6 @@ import { useRecoilValue, useSetRecoilState } from 'recoil';
 
 import { useSwiper } from 'swiper/react';
 
-import icoFullArrowLeft from '$/assets/sprite/full-arrow-left.svg';
 import Icon from '$/components/common/Icon';
 
 import SlidesEnum, { skipSlides } from '../../constants';
@@ -13,6 +12,8 @@ import st from './SliderControls.module.scss';
 import { Trans } from 'react-i18next';
 import useAuth from '$/hooks/useAuth';
 import SliderButtons from './SliderButtons';
+
+const icoFullArrowLeft = '/img/assets/sprite/full-arrow-left.svg';
 
 const getNextButtonText = (slide: number, userAddress: string | null | undefined): string | null => {
     if (slide === SlidesEnum.QUESTS_INTRODUCTION) {

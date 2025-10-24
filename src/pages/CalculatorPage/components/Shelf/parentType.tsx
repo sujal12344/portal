@@ -2,13 +2,13 @@ import { TFunction } from 'react-i18next';
 
 import { AnimalType, IAnimalsParamsFromGenotype } from '$shared/types/animals';
 
-import turtleShadow from '$/assets/svg/turtles/turtle-shadow.svg';
-import canineShadow from '$/assets/svg/canine-shadow.svg';
-import felineShadow from '$/assets/svg/feline-shadow.svg';
-import eagleShadow from '$/assets/svg/eagle-shadow.svg';
-
 import '@/styles/app/common/utils.scss';
 import { ANIMAL_GENERATION_NAMES } from '$shared/constants';
+
+const turtleShadow = '/svg/turtles/turtle-shadow.svg';
+const canineShadow = '/svg/canine-shadow.svg';
+const felineShadow = '/svg/feline-shadow.svg';
+const eagleShadow = '/svg/eagle-shadow.svg';
 
 const renderAnimal = (
     t: TFunction<'translation', undefined>,

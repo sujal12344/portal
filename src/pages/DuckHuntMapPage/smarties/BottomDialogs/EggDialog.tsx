@@ -3,8 +3,6 @@ import { useSetRecoilState } from 'recoil';
 import { toEggs, toEggsInt } from '$shared/domain/amounts';
 import { RopeStatusEnum } from '$shared/types/hunt';
 
-import icoEgg from '$/assets/sprite/egg.svg';
-import icoWaves from '$/assets/sprite/waves.svg';
 import Icon from '$/components/common/Icon';
 import Timer, { TimeFormatsEnum } from '$/components/common/Timer';
 import BottomDialog from '$/components/duck-hunt/BottomDialog';
@@ -18,6 +16,9 @@ import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
 import { currentBottomDialogAtom } from '../../state';
 import styles from './BottomDialogs.module.css';
+
+const icoEgg = '/img/assets/sprite/egg.svg';
+const icoWaves = '/img/assets/sprite/waves.svg';
 
 const getRopePrice = ({ discountedPrice, ropePrice, spentCoupons }) => {
     if (discountedPrice === 0) {

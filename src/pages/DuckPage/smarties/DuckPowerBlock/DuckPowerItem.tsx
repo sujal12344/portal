@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next';
 
-import brilliantImg from '$/assets/img/brilliant.png';
 import Text from '$/components/common/Text';
 
 import st from './DuckPowerBlock.module.scss';
@@ -11,6 +10,7 @@ interface Props {
     withBrilliant?: boolean;
 }
 
+const brilliantImg = '/img/brilliant.png';
 const DuckPowerItem = (props: Props): JSX.Element => {
     const { t } = useTranslation('AnimalPage');
     const { title, withBrilliant, value } = props;

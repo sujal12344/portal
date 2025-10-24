@@ -2,14 +2,14 @@ import cn from 'classnames';
 import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import turtleShadow from '$/assets/svg/turtles/turtle-shadow.svg';
-import canineShadow from '$/assets/svg/canine-shadow.svg';
-import felineShadow from '$/assets/svg/feline-shadow.svg';
-import mutantShadow from '$/assets/svg/mutant-shadow.svg';
-import eagleShadow from '$/assets/svg/eagle-shadow.svg';
-
 import { Card } from '../Card';
 import st from './HatchedCard.module.scss';
+
+const turtleShadow = '/svg/turtles/turtle-shadow.svg';
+const canineShadow = '/svg/canine-shadow.svg';
+const felineShadow = '/svg/feline-shadow.svg';
+const mutantShadow = '/svg/mutant-shadow.svg';
+const eagleShadow = '/svg/eagle-shadow.svg';
 
 interface IProps {
     className?: string;

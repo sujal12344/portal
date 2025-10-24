@@ -1,10 +1,11 @@
 import { VFC } from 'react';
 
-import imgQrCode from '$/assets/img/hunt-qr-code.png';
 import Text from '$/components/common/Text';
 import IntroView from '$/components/duck-hunt/IntroView';
 
 import st from './DesktopView.module.scss';
+
+const imgQrCode = '/img/hunt-qr-code.png';
 
 const DesktopView: VFC = () => (
     <div className={st.container}>

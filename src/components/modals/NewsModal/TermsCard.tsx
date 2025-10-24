@@ -2,7 +2,6 @@ import cn from 'classnames';
 import { ChangeEvent, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import termsImg from '$/assets/svg/news/terms.svg';
 import { NewsCard } from '$/components/Cards';
 import Checkbox from '$/components/common/Checkbox';
 
@@ -14,6 +13,7 @@ interface Props {
     onClick: () => void;
 }
 
+const termsImg = '/svg/news/terms.svg';
 const releasedDateTime = new Date(2022, 5, 4);
 
 const TermsCard = ({ isColumn, isAgree, onClick }: Props): JSX.Element => {

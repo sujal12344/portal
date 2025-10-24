@@ -1,10 +1,11 @@
 import { FC } from 'react';
 
-import Tooltip from '$/assets/sprite/tooltip.svg';
 import Title from '$/components/common/Title';
 
 import st from './AnimalPreview.module.scss';
 import { NftName } from '$shared/types';
+
+const Tooltip = '/img/assets/sprite/tooltip.svg';
 
 type AnimalColors = {
     [key: string]: string;

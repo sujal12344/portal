@@ -6,11 +6,12 @@ import ClassLockedFilter from './ClassLockedFilter';
 import SortByProps from './SortByProps';
 import FilterByProps from './FilterByProps';
 import RebirthFilterByClass from './RebirthFilterByClass';
-import icoClose from '$/assets/svg/close.svg';
 import { useTranslation } from 'react-i18next';
 import { useRecoilValue } from 'recoil';
 import { nftsAtom } from '$/pages/PortfolioPage/utils/atoms';
 import TypeFilters from '../TypeFilters';
+
+const icoClose = '/svg/close.svg';
 
 const PropsFilters = ({ isDesktop }: { isDesktop: boolean }): JSX.Element | null => {
     const [toggleFilters, setToggleFilters] = useState(false);

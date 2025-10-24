@@ -8,11 +8,7 @@ export const huntBoostersQueryKey = (address: string): string[] => ['hunt-booste
 
 type TUserBoosters = { [key in HuntBooster['name']]: number };
 
-const useHuntBoosters = (): {
-    totalCount: number;
-    boosters: TUserBoosters;
-    boostersArray: HuntBooster[];
-} => {
+const useHuntBoosters = () => {
     const { userAddress } = useAuth();
 
     const { data = [] } = useQuery({

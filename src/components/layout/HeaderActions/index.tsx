@@ -6,13 +6,10 @@ import { Link } from 'react-router-dom';
 
 import { isDevEnv } from '$shared/utils';
 
-import icoClose from '$/assets/svg/close.svg';
-import icoSearch from '$/assets/svg/search.svg';
 import Input from '$/components/common/Input';
 import BalanceWidget from '$/components/layout/BalanceWidget';
 import Notifier from '$/components/layout/Notifier';
 import ROUTES from '$/constants/routes';
-import icoStatistics from '$/assets/svg/ranking.svg';
 import { useEventBackgroundHasAnimations, useHandleToggleFileAnimations } from '$/hooks/features/useEventStyles';
 import { authSelector } from '$/store/selectors';
 
@@ -24,6 +21,9 @@ interface IProps {
     widgetClassName?: string;
 }
 
+const icoStatistics = '/svg/ranking.svg';
+const icoSearch = '/svg/search.svg';
+const icoClose = '/svg/close.svg';
 const HeaderActions: FC<IProps> = ({ className, widgetClassName }) => {
     const { t } = useTranslation();
 

@@ -2,14 +2,14 @@ import { AnimalType } from '$shared/types/animals';
 
 import artefactService from '$/services/api/artefact';
 import staticsService from '$/services/statics';
-import compoundedPerches from '$/assets/svg/perches/compounded-perches.png';
-import compoundedDockings from '$/assets/svg/canine-docking/compounded_dockings.png';
-import compoundedBattlegrounds from '$/assets/svg/feline-battleground/compounded_battlegrounds.png';
-import compoundedGarages from '$/assets/svg/garages/compounded_garages.png';
-import compoundedBeaches from '$/assets/svg/beaches/compounded_beaches.png';
-import genesisCanines from '$/assets/img/genesis_canines.png';
-import genesisFelines from '$/assets/img/genesis_felines.png';
-import genesisEagles from '$/assets/img/genesis_eagles.png';
+const compoundedPerches = '/img/assets/svg/perches/compounded-perches.png';
+const compoundedDockings = '/img/assets/svg/canine-docking/compounded_dockings.png';
+const compoundedBattlegrounds = '/img/assets/svg/feline-battleground/compounded_battlegrounds.png';
+const compoundedGarages = '/img/assets/svg/garages/compounded_garages.png';
+const compoundedBeaches = '/img/assets/svg/beaches/compounded_beaches.png';
+const genesisCanines = '/img/assets/img/genesis_canines.png';
+const genesisFelines = '/img/assets/img/genesis_felines.png';
+const genesisEagles = '/img/assets/img/genesis_eagles.png';
 
 type OutcomesProps = {
     title: string;
