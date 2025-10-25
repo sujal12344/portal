@@ -3,7 +3,6 @@ abstract class CommonUrlRecord {
     abstract get API_URL(): string;
     abstract get IMAGES_SERVICE_URI(): string;
     abstract get APP_URL(): string;
-    abstract get SCAN_URL(): string;
     abstract get BLOCKCHAIN_URL(): string;
     abstract get CACHE_READER_URL(): string;
 

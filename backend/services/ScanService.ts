@@ -5,10 +5,10 @@ import type { AssetDetails, DuckAchievements } from '$shared/types';
 import { chunkUpBy, divide, urlString } from '$shared/utils';
 
 import { log, logError } from '$shared/services/log';
-import { MutantAchievements, TurtleAchievements } from '$shared/types/scan';
-import { SCAN_URL } from '../constants';
-import helperService from './HelperService';
 import { IScanItemMarketSignature } from '$shared/types/marketplaces';
+import { MutantAchievements, TurtleAchievements } from '$shared/types/scan';
+import { API_URL } from '../constants';
+import helperService from './HelperService';
 
 class BackendScanService extends CommonScanService {
     protected duckAchievementsCacheMap = new CacheMap<duckId, DuckAchievements>({ ttl: ONE_HOUR });
@@ -17,13 +17,13 @@ class BackendScanService extends CommonScanService {
 
     protected mtntAchievementsCacheMap = new CacheMap<string, MutantAchievements>({ ttl: ONE_HOUR });
 
-    SCAN_URL = SCAN_URL;
+    API_URL = API_URL;
 
     helperService = helperService;
 
     fetchAllTrtleAchievements = async (): Promise<Record<turtleId, TurtleAchievements>> => {
         const { data } = await this.helperService.http.get<Record<turtleId, TurtleAchievements>>(
-            urlString(`${this.SCAN_URL}/trtl/achievements`),
+            urlString(`${API_URL}/v2/turtles/nft/achievement`),
         );
         Object.entries(data).forEach(([turtleId, achievements]) => {
             this.trtlAchievementsCacheMap.set(turtleId, achievements);
@@ -34,7 +34,7 @@ class BackendScanService extends CommonScanService {
 
     fetchAllMtntAchievements = async (): Promise<Record<string, MutantAchievements>> => {
         const { data } = await this.helperService.http.get<Record<string, MutantAchievements>>(
-            urlString(`${this.SCAN_URL}/mtnt/achievements`),
+            urlString(`${API_URL}/v2/mutants/nft/achievement`),
         );
         Object.entries(data).forEach(([string, achievements]) => {
             this.mtntAchievementsCacheMap.set(string, achievements);
@@ -45,7 +45,7 @@ class BackendScanService extends CommonScanService {
 
     fetchAllAchievements = async (): Promise<Record<duckId, DuckAchievements>> => {
         const { data } = await this.helperService.http.get<Record<duckId, DuckAchievements>>(
-            urlString(`${this.SCAN_URL}/achievements`),
+            urlString(`${API_URL}/v2/ducks/nft/achievement`),
         );
         Object.entries(data).forEach(([duckId, achievements]) => {
             this.duckAchievementsCacheMap.set(duckId, achievements);
@@ -71,7 +71,7 @@ class BackendScanService extends CommonScanService {
                 const chunkResult = await this.helperService.http
                     .get<
                         Record<duckId, DuckAchievements>
-                    >(urlString(`${this.SCAN_URL}/trtl/achievements`, { ids: chunk.join(',') }))
+                    >(urlString(`${API_URL}/v2/turtles/nft/achievement`, { ids: chunk.join(',') }))
                     .then(
                         ({ data }) => data ?? {},
                         (e) => {
@@ -107,7 +107,7 @@ class BackendScanService extends CommonScanService {
                 const chunkResult = await this.helperService.http
                     .get<
                         Record<string, MutantAchievements>
-                    >(urlString(`${this.SCAN_URL}/mtnt/achievements`, { ids: chunk.join(',') }))
+                    >(urlString(`${API_URL}/v2/mutants/nft/achievement`, { ids: chunk.join(',') }))
                     .then(
                         ({ data }) => data ?? {},
                         (e) => {
@@ -143,7 +143,7 @@ class BackendScanService extends CommonScanService {
                 const chunkResult = await this.helperService.http
                     .get<
                         Record<duckId, DuckAchievements>
-                    >(urlString(`${this.SCAN_URL}/achievements`, { ids: chunk.join(',') }))
+                    >(urlString(`${API_URL}/v2/ducks/nft/achievement`, { ids: chunk.join(',') }))
                     .then(
                         ({ data }) => data ?? {},
                         (e) => {
@@ -195,11 +195,17 @@ class BackendScanService extends CommonScanService {
         );
 
     fetchItemsMarketSignature = async (itemName: string): Promise<IScanItemMarketSignature> => {
-        const { data } = await this.helperService.http.get<IScanItemMarketSignature>(
-            urlString(`${this.SCAN_URL}/market/items/signature`, { item: itemName }),
-        );
+        try {
+            // Use new API endpoint instead of Python scan service
+            const { data } = await this.helperService.http.get<IScanItemMarketSignature>(
+                urlString(`${API_URL}/v2/market/items/signature`, { item: itemName }),
+            );
 
-        return data;
+            return data;
+        } catch (error: any) {
+            logError(error, '[ERROR][SCAN SERVICE][ITEM MARKET SIGNATURE]');
+            throw error;
+        }
     };
 }
 

@@ -3,12 +3,12 @@ import type { AssetDetails, DuckAchievements } from '$shared/types';
 import { MutantAchievements } from '$shared/types/scan';
 import { chunkUpBy, urlString } from '$shared/utils';
 
-import { SCAN_URL } from '$/constants';
+import { API_URL } from '$/constants';
 
 import helperService from '../helper';
 
 class FrontendScanService extends CommonScanService {
-    SCAN_URL = SCAN_URL;
+    API_URL = API_URL;
 
     helperService = helperService;
 
@@ -22,7 +22,7 @@ class FrontendScanService extends CommonScanService {
                 const idsWithSeparator = batch.map((nft) => nft.assetId).join(',');
 
                 return this.helperService.http.get<Record<duckId, DuckAchievements>>(
-                    urlString(`${this.SCAN_URL}/achievements`, { ids: idsWithSeparator }),
+                    urlString(`${API_URL}/v2/ducks/nft/achievement`, { ids: idsWithSeparator }),
                 );
             }),
         );
@@ -46,7 +46,7 @@ class FrontendScanService extends CommonScanService {
                 const idsWithSeparator = batch.map((nft) => nft.assetId).join(',');
 
                 return this.helperService.http.get<Record<duckId, DuckAchievements>>(
-                    urlString(`${this.SCAN_URL}/trtl/achievements`, { ids: idsWithSeparator }),
+                    urlString(`${API_URL}/v2/turtles/nft/achievement`, { ids: idsWithSeparator }),
                 );
             }),
         );
@@ -70,7 +70,7 @@ class FrontendScanService extends CommonScanService {
                 const idsWithSeparator = batch.map((nft) => nft.assetDetails.assetId).join(',');
 
                 return this.helperService.http.get<Record<string, MutantAchievements>>(
-                    urlString(`${this.SCAN_URL}/mtnt/achievements`, { ids: idsWithSeparator }),
+                    urlString(`${API_URL}/v2/mutants/nft/achievement`, { ids: idsWithSeparator }),
                 );
             }),
         );

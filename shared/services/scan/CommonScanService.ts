@@ -6,7 +6,7 @@ import type CommonHelperService from '../helper';
 import { mutantId } from '../mutants-farming/data-types';
 
 abstract class CommonScanService {
-    protected abstract SCAN_URL: string;
+    protected abstract API_URL: string;
 
     protected abstract helperService: CommonHelperService;
 
@@ -29,8 +29,9 @@ abstract class CommonScanService {
         gene: string,
     ): Promise<IMarketPrice> => {
         try {
+            // Use new TypeScript API endpoint instead of Python scan service
             const { data } = await this.helperService.http.get<IMarketPrice[]>(
-                urlString(`${this.SCAN_URL}/market`, {
+                urlString(`${this.API_URL}/v2/market/pricing`, {
                     rarities: Math.round(rarity),
                     canbreed: canBreed ? 'true' : 'false',
                     achievement: hasAchievement,
@@ -71,7 +72,7 @@ abstract class CommonScanService {
                 });
 
                 const { data: price } = await this.helperService.http.get<Array<{ marketPrice: number }>>(
-                    urlString(`${this.SCAN_URL}/market`, {
+                    urlString(`${this.API_URL}/v2/market/pricing`, {
                         rarities: rarities.join(','),
                         canbreed: canBreed.join(','),
                         achievement: hasAchievement.join(','),
