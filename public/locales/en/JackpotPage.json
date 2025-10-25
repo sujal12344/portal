@@ -1,0 +1,12 @@
+{
+    "title": "Jackpot Animals",
+    "search_placeholder": "Search by name...",
+    "search_aria_label": "Search jackpot animals",
+    "type_filter_aria_label": "Filter by animal type",
+    "all_types": "All Types",
+    "details_label": "Details",
+    "no_data": "No jackpot animals found",
+    "loading_message": "Loading jackpot animals...",
+    "error_message": "Failed to load jackpot data. Please try again later.",
+    "page_description": "Animals that are one step away from jackpot"
+}
