@@ -1,5 +1,5 @@
 import { FC } from 'react';
-import { Trans } from 'react-i18next';
+import { Trans, useTranslation } from 'react-i18next';
 
 import RangeDouble from '$/components/common/RangeDouble';
 import Text from '$/components/common/Text';
@@ -16,6 +16,7 @@ interface IProps {
 }
 
 const Budget: FC<IProps> = ({ className }) => {
+    useTranslation('MarketplacePage');
     const { currentParam: budgetFrom, handleChangeParam: changeBudgetFrom } = useFilters('budgetFrom');
     const { currentParam: budgetTo, handleChangeParam: changeBudgetTo } = useFilters('budgetTo');
 
@@ -32,6 +33,7 @@ const Budget: FC<IProps> = ({ className }) => {
             <Title as="p" size="h3" className={st.title}>
                 <Trans
                     i18nKey="budget"
+                    ns="MarketplacePage"
                     components={{ yellow: <Text color="yellow" /> }}
                     values={{
                         from: separateThousands(budgetFrom),

@@ -144,7 +144,7 @@
     },
     "budget": "Бюджет <yellow>{{from}}</yellow> до <yellow>{{to}}</yellow> WAVES",
     "farmPower": "Мощность фермы <yellow>{{from}}</yellow> до <yellow>{{to}}</yellow>",
-    "rarity": "Редкость <yellow>{{from}}</yellow> до <yellow>{{to}}</yellow>",
+    "rarity": "Редкость <yellow>{{from}}%</yellow> до <yellow>{{to}}%</yellow>",
     "strategy": "Стратегия",
     "strategies": {
         "just_to_have": {

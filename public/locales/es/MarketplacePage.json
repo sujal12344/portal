@@ -143,7 +143,7 @@
     },
     "budget": "Presupuesto <yellow>{{from}}</yellow> a <yellow>{{to}}</yellow> WAVES",
     "farmPower": "Poder agrícola <yellow>{{from}}</yellow> a <yellow>{{to}}</yellow>",
-    "rarity": "Rareza <yellow>{{from}}</yellow> a <yellow>{{to}}</yellow>",
+    "rarity": "Rareza <yellow>{{from}}%</yellow> a <yellow>{{to}}%</yellow>",
     "strategy": "Estrategia",
     "strategies": {
         "just_to_have": {

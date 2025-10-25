@@ -144,7 +144,7 @@
     },
     "budget": "Budget <yellow>{{from}}</yellow> to <yellow>{{to}}</yellow> WAVES",
     "farmPower": "Farm Power <yellow>{{from}}</yellow> to <yellow>{{to}}</yellow>",
-    "rarity": "Rarity <yellow>{{from}}</yellow> to <yellow>{{to}}</yellow>",
+    "rarity": "Rarity <yellow>{{from}}%</yellow> to <yellow>{{to}}%</yellow>",
     "strategy": "Strategy",
     "strategies": {
         "just_to_have": {
