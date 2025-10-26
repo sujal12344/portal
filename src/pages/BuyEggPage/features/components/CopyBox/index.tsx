@@ -1,11 +1,12 @@
 import cn from 'classnames';
 
-import checkIcon from '$/assets/sprite/check.svg';
-import copyIcon from '$/assets/sprite/copy.svg';
 import Icon from '$/components/common/Icon';
 import useCopyToClipboard from '$/hooks/clipboard';
 
 import st from './CopyBox.module.scss';
+
+const checkIcon = '/img/assets/sprite/check.svg';
+const copyIcon = '/img/assets/sprite/copy.svg';
 
 interface Props {
     value: string;

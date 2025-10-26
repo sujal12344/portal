@@ -1,21 +1,21 @@
 import { AnimalType } from '$shared/types/animals';
 
-import BlueDocking from '$/assets/svg/canine-docking/A.svg';
-import RedDocking from '$/assets/svg/canine-docking/B.svg';
-import PurpleDocking from '$/assets/svg/canine-docking/C.svg';
-import GreenDocking from '$/assets/svg/canine-docking/D.svg';
-import BattlegroundA from '$/assets/svg/feline-battleground/A.svg';
-import BattlegroundB from '$/assets/svg/feline-battleground/B.svg';
-import BattlegroundC from '$/assets/svg/feline-battleground/C.svg';
-import BattlegroundD from '$/assets/svg/feline-battleground/D.svg';
-import GarageA from '$/assets/svg/garages/A.svg';
-import GarageB from '$/assets/svg/garages/B.svg';
-import GarageC from '$/assets/svg/garages/C.svg';
-import GarageD from '$/assets/svg/garages/D.svg';
-import BeachD from '$/assets/svg/beaches/D.svg';
-import BeachG from '$/assets/svg/beaches/G.svg';
-import BeachR from '$/assets/svg/beaches/R.svg';
-import BeachS from '$/assets/svg/beaches/S.svg';
+const BlueDocking = '/img/assets/svg/canine-docking/A.svg';
+const RedDocking = '/img/assets/svg/canine-docking/B.svg';
+const PurpleDocking = '/img/assets/svg/canine-docking/C.svg';
+const GreenDocking = '/img/assets/svg/canine-docking/D.svg';
+const BattlegroundA = '/img/assets/svg/feline-battleground/A.svg';
+const BattlegroundB = '/img/assets/svg/feline-battleground/B.svg';
+const BattlegroundC = '/img/assets/svg/feline-battleground/C.svg';
+const BattlegroundD = '/img/assets/svg/feline-battleground/D.svg';
+const GarageA = '/img/assets/svg/garages/A.svg';
+const GarageB = '/img/assets/svg/garages/B.svg';
+const GarageC = '/img/assets/svg/garages/C.svg';
+const GarageD = '/img/assets/svg/garages/D.svg';
+const BeachD = '/img/assets/svg/beaches/D.svg';
+const BeachG = '/img/assets/svg/beaches/G.svg';
+const BeachR = '/img/assets/svg/beaches/R.svg';
+const BeachS = '/img/assets/svg/beaches/S.svg';
 
 const animalStakingItemColors = {
     [AnimalType.TURTLES]: {

@@ -3,7 +3,7 @@ import axios, { AxiosInstance } from 'axios';
 import CommonHelperService from '$shared/services/helper';
 
 import { getDeviceId } from '$/browser/localStorage';
-import { API_URL, BLOCKCHAIN_URL, CACHE_READER_URL, DOMAIN_HOST, NODE_URL, SCAN_URL } from '$/constants';
+import { API_URL, BLOCKCHAIN_URL, CACHE_READER_URL, DOMAIN_HOST, NODE_URL } from '$/constants';
 
 import packageJson from '../../../../package.json';
 
@@ -16,8 +16,6 @@ class FrontendHelperService extends CommonHelperService {
     BACKEND_URL = BLOCKCHAIN_URL;
 
     NODE_URL = NODE_URL;
-
-    SCAN_URL = SCAN_URL;
 
     constructor() {
         super();

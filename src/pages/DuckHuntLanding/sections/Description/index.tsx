@@ -1,12 +1,13 @@
 import { VFC } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import arrowLeftIcon from '$/assets/sprite/full-arrow-left.svg';
 import Icon from '$/components/common/Icon';
 import Text from '$/components/common/Text';
 import HuntText from '$/components/duck-hunt/HuntText';
 
 import st from './Description.module.scss';
+
+const arrowLeftIcon = '/img/assets/sprite/full-arrow-left.svg';
 
 const Description: VFC = () => {
     const { t } = useTranslation('DuckHunt');

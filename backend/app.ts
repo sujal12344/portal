@@ -42,6 +42,7 @@ import userAnnouncementsRouter from './api/user-announcements';
 import banRequests from './middlewares/ban-requests';
 import eaglesRouter from './api/eagles';
 import allAnimalsRouter from './api/animals';
+import marketRouter from './api/market';
 
 const startApp = async (): Promise<void> => {
     const app = express();
@@ -92,6 +93,7 @@ const startApp = async (): Promise<void> => {
     app.use('/api', duxplorerProxyRouter);
     app.use('/api/v1', statisticsRouter);
     app.use('/api/v1', auctionsRoutes);
+    app.use('/api', marketRouter);
     app.use(healthRouter);
 
     if (process.env.NODE_ENV === 'development') {

@@ -5,8 +5,6 @@ import { Link } from 'react-router-dom';
 
 import { getItemGroups } from '$shared/domain/items';
 
-import icoClose from '$/assets/svg/close.svg';
-import icoSliders from '$/assets/svg/sliders.svg';
 import ExternalLink from '$/components/common/ExternalLink';
 import { ROUTES } from '$/constants';
 import { useMarketplaceOffers } from '$/hooks/marketplace';
@@ -45,6 +43,8 @@ interface IProps {
     className?: string;
 }
 
+const icoClose = '/svg/close.svg';
+const icoSliders = '/svg/sliders.svg';
 const Sidebar: FC<IProps> = ({ className }) => {
     const { t } = useTranslation(['ArtefactsTypes', 'MarketplacePage'], { nsMode: 'fallback' });
 

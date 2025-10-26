@@ -12,7 +12,6 @@ export const collectiveFarmsBalanceQueryKey = (userAddress: addressId): string[]
 
 const useCollectiveFarmsBalance = () => {
     const authAddress = useSelector(authAddressSelector);
-
     return useQuery({
         queryKey: collectiveFarmsBalanceQueryKey(authAddress),
         queryFn: async () => pricesBalanceService.getUserCollectiveFarmsBalance(authAddress),

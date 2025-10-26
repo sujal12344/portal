@@ -2,7 +2,6 @@ import cn from 'classnames';
 import { FC } from 'react';
 import { Trans } from 'react-i18next';
 
-import icoTooltip from '$/assets/sprite/tooltip.svg';
 import Button from '$/components/common/Button';
 import Icon from '$/components/common/Icon';
 import Input from '$/components/common/Input';
@@ -10,6 +9,8 @@ import TooltipItem from '$/components/old-pages/Portfolio/TooltipItem';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
 import classes from './Footer.module.css';
+
+const icoTooltip = '/img/assets/sprite/tooltip.svg';
 
 type Props = {
     priceImpact: number;

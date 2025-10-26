@@ -1,4 +1,10 @@
 declare type integer = number & { __int__: never };
+
+// Tawk.to chat widget global API
+declare interface Window {
+    Tawk_API?: any;
+    Tawk_LoadStart?: Date;
+}
 declare type float = number & { __float__: never };
 
 declare type stringed<T = any> = string & { __: T };

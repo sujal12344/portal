@@ -7,7 +7,6 @@ import { useParams } from 'react-router-dom';
 import { DUCK_COLORS } from '$shared/constants';
 import { isJackpot } from '$shared/domain/ducks';
 
-import imgPerch from '$/assets/svg/perch.svg';
 import Title from '$/components/common/Title';
 import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
 import { TUserPerches, usePerchPrice } from '$/hooks/items/UsePerches';
@@ -25,6 +24,7 @@ interface ListPerchesProps {
     isVeggFarming: boolean;
 }
 
+const imgPerch = '/svg/perch.svg';
 const ListPerches: FC<ListPerchesProps> = ({ perchesList, perchContext, isVeggFarming }) => {
     const { nftId } = useParams<{ nftId: string }>();
     const { data: duckDetails, isLoading } = useDuckDetailsV2(nftId ?? '');

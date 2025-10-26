@@ -3,14 +3,15 @@ import { generatePath } from 'react-router';
 
 import { BreedingLinks } from '$shared/utils/links';
 
-import eggsIcon from '$/assets/svg/button-circles/eggs.svg';
-import guideIcon from '$/assets/svg/button-circles/guide.svg';
-import marketplaceIcon from '$/assets/svg/button-circles/marketplace.svg';
 import { ROUTES } from '$/constants';
 import useAuth from '$/hooks/useAuth';
 // import useAppConfig from '$/hooks/useAppConfig';
 import { WelcomeContent, WelcomeLink } from '$/components/WelcomeView';
 import useDucksForBreeding from '$/hooks/duck/useDucksForBreeding';
+
+const eggsIcon = '/svg/button-circles/eggs.svg';
+const guideIcon = '/svg/button-circles/guide.svg';
+const marketplaceIcon = '/svg/button-circles/marketplace.svg';
 
 const NoAnimals = (): JSX.Element => {
     const { userAddress: address } = useAuth();

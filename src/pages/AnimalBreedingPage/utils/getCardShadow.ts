@@ -1,10 +1,11 @@
-import turtleShadow from '$/assets/svg/turtles/turtle-shadow.svg';
-import canineShadow from '$/assets/svg/canine-shadow.svg';
-import felineShadow from '$/assets/svg/feline-shadow.svg';
-import eagleShadow from '$/assets/svg/eagle-shadow.svg';
 import st from '../AnimalBreedingPage.module.scss';
 import { WithTranslation } from 'react-i18next';
 import { singularize } from '$shared/utils';
+
+const turtleShadow = '/svg/turtles/turtle-shadow.svg';
+const canineShadow = '/svg/canine-shadow.svg';
+const felineShadow = '/svg/feline-shadow.svg';
+const eagleShadow = '/svg/eagle-shadow.svg';
 
 const getCardShadow = (path: string, shelf: number, t: WithTranslation['t']) => {
     const animalType = singularize(path);

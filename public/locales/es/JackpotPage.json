@@ -1,0 +1,12 @@
+{
+    "title": "Animales del Jackpot",
+    "search_placeholder": "Buscar por nombre...",
+    "search_aria_label": "Buscar animales del jackpot",
+    "type_filter_aria_label": "Filtrar por tipo de animal",
+    "all_types": "Todos los tipos",
+    "details_label": "Detalles",
+    "no_data": "No se encontraron animales del jackpot",
+    "loading_message": "Cargando animales del jackpot...",
+    "error_message": "Error al cargar los datos del jackpot. Por favor, inténtalo de nuevo más tarde.",
+    "page_description": "Animales que están a un paso del jackpot"
+}

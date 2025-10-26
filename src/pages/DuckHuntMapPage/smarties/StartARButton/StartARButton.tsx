@@ -1,12 +1,13 @@
 import { useRecoilValue, useSetRecoilState } from 'recoil';
 
-import arCube from '$/assets/svg/ar-cube.svg';
 import { requestDeviceOrientation } from '$/browser/permissions';
 import Button from '$/components/common/Button';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
 import { arSceneOpenedAtom, eggIsNearAtom } from '../../state';
 import st from './StartARButton.module.css';
+
+const arCube = '/svg/ar-cube.svg';
 
 const StartARButton = (): JSX.Element => {
     const isEggNear = useRecoilValue(eggIsNearAtom);

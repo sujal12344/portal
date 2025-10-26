@@ -1,7 +1,3 @@
-import eggsIcon from '$/assets/svg/button-circles/eggs.svg';
-import guideIcon from '$/assets/svg/button-circles/guide.svg';
-import marketplaceIcon from '$/assets/svg/button-circles/marketplace.svg';
-
 import { generatePath } from 'react-router';
 import { WelcomeContent, WelcomeLink } from '$/components/WelcomeView';
 import { IMAGES_SERVICE_URL, ROUTES } from '$/constants';
@@ -11,6 +7,10 @@ import { AnimalType } from '$shared/types/animals';
 import { singularize } from '$shared/utils';
 import useCheckUserQuestProgress from '$/pages/OnboardingPage/smarties/QuestSlide/hooks/useCheckUserQuestProgress';
 import useAuth from '$/hooks/useAuth';
+
+const guideIcon = '/svg/button-circles/guide.svg';
+const marketplaceIcon = '/svg/button-circles/marketplace.svg';
+const eggsIcon = '/svg/button-circles/eggs.svg';
 
 type Props = {
     isError: boolean;

@@ -1,6 +1,5 @@
 import { ReactNode, useEffect } from 'react';
 
-import close from '$/assets/sprite/close.svg';
 import Icon from '$/components/common/Icon';
 import Text from '$/components/common/Text';
 import Title from '$/components/common/Title';
@@ -15,6 +14,8 @@ interface Props {
     onClose?: () => void;
     children: ReactNode | ReactNode[];
 }
+
+const close = '/img/assets/sprite/close.svg';
 
 const BottomDialog = ({ title, subtitle, onClose, children }: Props): JSX.Element | null => {
     const { ref, isOpen, setOpen } = useToggleOpen((opened) => {

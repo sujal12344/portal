@@ -15,13 +15,13 @@ import TokenBalanceItemControls from './TokenBalanceItemControls';
 import ClaimPeteButton from './buttons/ClaimPeteButton';
 import PeteStakeButton from './buttons/PeteStakeButton';
 import { useBalance, useIsMobile } from './hooks';
-import icoPete from '$/assets/svg/DUCK-GGGGGGGG.svg';
 import DECIMALS from '$shared/domain/decimals';
 
 interface Props {
     assetName: keyof Assets;
 }
 
+const icoPete = '/svg/DUCK-GGGGGGGG.svg';
 const EGG_ASSET_ID = getAssetID('EGG');
 const TokenBalancePeteItem = ({ assetName }: Props): JSX.Element => {
     const { t } = useTranslation('BalancePage');

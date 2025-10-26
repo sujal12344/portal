@@ -139,10 +139,10 @@ export interface IMutantParamsFromGenotype {
 
 export interface PossibleMutant {
     name: string;
+    description: string;
     issuer: addressId;
     genotype: string;
     probability: number;
-    rarity?: number;
 }
 
 export type TTagsMutantData = {

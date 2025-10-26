@@ -25,13 +25,13 @@ import useFarmingHandlers from './hooks';
 import useAuth from '$/hooks/useAuth';
 import pricesAndBalanceService from '$/services/api/prices-and-balance';
 import LockedIfBusy from '../../components/LockedIfBusy';
-import arrow from '$/assets/svg/arrow.svg';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import useDiscountedPrice from '$/hooks/balances/useDiscountedPrice';
 import useMistletoe from '$/pages/AnimalPage/hooks/useMistletoe';
 import { selectFarmingButtonText } from '$/pages/AnimalPage/config';
 
 const TabFarming: FC = () => {
+    const arrow = '/svg/arrow.svg';
     const { userAddress } = useAuth();
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation('AnimalPage');

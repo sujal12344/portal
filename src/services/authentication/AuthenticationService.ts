@@ -14,7 +14,7 @@ import { int, stringifyFloat } from '$shared/utils';
 
 import { getReferrerAddress } from '$/browser/localStorage';
 import { getPublicKey } from '$/browser/localStorage/public-key';
-import { API_URL, NODE_URL, SCAN_URL } from '$/constants';
+import { API_URL, NODE_URL } from '$/constants';
 import collectiveFarmsService from '$/services/api/collective-farm';
 
 import {
@@ -4019,7 +4019,7 @@ class AuthenticationService {
             const genes = assetData.name.split('-')[1];
             const marketData = (
                 await axios.get(
-                    `${SCAN_URL}/market/signature?rarities=${assetData.rarity}&canbreed=${assetData.canBreed}&achievement=${achievements}&genes=${genes}`,
+                    `${API_URL}/api/v2/market/signature?rarities=${assetData.rarity}&canbreed=${assetData.canBreed}&achievement=${achievements}&genes=${genes}`,
                 )
             ).data;
             signData = marketData.signData;
@@ -4027,7 +4027,7 @@ class AuthenticationService {
         } else if (this.isTurtle(assetData.name)) {
             const marketData = (
                 await axios.get(
-                    `${SCAN_URL}/market/turtle/signature?rarities=${assetData.basePower}&canbreed=${assetData.canBreed}`,
+                    `${API_URL}/api/v2/market/turtle/signature?rarities=${assetData.basePower}&canbreed=${assetData.canBreed}`,
                 )
             ).data;
             signData = { ...marketData.signData, achievement: false, genes: '' };
@@ -4035,7 +4035,7 @@ class AuthenticationService {
         } else if (this.isMutant(assetData?.assetDetails?.description)) {
             const marketData = (
                 await axios.get(
-                    `${SCAN_URL}/market/mutant/signature?rarities=${mutantsFarmingService.addMutantsFarmPower(
+                    `${API_URL}/api/v2/market/mutant/signature?rarities=${mutantsFarmingService.addMutantsFarmPower(
                         assetData.assetDetails.description,
                     )}&canbreed=${assetData.canBreed}`,
                 )
@@ -4043,7 +4043,8 @@ class AuthenticationService {
             signData = { ...marketData.signData, achievement: false, genes: '' };
             signData.signature = marketData.signature;
         } else {
-            const marketData = (await axios.get(`${SCAN_URL}/market/items/signature?item=${assetData.name}`)).data;
+            const marketData = (await axios.get(`${API_URL}/api/v2/market/items/signature?item=${assetData.name}`))
+                .data;
             signData = {
                 achievement: false,
                 canbreed: false,

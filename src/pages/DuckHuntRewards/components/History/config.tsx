@@ -1,4 +1,4 @@
-import eggIcon from '$/assets/svg/egg.svg';
+const eggIcon = '/svg/egg.svg';
 
 const rewards = [
     {

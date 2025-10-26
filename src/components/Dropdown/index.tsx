@@ -2,8 +2,6 @@ import cn from 'classnames';
 import { isArray } from 'highcharts';
 import { FC, SyntheticEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-
-import icoArrowDown from '$/assets/sprite/arrow-down.svg';
 import Icon from '$/components/common/Icon';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import { useToggleOpen } from '$/hooks/useToggleOpen';
@@ -28,6 +26,8 @@ export interface IProps {
     onClick: (event: SyntheticEvent<HTMLButtonElement>) => void;
     onToggleOpen?: (isOpen: boolean) => void;
 }
+
+const icoArrowDown = '/img/assets/sprite/arrow-down.svg';
 
 const Dropdown: FC<IProps> = ({
     rightSide,

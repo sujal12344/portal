@@ -1,44 +1,47 @@
 @font-face {
     font-family: 'Suisse Intl';
-    src: url('../assets/fonts/SuisseIntl-Regular.woff2') format('woff2'),
-        url('../assets/fonts/SuisseIntl-Regular.woff') format('woff');
+    src:
+        url('/fonts/SuisseIntl-Regular.woff2') format('woff2'),
+        url('/fonts/SuisseIntl-Regular.woff') format('woff');
     font-weight: normal;
     font-style: normal;
 }
 
 @font-face {
     font-family: 'Suisse Intl';
-    src: url('../assets/fonts/SuisseIntl-Medium.woff2') format('woff2'),
-        url('../assets/fonts/SuisseIntl-Medium.woff') format('woff');
+    src:
+        url('/fonts/SuisseIntl-Medium.woff2') format('woff2'),
+        url('/fonts/SuisseIntl-Medium.woff') format('woff');
     font-weight: 500;
     font-style: normal;
 }
 
 @font-face {
     font-family: 'Suisse Intl';
-    src: url('../assets/fonts/SuisseIntl-Medium.woff2') format('woff2'),
-        url('../assets/fonts/SuisseIntl-Medium.woff') format('woff');
+    src:
+        url('/fonts/SuisseIntl-Medium.woff2') format('woff2'),
+        url('/fonts/SuisseIntl-Medium.woff') format('woff');
     font-weight: bold;
     font-style: normal;
 }
 
 @font-face {
     font-family: 'Druk Wide Cy';
-    src: url('../assets/fonts/DrukWideCy-Super-Desktop.woff2') format('woff2');
+    src: url('/fonts/DrukWideCy-Super-Desktop.woff2') format('woff2');
     font-weight: normal;
     font-style: normal;
 }
 
 @font-face {
     font-family: 'Druk Cond Cy';
-    src: url('../assets/fonts/DrukCondCy-Super-Desktop.woff2') format('woff2');
+    src: url('/fonts/DrukCondCy-Super-Desktop.woff2') format('woff2');
     font-weight: 1000;
     font-style: normal;
 }
 
 @font-face {
     font-family: 'Druk Cond Cy';
-    src: url('../assets/fonts/DrukCy-Bold-Desktop.woff2') format('woff2');
+    src: url('/fonts/DrukCy-Bold-Desktop.woff2') format('woff2');
     font-weight: 700;
     font-style: normal;
 }

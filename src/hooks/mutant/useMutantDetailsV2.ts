@@ -1,9 +1,9 @@
 import { useQuery } from '@tanstack/react-query';
 
 import { ONE_SECOND } from '$shared/constants';
-import { IMutantDetailsLocked } from '$shared/types/mutants';
 
 import mutantsService from '$/services/api/mutants';
+import { IMutantDetailsLocked } from '$shared/types/mutants';
 import { isAssetId } from '$/utils/assets';
 
 export const mutantDetailsV2QueryKey = (nftId: string) => ['mutant-details-v2', nftId] as const;

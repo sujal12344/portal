@@ -4,7 +4,6 @@ import Button from '$/components/common/Button';
 import useFelineHatchPrice from '$/hooks/prices/useFelineHatchPrice';
 import artefactService from '$/services/api/artefact';
 import useAuth from '$/hooks/useAuth';
-import babyFeline from '$/assets/svg/baby-feline.svg';
 
 import HatchPage from '../HatchPage';
 import st from '../HatchPage/HatchPage.module.scss';
@@ -13,6 +12,7 @@ import usePageData from './hooks/usePageData';
 import useArtefactUserV2 from '$/hooks/items/useArtefactUserV2';
 import { HatchFelineLinks } from '$shared/utils/links';
 
+const babyFeline = '/svg/baby-feline.svg';
 const HatchFelinePage = (): JSX.Element => {
     const { t } = useTranslation('HatchPage');
     const { buyFeline } = usePageData();

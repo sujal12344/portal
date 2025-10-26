@@ -1,8 +1,6 @@
 import cn from 'classnames';
 import { FC } from 'react';
 
-import imgMantle from '$/assets/svg/mantle.svg';
-
 import st from './MantleImage.module.scss';
 
 interface IProps {
@@ -11,6 +9,7 @@ interface IProps {
     backgroundColor?: string;
 }
 
+const imgMantle = '/svg/mantle.svg';
 const MantleImage: FC<IProps> = ({ className, backgroundColor, mantleClassName }) => (
     <span className={cn(st.mantleImageContainer, className)} style={{ backgroundColor }}>
         <img src={imgMantle} alt="" className={cn(st.mantleImage, mantleClassName)} />

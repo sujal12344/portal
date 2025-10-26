@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 
 import { IDuckStrategy } from '$shared/types';
 
-import imgSpice from '$/assets/svg/spice.svg';
 import useHuntTheme from '$/hooks/themes/useHuntTheme';
 
 import st from './CardDuckHunt.module.scss';
@@ -12,6 +11,7 @@ interface IProps {
     itemStrategy: IDuckStrategy;
 }
 
+const imgSpice = '/svg/spice.svg';
 const miniGoldenEggImg = '/static/img/hunt/mini-golden-egg.png';
 const pumpkinImg = '/static/img/hunt/pumpkin/golden.png';
 

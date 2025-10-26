@@ -6,7 +6,6 @@ import { createPortal } from 'react-dom';
 import { Trans } from 'react-i18next';
 import { useRecoilState } from 'recoil';
 
-import icoBell from '$/assets/svg/bell.svg';
 import { NewsCard, NewsCardsContainer } from '$/components/Cards';
 import Title from '$/components/common/Title';
 import { useUnseenAnnouncements } from '$/hooks/announcements';
@@ -19,6 +18,7 @@ interface Props {
     className?: string;
 }
 
+const icoBell = '/svg/bell.svg';
 const Notifier: FC<Props> = ({ className }) => {
     const listRef = useRef<HTMLDivElement>(null);
     const parentRef = useRef<HTMLDivElement>(null);

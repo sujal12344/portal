@@ -145,4 +145,5 @@ const MutariumProvider: FC<MutariumProviderProps> = (props) => {
 
     return <MutariumContext.Provider value={contextValue}>{props.children}</MutariumContext.Provider>;
 };
+
 export { MutariumContext, MutariumProvider };

@@ -4,12 +4,13 @@ import { memo } from 'react';
 
 import { DECIMAL } from '$shared/constants';
 
-import icoEgg from '$/assets/sprite/egg.svg';
 import Icon from '$/components/common/Icon';
 import { DATE } from '$/constants';
 import { AdminHuntCaughtEggsStatsForCalendar, AdminHuntDailyCaughtEggsReward } from '$/types/duck';
 
 import styles from './HuntCaughtEggsCalendar.module.css';
+
+const icoEgg = '/img/assets/sprite/egg.svg';
 
 interface Props {
     currentMonth: Date;

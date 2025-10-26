@@ -4,12 +4,6 @@ import { FC, useMemo } from 'react';
 import { toEggs, toPete, toSpice, toWaves } from '$shared/domain/amounts';
 import { int, stringifyFloat } from '$shared/utils';
 
-import icoPete from '$/assets/svg/DUCK-GGGGGGGG.svg';
-import icoEgg from '$/assets/svg/egg.svg';
-import icoSpice from '$/assets/svg/spice.svg';
-import icoVEGG from '$/assets/svg/vegg.svg';
-import icoWaves from '$/assets/svg/waves.svg';
-import icoPuzzle from '$/assets/svg/puzzle_logo.png';
 import BalanceItem from '$/components/layout/BalanceWidget/BalanceItem';
 import { useEggBalance, usePeteBalance, usePuzzleBalance, useSpiceBalance, useWavesBalance } from '$/hooks/balances';
 import useCoupons from '$/hooks/balances/useCoupons';
@@ -21,6 +15,12 @@ interface IProps {
     className?: string;
 }
 
+const icoPuzzle = '/svg/puzzle_logo.png';
+const icoVEGG = '/svg/vegg.svg';
+const icoEgg = '/svg/egg.svg';
+const icoPete = '/svg/DUCK-GGGGGGGG.svg';
+const icoWaves = '/svg/waves.svg';
+const icoSpice = '/svg/spice.svg';
 const BalanceWidget: FC<IProps> = ({ active, className }) => {
     const { data: eggsBalance = int(0) } = useEggBalance();
     const { data: vEggsBalance = int(0) } = useCoupons();

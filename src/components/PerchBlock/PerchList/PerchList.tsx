@@ -5,7 +5,6 @@ import { useSelector } from 'react-redux';
 
 import { DUCK_COLORS } from '$shared/constants';
 
-import imgPerch from '$/assets/svg/perch.svg';
 import Button from '$/components/common/Button';
 import Title from '$/components/common/Title';
 import { usePerchPrice } from '$/hooks/items/UsePerches';
@@ -21,6 +20,7 @@ import showError from '$/utils/showError';
 import SelectedButton from '../SelectedButton/SelectedButton';
 import st from './perchList.module.scss';
 
+const imgPerch = '/svg/perch.svg';
 const PerchList: FC = () => {
     const authType = useSelector(authTypeSelector);
     const [selectedValue, setSelectedValue] = useState('');

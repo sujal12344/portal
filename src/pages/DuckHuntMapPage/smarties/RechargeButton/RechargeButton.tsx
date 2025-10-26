@@ -1,9 +1,9 @@
 import { noop } from '$shared/utils';
 
-import energySocket from '$/assets/svg/energy-socket.svg';
 import { RoundButton } from '$/components/duck-hunt/controls';
 import useHuntTheme from '$/hooks/themes/useHuntTheme';
 
+const energySocket = '/svg/energy-socket.svg';
 const RechargeButton = (): JSX.Element => {
     const { value: theme } = useHuntTheme();
 

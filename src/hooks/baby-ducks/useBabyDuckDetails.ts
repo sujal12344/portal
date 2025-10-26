@@ -1,9 +1,9 @@
 import { useQuery, type UseQueryResult } from '@tanstack/react-query';
 
 import { ONE_SECOND } from '$shared/constants';
-import type { Duckling } from '$shared/types';
 
 import babyDuckService from '$/services/api/baby-duck';
+import { Duckling } from '$shared/types';
 
 export const babyDucksQueryKey = (): string[] => ['baby-duck'];
 export const babyDuckQueryKey = (ducklingId: string): string[] => ['baby-duck', ducklingId];

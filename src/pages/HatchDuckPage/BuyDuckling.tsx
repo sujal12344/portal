@@ -4,7 +4,6 @@ import { useNavigate } from 'react-router-dom';
 
 import { toEggs } from '$shared/domain/amounts';
 
-import ducklingIcon from '$/assets/svg/duckling.svg';
 import Button from '$/components/common/Button';
 import { ROUTES } from '$/constants';
 import useDiscountedPrice from '$/hooks/balances/useDiscountedPrice';
@@ -18,6 +17,7 @@ import { fixFloatRoundUp } from '$/utils/formatNumber';
 
 import st from './HatchDuckPage.module.scss';
 
+const ducklingIcon = '/svg/duckling.svg';
 const BuyDuckling = (): JSX.Element => {
     const { t } = useTranslation('HatchPage');
     const { authType, userAddress } = useAuth();

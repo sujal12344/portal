@@ -2,12 +2,12 @@ import cn from 'classnames';
 import { FC } from 'react';
 import { Link } from 'react-router-dom';
 
-import icoLogo from './img/logo.svg';
 import Icon from '$/components/common/Icon';
 import ROUTES from '$/constants/routes';
-
-import logoText from './img/logo-text.svg';
 import st from './Logo.module.scss';
+
+const icoLogo = '/img/assets/sprite/logo.svg';
+const logoText = '/img/branding/logo-text.svg';
 
 interface IProps {
     isMinimalistic?: boolean;

@@ -1,10 +1,10 @@
 import { useTranslation } from 'react-i18next';
 
 import Button from '$/components/common/Button';
-
-import huntLogo from '../../assets/hunt-logo.svg';
 import SUBMIT_LINK from '../../constants';
 import st from './Header.module.css';
+
+const huntLogo = '/img/hunt/hunt-logo.svg';
 
 const Header = (): JSX.Element => {
     const { t } = useTranslation('DuckHunt');
