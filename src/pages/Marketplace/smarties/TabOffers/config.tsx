@@ -44,7 +44,9 @@ interface IGetFooterConfig {
     }) => void;
 }
 
-const getEstpaybackText = (estpayback) => <Trans i18nKey="card_button.payback" values={{ value: estpayback }} />;
+const getEstpaybackText = (estpayback) => (
+    <Trans i18nKey="card_button.payback" ns="MarketplacePage" values={{ value: estpayback }} />
+);
 
 const getFooterConfig = ({
     isArtefact,
@@ -84,8 +86,15 @@ const getFooterConfig = ({
                     disabled,
                     className: st.btn,
                     text: (
-                        <CardFooterButton leftText topText={<Trans i18nKey="card_button.farming.title" />}>
-                            <Trans i18nKey="card_button.farming.value" values={{ value: payback }} />
+                        <CardFooterButton
+                            leftText
+                            topText={<Trans i18nKey="card_button.farming.title" ns="MarketplacePage" />}
+                        >
+                            <Trans
+                                i18nKey="card_button.farming.value"
+                                ns="MarketplacePage"
+                                values={{ value: payback }}
+                            />
                         </CardFooterButton>
                     ),
                     secondButton: {
@@ -96,14 +105,14 @@ const getFooterConfig = ({
                                 topText={
                                     userHasCurrentColorPerch ? (
                                         <p className={st.priceWithPerchContainer}>
-                                            <Trans i18nKey="card_button.farming.duck" />
+                                            <Trans i18nKey="card_button.farming.duck" ns="MarketplacePage" />
                                             <span className={st.priceWithPerch}>
                                                 {`${priceWithPerch?.toFixed(1)} ${item.auction.currency === 'WAVES' ? item.auction.currency : 'EGG'}` ||
                                                     '—'}
                                             </span>
                                         </p>
                                     ) : (
-                                        <Trans i18nKey="card_button.farming.duck_with_perch" />
+                                        <Trans i18nKey="card_button.farming.duck_with_perch" ns="MarketplacePage" />
                                     )
                                 }
                                 bottomText={
@@ -138,7 +147,7 @@ const getFooterConfig = ({
                                     <img src={icoEgg} alt="" className={st.duckHuntEgg} />
 
                                     <span className={st.duckHuntTotal}>
-                                        <Trans i18nKey="card_button.duck_hunt.total" />
+                                        <Trans i18nKey="card_button.duck_hunt.total" ns="MarketplacePage" />
                                     </span>
                                 </>
                             }
@@ -153,9 +162,9 @@ const getFooterConfig = ({
                                 leftText
                                 topText={
                                     userHasAvailableGlasses ? (
-                                        <Trans i18nKey="card_button.farming.duck" />
+                                        <Trans i18nKey="card_button.farming.duck" ns="MarketplacePage" />
                                     ) : (
-                                        <Trans i18nKey="card_button.duck_hunt.duck_with_glasses" />
+                                        <Trans i18nKey="card_button.duck_hunt.duck_with_glasses" ns="MarketplacePage" />
                                     )
                                 }
                                 bottomText={
