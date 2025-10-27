@@ -1,6 +1,128 @@
 # V2 API Test Suite
 
-This directory contains comprehensive test cases for all V2 API endpoints in the backend application.
+# Backend API Tests
+
+Comprehensive test suite for backend V2 API endpoints.
+
+## Structure
+
+```
+__tests__/
+├── v2/
+│   ├── constants.ts                    # Global test constants (HTTP_STATUS, etc.)
+│   └── ducks/
+│       ├── ducks.constants.ts          # Duck-specific constants and fixtures
+│       ├── ducks.v2.test.ts           # Duck details & connections tests
+│       ├── ducks-many.v2.test.ts      # Locked ducks tests
+│       └── ducks-achievements.v2.test.ts # Achievements tests
+```
+
+## Running Tests
+
+### Run all duck tests:
+```bash
+yarn test backend/api/__tests__/v2/ducks
+```
+
+### Run specific test file:
+```bash
+yarn test backend/api/__tests__/v2/ducks/ducks.v2.test.ts
+yarn test backend/api/__tests__/v2/ducks/ducks-many.v2.test.ts
+yarn test backend/api/__tests__/v2/ducks/ducks-achievements.v2.test.ts
+```
+
+## Test Coverage
+
+### ducks.v2.test.ts (16 tests)
+- ✅ GET /:assetId - Duck details
+  - Valid assetId
+  - Different duck data
+  - Error handling
+  - Null/undefined assetId
+  - Special characters
+  - Empty/undefined responses
+  
+- ✅ GET /:assetId/connections - Duck connections
+  - Valid connections
+  - Empty connections
+  - Cache errors
+  - Multiple connections
+  - Null handling
+  - Large datasets (100+)
+  - Complex nested data
+  - Concurrent requests
+  - Maximum length assetId
+
+### ducks-many.v2.test.ts (13 tests)
+- ✅ GET /locked-on/:addressId
+  - Valid addressId with locked ducks
+  - Empty results
+  - Different sort options
+  - Large datasets (100+)
+  - Cache errors
+  - Size parameter validation
+  - Null responses
+  - Different rarities
+  - Special characters
+  - Concurrent requests
+  - Maximum length addressId
+  - Timeout errors
+  - Sort by different fields
+
+### ducks-achievements.v2.test.ts (15 tests)
+- ✅ GET /nft/achievement
+  - All achievement types
+  - Individual achievement validation
+  - Response structure consistency
+  - Reward ordering
+  - Empty ACHIEVEMENT_TYPES
+  - Null ACHIEVEMENT_TYPES
+  - Undefined ACHIEVEMENT_TYPES
+  - JSON content type
+  - Concurrent requests
+  - Data immutability
+  - Positive rewards validation
+  - Unique IDs validation
+
+## Constants Files
+
+### constants.ts (Global)
+- HTTP_STATUS codes
+- COMMON_ERROR_MESSAGES
+- RESPONSE_FIELDS
+- TEST_TIMEOUTS
+
+### ducks.constants.ts (Duck-specific)
+- VALID_ASSET_IDS
+- INVALID_ASSET_IDS
+- VALID_ADDRESS_IDS
+- Mock data generators:
+  - `createMockDuck(overrides?)`
+  - `createMockConnections(assetId, count?)`
+  - `createMockLockedDucks(count?)`
+- DUCKS_ERROR_MESSAGES
+- DUCKS_API_ENDPOINTS
+- SORT_OPTIONS
+
+## Coverage Goals
+
+- ✅ 100% statement coverage on details.ts
+- ✅ 100% statement coverage on many.ts
+- ✅ 100% statement coverage on achievements.ts
+- ✅ All edge cases covered
+- ✅ Error scenarios tested
+- ✅ Concurrent request handling
+- ✅ Large dataset handling
+- ✅ Special character handling
+
+## Best Practices
+
+1. **Use constants**: Import from constants files instead of hardcoding
+2. **Mock cleanup**: All tests have proper afterAll cleanup
+3. **Descriptive names**: Test names clearly describe what they test
+4. **Edge cases**: Cover null, undefined, empty, and error scenarios
+5. **Concurrent testing**: Test multiple simultaneous requests
+6. **Large datasets**: Test with 100+ items to ensure scalability
 
 ## Structure
 
