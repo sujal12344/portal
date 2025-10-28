@@ -2,13 +2,10 @@
  * Turtles API Test Constants and Fixtures
  * Turtle-specific test data for V2 API tests
  */
-
-import { HTTP_STATUS } from '../constants';
-
 // Valid Asset IDs for testing
 export const VALID_ASSET_IDS = {
-    TURTLE_1: '8d1FnL59nEUzRurmtZSrz1bSdviRHu7rrj78adDwGtLs',
-    TURTLE_2: '9cn33YU8jJWtmya9HQwcBddLMwpaSiGV7w8xuj89taK',
+    TURTLE_1: 'Huccne2DuEZUQbL5WqGDahpdkzCmeW7Q8fi4UA6uUqi3',
+    TURTLE_2: 'Gu8aqMdn8SeA6huUxaq3LQLiJryoTAMsLjQZxsEJ57SS',
     SPECIAL_CHARS: 'special@#$%',
     MULTI: 'multi_turtle',
 } as const;
@@ -20,13 +17,6 @@ export const INVALID_ASSET_IDS = {
     NONEXISTENT: 'nonexistent',
     ERROR: 'error_id',
     NULL: 'null_id',
-} as const;
-
-// Valid Address IDs for testing
-export const VALID_ADDRESS_IDS = {
-    ADDRESS_1: '3PCC2xVBbk8QgQwtjEeJxKQQBfPWX4jKmhL',
-    ADDRESS_2: '3P8ejTkfRpz9WqCwCuihesNXU5k3JwqhFXH',
-    EMPTY_ADDRESS: '3PEmptyAddressNoLockedTurtles123456789',
 } as const;
 
 // Mock Turtle Entities
@@ -52,25 +42,6 @@ export const createMockTurtleWithSpecialChars = () => ({
     generation: 1,
     level: 1,
 });
-
-// Mock Connections
-export const createMockConnections = (assetId: string, count: number = 2) => {
-    const connectionTypes = ['breeding', 'farming', 'racing', 'staking', 'trading', 'battling'];
-    const connections = [];
-
-    for (let i = 0; i < count; i++) {
-        connections.push({
-            id: `conn${i + 1}`,
-            type: connectionTypes[i % connectionTypes.length],
-            timestamp: Date.now() - i * 1000,
-            status: 'active',
-        });
-    }
-
-    return {
-        [assetId]: connections,
-    };
-};
 
 // Mock Locked Turtles (for locked-on endpoint)
 export const createMockLockedTurtles = (count: number = 3) => {
@@ -98,23 +69,19 @@ export const TURTLES_ERROR_MESSAGES = {
     LOCKED_TURTLES_FETCH_FAILED: 'Failed to fetch locked turtles',
 } as const;
 
-// API Endpoints
+const TURTLES_API_ENDPOINT = '/api/v2/turtles';
+
+// API Endpoints - Standardized naming for dynamic test generation
 export const TURTLES_API_ENDPOINTS = {
-    TURTLES_BASE: '/api/v2/turtles',
-    getTurtleDetails: (assetId: string) => `/api/v2/turtles/${assetId}`,
-    getTurtleConnections: (assetId: string) => `/api/v2/turtles/${assetId}/connections`,
-    getLockedTurtles: (addressId: string) => `/api/v2/turtles/locked-on/${addressId}`,
-    getAchievements: () => '/api/v2/turtles/nft/achievement',
-} as const;
+    BASE: TURTLES_API_ENDPOINT,
+    getDetails: (assetId: string) => `${TURTLES_API_ENDPOINT}/${assetId}`,
+    getConnections: (assetId: string) => `${TURTLES_API_ENDPOINT}/${assetId}/connections`,
+    getLockedOn: (addressId: string) => `${TURTLES_API_ENDPOINT}/locked-on/${addressId}`,
+    getAchievements: () => `${TURTLES_API_ENDPOINT}/nft/achievement`,
 
-// Sort Options
-export const SORT_OPTIONS = {
-    GENERATION_ASC: { generation: 1 },
-    GENERATION_DESC: { generation: -1 },
-    LEVEL_ASC: { level: 1 },
-    LEVEL_DESC: { level: -1 },
-    NAME_ASC: { name: 1 },
-    NAME_DESC: { name: -1 },
+    // Legacy names for backward compatibility (if needed)
+    TURTLES_BASE: TURTLES_API_ENDPOINT,
+    getTurtleDetails: (assetId: string) => `${TURTLES_API_ENDPOINT}/${assetId}`,
+    getTurtleConnections: (assetId: string) => `${TURTLES_API_ENDPOINT}/${assetId}/connections`,
+    getLockedTurtles: (addressId: string) => `${TURTLES_API_ENDPOINT}/locked-on/${addressId}`,
 } as const;
-
-export { HTTP_STATUS };
