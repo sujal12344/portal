@@ -4,10 +4,10 @@ import useEagleHatchPrice from '$/hooks/prices/useEagleHatchPrice';
 import HatchPage from '../HatchPage';
 import st from '../HatchPage/HatchPage.module.scss';
 import { cardsData } from './config';
-import babyEagle from '$/assets/svg/eagle-hatching.svg';
 import usePageData from './hooks/usePageData';
 import { HatchEagleLinks } from '$shared/utils/links';
 
+const babyEagle = '/svg/eagle-hatching.svg';
 const HatchEaglePage = (): JSX.Element => {
     const { t } = useTranslation('HatchPage');
     const { buyEagle } = usePageData();

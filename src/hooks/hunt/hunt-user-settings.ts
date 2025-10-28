@@ -29,10 +29,8 @@ export const useChangeHuntUserSetting = () => {
         mutationFn: async (settings: Partial<HuntUserSettings>) => {
             if (isAuth) {
                 const { signature, timestamp } = await requireSignature();
-
                 return duckHuntService.updateUserSettings(userAddress, { publicKey, signature, timestamp }, settings);
             }
-
             return duckHuntService.updateDeviceSettings(settings);
         },
         onSuccess: async () => invalidateQueryCache(),

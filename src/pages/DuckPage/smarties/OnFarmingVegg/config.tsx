@@ -10,11 +10,20 @@ import getWavesExplorerLink from '$/utils/links';
 import { IProps as StatisticsProps } from '../../components/Statistics';
 
 export const getStatistics = ({ data, t }: { data: IDuckDetailsLocked; t: TFunction }): StatisticsProps['items'] => {
-    const { veggFarmingParams, veggFarmingPower } = data || {};
-    return [
+    const { veggFarmingParams, veggFarmingPower, mantleBoost, mantleLevel } = data || {};
+
+    // Calculate base and boosted farming power
+    const baseFarmingPower = veggFarmingPower || 0;
+    const currentMantleBoost = mantleBoost || 1;
+    const boostedFarmingPower = Math.round(baseFarmingPower * currentMantleBoost);
+
+    const baseStats = [
         {
             title: t('main_tab.on_farming.statistics.farming_power'),
-            value: `${veggFarmingPower || 0} Farming Power`,
+            value:
+                currentMantleBoost > 1
+                    ? `${boostedFarmingPower} FP (${baseFarmingPower} base + ${boostedFarmingPower - baseFarmingPower} boost)`
+                    : `${baseFarmingPower}`,
         },
         {
             title: t('main_tab.on_farming.statistics.total_claimed'),
@@ -25,6 +34,17 @@ export const getStatistics = ({ data, t }: { data: IDuckDetailsLocked; t: TFunct
             value: `${(getToClaim(veggFarmingParams?.toClaim) / 1e6).toFixed(4)} VEGG`,
         },
     ];
+
+    // Add mantle boost statistics if available
+    if (mantleBoost && mantleBoost > 1) {
+        const boostPercentage = ((mantleBoost - 1) * 100).toFixed(1);
+        baseStats.push({
+            title: t('main_tab.on_farming.statistics.mantle_boost'),
+            value: `+${boostPercentage}% (Level ${mantleLevel || 0})`,
+        });
+    }
+
+    return baseStats;
 };
 
 interface IGetSuccessClaimMessage {

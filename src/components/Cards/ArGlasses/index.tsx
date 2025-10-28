@@ -5,9 +5,9 @@ import { DUCK_COLORS } from '$shared/constants';
 
 import Title from '$/components/common/Title';
 
-import ArGlassesImg from '../../../assets/svg/optic-glasses.svg';
 import st from '../Artefact/Artefact.module.scss';
 import { Card } from '../Card';
+const ArGlassesImg = '/svg/optic-glasses.svg';
 
 interface IProps {
     hideFooter?: boolean;

@@ -356,9 +356,22 @@ abstract class CommonArtefactService extends AbstractDataFetcher {
 
     getArtefactImageUrl = (type: string): string => `${this.APP_URL}/ducks/artefacts/${getUrlToSVGWithTimeStamp(type)}`;
 
-    getItemImage = (name = ''): string => `${this.IMAGES_SERVICE_URL}/api/images/${name}.svg`;
+    private normalizeImageName = (name: string): string => {
+        if (name.startsWith('ART-EAST')) {
+            const parts = name.split('-');
+            if (parts.length > 2) {
+                const firstPart = parts.shift();
+                const secondPart = parts.shift();
+                return `${firstPart}-${secondPart}${parts.length > 0 ? '_' + parts.join('_') : ''}`;
+            }
+        }
+        return name;
+    };
 
-    getItemImageByAssetId = (assetId: string): string => `${this.IMAGES_SERVICE_URL}/api/images/${assetId}.svg`;
+    getItemImage = (name = ''): string => `${this.IMAGES_SERVICE_URL}/api/images/${this.normalizeImageName(name)}.svg`;
+
+    getItemImageByAssetId = (assetId: string): string =>
+        `${this.IMAGES_SERVICE_URL}/api/images/${this.normalizeImageName(assetId)}.svg`;
 
     getStakingItemImage = <T extends keyof ItemMap>(item: T, name: ItemName<T>): string =>
         `${this.helperService.API_URL}/v1/${item}/${getUrlToSVGWithTimeStamp(name)}`;

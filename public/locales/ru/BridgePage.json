@@ -1,12 +1,15 @@
 {
-    "title": "Units Мост",
+    "title": "Unit0 Мост",
     "from": "Из",
     "to": "В",
     "amount": "Количество",
-    "switch": "изменение",
+    "switch": "Изменить Направление",
+    "change_wallet": "Изменить Подключенный Кошелек",
     "connect_metamask": "Соединять Метамаска",
     "loading": "Этот процесс может занять несколько минут",
     "balance": "баланс",
+    "max": "Макс",
+    "no_balance_available": "Нет доступного баланса",
     "swap_button": {
         "current_progress": "Текущий прогресс:",
         "process_1": "Поменять {{amount}} {{token}}",

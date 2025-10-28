@@ -1,0 +1,30 @@
+@import 'src/styles/mixins';
+
+.description {
+    display: block;
+    margin-bottom: 16px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.mantleInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: 8px;
+}
+
+.mantleLevel {
+    color: #2196f3;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.mantleBoost {
+    color: #4caf50;
+    font-weight: 500;
+    font-size: 13px;
+}

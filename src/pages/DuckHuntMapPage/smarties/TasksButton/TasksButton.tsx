@@ -1,9 +1,9 @@
 import { noop } from '$shared/utils';
 
-import goldMedal from '$/assets/svg/gold-medal.svg';
 import { RoundButton } from '$/components/duck-hunt/controls';
 import useHuntTheme from '$/hooks/themes/useHuntTheme';
 
+const goldMedal = '/svg/gold-medal.svg';
 const TasksButton = (): JSX.Element => {
     const { value: theme } = useHuntTheme();
 

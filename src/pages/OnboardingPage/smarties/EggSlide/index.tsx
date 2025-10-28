@@ -1,7 +1,5 @@
 import { Trans } from 'react-i18next';
 
-import imgEgg from '$/assets/svg/egg.svg';
-import imgVegg from '$/assets/svg/vegg.svg';
 import Text from '$/components/common/Text';
 import { useEGGTokenDetailsBalance } from '$/hooks/balances';
 
@@ -10,6 +8,8 @@ import TwoPartsTemplate from '../../components/TwoPartsTemplate';
 import st from './EggSlide.module.scss';
 import { useState } from 'react';
 
+const imgEgg = '/svg/egg.svg';
+const imgVegg = '/svg/vegg.svg';
 const EggSlide = (): JSX.Element => {
     const { data: dollar } = useEGGTokenDetailsBalance();
     const [changeAssetExplanation, setChangeAssetExplanation] = useState<'EGG' | 'VEGG'>('EGG');

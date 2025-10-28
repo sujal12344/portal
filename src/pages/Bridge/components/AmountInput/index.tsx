@@ -1,13 +1,14 @@
-import React from 'react';
-import cn from 'classnames';
-import { useTranslation } from 'react-i18next';
-import Spinner from '$/components/common/Spinner';
 import Button from '$/components/common/Button';
-import Select from '../Select';
-import st from './AmountInput.module.scss';
+import Spinner from '$/components/common/Spinner';
+import Tooltip from '$/components/common/Tooltip';
+import cn from 'classnames';
+import React from 'react';
+import { useTranslation } from 'react-i18next';
+import useMetamaskBalances from '../../hooks/useMetamaskBalances';
 import { inputMask } from '../../utils/inputMask';
 import ProcessProgress from '../ProcessProggress';
-import useMetamaskBalances from '../../hooks/useMetamaskBalances';
+import Select from '../Select';
+import st from './AmountInput.module.scss';
 
 interface AmountInputProps {
     token: string;
@@ -54,14 +55,36 @@ const AmountInput: React.FC<AmountInputProps> = ({
                 <p>{t('amount')}</p>
                 <div className={st.assetInput}>
                     <Select token={token} setToken={setToken} setAmountInput={setAmountInput} limit={limit} />
-                    <input
-                        className={cn({ [st.disabled]: isLoading })}
-                        value={amountInput}
-                        onChange={(e) => inputMask(e, { wavesBalance, token, from, setAmountInput })}
-                        placeholder="0"
-                        type="text"
-                        disabled={ethAddress === '' || isLoading || isBalanceLoading}
-                    />
+                    <div className={st.inputWrapper}>
+                        <input
+                            className={cn({ [st.disabled]: isLoading })}
+                            value={amountInput}
+                            onChange={(e) => inputMask(e, { wavesBalance, token, from, setAmountInput })}
+                            placeholder="0"
+                            type="text"
+                            disabled={ethAddress === '' || isLoading || isBalanceLoading}
+                        />
+                        <Tooltip
+                            position="top"
+                            theme="blue"
+                            className={st.maxButtonTooltip}
+                            isHideTooltip={!(!limit || limit === 0)}
+                            target={
+                                <Button
+                                    className={st.maxButton}
+                                    onClick={() => setAmountInput(limit.toString())}
+                                    disabled={
+                                        ethAddress === '' || isLoading || isBalanceLoading || !limit || limit === 0
+                                    }
+                                    color="default"
+                                >
+                                    {t('max')}
+                                </Button>
+                            }
+                        >
+                            <div>{t('no_balance_available')}</div>
+                        </Tooltip>
+                    </div>
                 </div>
             </div>
             {isLoading && from.name === 'Metamask' && <p>{t('loading')}</p>}

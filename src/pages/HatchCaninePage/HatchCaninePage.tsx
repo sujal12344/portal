@@ -5,7 +5,6 @@ import useCanineHatchPrice from '$/hooks/prices/useCanineHatchPrice';
 import artefactService from '$/services/api/artefact';
 import useAuth from '$/hooks/useAuth';
 import { fixFloatRoundUp } from '$/utils/formatNumber';
-import babyCanine from '$/assets/svg/baby-canine.svg';
 
 import HatchPage from '../HatchPage';
 import st from '../HatchPage/HatchPage.module.scss';
@@ -14,6 +13,7 @@ import usePageData from './hooks/usePageData';
 import useArtefactUserV2 from '$/hooks/items/useArtefactUserV2';
 import { HatchCanineLinks } from '$shared/utils/links';
 
+const babyCanine = '/svg/baby-canine.svg';
 const HatchCaninePage = (): JSX.Element => {
     const { t } = useTranslation('HatchPage');
     const { buyCanine } = usePageData();

@@ -1,5 +1,5 @@
 import { FC } from 'react';
-import { Trans } from 'react-i18next';
+import { Trans, useTranslation } from 'react-i18next';
 
 import RangeDouble from '$/components/common/RangeDouble';
 import Text from '$/components/common/Text';
@@ -14,6 +14,7 @@ interface IProps {
 }
 
 const Rarity: FC<IProps> = ({ className }) => {
+    useTranslation('MarketplacePage');
     const { currentParam: rarityFrom, handleChangeParam: changeRarityFrom } = useFilters('rarityFrom');
     const { currentParam: rarityTo, handleChangeParam: changeRarityTo } = useFilters('rarityTo');
 
@@ -30,6 +31,7 @@ const Rarity: FC<IProps> = ({ className }) => {
             <Title as="p" size="h3" className={st.title}>
                 <Trans
                     i18nKey="rarity"
+                    ns="MarketplacePage"
                     components={{ yellow: <Text color="yellow" /> }}
                     values={{ from: rarityFrom, to: rarityTo }}
                 />

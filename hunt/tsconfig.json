@@ -2,9 +2,10 @@
     "compilerOptions": {
         "target": "ES2020",
         "module": "commonjs",
+        "baseUrl": "../",
         "outDir": "build",
         "sourceMap": true,
-        "lib": ["ES2016", "ES2020", "DOM"],
+        "lib": ["ES2020", "DOM"],
         //        "strict": true,
         "resolveJsonModule": true,
         "experimentalDecorators": true,
@@ -13,7 +14,12 @@
         "skipLibCheck": true,
         "allowSyntheticDefaultImports": true,
         "esModuleInterop": true,
-        "moduleResolution": "node"
+        "moduleResolution": "node",
+        "paths": {
+            "$shared/*": [
+                "./shared/*"
+            ]
+        }
     },
     "include": ["src/**/*.ts", "src/**/types.d.ts", "src/**/*.json", "src/**/*.proto"]
 }

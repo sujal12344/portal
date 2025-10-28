@@ -1,6 +1,3 @@
-import minusImg from '$/assets/svg/minus.svg';
-import plusImg from '$/assets/svg/plus.svg';
-import sendImg from '$/assets/svg/send-one.svg';
 import { useMapContext } from '$/components/Map/MapProvider';
 import { RoundButton } from '$/components/duck-hunt/controls';
 import useCurrentGeolocation from '$/hooks/useCurrentGeolocation';
@@ -9,6 +6,9 @@ import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import classes from './SideControls.module.css';
 
 const SideControls = (): JSX.Element => {
+    const minusImg = '/svg/minus.svg';
+    const plusImg = '/svg/plus.svg';
+    const sendImg = '/svg/send-one.svg';
     const { mapController } = useMapContext();
     const {
         coords: { longitude, latitude },

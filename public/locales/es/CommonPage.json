@@ -3,7 +3,9 @@
         "select": "Seleccionar",
         "cancel": "Cancelar",
         "loading": "Cargando",
-        "close": "Cerrar"
+        "close": "Cerrar",
+        "transaction_fee": "Tarifa de transacción",
+        "are_you_sure": "¿Estás seguro?"
     },
     "animals": {
         "ducks": "Patos",

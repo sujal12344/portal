@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next';
 
 import { GuideLinks } from '$shared/utils/links';
 
-import ducklingIcon from '$/assets/svg/duckling.svg';
 import Button from '$/components/common/Button';
 import ExternalLink from '$/components/common/ExternalLink';
 import ROUTES from '$/constants/routes';
@@ -19,6 +18,7 @@ interface Props {
     onClick: any;
 }
 
+const ducklingIcon = '/svg/duckling.svg';
 const DucklingsItem: FC<Props> = ({ activeId, onClick }) => {
     const { t } = useTranslation('GuidePage');
 

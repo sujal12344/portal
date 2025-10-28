@@ -115,9 +115,9 @@ const ListStakingItems: FC<ListStakingItemsProps> = ({ animalType, price, coupon
                     {t(
                         `farming_tab.${stakingItemTranslation}.without_${stakingItemTranslation}_text${singleAssetText}`,
                         {
-                            eggValue: price,
-                            vEggsValue: coupons,
-                            value: Math.max(price, coupons),
+                            eggValue: price.toFixed(2),
+                            vEggsValue: coupons.toFixed(2),
+                            value: Math.max(price, coupons).toFixed(2),
                             asset: price > 0 ? 'EGG' : 'vEGG',
                         },
                     )}

@@ -263,14 +263,21 @@ abstract class CommonHelperService {
             let nfts: AssetDetails[] = [];
             let after: null | string = null;
             do {
-                const url = urlString(`${this.NODE_URL}/assets/nft/${address}/limit/1000`, {
-                    after: after || null,
-                });
-                nfts = (await this.http.get<AssetDetails[]>(url)).data;
-                if (nfts.length === 1000) {
-                    after = nfts[nfts.length - 1].assetId;
+                try {
+                    const url = urlString(`${this.NODE_URL}/assets/nft/${address}/limit/1000`, {
+                        after: after || null,
+                    });
+                    const response = await this.http.get<AssetDetails[]>(url);
+                    nfts = response.data || [];
+
+                    if (nfts.length === 1000) {
+                        after = nfts[nfts.length - 1].assetId;
+                    }
+                    allNfts = allNfts.concat(nfts);
+                } catch (error) {
+                    console.error('Error fetching NFTs:', error);
+                    break;
                 }
-                allNfts = allNfts.concat(nfts);
             } while (nfts.length === 1000);
             return allNfts;
         });

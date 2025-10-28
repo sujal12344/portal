@@ -1,7 +1,5 @@
 import { FC, useContext, useEffect, useState } from 'react';
 import { Trans } from 'react-i18next';
-
-import pool from '$/assets/sprite/pool.svg';
 import Button from '$/components/common/Button';
 import Icon from '$/components/common/Icon';
 import useAuth from '$/hooks/useAuth';
@@ -13,6 +11,8 @@ import useAssetsDetails from '../../hooks/useAssetsDetails';
 import SelectPool from '../SelectPool/SelectPool';
 import TradeModal from '../TradeModal';
 import st from './Header.module.css';
+
+const pool = '/img/assets/sprite/pool.svg';
 
 const Header: FC = () => {
     const { isAuth } = useAuth();

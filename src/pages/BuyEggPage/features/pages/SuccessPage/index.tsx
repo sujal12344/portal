@@ -1,8 +1,6 @@
 import { Trans } from 'react-i18next';
 import { generatePath } from 'react-router';
 
-import eggsIcon from '$/assets/svg/button-circles/eggs.svg';
-import marketplaceIcon from '$/assets/svg/button-circles/marketplace.svg';
 import { WelcomeContent } from '$/components/WelcomeView';
 import WelcomeLink from '$/components/WelcomeView/WelcomeLink';
 import Text from '$/components/common/Text';
@@ -12,6 +10,8 @@ import Page from '../../components/Page';
 import { useBuyWithCrypto } from '../../context';
 import st from './SuccessPage.module.scss';
 
+const eggsIcon = '/svg/button-circles/eggs.svg';
+const marketplaceIcon = '/svg/button-circles/marketplace.svg';
 const SuccessPage = (): JSX.Element => {
     const { exchangeData } = useBuyWithCrypto();
     const { eggsCount } = exchangeData;

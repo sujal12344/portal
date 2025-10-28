@@ -572,6 +572,10 @@
         "title": "Cola de Pascua",
         "description": "Combina esto con otras 4 partes para dar a tu arkimal un bono único de poder de granja."
     },
+    "art_ghosty":{
+        "title": "Fantasmal",
+        "description": ""
+    },
     "pete": {
         "title": "Pete NFT",
         "description": "NFT de terceros."

@@ -1,6 +1,5 @@
 import { VFC } from 'react';
 
-import brilliantImg from '$/assets/img/brilliant.png';
 import DuckV2, { IProps as DuckProps } from '$/components/Cards/DuckV2';
 import Text from '$/components/common/Text';
 
@@ -15,6 +14,8 @@ export type Props = DuckProps & {
         inDollars: string;
     };
 };
+
+const brilliantImg = '/img/brilliant.png';
 
 const HuntDuck: VFC<Props> = ({ perDay, capacity, price, buttonText, ...rest }) => (
     <DuckV2

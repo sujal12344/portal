@@ -1,8 +1,9 @@
 import cn from 'classnames';
-import { FC } from 'react';
+import { FC, useEffect, useRef } from 'react';
 import { useMatch } from 'react-router-dom';
 
 import { DUCK_COLORS } from '$shared/constants';
+import { getAddress } from '$shared/domain/constants';
 import { AnimalType } from '$shared/types/animals';
 
 import BackLink from '$/components/common/BackLink';
@@ -41,10 +42,26 @@ const DuckPage: FC<Props> = ({ withoutHeader }) => {
     const { nftId } = useRouteParams();
     const [ts, setTs] = useRecoilState(duckPageRefetchAtom);
     const { isLoading, data } = useDuckDetailsV2(nftId, ts);
+
+    const VEGG_FARMING_DAPP = getAddress('VEGG_FARMING_DAPP');
+    const isOnVeggFarming = data?.locks?.some((lock) => lock.dApp === VEGG_FARMING_DAPP);
+
+    const initialCacheTs = useRef<number | undefined>(undefined);
+    useEffect(() => {
+        if (isOnVeggFarming && !initialCacheTs.current && !ts) {
+            initialCacheTs.current = Date.now();
+        }
+    }, [isOnVeggFarming, ts]);
+
+    useEffect(() => {
+        initialCacheTs.current = undefined;
+    }, [nftId]);
+
+    const effectiveCacheTs = ts || initialCacheTs.current;
+
     const { data: parameters } = useAnimalParamsV2(data as IUseAnimalParams, AnimalType.DUCKS, {
-        cacheTs: ts,
+        cacheTs: effectiveCacheTs,
     });
-    console.log(data);
     const { color = '', animalDetails, animalDetails: { name: title = '' } = {}, genoType } = parameters || {};
     const isMainTab = useMatch(ROUTES.DUCK_MAIN_TAB);
     const isHuntTab = useMatch(ROUTES.DUCK_HUNT_TAB);
@@ -86,14 +103,16 @@ const DuckPage: FC<Props> = ({ withoutHeader }) => {
                         {genoType === 'WWWWWZOE' ? (
                             <video className={st.duckVideo} src="/static/duck/zoe.mp4" muted autoPlay loop />
                         ) : (
-                            <img
-                                className={st.duckImage}
-                                src={animalDetails?.image}
-                                alt={`Duck with genotype ${genoType}`}
-                                {...(genoType === 'WWWWLUCK' && {
-                                    style: { backgroundImage: 'url("/ducks/pokras-background.svg")' },
-                                })}
-                            />
+                            <>
+                                <img
+                                    className={st.duckImage}
+                                    src={animalDetails?.image}
+                                    alt={`Duck with genotype ${genoType}`}
+                                    {...(genoType === 'WWWWLUCK' && {
+                                        style: { backgroundImage: 'url("/ducks/pokras-background.svg")' },
+                                    })}
+                                />
+                            </>
                         )}
 
                         {genoType === 'WWWWSXSR' ||

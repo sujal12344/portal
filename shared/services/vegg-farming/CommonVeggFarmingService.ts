@@ -5,7 +5,16 @@ import { capitalize, int, split } from '$shared/utils';
 import Cache from '../../structures/Cache';
 import AbstractDataFetcher from '../AbstractDataFetcher';
 import { FarmingGlobalsV2 } from '../farming/data-types';
-import { Claimed, FarmingEntries, FarmingGlobals, FarmingPower, LastCheckInterest, Owner } from './data-types';
+import {
+    Claimed,
+    FarmingEntries,
+    FarmingGlobals,
+    FarmingPower,
+    LastCheckInterest,
+    MantleId,
+    MantleLevel,
+    Owner,
+} from './data-types';
 
 const VEGG_FARMING_DAPP_ADDRESS = getAddress('VEGG_FARMING_DAPP');
 
@@ -24,7 +33,7 @@ abstract class CommonVeggFarmingService extends AbstractDataFetcher {
         if (record === undefined) {
             return null;
         }
-        if (paramName === 'perchColor') {
+        if (paramName === 'perchColor' || paramName === 'mantleId') {
             record[paramName] = typeof value === 'string' ? value : value.toString();
             return record;
         }
@@ -68,7 +77,12 @@ abstract class CommonVeggFarmingService extends AbstractDataFetcher {
             },
         ];
 
-        return [farmingPower[0], claimed[0], lastCheckInterest[0]];
+        // Fetch mantle data
+        const mantleId = (await this.fetchDataMatch<MantleId>(`address_${address}_asset_${duckId}_mantleId`)) || [];
+        const mantleLevel =
+            (await this.fetchDataMatch<MantleLevel>(`address_${address}_asset_${duckId}_mantleLevel`)) || [];
+
+        return [farmingPower[0], claimed[0], lastCheckInterest[0], mantleId[0] || null, mantleLevel[0] || null];
     };
 
     fetchFarmingVeggGlobals = async (): Promise<IFarmingGlobalsV2> => {
@@ -95,22 +109,30 @@ abstract class CommonVeggFarmingService extends AbstractDataFetcher {
             this.fetchFarmingVeggGlobals(),
         ]);
 
-        const farmingEntriesByKeys = farmingEntries.reduce((result: IFarmingEntriesV2 | null, { key, value }) => {
-            const nameKey: 'farmingPower' | 'lastCheckInterest' | undefined | string =
-                getKeyPart(key, 4) || getKeyPart(key, 3);
+        const farmingEntriesByKeys =
+            farmingEntries.reduce((result: IFarmingEntriesV2 | null, { key, value }) => {
+                const nameKey: 'farmingPower' | 'lastCheckInterest' | 'mantleId' | 'mantleLevel' | undefined | string =
+                    getKeyPart(key, 4) || getKeyPart(key, 3);
 
-            const updatedResult = result ?? ({} as IFarmingEntriesV2);
+                const updatedResult = result ?? ({} as IFarmingEntriesV2);
 
-            return this.addEntry(updatedResult, nameKey, value) ?? updatedResult;
-        }, {} as IFarmingEntriesV2);
+                return this.addEntry(updatedResult, nameKey, value) ?? updatedResult;
+            }, {} as IFarmingEntriesV2) || ({} as IFarmingEntriesV2);
+
+        const mantleBoost = this.calculateMantleBoost(farmingEntriesByKeys.mantleLevel);
         const { farmingParams, toClaim } = this.calculateVeggFarmingDetails(
             farmingEntriesByKeys as unknown as IFarmingEntriesV2,
             totalValues,
+            mantleBoost,
         );
+
         return {
             owner,
             farmingParams,
             toClaim,
+            mantleId: farmingEntriesByKeys.mantleId,
+            mantleLevel: farmingEntriesByKeys.mantleLevel,
+            mantleBoost,
         };
     };
 
@@ -140,6 +162,7 @@ abstract class CommonVeggFarmingService extends AbstractDataFetcher {
     calculateVeggFarmingDetails = (
         currentBlockchainStateByKeys: IFarmingEntriesV2,
         farmingGlobalsV2: IFarmingGlobalsV2,
+        mantleBoost: number = 1,
     ): { farmingParams: IFarmingParamsV2; toClaim: number } => {
         const farmingParams: IFarmingParamsV2 = {
             lastCheckFarmedAmount: currentBlockchainStateByKeys.claimed,
@@ -147,6 +170,7 @@ abstract class CommonVeggFarmingService extends AbstractDataFetcher {
             farmingPower: currentBlockchainStateByKeys.farmingPower,
             globalFarmingPower: parseInt(`${farmingGlobalsV2.globalStaked}`),
             globalLastCheck: parseInt(`${farmingGlobalsV2.globalLastCheck}`),
+            mantleBoost,
         };
         farmingParams.lastCheckFarmedAmount =
             farmingParams.lastCheckFarmedAmount === undefined || Number.isNaN(farmingParams.lastCheckFarmedAmount)
@@ -159,6 +183,7 @@ abstract class CommonVeggFarmingService extends AbstractDataFetcher {
                 currentInterest: int(farmingParams.globalLastCheck),
                 assetLastCheckInterest: farmingParams.assetLastCheckInterest,
                 farmingPower: int(farmingParams.farmingPower),
+                mantleBoost,
             }),
         };
     };
@@ -167,11 +192,22 @@ abstract class CommonVeggFarmingService extends AbstractDataFetcher {
         currentInterest,
         assetLastCheckInterest = int(0),
         farmingPower = int(0),
+        mantleBoost = 1,
     }: {
         currentInterest: number;
         assetLastCheckInterest?: integer;
         farmingPower?: number;
-    }) => ((currentInterest - assetLastCheckInterest) * farmingPower) / 1e8;
+        mantleBoost?: number;
+    }) => ((currentInterest - assetLastCheckInterest) * farmingPower * mantleBoost) / 1e8;
+
+    calculateMantleBoost = (mantleLevel?: integer): number => {
+        if (!mantleLevel || mantleLevel <= 0) {
+            return 1; // No boost
+        }
+        // 1% per level, max level 339 gives +339% boost (4.39x total)
+        const boostPercentage = mantleLevel * 1; // 1% per level
+        return 1 + boostPercentage / 100;
+    };
 
     getEmptyPerches = async (address: addressId): Promise<{ B?: number; G?: number; Y?: number; R?: number }> => {
         const emptyPerches = await this.fetchDataMatch(`address_${address}_perchesAvailable_.*?`);
@@ -227,6 +263,7 @@ abstract class CommonVeggFarmingService extends AbstractDataFetcher {
             currentInterest: globalInterest || int(0),
             assetLastCheckInterest: assetInterest,
             farmingPower,
+            mantleBoost: 1, // Default boost if no mantle data available
         });
         return {
             global: global || 0,
@@ -256,6 +293,7 @@ abstract class CommonVeggFarmingService extends AbstractDataFetcher {
             currentInterest: globalInterest || int(0),
             assetLastCheckInterest: int(assetInterest || 0),
             farmingPower,
+            mantleBoost: 1, // Default boost if no mantle data available
         });
         return {
             global: global || 0,

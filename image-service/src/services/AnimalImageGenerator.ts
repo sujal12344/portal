@@ -3,7 +3,7 @@ import { DuckConnections } from '$shared/types';
 import { unique } from '$shared/utils';
 import { StakingItemProperties } from '../types';
 import { AnimalPaths } from '../types/animals';
-import { fileResolver, folderContents, isInWars, readFile } from '../utils';
+import { fileResolver, folderContents, usesMantle, readFile } from '../utils';
 import { ITEM_PARTS, JACKPOT_ALIAS, WORLD } from './imageGenerator/constants';
 
 const JACKPOTS = (animalPath: AnimalPaths) => folderContents(`/${animalPath}/complete`);
@@ -70,7 +70,7 @@ abstract class AnimalImageGenerator {
         } = {},
     ) {
         this.world = options.world ?? Worlds.None;
-        const isInWorld = this.world !== Worlds.None;
+        const isInWorld = this.world === Worlds.Hunt;
         this.genotype = genotype;
         this.geneParts = genotype.split('').map((gene) => gene);
         this.isStaked = !isInWorld && !!options.perchColor;
@@ -99,7 +99,7 @@ abstract class AnimalImageGenerator {
     }
 
     protected getLeftWing(): string {
-        if (isInWars(this.world)) {
+        if (usesMantle(this.world)) {
             return '';
         }
         if ('LEFT_WING' in this.items) {
@@ -152,6 +152,10 @@ abstract class AnimalImageGenerator {
     }
 
     protected getAccessory(): string {
+        if (usesMantle(this.world)) {
+            return '';
+        }
+
         if ('TOP' in this.items) {
             return getItem(this.items.TOP) ?? this.ANIMAL_PARAMETER.body[this.geneParts[4]];
         }

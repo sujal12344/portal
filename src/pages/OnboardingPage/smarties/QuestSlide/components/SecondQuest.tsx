@@ -11,7 +11,6 @@ import TextBlock from '$/pages/OnboardingPage/components/TextBlock';
 import TwoPartsTemplate from '$/pages/OnboardingPage/components/TwoPartsTemplate';
 import AnimalScheme from '$/pages/OnboardingPage/components/AnimalScheme';
 import DuckTag from '$/pages/OnboardingPage/components/DuckTag';
-import icoVEGG from '$/assets/svg/vegg.svg';
 import LoginWarning from './LoginWarning';
 import useAuth from '$/hooks/useAuth';
 import useCoupons from '$/hooks/balances/useCoupons';
@@ -22,6 +21,7 @@ import useCheckUserQuestProgress from '../hooks/useCheckUserQuestProgress';
 import Slides from '$/pages/OnboardingPage/constants';
 
 const SecondQuest = (): JSX.Element => {
+    const icoVEGG = '/svg/vegg.svg';
     const setSlideIsLocked = useSetRecoilState(onboardingSliderIsLocked);
     const { userAddress, authType } = useAuth();
     const [lastProof, setLastProof] = useState('');

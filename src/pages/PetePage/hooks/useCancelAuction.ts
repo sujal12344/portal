@@ -58,11 +58,11 @@ const useCancelAuction = (): {
         const swal = withReactContent(Swal);
         const res = await swal.fire({
             title: t('common.are_you_sure'),
-            text: t('confirm_auction_cancel'),
+            text: t('confirm_auction_cancel', { ns: 'AnimalPage' }),
             icon: 'info',
             showCancelButton: true,
             cancelButtonText: t('common.cancel'),
-            confirmButtonText: t('confirm_auction_cancel_btn'),
+            confirmButtonText: t('confirm_auction_cancel_btn', { ns: 'AnimalPage' }),
             customClass: {
                 confirmButton: 'bg-success',
                 cancelButton: '',

@@ -10,7 +10,7 @@ import { authAddressSelector } from '$/store/selectors';
 
 const createUserBalanceQueryKey =
     (currency: keyof Assets) =>
-    (authAddress: addressId): string[] => ['user-balance', currency, authAddress];
+    (authAddress: addressId): unknown[] => ['user-balance', currency, authAddress];
 
 export const userWavesBalanceQueryKey = createUserBalanceQueryKey('WAVES');
 export const userEGGBalanceQueryKey = createUserBalanceQueryKey('EGG');
@@ -25,12 +25,12 @@ export const userLATAMBalanceQueryKey = createUserBalanceQueryKey('LATAM');
 export const userEGGPOINTBalanceQueryKey = createUserBalanceQueryKey('EGGPOINT');
 export const userDUXPLORERBalanceQueryKey = createUserBalanceQueryKey('DUXPLORER');
 
-export const wavesPriceQueryKey = (): string[] => ['price', 'WAVES'];
-export const eggPriceQueryKey = (): string[] => ['price', 'EGG'];
+export const wavesPriceQueryKey = (): unknown[] => ['price', 'WAVES'];
+export const eggPriceQueryKey = (): unknown[] => ['price', 'EGG'];
 
 const createUserBalance =
-    (queryKey: (address: addressId) => string[], getter: (address: addressId) => Promise<number>) =>
-    (): UseQueryResult<wavesint> => {
+    (queryKey: (address: addressId) => unknown[], getter: (address: addressId) => Promise<integer>) =>
+    (): UseQueryResult<integer> => {
         const authAddress = useSelector(authAddressSelector);
 
         return useQuery({

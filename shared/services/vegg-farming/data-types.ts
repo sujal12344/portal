@@ -7,6 +7,8 @@ export type Owner = ContractStringData<`${duckId}_owner`, addressId>;
 export type FarmingPower = ContractIntegerData<`address_${addressId}_asset_${duckId}_farmingPower`>;
 export type LastCheckInterest = ContractIntegerData<`address_${addressId}_asset_${duckId}_lastCheckInterest`>;
 export type Claimed = ContractIntegerData<`${addressId}_asset_${duckId}_claimed`>;
+export type MantleId = ContractStringData<`address_${addressId}_asset_${duckId}_mantleId`, string>;
+export type MantleLevel = ContractIntegerData<`address_${addressId}_asset_${duckId}_mantleLevel`>;
 export type FarmingGlobals = GlobalStaked | GlobalLastCheckInterest;
 
 export type FarmingEntries = FarmingPower | Claimed;

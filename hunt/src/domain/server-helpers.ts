@@ -31,7 +31,8 @@ export const bodyExtractor = async <C extends ParamContext>(res: uws.HttpRespons
 
         res.onData((ab, isLast) => {
             const chunk = Buffer.from(ab);
-            buffer = Buffer.concat(buffer ? [buffer, chunk] : [chunk]);
+            const buffers = buffer ? [buffer, chunk] : [chunk];
+            buffer = Buffer.concat(buffers.map((b) => Uint8Array.from(b)));
             clearTimeout(timerId);
 
             if (isLast) {

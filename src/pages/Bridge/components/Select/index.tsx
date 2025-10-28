@@ -3,7 +3,6 @@ import { ETHEREUM_ASSETS } from '$shared/constants';
 import { getEnv } from '$shared/utils';
 import st from './Select.module.scss';
 import { PRD_ONLY_ETH_ASSETS } from '$shared/constants/assets';
-import arrowDown from '$/assets/svg/arrow.svg';
 import { TOKEN_INFO } from '$shared/services/prices-and-balance/CommonPrices&BalanceService';
 import { useTranslation } from 'react-i18next';
 import { fixFloat } from '$/utils/formatNumber';
@@ -15,6 +14,7 @@ interface Props {
     limit: number;
 }
 
+const arrowDown = '/svg/arrow.svg';
 const Select = ({ setToken, token, setAmountInput, limit }: Props) => {
     const { t } = useTranslation('BridgePage');
     const env = getEnv().toUpperCase();

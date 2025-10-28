@@ -53,9 +53,9 @@ export const selectTransactionByCode = async ({
             showSuccessMessage(t, 'sent_to_duck_hunt', {
                 animalName: itemName,
             });
-        } else if (transactionCode === ModalConfigsFilterActions.MANTLE) {
+        } else if (transactionCode === ModalConfigsFilterActions.MANTLE && animalId && artefactId) {
             const { waitForTransaction } = await transactionService.invokeAuthService(
-                authService.putOnArtefact,
+                authService.wearMantle,
                 authType,
                 animalId,
                 artefactId,
@@ -63,9 +63,7 @@ export const selectTransactionByCode = async ({
             );
 
             await waitForTransaction();
-            showSuccessMessage(t, 'sent_to_wars', {
-                animalName: itemName,
-            });
+            showSuccessMessage(t, 'vegg_farming.mantle_boost.success.message');
         } else if (transactionCode === ModalConfigsFilterActions.FARMING && animalId) {
             const animalType = ANIMAL_TYPE_BY_PREFIX[nftType as AnimalType];
             if (stakeItemColor === 'P') {

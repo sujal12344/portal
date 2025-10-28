@@ -3,8 +3,6 @@ import { useTranslation } from 'react-i18next';
 
 import { CommonCollectiveFarms } from '$shared/services/prices-and-balance';
 
-import eggIcon from '$/assets/svg/egg.svg';
-
 import st from './Table.module.scss';
 
 interface Props {
@@ -13,6 +11,7 @@ interface Props {
     eggPrice: number;
 }
 
+const eggIcon = '/svg/egg.svg';
 const Table: FC<Props> = ({ farms, count, eggPrice }) => {
     const { t } = useTranslation('GuidePage');
     return (

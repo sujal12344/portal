@@ -119,8 +119,6 @@ export default class WebcamRenderer {
         window.addEventListener('resize', this.scale);
         window.addEventListener('orientationchange', this.scale);
 
-        // eslint-disable-next-line no-console
-        console.log(`using the webcam successfully...`);
         this.videoElement.srcObject = this.currentStream;
 
         await this.videoElement.play();

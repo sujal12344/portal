@@ -3,7 +3,6 @@ import React, { useEffect, useState } from 'react';
 import { RebirthProps } from '$shared/types';
 import { AnimalType } from '$shared/types/animals';
 
-import arGlasses from '$/assets/svg/optic-glasses.svg';
 import Title from '$/components/common/Title';
 import artefactService from '$/services/api/artefact';
 import ducksService from '$/services/api/ducks';
@@ -20,6 +19,8 @@ import mutantsService from '$/services/api/mutants';
 import { AllAnimalServices } from '$/types/animal';
 import { ANIMAL_PROPERTIES, ANIMAL_TYPE_BY_PREFIX } from '$shared/constants';
 import { useTranslation } from 'react-i18next';
+
+const arGlasses = '/svg/optic-glasses.svg';
 
 type RebirthPaths = 'rebirth-duck' | 'rebirth-turtle' | 'rebirth-canine' | 'rebirth-feline' | 'rebirth-eagle';
 
@@ -53,6 +54,8 @@ const itemNames = {
     'ART-FREEGENE': 'Free Gene',
     'ART-FIXGENE': 'Fix Gene',
     'ART-POTION': 'Potion',
+    'ART-HWERASE': 'Witchcraft Rebirth',
+    'ART-HWRESCUE': 'Witchcraft Protection',
 };
 
 const RebirthPreview: React.FC<IRebirthPreview> = ({ rebirthType, prize, rebirthDetails, giftDouble }) => {
@@ -61,8 +64,12 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ rebirthType, prize, rebirth
     const [img, setImg] = useState('');
     const [name1, setName1] = useState('');
     const [img1, setImg1] = useState('');
+    const [name2, setName2] = useState('');
+    const [img2, setImg2] = useState('');
     const [bg, setBg] = useState({ type: '', color: '' });
     const [bg1, setBg1] = useState({ type: '', color: '' });
+    const [bg2, setBg2] = useState({ type: '', color: '' });
+    const [bonusItemName, setBonusItemName] = useState<string | undefined>(undefined);
     const animalType = rebirthType.split('-')[1].toUpperCase() as AnimalType;
     const serviceMap = {
         [AnimalType.DUCKS]: ducksService,
@@ -86,13 +93,28 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ rebirthType, prize, rebirth
     };
 
     useEffect(() => {
+        const fetchBonusItem = async () => {
+            if (rebirthDetails.bonusItem && !rebirthDetails.win1) {
+                try {
+                    const bonusAssetDetails = await artefactService.fetchOneArtefactDetails(rebirthDetails.bonusItem);
+                    if (bonusAssetDetails && bonusAssetDetails.name) {
+                        setBonusItemName(bonusAssetDetails.name);
+                    }
+                } catch (err) {
+                    console.error('[RebirthPreview] Error fetching bonus item details:', err);
+                }
+            }
+        };
+        fetchBonusItem();
+    }, [rebirthDetails.bonusItem, rebirthDetails.win1]);
+
+    useEffect(() => {
         let itemName = '';
         let itemImg = '';
         let itemBg = { type: '', color: '' };
         const prizeRebirth = (prize, imageFunction, char, type) => {
             if (prize) {
                 const itemNameArr = prize.split(char);
-
                 const itemNamePrize = itemNameArr ? itemNameArr[itemNameArr.length - 1].toUpperCase() : itemNameArr[0];
                 try {
                     const itemImg = type ? imageFunction(type, itemNamePrize) : imageFunction(itemNamePrize);
@@ -352,11 +374,51 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ rebirthType, prize, rebirth
 
         const getResult = async () => {
             const primaryResult = await getPrize(prize, rebirthDetails.result, giftDouble);
-            const secundaryResult = giftDouble
-                ? await getPrize(rebirthDetails.win1, rebirthDetails.result1, giftDouble, true)
-                : null;
 
-            if (primaryResult || secundaryResult) {
+            const hasBonus = rebirthDetails.win1 || bonusItemName;
+
+            if (giftDouble && hasBonus) {
+                let bonusPrize: string | undefined;
+                const bonusAssetId = rebirthDetails.bonusItem;
+
+                if (bonusAssetId && !rebirthDetails.win1?.startsWith('ART-')) {
+                    try {
+                        const bonusAssetDetails = await artefactService.fetchOneArtefactDetails(bonusAssetId);
+                        if (bonusAssetDetails && bonusAssetDetails.name) {
+                            bonusPrize = `item!${bonusAssetDetails.name}`;
+                        }
+                    } catch (err) {
+                        console.error('[RebirthPreview] Error fetching bonus item:', err);
+                    }
+                }
+
+                const doubledResult = await getPrize(prize, rebirthDetails.result, false, true);
+                const bonusResult = bonusPrize ? await getPrize(bonusPrize, bonusAssetId, false, false) : null;
+
+                if (primaryResult) {
+                    setImg(primaryResult.itemImg);
+                    setName(primaryResult.itemName);
+                    setBg(primaryResult.itemBg);
+                }
+                if (doubledResult) {
+                    setName1(doubledResult.itemName);
+                    setImg1(doubledResult.itemImg);
+                    setBg1(doubledResult.itemBg);
+                }
+                if (bonusResult) {
+                    setName2(bonusResult.itemName);
+                    setImg2(bonusResult.itemImg);
+                    setBg2(bonusResult.itemBg);
+                }
+            } else {
+                const secondaryPrize = rebirthDetails.win1 || bonusItemName;
+                const secondaryResult = rebirthDetails.result1 || rebirthDetails.bonusItem;
+                const shouldFetchSecondary = giftDouble || secondaryPrize;
+
+                const secundaryResult = shouldFetchSecondary
+                    ? await getPrize(secondaryPrize, secondaryResult, giftDouble, true)
+                    : null;
+
                 if (primaryResult) {
                     setImg(primaryResult.itemImg);
                     setName(primaryResult.itemName);
@@ -371,11 +433,13 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ rebirthType, prize, rebirth
         };
         getResult();
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [rebirthType, giftDouble, prize, rebirthDetails, rebirthDetails.result, animalService]);
+    }, [rebirthType, giftDouble, prize, rebirthDetails, rebirthDetails.result, animalService, bonusItemName]);
     const animalProps = bg?.type ? ANIMAL_PROPERTIES[bg.type] : undefined;
     const animalProps1 = bg1?.type ? ANIMAL_PROPERTIES[bg1.type] : undefined;
+    const animalProps2 = bg2?.type ? ANIMAL_PROPERTIES[bg2.type] : undefined;
     const bgColor = animalProps?.colors[bg.color];
     const bgColor1 = animalProps1?.colors[bg.color];
+    const bgColor2 = animalProps2?.colors[bg2.color];
 
     return (
         <div className={st.contentContainer}>
@@ -386,11 +450,20 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ rebirthType, prize, rebirth
                     {itemNames[name] || name}
                 </Title>
             </div>
-            {giftDouble && name1 !== '' && (
+            {name1 !== '' && (
                 <div className={st.imageContainer} style={{ background: `#${bgColor1}` }}>
                     <img className={st.rebirthImage} src={img1} alt={name1} />
                     <Title size="h2" className={st.title}>
+                        {(rebirthDetails.win1 || rebirthDetails.bonusItem) && !giftDouble && 'Bonus: '}
                         {itemNames[name1] || name1}
+                    </Title>
+                </div>
+            )}
+            {name2 !== '' && (
+                <div className={st.imageContainer} style={{ background: `#${bgColor2}` }}>
+                    <img className={st.rebirthImage} src={img2} alt={name2} />
+                    <Title size="h2" className={st.title}>
+                        Bonus: {itemNames[name2] || name2}
                     </Title>
                 </div>
             )}

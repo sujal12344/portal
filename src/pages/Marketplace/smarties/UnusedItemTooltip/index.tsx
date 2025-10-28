@@ -3,14 +3,14 @@ import { useTranslation } from 'react-i18next';
 
 import { IDuckStrategy } from '$shared/types';
 
-import imgGlasses from '$/assets/svg/optic-glasses.svg';
-import imgPerch from '$/assets/svg/perch.svg';
 import Tooltip from '$/components/common/Tooltip';
 
 import { useFilters } from '../../hooks';
 import { EStrategies } from '../../types';
 import st from './UnusedItemTooltip.module.scss';
 
+const imgPerch = '/svg/perch.svg';
+const imgGlasses = '/svg/optic-glasses.svg';
 const UnusedItemTooltip: FC<IDuckStrategy> = (strategy) => {
     const { farming: { userHasCurrentColorPerch } = {}, duckHunt: { userHasAvailableGlasses } = {} } = strategy;
 

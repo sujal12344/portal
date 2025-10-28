@@ -178,6 +178,9 @@ export interface IDuckDetailsLocked extends IDuckDetailsV2 {
     inWars?: boolean;
     // TODO: hunt does not appear to be correct in locks?
     inHunt?: boolean;
+    mantleId?: string;
+    mantleLevel?: integer;
+    mantleBoost?: number;
 }
 
 export interface IDuckMarketplaceDetails {

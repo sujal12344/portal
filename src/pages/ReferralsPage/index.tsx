@@ -42,17 +42,19 @@ const ReferralsPage: FC<WithTranslation> = ({ t }) => {
     return (
         <div className={st.container}>
             <h1 className={st.text}>{t('referrals.title')}</h1>
+
             <div className={st.group}>
                 <Button fluid className={st.button} onClick={copyReferralLink}>
                     {t('referrals.copy_link')}
                 </Button>
-                <br />
                 <ExternalLink href={t('referrals.links.guide.href')}>{t('referrals.links.guide.title')}</ExternalLink>
             </div>
+
             <div className={st.stats}>
                 <h4 className={st.text}>{t('referrals.egg_title')}</h4>
                 {getItems()}
             </div>
+
             <UserReferenceTable references={referrals} />
             <UserReferenceRankingTable ranking={ranking} />
         </div>

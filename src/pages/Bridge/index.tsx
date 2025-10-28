@@ -13,6 +13,7 @@ import TransactionHashInput from './components/TransactionHashInput';
 import AmountInput from './components/AmountInput';
 import { metamaskService } from '$/services/api/metamask';
 import { BridgeTransactionData } from '$/services/api/metamask/MetamaskService';
+import Button from '$/components/common/Button';
 
 const WAVES_LOGO = './static/img/token/waves.svg';
 const UNIT0_LOGO = './static/img/token/unit0.png';
@@ -94,6 +95,7 @@ const UnitTokenSwap: React.FC = () => {
                 console.error(err);
             } finally {
                 metamaskService.clearTransaction(tx.txHash);
+                await metamaskService.getUserBalance();
                 setMessage(0);
                 setTxData(undefined);
                 setCurrentTxBlockData(undefined);
@@ -108,6 +110,34 @@ const UnitTokenSwap: React.FC = () => {
         [authType, t, wavesAddress, metamaskAddress],
     );
 
+    const handleCleanConnectMetaMask = async () => {
+        try {
+            if (!metamaskService.isMetaMaskInstalled()) {
+                showErrorMessage(t, 'messages.metamask_not_installed');
+                return;
+            }
+
+            await metamaskService.init();
+        } catch {
+            showErrorMessage(t, 'messages.metamask_connection_error');
+        }
+
+        try {
+            await metamaskService.connectWallet();
+            setEthAddress(metamaskAddress);
+
+            if (to.name === 'Metamask') {
+                setTo({ ...to, address: metamaskAddress });
+            } else {
+                setFrom({ ...from, address: metamaskAddress });
+            }
+
+            showSuccessMessage(t, 'messages.metamask_connected');
+        } catch (e) {
+            showErrorMessage(t, 'messages.metamask_connection_error');
+            console.error(e);
+        }
+    };
     const handleConnectMetaMask = async () => {
         try {
             if (!metamaskService.isMetaMaskInstalled()) {
@@ -189,6 +219,8 @@ const UnitTokenSwap: React.FC = () => {
             );
         }
         await refetchBalance();
+        // Refresh MetaMask balance after transaction
+        await metamaskService.getUserBalance();
         setCurrentTxBlockData(undefined);
         setProcessAmount(0);
     };
@@ -284,7 +316,12 @@ const UnitTokenSwap: React.FC = () => {
         <div className={st.mainPage}>
             <div className={st.container}>
                 <h1>{t('title')}</h1>
-                <WalletSection from={from} to={to} isLoading={isLoading} onSwitchWallets={switchWallets} />
+                <div className={st.walletCard}>
+                    <WalletSection from={from} to={to} isLoading={isLoading} onSwitchWallets={switchWallets} />
+                    <Button onClick={handleCleanConnectMetaMask} className={st.changeWalletButton}>
+                        {t('change_wallet')}
+                    </Button>
+                </div>
                 <AmountInput
                     token={token}
                     setToken={setToken}

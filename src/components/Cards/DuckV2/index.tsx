@@ -103,7 +103,11 @@ const DuckV2: FC<IProps> = (props) => {
         refetch,
     } = props;
 
-    const [cacheTs, setCacheTs] = useState(0);
+    const VEGG_FARMING_DAPP = getAddress('VEGG_FARMING_DAPP');
+    const locks = (params as unknown as { locks: Array<{ dApp: string }> }).locks;
+    const isOnVeggFarming = locks?.some((lock) => lock.dApp === VEGG_FARMING_DAPP);
+    const [cacheTs, setCacheTs] = useState(isOnVeggFarming ? Date.now() : 0);
+
     const { t } = useTranslation(['PortfolioPage', 'AnimalPage', 'CommonPage'], { nsMode: 'fallback' });
     const { authType } = useAuth();
     const navigate = useNavigate();
@@ -132,7 +136,6 @@ const DuckV2: FC<IProps> = (props) => {
     const megaHouse = getAddress('MEGA_DUCK_HOUSE_DAPP');
     const duckHouse = getAddress('DUCK_HOUSE_DAPP');
     const xmasStable = getAddress('XMAS_STBLE_DAPP');
-    const locks = (params as unknown as { locks: Array<{ dApp: string }> }).locks;
 
     if (locks) {
         for (const lock of locks)

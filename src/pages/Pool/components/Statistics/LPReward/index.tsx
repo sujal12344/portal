@@ -2,8 +2,6 @@ import cn from 'classnames';
 import { FC } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 
-import arrow from '$/assets/sprite/arrow-circle-down.svg';
-import check from '$/assets/sprite/circle-check.svg';
 import Button from '$/components/common/Button';
 import Icon from '$/components/common/Icon';
 import useAuth from '$/hooks/useAuth';
@@ -11,6 +9,9 @@ import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
 import st from './LPReward.module.css';
 import Tooltip from '$/components/common/Tooltip';
+
+const arrow = '/img/assets/sprite/arrow-circle-down.svg';
+const check = '/img/assets/sprite/circle-check.svg';
 
 type Props = {
     disabled?: boolean;

@@ -51,8 +51,6 @@ const Eggs = (): JSX.Element => {
         return distA - distB;
     });
 
-    console.log(ownEggs.length, uniqueOwnEggs.length);
-
     return (
         <>
             {ownEggsSorted.slice(0, gEggsValue).map((egg) => (

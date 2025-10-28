@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 
 import Button from '$/components/common/Button';
 import Title from '$/components/common/Title';
-import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
 import { useRouteParams } from '$/hooks/react-router';
 import { checkTooLittleToClaim, getToClaim } from '$/utils/ducks';
 
@@ -13,14 +12,59 @@ import { useOwnedByCurrentAddress } from '../../hooks';
 import st from './OnFarmingVegg.module.scss';
 import { getStatistics } from './config';
 import useClaimHandler from './hooks/useClaimHandlers';
+import MantleBoost from './components/MantleBoost';
+import useMantleHandlers from './hooks/useMantleHandlers';
+import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
+import useAuth from '$/hooks/useAuth';
+import { useState } from 'react';
+import { useEffect } from 'react';
+import mantleService from '$/services/api/mantle';
+import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
+import { mantlesQueryKey } from '$/hooks/items/useMantles';
+import { couponsQueryKey } from '$/hooks/balances/useCoupons';
+import { authTypeSelector } from '$/store/selectors';
+import { useSelector } from 'react-redux';
+import { useRecoilValue } from 'recoil';
+import { duckPageRefetchAtom } from '../../config';
 
 const OnFarmingVegg: FC<{ owner: string }> = ({ owner }) => {
-    console.log('OnFarmingVegg triggered ');
     const { nftId } = useRouteParams();
     const { t } = useTranslation('AnimalPage');
+    const { userAddress, authType } = useAuth();
+    const authTypeFromSelector = useSelector(authTypeSelector);
+    const invalidateQueryCache = useInvalidateQueryCache(couponsQueryKey(userAddress), mantlesQueryKey(userAddress));
+    const refetchTimestamp = useRecoilValue(duckPageRefetchAtom);
 
-    const { data, data: { veggFarmingParams } = {} } = useDuckDetailsV2(nftId);
+    const { data, data: { veggFarmingParams } = {} } = useDuckDetailsV2(nftId, refetchTimestamp);
+
+    const [mantleDetails, setMantleDetails] = useState<{
+        hasMantle: boolean;
+        mantleId?: string;
+        level?: number;
+        boost?: number;
+    }>({ hasMantle: false });
+    const [isCheckingMantle, setIsCheckingMantle] = useState(false);
+
+    useEffect(() => {
+        const fetchMantleDetails = async () => {
+            if (!nftId) return;
+
+            setIsCheckingMantle(true);
+            try {
+                const result = await mantleService.getDuckMantleDetails(nftId);
+                setMantleDetails(result);
+            } catch (error) {
+                setMantleDetails({ hasMantle: false });
+            } finally {
+                setIsCheckingMantle(false);
+            }
+        };
+
+        fetchMantleDetails();
+    }, [nftId, refetchTimestamp]);
+
     const handleClaim = useClaimHandler();
+    const { handleOpenMantleSelector } = useMantleHandlers();
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress(owner);
 
     if (!data) {
@@ -37,19 +81,31 @@ const OnFarmingVegg: FC<{ owner: string }> = ({ owner }) => {
                 <Statistics items={getStatistics({ data, t })} />
             </ContentBlock>
 
+            <MantleBoost
+                mantleId={mantleDetails.hasMantle ? mantleDetails.mantleId : undefined}
+                mantleLevel={mantleDetails.level}
+                mantleBoost={mantleDetails.boost}
+                baseFarmingPower={data.veggFarmingPower}
+                onWearMantle={handleOpenMantleSelector}
+                isOwner={isOwnedByCurrentAddress}
+                isLoadingMantle={isCheckingMantle}
+            />
+
             {isOwnedByCurrentAddress && (
-                <Button
-                    fluid
-                    disabled={checkTooLittleToClaim(getToClaim(veggFarmingParams?.toClaim))}
-                    className={st.btn}
-                    size="big"
-                    onClick={handleClaim}
-                >
-                    {t('main_tab.on_farming.claim_btn', {
-                        value: (getToClaim(veggFarmingParams?.toClaim) / 1e6).toFixed(4),
-                        asset: 'vEGG',
-                    })}
-                </Button>
+                <>
+                    <Button
+                        fluid
+                        disabled={checkTooLittleToClaim(getToClaim(veggFarmingParams?.toClaim))}
+                        className={st.btn}
+                        size="big"
+                        onClick={handleClaim}
+                    >
+                        {t('main_tab.on_farming.claim_btn', {
+                            value: (getToClaim(veggFarmingParams?.toClaim) / 1e6).toFixed(4),
+                            asset: 'vEGG',
+                        })}
+                    </Button>
+                </>
             )}
         </div>
     );

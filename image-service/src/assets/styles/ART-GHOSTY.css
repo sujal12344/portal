@@ -1,0 +1,56 @@
+.ghosty-st0 {
+    fill: #ffa200;
+}
+
+.ghosty-st1,
+.ghosty-st2,
+.ghosty-st3 {
+    fill: #fff;
+}
+
+.ghosty-st4 {
+    fill: #fff;
+    opacity: 0.4;
+}
+
+.ghosty-st2 {
+    opacity: 0.4;
+}
+
+.ghosty-st5 {
+    fill: #878c93;
+}
+
+.ghosty-st6 {
+    fill: red;
+}
+
+.ghosty-st7 {
+    opacity: 0.3;
+}
+
+.ghosty-st7,
+.ghosty-st8,
+.ghosty-st9 {
+    fill: #93acc1;
+}
+
+.ghosty-st8 {
+    opacity: 0.43;
+}
+
+.ghosty-st10 {
+    fill: #8c3f00;
+}
+
+.ghosty-st11 {
+    fill: #bec5cc;
+}
+
+.ghosty-st3 {
+    opacity: 0.7;
+}
+
+.ghosty-st12 {
+    fill: #9499b1;
+}

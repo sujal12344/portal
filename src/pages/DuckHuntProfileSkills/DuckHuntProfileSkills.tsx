@@ -1,7 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
-import arrowLeftIcon from '$/assets/sprite/full-arrow-left.svg';
 import Overlay from '$/components/Overlay';
 import Button from '$/components/common/Button';
 import Icon from '$/components/common/Icon';
@@ -16,6 +15,8 @@ import { getPrice } from '$/utils/ducks';
 import st from './DuckHuntProfileSkills.module.scss';
 import ResetIcon from './components/ResetIcon';
 import SkillTree from './smarties/SkillTree/SkillTree';
+
+const arrowLeftIcon = '/img/assets/sprite/full-arrow-left.svg';
 
 const DuckHuntProfileSkills: React.FC = () => {
     const levelInfo = useLevelInfo();

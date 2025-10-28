@@ -42,7 +42,6 @@ export const usePerchPrice = () => {
 
         fetchData();
     }, [address, price]);
-
     const queryResult = useQuery({
         queryKey: ['perch-price', address],
         queryFn: async () => perchPriceData,

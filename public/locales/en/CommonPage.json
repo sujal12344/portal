@@ -3,7 +3,9 @@
         "select": "Select",
         "cancel": "Cancel",
         "loading": "Loading",
-        "close": "Close"
+        "close": "Close",
+        "transaction_fee": "Transaction Fee",
+        "are_you_sure": "Are you sure?"
     },
     "animals": {
         "ducks": "Ducks",

@@ -1,12 +1,15 @@
 {
-    "title": "Units Bridge",
+    "title": "Unit0 Bridge",
     "from": "From",
     "to": "To",
     "amount": "Amount",
-    "switch": "Switch",
+    "switch": "Switch Direction",
+    "change_wallet": "Change Connected Wallet",
     "connect_metamask": "Connect Metamask",
     "loading": "This process may take some minutes",
     "balance": "balance",
+    "max": "Max",
+    "no_balance_available": "No balance available",
     "swap_button": {
         "current_progress": "Current progress:",
         "process_1": "Swap {{amount}} {{token}}",

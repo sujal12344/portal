@@ -1,5 +1,5 @@
 import cn from 'classnames';
-import React, { FC, useContext, useEffect, useState } from 'react';
+import { FC, useContext, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { UseQueryResult } from '@tanstack/react-query';
 import { useParams } from 'react-router-dom';
@@ -7,7 +7,6 @@ import { useParams } from 'react-router-dom';
 import { DUCK_COLORS } from '$shared/constants';
 import { isJackpot } from '$shared/domain/ducks';
 
-import imgPerch from '$/assets/svg/perch.svg';
 import Title from '$/components/common/Title';
 import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
 import { TUserPerches, usePerchPrice } from '$/hooks/items/UsePerches';
@@ -17,7 +16,7 @@ import { getVPerchUrl } from '$/utils/cards';
 
 import SelectedButton from '../SelectButton/SelectButton';
 import st from './listPerches.module.scss';
-import useDiscountedPrice from '$/hooks/balances/useDiscountedPrice';
+import { toEggs } from '$shared/domain/amounts';
 
 interface ListPerchesProps {
     perchesList: () => UseQueryResult<Record<string, number>>;
@@ -25,6 +24,7 @@ interface ListPerchesProps {
     isVeggFarming: boolean;
 }
 
+const imgPerch = '/svg/perch.svg';
 const ListPerches: FC<ListPerchesProps> = ({ perchesList, perchContext, isVeggFarming }) => {
     const { nftId } = useParams<{ nftId: string }>();
     const { data: duckDetails, isLoading } = useDuckDetailsV2(nftId ?? '');
@@ -32,9 +32,8 @@ const ListPerches: FC<ListPerchesProps> = ({ perchesList, perchContext, isVeggFa
     const { userHasPerches, perchColor: backgroundColor, changePerchColorLetter } = useContext(perchContext);
     const { data: perches } = perchesList();
     const { data: perchPrice } = usePerchPrice();
-    const { data: vPerchPrice } = useVPerchPrice();
-    const { discountedPrice = 0, originalPrice = 0, spentCoupons = 0 } = useDiscountedPrice(vPerchPrice);
-    const veggDiscountedPrice = originalPrice - discountedPrice;
+    const { data: vPerchPriceInfo } = useVPerchPrice();
+    const vPerchBuyPrice = vPerchPriceInfo?.vPerchPriceForUser ?? vPerchPriceInfo?.price ?? 0;
 
     const [availablePerch, setAvailablePerch] = useState<string[]>([]);
     const [selectedValue, setSelectedValue] = useState('');
@@ -51,12 +50,40 @@ const ListPerches: FC<ListPerchesProps> = ({ perchesList, perchContext, isVeggFa
     const userHasNotPerchTitle = isVeggFarming
         ? t('farming_tab.vperch.without_vperch_title')
         : t('farming_tab.perch.without_perch_title');
+
+    const vPerchSavedAmount = vPerchPriceInfo?.saved ?? 0;
+    const vPerchDiscountedPrice = vPerchBuyPrice;
+    const vPerchTranslationKey = (() => {
+        if (vPerchDiscountedPrice <= 0 && vPerchSavedAmount > 0) {
+            return 'farming_tab.vperch.without_vperch_text_full_discount';
+        } else if (vPerchSavedAmount <= 0 && vPerchDiscountedPrice > 0) {
+            return 'farming_tab.vperch.without_vperch_text_no_discount';
+        } else {
+            return 'farming_tab.vperch.without_vperch_text_with_discount';
+        }
+    })();
+
+    const perchSavedAmount = perchPrice?.saved ?? 0;
+    const perchDiscountedPrice = perchPrice?.perchPriceForUser ?? 0;
+    const perchTranslationKey = (() => {
+        if (perchDiscountedPrice <= 0 && perchSavedAmount > 0) {
+            return 'farming_tab.perch.without_perch_text_full_discount';
+        } else if (perchSavedAmount <= 0 && perchDiscountedPrice > 0) {
+            return 'farming_tab.perch.without_perch_text_no_discount';
+        } else {
+            return 'farming_tab.perch.without_perch_text_with_discount';
+        }
+    })();
+
     const userHasNoPerchText = isVeggFarming
-        ? t('farming_tab.vperch.without_vperch_text', {
-              eggValue: Number(discountedPrice) / 1e8,
-              vEggsValue: veggDiscountedPrice / 1e8,
+        ? t(vPerchTranslationKey, {
+              eggValue: toEggs(vPerchBuyPrice as integer).toFixed(2),
+              vEggsValue: toEggs(vPerchSavedAmount).toFixed(2),
           })
-        : t('farming_tab.perch.without_perch_text', { eggValue: Number(perchPrice?.perchPriceForUser) / 1e8 });
+        : t(perchTranslationKey, {
+              eggValue: toEggs(perchPrice?.perchPriceForUser as integer).toFixed(2),
+              vEggsValue: toEggs(perchSavedAmount).toFixed(2),
+          });
 
     useEffect(() => {
         if (perches) {

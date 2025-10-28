@@ -1,6 +1,8 @@
 {
     "start_auction": "Iniciar subasta",
     "rebirth": "Renacimiento",
+    "confirm_auction_cancel": "¿Está seguro de que desea cancelar la subasta actual? No podrá aceptar ninguna oferta.",
+    "confirm_auction_cancel_btn": "¡Sí, cancelar subasta!",
     "upgrade_mantle": "Mejorar manto",
     "send_text": "Tenga en cuenta que perderá el acceso al NFT",
     "send_placeholder": "Pegue la dirección WAVES del destinatario",
@@ -49,7 +51,8 @@
                 "farming_power": "Poder de farming",
                 "total_claimed": "Total reclamado",
                 "to_be_claimed": "Por reclamar",
-                "estimated_earning": "Ganancia estimada"
+                "estimated_earning": "Ganancia estimada",
+                "mantle_boost": "Aumento del manto"
             },
             "farming_data": {
                 "reward_type": "Tipo de recompensa: {{typeReward}}",
@@ -209,6 +212,22 @@
         "title": "Enviar a farming $vEGG",
         "important": "El pato quedará bloqueado para siempre en el contrato inteligente. ¡No será posible desbloquearlo!",
         "automatically_purchase": "vPerch se comprará automáticamente.",
+        "farming_power": "Poder de farming",
+        "mantle_boost": {
+            "title": "Aumento del manto",
+            "level": "Nivel {{level}}",
+            "boost": "Aumento: {{boost}}%",
+            "multiplier": "{{multiplier}}x multiplicador",
+            "farming_power_change": "Poder de farming: {{current}} → {{boosted}} (+{{increase}})",
+            "current_farming_power": "Poder de farming actual: {{power}}",
+            "no_mantle_equipped": "Manto no equipado",
+            "boost_info": "Aumento hasta {{maxBoost}}% para nivel máximo",
+            "equip_mantle": "Equipar manto",
+            "success": {
+                "title": "¡Manto equipado!",
+                "message": "¡El manto {{mantleId}} se ha equipado exitosamente en el pato!"
+            }
+        },
         "rules": {
             "title": "Reglas",
             "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs/how-to-produce-veggs",
@@ -381,7 +400,9 @@
             "battleground_a": "Campo de batalla A",
             "battleground_b": "Campo de batalla B",
             "battleground_c": "Campo de batalla C",
-            "battleground_d": "Campo de batalla D"
+            "battleground_d": "Campo de batalla D",
+            "art_hwerase": "Renacimiento de Brujería",
+            "art_hwrescue": "Protección de Brujería"
         }
     },
     "farming_tab": {
@@ -398,50 +419,56 @@
         "sent_to_farming": "Has enviado correctamente {{animalName}} al farming!",
         "stakeItem_bought": "¡Felicidades! ¡Has comprado una nueva {{stakeItem}}!",
         "perch": {
-            "with_perch_select": "Selecciona color de percha:",
-            "with_perch_title": "Tienes una percha disponible.",
-            "without_perch_title": "No tienes percha.",
-            "without_perch_text": "El costo de la percha es {{eggValue}} EGG. No se puede vender, pero se puede usar en otro pato."
+            "with_perch_select": "Selecciona el color del perch:",
+            "with_perch_title": "Tienes un perch disponible.",
+            "without_perch_title": "No tienes perch.",
+            "without_perch_text_no_discount": "El costo del perch es {{eggValue}} EGG. El perch no se puede vender, pero se puede usar en otro pato.",
+            "without_perch_text_with_discount": "El costo del perch es {{eggValue}} EGG y {{vEggsValue}} vEGG. El perch no se puede vender, pero se puede usar en otro pato.",
+            "without_perch_text_full_discount": "El costo del perch es {{vEggsValue}} vEGG. El perch no se puede vender, pero se puede usar en otro pato."
         },
         "vperch": {
-            "with_vperch_select": "Selecciona color de vPerch:",
+            "with_vperch_select": "Selecciona el color del vPerch:",
             "with_vperch_title": "Tienes un vPerch disponible.",
             "without_vperch_title": "No tienes vPerch.",
-            "without_vperch_text": "El costo del vPerch es {{eggValue}} EGG y {{vEggsValue}} vEGG. El vPerch no se puede vender"
+            "without_vperch_text_no_discount": "El costo del vPerch es {{eggValue}} EGG. El vPerch no se puede vender",
+            "without_vperch_text_with_discount": "El costo del vPerch es {{eggValue}} EGG y {{vEggsValue}} vEGG. El vPerch no se puede vender",
+            "without_vperch_text_full_discount": "El costo del vPerch es {{vEggsValue}} vEGG. El vPerch no se puede vender"
         },
         "beach": {
             "with_beach_title": "Tienes una playa disponible.",
-            "with_beach_select": "Selecciona color de playa: ",
+            "with_beach_select": "Selecciona el color de la playa:",
             "without_beach_title": "No tienes playa.",
             "without_beach_text": "El costo de la playa es {{eggValue}} EGG y {{vEggsValue}} vEGG. La playa no se puede vender, pero se puede usar en otra tortuga.",
             "without_beach_text_single": "El costo de la playa es {{value}} {{asset}}. La playa no se puede vender, pero se puede usar en otra tortuga."
         },
         "docking": {
-            "with_docking_title": "Tienes un acoplamiento disponible.",
-            "with_docking_select": "Selecciona color de acoplamiento: ",
-            "without_docking_title": "No tienes acoplamiento.",
-            "without_docking_text": "El costo del acoplamiento es {{eggValue}} EGG y {{vEggsValue}} vEGG. El acoplamiento no se puede vender, pero se puede usar en otro canino.",
-            "without_docking_text_single": "El costo del acoplamiento es {{value}} {{asset}}. El acoplamiento no se puede vender, pero se puede usar en otro canino."
+            "with_docking_title": "Tienes un muelle disponible.",
+            "with_docking_select": "Selecciona el color del muelle:",
+            "without_docking_title": "No tienes muelle.",
+            "without_docking_text": "El costo del muelle es {{eggValue}} EGG y {{vEggsValue}} vEGG. El muelle no se puede vender, pero se puede usar en otro canino.",
+            "without_docking_text_single": "El costo del muelle es {{value}} {{asset}}. El muelle no se puede vender, pero se puede usar en otro canino."
         },
         "battleground": {
             "with_battleground_title": "Tienes un campo de batalla disponible.",
-            "with_battleground_select": "Selecciona color de campo de batalla: ",
+            "with_battleground_select": "Selecciona el color del campo de batalla:",
             "without_battleground_title": "No tienes campo de batalla.",
             "without_battleground_text": "El costo del campo de batalla es {{eggValue}} EGG y {{vEggsValue}} vEGG. El campo de batalla no se puede vender, pero se puede usar en otro felino.",
             "without_battleground_text_single": "El costo del campo de batalla es {{value}} {{asset}}. El campo de batalla no se puede vender, pero se puede usar en otro felino."
         },
         "garage": {
             "with_garage_title": "Tienes un garaje disponible.",
-            "with_garage_select": "Selecciona color de garaje: ",
+            "with_garage_select": "Selecciona el color del garaje:",
             "without_garage_title": "No tienes garaje.",
-            "without_garage_text": "El costo del garaje es {{eggValue}} EGG y {{vEggsValue}} vEGG. El garaje no se puede vender, pero se puede usar en otra águila.",
-            "without_garage_text_single": "El costo del garaje es {{value}} {{asset}}. El garaje no se puede vender, pero se puede usar en otra águila."
+            "without_garage_text": "El costo del garaje es {{eggValue}} EGG y {{vEggsValue}} vEGG. El garaje no se puede vender, pero se puede usar en otro águila.",
+            "without_garage_text_single": "El costo del garaje es {{value}} {{asset}}. El garaje no se puede vender, pero se puede usar en otro águila."
         },
         "mutarium": {
-            "with_mutarium_select": "Selecciona color de mutarium:",
+            "with_mutarium_select": "Selecciona el color del mutarium:",
             "with_mutarium_title": "Tienes un mutarium disponible.",
             "without_mutarium_title": "No tienes mutarium.",
-            "without_mutarium_text": "El costo del mutarium es 4 EGG. No se puede vender, pero se puede usar en otro mutante."
+            "without_mutarium_text_no_discount": "El costo del mutarium es {{eggValue}} EGG. El mutarium no se puede vender, pero se puede usar en otro mutante.",
+            "without_mutarium_text_with_discount": "El costo del mutarium es {{eggValue}} EGG y {{vEggsValue}} vEGG. El mutarium no se puede vender, pero se puede usar en otro mutante.",
+            "without_mutarium_text_full_discount": "El costo del mutarium es {{vEggsValue}} vEGG. El mutarium no se puede vender, pero se puede usar en otro mutante."
         },
         "rules": {
             "title": "Reglas",

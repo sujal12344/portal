@@ -3,6 +3,7 @@ import st from '../../UserData.module.scss';
 import { TGetItem } from '../config';
 import { AnimalType } from '$shared/types/animals';
 import { useTranslation } from 'react-i18next';
+import { uuidV4 } from 'web3-utils';
 
 type Props = { stats: TGetItem[] };
 
@@ -14,7 +15,7 @@ const MutantFarmStatsItem = ({ stats }: Props) => {
                 .filter(({ classNames }) => classNames?.includes(st.count))
                 .map(({ icon, value, tooltipText, title, tooltipValues, classNames, tooltipParams }) => (
                     <FarmStatsItem
-                        key={title}
+                        key={uuidV4()}
                         className={st.icon}
                         icon={icon}
                         value={value}
@@ -33,7 +34,7 @@ const MutantFarmStatsItem = ({ stats }: Props) => {
                         .filter(({ classNames }) => classNames?.includes(st.assets))
                         .map(({ icon, value, tooltipText, title, tooltipValues, classNames, tooltipParams }) => (
                             <FarmStatsItem
-                                key={title}
+                                key={uuidV4()}
                                 className={st.icon}
                                 icon={icon}
                                 value={value}
@@ -54,7 +55,7 @@ const MutantFarmStatsItem = ({ stats }: Props) => {
                         .filter(({ classNames }) => classNames?.includes(st.totalFP))
                         .map(({ icon, value, tooltipText, title, tooltipValues, classNames, tooltipParams }) => (
                             <FarmStatsItem
-                                key={title}
+                                key={uuidV4()}
                                 className={st.icon}
                                 icon={icon}
                                 value={value}

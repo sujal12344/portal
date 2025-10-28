@@ -12,7 +12,7 @@ import useAuth from '$/hooks/useAuth';
 import useUserPageHistory from './hooks/useUserPageHistory';
 
 const HistoryPage: FC = () => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('HistoryPage');
 
     const { userAddress } = useAuth();
     const { data: history = [], isFetched } = useUserPageHistory(userAddress);

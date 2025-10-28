@@ -5,11 +5,14 @@ import { useParams } from 'react-router-dom';
 
 import { MUTANT_COLORS } from '$shared/constants/mutants';
 import { isJackpot } from '$shared/domain/ducks';
+import { toEggs } from '$shared/domain/amounts';
 
 import Title from '$/components/common/Title';
 import { MutariumContext, useMutarium } from '$/hooks/items/useMutariums';
 import useMutantDetails from '$/hooks/mutant/useMutantDetailsV2';
 import ContentBlock from '$/pages/DuckPage/components/ContentBlock';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
+import useDiscountedPrice from '$/hooks/balances/useDiscountedPrice';
 
 import SelectedButton from '../SelectButton/SelectButton';
 import ShowMutarium from '../ShowMutarium';
@@ -26,6 +29,21 @@ const ListMutariums: FC = () => {
         changeMutariumColorLetter,
     } = useContext(MutariumContext);
     const { data: mutarium } = useMutarium();
+    const { data: mutariumPrice } = useOracleStaticValue('mutariumFee');
+    const { spentCoupons = 0, originalPrice = 0 } = useDiscountedPrice(mutariumPrice as integer | undefined);
+
+    const mutariumSavedAmount = spentCoupons;
+    const mutariumDiscountedPrice = originalPrice - spentCoupons;
+    const mutariumTranslationKey = (() => {
+        if (mutariumDiscountedPrice <= 0 && mutariumSavedAmount > 0) {
+            return 'farming_tab.mutarium.without_mutarium_text_full_discount';
+        } else if (mutariumSavedAmount <= 0 && mutariumDiscountedPrice > 0) {
+            return 'farming_tab.mutarium.without_mutarium_text_no_discount';
+        } else {
+            return 'farming_tab.mutarium.without_mutarium_text_with_discount';
+        }
+    })();
+
     const [availableMutarium, setAvailableMutarium] = useState<string[]>([]);
     const [selectedValue, setSelectedValue] = useState('');
     const rebirthMutariums = ['D', 'G'];
@@ -70,7 +88,14 @@ const ListMutariums: FC = () => {
                         ? t('farming_tab.mutarium.with_mutarium_title')
                         : t('farming_tab.mutarium.without_mutarium_title')}
                 </Title>
-                {!userHasMutariums && <p>{t('farming_tab.mutarium.without_mutarium_text')}</p>}
+                {!userHasMutariums && (
+                    <p>
+                        {t(mutariumTranslationKey, {
+                            eggValue: toEggs(mutariumDiscountedPrice as integer).toFixed(2),
+                            vEggsValue: toEggs(mutariumSavedAmount as integer).toFixed(2),
+                        })}
+                    </p>
+                )}
             </ContentBlock>
         );
     }
@@ -88,7 +113,12 @@ const ListMutariums: FC = () => {
             </Title>
 
             {!userHasMutariums && !rebirthMutariums.includes(mutariumColorLetter) && (
-                <p>{t('farming_tab.mutarium.without_mutarium_text')}</p>
+                <p>
+                    {t(mutariumTranslationKey, {
+                        eggValue: toEggs(mutariumDiscountedPrice as integer).toFixed(2),
+                        vEggsValue: toEggs(mutariumSavedAmount as integer).toFixed(2),
+                    })}
+                </p>
             )}
         </ContentBlock>
     );

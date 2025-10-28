@@ -7,7 +7,7 @@ import { COMMUNITY_LINK, TELEGRAM_LINK, TWITTER_LINK } from '$shared/constants/s
 import { AVAILABLE_LANGUAGES } from '$/constants';
 
 const Header = (): JSX.Element => {
-    const [t, i18n] = useTranslation();
+    const [t, i18n] = useTranslation('LandingMainPage');
     const [isHeaderOpen, setHeaderOpen] = useState(false);
 
     useEffect(() => {

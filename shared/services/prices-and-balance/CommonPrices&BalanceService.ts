@@ -759,6 +759,17 @@ abstract class CommonPricesBalanceService {
         return result;
     };
 
+    getVPerchPriceForUser = async (userAddress: addressId, priceVPerch, isAvailable?: boolean): Promise<eggint> => {
+        const [discount, coupons] = await Promise.all([
+            this.getPerchDiscount(userAddress, isAvailable),
+            this.couponsService.fetchAvailableCoupons(userAddress),
+        ]);
+
+        const discountedPrice = roundUp(subtractPercent(priceVPerch, discount));
+        const result = this.couponsService.calculateDiscountedPrice(discountedPrice, coupons);
+        return result;
+    };
+
     getBeachPriceForUser = async (userAddress: addressId, pricePerch): Promise<eggint> => {
         const [coupons] = await Promise.all([this.couponsService.fetchAvailableCoupons(userAddress)]);
         const discountedPrice = roundUp(subtractPercent(pricePerch, 0));

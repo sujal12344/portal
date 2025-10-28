@@ -1,7 +1,6 @@
 import cn from 'classnames';
 import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
-import { v4 } from 'uuid';
 
 import { ACHIEVEMENT_TYPES } from '$shared/constants';
 import { AnimalType } from '$shared/types/animals';
@@ -25,15 +24,18 @@ const Achievements: FC<IProps> = ({ className, items = [], itemClassName, animal
         return null;
     }
 
-    const achievements = items.map((achievement) => (
+    // Remove duplicates to ensure unique keys
+    const uniqueAchievements = [...new Set(items)];
+
+    const achievements = uniqueAchievements.map((achievement) => (
         <Tooltip
-            key={v4()}
+            key={achievement}
             theme={ACHIEVEMENT_TYPES[achievement].color}
             position="top"
             target={
                 <img
                     alt={achievement}
-                    className={cn(itemClassName, st[achievement])}
+                    className={cn(itemClassName, st[achievement], achievement === 'hween25' && 'hween25')}
                     id={achievement}
                     src={`/ducks/achievements/${achievement}.png`}
                 />

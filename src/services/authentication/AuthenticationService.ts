@@ -14,7 +14,7 @@ import { int, stringifyFloat } from '$shared/utils';
 
 import { getReferrerAddress } from '$/browser/localStorage';
 import { getPublicKey } from '$/browser/localStorage/public-key';
-import { API_URL, NODE_URL, SCAN_URL } from '$/constants';
+import { API_URL, NODE_URL } from '$/constants';
 import collectiveFarmsService from '$/services/api/collective-farm';
 
 import {
@@ -863,9 +863,7 @@ class AuthenticationService {
 
         if (await this.getIsCollectiveFarm()) {
             //TODO
-            console.log('triggering sign data');
             const marketSignData = await this.getMarketSignData(nftId, animalType);
-            console.log('sign data', marketSignData);
             dappAddress = MARKETPLACE_PROXY_ADDRESS;
             dappArgs = [
                 { type: 'string', value: functionToCall },
@@ -4006,7 +4004,6 @@ class AuthenticationService {
         if (animalType && Object.values(AnimalType).includes(animalType)) {
             assetData = (await axios.get(`${API_URL}/v2/${animalType.toLowerCase()}s/${assetId}`)).data.entity;
         } else {
-            console.log('hitting default');
             assetData = (await axios.get(`${API_URL}/v1/ducks/nft/${assetId}`)).data;
         }
 
@@ -4022,7 +4019,7 @@ class AuthenticationService {
             const genes = assetData.name.split('-')[1];
             const marketData = (
                 await axios.get(
-                    `${SCAN_URL}/market/signature?rarities=${assetData.rarity}&canbreed=${assetData.canBreed}&achievement=${achievements}&genes=${genes}`,
+                    `${API_URL}/api/v2/market/signature?rarities=${assetData.rarity}&canbreed=${assetData.canBreed}&achievement=${achievements}&genes=${genes}`,
                 )
             ).data;
             signData = marketData.signData;
@@ -4030,7 +4027,7 @@ class AuthenticationService {
         } else if (this.isTurtle(assetData.name)) {
             const marketData = (
                 await axios.get(
-                    `${SCAN_URL}/market/turtle/signature?rarities=${assetData.basePower}&canbreed=${assetData.canBreed}`,
+                    `${API_URL}/api/v2/market/turtle/signature?rarities=${assetData.basePower}&canbreed=${assetData.canBreed}`,
                 )
             ).data;
             signData = { ...marketData.signData, achievement: false, genes: '' };
@@ -4038,7 +4035,7 @@ class AuthenticationService {
         } else if (this.isMutant(assetData?.assetDetails?.description)) {
             const marketData = (
                 await axios.get(
-                    `${SCAN_URL}/market/mutant/signature?rarities=${mutantsFarmingService.addMutantsFarmPower(
+                    `${API_URL}/api/v2/market/mutant/signature?rarities=${mutantsFarmingService.addMutantsFarmPower(
                         assetData.assetDetails.description,
                     )}&canbreed=${assetData.canBreed}`,
                 )
@@ -4046,7 +4043,8 @@ class AuthenticationService {
             signData = { ...marketData.signData, achievement: false, genes: '' };
             signData.signature = marketData.signature;
         } else {
-            const marketData = (await axios.get(`${SCAN_URL}/market/items/signature?item=${assetData.name}`)).data;
+            const marketData = (await axios.get(`${API_URL}/api/v2/market/items/signature?item=${assetData.name}`))
+                .data;
             signData = {
                 achievement: false,
                 canbreed: false,
@@ -4072,6 +4070,41 @@ class AuthenticationService {
     private isMutant(name: string) {
         return /(MTNT-)([A-z]{16})-([A-z]{2})/.test(name);
     }
+
+    wearMantle = async (authType: string, assetId: string, mantleId: string, extraFee: number) => {
+        if (authType === KEEPER_LOGIN && !(KEEPER_LOGIN in this.signer)) {
+            this.signer[KEEPER_LOGIN] = new Signer({ NODE_URL });
+            await this.signer[KEEPER_LOGIN].setProvider(new ProviderKeeper());
+        } else {
+            await this.init(authType);
+        }
+
+        const txOptions = {
+            type: 16,
+            dApp: VEGG_FARMING_DAPP_ADDRESS,
+            call: {
+                function: 'wearMantle',
+                args: [
+                    {
+                        type: 'string',
+                        value: assetId,
+                    },
+                    {
+                        type: 'string',
+                        value: mantleId,
+                    },
+                ],
+            },
+            payment: [
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
+                },
+            ],
+        };
+
+        return this.doSign(authType, txOptions);
+    };
 }
 
 export default AuthenticationService;

@@ -46,7 +46,9 @@ const MarketplaceSchema = new Schema<IMarketplaceDocument>(
 );
 
 const MAX_RETRIES = 3;
-const RETRY_DELAY = 1000; // 1 second
+const RETRY_DELAY = 2000;
+const MAX_DOCUMENT_SIZE_MB = 15;
+const QUERY_TIMEOUT_MS = 30000;
 
 MarketplaceSchema.statics.set = async (data: {
     ducks: any[];
@@ -61,30 +63,48 @@ MarketplaceSchema.statics.set = async (data: {
 
     for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
         try {
-            const document = await MarketplaceModel.findOne({});
+            // Check approximate document size before saving
+            const estimatedSize = JSON.stringify(data).length / (1024 * 1024);
+            if (estimatedSize > MAX_DOCUMENT_SIZE_MB) {
+                console.warn(
+                    `[MarketplaceModel.set] WARNING: Document size ~${estimatedSize.toFixed(2)}MB exceeds safe limit`,
+                );
+            }
+
+            const document = await MarketplaceModel.findOne({}).maxTimeMS(QUERY_TIMEOUT_MS).lean();
 
             if (document) {
-                document.ducks = data.ducks;
-                document.items = data.items;
-                document.turtles = data.turtles;
-                document.mutants = data.mutants;
-                document.canines = data.canines;
-                document.felines = data.felines;
-                document.eagles = data.eagles;
-                document.updatedAt = Date.now();
-                await document.save();
+                await MarketplaceModel.updateOne(
+                    { _id: document._id },
+                    {
+                        $set: {
+                            ducks: data.ducks,
+                            items: data.items,
+                            turtles: data.turtles,
+                            mutants: data.mutants,
+                            canines: data.canines,
+                            felines: data.felines,
+                            eagles: data.eagles,
+                            updatedAt: Date.now(),
+                        },
+                    },
+                    { writeConcern: { w: 1 }, maxTimeMS: QUERY_TIMEOUT_MS },
+                );
             } else {
                 const { ducks, turtles, canines, felines, items, mutants, eagles } = data;
-                await MarketplaceModel.create({
-                    ducks,
-                    turtles,
-                    canines,
-                    felines,
-                    mutants,
-                    eagles,
-                    items,
-                    updatedAt: Date.now(),
-                } as any);
+                await MarketplaceModel.create(
+                    {
+                        ducks,
+                        turtles,
+                        canines,
+                        felines,
+                        mutants,
+                        eagles,
+                        items,
+                        updatedAt: Date.now(),
+                    } as any,
+                    { writeConcern: { w: 1 } },
+                );
             }
 
             // If we got here, the operation was successful
@@ -104,7 +124,9 @@ MarketplaceSchema.statics.set = async (data: {
     throw new Error(`Failed to update marketplace after ${MAX_RETRIES} attempts. Last error: ${lastError?.message}`);
 };
 
-MarketplaceSchema.statics.get = async (): Promise<any[]> => MarketplaceModel.findOne({}).then((d: any) => d.toJSON());
+MarketplaceSchema.statics.get = async function (): Promise<any[]> {
+    return this.findOne({}).maxTimeMS(QUERY_TIMEOUT_MS).lean().exec();
+};
 
 MarketplaceSchema.statics.getFromCache = async (): Promise<any[]> => {
     if (!lru.data || !lru.data.length || !lru.ttl || lru.ttl > Date.now()) {

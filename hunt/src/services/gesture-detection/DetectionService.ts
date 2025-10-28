@@ -55,7 +55,7 @@ export class DetectionService implements IGestureDetectionService {
             const buf = Buffer.from(image.replace(/^data:image\/\w+;base64,/, ''), 'base64');
 
             await tf.setBackend('tensorflow');
-            const tfimage = tfn.node.decodeImage(buf);
+            const tfimage = tfn.node.decodeImage(new Uint8Array(buf));
             await tf.setBackend('cpu');
 
             const hand = await this.detector.estimateHands(tfimage);

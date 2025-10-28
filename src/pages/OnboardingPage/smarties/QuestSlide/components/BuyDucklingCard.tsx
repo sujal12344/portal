@@ -1,7 +1,6 @@
 import { Card } from '$/components/Cards/Card';
 import CardTags from '$/components/Cards/CardTags';
 import Title from '$/components/common/Title';
-import duckling from '$/assets/svg/duckling.svg';
 import st from '../QuestSlide.module.scss';
 import Tag from '$/components/common/Tag';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
@@ -18,6 +17,7 @@ type Props = {
     disabled?: boolean;
 };
 
+const duckling = '/svg/ducks/duckling.svg';
 const BuyDucklingCard = ({ authType, setLastProof, questData, disabled }: Props): JSX.Element => {
     const { t } = useTranslation(['OnboardingPage', 'translations', 'HatchPage'], { nsMode: 'fallback' });
 

@@ -1,8 +1,6 @@
 import { FC } from 'react';
 import { Trans } from 'react-i18next';
 
-import duckIcon from '$/assets/sprite/duck-rent.svg';
-import plusIcon from '$/assets/sprite/plus.svg';
 import Icon from '$/components/common/Icon';
 import Text from '$/components/common/Text';
 import Title from '$/components/common/Title';
@@ -11,6 +9,9 @@ import useRentalStaticKeys from '$/hooks/marketplace-rental/useRentalStaticKeys'
 
 import st from './YourRentedDucks.module.css';
 import Duck from './Duck';
+
+const duckIcon = '/img/assets/sprite/duck-rent.svg';
+const plusIcon = '/img/assets/sprite/plus.svg';
 
 interface IProps {
     className?: string;

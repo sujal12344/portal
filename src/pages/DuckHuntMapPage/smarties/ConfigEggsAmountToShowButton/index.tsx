@@ -6,7 +6,7 @@ import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
 import { goldenEggsToShownAtom, purpleEggsToShownAtom, currentBottomDialogAtom } from '../../state';
 import { isEggsModalOpenAtom, isAnyModalOpenAtom } from '../../state/modals';
 import { useTranslation } from 'react-i18next';
-import egg from '$/assets/svg/inline-egg.svg';
+const egg = '/svg/inline-egg.svg';
 
 const ConfigEggsAmountToShowButton = (): JSX.Element => {
     const { t } = useTranslation('DuckHunt');

@@ -1,15 +1,15 @@
 import cn from 'classnames';
 import React, { ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 
-import icoArrowDown from '$/assets/sprite/arrow-down.svg';
 import Icon from '$/components/common/Icon';
 
 import st from './Collapse.module.scss';
-
 interface IProps {
     open?: boolean;
     title: ReactNode;
 }
+
+const icoArrowDown = '/img/assets/sprite/arrow-down.svg';
 
 const Collapsible: React.FC<IProps> = ({ open = false, children, title }) => {
     const ref = useRef<HTMLDivElement>(null);

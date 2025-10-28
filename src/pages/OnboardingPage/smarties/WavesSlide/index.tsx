@@ -1,6 +1,5 @@
 import { Trans } from 'react-i18next';
 
-import imgWaves from '$/assets/svg/waves.svg';
 import Text from '$/components/common/Text';
 import { useWavesPrice } from '$/hooks/balances';
 
@@ -9,6 +8,7 @@ import TwoPartsTemplate from '../../components/TwoPartsTemplate';
 import st from './WavesSlide.module.scss';
 import { DEPOSIT_WAVES_URL } from '$/constants';
 
+const imgWaves = '/svg/waves.svg';
 const WavesSlide = (): JSX.Element => {
     const { data: dollar } = useWavesPrice();
 

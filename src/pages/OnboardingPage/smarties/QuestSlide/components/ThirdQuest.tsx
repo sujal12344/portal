@@ -7,7 +7,6 @@ import TextBlock from '$/pages/OnboardingPage/components/TextBlock';
 import { AnimalType } from '$shared/types/animals';
 import DuckTag from '$/pages/OnboardingPage/components/DuckTag';
 import AnimalScheme from '$/pages/OnboardingPage/components/AnimalScheme';
-import icoVEGG from '$/assets/svg/vegg.svg';
 import useAuth from '$/hooks/useAuth';
 import LoginWarning from './LoginWarning';
 import useCoupons from '$/hooks/balances/useCoupons';
@@ -18,6 +17,7 @@ import useCheckUserQuestProgress from '../hooks/useCheckUserQuestProgress';
 import Slides from '$/pages/OnboardingPage/constants';
 
 const ThirdQuest = (): JSX.Element => {
+    const icoVEGG = '/svg/vegg.svg';
     const { t } = useTranslation('OnboardingPage');
     const setSlideIsLocked = useSetRecoilState(onboardingSliderIsLocked);
     const { userAddress, authType } = useAuth();

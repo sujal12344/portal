@@ -4,8 +4,6 @@ import { useTranslation } from 'react-i18next';
 
 import { MarketplaceLinks } from '$shared/utils/links';
 
-import icoClose from '$/assets/svg/close.svg';
-import icoSliders from '$/assets/svg/sliders.svg';
 import ExternalLink from '$/components/common/ExternalLink';
 import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
@@ -22,6 +20,8 @@ interface IProps {
     className?: string;
 }
 
+const icoClose = '/svg/close.svg';
+const icoSliders = '/svg/sliders.svg';
 const SPICE_PRODUCTIVITY_ENABLED = false; // TODO: open after implementing SPICE productivity
 
 const Sidebar: FC<IProps> = ({ className }) => {

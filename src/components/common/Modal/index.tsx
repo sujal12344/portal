@@ -3,7 +3,6 @@ import { MouseEvent, ReactNode, ReactPortal } from 'react';
 import useOnclickOutside from 'react-cool-onclickoutside';
 import { createPortal } from 'react-dom';
 
-import icoClose from '$/assets/sprite/close.svg';
 import Icon from '$/components/common/Icon';
 import useLockBodyScroll from '$/hooks/useLockBodyScroll';
 
@@ -17,6 +16,8 @@ interface IProps {
     onClose: (event: MouseEvent) => void;
     children: ReactNode;
 }
+
+const icoClose = '/img/assets/sprite/close.svg';
 
 const Modal = ({
     isShown,

@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 
 import { HatchTurtleLinks } from '$shared/utils/links';
 
-import turtleIcon from '$/assets/svg/turtles/turtle-hatching.svg';
 import Button from '$/components/common/Button';
 import useTurtleHatchPrice from '$/hooks/prices/useTurtleHatchPrice';
 
@@ -12,6 +11,7 @@ import st from './HatchTurtlePage.module.scss';
 import { cardsData } from './config';
 import { usePageData } from './hooks';
 
+const turtleIcon = '/svg/turtles/turtle-hatching.svg';
 const HatchTurtlePage: FC = () => {
     const { t } = useTranslation('HatchPage');
     const { buyTurtle } = usePageData();
