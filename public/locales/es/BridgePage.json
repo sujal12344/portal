@@ -9,7 +9,6 @@
     "loading": "Este proceso puede tardar unos minutos",
     "balance": "saldo",
     "max": "Máx",
-    "no_balance_available": "No hay saldo disponible",
     "swap_button": {
         "current_progress": "Progreso actual:",
         "process_1": "intercambio {{amount}} {{token}}",
@@ -26,7 +25,9 @@
         "metamask_connection_error": "Error conectando a metamask",
         "transaction_data_error": "Error obteniendo datos de transacción",
         "swap_failed": "Intercambio fallido, reintenta",
-        "wallets_switched": "Carteras cambiadas"
+        "wallets_switched": "Carteras cambiadas",
+        "insufficient_fee": "No tienes {{requiredFee}} {{asset}} para ejecutar esta transacción",
+        "no_token_available": "No hay {{token}} disponible"
     },
     "tx_input": {
         "title": "¿Algo ha ido mal?",

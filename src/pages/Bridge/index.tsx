@@ -333,6 +333,7 @@ const UnitTokenSwap: React.FC = () => {
                     wavesBalance={wavesBalance}
                     message={message}
                     from={from}
+                    to={to}
                     onSwap={handleSwap}
                     currentTxBlockData={currentTxBlockData}
                     processAmount={processAmount}

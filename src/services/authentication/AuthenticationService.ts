@@ -32,6 +32,7 @@ import AuthDataSignStore from './AuthDataSignStore';
 import typeHouse from './utils/utils';
 import { ProviderKeeper } from '@waves/provider-keeper';
 import ducksService from '../api/ducks';
+import { ARKIMALS_BRIDEGE_TX_FEE } from './constants';
 
 const PETE_ASSET_ID = getAssetID('PETE');
 const WAVES_ASSET_ID = null;
@@ -1365,7 +1366,7 @@ class AuthenticationService {
                 },
                 {
                     assetId: null,
-                    amount: 1e7,
+                    amount: ARKIMALS_BRIDEGE_TX_FEE,
                 },
             ],
         };

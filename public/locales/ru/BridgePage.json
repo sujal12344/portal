@@ -9,7 +9,6 @@
     "loading": "Этот процесс может занять несколько минут",
     "balance": "баланс",
     "max": "Макс",
-    "no_balance_available": "Нет доступного баланса",
     "swap_button": {
         "current_progress": "Текущий прогресс:",
         "process_1": "Поменять {{amount}} {{token}}",
@@ -23,10 +22,12 @@
         "send_success": "{{amount}} {{token}} отправлен",
         "metamask_not_installed": "Метамаска не установлена",
         "network_switched": "Метамаска изменена на сеть unit0, проверьте метамаску!",
-        "metamask_connection_error": "Ошибка соединения с метамаской",
+        "metamask_connection_error": "Ошибка соединения с метамаской",
         "transaction_data_error": "Ошибка получения данных транзакции",
         "swap_failed": "Поменять не удалось, повторите",
-        "wallets_switched": "Кошельки переключены"
+        "wallets_switched": "Кошельки переключены",
+        "insufficient_fee": "У вас нет {{requiredFee}} {{asset}} для выполнения этой транзакции",
+        "no_token_available": "Нет доступного {{token}}"
     },
     "tx_input": {
         "title": "Что-то пошло не так?",

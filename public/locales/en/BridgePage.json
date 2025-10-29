@@ -9,7 +9,6 @@
     "loading": "This process may take some minutes",
     "balance": "balance",
     "max": "Max",
-    "no_balance_available": "No balance available",
     "swap_button": {
         "current_progress": "Current progress:",
         "process_1": "Swap {{amount}} {{token}}",
@@ -26,7 +25,9 @@
         "metamask_connection_error": "Error connecting to metamask",
         "transaction_data_error": "Error getting transaction data",
         "swap_failed": "Swap failed, please retry",
-        "wallets_switched": "Wallets switched"
+        "wallets_switched": "Wallets switched",
+        "insufficient_fee": "You don't have {{requiredFee}} {{asset}} to execute this transaction",
+        "no_token_available": "No {{token}} available"
     },
     "tx_input": {
         "title": "Something went wrong?",
