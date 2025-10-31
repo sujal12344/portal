@@ -10,6 +10,66 @@ import { BridgeTransactionData } from '$/services/api/metamask/MetamaskService';
 import { ETH_DECIMALS, ETHEREUM_ASSETS } from '$shared/constants/assets';
 import { getEnv } from '$shared/utils';
 
+/**
+ * Centralized error handler for bridge transactions
+ * Determines error type and returns appropriate i18n key with params
+ */
+const handleBridgeError = (err: any, t: any, tryParseJson = false) => {
+    console.error('Bridge operation failed:', err);
+
+    let errorKey = 'messages.swap_failed';
+    let errorParams = {};
+
+    if (!err?.message) {
+        showErrorMessage(t, errorKey);
+        return;
+    }
+
+    // Try to parse Keeper/Waves JSON errors if requested
+    if (tryParseJson) {
+        try {
+            const parsed = JSON.parse(err.message);
+            if (parsed?.message) {
+                errorKey = 'messages.unknown_error';
+                errorParams = { error: parsed.message };
+                showErrorMessage(t, errorKey, errorParams);
+                return;
+            }
+        } catch {
+            // Not a JSON error, continue with regular error handling
+        }
+    }
+
+    // Check error message for specific error types
+    const errorMsg = err.message.toLowerCase();
+
+    switch (true) {
+        case errorMsg.includes('user denied') || errorMsg.includes('user rejected'):
+            errorKey = 'messages.user_rejected_transaction';
+            break;
+
+        case errorMsg.includes('insufficient funds') || errorMsg.includes('insufficient balance'):
+            errorKey = 'messages.insufficient_funds';
+            break;
+
+        case errorMsg.includes('web3validatorerror') || errorMsg.includes('validation'):
+            errorKey = 'messages.validation_error';
+            errorParams = { error: err.message.split(':')[1]?.trim() || err.message };
+            break;
+
+        case errorMsg.includes('network') || errorMsg.includes('timeout') || errorMsg.includes('connection'):
+            errorKey = 'messages.network_error';
+            break;
+
+        default:
+            errorKey = 'messages.unknown_error';
+            errorParams = { error: err.message };
+            break;
+    }
+
+    showErrorMessage(t, errorKey, errorParams);
+};
+
 export const withdraw = async (wdArgs, authType, isNative = true, t) => {
     try {
         if (isNative) {
@@ -89,11 +149,10 @@ export const swap = async (
             token: 'UNIT0',
         });
 
-        metamaskService.clearTransaction(output.txHash);
+        metamaskService.clearTransaction(output.txHash, output.blockHash);
         await withdraw(wdArgs, authType, true, t);
     } catch (err: any) {
-        console.error('Swap failed:', err);
-        showErrorMessage(t, 'messages.swap_failed');
+        handleBridgeError(err, t);
     } finally {
         setIsLoading(false);
         setMessage(0);
@@ -151,11 +210,10 @@ export const tokenSwap = async (
 
         showSuccessMessage(t, 'messages.send_success', { amount: Number(amountInput).toFixed(2), token });
 
-        metamaskService.clearTransaction(output.txHash);
+        metamaskService.clearTransaction(output.txHash, output.blockHash);
         await withdraw(wdArgs, authType, false, t);
     } catch (err: any) {
-        showErrorMessage(t, 'messages.swap_failed');
-        console.error('Swap failed:', err);
+        handleBridgeError(err, t);
     } finally {
         setIsLoading(false);
         setMessage(0);
@@ -222,15 +280,7 @@ export const sendToM = async (
 
         setIsLoading(false);
     } catch (err: any) {
-        console.error('Swap failed:', err);
-        let errorMessage = 'messages.swap_failed';
-        try {
-            const parsed = JSON.parse(err?.message);
-            errorMessage = parsed?.message || errorMessage;
-        } catch {
-            errorMessage = err?.message || errorMessage;
-        }
-        showErrorMessage(t, errorMessage);
+        handleBridgeError(err, t, true); // true = try to parse JSON errors from Keeper/Waves
     } finally {
         setIsLoading(false);
     }

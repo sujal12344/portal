@@ -27,7 +27,12 @@
         "swap_failed": "Поменять не удалось, повторите",
         "wallets_switched": "Кошельки переключены",
         "insufficient_fee": "У вас нет {{requiredFee}} {{asset}} для выполнения этой транзакции",
-        "no_token_available": "Нет доступного {{token}}"
+        "no_token_available": "Нет доступного {{token}}",
+        "user_rejected_transaction": "Транзакция отклонена пользователем",
+        "insufficient_funds": "Недостаточно средств для этой транзакции",
+        "validation_error": "Ошибка проверки транзакции: {{error}}",
+        "network_error": "Ошибка сети, попробуйте снова",
+        "unknown_error": "Произошла ошибка: {{error}}"
     },
     "tx_input": {
         "title": "Что-то пошло не так?",

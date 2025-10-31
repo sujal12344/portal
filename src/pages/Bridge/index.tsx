@@ -94,7 +94,7 @@ const UnitTokenSwap: React.FC = () => {
             } catch (err) {
                 console.error(err);
             } finally {
-                metamaskService.clearTransaction(tx.txHash);
+                metamaskService.clearTransaction(tx.txHash, tx.blockHash);
                 await metamaskService.getUserBalance();
                 setMessage(0);
                 setTxData(undefined);
