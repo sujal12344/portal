@@ -1,3 +1,4 @@
+import * as Sentry from '@sentry/react';
 import type { Middleware } from 'redux';
 
 import { removePublicKey, setPublicKey } from '$/browser/localStorage/public-key';
@@ -122,6 +123,9 @@ const auth: Middleware = (store) => (next) => (action) => {
             break;
         }
         case LOGOUT: {
+            // Clear user from Sentry on logout
+            Sentry.setUser(null);
+
             removePublicKey();
             authService.logout(action.authType);
             break;
@@ -138,6 +142,14 @@ const auth: Middleware = (store) => (next) => (action) => {
             break;
         }
         case FINISH_LOGIN: {
+            // Set user in Sentry on successful login
+            if (action.payload?.address) {
+                Sentry.setUser({
+                    id: action.payload.address,
+                    username: action.payload.address,
+                });
+            }
+
             const qs = new URLSearchParams(window.location.search.slice(1));
             const { address } = action.payload;
             if (!address) {
