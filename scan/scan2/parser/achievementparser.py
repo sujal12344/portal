@@ -43,24 +43,6 @@ class AchievementParser:
 			self.nfts[self.full_list[i]["NFT"]] = {"n": i + 1, "a": []}
 		print('parsing done', self.prefix, len(self.nfts), 'test')
 
-	def get_breeder(self):
-		try:
-			print(self.url_for + self.prefix + "breeding")
-			return get(self.url_for + self.prefix + "breeding").json()
-		except Exception as e:
-			print(e)
-			print("Breeder endpoint unavailable!")
-		return []
-
-	def get_incubator(self):
-		try:
-			print(self.url_for + self.prefix + "hatching")
-			return get(self.url_for + self.prefix + "hatching").json()
-		except Exception as e:
-			print(e)
-			print("Incubator endpoint unavailable!")
-		return []
-
 	def get_genotype(self, ss):
 		gen = ""
 		s = ss.split("-")[1]

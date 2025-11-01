@@ -38,15 +38,6 @@ def start_schedulers():
 	turtle_achievement_sched.start()
 
 next_run_time = datetime.now()
-f1 = open("egg.lock", "wb")
-try:
-	fcntl.flock(f1.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
-	egg_price_sched = BackgroundScheduler(daemon=True)
-	egg_price_sched.add_job(app.egg_price_parser.parse, 'interval', seconds=60, next_run_time=next_run_time)
-	egg_price_sched.start()
-	print("Egg data started")
-except:
-	print("Egg data locked")
 
 f1 = open("egg.lock", "wb")
 try:
@@ -79,4 +70,4 @@ def create_app():
 
 
 if __name__ == "__main__":
-	app.run(debug=True).run(debug=True)
+	app.run(debug=True)
