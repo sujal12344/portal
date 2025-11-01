@@ -17,8 +17,10 @@ import { useBalance, usePetesHandler, useSliderHandler } from '../hooks';
 import { isPeteStakeAtom, isPeteStakeModalOpenAtom } from '../state';
 import classes from './PeteStakeModal.module.scss';
 
+import DECIMALS from '$shared/domain/decimals';
+
 const PeteStakeModal: FC = () => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('BalancePage');
     const { handleStake, handleUnstake } = usePetesHandler();
     const [isPeteStake, setIsPeteStake] = useRecoilState(isPeteStakeAtom(1));
     const { userAddress } = useAuth();
@@ -27,7 +29,7 @@ const PeteStakeModal: FC = () => {
     const { balance } = data ?? { balance: 0 };
     const { rangeRef, inputRef, onRangeChange, onInputChange } = useSliderHandler({ limit: staked });
     const [isPeteOpen, setIsPeteOpen] = useRecoilState(isPeteStakeModalOpenAtom(1));
-    const stakedMaxValue = staked !== undefined ? staked / 1e8 : 0;
+    const stakedMaxValue = staked !== undefined ? staked / DECIMALS.PETE : 0;
 
     const [value, setValue] = useState(0);
 
@@ -37,7 +39,7 @@ const PeteStakeModal: FC = () => {
     }, [setIsPeteOpen, setIsPeteStake]);
     const maxValue = () => (isPeteStake ? balance : stakedMaxValue);
     const handleClickStake = () => {
-        const fixedValue = value * 1e8;
+        const fixedValue = value * DECIMALS.PETE;
         if (fixedValue === 0 || maxValue() === 0) return;
         isPeteStake ? handleStake(fixedValue) : handleUnstake(fixedValue);
     };
@@ -57,10 +59,10 @@ const PeteStakeModal: FC = () => {
             </p>
 
             <Title as="h3" className={classes.title}>
-                {t(`balance.${translationPeteModal}.title`)}
+                {t(`${translationPeteModal}.title`)}
             </Title>
 
-            <p className={classes.text}>{t(`balance.${translationPeteModal}.text`)}.</p>
+            <p className={classes.text}>{t(`${translationPeteModal}.text`)}.</p>
 
             <input
                 className={classes.input}
@@ -84,10 +86,10 @@ const PeteStakeModal: FC = () => {
             />
 
             <Button fluid size="big" className={classes.button} onClick={handleClickStake}>
-                {t(`balance.${translationPeteModal}.button`)}
+                {t(`${translationPeteModal}.button`)}
             </Button>
 
-            <p className={classes.staking}>{t(`balance.${translationPeteModal}.staking`)}</p>
+            <p className={classes.staking}>{t(`${translationPeteModal}.staking`)}</p>
         </Modal>
     );
 };

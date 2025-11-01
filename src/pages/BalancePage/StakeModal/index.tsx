@@ -24,7 +24,7 @@ interface IProps {
 const StakeModal: FC<IProps> = ({ collectiveFarmBalance }) => {
     const { contract, cover, apy = 0, title } = collectiveFarmBalance;
     const unstaked = getUnstaked(collectiveFarmBalance);
-    const { t } = useTranslation();
+    const { t } = useTranslation('BalancePage');
     const { value, rangeRef, inputRef, onRangeChange, onInputChange } = useSliderHandler({ limit: unstaked });
 
     const [isOpen, setIsOpen] = useRecoilState(isStakeModalOpenAtom(contract));

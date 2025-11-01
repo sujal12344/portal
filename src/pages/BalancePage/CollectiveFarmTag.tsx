@@ -10,7 +10,7 @@ interface Props {
 }
 
 const CollectiveFarmTag = ({ balance, staked }: Props): JSX.Element | null => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('BalancePage');
 
     if (balance === 0) {
         return null;
