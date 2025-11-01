@@ -8,7 +8,6 @@ import babyDucksStorage from './contracts-storages/baby-ducks';
 import duckCapacityStorage from './contracts-storages/duck-capacity';
 import huntStorage from './contracts-storages/hunt';
 import multipliersContractDataStorage from './contracts-storages/multipliers';
-import ropeStorage from './contracts-storages/rope';
 import { mongoService } from './database';
 import startServer from './server';
 import blockchainService from './services/blockchain';
@@ -40,7 +39,6 @@ mongoService
             ducksInGameService.init(),
             userSkillsStorage.init(),
             duckCapacityStorage.init(accountsApi),
-            ropeStorage.init(accountsApi),
             babyDucksStorage.init(accountsApi),
             huntStorage.init(accountsApi),
             accountBoostersStorage.init(accountsApi),

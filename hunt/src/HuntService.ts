@@ -19,7 +19,6 @@ import babyDucksStorage from './contracts-storages/baby-ducks';
 import duckCapacityStorage from './contracts-storages/duck-capacity';
 import huntStorage from './contracts-storages/hunt';
 import multipliersContractDataStorage from './contracts-storages/multipliers';
-import ropeStorage from './contracts-storages/rope';
 import { transformDataEntryUpdates } from './domain/blockchain';
 import { getMaxRadius, move } from './domain/locations';
 import ducksStorage from './local-storages/ducks';
@@ -30,6 +29,7 @@ import huntDucksRepository from './repository/hunt-ducks';
 import blockchainService from './services/blockchain';
 import ducksInGameService from './services/ducks-in-game';
 import gameParamsServices from './services/game-params';
+import { handleRopeContractUpdates } from './services/rope-contract-handler';
 import userLocationsService from './services/user-locations';
 import { AuthorizationException, RequestException } from './structures/exceptions';
 import { BlockHeader, ContractDataUpdate } from './types';
@@ -106,12 +106,14 @@ export class HuntService {
             ) ?? [];
 
         duckCapacityStorage.parseUpdates(dataEntries);
-        ropeStorage.parseUpdates(dataEntries);
         babyDucksStorage.parseUpdates(dataEntries);
         huntStorage.parseUpdates(dataEntries);
         accountBoostersStorage.parseUpdates(dataEntries);
         multipliersContractDataStorage.parseUpdates(dataEntries);
         rentalDucksStorage.parseUpdates(dataEntries);
+
+        // Handle rope contract updates (boosters activation)
+        await handleRopeContractUpdates(dataEntries);
 
         for (const { address } of dataEntries) {
             if (!address) {

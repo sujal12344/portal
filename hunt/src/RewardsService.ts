@@ -11,7 +11,7 @@ import userService from './UserService';
 import { configService } from './config/ConfigService';
 import { CheatReasonsEnum, IAppInfo, IGoldenEgg, RewardTypesEnum, TOpenEggRequest, TReward } from './config/types';
 import multipliersContractDataStorage from './contracts-storages/multipliers';
-import ropeStorage from './contracts-storages/rope';
+import ropeCacheService from './services/rope-cache';
 import wearableContractDataStorage from './contracts-storages/wearable';
 import ducksStorage from './local-storages/ducks';
 import cheatsRepository from './repository/cheats';
@@ -628,7 +628,7 @@ export class RewardsService {
 
         const goldenEggDetails = await goldenEggRepository.get(openEggRequest.eggId);
 
-        const ropeUsed = ropeStorage.isRoped(openEggRequest.eggId, openEggRequest.address);
+        const ropeUsed = await ropeCacheService.isRoped(openEggRequest.eggId, openEggRequest.address);
 
         // Validate egg location if it doesn't roped
         if (!ropeUsed) {
