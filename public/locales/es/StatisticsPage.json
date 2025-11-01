@@ -22,7 +22,12 @@
     "burned": {
         "eggs_burned_daily": "EGGs quemados diariamente",
         "date": "Fecha",
-        "burned_eggs": "EGGs quemados"
+        "burned_eggs": "EGGs quemados",
+        "topup_eggs": "EGGs de recarga",
+        "total_burned_egg": "Huevo quemado total",
+        "total_burned_eggs": "Total de EGGs quemados",
+        "eggs_label": "EGGs",
+        "cf_amm_token_burn": "Quema de Token AMM CF"
     },
     "filters": {
         "all_types": "Todos los Tipos",

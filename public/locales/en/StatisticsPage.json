@@ -22,7 +22,12 @@
     "burned": {
         "eggs_burned_daily": "EGGs Burned Daily",
         "date": "Date",
-        "burned_eggs": "Burned eggs"
+        "burned_eggs": "Burned eggs",
+        "topup_eggs": "Top-up Eggs",
+        "total_burned_egg": "Total Burned Egg",
+        "total_burned_eggs": "Total Burned Eggs",
+        "eggs_label": "Eggs",
+        "cf_amm_token_burn": "CF Amm Token Burn"
     },
     "filters": {
         "all_types": "All Types",
