@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import auraImg from '../../static/aura.svg';
 import keeperImg from '../../static/keeper.svg';
 import keepermobileImg from '../../static/keepermobile.svg';
 import metaMaskImg from '../../static/metamask.svg';
@@ -17,6 +18,7 @@ type Props = {
     startKeeperLogin: (e) => void;
     startMMLogin: (e) => void;
     startMobileKeeperLogin: (e) => void;
+    startAuraLogin: (e) => void;
 };
 
 const LinkSection = ({
@@ -27,6 +29,7 @@ const LinkSection = ({
     startKeeperLogin,
     startMMLogin,
     startMobileKeeperLogin,
+    startAuraLogin,
 }: Props): JSX.Element => {
     const LOGIN_ROUTE = '/login';
     const [isExpand, setExpand] = useState(false);
@@ -81,6 +84,10 @@ const LinkSection = ({
 
                         <a id="metamask-a" href="#" onClick={startMMLogin}>
                             <img className="img-icon-svg" src={metaMaskImg} alt="Use_Metamask" title={t('MM_link')} />
+                        </a>
+
+                        <a id="aura-a" href="#" onClick={startAuraLogin}>
+                            <img className="img-icon-svg" src={auraImg} alt="Use_Aura" title={t('aura_link')} />
                         </a>
 
                         <div id="mobile-keeper">

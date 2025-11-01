@@ -18,6 +18,7 @@ import { API_URL, NODE_URL } from '$/constants';
 import collectiveFarmsService from '$/services/api/collective-farm';
 
 import {
+    AURA_LOGIN,
     KEEPER_LOGIN,
     MM_LOGIN,
     MOBILE_KEEPER_LOGIN,
@@ -221,6 +222,12 @@ class AuthenticationService {
             await this.signer[MM_LOGIN].setProvider(new ProviderMetamask());
             return;
         }
+        if (authType === AURA_LOGIN && !(AURA_LOGIN in this.signer)) {
+            this.signer[AURA_LOGIN] = new Signer({ NODE_URL });
+            const { ProviderAura } = await import('waves-provider-aura');
+            await this.signer[AURA_LOGIN].setProvider(new ProviderAura());
+            return;
+        }
         if (authType === MOBILE_KEEPER_LOGIN && !(MOBILE_KEEPER_LOGIN in this.signer)) {
             this.signer[MOBILE_KEEPER_LOGIN] = new Signer({ NODE_URL });
             await this.signer[MOBILE_KEEPER_LOGIN].setProvider(new ProviderKeeperMobile());
@@ -241,8 +248,31 @@ class AuthenticationService {
     };
 
     startMMLogin = async (): Promise<UserData> => {
+        // logout existing signer if exists
+        if (MM_LOGIN in this.signer) {
+            this.signer[MM_LOGIN].logout();
+            delete this.signer[MM_LOGIN];
+        }
+
+        // Force MetaMask account selection popup
+        await window.ethereum.request({
+            method: 'wallet_requestPermissions',
+            params: [{ eth_accounts: {} }],
+        });
+
         await this.init(MM_LOGIN);
         return this.signer[MM_LOGIN].login();
+    };
+
+    startAuraLogin = async (): Promise<UserData> => {
+        // logout existing signer if exists
+        this.signer[AURA_LOGIN] = new Signer({ NODE_URL });
+        const { ProviderAura } = await import('waves-provider-aura');
+        const freshProvider = new ProviderAura();
+        await freshProvider.logout();
+
+        await this.signer[AURA_LOGIN].setProvider(freshProvider);
+        return this.signer[AURA_LOGIN].login();
     };
 
     startKeeperLogin = async (): Promise<any> => {

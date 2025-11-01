@@ -1,27 +1,29 @@
-import { connect } from 'react-redux';
-import { bindActionCreators } from 'redux';
-import { generatePath, Navigate } from 'react-router-dom';
+import { ComponentType, useCallback, useEffect, useState } from 'react';
 import { isMobile } from 'react-device-detect';
-import { ComponentType, useEffect, useState, useCallback } from 'react';
 import { useTranslation, withTranslation } from 'react-i18next';
+import { connect } from 'react-redux';
+import { generatePath, Navigate } from 'react-router-dom';
+import { bindActionCreators } from 'redux';
 
 import { getReferrerAddressAndStore } from '$/browser/localStorage';
 import {
-    startWxEmailLogin,
-    startWxWebLogin,
-    startMobileKeeperLogin,
+    startAuraLogin,
     startKeeperLogin,
     startMMLogin,
+    startMobileKeeperLogin,
+    startWxEmailLogin,
+    startWxWebLogin,
 } from '$/store/actions/actions';
-import keeperImg from './static/keeper.svg';
-import metaMaskImg from './static/metamask.svg';
 import TextBox from './components/TextBox/TextBox';
+import auraImg from './static/aura.svg';
+import keeperImg from './static/keeper.svg';
 import keepermobileImg from './static/keepermobile.svg';
-import notInstalledKeeperImg from './static/notinstalledkeeper.svg';
+import metaMaskImg from './static/metamask.svg';
 import mobileKeeperNotInstalledImg from './static/mobilekeepernotinstalled.svg';
+import notInstalledKeeperImg from './static/notinstalledkeeper.svg';
 
-import './LoginPage.scss';
 import { ROUTES } from '$/constants';
+import './LoginPage.scss';
 
 const WAVES_SVG = '/img/svgIcons/waves.svg';
 
@@ -66,6 +68,11 @@ function LoginPage(props: {
     const startMMLogin = (e: React.MouseEvent<HTMLButtonElement>) => {
         e.preventDefault();
         actions.startMMLogin();
+    };
+
+    const startAuraLogin = (e: React.MouseEvent<HTMLButtonElement>) => {
+        e.preventDefault();
+        actions.startAuraLogin();
     };
 
     const isSafariBrowser = () => {
@@ -182,6 +189,10 @@ function LoginPage(props: {
                         <img className="img-icon-svg" src={metaMaskImg} alt="Use_Metamask" title={t('MM_link')} />
                         {t('MM_link')}
                     </button>
+                    <button className="aura" onClick={startAuraLogin}>
+                        <img className="img-icon-svg" src={auraImg} alt="Use_Aura" title={t('aura_link')} />
+                        {t('aura_link')}
+                    </button>
                 </div>
                 <div>
                     <div className="text-box-comp">
@@ -201,6 +212,7 @@ const mapDispatchToProps = (dispatch) => ({
             startMobileKeeperLogin,
             startKeeperLogin,
             startMMLogin,
+            startAuraLogin,
         },
         dispatch,
     ),

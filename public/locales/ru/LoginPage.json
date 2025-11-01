@@ -5,6 +5,7 @@
     "wx_seed_name": "Seed",
     "keeper_not_installed": "не установлено",
     "keeper_link": "Используйте Waves Keeper",
+    "aura_link": "Используйте Aura Wallet",
     "when_register": "Создавая учетную запись в Arkimals Game, вы автоматически создаете учетную запись в Waves.Exchange. НИКОГДА не заходите на подозрительные веб-сайты. Вы можете получить доступ к функциям игры Arkimals только через веб-сайты Waves.Exchange и wavesducks.com.",
     "when_register_title": "Создавая учетную запись в Arkimals Game",
     "description": "Чтобы увидеть ваших уток, вылупить новых или скрестить уже имеющиеся, войдите используя ваш <br/> WAVES аккаунт. Выберите удобный способ авторизации:",
