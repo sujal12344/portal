@@ -9,7 +9,7 @@ interface Props {
     href: string;
     title: string;
     icon: string;
-    color?: ButtonColor;
+    color: ButtonColor;
     external?: boolean;
     params?: Record<string, string | number>;
     className?: string;

@@ -7,11 +7,8 @@ import { ROUTES } from '$/constants';
 import useAuth from '$/hooks/useAuth';
 // import useAppConfig from '$/hooks/useAppConfig';
 import { WelcomeContent, WelcomeLink } from '$/components/WelcomeView';
+import { WELCOME_ICONS, WELCOME_LINK_COLORS, WELCOME_TRANSLATION_KEYS } from '$/components/WelcomeView/constants';
 import useDucksForBreeding from '$/hooks/duck/useDucksForBreeding';
-
-const eggsIcon = '/svg/button-circles/eggs.svg';
-const guideIcon = '/svg/button-circles/guide.svg';
-const marketplaceIcon = '/svg/button-circles/marketplace.svg';
 
 const NoAnimals = (): JSX.Element => {
     const { userAddress: address } = useAuth();
@@ -23,33 +20,29 @@ const NoAnimals = (): JSX.Element => {
     return (
         <WelcomeContent title={<Trans i18nKey={transKey} ns="AnimalBreedingPage" />}>
             <WelcomeLink
-                color="violet"
+                color={WELCOME_LINK_COLORS.VIOLET}
                 href={BreedingLinks.HowToBreed}
-                title="empty.guide"
-                ns="PortfolioPage"
-                icon={guideIcon}
+                title={WELCOME_TRANSLATION_KEYS.GUIDE}
+                icon={WELCOME_ICONS.GUIDE}
                 external
             />
             <WelcomeLink
-                color="pink"
+                color={WELCOME_LINK_COLORS.PINK}
                 href={generatePath(ROUTES.MARKETPLACE_OFFERS)}
-                title="empty.buy"
-                icon={marketplaceIcon}
-                ns="PortfolioPage"
+                title={WELCOME_TRANSLATION_KEYS.BUY}
+                icon={WELCOME_ICONS.MARKETPLACE}
             />
             <WelcomeLink
-                color="yellow"
+                color={WELCOME_LINK_COLORS.YELLOW}
                 href={ROUTES.HATCH_DUCK}
-                title="empty.hatch"
-                icon={eggsIcon}
-                ns="PortfolioPage"
+                title={WELCOME_TRANSLATION_KEYS.HATCH}
+                icon={WELCOME_ICONS.EGGS}
             />
             <WelcomeLink
-                color="pink"
+                color={WELCOME_LINK_COLORS.PINK}
                 href={ROUTES.BREEDING_CALCULATOR}
-                title="empty.calculator"
-                icon={eggsIcon}
-                ns="PortfolioPage"
+                title={WELCOME_TRANSLATION_KEYS.CALCULATOR}
+                icon={WELCOME_ICONS.EGGS}
             />
         </WelcomeContent>
     );
