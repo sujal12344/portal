@@ -25,6 +25,7 @@
 
 .link {
     max-width: 400px;
+    white-space: normal;
 
     & + & {
         margin-top: 10px;

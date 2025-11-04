@@ -7,7 +7,7 @@ import useAuth from '$/hooks/useAuth';
 
 const WelcomePage = (): JSX.Element => {
     const { userAddress } = useAuth();
-    const { t } = useTranslation();
+    const { t } = useTranslation('translations', { nsMode: 'fallback' });
 
     if (userAddress) {
         return (

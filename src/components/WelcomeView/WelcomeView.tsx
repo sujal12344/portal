@@ -27,21 +27,21 @@ const WelcomeView: FC<Props> = ({ title, className }) => (
             icon={`${IMAGES_SERVICE_URL}/api/images/DUCK-WWWWZEUS-JU.svg`}
             color="green"
         />
-        <WelcomeLink
-            href={generatePath(ROUTES.GUIDE)}
-            title="empty.guide"
-            ns="PortfolioPage"
-            icon={guideIcon}
-            color="violet"
-        />
+        <WelcomeLink href={generatePath(ROUTES.GUIDE)} title="empty.guide" icon={guideIcon} color="violet" />
         <WelcomeLink
             href={generatePath(ROUTES.MARKETPLACE_OFFERS)}
             title="empty.buy"
-            ns="PortfolioPage"
+            params={{ nft: 'Duck' }}
             icon={marketplaceIcon}
             color="pink"
         />
-        <WelcomeLink href={ROUTES.HATCH_DUCK} title="empty.hatch" ns="PortfolioPage" icon={eggsIcon} color="yellow" />
+        <WelcomeLink
+            href={ROUTES.HATCH_DUCK}
+            title="empty.hatch"
+            icon={eggsIcon}
+            color="yellow"
+            params={{ nft: 'Duck' }}
+        />
     </WelcomeContent>
 );
 
