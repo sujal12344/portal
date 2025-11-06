@@ -22,7 +22,12 @@
     "burned": {
         "eggs_burned_daily": "Сожжённые EGGs за день",
         "date": "Дата",
-        "burned_eggs": "Сожжённые яйца"
+        "burned_eggs": "Сожженные EGGs",
+        "topup_eggs": "Пополняемые EGGs",
+        "total_burned_egg": "Всего Сожжено EGG (ед.)",
+        "total_burned_eggs": "Всего Сожженных EGGs",
+        "eggs_label": "EGGs",
+        "cf_amm_token_burn": "Сжигание Токенов AMM CF"
     },
     "filters": {
         "all_types": "Все типы",
