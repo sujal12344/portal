@@ -91,6 +91,7 @@ class MetaMaskService extends EventEmitter {
     public userBalance;
     public unit0ChainId = getEthVars('UNIT0_CHAIN_ID');
     private contractCache: Map<string, any> = new Map();
+    private blockMetaCache: Map<string, EcBlockContractInfo> = new Map(); // Cache for block metadata
     private constructor() {
         super();
     }
@@ -371,10 +372,11 @@ class MetaMaskService extends EventEmitter {
     ) {
         const { Contract } = await import('web3-eth-contract');
         const amount = amountSmall * Math.pow(10, 18);
+        const amountString = amount.toLocaleString('fullwide', { useGrouping: false });
         const sc = new Contract(bridge_abi as AbiItem[], bridge_address, { provider: window.ethereum });
         const result = await sc.methods.sendNative(clAccountPKHashBytes).send({
             from: this.user.address,
-            value: amount.toLocaleString('fullwide', { useGrouping: false }),
+            value: amountString,
         });
 
         const txData: BridgeTransactionData = {
@@ -383,7 +385,7 @@ class MetaMaskService extends EventEmitter {
             bridgeAddress: bridge_address,
             otherBridgeAddress: other_bridge_address,
             clAccountPKHashBytes,
-            amount: amount.toString(),
+            amount: amountString,
             userAddress: this.user.address,
             type: 'native',
         };
@@ -466,21 +468,25 @@ class MetaMaskService extends EventEmitter {
         const tokenDecimal = await tokenContract.methods.decimals().call();
         const decimals = Number(tokenDecimal);
         const amount = amountSmall * Math.pow(10, decimals);
-        await tokenContract.methods.approve(bridge_address, amount).send({ from: this.user.address });
+        setApprove && setApprove(1);
+        const amountString = amount.toLocaleString('fullwide', { useGrouping: false });
+        await tokenContract.methods.approve(bridge_address, amountString).send({ from: this.user.address });
         setApprove && setApprove(3);
 
         const result = await sc.methods
-            .bridgeERC20(token_address, clTo, amount.toString())
+            .bridgeERC20(token_address, clTo, amountString)
             .send({ from: this.user.address });
 
         const multiplier = token === 'WAVES' ? Math.pow(10, 10) : 1;
+        const finalAmount = amount * multiplier;
+        const finalAmountString = finalAmount.toLocaleString('fullwide', { useGrouping: false });
 
         const txData: BridgeTransactionData = {
             txHash: result.transactionHash,
             blockHash: result.blockHash,
             bridgeAddress: bridge_address,
             otherBridgeAddress: other_bridge_address,
-            amount: (amount * multiplier).toString(),
+            amount: finalAmountString,
             userAddress: this.user.address,
             type: 'token',
             tokenAddress: token_address,
@@ -557,7 +563,13 @@ class MetaMaskService extends EventEmitter {
         const { create: wavesCreate } = await import('@waves/node-api-js');
 
         const wavesApi = wavesCreate(NODE_URL);
-        const withdrawBlockMeta = await this.waitForEcBlock(wavesApi, this.chainContractAddress, tx.blockHash);
+
+        let withdrawBlockMeta = this.blockMetaCache.get(tx.blockHash);
+        if (!withdrawBlockMeta) {
+            withdrawBlockMeta = await this.waitForEcBlock(wavesApi, this.chainContractAddress, tx.blockHash);
+            this.blockMetaCache.set(tx.blockHash, withdrawBlockMeta);
+        }
+
         const currFinalizedBlock = await chainContractCurrFinalizedBlock(wavesApi, this.chainContractAddress);
         return { currentBlock: currFinalizedBlock.chainHeight, withdrawBlock: withdrawBlockMeta.chainHeight };
     }
@@ -680,8 +692,12 @@ class MetaMaskService extends EventEmitter {
         return null;
     }
 
-    public clearTransaction(txHash: string): void {
+    public clearTransaction(txHash: string, blockHash?: string): void {
         localStorage.removeItem(`bridgeTx:${txHash}`);
+        // Clear block meta cache for this transaction if blockHash provided
+        if (blockHash) {
+            this.blockMetaCache.delete(blockHash);
+        }
     }
 
     public async getTransactionByHash(txHash: string) {

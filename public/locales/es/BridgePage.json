@@ -27,7 +27,12 @@
         "swap_failed": "Intercambio fallido, reintenta",
         "wallets_switched": "Carteras cambiadas",
         "insufficient_fee": "No tienes {{requiredFee}} {{asset}} para ejecutar esta transacción",
-        "no_token_available": "No hay {{token}} disponible"
+        "no_token_available": "No hay {{token}} disponible",
+        "user_rejected_transaction": "Transacción rechazada por el usuario",
+        "insufficient_funds": "Fondos insuficientes para esta transacción",
+        "validation_error": "Error de validación de transacción: {{error}}",
+        "network_error": "Error de red, intenta de nuevo",
+        "unknown_error": "Ocurrió un error: {{error}}"
     },
     "tx_input": {
         "title": "¿Algo ha ido mal?",

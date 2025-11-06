@@ -123,7 +123,7 @@ const AmountInput: React.FC<AmountInputProps> = ({
         // Keeper to Metamask (WAVES network fee validation)
         if (from.name === 'Keeper' && to.name === 'Metamask') {
             const requiredWavesFee = (ARKIMALS_BRIDEGE_TX_FEE + EXTRA_FEE) / 1e8;
-            console.log('Validating WAVES fee:', { wavesAvailable, requiredWavesFee });
+
             // Check if user has enough WAVES for the transaction fee
             if (wavesAvailable < requiredWavesFee) {
                 return {
