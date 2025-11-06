@@ -19,6 +19,7 @@ import useEventStyles from './hooks/features/useEventStyles';
 import BrowserRoutes from './Routes';
 import './Vendor';
 import CustomAnimations from './customAnimations';
+import TaskCompletionProvider from './providers/TaskCompletionProvider';
 
 const App = (): JSX.Element => {
     useDynamicVh();
@@ -36,10 +37,12 @@ const App = (): JSX.Element => {
 
     return (
         <Router>
-            <CustomAnimations />
-            <BrowserRoutes />
-            <NewsModal />
-            <ToastContainer position="top-right" />
+            <TaskCompletionProvider>
+                <CustomAnimations />
+                <BrowserRoutes />
+                <NewsModal />
+                <ToastContainer position="top-right" />
+            </TaskCompletionProvider>
         </Router>
     );
 };

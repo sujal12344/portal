@@ -15,7 +15,7 @@ const RebirthPreloader = ({ rebirthType }: { rebirthType: string }): JSX.Element
             <div className="rebirth-preloader__img-container">
                 {preloader.map((url) => (
                     <img
-                        key={url.split('/').pop()}
+                        key={url}
                         alt="preloader"
                         onDragStart={preventDragHandler}
                         className={`rebirth-preloader__img ${rebirthType}`}

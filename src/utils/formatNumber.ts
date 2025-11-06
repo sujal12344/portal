@@ -8,6 +8,7 @@ const toFixed =
 
 export const toFixed8 = toFixed(8);
 export const toFixed4 = toFixed(4);
+export const toFixed2 = toFixed(2);
 
 export const omitZeros = (n: number, maxDecimals = 8): number => {
     let value = 0;

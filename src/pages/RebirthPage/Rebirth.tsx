@@ -141,8 +141,9 @@ const RebirthPage = (): JSX.Element => {
                     ),
                     customClass: { popup: 'rebirthPreviewSwal' },
                     confirmButtonText: t('common.close'),
-                })?.then((value) => {
+                })?.then(async (value) => {
                     if (value?.isConfirmed) {
+                        await new Promise((resolve) => setTimeout(resolve, 5000));
                         const pathToRedirect = getUrl(ROUTES.NEW_FARM_REBIRTH, {
                             address: userAddress,
                             tab: 'all',

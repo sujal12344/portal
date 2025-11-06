@@ -1,6 +1,7 @@
+import { ITaskConfig } from '$/hooks/tasks/useTaskCompletionCheck';
 import { TextSize } from '../textSize';
 
-const configWeeklyTasks = [
+const configWeeklyTasks: ITaskConfig[] = [
     {
         name: 'REBIRTH_1',
         total: 7,

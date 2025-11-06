@@ -1,4 +1,4 @@
-{   
+{
     "header": {
         "farm": "Farm",
         "marketplace": "Marketplace",
@@ -39,6 +39,10 @@
     },
     "tasks": {
         "title": "Tasks",
+        "daily_tasks_completed": "Hurray! You have just completed a daily task!",
+        "weekly_tasks_completed": "Hurray! You have just completed a weekly task!",
+        "reward_message": "You have successfully completed the task and your reward of {{reward}} $SPICE has been credited to your wallet.",
+        "reward": "Your reward",
         "daily": "Daily",
         "weekly": "Weekly"
     },
@@ -259,6 +263,9 @@
         "cancel": "Cancel",
         "total": "Total",
         "close": "Close",
+        "claim": "Claim",
+        "ok": "OK",
+        "congrats": "Congratulations!",
         "start": "Start",
         "hide": "Hide",
         "send": "Send",

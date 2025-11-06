@@ -1,0 +1,129 @@
+@import 'src/styles/mixins';
+
+.container {
+    @include f-center();
+    flex-direction: column;
+    padding: 24px;
+    min-width: 320px;
+    max-width: 480px;
+    background: var(--color-light-gray, #f2f5f7);
+    border-radius: 16px;
+    text-align: center;
+
+    .night-theme & {
+        background: var(--color-light-gray, #353b47);
+    }
+}
+
+.content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.iconContainer {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--color-blue-400, #3377ff);
+    @include f-center();
+    margin-bottom: 8px;
+    animation: bounce 2s ease-in-out infinite;
+
+    .night-theme & {
+        background: var(--color-blue-600, #0055ff);
+    }
+}
+
+.icon {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.title {
+    font-size: 24px;
+    line-height: 1.2;
+    font-weight: bold;
+    color: var(--color-black, #19202e);
+    margin: 0;
+
+    .night-theme & {
+        color: var(--color-black, #ffffff);
+    }
+}
+
+.rewardContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 16px;
+    background: rgba(51, 119, 255, 0.1);
+    border-radius: 12px;
+    width: 100%;
+    max-width: 280px;
+
+    .night-theme & {
+        background: rgba(0, 85, 255, 0.15);
+    }
+}
+
+.rewardLabel {
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--color-dark-gray, #626771);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+
+    .night-theme & {
+        color: var(--color-dark-gray, #aaaeb4);
+    }
+}
+
+.rewardValue {
+    display: flex;
+    align-items: start;
+    gap: 8px;
+}
+
+.spiceIcon {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+}
+
+.amount {
+    font-size: 32px;
+    line-height: 1;
+    font-weight: bold;
+    color: var(--color-blue-600, #0055ff);
+
+    .night-theme & {
+        color: var(--color-blue-400, #3377ff);
+    }
+}
+
+.message {
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--color-dark-gray, #626771);
+    margin: 0;
+
+    .night-theme & {
+        color: var(--color-dark-gray, #aaaeb4);
+    }
+}
+
+// Animation for the icon
+@keyframes bounce {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}

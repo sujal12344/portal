@@ -39,6 +39,10 @@
     },
     "tasks": {
         "title": "Tareas",
+        "daily_tasks_completed": "¡Hurra! ¡Acabas de completar una tarea diaria!",
+        "weekly_tasks_completed": "¡Hurra! ¡Acabas de completar una tarea semanal!",
+        "reward_message": "Has completado la tarea con éxito y tu recompensa de {{reward}} $SPICE ha sido acreditada en tu billetera.",
+        "reward": "Tu recompensa",
         "daily": "Diarias",
         "weekly": "Semanales"
     },
@@ -259,6 +263,9 @@
         "cancel": "Cancelar",
         "total": "Total",
         "close": "Cerrar",
+        "claim": "Reclamar",
+        "ok": "De acuerdo",
+        "congrats": "¡Felicidades!",
         "start": "Inicio",
         "hide": "Ocultar",
         "send": "Enviar",
