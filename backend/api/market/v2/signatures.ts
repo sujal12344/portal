@@ -115,6 +115,52 @@ router.get('/turtle/signature', async (req, res) => {
 });
 
 /**
+ * GET /api/v2/market/mutant/signature
+ * Calculate mutant market price and return cryptographic signature
+ * Mutants use same logic as turtles (rarity + canBreed)
+ *
+ * Query params:
+ * - rarities: single number (rarity score)
+ * - canbreed: 'true' or 'false'
+ */
+router.get('/mutant/signature', async (req, res) => {
+    try {
+        const { rarities, canbreed } = req.query;
+
+        if (!rarities || !canbreed) {
+            return res.status(400).json({
+                error: 'Missing required parameters: rarities, canbreed',
+            });
+        }
+
+        const rarity = Number(rarities);
+        const canBreed = parseBoolean(canbreed as string);
+
+        log(`[Market Mutant Signature API] Mutant: rarity=${rarity}, canBreed=${canBreed}`);
+
+        // Get market price (using turtle logic as mutants have same structure)
+        const { marketPrice } = await marketPriceService.calculateTurtlePrice({ rarity, canBreed });
+
+        // Create signature
+        const timestamp = Date.now();
+        const signatureResult = cryptoSignatureService.signTurtleMarketData({
+            rarity: Math.floor(rarity), // Integer in signature
+            canBreed,
+            price: marketPrice,
+            timestamp,
+        });
+
+        res.json({
+            marketPrice,
+            ...signatureResult,
+        });
+    } catch (error) {
+        logError(error, '[Market Mutant Signature API] Error');
+        res.status(500).json({ error: 'Internal server error' });
+    }
+});
+
+/**
  * GET /api/v2/market/items/signature
  * Calculate item market price and return cryptographic signature
  *
