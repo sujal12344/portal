@@ -3,6 +3,7 @@ import { generatePath } from 'react-router';
 
 import { WelcomeContent } from '$/components/WelcomeView';
 import WelcomeLink from '$/components/WelcomeView/WelcomeLink';
+import { WELCOME_ICONS, WELCOME_LINK_COLORS, WELCOME_TRANSLATION_KEYS } from '$/components/WelcomeView/constants';
 import Text from '$/components/common/Text';
 import ROUTES from '$/constants/routes';
 
@@ -10,8 +11,6 @@ import Page from '../../components/Page';
 import { useBuyWithCrypto } from '../../context';
 import st from './SuccessPage.module.scss';
 
-const eggsIcon = '/svg/button-circles/eggs.svg';
-const marketplaceIcon = '/svg/button-circles/marketplace.svg';
 const SuccessPage = (): JSX.Element => {
     const { exchangeData } = useBuyWithCrypto();
     const { eggsCount } = exchangeData;
@@ -29,17 +28,15 @@ const SuccessPage = (): JSX.Element => {
             <WelcomeContent className={st.links}>
                 <WelcomeLink
                     href={generatePath(ROUTES.MARKETPLACE_OFFERS)}
-                    title="empty.buy"
-                    ns="PortfolioPage"
-                    icon={marketplaceIcon}
-                    color="pink"
+                    title={WELCOME_TRANSLATION_KEYS.BUY}
+                    icon={WELCOME_ICONS.MARKETPLACE}
+                    color={WELCOME_LINK_COLORS.PINK}
                 />
                 <WelcomeLink
                     href={ROUTES.HATCH_DUCK}
-                    title="empty.hatch"
-                    ns="PortfolioPage"
-                    icon={eggsIcon}
-                    color="yellow"
+                    title={WELCOME_TRANSLATION_KEYS.HATCH}
+                    icon={WELCOME_ICONS.EGGS}
+                    color={WELCOME_LINK_COLORS.YELLOW}
                 />
             </WelcomeContent>
         </Page>

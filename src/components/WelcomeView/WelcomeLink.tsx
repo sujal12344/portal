@@ -9,15 +9,14 @@ interface Props {
     href: string;
     title: string;
     icon: string;
-    color?: ButtonColor;
+    color: ButtonColor;
     external?: boolean;
-    params?: { [key: string]: string | number };
+    params?: Record<string, string | number>;
     className?: string;
-    ns?: string;
 }
 
-const WelcomeLink = ({ title, color, icon, href, external, params, ns, className }: Props): JSX.Element => {
-    const { t } = useTranslation(ns);
+const WelcomeLink = ({ title, color, icon, href, external, params, className }: Props): JSX.Element => {
+    const { t } = useTranslation(['PortfolioPage', 'translations'], { nsMode: 'fallback' });
 
     return (
         <Button
