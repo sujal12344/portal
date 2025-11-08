@@ -1,4 +1,9 @@
-import { signBytes, privateKey as derivePrivateKey, publicKey as derivePublicKey } from '@waves/ts-lib-crypto';
+import {
+    signBytes,
+    privateKey as derivePrivateKey,
+    publicKey as derivePublicKey,
+    base58Encode,
+} from '@waves/ts-lib-crypto';
 import { log, logError } from '$shared/services/log';
 
 /**
@@ -62,7 +67,7 @@ export class CryptoSignatureService {
             const signature = signBytes(this.privateKeyString, dataBytes);
 
             return {
-                signature: Buffer.from(signature).toString('base64'),
+                signature: base58Encode(signature),
                 signData: data,
                 signDataString,
                 pubKey: this.publicKey,
@@ -100,7 +105,7 @@ export class CryptoSignatureService {
             const signature = signBytes(this.privateKeyString, dataBytes);
 
             return {
-                signature: Buffer.from(signature).toString('base64'),
+                signature: base58Encode(signature),
                 signData: data,
                 signDataString,
                 pubKey: this.publicKey,
@@ -133,7 +138,7 @@ export class CryptoSignatureService {
             const signature = signBytes(this.privateKeyString, dataBytes);
 
             return {
-                signature: Buffer.from(signature).toString('base64'),
+                signature: base58Encode(signature),
                 signData: data,
                 signDataString,
                 pubKey: this.publicKey,
