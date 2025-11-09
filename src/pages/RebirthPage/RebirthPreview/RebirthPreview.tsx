@@ -35,6 +35,7 @@ const itemNames = {
     'AR': 'Ar Glasses',
     'ART-FIRE_ARMOUR': 'Fire Armor Suit',
     'ART-FIRE_SHIELD': 'Fire Suit Shield',
+    'ART-FIRE_TAIL': 'Fire Suit Tail',
     'ART-FEED5': '+5 Feed Limit',
     'ART-FEED10': '+10 Feed Limit',
     'ART-FEED15': '+15 Feed Limit',
