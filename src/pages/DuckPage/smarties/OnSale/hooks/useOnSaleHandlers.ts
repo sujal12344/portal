@@ -81,6 +81,7 @@ const useOnSaleHandlers = (setTs: SetterOrUpdater<number | undefined>): TUseOnSa
                 bidAuctionId,
                 nftId!,
                 bidId,
+                animalType,
             );
 
             await waitForTransaction();
@@ -105,7 +106,7 @@ const useOnSaleHandlers = (setTs: SetterOrUpdater<number | undefined>): TUseOnSa
                 nftId!,
                 instantPrice,
                 currency !== 'WAVES',
-                AnimalType.DUCKS,
+                animalType,
             );
 
             await waitForTransaction();
