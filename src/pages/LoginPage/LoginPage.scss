@@ -42,6 +42,7 @@
     flex-direction: column;
     gap: 8px;
     padding: 10px 0px;
+
     button,
     a {
         background-color: #19202e;
@@ -54,19 +55,28 @@
         font-size: 1rem;
         color: white;
     }
+
     button.keeper {
         background-color: rgb(31, 79, 255);
     }
 
     a.m-keeper,
     button.m-keeper {
-        padding: 4px 0px;
+        padding: 8px 4px;
         background-color: rgb(31, 79, 255);
+        min-height: 52px;
+
         .img-icon-svg {
             width: 44px;
+            flex-shrink: 0;
         }
+
         p {
             transform: translate(-8px, 0px);
+            font-size: 0.875rem;
+            line-height: 1.3;
+            text-align: center;
+            max-width: 160px;
         }
     }
 
@@ -85,6 +95,43 @@
 
 @media only screen and (max-width: 600px) {
     .login-wrapper {
-        padding: 0px 50px;
+        padding: 0px 20px;
+    }
+}
+
+@media only screen and (max-width: 400px) {
+    .login-wrapper {
+        padding: 0px 16px;
+
+        > div {
+            padding: 24px 16px !important;
+            max-width: 100% !important;
+        }
+    }
+
+    .wallet-buttons {
+        button,
+        a {
+            font-size: 0.9rem;
+            padding: 10px 8px;
+            gap: 6px;
+
+            p {
+                line-height: 1.2;
+            }
+        }
+
+        a.m-keeper,
+        button.m-keeper {
+            p {
+                font-size: 0.8rem;
+                max-width: 140px;
+                word-wrap: break-word;
+            }
+        }
+    }
+
+    .img-icon-svg {
+        width: 26px;
     }
 }
