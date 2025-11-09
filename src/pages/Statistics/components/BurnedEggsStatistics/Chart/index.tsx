@@ -18,7 +18,7 @@ function formatData(data: { key: string; value: number }[], isBurned: Boolean): 
         .map(({ key, value }) => {
             const match = key.match(pattern);
             if (!match) return null;
-            const daysAgo = data.length + 2 - parseInt(match[1], 10);
+            const daysAgo = parseInt(match[1], 10) - 1;
             const date = new Date(Date.now() - daysAgo * 24 * 60 * 60 * 1000);
 
             return [date.getTime(), toEggs(value as integer)];
