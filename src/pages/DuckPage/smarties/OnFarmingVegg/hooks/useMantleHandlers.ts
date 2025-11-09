@@ -10,6 +10,7 @@ import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
 import showError from '$/utils/showError';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
+import { useQueryClient } from '@tanstack/react-query';
 
 const useMantleHandlers = () => {
     const { t } = useTranslation('AnimalPage');
@@ -17,6 +18,7 @@ const useMantleHandlers = () => {
     const { authType } = useAuth();
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const [isMantleSelectorOpen, setIsMantleSelectorOpen] = useState(false);
+    const queryClient = useQueryClient();
 
     const handleWearMantle = useCallback(
         async (mantleId: string) => {
@@ -54,15 +56,18 @@ const useMantleHandlers = () => {
 
                 await waitForTransaction();
 
+                //invalidate all queries to reflect the mantle change
+                await queryClient.invalidateQueries();
+
                 setTimeout(() => {
                     window.location.reload();
-                }, 3000);
+                }, 1000);
             } catch (error) {
                 console.error('Error wearing mantle:', error);
                 showError(error, t);
             }
         },
-        [authType, nftId, t, extraFee],
+        [authType, nftId, t, extraFee, queryClient],
     );
 
     const handleOpenMantleSelector = useCallback(() => {
