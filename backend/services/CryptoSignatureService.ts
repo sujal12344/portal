@@ -1,10 +1,5 @@
-import {
-    signBytes,
-    privateKey as derivePrivateKey,
-    publicKey as derivePublicKey,
-    base58Encode,
-} from '@waves/ts-lib-crypto';
 import { log, logError } from '$shared/services/log';
+import { base58Encode, publicKey as derivePublicKey, signBytes, stringToBytes } from '@waves/ts-lib-crypto';
 
 /**
  * Crypto Signature Service for Market Data
@@ -12,20 +7,19 @@ import { log, logError } from '$shared/services/log';
  * SECURITY CRITICAL: Uses GAME_TRANSFER_SEED private key
  */
 export class CryptoSignatureService {
-    private privateKeyString: string;
+    private seed: string;
     private publicKey: string;
 
     constructor() {
-        const seed = process.env.GAME_TRANSFER_SEED;
+        this.seed = process.env.GAME_TRANSFER_SEED;
 
-        if (!seed) {
+        if (!this.seed) {
             throw new Error('[CryptoSignatureService] GAME_TRANSFER_SEED environment variable not configured');
         }
 
         try {
-            // Derive keys from seed (same as pywaves: pw.Address(seed=GAME_TRANSFER_SEED))
-            this.privateKeyString = derivePrivateKey(seed);
-            this.publicKey = derivePublicKey(seed);
+            // Derive public key from seed (same as pywaves: pw.Address(seed=GAME_TRANSFER_SEED))
+            this.publicKey = derivePublicKey(this.seed);
 
             log('[CryptoSignatureService] Initialized successfully');
         } catch (error) {
@@ -62,9 +56,9 @@ export class CryptoSignatureService {
 
             log(`[CryptoSignatureService] Signing duck data: ${signDataString}`);
 
-            // Sign the data (matches Python: pw.crypto.sign(acc.privateKey, tempData))
-            const dataBytes = Uint8Array.from(Buffer.from(signDataString, 'utf8'));
-            const signature = signBytes(this.privateKeyString, dataBytes);
+            // Sign the data using stringToBytes (same as hunt.ts)
+            const dataBytes = stringToBytes(signDataString);
+            const signature = signBytes(this.seed, dataBytes);
 
             return {
                 signature: base58Encode(signature),
@@ -101,8 +95,8 @@ export class CryptoSignatureService {
 
             log(`[CryptoSignatureService] Signing turtle data: ${signDataString}`);
 
-            const dataBytes = Uint8Array.from(Buffer.from(signDataString, 'utf8'));
-            const signature = signBytes(this.privateKeyString, dataBytes);
+            const dataBytes = stringToBytes(signDataString);
+            const signature = signBytes(this.seed, dataBytes);
 
             return {
                 signature: base58Encode(signature),
@@ -134,14 +128,14 @@ export class CryptoSignatureService {
 
             log(`[CryptoSignatureService] Signing item data: ${signDataString}`);
 
-            const dataBytes = Uint8Array.from(Buffer.from(signDataString, 'utf8'));
-            const signature = signBytes(this.privateKeyString, dataBytes);
+            const dataBytes = stringToBytes(signDataString);
+            const signature = signBytes(this.seed, dataBytes);
 
             return {
                 signature: base58Encode(signature),
                 signData: data,
-                signDataString,
                 pubKey: this.publicKey,
+                signDataString,
             };
         } catch (error) {
             logError(error, '[CryptoSignatureService] Error signing item market data');
