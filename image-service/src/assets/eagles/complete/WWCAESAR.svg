@@ -1,68 +1,3 @@
-<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
-	x="0px" y="0px"
-	viewBox="0 0 510.24 595.28" style="enable-background:new 0 0 510.24 595.28;"
-	xml:space="preserve">
-<style type="text/css">
-	.CAESAR-st0{fill:#EF722F;}
-	.CAESAR-st1{fill:#8A3E2C;}
-	.CAESAR-st2{fill:#FFDD43;}
-	.CAESAR-st3{fill:#FFFFFF;}
-	.CAESAR-st4{fill:none;stroke:#000000;stroke-width:2;stroke-linejoin:round;stroke-miterlimit:10;}
-	.CAESAR-st5{fill:#473A37;stroke:#1D1D1B;stroke-width:3;stroke-miterlimit:10;}
-	.CAESAR-st6{fill:#A2796B;}
-	.CAESAR-st7{fill:#9F16AC;stroke:#000000;stroke-width:3;stroke-miterlimit:10;}
-	.CAESAR-st8{fill:#65341A;stroke:#000000;stroke-width:3;stroke-miterlimit:10;}
-	.CAESAR-st9{fill:#FFECD5;stroke:#000000;stroke-width:3;stroke-miterlimit:10;}
-	.CAESAR-st10{opacity:0.5;fill:#A2796B;}
-	.CAESAR-st11{opacity:0.3;}
-	.CAESAR-st12{opacity:0.2;}
-	.CAESAR-st13{fill:#1D1D1D;}
-	.CAESAR-st14{fill:#75564E;}
-	.CAESAR-st15{opacity:0.5;fill:#473A37;}
-	.CAESAR-st16{fill:#C9AF96;}
-	.CAESAR-st17{fill:#968372;}
-	.CAESAR-st18{fill:#FFECD5;}
-	.CAESAR-st19{fill:#2B2220;}
-	.CAESAR-st20{fill:#935932;}
-	.CAESAR-st21{fill:#6F444B;}
-	.CAESAR-st22{fill:#9F16AC;}
-	.CAESAR-st23{fill:#640372;}
-	.CAESAR-st24{fill:#DD56EA;}
-	.CAESAR-st25{fill:#32013A;}
-	.CAESAR-st26{fill:#CC9966;}
-	.CAESAR-st27{fill:#65341A;}
-	.CAESAR-st28{opacity:0.6;fill:#CC9966;}
-	.CAESAR-st29{opacity:0.4;}
-	.CAESAR-st30{fill:#FFE4B8;}
-	.CAESAR-st31{fill:#473A37;}
-	.CAESAR-st32{fill:#FF6600;}
-	.CAESAR-st33{opacity:0.7;fill:#894F24;}
-	.CAESAR-st34{opacity:0.4;fill:#FFDD43;}
-	.CAESAR-st35{fill:#894F24;}
-	.CAESAR-st36{opacity:0.3;fill:#FFDD43;}
-	.CAESAR-st37{fill:#A35623;}
-	.CAESAR-st38{fill:#1D1D1B;}
-	.CAESAR-st39{opacity:0.6;fill:#32013A;}
-	.CAESAR-st40{fill:#7075E9;}
-	.CAESAR-st41{fill:#6699FF;}
-	.CAESAR-st42{fill:#C19184;}
-	.CAESAR-st43{opacity:0.5;fill:#FFECD5;}
-	.CAESAR-st44{fill:#FF9523;}
-	.CAESAR-st45{fill:#CE6F11;}
-	.CAESAR-st46{fill:#FFB565;}
-	.CAESAR-st47{opacity:0.5;fill:#CE6F11;}
-	.CAESAR-st48{opacity:0.3;fill:#CE6F11;}
-	.CAESAR-st49{fill:#00A8FF;}
-	.CAESAR-st50{opacity:0.4;fill:#22395B;}
-	.CAESAR-st51{opacity:0.4;fill:#FFFFFF;}
-	.CAESAR-st52{opacity:0.5;fill:#968372;}
-	.CAESAR-st53{fill:#4F4844;}
-	.CAESAR-st54{opacity:0.3;fill:#878584;}
-	.CAESAR-st55{fill:#878584;}
-	.CAESAR-st56{fill:#33302E;}
-	.CAESAR-st57{fill:#683E2C;}
-	.CAESAR-st58{fill:#513025;}
-</style>
 <g id="left-wing_1_">
 	<g>
 		<ellipse class="CAESAR-st0" cx="386.46" cy="364.23" rx="13.1" ry="8.83"/>
@@ -860,4 +795,3 @@
 	<path d="M321.74,226.07c0,0,4.96,1.81,9.54,7.77C331.28,233.84,330.99,225.3,321.74,226.07z"/>
 	<path d="M319,219.94c0,0,7.21-1.77,9.42,5.3C328.42,225.24,326.36,222.15,319,219.94z"/>
 </g>
-</svg>
