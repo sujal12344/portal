@@ -11,5 +11,6 @@ export interface ServiceHealthResult {
 export enum EServices {
     Web = 'Web',
     Cache = 'Cache',
+    CacheStaging = 'CacheStaging',
     Hunt = 'Hunt',
 }

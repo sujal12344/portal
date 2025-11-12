@@ -1,0 +1,288 @@
+import {
+    BlockchainUpdates,
+    type BlockchainUpdated,
+    type IUpdatesListener,
+    type LogLevel,
+} from 'waves-grpc-services-client';
+import { withDate } from '../services/logger/log-formatter';
+
+export interface FailoverConfig {
+    label: string;
+    urls: string[];
+    logLevel: LogLevel;
+    logFormat: typeof withDate;
+    onData: (value: BlockchainUpdated) => Promise<void>;
+    reconnectDelayMs?: number;
+    maxReconnectAttempts?: number;
+    heartbeatTimeoutMs?: number;
+}
+
+export class GrpcFailoverManager {
+    private config: FailoverConfig;
+    private currentUrlIndex = 0;
+    private listener: IUpdatesListener | null = null;
+    private isShuttingDown = false;
+    private isReconnecting = false;
+    private reconnectAttempts = 0;
+
+    private readonly MAX_RECONNECT_ATTEMPTS: number;
+    private readonly BASE_RECONNECT_DELAY_MS: number;
+    private readonly HEARTBEAT_TIMEOUT_MS: number;
+    private lastHeight = 0;
+    private lastDataReceived = Date.now();
+    private heartbeatInterval: NodeJS.Timeout | null = null;
+
+    constructor(config: FailoverConfig) {
+        this.config = config;
+        this.BASE_RECONNECT_DELAY_MS = config.reconnectDelayMs || 5000;
+        this.MAX_RECONNECT_ATTEMPTS = config.maxReconnectAttempts || 30;
+        this.HEARTBEAT_TIMEOUT_MS = config.heartbeatTimeoutMs || 60000;
+
+        if (!config.urls || config.urls.length === 0) {
+            throw new Error('[GrpcFailover] No gRPC URLs provided');
+        }
+
+        console.info(
+            `[${this.config.label}] Initialized with ${config.urls.length} endpoint(s): ${config.urls.join(', ')}`,
+        );
+
+        // Graceful shutdown handling
+        process.on('SIGINT', () => void this.stop());
+        process.on('SIGTERM', () => void this.stop());
+    }
+
+    private getCurrentUrl(): string {
+        return this.config.urls[this.currentUrlIndex];
+    }
+
+    private moveToNextUrl(): string {
+        const oldUrl = this.getCurrentUrl();
+        this.currentUrlIndex = (this.currentUrlIndex + 1) % this.config.urls.length;
+        const newUrl = this.getCurrentUrl();
+        console.info(`[${this.config.label}] Switching endpoint: ${oldUrl} → ${newUrl}`);
+        return newUrl;
+    }
+
+    private stopHeartbeat(): void {
+        if (this.heartbeatInterval) {
+            clearInterval(this.heartbeatInterval);
+            this.heartbeatInterval = null;
+        }
+    }
+
+    private startHeartbeat(): void {
+        this.stopHeartbeat();
+
+        const checkInterval = 5000; // Check every 5 seconds
+
+        this.heartbeatInterval = setInterval(() => {
+            const elapsed = Date.now() - this.lastDataReceived;
+
+            if (elapsed > this.HEARTBEAT_TIMEOUT_MS) {
+                console.error(`[${this.config.label}] No data received for ${elapsed}ms — triggering failover`);
+                this.stopHeartbeat();
+                const resumeFrom = Math.max(this.lastHeight - 3, 0);
+                void this.reconnect(resumeFrom);
+            }
+        }, checkInterval);
+    }
+
+    private async reconnect(from: number): Promise<void> {
+        if (this.isShuttingDown) {
+            console.info(`[${this.config.label}] Shutdown in progress — skipping reconnect`);
+            return;
+        }
+        if (this.isReconnecting) {
+            console.warn(`[${this.config.label}] Reconnect already in progress — skipping`);
+            return;
+        }
+
+        this.isReconnecting = true;
+        this.reconnectAttempts++;
+
+        try {
+            if (this.reconnectAttempts > this.MAX_RECONNECT_ATTEMPTS) {
+                console.error(
+                    `[${this.config.label}] Max reconnect attempts (${this.MAX_RECONNECT_ATTEMPTS}) reached. All nodes may be down.`,
+                );
+                this.reconnectAttempts = 0;
+                await new Promise((r) => setTimeout(r, this.BASE_RECONNECT_DELAY_MS * 2));
+            }
+
+            // Switch to next endpoint for failover
+            const url = this.moveToNextUrl();
+            console.info(
+                `[${this.config.label}] Attempting reconnect to ${url} (attempt ${this.reconnectAttempts}/${this.MAX_RECONNECT_ATTEMPTS})`,
+            );
+
+            // Stop current listener if active
+            if (this.listener) {
+                try {
+                    await this.listener.stop();
+                } catch (err) {
+                    console.warn(`[${this.config.label}] Error stopping old listener:`, err);
+                }
+                this.listener = null;
+            }
+
+            // Attempt new connection
+            this.listener = await this.startConnection(url, from);
+            this.reconnectAttempts = 0;
+            console.info(`[${this.config.label}] Reconnected successfully to ${url} from height ${from}`);
+            this.startHeartbeat();
+        } catch (error: any) {
+            // Check if height exceeds blockchain - stop retrying and provide diagnostics
+            const errorString = String(error.message || error.details || error || '');
+            const isHeightMismatch =
+                errorString.includes('exceeds current blockchain height') ||
+                errorString.includes('Requested start height exceeds') ||
+                (error.code === 3 && error.details?.includes('exceeds'));
+
+            if (isHeightMismatch) {
+                console.error(`[${this.config.label}] HEIGHT MISMATCH DURING RECONNECT`);
+                console.error(`[${this.config.label}]   Requested height: ${from}`);
+                console.error(`[${this.config.label}]   gRPC node: ${this.getCurrentUrl()}`);
+                console.error(`[${this.config.label}]   Error message: ${error.message || 'N/A'}`);
+                console.error(`[${this.config.label}]   Error details: ${error.details || 'N/A'}`);
+                console.error(`[${this.config.label}]   Stopping reconnect attempts - manual intervention required`);
+
+                this.isReconnecting = false;
+                this.isShuttingDown = true; // Prevent further reconnect attempts
+                return;
+            }
+
+            console.error(`[${this.config.label}] Reconnect failed:`, error);
+
+            // Exponential backoff with cap
+            const delay = Math.min(this.BASE_RECONNECT_DELAY_MS * Math.pow(2, this.reconnectAttempts), 60000);
+            console.info(`[${this.config.label}] Retrying in ${delay / 1000}s`);
+            await new Promise((r) => setTimeout(r, delay));
+            void this.reconnect(from);
+        } finally {
+            this.isReconnecting = false;
+        }
+    }
+
+    private startConnection(url: string, from: number): Promise<IUpdatesListener> {
+        const wrappedOnData = async (value: BlockchainUpdated) => {
+            this.lastDataReceived = Date.now();
+
+            if (value.update === 'append') {
+                this.lastHeight = value.height;
+            }
+
+            try {
+                await this.config.onData(value);
+            } catch (error) {
+                console.error(`[${this.config.label}] Error processing data @${value.height}:`, error);
+            }
+        };
+
+        return BlockchainUpdates.builder()
+            .label(this.config.label)
+            .buAddress(url)
+            .logLevel(this.config.logLevel)
+            .logFormat(this.config.logFormat)
+            .onData(wrappedOnData)
+            .from(from)
+            .build()
+            .start();
+    }
+
+    async start(from: number): Promise<IUpdatesListener> {
+        const url = this.getCurrentUrl();
+        console.info(`[${this.config.label}] Starting connection to ${url} from height ${from}`);
+
+        this.lastHeight = from;
+        this.lastDataReceived = Date.now();
+
+        // Start connection asynchronously - don't wait for it
+        const connectionPromise = this.startConnection(url, from);
+
+        // Start heartbeat immediately to detect if connection hangs
+        this.startHeartbeat();
+
+        try {
+            this.listener = await connectionPromise;
+            return this.listener;
+        } catch (error: any) {
+            // Clean up failed listener
+            if (this.listener) {
+                try {
+                    await this.listener.stop();
+                } catch (_) {
+                    // Ignore cleanup errors
+                }
+                this.listener = null;
+            }
+
+            // Check if height exceeds blockchain
+            if (
+                error.message?.includes('exceeds current blockchain height') ||
+                error.details?.includes('exceeds current blockchain height')
+            ) {
+                console.error(`[${this.config.label}] HEIGHT MISMATCH DETECTED`);
+                console.error(`[${this.config.label}] Requested height: ${from}`);
+                console.error(`[${this.config.label}] gRPC node: ${url}`);
+                console.error(`[${this.config.label}] Error: ${error.message}`);
+                console.error(`[${this.config.label}]   This means MongoDB has wrong height`);
+                console.error(
+                    `[${this.config.label}]   ACTION REQUIRED: Manually verify and clear MongoDB cursor for ${this.config.label}`,
+                );
+
+                throw new Error(
+                    `Height mismatch: Requested ${from} exceeds blockchain on ${url}. Manual intervention required.`,
+                );
+            }
+
+            console.error(`[${this.config.label}] Initial connection failed to ${url}:`, error);
+            console.info(`[${this.config.label}] Starting failover reconnection...`);
+
+            // Start reconnect in background
+            void this.reconnect(from);
+
+            // Return a stub listener that delegates to the real listener once reconnected
+            const stubListener: IUpdatesListener = {
+                stop: async () => {
+                    await this.stop();
+                },
+                start: async () => {
+                    if (this.listener) return this.listener.start();
+                },
+                pause: () => {
+                    if (this.listener) this.listener.pause();
+                },
+                resume: () => {
+                    if (this.listener) this.listener.resume();
+                },
+                getStatus: () => this.listener?.getStatus() || 'STOPPED',
+                onStatusChange: (callback: any) => {
+                    if (this.listener) return this.listener.onStatusChange(callback);
+                    return () => {}; // No-op unsubscribe if listener not ready yet
+                },
+            };
+
+            return stubListener;
+        }
+    }
+
+    async stop(): Promise<void> {
+        if (this.isShuttingDown) return;
+
+        this.isShuttingDown = true;
+        console.info(`[${this.config.label}] Shutting down gracefully...`);
+
+        this.stopHeartbeat();
+
+        if (this.listener) {
+            try {
+                await this.listener.stop();
+            } catch (error) {
+                console.error(`[${this.config.label}] Error stopping listener:`, error);
+            }
+            this.listener = null;
+        }
+
+        console.info(`[${this.config.label}] gRPC failover manager stopped.`);
+    }
+}

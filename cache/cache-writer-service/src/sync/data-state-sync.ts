@@ -4,7 +4,12 @@ import { OneContractStateKeyModel } from '../../../cache-common/models';
 import { getSuffixesForKey } from '../../../cache-common/utils';
 import sentryLoggerService, { log, rollbarLoggerService, SentryLoggingTags } from '../services/logger';
 
-const syncStateFromScratch = async (address: string, dataEntriesApi: IDataStateApi): Promise<void> => {
+const syncStateFromScratch = async (
+    address: string,
+    dataEntriesApi: IDataStateApi,
+    retryCount = 0,
+    maxRetries = 10,
+): Promise<void> => {
     try {
         rollbarLoggerService.log({ message: `[${address}] Getting data from ${address}` });
         const state = await dataEntriesApi.fetchState(address);
@@ -27,11 +32,33 @@ const syncStateFromScratch = async (address: string, dataEntriesApi: IDataStateA
         );
         await OneContractStateKeyModel.purgeContract(address);
     } catch (e) {
+        const errorMessage = (e as any)?.message || String(e);
+
+        if (retryCount >= maxRetries) {
+            console.error(`[${address}] Failed to sync state after ${maxRetries} attempts. Skipping contract.`);
+            sentryLoggerService.captureException(e, {
+                tags: { [SentryLoggingTags.BU]: true },
+                extra: {
+                    address,
+                    message: `Cannot download state after ${maxRetries} retries: ${address}`,
+                    retryCount,
+                },
+            });
+            return; // Skip this contract and continue with others
+        }
+
+        const delay = Math.min(1000 * Math.pow(2, retryCount), 30000);
+        console.warn(
+            `[${address}] Error fetching state (attempt ${retryCount + 1}/${maxRetries}): ${errorMessage}. Retrying in ${delay / 1000}s...`,
+        );
+
         sentryLoggerService.captureException(e, {
             tags: { [SentryLoggingTags.BU]: true },
-            extra: { address, message: `Cannot download state of the contract ${address}` },
+            extra: { address, message: `Cannot download state of the contract ${address}`, retryCount },
         });
-        await syncStateFromScratch(address, dataEntriesApi);
+
+        await new Promise((resolve) => setTimeout(resolve, delay));
+        await syncStateFromScratch(address, dataEntriesApi, retryCount + 1, maxRetries);
     }
 };
 

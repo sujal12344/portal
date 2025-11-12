@@ -7,6 +7,12 @@ class BlockchainCursor {
     protected heightCallbacks: Record<number, Array<() => void | Promise<void>>> = {};
     protected timeCallbacks: Array<[number, () => void | Promise<void>]> = [];
 
+    // Batching support
+    private pendingHeight: number | null = null;
+    private flushTimer: NodeJS.Timeout | null = null;
+    private readonly BATCH_INTERVAL_MS = 2000; // Flush every 2 seconds
+    private isShuttingDown = false;
+
     private runHeightCallbacks = async (height: number) => {
         if (height in this.heightCallbacks) {
             for (const callback of this.heightCallbacks[height]) {
@@ -47,16 +53,52 @@ class BlockchainCursor {
     }
 
     async setHeight(height: number): Promise<void> {
-        await AppConfigModel.updateOne(
-            { id: this.id },
-            { $set: { id: this.id, name: this.name, value: height } },
-            { upsert: true },
-        );
+        // Store pending height
+        this.pendingHeight = height;
 
+        // Update in-memory height immediately
+        this._height = height;
+
+        // Schedule batched write if not already scheduled
+        if (!this.flushTimer && !this.isShuttingDown) {
+            this.flushTimer = setTimeout(() => this.flushPendingHeight(), this.BATCH_INTERVAL_MS);
+        }
+
+        // Run callbacks immediately (don't wait for DB write)
         await this.runHeightCallbacks(height);
         await this.runTimeCallbacks(Date.now());
+    }
 
-        this._height = height;
+    private async flushPendingHeight(): Promise<void> {
+        if (this.pendingHeight !== null) {
+            const heightToWrite = this.pendingHeight;
+            this.pendingHeight = null;
+
+            try {
+                await AppConfigModel.updateOne(
+                    { id: this.id },
+                    { $set: { id: this.id, name: this.name, value: heightToWrite } },
+                    { upsert: true },
+                );
+            } catch (error) {
+                console.error(`[BlockchainCursor] Failed to write height ${heightToWrite} for ${this.name}:`, error);
+                // Restore pending height for retry
+                this.pendingHeight = heightToWrite;
+            }
+        }
+
+        this.flushTimer = null;
+    }
+
+    async flush(): Promise<void> {
+        this.isShuttingDown = true;
+
+        if (this.flushTimer) {
+            clearTimeout(this.flushTimer);
+            this.flushTimer = null;
+        }
+
+        await this.flushPendingHeight();
     }
 
     on(height: number, callback: () => void | Promise<void>) {

@@ -111,7 +111,10 @@ const eaglesRepository = {
             projectMarketEagle(),
             ...order(sort),
             ...paginateNew({ page, size }),
-        ]).exec();
+        ])
+            .allowDiskUse(true)
+            .option({ maxTimeMS: 60000 })
+            .exec();
     },
 
     getLockedOnDappEagles: async (dApp: string) => {

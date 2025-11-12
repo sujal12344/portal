@@ -126,7 +126,10 @@ const mutantsRepository = {
             projectMarketMutant(),
             ...order(sort),
             ...paginateNew({ page, size }),
-        ]).exec();
+        ])
+            .allowDiskUse(true)
+            .option({ maxTimeMS: 60000 })
+            .exec();
     },
 
     getLockedOnDappMutants: async (dApp: string) => {

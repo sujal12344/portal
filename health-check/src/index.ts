@@ -10,7 +10,8 @@ async function checkServices() {
         try {
             const response = await axios.get<ServiceHealthResult>(url);
 
-            if (name === EServices.Cache) {
+            // Check blockchain height for both production and staging cache
+            if (name === EServices.Cache || name === EServices.CacheStaging) {
                 await checkBlockchainHeight(response.data.dependencies);
             }
 
@@ -20,7 +21,7 @@ async function checkServices() {
                 sendMessage(`${name} Service is down!`);
             }
         } catch (error: any) {
-            sendMessage(`Error checking service at ${url}: ${error.message}`);
+            sendMessage(`${name} - ${error.message}`);
         }
     }
 }

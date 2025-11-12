@@ -1,6 +1,7 @@
-import { BlockchainUpdates, type BlockchainUpdated } from 'waves-grpc-services-client';
+import type { BlockchainUpdated } from 'waves-grpc-services-client';
 
 import { configService } from '../../../cache-common/ConfigService';
+import { GrpcFailoverManager } from './grpc-failover';
 import { convertTransactions } from '../domain/converters';
 import { nftsBlockchainCursor } from '../services/locator';
 import sentryLoggerService, { withDate } from '../services/logger';
@@ -23,11 +24,22 @@ import processNftsClaim from './processors/nft-claim-processor';
 
 const processUpdate = async (value: BlockchainUpdated): Promise<void> => {
     if (value.update === 'append') {
+        const startTime = Date.now();
+
         try {
             const { transactions } = convertTransactions(value);
 
+            // Critical path: Only processNfts blocks height advancement
             await processNfts(transactions);
-            await Promise.all([
+
+            // Advance height immediately after critical processing
+            await nftsBlockchainCursor.setHeight(value.height);
+
+            const criticalDuration = Date.now() - startTime;
+            console.log(`nft height process update ${value.height} (critical: ${criticalDuration}ms)`);
+
+            // Background processing: Don't block next blocks if these fail or are slow
+            Promise.all([
                 processNftLocks(transactions),
                 processNftAuctions(transactions),
                 processNftTransfers(transactions),
@@ -43,25 +55,39 @@ const processUpdate = async (value: BlockchainUpdated): Promise<void> => {
                 processCraftNft(transactions),
                 processItemsFpBoost(transactions),
                 processNftsClaim(transactions),
-            ]);
-            await nftsBlockchainCursor.setHeight(value.height);
-            console.log('nft height process update', value.height);
+            ])
+                .catch((error) => {
+                    console.error(`[NFT BACKGROUND] Error processing height ${value.height}:`, error);
+                    sentryLoggerService.captureException(error, {
+                        extra: { message: `NFT background processor error: ${value.height}` },
+                    });
+                })
+                .then(() => {
+                    const totalDuration = Date.now() - startTime;
+                    if (totalDuration > 3000) {
+                        console.warn(
+                            `[NFT] Slow block ${value.height}: total ${totalDuration}ms (critical: ${criticalDuration}ms)`,
+                        );
+                    }
+                });
         } catch (error) {
-            console.log('Error on nft sync: ', value.height, error);
+            console.log('Error on nft sync critical path: ', value.height, error);
             sentryLoggerService.captureException(error, {
-                extra: { message: `Error on transaction sync: ${value.height}` },
+                extra: { message: `NFT critical path error: ${value.height}` },
             });
         }
     }
 };
 
-const buBuilder = BlockchainUpdates.builder()
-    .label('NFT')
-    .buAddress(configService.getValue('GRPC_URL'))
-    .logLevel('error')
-    .logFormat(withDate)
-    .onData(processUpdate);
+const failoverManager = new GrpcFailoverManager({
+    label: 'NFT',
+    urls: configService.getGrpcUrls(),
+    logLevel: 'error',
+    logFormat: withDate,
+    onData: processUpdate,
+    heartbeatTimeoutMs: process.env.GRPC_HEARTBEAT_TIMEOUT_MS ? parseInt(process.env.GRPC_HEARTBEAT_TIMEOUT_MS) : 15000,
+});
 
 export const startNftsSync = ({ from }: { from: number }) => {
-    return buBuilder.from(from).build().start();
+    return failoverManager.start(from);
 };

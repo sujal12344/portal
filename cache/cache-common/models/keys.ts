@@ -25,7 +25,7 @@ stateKeySchema.statics.markToDelete = async function (this: IOneContractStateKey
     return OneContractStateKeyModel.updateMany({ contract: address }, { $set: { toDelete: true } }).exec();
 };
 
-stateKeySchema.statics.cacheBatch = function (this: IOneContractStateKeyModel, elements: IOneContractStateKey[]) {
+stateKeySchema.statics.cacheBatch = async function (this: IOneContractStateKeyModel, elements: IOneContractStateKey[]) {
     if (elements.length === 0) {
         return [];
     }
@@ -35,7 +35,16 @@ stateKeySchema.statics.cacheBatch = function (this: IOneContractStateKeyModel, e
         bulkOperations.find({ fullKey: element.fullKey }).upsert().update({ $set: element });
     }
 
-    return bulkOperations.execute({});
+    try {
+        return await bulkOperations.execute({});
+    } catch (error: any) {
+        // Ignore duplicate key errors - they occur when failover re-processes blocks
+        if (error.code === 11000 || error.message?.includes('E11000 duplicate key')) {
+            console.warn(`[cacheBatch] Duplicate key detected, ignoring: ${error.writeErrors?.length || 0} duplicates`);
+            return error.result; // Return partial result
+        }
+        throw error; // Re-throw other errors
+    }
 };
 
 stateKeySchema.statics.purgeContract = async function (this: IOneContractStateKeyModel, address: string): Promise<any> {

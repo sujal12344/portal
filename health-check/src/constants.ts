@@ -24,4 +24,8 @@ export const SERVICES = [
         name: EServices.Cache,
         url: `https://cache.${DOMAIN}/health`,
     },
+    {
+        name: EServices.CacheStaging,
+        url: `https://cache.staging.${DOMAIN}/health`,
+    },
 ];

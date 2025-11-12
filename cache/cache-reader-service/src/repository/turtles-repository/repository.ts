@@ -113,7 +113,10 @@ const turtlesRepository = {
             projectMarketTurtle(),
             ...order(sort),
             ...paginateNew({ page, size }),
-        ]).exec();
+        ])
+            .allowDiskUse(true)
+            .option({ maxTimeMS: 60000 })
+            .exec();
     },
 
     getLockedOnDappTurtles: async (dApp: string) => {

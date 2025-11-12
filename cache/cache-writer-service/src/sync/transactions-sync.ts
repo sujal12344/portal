@@ -1,20 +1,29 @@
-import { BlockchainUpdates, type BlockchainUpdated } from 'waves-grpc-services-client';
+import type { BlockchainUpdated } from 'waves-grpc-services-client';
 
 import { configService } from '../../../cache-common/ConfigService';
+import { GrpcFailoverManager } from './grpc-failover';
 import { convertTransactions } from '../domain/converters';
 import { txsBlockchainCursor } from '../services/locator';
 import sentryLoggerService, { withDate } from '../services/logger';
 import processTransactionsDetails from './processors/transactions-details-processor';
 
 const processUpdate = async (value: BlockchainUpdated): Promise<void> => {
+    if (value.update !== 'append') {
+        return;
+    }
+
+    const startTime = Date.now();
+
     try {
-        if (value.update === 'append') {
-            const { transactions } = convertTransactions(value);
+        const { transactions } = convertTransactions(value);
+        await Promise.all([processTransactionsDetails(transactions)]);
+        await txsBlockchainCursor.setHeight(value.height);
 
-            await Promise.all([processTransactionsDetails(transactions)]);
+        const duration = Date.now() - startTime;
+        console.log(`tx height process update ${value.height} (${duration}ms)`);
 
-            await txsBlockchainCursor.setHeight(value.height);
-            console.log('tx height process update', value.height);
+        if (duration > 3000) {
+            console.warn(`[TXS] Slow block ${value.height}: ${duration}ms`);
         }
     } catch (error) {
         console.log('Error on transaction sync: ', value.height, error);
@@ -24,15 +33,17 @@ const processUpdate = async (value: BlockchainUpdated): Promise<void> => {
     }
 };
 
-const buBuilder = BlockchainUpdates.builder()
-    .label('TXS')
-    .buAddress(configService.getValue('GRPC_URL'))
-    .logLevel('error')
-    .logFormat(withDate)
-    .onData(processUpdate);
+const failoverManager = new GrpcFailoverManager({
+    label: 'TXS',
+    urls: configService.getGrpcUrls(),
+    logLevel: 'error',
+    logFormat: withDate,
+    onData: processUpdate,
+    heartbeatTimeoutMs: process.env.GRPC_HEARTBEAT_TIMEOUT_MS ? parseInt(process.env.GRPC_HEARTBEAT_TIMEOUT_MS) : 15000,
+});
 
 const startTransactionsSync = async ({ from }: { from: number }) => {
-    return buBuilder.from(from).build().start();
+    return failoverManager.start(from);
 };
 
 export default startTransactionsSync;

@@ -25,14 +25,22 @@ const connectMongoose = (): Promise<Mongoose> => {
             process.env.MONGO_URI || `mongodb://${username}:${password}@${host}:${port}/${db}?authSource=admin`;
 
         const connect = async () =>
-            mongoose.connect(mongoUri).catch((err) => {
-                const retrySeconds = 5;
-                console.log(
-                    `MongoDB connection unsuccessful (will retry #${++attempts} after ${retrySeconds} seconds):`,
-                    err,
-                );
-                setTimeout(connect, retrySeconds * 1000);
-            });
+            mongoose
+                .connect(mongoUri, {
+                    maxPoolSize: 50,
+                    minPoolSize: 10,
+                    serverSelectionTimeoutMS: 10000,
+                    socketTimeoutMS: 60000,
+                    maxIdleTimeMS: 30000,
+                })
+                .catch((err) => {
+                    const retrySeconds = 5;
+                    console.log(
+                        `MongoDB connection unsuccessful (will retry #${++attempts} after ${retrySeconds} seconds):`,
+                        err,
+                    );
+                    setTimeout(connect, retrySeconds * 1000);
+                });
 
         connect().then(() => {
             console.log('MongoDB is connected');

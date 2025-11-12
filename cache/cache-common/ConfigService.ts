@@ -46,7 +46,29 @@ export class ConfigService {
     }
 
     getValue(key: string): string {
+        // Check environment variable first (allows runtime override)
+        const envValue = process.env[key];
+        if (envValue !== undefined && envValue !== '') {
+            return envValue;
+        }
         return this.config[key];
+    }
+
+    /**
+     * Get gRPC URLs as array. Supports GRPC_URLS (comma-separated) or falls back to GRPC_URL.
+     * Can be overridden via environment variables.
+     */
+    getGrpcUrls(): string[] {
+        const grpcUrls = this.getValue('GRPC_URLS');
+        if (grpcUrls) {
+            return grpcUrls
+                .split(',')
+                .map((url) => url.trim())
+                .filter((url) => url.length > 0);
+        }
+
+        const grpcUrl = this.getValue('GRPC_URL');
+        return grpcUrl ? [grpcUrl] : [];
     }
 
     getPossibleSuffixValues() {

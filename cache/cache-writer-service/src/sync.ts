@@ -27,7 +27,7 @@ const felinesAchievementsProcessor = FelinesAchievementsProcessor.getInstance();
 const mutantsAchievementsProcessor = MutantsAchievementsProcessor.getInstance();
 const eaglesAchievementsProcessor = EaglesAchievementsProcessor.getInstance();
 const ducklingsProcessor = DucklingsProcessor.getInstance();
-const recoveryBlocksCount = 100;
+const recoveryBlocksCount = 0;
 
 const startSync = async () => {
     const accountsApi = new AccountsApi({
@@ -59,9 +59,11 @@ const startSync = async () => {
 
     log('Setup success');
 
-    await startMainCacheSync({ from: currentHeight - recoveryBlocksCount });
-    await startNftsSync({ from: currentNftHeight - recoveryBlocksCount });
-    await startTransactionsSync({ from: currentTxHeight - recoveryBlocksCount });
+    await Promise.all([
+        startMainCacheSync({ from: currentHeight - recoveryBlocksCount }),
+        startNftsSync({ from: currentNftHeight - recoveryBlocksCount }),
+        startTransactionsSync({ from: currentTxHeight - recoveryBlocksCount }),
+    ]);
 
     await Promise.all([startCollectiveFarmsSync(), startDataStateSync(accountsApi, addressesToCache)]);
 };

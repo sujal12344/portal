@@ -160,7 +160,7 @@ const startCronJobs = (): void => {
     try {
         loadLastPurchasesLogJob.start();
         updateCollectiveFarmRewardsJob.start();
-        updateMarketplaceJob.start();
+        // updateMarketplaceJob.start(); // DISABLED: Frontend now queries cache service directly
 
         if (process.env.NODE_ENV === 'production') {
             // bidCancelled.start();

@@ -113,7 +113,10 @@ const felinesRepository = {
             projectMarketFeline(),
             ...order(sort),
             ...paginateNew({ page, size }),
-        ]).exec();
+        ])
+            .allowDiskUse(true)
+            .option({ maxTimeMS: 60000 })
+            .exec();
     },
 
     getLockedOnDappFelines: async (dApp: string) => {

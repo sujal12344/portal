@@ -115,7 +115,10 @@ const caninesRepository = {
             projectMarketCanine(),
             ...order(sort),
             ...paginateNew({ page, size }),
-        ]).exec();
+        ])
+            .allowDiskUse(true)
+            .option({ maxTimeMS: 60000 })
+            .exec();
     },
 
     getLockedOnDappCanines: async (dApp: string) => {

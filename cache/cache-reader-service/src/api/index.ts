@@ -17,9 +17,12 @@ import statisticsRouter from './statistics';
 import transactionsRouter from './transactions';
 import turtlesRouter from './turtles';
 import eaglesRouter from './eagles';
+import cacheHeightMiddleware from '../middleware/cache-height-middleware';
 
 const apiRouter = express.Router();
 
+// Add cache height to all responses so clients can detect stale data
+apiRouter.use(cacheHeightMiddleware);
 apiRouter.use(collectionFarmsRouter);
 apiRouter.use(addressesRouter);
 apiRouter.use(healthRouter);
