@@ -38,6 +38,7 @@ export class MarketPriceService {
         if (arr.length === 0) return 0;
 
         const sorted = [...arr].sort((a, b) => a - b);
+        log(`[MarketPriceService] Calculating median_high for sorted array: ${sorted}`);
         const mid = Math.floor(sorted.length / 2);
 
         // Python's median_high behavior:
@@ -50,7 +51,10 @@ export class MarketPriceService {
      * Convert trades to IMarketPrice format
      */
     private formatMarketPrice(trades: IMarketDataDocument[], includeLastTrades: boolean = false): IMarketPrice {
+        log(`[MarketPriceService] formatMarketPrice called with ${trades.length} trades`);
+
         if (trades.length === 0) {
+            log('[MarketPriceService] No trades found, returning 0 price');
             return {
                 marketPrice: 0,
                 lastTrades: [],
@@ -59,6 +63,9 @@ export class MarketPriceService {
 
         const prices = trades.map((t) => t.normalizedPriceWaves);
         const medianPrice = this.calculateMedianHigh(prices);
+
+        log(`[MarketPriceService] Calculated median_high: ${medianPrice} from ${prices.length} prices`);
+        log(`[MarketPriceService] Price range: ${Math.min(...prices)} - ${Math.max(...prices)}`);
 
         const lastTrades = includeLastTrades
             ? trades.slice(0, 20).map((t) => ({
@@ -93,6 +100,9 @@ export class MarketPriceService {
         size: number = 20,
         withTrades: boolean = false,
     ): Promise<IMarketPrice> {
+        log('[MarketPriceService] calculateFairPriceWithFallback START');
+        log('[MarketPriceService] Filters:', JSON.stringify(filters));
+
         // Try specific query first
         const specificTrades = await this.repository.getHistoricalTrades({ ...filters, includeAllDucks: false }, size);
 
@@ -114,6 +124,10 @@ export class MarketPriceService {
                 const specificPrice = this.formatMarketPrice(specificTrades, false);
                 const broadPrice = this.formatMarketPrice(broadTrades, false);
 
+                log(
+                    `[MarketPriceService] Comparing prices - Specific: ${specificPrice.marketPrice}, Broad: ${broadPrice.marketPrice}`,
+                );
+
                 if (broadPrice.marketPrice > specificPrice.marketPrice) {
                     log('[MarketPriceService] Using broader query (higher price)');
                     return this.formatMarketPrice(broadTrades, withTrades);
@@ -121,7 +135,9 @@ export class MarketPriceService {
             }
         }
 
-        return this.formatMarketPrice(specificTrades, withTrades);
+        const result = this.formatMarketPrice(specificTrades, withTrades);
+        log(`[MarketPriceService] Final result: ${result.marketPrice}`);
+        return result;
     }
 
     /**
@@ -130,10 +146,12 @@ export class MarketPriceService {
      */
     async calculateDuckPrice(params: MarketPriceParams, withTrades: boolean = false): Promise<IMarketPrice> {
         try {
-            log('[MarketPriceService] Calculating duck price:', params);
+            log('[MarketPriceService] ===== CALCULATE DUCK PRICE START =====');
+            log('[MarketPriceService] Params:', JSON.stringify(params));
 
             // Handle jackpot ducks separately
             if (params.jackpot || params.genes?.includes('W')) {
+                log('[MarketPriceService] Detected jackpot duck (genes include W)');
                 return this.calculateJackpotPrice(withTrades);
             }
 
@@ -144,7 +162,9 @@ export class MarketPriceService {
                 hasExtinctGenes: this.hasExtinctGenes(params.genes),
             };
 
-            return await this.calculateFairPriceWithFallback(filters, 20, withTrades);
+            const result = await this.calculateFairPriceWithFallback(filters, 20, withTrades);
+            log('[MarketPriceService] ===== CALCULATE DUCK PRICE END =====');
+            return result;
         } catch (error) {
             logError(error, '[MarketPriceService] Error calculating duck price');
             return { marketPrice: 0, lastTrades: [] };
@@ -157,10 +177,14 @@ export class MarketPriceService {
      */
     async calculateJackpotPrice(withTrades: boolean = false): Promise<IMarketPrice> {
         try {
-            log('[MarketPriceService] Calculating jackpot price');
+            log('[MarketPriceService] ===== CALCULATE JACKPOT PRICE START =====');
 
             const trades = await this.repository.getJackpotTrades(20);
-            return this.formatMarketPrice(trades, withTrades);
+            log(`[MarketPriceService] Found ${trades.length} jackpot trades`);
+
+            const result = this.formatMarketPrice(trades, withTrades);
+            log(`[MarketPriceService] Jackpot result: ${result.marketPrice}`);
+            return result;
         } catch (error) {
             logError(error, '[MarketPriceService] Error calculating jackpot price');
             return { marketPrice: 0, lastTrades: [] };
@@ -173,17 +197,21 @@ export class MarketPriceService {
      */
     async calculateItemPrice(params: ItemPriceParams, withTrades: boolean = false): Promise<IMarketPrice> {
         try {
-            log('[MarketPriceService] Calculating item price:', params.itemName);
+            log('[MarketPriceService] ===== CALCULATE ITEM PRICE START =====');
+            log('[MarketPriceService] Item name:', params.itemName);
 
             const trades = await this.repository.getItemTrades(params.itemName, 20);
+            log(`[MarketPriceService] Found ${trades.length} item trades`);
 
             if (trades.length === 0) {
                 // Default price if no trades (matches Python: 10_0000_0000)
-                log('[MarketPriceService] No trades found, returning default price');
+                log('[MarketPriceService] No trades found, returning default price: 10_0000_0000');
                 return { marketPrice: 10_0000_0000, lastTrades: [] };
             }
 
-            return this.formatMarketPrice(trades, withTrades);
+            const result = this.formatMarketPrice(trades, withTrades);
+            log(`[MarketPriceService] Item result: ${result.marketPrice}`);
+            return result;
         } catch (error) {
             logError(error, '[MarketPriceService] Error calculating item price');
             return { marketPrice: 10_0000_0000, lastTrades: [] };
@@ -196,21 +224,25 @@ export class MarketPriceService {
      */
     async calculateTurtlePrice(params: TurtlePriceParams, withTrades: boolean = false): Promise<IMarketPrice> {
         try {
-            log('[MarketPriceService] Calculating turtle price:', params);
+            log('[MarketPriceService] ===== CALCULATE TURTLE PRICE START =====');
+            log('[MarketPriceService] Params:', JSON.stringify(params));
 
             const trades = await this.repository.getTurtleTrades(
                 Math.round(params.rarity),
                 params.canBreed ? 0 : 1,
                 20,
             );
+            log(`[MarketPriceService] Found ${trades.length} turtle trades`);
 
             if (trades.length === 0) {
                 // Default price if no trades (matches Python: 50_0000_0000)
-                log('[MarketPriceService] No trades found, returning default price');
+                log('[MarketPriceService] No trades found, returning default price: 50_0000_0000');
                 return { marketPrice: 50_0000_0000, lastTrades: [] };
             }
 
-            return this.formatMarketPrice(trades, withTrades);
+            const result = this.formatMarketPrice(trades, withTrades);
+            log(`[MarketPriceService] Turtle result: ${result.marketPrice}`);
+            return result;
         } catch (error) {
             logError(error, '[MarketPriceService] Error calculating turtle price');
             return { marketPrice: 50_0000_0000, lastTrades: [] };

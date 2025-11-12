@@ -25,6 +25,10 @@ export class MarketDataRepository {
      */
     async getHistoricalTrades(filters: MarketDataFilters, limit: number = 20): Promise<IMarketDataDocument[]> {
         try {
+            // TEMP: Check if collection has ANY data
+            const totalCount = await MarketDataModel.countDocuments({});
+            log(`[MarketDataRepository] Total documents in marketdata collection: ${totalCount}`);
+
             // Base query - matches Python's find dict
             const query: any = {
                 hasChildren: filters.hasChildren,
