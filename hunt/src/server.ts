@@ -6,6 +6,7 @@ import './LoggerService';
 import sentryLoggerService from './LoggerService';
 
 import adminService from './AdminService';
+import apiService from './ApiService';
 import appConfigService from './AppConfigService';
 import boostersService from './BoostersService';
 import huntService from './HuntService';
@@ -32,13 +33,12 @@ import {
     playAbilityMiddleware,
 } from './middlewares/auth';
 import { jsonBodyParser } from './middlewares/parsers';
+import userLocationsRepository from './repository/user-locations';
 import detectionService from './services/gesture-detection';
 import huntConfigsService from './services/hunt-configs';
 import marketplaceService from './services/marketplace';
 import ropeService from './services/rope';
 import { checkDBConnection, checkServiceHealth, isDevEnv, isStageEnv, log, parseIntParam } from './utils';
-import apiService from './ApiService';
-import userLocationsRepository from './repository/user-locations';
 
 const server = createServer();
 
@@ -992,7 +992,7 @@ server.get('/api/v1/admin/:address', adminAuthGuardMiddleware, async (context, r
     }
 });
 
-// TODO: rename the endpoint, we don't check for ducks
+// TODO: rename the endpoint, we don't check for Ducks
 server.get('/api/v1/not-paid-users-with-ducks', adminAuthGuardMiddleware, async (context, res, resolve) => {
     try {
         const result = await adminService.getNotPaidUsersWithDucks();

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Modal, ModalBody, ModalHeader, Spinner } from 'reactstrap';
 
 import { AnimalType } from '$shared/types/animals';
-import { singularize } from '$shared/utils';
+import { capitalize, singularize } from '$shared/utils';
 
 import { CardsContainer } from '$/components/Cards';
 import useAuth from '$/hooks/useAuth';
@@ -55,7 +55,7 @@ const SelectAnimalModal = ({ path }: { path: string }): JSX.Element => {
     };
 
     let headerTitle;
-    const animalType = singularize(t(`animals.${path}`)).toLocaleLowerCase();
+    const animalType = capitalize(singularize(t(`animals.${path}`)));
     switch (path) {
         case 'mutants':
             headerTitle = t(`components.select_animal_modal.mutant_title`);

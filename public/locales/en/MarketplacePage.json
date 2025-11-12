@@ -20,7 +20,7 @@
         "initial_price_description": "Initial price set a minimum amount of WAVES to make a bid",
         "buyout_price": "Buyout price",
         "ducks_with_same_genes": "Ducks with same genes",
-        "same_by_gene_and_color": "Same ducks by gene (and color)",
+        "same_by_gene_and_color": "Same Ducks by gene (and color)",
         "egg_production": "EGG production (per month)",
         "highest_bid": "Highest bid",
         "your_bid": "Your bid",
@@ -51,7 +51,7 @@
         "my_bids": "My bids",
         "all_offers": "All offers"
     },
-    "no_ducks_by_filters": "There are no ducks with selected filter properties",
+    "no_ducks_by_filters": "There are no Ducks with selected filter properties",
     "has_genes": {
         "title": "Has Genes",
         "elon": "A (Elon)",
@@ -153,11 +153,11 @@
         },
         "farming": {
             "title": "Farming",
-            "content": "<blue>Passive income strategy</blue> where by placing a duck on a perch on a farm you receive regular rewards. Size of reward depends on a duck’s <magenta>rarity, genes and total number</magenta> of ducks in the farming.<br /><guide>Guide</guide>"
+            "content": "<blue>Passive income strategy</blue> where by placing a Duck on a perch on a farm you receive regular rewards. Size of reward depends on a Duck’s <magenta>rarity, genes and total number</magenta> of Ducks in the farming.<br /><guide>Guide</guide>"
         },
         "collection": {
             "title": "Collection",
-            "content": "<blue>Strategy in building a collection</blue> of rare and unique ducks made in collaboration with the most popular Arkimals players and artists."
+            "content": "<blue>Strategy in building a collection</blue> of rare and unique Ducks made in collaboration with the most popular Arkimals players and artists."
         },
         "duck_hunt": {
             "title": "Duck Hunt",
@@ -173,7 +173,7 @@
     "buyout_price": "Buyout Price",
     "initial_price": "Initial Price",
     "price": "Price",
-    "empty_issue": "No ducks were found matching selected parameters.",
+    "empty_issue": "No Ducks were found matching selected parameters.",
     "empty_issue_animals": "No {{animalType}} were found matching selected parameters.",
     "reset_filters_text": "Reset filters and try again",
     "reset_filters": "Reset filters",
@@ -240,7 +240,7 @@
         "fee_warning": "{{ feeAmount }}% of a deal will be taken as a fee by the smart contract according to the ",
         "bid_accepted": "You have successfully accepted the bid!",
         "initial_price_description": "This is the minimum amount of a bid",
-        "buyout_price_description": "User who pays this price can get this duck instantly without your approvement",
+        "buyout_price_description": "User who pays this price can get this Duck instantly without your approvement",
         "comment_label": "Comment (optional)",
         "comment_description": "Tell something important to your potential buyers"
     }

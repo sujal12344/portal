@@ -27,6 +27,7 @@ import { Card } from '../Card';
 import st from './HatchedAnimalCard.module.scss';
 import useArtefactUserV2 from '$/hooks/items/useArtefactUserV2';
 import { IArtefactV2 } from '$shared/types/items';
+import { capitalize } from '$shared/utils';
 
 interface IProps {
     animalClaimedSwalOptions;
@@ -68,6 +69,7 @@ const HatchedAnimalCard: FC<IProps> = ({
     const path = useLocation().pathname;
     const isBreedingPage = path.includes('breeding');
     const animalProps = ANIMAL_PROPERTIES[animalTypeUpper];
+    const capitalizedAnimalType = capitalize(t(`animals.${animalType}`, { ns: 'translations' }));
     const claimAnimalWithFreeGene = useEffectiveCallback(async () => {
         if (!animal.txId) {
             return;
@@ -79,7 +81,7 @@ const HatchedAnimalCard: FC<IProps> = ({
         if (animalData && animalProps) {
             openSwalWrapper(SwalType.Simple, {
                 title: t('hatching_success_message', {
-                    animalType: t(`animals.${animalType}`, { ns: 'translations' }).toLowerCase(),
+                    animalType: capitalizedAnimalType,
                 }),
                 html: (
                     <AnimalPreview
@@ -89,7 +91,7 @@ const HatchedAnimalCard: FC<IProps> = ({
                         color={animalProps.colors}
                     />
                 ),
-                confirmButtonText: t('check_nft') + ' ' + `${t(`animals.${animalType.toLowerCase()}`)}`,
+                confirmButtonText: t('check_nft') + ' ' + capitalizedAnimalType,
                 showDenyButton: true,
                 denyButtonText: t('common.close'),
                 className: 'swal-modal-footer-blue-center',
@@ -107,7 +109,7 @@ const HatchedAnimalCard: FC<IProps> = ({
             });
 
             showSuccessMessage(t, 'hatching_success_message', {
-                animalType: `${t(`animals.${animalType.toLowerCase()}`, { ns: 'translations' })}`,
+                animalType: capitalizedAnimalType,
             });
         }
 
@@ -162,7 +164,7 @@ const HatchedAnimalCard: FC<IProps> = ({
                 cover={ImageCover[animalTypeUpper] || ImageCover.default}
                 footer={{
                     text: t('claim.claim_btn_ready', {
-                        animalType: t(`animals.${animalType}`).toLowerCase(),
+                        animalType: capitalizedAnimalType,
                     }),
                     className: st.footer,
                     buttonClassName: st.btn,

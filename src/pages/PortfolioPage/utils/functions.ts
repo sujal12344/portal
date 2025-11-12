@@ -6,7 +6,7 @@ import { AnimalType } from '$shared/types/animals';
 import { AccountBoosterType, ArtefactType } from '$shared/types/artefacts';
 import { IArtefactV2 } from '$shared/types/items';
 import { IMutantDetailsLocked } from '$shared/types/mutants';
-import { getEnv, singularize } from '$shared/utils';
+import { capitalize, getEnv, singularize } from '$shared/utils';
 import { ModalConfigsFilterActions } from './types';
 
 type ItemWarArray = {
@@ -156,6 +156,8 @@ export const selectModalTexts = (
         ? ANIMAL_PROPERTIES[animalType].stakingItemSingular || singularize(stakingItem, true)
         : '';
     const artefactName = artefact?.name.toLowerCase().replaceAll('-', '_');
+
+    const capitalizedAnimalType = capitalize(singularize(t(`animals.${animalType?.toLocaleLowerCase()}s`)));
     if (configAction === ModalConfigsFilterActions.FARMING) {
         header = t(`modals.select.put_on_farming`, {
             item: t(`animals.${ANIMAL_PROPERTIES[animalType || ''].animalType.toLowerCase()}`),
@@ -203,9 +205,7 @@ export const selectModalTexts = (
         description = t(`modals.select.use_potion_description`);
     }
     if (configAction === ModalConfigsFilterActions.MIRROR) {
-        header = t(`artefact.modal.select_animal_to_copy.title`, {
-            animalType: t(`animals.${animalType?.toLowerCase()}`).toLowerCase(),
-        });
+        header = t(`artefact.modal.select_animal_to_copy.title`, { animalType: capitalizedAnimalType });
     }
 
     return { header, description };

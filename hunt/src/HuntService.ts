@@ -295,7 +295,7 @@ export class HuntService {
 
             for (let i = 0; i < ducks.length; i++) {
                 const duck = ducks[i];
-                console.log(`lay egg for duck: ${i + 1} / ${ducks.length}`);
+                console.log(`lay egg for Duck: ${i + 1} / ${ducks.length}`);
                 await this.generateEggsForDuckWithoutChecks(duck, blockchainEntropyHeader).catch((e) =>
                     console.log('error laying egg', e),
                 );

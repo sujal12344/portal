@@ -1,9 +1,9 @@
 import axios from 'axios';
 import { configService } from '../../../../../cache-common/ConfigService';
+import { AnimalProps } from '../../../../../cache-common/models/animal-props';
 import mutantsRepository from '../../../repositories/mutants';
 import turtlesRepository from '../../../repositories/turtles';
 import calculateTurtleBasePower from '../../../utils/calculateTurtleBasePower';
-import { AnimalProps } from '../../../../../cache-common/models/animal-props';
 
 const NODE_URL = configService.getValue('NODE_URL');
 const MUTANTS_FARMING_DAPP_ADDRESS = configService.getValue('MUTANT_FARMING_DAPP_ADDRESS');
@@ -31,7 +31,7 @@ async function proccessBasePower(animal: AnimalProps, basePowerData, repository)
     }
 }
 
-// Just turtles have a calculable base power, so for now just will be created to fix the turtle issue.
+// Just Turtles have a calculable base power, so for now just will be created to fix the Turtle issue.
 const basePowerTurtleProcessor = async () => {
     console.log('Starting sync base power processor to Turtles');
 
@@ -42,7 +42,7 @@ const basePowerTurtleProcessor = async () => {
                 return turtlesRepository.addBasePower(turtle.assetId, calculateTurtleBasePower(turtle.genotype));
             }),
         ).then(() => {
-            console.log('All turtles Base Power are defined.');
+            console.log('All Turtles Base Power are defined.');
         });
     } catch (error) {
         console.log('ERROR basePower updated', error);

@@ -146,7 +146,7 @@
     "baby_duck": {
         "right_now": "Ahora mismo",
         "starving": "Hambriento",
-        "turn_into_duck": "¡Puede convertirse en duck!",
+        "turn_into_duck": "¡Puede convertirse en Duck!",
         "current_level": "Nivel actual",
         "btn": {
             "turn": "Convertirse en pato",
@@ -471,7 +471,7 @@
         "external": "Externo",
         "modal": {
             "select_duck_for_duckhouse": {
-                "title": "Selecciona pato para ponerlo en la casa de ducks.",
+                "title": "Selecciona pato para ponerlo en la casa de Ducks.",
                 "empty": "No puedes poner ningún pato en la casa"
             },
             "select_duck_to_dress": {

@@ -15,15 +15,15 @@ import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
 import { showErrorMessage } from '$/services/utils';
 
+import useDiscountedPrice from '$/hooks/balances/useDiscountedPrice';
+import { toEggs } from '$shared/domain/amounts';
+import Swal from 'sweetalert2';
 import Header from '../../components/Header';
 import LockedIfBusy from '../../components/LockedIfBusy';
+import { findRebirthFeeKey, selectRebirthButtonText } from '../../config';
 import { useOwnedByCurrentAddress } from '../../hooks';
 import RebirthOutcomes from '../RebirthOutcomes/RebirthOutcomes';
 import st from './TabRebirth.module.scss';
-import Swal from 'sweetalert2';
-import { findRebirthFeeKey, selectRebirthButtonText } from '../../config';
-import useDiscountedPrice from '$/hooks/balances/useDiscountedPrice';
-import { toEggs } from '$shared/domain/amounts';
 
 type TabRebirthProps = {
     animal: AnimalType;
@@ -54,7 +54,7 @@ const TabRebirth: FC<TabRebirthProps> = ({ animal }: { animal: AnimalType }) => 
     };
 
     // if rebirth uses EGG, then can we use coupon for discount, else not
-    // currently only turtles use EGG(Expecting ducks since, for ducks we have separate page)
+    // currently only Turtles use EGG(Expecting Ducks since, for Ducks we have separate page)
     if (animal === AnimalType.TURTLES) {
         rebirthButtonParams['rebirthPrice'] = toEggs(discountedPrice);
         rebirthButtonParams['rebirthSpentCoupons'] = toEggs(spentCoupons);
@@ -124,7 +124,7 @@ const TabRebirth: FC<TabRebirthProps> = ({ animal }: { animal: AnimalType }) => 
 export default TabRebirth;
 
 // first price:      secondPrice:       extraFee:       finalConstant;
-// ducks: null;       null;             waves
-// turtles: Waves;    SPICE;            waves
-// canines: Waves;    null              null
-// felines: PETE      null              waves
+// Ducks: null;       null;             waves
+// Turtles: Waves;    SPICE;            waves
+// Canines: Waves;    null              null
+// Felines: PETE      null              waves

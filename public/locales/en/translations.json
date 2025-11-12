@@ -120,7 +120,7 @@
         "farmPower": "Farm Power: ",
         "huntPower": "Hunt Power: ",
         "genotype": "Genotype",
-        "no_ducks_yet": "This user has no ducks yet...",
+        "no_ducks_yet": "This user has no Ducks yet...",
         "title": "Ducks wallet",
         "Farming ": "Farming",
         "btn": {
@@ -146,14 +146,14 @@
     "baby_duck": {
         "right_now": "Right now",
         "starving": "Starving",
-        "turn_into_duck": "Can turn into duck!",
+        "turn_into_duck": "Can turn into Duck!",
         "current_level": "Current level",
         "btn": {
-            "turn": "Turn into duck",
+            "turn": "Turn into Duck",
             "feed": "Feed"
         },
         "start_percentage": "start percentage",
-        "start_percentage_description": "The duckling's start percentage is the level it receives after hatching. Start percentages below 10 will be counted as 10"
+        "start_percentage_description": "The Duckling's start percentage is the level it receives after hatching. Start percentages below 10 will be counted as 10"
     },
     "genotype_probabilty_table": {
         "genotype": "Genotype",
@@ -166,49 +166,49 @@
     },
     "perch": {
         "name": "Perch",
-        "put_duck": "Put a duck in it to farm EGG",
+        "put_duck": "Put a Duck in it to farm EGG",
         "select_duck": "Select a Duck",
         "select_duck_alt": "Empty perch with a color"
     },
     "vperch": {
         "name": "VPerch",
-        "put_duck": "Put a duck in it to farm vEGG",
+        "put_duck": "Put a Duck in it to farm vEGG",
         "select_duck": "Select a Duck",
         "select_duck_alt": "Empty vperch with a color"
     },
     "beach": {
         "name": "Beach",
-        "put_turtle": "Put a turtle in it to farm SPICE",
+        "put_turtle": "Put a Turtle in it to farm SPICE",
         "select_turtle": "Select a Turtle",
         "select_turtle_alt": "Empty beach with a color"
     },
     "mutarium": {
         "name": "Mutarium",
-        "put_mutant": "Put a mutant in it to farm tokens",
+        "put_mutant": "Put a Mutant in it to farm tokens",
         "select_mutant": "Select a Mutant",
         "select_mutant_alt": "Empty mutarium with a color"
     },
     "docking": {
         "name": "Docking",
-        "put_canine": "Put a canine in it to farm WAVES",
+        "put_canine": "Put a Canine in it to farm WAVES",
         "select_canine": "Select a Canine",
         "select_canine_alt": "Empty docking with a color"
     },
     "battleground": {
         "name": "Battleground",
-        "put_feline": "Put a feline in it to farm PETE",
+        "put_feline": "Put a Feline in it to farm PETE",
         "select_feline": "Select a Feline",
         "select_feline_alt": "Empty battleground with a color"
     },
     "garages": {
         "name": "Garage",
-        "put_eagle": "Put an eagle in it to farm PUZZLE",
+        "put_eagle": "Put an Eagle in it to farm PUZZLE",
         "select_eagle": "Select an Eagle",
         "select_eagle_alt": "Empty garage with a color"
     },
     "ar_glasses": {
         "ar_glasses": "Ar Glasses",
-        "put_duck": "Put it on a duck to play Duck Hunt",
+        "put_duck": "Put it on a Duck to play Duck Hunt",
         "select_duck": "Select a Duck",
         "select_duck_alt": "Empty Ar Glasses with a color"
     },
@@ -218,10 +218,10 @@
     },
     "rebirth": {
         "progress": "{{animalType}} rebirth in progress",
-        "gates": "Rebirth gates for a duck",
+        "gates": "Rebirth gates for a Duck",
         "started": "Your {{animalType}} rebirth has begun",
         "finished": "Your {{animalType}} rebirth is over",
-        "item_double_text": "Everything is doubled from rebirth besides Jackpots, Ar Glasses, level from ducklings is double. The item is used when finish rebirth.",
+        "item_double_text": "Everything is doubled from rebirth besides Jackpots, Ar Glasses, level from Ducklings is double. The item is used when finish rebirth.",
         "claim_the_result": "Click on the button below to see rebirth result",
         "claim_btn_text": "Claim",
         "claim_double_btn_text": "Claim using ART-GIFT-DOUBL",
@@ -229,8 +229,8 @@
         "claim_rebirth": "Claim {{animalType}} rebirth",
         "congratulations": "Congratulations!",
         "sorry": "We are sorry...",
-        "sorry_text": "Your duck flew away and left you only its immense gratitude",
-        "congratulations_text": "Your duck was successfully reborn and you received the following – ",
+        "sorry_text": "Your Duck flew away and left you only its immense gratitude",
+        "congratulations_text": "Your Duck was successfully reborn and you received the following – ",
         "duckling": "Baby Duck (20% growth level)",
         "phoenix": "Free Jackpot {{duckName}} Duck",
         "incubator": "Free Genesis {{duckName}} Duck",
@@ -291,7 +291,7 @@
         "transaction_fee": "Transaction Fee",
         "generation_tooltip": "Generation Number: {{number}}",
         "mantle_tooltip": "Mantle level {{lvl}}",
-        "choose_duck": "Choose the duck",
+        "choose_duck": "Choose the Duck",
         "choose_arkimal": "Choose Arkimal",
         "choose_artefact": "Choose an Artefact to copy.",
         "used_successfully": "Used successfully!",
@@ -305,10 +305,10 @@
     },
     "mantle": {
         "select_duck": "Select a Duck",
-        "free_mantle": "Free mantle to boost your duck in vEGG farming",
+        "free_mantle": "Free mantle to boost your Duck in vEGG farming",
         "upgrade": "Upgrade",
         "mantle": "Mantle",
-        "text": "Put it on a duck to boost the rewards from vEGG farming",
+        "text": "Put it on a Duck to boost the rewards from vEGG farming",
         "export": "Export",
         "blacklisted": "Blocked",
         "max_level": "Max level",
@@ -318,14 +318,14 @@
             "new_level": "New level:",
             "upgrade_mantle": "Upgrade mantle",
             "selected_level_price": "Selected level price:",
-            "upgrade_mantle_warning": "Each mantle level increases the duck vEGG production by 1% in vEGG farming. <br /> You can remove the mantle from the duck, the mantle level will not disappear."
+            "upgrade_mantle_warning": "Each mantle level increases the Duck vEGG production by 1% in vEGG farming. <br /> You can remove the mantle from the Duck, the mantle level will not disappear."
         }
     },
     "sidebar": {
         "welcome": "Welcome",
         "nav": {
             "portfolio": "My farm",
-            "turtle_farm": "My turtle farm",
+            "turtle_farm": "My Turtle farm",
             "hatch_duck": "Hatch an Arkimal",
             "hatch_turtle": "Hatch a Turtle",
             "turtles_breeding": "Turtles Breeding",
@@ -369,7 +369,7 @@
         "easter25": "Born on Easter 2025",
         "xmas23": "Born on Christmas 2023",
         "xmas24": "Born on Christmas 2024",
-        "grownup": "Raised from duckling",
+        "grownup": "Raised from Duckling",
         "valentine": "Born on Valentine 2022",
         "pioneer_description": "One of the first 50 genesis {{animalType}} its type",
         "lasttrain_description": "One of the last 10 genesis {{animalType}} its type",
@@ -392,7 +392,7 @@
         "easter25_description": "Born during Easter week 2025",
         "xmas23_description": "Born between 24/12 12:00 and 26/12 12:00 and born between 06/01 12:00 and 08/01 12:00",
         "xmas24_description": "Born between 24/12 00:00 and 25/12 23:59 and born between 06/01 00:00 and 07/01 23:59",
-        "grownup_description": "Duck raised from duckling",
+        "grownup_description": "Duck raised from Duckling",
         "valentine_description": "Born between 14/02/22 00:01 and 14/02/22 23:59"
     },
     "guide": {
@@ -400,10 +400,10 @@
         "duxplorer": "Ducks Explorer",
         "breeding": "How to breed",
         "incubator": "How to use incubator",
-        "marketplace": "How to buy / sell a duck",
+        "marketplace": "How to buy / sell a Duck",
         "rebirth": "Rebirth guide",
         "income_text": "How to get income",
-        "grow_text": "How to grow a baby duck",
+        "grow_text": "How to grow a baby Duck",
         "details": "Details here"
     },
     "cosmetic": {
@@ -423,7 +423,7 @@
         "no_item": "No items found",
         "to_marketplace": "Go to the Marketplace",
         "no_roboduck": "You don't have a Robo Duck",
-        "burn_item": "Would you like to incinerate the item the duck is adorned with as well?",
+        "burn_item": "Would you like to incinerate the item the Duck is adorned with as well?",
         "remove_price_false": "Remove for one ROBODUCK and {{extraFeeRemoveUi}} WAVES",
         "remove_price_true": "Remove for one ROBODUCK",
         "blocked": "Blocked",
@@ -451,10 +451,10 @@
         "closed_loot_box": "Closed loot box",
         "use": "Use",
         "select_a_duck": "Select a Duck",
-        "add-duck-to-house": "Add duck to house",
-        "add-duck-to-ART-XMAS_STBLE": "Add duck to XMAS Stable",
-        "add-duck-to-ART-HOUSE": "Add duck to house",
-        "add-duck-to-ART-BIGHOUSE": "Add duck to big house",
+        "add-duck-to-house": "Add Duck to house",
+        "add-duck-to-ART-XMAS_STBLE": "Add Duck to XMAS Stable",
+        "add-duck-to-ART-HOUSE": "Add Duck to house",
+        "add-duck-to-ART-BIGHOUSE": "Add Duck to big house",
         "buy_perch": "Buy perch",
         "go_to_breeding": "To breeding",
         "cooldown": "Cooldown (~{{ cooldown }} min)",
@@ -474,8 +474,8 @@
         "external": "External",
         "modal": {
             "select_duck_for_duckhouse": {
-                "title": "Select duck to put it into duck house",
-                "empty": "No duck you can put into house"
+                "title": "Select Duck to put it into Duck house",
+                "empty": "No Duck you can put into house"
             },
             "select_duck_to_dress": {
                 "title": "Select an Arkimal",
@@ -491,8 +491,8 @@
                 "empty": "No {{animalType}} to be copied"
             },
             "add_69_farming_power_to_a_duck": {
-                "title": "Adds 69% farming power to a duck",
-                "empty": "No duck available"
+                "title": "Adds 69% farming power to a Duck",
+                "empty": "No Duck available"
             },
             "start_shake": "Shake"
         }

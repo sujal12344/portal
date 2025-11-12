@@ -32,12 +32,12 @@
     },
     "duck_empire": {
         "title": "Haz crecer tu imperio de patos",
-        "text": "Conozca las complejidades de la economía de los ducks, adquiera, evolucione y monetice sus patos utilizando diversas estrategias.",
+        "text": "Conozca las complejidades de la economía de los Ducks, adquiera, evolucione y monetice sus patos utilizando diversas estrategias.",
         "items": {
             "farming": {
                 "title": "Enviar al Farming",
                 "yellow": "hasta {{eggProduction}} EGG/mes",
-                "text": "Compre o críe ducks, colóquelos en nidos y cree un flujo de ingresos estable para su farm"
+                "text": "Compre o críe Ducks, colóquelos en nidos y cree un flujo de ingresos estable para su farm"
             },
             "metaverse": {
                 "title": "Alquiler en el Metaverso",
@@ -87,7 +87,7 @@
     },
     "in_game": {
         "title": "Números del juego",
-        "c1": "El duck<br/>más caro",
+        "c1": "El Duck<br/>más caro",
         "c2": "Ventas mensuales<br/>volumen",
         "c3": "EGG a<br/>tasa en USD",
         "c4": "Tetal de inversores<br/>en grtanjas colectivas",

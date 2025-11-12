@@ -4,7 +4,7 @@ import { Link, Navigate, useLocation } from 'react-router-dom';
 import { Modal, ModalBody } from 'reactstrap';
 
 import { AnimalType } from '$shared/types/animals';
-import { singularize } from '$shared/utils';
+import { capitalize, singularize } from '$shared/utils';
 import { BreedingLinks } from '$shared/utils/links';
 
 import ExternalLink from '$/components/common/ExternalLink';
@@ -26,13 +26,10 @@ const LeftTabContent = ({ url, isClassEnabled }: LeftTabContentProps): JSX.Eleme
     const { t } = useTranslation(['ArtefactsTypes', 'AnimalBreedingPage', 'translations'], { nsMode: 'fallback' });
     const { openFixGeneModal, setOpenFixGeneModal } = useContext(claimContext);
     const { animal } = useContext(claimContext);
+    const capitalizedAnimalType = capitalize(t(`animals.${path}`, { ns: 'translations' }));
     const commonAnimalsDescription = (
         <p>
-            <Trans
-                i18nKey="description"
-                ns="AnimalBreedingPage"
-                values={{ animalType: t(`animals.${path}`).toLowerCase() }}
-            />
+            <Trans i18nKey="description" ns="AnimalBreedingPage" values={{ animalType: capitalizedAnimalType }} />
         </p>
     );
     const mutantsDescription = (
@@ -58,7 +55,7 @@ const LeftTabContent = ({ url, isClassEnabled }: LeftTabContentProps): JSX.Eleme
                         <Trans
                             i18nKey="about_animal_description"
                             ns="AnimalBreedingPage"
-                            values={{ animalType: t(`animals.${path}`).toLowerCase() }}
+                            values={{ animalType: capitalizedAnimalType }}
                         />
                     </p>
                     <div className={st.guideLinks}>

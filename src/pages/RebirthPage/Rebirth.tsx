@@ -8,7 +8,7 @@ import withReactContent from 'sweetalert2-react-content';
 import { DUCK_COLORS } from '$shared/constants';
 import { ILastBlockHeader, RebirthProps } from '$shared/types';
 import { AnimalType } from '$shared/types/animals';
-import { singularize } from '$shared/utils';
+import { capitalize, singularize } from '$shared/utils';
 
 import Preloader from '$/components/common/Preloader';
 import openSwalWrapper from '$/components/common/SwalWrapper/SwalWrapper';
@@ -289,6 +289,8 @@ const RebirthPage = (): JSX.Element => {
 
     const { duckDetails, color } = ducksService.getDuckParametersFromGenotype(animal.name);
 
+    const capitalizedAnimalType = capitalize(singularize(t(`animals.${animalType?.toLocaleLowerCase()}s`)));
+
     return (
         <div className="rebirth-page-main-container night-theme">
             <ContentWrapper noRightMargin>
@@ -330,18 +332,14 @@ const RebirthPage = (): JSX.Element => {
                             {!canBeClaimed && (
                                 <Trans
                                     i18nKey="rebirth.started"
-                                    values={{
-                                        animalType: singularize(t(`animals.${animalType?.toLocaleLowerCase()}s`)),
-                                    }}
+                                    values={{ animalType: capitalizedAnimalType }}
                                     className="mt-5"
                                 />
                             )}
                             {canBeClaimed && (
                                 <Trans
                                     i18nKey="rebirth.finished"
-                                    values={{
-                                        animalType: singularize(t(`animals.${animalType?.toLocaleLowerCase()}s`)),
-                                    }}
+                                    values={{ animalType: capitalizedAnimalType }}
                                     className="mt-5"
                                 />
                             )}

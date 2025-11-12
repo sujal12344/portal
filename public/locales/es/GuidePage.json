@@ -42,7 +42,7 @@
         },
         "monetization": {
             "title": "3. Estrategias de Monetización",
-            "text": "Once you get yourself a strong duck, you will have several monetization strategies.",
+            "text": "Once you get yourself a strong Duck, you will have several monetization strategies.",
             "links": {
                 "produce_eggs": {
                     "title": "Farming: cómo producir EGGs",
@@ -101,7 +101,7 @@
         "metaverse": {
             "main_token": {
                 "title": "EGG / Token principal",
-                "text": "Lo necesita para incubar o comprar ducks, items o invertir en granjas colectivas. EGG, se puede comprar con una tarjeta bancaria o criptomonedas, también se puede adquirir como recompensa en Metaverse o durante rondas de marketing."
+                "text": "Lo necesita para incubar o comprar Ducks, items o invertir en granjas colectivas. EGG, se puede comprar con una tarjeta bancaria o criptomonedas, también se puede adquirir como recompensa en Metaverse o durante rondas de marketing."
             },
             "transaction_token": {
                 "title": "WAVES / Token de transacción",

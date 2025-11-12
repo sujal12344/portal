@@ -62,7 +62,7 @@ class DucksInGameService {
 
     updateLocations = async () => {
         try {
-            console.log('[DUCKS IN GAME] Updating ducks locations...');
+            console.log('[DUCKS IN GAME] Updating Ducks locations...');
             const ownersLastLocations = await userLocationsRepository.getUsersLastLocationByAddresses(
                 ducksStorage.getAllOwners(),
             );
@@ -99,7 +99,7 @@ class DucksInGameService {
             await duckLocationsTransaction.commit();
             await ducksStorage.save();
         } catch (error) {
-            console.error('[DUCKS IN GAME] Error updating ducks locations:', error);
+            console.error('[DUCKS IN GAME] Error updating Ducks locations:', error);
         }
     };
 }

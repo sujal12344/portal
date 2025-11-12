@@ -3,7 +3,6 @@ import { IAnimalsParamsFromGenotype } from '$shared/types/animals';
 import { NftLocks } from '$shared/types/assets';
 import { DuckConnection, IDuckDetailsLocked } from '$shared/types/ducks';
 import { RentalDuckStatus, RentalplaceView } from '$shared/types/marketplaces';
-import { timeStamp } from 'console';
 import {
     ANIMAL_GENERATION_NAMES,
     DUCKLINGS_FIRST_LAP_START_TS,
@@ -39,7 +38,6 @@ import type CommonRentalDucksService from '../rental-ducks';
 import type CommonScanService from '../scan';
 import type CommonThirdPartyService from '../third-party';
 import CommonVeggFarmingService from '../vegg-farming/CommonVeggFarmingService';
-import type CommonWarsService from '../mantle';
 
 const DUCK_INCUBATOR_DAPP_ADDRESS = getAddress('DUCK_INCUBATOR_DAPP');
 const DUCK_BREEDER_DAPP_ADDRESS = getAddress('DUCK_BREEDER_DAPP');
@@ -137,7 +135,7 @@ abstract class CommonDucksService {
             getOnVeggFarming ? this.getDucksOnFarmingVegg(address, { withRewards: getFarmingRewards }) : [],
             getOnRental ? this.getUsersDucksOnRental(address) : [], // Ducks locked in rentalplace
             getOnXmasStble ? this.getUsersDucksOnXmasStable(address) : [],
-            getRented ? this.getUserRentedDucks(address) : [], // Rented ducks
+            getRented ? this.getUserRentedDucks(address) : [], // Rented Ducks
             getAllRentedDucks ? this.getAllRentedDucks() : [], // For Duck Hunt, cause request is come with HUNT_DAPP_ADDRESS
         ]);
         let allNfts = [
@@ -178,7 +176,7 @@ abstract class CommonDucksService {
             });
         }
 
-        // Add rental duck info for Hunt
+        // Add rental Duck info for Hunt
         if (allRentedDucks?.length) {
             allNfts = allNfts.map((nft) => {
                 const rentalDuck = allRentedDucks.find(({ assetId }) => assetId === nft.assetId);
@@ -515,7 +513,7 @@ abstract class CommonDucksService {
     };
     /** @deprecated */
     getOneDuckDetails = async (nftId: string): Promise<IDuckDetails> => {
-        //TODO: This method is still used in urls like /duck/:DUCKID:/main, this brings heavy load and should be killed
+        //TODO: This method is still used in urls like /Duck/:DUCKID:/main, this brings heavy load and should be killed
         let _result = await this.assetsService.fetchAssetDetails<IDuckDetails>(nftId);
         let duckOwner: string | undefined = undefined;
 

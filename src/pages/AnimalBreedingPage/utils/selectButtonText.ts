@@ -34,7 +34,7 @@ const selectButtonText = (
     let buttonText;
     if (path === 'ducks') {
         if (secondPayment) {
-            // For ducks with SPICE requirement
+            // For Ducks with SPICE requirement
             if (spentCoupons > 0 && spentCoupons >= originalPrice) {
                 // Full vEGG payment + SPICE
                 buttonText = t('components.breed_button.two_payments', {
@@ -62,7 +62,7 @@ const selectButtonText = (
                 });
             }
         } else {
-            // For ducks without SPICE requirement
+            // For Ducks without SPICE requirement
             buttonText = t('components.breed_button.single_payment', {
                 payment: fixFloatRoundUp(singlePaymentType, { maxDecimals: 4 }),
                 assetType,

@@ -7,7 +7,7 @@
         },
         "hatching": {
             "title": "Additional Hatching",
-            "tooltip": "Hatching increases the number of eggs you can hatch without adding new ducks to the game",
+            "tooltip": "Hatching increases the number of eggs you can hatch without adding new Ducks to the game",
             "bonus": "{{value}} eggs"
         },
         "stealing": {
@@ -24,23 +24,23 @@
         },
         "ART-GNGR_BREAD": {
             "title": "Gingerbread",
-            "tooltip": "Gingerbread, makes all your ducks fly in a 1km range around you",
-            "bonus": "Makes all your ducks fly in a 1km range around you"
+            "tooltip": "Gingerbread, makes all your Ducks fly in a 1km range around you",
+            "bonus": "Makes all your Ducks fly in a 1km range around you"
         },
         "ART-TINSEL": {
             "title": "Tinsel",
-            "tooltip": "Tinsels, makes all your ducks instant lay an egg.",
-            "bonus": "Makes all your ducks instant lay an egg."
+            "tooltip": "Tinsels, makes all your Ducks instant lay an egg.",
+            "bonus": "Makes all your Ducks instant lay an egg."
         },
         "ART-STINSEL": {
             "title": "Super Tinsel",
-            "tooltip": "Super Tinsels, makes all your ducks instant lay multiple eggs.",
-            "bonus": "Makes all your ducks instant lay multiple eggs."
+            "tooltip": "Super Tinsels, makes all your Ducks instant lay multiple eggs.",
+            "bonus": "Makes all your Ducks instant lay multiple eggs."
         },
         "ART-XTINSEL": {
             "title": "Extreme Tinsel",
-            "tooltip": "Extreme Tinsels, makes all your ducks instant lay many eggs.",
-            "bonus": "Makes all your ducks instant lay many eggs."
+            "tooltip": "Extreme Tinsels, makes all your Ducks instant lay many eggs.",
+            "bonus": "Makes all your Ducks instant lay many eggs."
         }
     },
     "dialog": {
@@ -56,7 +56,7 @@
         },
         "hatching": {
             "title": "Hatching",
-            "description": "It increases the number of eggs you can hatch without ducks",
+            "description": "It increases the number of eggs you can hatch without Ducks",
             "bonus": "+{{bonus}} eggs per day"
         }
     },
@@ -110,11 +110,11 @@
     },
     "first_step": {
         "title": "Start for free",
-        "description": "You’re the center of the action. Open the game and hunt with your phone to find golden eggs hidden all around you. Your goal is to hunt them down before the time runs out. As a new player you get 3 golden eggs for free to start. If you've already had a duck you can catch 7 eggs per day."
+        "description": "You’re the center of the action. Open the game and hunt with your phone to find golden eggs hidden all around you. Your goal is to hunt them down before the time runs out. As a new player you get 3 golden eggs for free to start. If you've already had a Duck you can catch 7 eggs per day."
     },
     "second_step": {
         "title": "Get rewards",
-        "description": "Every golden egg you find could bring you various NFT Ducks such as: sterile duck, or a duck born in collaboration with Mundo Crypto, or NFT duck, specific for your region. You can also get SPICE token or inventory item you can use in the Arkimals Metaverse to supercharge rewards or sell on the Marketplace.",
+        "description": "Every golden egg you find could bring you various NFT Ducks such as: sterile Duck, or a Duck born in collaboration with Mundo Crypto, or NFT Duck, specific for your region. You can also get SPICE token or inventory item you can use in the Arkimals Metaverse to supercharge rewards or sell on the Marketplace.",
         "cards": {
             "token": {
                 "title": "$SPICE",
@@ -122,7 +122,7 @@
             },
             "local_legend": {
                 "title": "Local Legend",
-                "subtitle": "your region-only duck"
+                "subtitle": "your region-only Duck"
             },
             "unique": {
                 "title": "Zoe Duck",
@@ -130,11 +130,11 @@
             },
             "genesis": {
                 "title": "Duck NFT",
-                "subtitle": "genesis ducks"
+                "subtitle": "genesis Ducks"
             },
             "duckling": {
                 "title": "Duckling NFT",
-                "subtitle": "20% duckling"
+                "subtitle": "20% Duckling"
             },
             "earn": {
                 "title": "APY up to 300%",
@@ -145,20 +145,20 @@
     "about_spice": {
         "caption": "What is",
         "title": "SPICE token",
-        "description": "<p>Introducing new reward token. Catch and hatch golden EGGs and receive valuable $SPICE. Use token to feed your ducklings into powerful ducks.</p><p>Token will be released with a limited emission of 1 000 000 $SPICE.</p>",
+        "description": "<p>Introducing new reward token. Catch and hatch golden EGGs and receive valuable $SPICE. Use token to feed your Ducklings into powerful Ducks.</p><p>Token will be released with a limited emission of 1 000 000 $SPICE.</p>",
         "link": "Find out more"
     },
     "third_step": {
-        "title": "Get a duck",
+        "title": "Get a Duck",
         "description": "To continue to hunt, you will need WAVES Duck NFT. Buy one from the marketplace.",
         "subsection": {
             "title": "APY up to 300% $spice",
-            "description": "Annual percentage yield is the real rate of return earned on an investment, based on the duck market price"
+            "description": "Annual percentage yield is the real rate of return earned on an investment, based on the Duck market price"
         }
     },
     "metaverse": {
         "title": "Repeat and explore metaverse",
-        "description": "You hunt to enter the Arkimals Metaverse, an online world of play2earn games. You can use your rewards in the games to fight, race, or breed NFT ducks and build your own duck empire.",
+        "description": "You hunt to enter the Arkimals Metaverse, an online world of play2earn games. You can use your rewards in the games to fight, race, or breed NFT Ducks and build your own Duck empire.",
         "link": "Learn more"
     },
     "common": {

@@ -110,7 +110,7 @@
     },
     "first_step": {
         "title": "Empezar gratis",
-        "description": "Eres el centro de la acción. Abre el juego y caza con tu teléfono para encontrar Golden EGGs escondidos a tu alrededor. Tu objetivo es cazarlos antes de que se acabe el tiempo. Como nuevo jugador obtienes 3 Golden EGGs gratis para empezar. Si ya tienes un duck, puedes cazar 7 EGGs al día."
+        "description": "Eres el centro de la acción. Abre el juego y caza con tu teléfono para encontrar Golden EGGs escondidos a tu alrededor. Tu objetivo es cazarlos antes de que se acabe el tiempo. Como nuevo jugador obtienes 3 Golden EGGs gratis para empezar. Si ya tienes un Duck, puedes cazar 7 EGGs al día."
     },
     "second_step": {
         "title": "Obtenga recompensas",
@@ -145,7 +145,7 @@
     "about_spice": {
         "caption": "¿Qué es el",
         "title": "token SPICE",
-        "description": "<p>Presentamos un nuevo token de recompensa. Atrapa e incuba Golden EGGs y recibe valiosos $SPICE. Usa el token para alimentar a tus patitos y convertirlos en poderosos ducks.</p><p>El token se lanzará con una emisión limitada de 1.000.000 $SPICE.</p>",
+        "description": "<p>Presentamos un nuevo token de recompensa. Atrapa e incuba Golden EGGs y recibe valiosos $SPICE. Usa el token para alimentar a tus patitos y convertirlos en poderosos Ducks.</p><p>El token se lanzará con una emisión limitada de 1.000.000 $SPICE.</p>",
         "link": "Más información"
     },
     "third_step": {
@@ -153,12 +153,12 @@
         "description": "Para seguir cazando, necesitarás un NFT de Arkimals. Compra uno en el mercado.",
         "subsection": {
             "title": "APY de hasta el 300% $spice",
-            "description": "La tasa anual equivalente es la tasa real de rendimiento de una inversión, basada en el precio de mercado del duck."
+            "description": "La tasa anual equivalente es la tasa real de rendimiento de una inversión, basada en el precio de mercado del Duck."
         }
     },
     "metaverse": {
         "title": "Repite y explora el metaverso",
-        "description": "Caza para entrar en el metaverso de Arkimals, un mundo online de juegos play2earn. Puedes usar tus recompensas en los juegos para luchar, competir o criar patos NFT y construir tu propio imperio de ducks.",
+        "description": "Caza para entrar en el metaverso de Arkimals, un mundo online de juegos play2earn. Puedes usar tus recompensas en los juegos para luchar, competir o criar patos NFT y construir tu propio imperio de Ducks.",
         "link": "Más información"
     },
     "socials": {

@@ -2,10 +2,10 @@ import { ROUTES } from '$/constants';
 import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
 import { showErrorMessage } from '$/services/utils';
-import Swal from 'sweetalert2';
-import { selectRebirthButtonText } from '../../config';
 import { toEggs } from '$shared/domain/amounts';
 import { AnimalType } from '$shared/types/animals';
+import Swal from 'sweetalert2';
+import { selectRebirthButtonText } from '../../config';
 
 const handleReborn = async ({
     navigate,
@@ -34,7 +34,7 @@ const handleReborn = async ({
     };
 
     // if rebirth uses EGG, then can we use coupon for discount, else not
-    // currently only turtles use EGG(Expecting ducks since, for ducks we have separate page)
+    // currently only Turtles use EGG(Expecting Ducks since, for Ducks we have separate page)
     if (animal === AnimalType.TURTLES) {
         rebirthButtonParams['rebirthPrice'] = toEggs(discountedPrice);
         rebirthButtonParams['rebirthSpentCoupons'] = toEggs(spentCoupons);

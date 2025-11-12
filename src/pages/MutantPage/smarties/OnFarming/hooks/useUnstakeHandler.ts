@@ -11,6 +11,7 @@ import { showSuccessMessage } from '$/services/utils';
 import showError from '$/utils/showError';
 
 import { useImageCacheReset } from '../../../hooks';
+import { capitalize, singularize } from '$shared/utils/string';
 
 const useInvokeUnstake = (mutantId: string) => {
     const { authType } = useAuth();
@@ -41,13 +42,15 @@ const useOnFarmingHandlers = (): (() => Promise<void>) => {
     const invokeUnstake = useInvokeUnstake(nftId);
     const imageCacheReset = useImageCacheReset();
 
+    const capitalizedAnimalType = capitalize(singularize(t(`animals.mutant`, { ns: 'translations' })));
+
     return useEffectiveCallback(async () => {
         try {
             await invokeUnstake();
             imageCacheReset();
 
             showSuccessMessage(t, `main_tab.on_farming.removed_from_farming`, {
-                animalType: t(`animals.mutant`, { ns: 'translations' }).toLowerCase(),
+                animalType: capitalizedAnimalType,
             });
         } catch (err) {
             showError(err, t);

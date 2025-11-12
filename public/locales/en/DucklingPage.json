@@ -1,5 +1,5 @@
 {
-    "notification": "Do not forget to feed your duckling on a daily basis!",
+    "notification": "Do not forget to feed your Duckling on a daily basis!",
     "laps_ago": "laps ago",
     "feed": "Feed",
     "check_nft": "See your",
@@ -15,10 +15,10 @@
     "amount": "Amount",
     "grow_up": "Grow up",
     "grow_up_to": "Grow up to",
-    "turn_into_duck": "Turn duckling into a Duck",
-    "turn_into_duck_text": "The duckling will be turned in one of ducks. Process will take about 2 minutes. Fee is 0.005 WAVES.",
-    "turn_into_duck_with_freegene": "Turn duckling into a Duck using free gene",
-    "turn_into_duck_with_fixgene": "Turn duckling into a Duck using fix gene",
+    "turn_into_duck": "Turn Duckling into a Duck",
+    "turn_into_duck_text": "The Duckling will be turned in one of Ducks. Process will take about 2 minutes. Fee is 0.005 WAVES.",
+    "turn_into_duck_with_freegene": "Turn Duckling into a Duck using free gene",
+    "turn_into_duck_with_fixgene": "Turn Duckling into a Duck using fix gene",
     "tags": {
         "genesis": "Genesis",
         "blacklisted": "Blacklisted"
@@ -26,22 +26,22 @@
     "blocks": {
         "free_duckling": {
             "title": "Free Duckling",
-            "text": "Free duckling which can will become NFT after first feed"
+            "text": "Free Duckling which can will become NFT after first feed"
         },
         "feeding_rules": {
             "title": "Feeding Rules",
             "steps": {
-                "0": "You need to feed your duckling to raise them into an adult genesis duck.",
+                "0": "You need to feed your Duckling to raise them into an adult genesis Duck.",
                 "1": "You can buy feed with EGGs up to a certain limit.",
                 "2": "The available feed is limited by the EGG or Share Tokens amount equivalent to what’s been earned by fighting in the last 48 hours.",
-                "3": "After you start raising your duckling, you will need to feed it every 48 hours. Otherwise, it will be losing 0.1% of growth every 24 hours."
+                "3": "After you start raising your Duckling, you will need to feed it every 48 hours. Otherwise, it will be losing 0.1% of growth every 24 hours."
             },
             "steps_bred": {
-                "0": "You need to feed your duckling to raise them into an adult duck.",
+                "0": "You need to feed your Duckling to raise them into an adult Duck.",
                 "1": "You can feed with SPICEs with no limit."
             },
             "steps_spice": {
-                "0": "You need to feed your duckling to raise them into an adult genesis duck.",
+                "0": "You need to feed your Duckling to raise them into an adult genesis Duck.",
                 "1": "You can feed with SPICEs up to a certain limit.",
                 "2": "The available feed is limited by the SPICE amount equivalent to what’s been earned by playing Duck Hunt game."
             },
@@ -63,12 +63,12 @@
         "should_be_positive": "Invalid amount of EGG, it should be positive",
         "max": "Invalid amount of EGG, to feed for more than {{maxToFeed}} please earn in the Play To earn section",
         "no_eggs": "You don't have enough EGG to feed, your current balance is {{eggBalance}}",
-        "invalid_number": "Invalid number, do not feed your duckling more than for 100%, it's very unhealthy"
+        "invalid_number": "Invalid number, do not feed your Duckling more than for 100%, it's very unhealthy"
     },
     "feed_modal": {
         "never_feed": "Was never fed and not growing",
         "fed_last_time": "Fed last time",
-        "text": "A duckling which was fed once should be fed every 4 laps, otherwise it will lose 1% every 4 laps.",
+        "text": "A Duckling which was fed once should be fed every 4 laps, otherwise it will lose 1% every 4 laps.",
         "remember": "Remember!",
         "your_earned_p1": "The number of your earned in",
         "your_earned_p2": "",
@@ -80,10 +80,10 @@
     },
     "ducklings": {
         "feed": "Feed {{ducklingName}}",
-        "create_free": "Hatch a duckling",
-        "feed_success": "You just successfully fed your duckling!",
-        "turn_into_duck_started": "The process of turning duckling into duck started! See the progress in incubator.",
-        "create_free_description": "Free duckling will get a name when you feed it",
-        "turned_into_duck": "Congratulations duckling turned into a Duck."
+        "create_free": "Hatch a Duckling",
+        "feed_success": "You just successfully fed your Duckling!",
+        "turn_into_duck_started": "The process of turning Duckling into Duck started! See the progress in incubator.",
+        "create_free_description": "Free Duckling will get a name when you feed it",
+        "turned_into_duck": "Congratulations Duckling turned into a Duck."
     }
 }

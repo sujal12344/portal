@@ -2,7 +2,7 @@ import { FC, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { generatePath } from 'react-router';
 import { AnimalType } from '$shared/types/animals';
-import { singularize } from '$shared/utils';
+import { capitalize, singularize } from '$shared/utils';
 
 import ROUTES from '$/constants/routes';
 
@@ -213,6 +213,8 @@ const RebirthGates: FC<IProps> = ({ assetId, animalType, onRebirthClaim }) => {
         }
     };
 
+    const capitalizedAnimalType = capitalize(singularize(t(`animals.${animalType.toLocaleLowerCase()}s`)));
+
     useEffect(() => {
         const fetchData = async () => {
             try {
@@ -234,9 +236,7 @@ const RebirthGates: FC<IProps> = ({ assetId, animalType, onRebirthClaim }) => {
                 setCanBeClaimed(canClaimByBlock || remaining <= 0);
 
                 if (!footerLocked) {
-                    const rebirthText = `${t('rebirth.progress', {
-                        animalType: singularize(t(`animals.${animalType.toLocaleLowerCase()}s`)),
-                    })}`;
+                    const rebirthText = `${t('rebirth.progress', { animalType: capitalizedAnimalType })}`;
                     const timer = `~${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, '0')}`;
                     setFooterText(`${rebirthText} ${timer}`);
                 }
@@ -245,7 +245,7 @@ const RebirthGates: FC<IProps> = ({ assetId, animalType, onRebirthClaim }) => {
             }
         };
         fetchData();
-    }, [assetId, userAddress, animalType, t, footerLocked]);
+    }, [assetId, userAddress, animalType, capitalizedAnimalType, t, footerLocked]);
 
     useEffect(() => {
         if (!rebirth?.finishBlock || !lastBlock || canBeClaimed) return;
@@ -259,9 +259,7 @@ const RebirthGates: FC<IProps> = ({ assetId, animalType, onRebirthClaim }) => {
         // Initialize
         setSecondsRemaining(secondsCounter);
         if (!footerLocked) {
-            const rebirthText = `${t('rebirth.progress', {
-                animalType: singularize(t(`animals.${animalType.toLocaleLowerCase()}s`)),
-            })}`;
+            const rebirthText = `${t('rebirth.progress', { animalType: capitalizedAnimalType })}`;
             const timer = `~${Math.floor(secondsCounter / 60)}:${String(secondsCounter % 60).padStart(2, '0')}`;
             setFooterText(`${rebirthText} ${timer}`);
         }
@@ -273,9 +271,7 @@ const RebirthGates: FC<IProps> = ({ assetId, animalType, onRebirthClaim }) => {
 
                 setSecondsRemaining(Math.max(secondsCounter, 0));
                 if (!footerLocked) {
-                    const rebirthText = `${t('rebirth.progress', {
-                        animalType: singularize(t(`animals.${animalType.toLocaleLowerCase()}s`)),
-                    })}`;
+                    const rebirthText = `${t('rebirth.progress', { animalType: capitalizedAnimalType })}`;
                     const timer = `~${Math.floor(secondsCounter / 60)}:${String(secondsCounter % 60).padStart(2, '0')}`;
                     setFooterText(`${rebirthText} ${timer}`);
                 }
@@ -300,13 +296,13 @@ const RebirthGates: FC<IProps> = ({ assetId, animalType, onRebirthClaim }) => {
         }, 1000);
 
         return () => clearInterval(interval);
-    }, [rebirth, lastBlock, t, animalType, assetId, canBeClaimed, footerLocked]);
+    }, [rebirth, lastBlock, t, animalType, capitalizedAnimalType, assetId, canBeClaimed, footerLocked]);
 
     const buttonText = footerLocked
         ? footerText
         : !canBeClaimed
           ? footerText
-          : t('rebirth.claim_rebirth', { animalType: singularize(t(`animals.${animalType.toLocaleLowerCase()}s`)) });
+          : t('rebirth.claim_rebirth', { animalType: capitalizedAnimalType });
 
     return (
         <>

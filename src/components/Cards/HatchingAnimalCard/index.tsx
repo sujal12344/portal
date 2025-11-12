@@ -7,6 +7,7 @@ import Title from '$/components/common/Title';
 
 import { Card } from '../Card';
 import st from './HatchingAnimalCard.module.scss';
+import { capitalize, singularize } from '$shared/utils';
 
 interface IProps {
     secondsRemaining: number;
@@ -24,6 +25,7 @@ const HatchingAnimalCard: FC<IProps> = ({
     animalType,
 }) => {
     const { t } = useTranslation();
+    const capitalizedAnimalType = capitalize(singularize(t(`animals.${animalType}`, { ns: 'translations' })));
     return (
         <>
             <Card
@@ -40,7 +42,7 @@ const HatchingAnimalCard: FC<IProps> = ({
                         <Trans
                             ns="IncubatorComponent"
                             i18nKey={'claim.claim_btn_in_progress'}
-                            values={{ animalType: t(`animals.${animalType}`).toLowerCase() }}
+                            values={{ animalType: capitalizedAnimalType }}
                         />
                     ),
                     className: st.footer,

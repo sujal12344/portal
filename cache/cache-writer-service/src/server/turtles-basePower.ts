@@ -16,7 +16,7 @@ basePowerRouter.patch('/turtles', async (req, res) => {
                 return turtlesRepository.addBasePower(turtle.assetId, calculateTurtleBasePower(turtle.genotype));
             }),
         ).then(() => {
-            console.log('All turtles base power are defined.');
+            console.log('All Turtles base power are defined.');
             console.log('Finishing base power processor.');
         });
 

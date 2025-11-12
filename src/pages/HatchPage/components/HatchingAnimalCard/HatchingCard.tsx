@@ -29,6 +29,7 @@ import turtlesService from '$/services/api/turtles';
 import { AllAnimalServices } from '$/types/animal';
 import useLastBlock from '$/hooks/blockchain/useLastBlock';
 import { ROUTES } from '$/constants';
+import { capitalize } from '$shared/utils/string';
 
 interface State {
     animalClaimedSwalOptions: null;
@@ -68,6 +69,8 @@ const HatchingCard: FC<Props> = ({ animal, setClaimedNftsId }) => {
     const animalService = animalServiceMap[animalType];
     const animalProps = ANIMAL_PROPERTIES[animalType];
 
+    const capitalizedAnimalType = capitalize(t(`animals.${animalType}`, { ns: 'translations' }));
+
     const claimTheAnimal = useEffectiveCallback(async () => {
         const { address, txId } = animal;
 
@@ -89,7 +92,7 @@ const HatchingCard: FC<Props> = ({ animal, setClaimedNftsId }) => {
             if (animalData) {
                 openSwalWrapper(SwalType.Simple, {
                     title: t(`hatching.success_message`, {
-                        animalType: t(`animals.${animalName}`, { ns: 'translations' }).toLowerCase(),
+                        animalType: capitalizedAnimalType,
                     }),
                     html: (
                         <AnimalPreview
@@ -99,7 +102,7 @@ const HatchingCard: FC<Props> = ({ animal, setClaimedNftsId }) => {
                             color={animalProps.colors}
                         />
                     ),
-                    confirmButtonText: t('check_nft') + ' ' + `${t(`animals.${animalName}`).toLowerCase()}`,
+                    confirmButtonText: t('check_nft') + ' ' + capitalizedAnimalType,
                     showDenyButton: true,
                     denyButtonText: t('close'),
                     className: 'swal-modal-footer-blue-center',

@@ -724,7 +724,7 @@ export class RewardsService {
 
             const defaultMaxCapacityPerDevice = appConfigService.getDefaultCapacityLimitPerDevice();
             if (alreadyReceivedRewards >= defaultMaxCapacityPerDevice) {
-                return false; // User not registered and don't have any ducks so you cannot open this Golden Egg
+                return false; // User not registered and don't have any Ducks so you cannot open this Golden Egg
             }
             return true;
         }

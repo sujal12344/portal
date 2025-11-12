@@ -2,22 +2,24 @@ import express from 'express';
 import type { ParsedQs } from 'qs';
 
 import {
+    BULL_COLORS,
     CANINE_COLORS,
     DUCK_COLORS,
-    FELINE_COLORS,
-    TURTLE_COLORS,
-    MUTANT_COLORS,
-    BULL_COLORS,
     EAGLE_COLORS,
+    FELINE_COLORS,
+    MUTANT_COLORS,
     possibleGenes,
+    TURTLE_COLORS,
 } from '$shared/constants';
 import { getAddress } from '$shared/domain/constants';
 import { Worlds } from '$shared/enums';
 import type { CacheApi, DuckConnections } from '$shared/types';
 import { limit } from '$shared/utils';
 
+import { getBullColor, onFarmingBulls } from '../domain/bulls';
 import { getCanineColor, onFarmingCanines } from '../domain/canines';
 import { getDruckParam, getDuckColor, getMantleId, onFarming, onVeggFarming } from '../domain/ducks';
+import { getEagleColor, onFarmingEagles } from '../domain/eagles';
 import { getFelineColor, onFarmingFelines } from '../domain/felines';
 import { getMutantColor, onFarmingMutants } from '../domain/mutants';
 import { getTurtleColor, onFarmingTurtles } from '../domain/turtles';
@@ -25,8 +27,6 @@ import cacheService from '../services/CacheService';
 import wearablesService from '../services/WearablesService';
 import * as generator from '../services/imageGenerator';
 import { render } from '../utils';
-import { getEagleColor, onFarmingEagles } from '../domain/eagles';
-import { getBullColor, onFarmingBulls } from '../domain/bulls';
 import { parseBoolean, parseString } from '../utils/parsers';
 
 const WORLD = {
@@ -56,14 +56,14 @@ const generateDucksImage = async (duckName: string, params: ParsedQs): Promise<s
     }
 
     if (parseBoolean(params.onVPerch)) {
-        // TODO: VPerches are ALWAYS pink for now, so we dont have to check if color exists in duck colors. We just say it is pink
+        // TODO: VPerches are ALWAYS pink for now, so we dont have to check if color exists in Duck colors. We just say it is pink
         // example url http://localhost:8010/api/images/DUCK-LLLLLLLL-GG.svg?onVPerch=true
         perchColor = 'P';
     }
 
     for (let k = 0; k < genotype.length; k++) {
         if (possibleGenes.indexOf(genotype[k]) === -1) {
-            throw new Error('Not existing duck genome');
+            throw new Error('Not existing Duck genome');
         }
     }
 
@@ -107,7 +107,7 @@ const generateTurtleImage = async (turtleName: string, params: ParsedQs): Promis
 
     for (let k = 0; k < genotype.length; k++) {
         if (possibleGenes.indexOf(genotype[k]) === -1) {
-            throw new Error('Not existing duck genome');
+            throw new Error('Not existing Turtle genome');
         }
     }
 
@@ -138,7 +138,7 @@ const generateCaninesImage = async (canineName: string, params: ParsedQs): Promi
 
     for (let k = 0; k < genotype.length; k++) {
         if (possibleGenes.indexOf(genotype[k]) === -1) {
-            throw new Error('Not existing duck genome');
+            throw new Error('Not existing Canine genome');
         }
     }
 
@@ -169,7 +169,7 @@ const generateFelinesImage = async (felineName: string, params: ParsedQs): Promi
 
     for (let k = 0; k < genotype.length; k++) {
         if (possibleGenes.indexOf(genotype[k]) === -1) {
-            throw new Error('Not existing duck genome');
+            throw new Error('Not existing Feline genome');
         }
     }
 
@@ -196,7 +196,7 @@ const generateMutantImage = async (mutantName: string, params: ParsedQs): Promis
 
     for (let k = 0; k < genotype.length; k++) {
         if (possibleGenes.indexOf(genotype[k].toUpperCase()) === -1) {
-            throw new Error('Not existing mutant genome');
+            throw new Error('Not existing Mutant genome');
         }
     }
 
@@ -227,7 +227,7 @@ const generateEaglesImage = async (eagleName: string, params: ParsedQs): Promise
 
     for (let k = 0; k < genotype.length; k++) {
         if (possibleGenes.indexOf(genotype[k]) === -1) {
-            throw new Error('Not existing duck genome');
+            throw new Error('Not existing Eagle genome');
         }
     }
 
@@ -259,7 +259,7 @@ const generateBullsImage = async (bullName: string, params: ParsedQs): Promise<s
 
     for (let k = 0; k < genotype.length; k++) {
         if (possibleGenes.indexOf(genotype[k]) === -1) {
-            throw new Error('Not existing duck genome');
+            throw new Error('Not existing Bull genome');
         }
     }
 

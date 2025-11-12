@@ -39,7 +39,7 @@
     "description_mutant": "Selecciona un animal obstinado de cada tipo para criar y obtener un Mutante. <br/>Como resultado de la cría, los padres se volverán estériles y no podrán reproducirse más. Si el mutante hereda 8 genes de un solo progenitor, morirá.<br/><span>Además, durante la cría, cada progenitor tiene un 10% de probabilidad de morir.</span>",
     "empty": {
         "title_no_ducks": "Aún no tienes patos.<br />Necesitas al menos 2 patos para criarlos.",
-        "title_not_enough_ducks": "No tienes suficientes ducks.<br />Necesitas al menos 2 patos para criarlos.",
+        "title_not_enough_ducks": "No tienes suficientes Ducks.<br />Necesitas al menos 2 patos para criarlos.",
         "buy": "Comprar un pato",
         "hatch": "Incubar un pato",
         "raise": "Criar un patito",
@@ -53,6 +53,6 @@
     "fix_gene_apply": "Aplicar y reclamar el {{animalType}}",
     "close": "Cerrar",
     "check_nft": "Mira tu",
-    "pomp_warning": "Applying this item will delete this duck alongside all its items and make a new one. Continue?"
+    "pomp_warning": "Applying this item will delete this Duck alongside all its items and make a new one. Continue?"
 
 }

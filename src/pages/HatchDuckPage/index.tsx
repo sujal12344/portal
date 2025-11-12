@@ -55,7 +55,7 @@ const HatchDuckPage: FC = () => {
                 .slice(0, 4);
             setBabyDucks(mostGrowthBabies);
         } catch (error) {
-            console.error('Error fetching baby ducks:', error);
+            console.error('Error fetching baby Ducks:', error);
         }
     };
 

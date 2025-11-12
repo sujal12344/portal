@@ -136,7 +136,7 @@ export interface ITurtleDetailsV2 {
     locks: NftLocks[];
     farmingParams?: {
         withdrawnAmount?: number;
-        lastCheckFarmedAmount?: number; // could have some props that turtles don't use here
+        lastCheckFarmedAmount?: number; // could have some props that Turtles don't use here
         globalFarmingPower?: number;
         stakedBefore?: boolean;
         toClaim?: number;

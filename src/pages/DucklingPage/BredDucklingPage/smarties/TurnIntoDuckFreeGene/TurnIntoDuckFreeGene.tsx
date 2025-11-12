@@ -20,6 +20,7 @@ import { showSuccessMessage } from '$/services/utils';
 
 import st from './TurnIntoDuckFreeGene.module.scss';
 import { IArtefactV2 } from '$shared/types/items';
+import { capitalize } from '$shared/utils';
 
 interface Props {
     item: IArtefactV2;
@@ -44,6 +45,8 @@ const TurnIntoDuckFreeGene = ({ item }: Props): JSX.Element | null => {
         return t('turn_into_duck_with_freegene');
     }, [cooldownIsLoading, isLoading, t, timer, timerIsFinished]);
 
+    const capitalizedAnimalType = capitalize(t(`animals.${AnimalType.DUCKS}`, { ns: 'translations' }));
+
     const turnDucklingIntoDuckFreeGene = useEffectiveCallback(async () => {
         if (txId == null || blacklisted || !timerIsFinished) {
             return;
@@ -56,9 +59,9 @@ const TurnIntoDuckFreeGene = ({ item }: Props): JSX.Element | null => {
             openSwalWrapper(SwalType.Simple, {
                 title: (
                     <Trans
-                        i18nKey={'hatching.success_message'}
-                        values={{ animalType: t('animals.duck') }}
                         ns="IncubatorComponent"
+                        i18nKey={'hatching.success_message'}
+                        values={{ animalType: capitalizedAnimalType }}
                     />
                 ),
                 html: <DuckPreview name={animalData.name} assetId={animalData.assetId} duckImg={animalImage} />,

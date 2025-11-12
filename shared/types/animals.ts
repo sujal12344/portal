@@ -213,7 +213,7 @@ export interface IAnimalDetailsV2 {
     };
     eggProduction?: string;
     basePower?: number;
-    veggBasePower?: number; // Maybe ducks never will use this interface so we can remove it.
+    veggBasePower?: number; // Maybe Ducks never will use this interface so we can remove it.
     farmingPower?: number;
 }
 

@@ -1,15 +1,15 @@
 {
     "art_lake": {
         "title": "Lake",
-        "description": "+2% to the productivity of all ducks on the farm. Can be toggled on or off."
+        "description": "+2% to the productivity of all Ducks on the farm. Can be toggled on or off."
     },
     "art_house": {
         "title": "Duck House",
-        "description": "This artefact allows you to boost the productivity of 4 selected ducks by 30%"
+        "description": "This artefact allows you to boost the productivity of 4 selected Ducks by 30%"
     },
     "art_bighouse": {
         "title": "Mega Duck House",
-        "description": "This artefact not only will boost the productivity of 10 ducks by 15% but will also serve as 10 free perches."
+        "description": "This artefact not only will boost the productivity of 10 Ducks by 15% but will also serve as 10 free perches."
     },
     "art_fixgene": {
         "title": "Fix Gene",
@@ -17,7 +17,7 @@
     },
     "art_freegene": {
         "title": "Free Gene",
-        "description": "When breeding, add a random gene of a genesis duck that can no longer be hatched. Single-use."
+        "description": "When breeding, add a random gene of a genesis Duck that can no longer be hatched. Single-use."
     },
     "art_bone": {
         "title": "Bone",
@@ -41,11 +41,11 @@
     },
     "art_mirror": {
         "title": "Splitting Mirror",
-        "description": "Single-use<br/><br/>Create an exact copy of any duck older than the Genesis generation. It gets a new number, refreshed achievements and drops the initial rarity. Cannot be used on Genesis ducks or Jackpots."
+        "description": "Single-use<br/><br/>Create an exact copy of any Duck older than the Genesis generation. It gets a new number, refreshed achievements and drops the initial rarity. Cannot be used on Genesis Ducks or Jackpots."
     },
     "art_customduck": {
         "title": "Custom Jackpot Duck",
-        "description": "We will design a duck according to your portrait or other provided references. Your custom duck will have a status of jackpot and a 100% rarity."
+        "description": "We will design a Duck according to your portrait or other provided references. Your custom Duck will have a status of jackpot and a 100% rarity."
     },
     "art_xmistl": {
         "title": "Mistletoe",
@@ -57,24 +57,24 @@
     },
     "art_xtree": {
         "title": "X-mas Tree",
-        "description": "+3% to the productivity of all ducks on the farm. Can be toggled on or off."
+        "description": "+3% to the productivity of all Ducks on the farm. Can be toggled on or off."
     },
     "art_pomp": {
         "title": "Pompadour",
-        "description": "Single-use<br/><br/>Replaces a hair gene of a chosen duck and can give it up to 100% rarity. The duck gets a new number and refreshed achievements. Can be used only on sterile ducks. Cannot be used on Genesis ducks or Jackpots.",
-        "warning": "Applying this item will delete this duck alongside all its items and make a new one. Continue?"
+        "description": "Single-use<br/><br/>Replaces a hair gene of a chosen Duck and can give it up to 100% rarity. The Duck gets a new number and refreshed achievements. Can be used only on sterile Ducks. Cannot be used on Genesis Ducks or Jackpots.",
+        "warning": "Applying this item will delete this Duck alongside all its items and make a new one. Continue?"
     },
     "art_xhat": {
         "title": "X-mas Hat",
-        "description": "Single-use<br/><br/>Adds a new unique gene to your duck and can give it a rarity up to 100%. The duck also gets a new number and refreshed achievements. Can be used only on sterile ducks. Cannot be used on Genesis ducks or Jackpots."
+        "description": "Single-use<br/><br/>Adds a new unique gene to your Duck and can give it a rarity up to 100%. The Duck also gets a new number and refreshed achievements. Can be used only on sterile Ducks. Cannot be used on Genesis Ducks or Jackpots."
     },
     "art_cape": {
         "title": "Magic Cape",
-        "description": "Can be worn by a duck. Looks enchanted but has no magic powers."
+        "description": "Can be worn by a Duck. Looks enchanted but has no magic powers."
     },
     "art_hat": {
         "title": "Quacker Hat",
-        "description": "Can be worn by a duck. Driver’s life is a harsh one but at least you’ve got a fancy duck."
+        "description": "Can be worn by a Duck. Driver’s life is a harsh one but at least you’ve got a fancy Duck."
     },
     "art_feed5": {
         "title": "Feed limit +5",
@@ -110,7 +110,7 @@
     },
     "art_cure": {
         "title": "Cure potion",
-        "description": "Cures duck's sickness"
+        "description": "Cures Duck's sickness"
     },
     "art_item_dupli": {
         "title": "Item Duplicator",
@@ -118,15 +118,15 @@
     },
     "art_tinsel": {
         "title": "Xmas tinsel",
-        "description": "Convince your ducks to instantly lay golden eggs"
+        "description": "Convince your Ducks to instantly lay golden eggs"
     },
     "art_xtinsel": {
         "title": "Xmas extreme tinsel",
-        "description": "Convince your ducks to instantly lay golden eggs"
+        "description": "Convince your Ducks to instantly lay golden eggs"
     },
     "art_stinsel": {
         "title": "Xmas super tinsel",
-        "description": "Convince your ducks to instantly lay golden eggs"
+        "description": "Convince your Ducks to instantly lay golden eggs"
     },
     "art_snowball": {
         "title": "Snowball",
@@ -138,7 +138,7 @@
     },
     "art_gift_doubl": {
         "title": "Gift Double",
-        "description": "Everything is doubled from rebirth, except for jackpots, AR glasses, and the level from ducklings, which is double in SPICE fed but not in the number of ducklings. You are going to use Gift Double when claiming the reward."
+        "description": "Everything is doubled from rebirth, except for jackpots, AR glasses, and the level from Ducklings, which is double in SPICE fed but not in the number of Ducklings. You are going to use Gift Double when claiming the reward."
     },
     "art_tophat": {
         "title": "Top Hat",
@@ -182,7 +182,7 @@
     },
     "art_xscarf": {
         "title": "X-mas Scarf",
-        "description": "+69% to a farming power of one duck"
+        "description": "+69% to a farming power of one Duck"
     },
     "art_icecream": {
         "title": "Icecream",
@@ -326,7 +326,7 @@
     },
     "art_gngr_bread": {
         "title": "Gingerbread",
-        "description": "Attracts your ducks to fly within a 1 km radius around you."
+        "description": "Attracts your Ducks to fly within a 1 km radius around you."
     },
     "art_cracker": {
         "title": "Nutcracker",
@@ -494,23 +494,23 @@
     },
     "art_fire_armour": {
         "title": "Fire Suit Armour",
-        "description": "Combine this with 4 other parts to give your duck a unique hunt bonus"
+        "description": "Combine this with 4 other parts to give your Duck a unique hunt bonus"
     },
     "art_fire_helmet": {
         "title": "Fire Suit Helmet",
-        "description": "Combine this with 4 other parts to give your duck a unique hunt bonus"
+        "description": "Combine this with 4 other parts to give your Duck a unique hunt bonus"
     },
     "art_fire_shield": {
         "title": "Fire Suit Shield",
-        "description": "Combine this with 4 other parts to give your duck a unique hunt bonus"
+        "description": "Combine this with 4 other parts to give your Duck a unique hunt bonus"
     },
     "art_fire_sword": {
         "title": "Fire Suit Sword",
-        "description": "Combine this with 4 other parts to give your duck a unique hunt bonus"
+        "description": "Combine this with 4 other parts to give your Duck a unique hunt bonus"
     },
     "art_fire_tail": {
         "title": "Fire Suit Tail",
-        "description": "Combine this with 4 other parts to give your duck a unique hunt bonus"
+        "description": "Combine this with 4 other parts to give your Duck a unique hunt bonus"
     },
     "art_mutarium_g": {
         "title": "Mutarium G",
@@ -522,7 +522,7 @@
     },
     "art_potion": {
         "title": "Potion",
-        "description": "Use this on an idle duck to reset their Farm Power"
+        "description": "Use this on an idle Duck to reset their Farm Power"
     },
     "art_cndy": {
         "title": "Candy",
@@ -546,11 +546,11 @@
     },
     "art_felcpn": {
         "title": "Feline Hatch Coupon",
-        "description": "Cheaper feline hatching"
+        "description": "Cheaper Feline hatching"
     },
     "art_cancpn": {
         "title": "Canine Hatch Coupon",
-        "description": "Cheaper canine hatching"
+        "description": "Cheaper Canine hatching"
     },
     "art_east_helmet": {
         "title": "Easter Helmet",

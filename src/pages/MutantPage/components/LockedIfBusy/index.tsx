@@ -10,6 +10,7 @@ import getUrl from '$/utils/getUrl';
 
 import { useCheckLock } from '../../hooks';
 import st from './LockedIfBusy.module.scss';
+import { capitalize, singularize } from '$shared/utils';
 
 interface IProps {
     className?: string;
@@ -24,12 +25,16 @@ const LockedIfBusy: FC<IProps> = ({ className, children }) => {
     const { pathname } = useLocation();
     const isDuck = pathname.includes('duck');
 
+    const capitalizedAnimalType = capitalize(
+        singularize(isDuck ? t('animals.ducks', { ns: 'translations' }) : t('animals.turtles', { ns: 'translations' })),
+    );
+
     if (isLocked) {
         return (
             <div className={cn(st.lockedMessage, className)}>
                 <p className={st.text}>
                     {t('main_tab.on_farming.locked.text', {
-                        animalType: isDuck ? t('animals.duck') : t('animals.turtle'),
+                        animalType: capitalizedAnimalType,
                     })}
                 </p>
 

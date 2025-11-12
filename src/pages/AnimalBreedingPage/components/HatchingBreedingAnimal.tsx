@@ -13,7 +13,7 @@ import {
 import { ANIMAL_PREFIXES } from '$shared/enums';
 import type { AssetDetails, NftName, WithRarityParams } from '$shared/types';
 import { AnimalType, HatchingAnimalsParamsNew } from '$shared/types/animals';
-import { singularize } from '$shared/utils';
+import { capitalize, singularize } from '$shared/utils';
 
 import openSwalWrapper from '$/components/common/SwalWrapper/SwalWrapper';
 import { SwalType } from '$/components/common/SwalWrapper/interface';
@@ -65,6 +65,10 @@ const HatchingBreedingAnimal: FC<Props> = ({ animal, animalType, setClaimedNftsI
         progressElement: null,
         secondsRemaining: 0,
     });
+
+    const capitalizedAnimalType = capitalize(
+        singularize(t(`animals.${animalName.toLowerCase()}`, { ns: 'translations' })),
+    );
 
     const claimTheAnimal = useEffectiveCallback(async () => {
         const { address, txId } = animal;
@@ -143,9 +147,7 @@ const HatchingBreedingAnimal: FC<Props> = ({ animal, animalType, setClaimedNftsI
             if (animalData) {
                 openSwalWrapper(SwalType.Simple, {
                     title: t('hatching_success_message', {
-                        animalType: singularize(
-                            t(`animals.${animalName.toLowerCase()}`, { ns: 'translations' }),
-                        ).toLowerCase(),
+                        animalType: capitalizedAnimalType,
                     }),
                     html: (
                         <AnimalPreview
@@ -157,7 +159,7 @@ const HatchingBreedingAnimal: FC<Props> = ({ animal, animalType, setClaimedNftsI
                             diedParents={diedParents}
                         />
                     ),
-                    confirmButtonText: t('check_nft') + ' ' + `${t(`animals.${animalName.toLowerCase()}`)}`,
+                    confirmButtonText: t('check_nft') + ' ' + capitalizedAnimalType,
                     showDenyButton: true,
                     denyButtonText: t('close'),
                     className: 'swal-modal-footer-blue-center',

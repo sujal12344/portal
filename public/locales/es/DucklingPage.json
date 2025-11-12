@@ -81,7 +81,7 @@
         "feed": "Alimentar {{ducklingName}}",
         "create_free": "Incubar un patitos",
         "feed_success": "¡Acabas de alimentar exitosamente a tu patitos!",
-        "turn_into_duck_started": "¡Comenzó el proceso de convertir un patitos en duck! Vea el progreso en incubadora.",
+        "turn_into_duck_started": "¡Comenzó el proceso de convertir un patitos en Duck! Vea el progreso en incubadora.",
         "create_free_description": "El patitos gratis recibirá un nombre cuando lo alimentes",
         "turned_into_duck": "Felicidades patitos ha sido convertido en Duck."
     }

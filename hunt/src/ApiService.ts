@@ -6,10 +6,10 @@ import type { ApiDuck, ApiDuckEntity, ApiDuckV2 } from './config/types';
 import { ONE_MINUTE } from './constants';
 import { isPortTaken } from './domain/net';
 import CacheMap from './structures/CacheMap';
-import type { CachedMarketplace, IDuckDetailsV2, ITurtleDetailsV2, DuckProps, KnownAddress } from './types';
-import { isDevEnv, log, singleton, toRecord } from './utils';
-import { RequestException, BackendException } from './structures/exceptions';
+import { BackendException, RequestException } from './structures/exceptions';
+import type { CachedMarketplace, DuckProps, IDuckDetailsV2, ITurtleDetailsV2, KnownAddress } from './types';
 import { DuckDetails } from './types/ducks';
+import { isDevEnv, log, singleton, toRecord } from './utils';
 
 const BACKEND_URL = configService.getValue('BACKEND_URL');
 const CACHE_READER_URL = configService.getValue('CACHE_READER_URL');
@@ -179,7 +179,7 @@ export class ApiService {
 
             return data;
         } catch (e) {
-            log('[ERROR][GET LOCKED DUCKS DATA]', e);
+            log('[ERROR][GET LOCKED TURTLES DATA]', e);
             return null;
         }
     }
@@ -208,7 +208,7 @@ export class ApiService {
 
             return toRecord(data, ({ assetId }) => assetId);
         } catch (e) {
-            log('[ERROR][GET LOCKED DUCKS DATA]', e);
+            log('[ERROR][GET DUCKS PROPS DATA]', e);
             return null;
         }
     }
@@ -298,7 +298,7 @@ export class ApiService {
 
             return data;
         } catch (e) {
-            log('[ERROR][GET LOCKED DUCKS DATA]', e);
+            log('[ERROR][GET LOCKED TURTLES DATA]', e);
             return null;
         }
     }

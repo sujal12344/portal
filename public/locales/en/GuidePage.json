@@ -5,23 +5,23 @@
             "text": "The Arkimals Metaverse features unique NFT animals: Ducks, Turtles, Canines, and Felines. Ducks are the main characters, valued for their rarity, farming power, and abilities. Turtles are adorable pets that generate SPICE tokens. Canines and Felines serve as collectibles, offering both passive and active income through their farming power.",
             "links": {
                 "about_ducks": {
-                    "title": "Everything about ducks",
+                    "title": "Everything about Ducks",
                     "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-ducks"
                 },
                 "about_turtles": {
-                    "title": "Everything about turtles",
+                    "title": "Everything about Turtles",
                     "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-turtles"
                 },
                 "about_canines": {
-                    "title": "Everything about canines",
+                    "title": "Everything about Canines",
                     "link": "https://waves-ducks-1.gitbook.io/guides/canines"
                 },
                 "about_felines": {
-                    "title": "Everything about felines",
+                    "title": "Everything about Felines",
                     "link": "https://waves-ducks-1.gitbook.io/guides/felines"
                 },
                 "about_eagles": {
-                    "title": "Everything about eagles",
+                    "title": "Everything about Eagles",
                     "link": "https://waves-ducks-1.gitbook.io/guides/eagles"
                 }
             }
@@ -42,14 +42,14 @@
         },
         "monetization": {
             "title": "3. Monetization Strategies",
-            "text": "Once you get yourself a strong duck, you will have several monetization strategies.",
+            "text": "Once you get yourself a strong Duck, you will have several monetization strategies.",
             "links": {
                 "produce_eggs": {
                     "title": "Farming: how to produce EGGs",
                     "link": "https://help.wavesducks.com/en/articles/5824780-farming-how-to-produce-eggs"
                 },
                 "sell_duck": {
-                    "title": "Marketplace: how to sell a duck",
+                    "title": "Marketplace: how to sell a Duck",
                     "link": "https://waves-ducks-1.gitbook.io/guides/marketplace-how-to-trade-ducks-for-waves"
                 },
                 "duck_hunt": {
@@ -59,20 +59,20 @@
         },
         "ducklings": {
             "title": "4. Ducklings",
-            "text": "A duckling lets you raise a valuable NFT duck with less EGG than through direct purchase. You will also need the duckling to participate in some games. You get it for free, but once started, the duckling needs to be fed every 48 hours. You can buy feed only for tokens that you earned while playing.",
+            "text": "A Duckling lets you raise a valuable NFT Duck with less EGG than through direct purchase. You will also need the Duckling to participate in some games. You get it for free, but once started, the Duckling needs to be fed every 48 hours. You can buy feed only for tokens that you earned while playing.",
             "buttons": {
                 "hatch": "Hatch a Duckling"
             },
             "links": {
                 "grow_duck": {
-                    "title": "How to grow a duck from a chick",
+                    "title": "How to grow a Duck from a chick",
                     "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-ducks/incubator-how-to-hatch-a-duckling-and-grow-adult-nft-duck"
                 }
             }
         },
         "playAndEarn": {
             "title": "5. Play and earn",
-            "text": "Arkimals Metaverse is a sprawling network of virtual worlds based on a unique NFT collection of funky Duck images. Acquire, develop and monetize your duck characters in different ways or get started absolutely free to receive real rewards in multiple play-to-earn modes.",
+            "text": "Arkimals Metaverse is a sprawling network of virtual worlds based on a unique NFT collection of funky Duck images. Acquire, develop and monetize your Duck characters in different ways or get started absolutely free to receive real rewards in multiple play-to-earn modes.",
             "links": {
                 "duck_paper": {
                     "title": "Duck Paper 2.0",
@@ -101,7 +101,7 @@
         "metaverse": {
             "main_token": {
                 "title": "EGG / Main token",
-                "text": "You need it to hatch or buy ducks, items, or invest in collective farms. Purchasable with a bank card or crypto, EGG can also be acquired as rewards in Metaverse or during marketing rounds."
+                "text": "You need it to hatch or buy Ducks, items, or invest in collective farms. Purchasable with a bank card or crypto, EGG can also be acquired as rewards in Metaverse or during marketing rounds."
             },
             "transaction_token": {
                 "title": "WAVES / Transaction token",
@@ -132,17 +132,17 @@
             "farming": {
                 "title": "Farming",
                 "value": "up to {{price}} EGG/mo",
-                "text": "Place the duck on a perch and get EGGs. The cost of the perch is 1 EGG. The farming power depends on rarity."
+                "text": "Place the Duck on a perch and get EGGs. The cost of the perch is 1 EGG. The farming power depends on rarity."
             },
             "metaverse": {
                 "title": "Metaverse",
                 "value": "up to {{price}} CF/mo",
-                "text": "Rent out or play with your duck as the main character in one of the Metaverse’s games and get rewards."
+                "text": "Rent out or play with your Duck as the main character in one of the Metaverse’s games and get rewards."
             },
             "trade": {
                 "title": "Trade",
                 "value": "up to 140 EGG",
-                "text": "The price and demand for a duck depend on its genes, rarity, breeding ability, and unlocked achievements."
+                "text": "The price and demand for a Duck depend on its genes, rarity, breeding ability, and unlocked achievements."
             }
         },
         "collective_farms": {
@@ -154,7 +154,7 @@
             "info": "Farm APY can change trough time in both direction. Some farms can have longterm strategy that possibly affect they current numbers."
         },
         "hunt": {
-            "play_hunt": "Put your duck in Duck Hunt by equipping it with AR glasses. Ducks in Duck Hunt will lay golden eggs.",
+            "play_hunt": "Put your Duck in Duck Hunt by equipping it with AR glasses. Ducks in Duck Hunt will lay golden eggs.",
             "catch_eggs": "When you get close enough, grab the golden eggs. The eggs will give you rewards and increase your hunt experience, providing powerful boosts to enhance your hunting!"
         }
     }

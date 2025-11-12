@@ -11,8 +11,8 @@
     },
     "tooltips": {
         "put_on_farming": "Put your {{animal}} into farming and earn {{asset}} passively.",
-        "play_hunt": "By adding AR Glasses to your duck, it will be able to play Hunt and open golden eggs with various rewards.",
-        "play_wars": "With a mantle, your duck will be able to play our card game, Duck Wars, and you will farm vEggs, which are coupons in our game.",
+        "play_hunt": "By adding AR Glasses to your Duck, it will be able to play Hunt and open golden eggs with various rewards.",
+        "play_wars": "With a mantle, your Duck will be able to play our card game, Duck Wars, and you will farm vEggs, which are coupons in our game.",
         "burn_on_rebirth": "You can burn your {{animal}} in Rebirth to obtain one of the various available rewards. With enough luck, even a jackpot.",
         "mutant_genes": "{{gene}} means {{letter}} gene from {{animal}}",
         "text": {
@@ -37,7 +37,7 @@
         },
         "egg": {
             "title": "This is EGG",
-            "text_1": "It is the main token of the Arkimals Metaverse. With the EGG, you are able to buy ducklings and turtles, breed your Arkimals, buy items used for farming, among many other things.",
+            "text_1": "It is the main token of the Arkimals Metaverse. With the EGG, you are able to buy Ducklings and Turtles, breed your Arkimals, buy items used for farming, among many other things.",
             "text_2": "Current price is"
         },
         "vegg": {
@@ -60,11 +60,11 @@
         },
         "duck": {
             "title": "The Duck",
-            "text_1": "The duck is the center of the Arkimals Metaverse. You will need it to perform almost every action on the platform. Each duck has a name and a serial number."
+            "text_1": "The Duck is the center of the Arkimals Metaverse. You will need it to perform almost every action on the platform. Each Duck has a name and a serial number."
         },
         "turtle": {
             "title": "The Turtle",
-            "text_1": "Turtles are the main producers of spice, by placing them on a beach you can get spice to feed ducklings. <br/><br/> Different from the others, turtles have no rarity"
+            "text_1": "Turtles are the main producers of spice, by placing them on a beach you can get spice to feed Ducklings. <br/><br/> Different from the others, Turtles have no rarity"
         },
         "canine": {
             "title": "The Canine",
@@ -81,7 +81,7 @@
         "mutant": {
             "title": "The Mutant",
             "text_1": "Mutants are special animals, the offspring of two distinct obstinated Arkimals. Their genes consist of 16 characters, where the odd positions indicate from whom the gene was inherited, and the even positions represent the inherited gene itself. <br/><br/> Mutants can obtain different assets depending on who their parents are.",
-            "text_2": "Additionally, mutants cannot breed, and for this reason, they do not have a generation either."
+            "text_2": "Additionally, Mutants cannot breed, and for this reason, they do not have a generation either."
         },
         "genotype": {
             "title": "The Genotype",
@@ -112,8 +112,8 @@
         },
         "rarity": {
             "title": "Rarity",
-            "text_1": "An indicator of Arkimal uniqueness. For example, an eagle with 4% rarity means that there are a lot of eagles with the same gene set. The rarer the eagle, the higher its value in all aspects of the game.",
-            "text_2": "However, it’s not a fixed value. When an eagle with the same genes appears, your eagle’s rarity decreases. Therefore, your mission is to get an Arkimal with the most unique gene set of all."
+            "text_1": "An indicator of Arkimal uniqueness. For example, an Eagle with 4% rarity means that there are a lot of Eagles with the same gene set. The rarer the Eagle, the higher its value in all aspects of the game.",
+            "text_2": "However, it’s not a fixed value. When an Eagle with the same genes appears, your Eagle’s rarity decreases. Therefore, your mission is to get an Arkimal with the most unique gene set of all."
         },
         "breedability": {
             "title": "Breedability",
@@ -122,7 +122,7 @@
         },
         "how_to_breed_1": {
             "title": "How to Breed?",
-            "text": "Let’s say you have two ducks that “can be bred” and you urgently need a new one. So, how does the breeding happen?"
+            "text": "Let’s say you have two Ducks that “can be bred” and you urgently need a new one. So, how does the breeding happen?"
         },
         "how_to_breed_2": {
             "duckling": "Duckling"
@@ -138,20 +138,20 @@
         },
         "duckling": {
             "title": "The Duckling",
-            "text_1": "A duckling can be raised into an NFT duck after you provide feed equal to 100 SPICE.",
-            "text_2": "When the duckling will reach 100% growth level, you will be able to turn it into a duck. As a result, you will get a duck of genesis generation, which you can use for breeding, farming EGG, in Metaverse games, and also exchange for WAVES in the marketplace."
+            "text_1": "A Duckling can be raised into an NFT Duck after you provide feed equal to 100 SPICE.",
+            "text_2": "When the Duckling will reach 100% growth level, you will be able to turn it into a Duck. As a result, you will get a Duck of genesis generation, which you can use for breeding, farming EGG, in Metaverse games, and also exchange for WAVES in the marketplace."
         },
         "new_duck": {
             "duckling": "Duckling",
             "duck": "Genesis Generation Duck"
         },
         "how_to_use_duck_1": {
-            "title": "So, you raised your duckling into a duck, what's next?",
+            "title": "So, you raised your Duckling into a Duck, what's next?",
             "text_1": "Raised Duck belongs to a higher generation than it’s parents and receives combination of parents’ genes. The Duck is unique, with a rarity of 100% and an ability to breed."
         },
         "how_to_use_duck_2": {
             "title": "So, how to use your Duck?",
-            "text": "Once you have your duck, you can take several routes: from passive to active income"
+            "text": "Once you have your Duck, you can take several routes: from passive to active income"
         },
         "quests": {
             "title": "Let's do some quests?",
@@ -186,10 +186,10 @@
                 },
                 "missing": {
                     "title": "Check your progress:",
-                    "duck": "Pet a duck",
-                    "turtle": "Pet a turtle",
-                    "canine": "Pet a canine",
-                    "feline": "Pet a feline"
+                    "duck": "Pet a Duck",
+                    "turtle": "Pet a Turtle",
+                    "canine": "Pet a Canine",
+                    "feline": "Pet a Feline"
                 },
                 "placeholder": "address here",
                 "finished_task_placeholder": "You already finished this quest!",
@@ -201,17 +201,17 @@
                 "instructions": "Buy the following items below:",
                 "instructions_reward": "For each purchase, you will spend 0.01 vEGG and earn 0.012 vEGG as a reward!",
                 "items": {
-                    "ducks": "1 Perch for the ducks",
-                    "turtles": "1 Beach for the turtles",
-                    "canines": "1 Docking for the canines",
-                    "felines": "1 Battleground for the felines"
+                    "ducks": "1 Perch for the Ducks",
+                    "turtles": "1 Beach for the Turtles",
+                    "canines": "1 Docking for the Canines",
+                    "felines": "1 Battleground for the Felines"
                 },
                 "buy": "Buy",
                 "successfully_bought": "You have successfully bought a {{stakingItem}}!"
             },
             "third_quest": {
-                "title": "Let's get a duckling",
-                "description": "Now that you have a perch, let's get a duckling, so you can turn it into a duck to put it in farming and generate eggs!",
+                "title": "Let's get a Duckling",
+                "description": "Now that you have a perch, let's get a Duckling, so you can turn it into a Duck to put it in farming and generate eggs!",
                 "description_reward": "Buy the Duckling for 0.04 vEGG and earn 0.1 vEGG as a reward!",
                 "buy_duckling": "Buy Duckling"
             }

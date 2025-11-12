@@ -30,7 +30,7 @@
     "send_duck_buck_success": "El pato se devolvió exitosamente",
     "modal": {
         "title": "Garantía de alquiler",
-        "description1": "Para protegerte contra los tramposos, para alquilar un duck, debes dejar un depósito de {{fee}} EGG.",
+        "description1": "Para protegerte contra los tramposos, para alquilar un Duck, debes dejar un depósito de {{fee}} EGG.",
         "description2": "Este depósito le será devuelto al final del contrato de arrendamiento, a menos que se descubra que su cuenta está haciendo trampa.",
         "submit": "Depositar {{fee}} EGG",
         "continue": "Continuar",

@@ -12,6 +12,7 @@ import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
 import { showSuccessMessage } from '$/services/utils';
 import showError from '$/utils/showError';
+import { capitalize, singularize } from '$shared/utils';
 
 const useInvokeUnstake = (animalId: animalId, animalType: AnimalType) => {
     const { authType } = useAuth();
@@ -42,12 +43,16 @@ const useOnFarmingHandlers = (animalType: AnimalType, refetch: () => void): (() 
     const { t } = useTranslation('AnimalPage');
     const invokeUnstake = useInvokeUnstake(nftId, animalType);
 
+    const capitalizedAnimalType = capitalize(
+        singularize(t(`animals.${animalType.toLowerCase()}`, { ns: 'translations' })),
+    );
+
     return useEffectiveCallback(async () => {
         try {
             await invokeUnstake();
             refetch();
             showSuccessMessage(t, `main_tab.on_farming.removed_from_farming`, {
-                animalType: t(`animals.${animalType.toLowerCase()}`, { ns: 'translations' }).toLowerCase(),
+                animalType: capitalizedAnimalType,
             });
         } catch (err) {
             showError(err, t);

@@ -28,11 +28,11 @@ import {
 import reachGoal from '$/utils/reachGoal';
 
 import { AnimalType } from '$shared/types/animals';
+import { ProviderKeeper } from '@waves/provider-keeper';
+import ducksService from '../api/ducks';
 import mutantsFarmingService from '../api/mutants-farming';
 import AuthDataSignStore from './AuthDataSignStore';
 import typeHouse from './utils/utils';
-import { ProviderKeeper } from '@waves/provider-keeper';
-import ducksService from '../api/ducks';
 import { ARKIMALS_BRIDEGE_TX_FEE } from './constants';
 
 const PETE_ASSET_ID = getAssetID('PETE');
@@ -3322,7 +3322,7 @@ class AuthenticationService {
     };
 
     usePotion = async (authType, animalId: duckId, type, artefactId, potionFee) => {
-        //typing as duckId because for now only works for ducks.
+        //typing as duckId because for now only works for Ducks.
         const txOptions = {
             dApp: DUCK_FARMING_DAPP_ADDRESS,
             call: {
@@ -3532,7 +3532,7 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
-    //Currently this only works for eagles.
+    //Currently this only works for Eagles.
     copyNFT = async (authType, animalId: animalId, artefactId: assetId, extraFee, nftType: ANIMAL_PREFIXES) => {
         const txOptions = {
             dApp: this.dappAnimalBreeder[nftType].dapp,
@@ -4028,7 +4028,7 @@ class AuthenticationService {
         return this.signer[authType].cancelLease(txOptions).broadcast();
     };
 
-    //TODO; horrible piece of code, assuming if its not a turtle or mutant that it is a duck.
+    //TODO; horrible piece of code, assuming if its not a Turtle or Mutant that it is a Duck.
     private getMarketSignData = async (assetId: string, animalType?: AnimalType) => {
         let assetData;
 
@@ -4040,8 +4040,8 @@ class AuthenticationService {
 
         /* REFACTOR: there's 3 options to follow:
         1 - change these scan calls to another thing more performant.
-        2 - add felines and canines to these signs.
-        3 - erase turtles and mutants if this should be needed only for strategy filters.
+        2 - add Felines and Canines to these signs.
+        3 - erase Turtles and Mutants if this should be needed only for strategy filters.
     */
 
         let signData;

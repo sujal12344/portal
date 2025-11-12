@@ -8,6 +8,7 @@ import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
 import filtersAtom, { DEFAULT_FILTERS } from '../../state/filters';
 import st from './EmptyIssue.module.scss';
+import { capitalize } from '$shared/utils';
 
 const EmptyIssue = ({ animalType }: { animalType: string }): JSX.Element => {
     const navigate = useNavigate();
@@ -21,10 +22,12 @@ const EmptyIssue = ({ animalType }: { animalType: string }): JSX.Element => {
         setFilters(DEFAULT_FILTERS);
     });
 
+    const capitalizedAnimalType = capitalize(t(`animals.${animalType}`, { ns: 'translations' }));
+
     return (
         <div className={st.emptyIssue}>
             <Title className={st.text}>
-                {t('empty_issue_animals', { animalType })}
+                {t('empty_issue_animals', { animalType: capitalizedAnimalType })}
                 <br />
                 {t('reset_filters_text')}
             </Title>

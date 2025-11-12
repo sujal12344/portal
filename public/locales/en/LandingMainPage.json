@@ -9,7 +9,7 @@
             "welcome": "Welcome to Arkimals",
             "sub": "Build your unique animal empire"
         },
-        "description": "Join thousands of players in the ultimate Arkimals NFT gaming experience. Collect diverse creatures from ducks to eagles, breed powerful combinations, and battle your way to victory while earning real rewards.",
+        "description": "Join thousands of players in the ultimate Arkimals NFT gaming experience. Collect diverse creatures from Ducks to Eagles, breed powerful combinations, and battle your way to victory while earning real rewards.",
         "stats": {
             "accounts_registered": "Accounts Registered",
             "arkimals_minted": "Arkimals Minted",
@@ -32,39 +32,39 @@
     },
     "duck_empire": {
         "title": "Grow your Duck Empire",
-        "text": "Learn the intricacies of the duck economy, acquire, evolve and monetize your ducks using various strategies",
+        "text": "Learn the intricacies of the Duck economy, acquire, evolve and monetize your Ducks using various strategies",
         "items": {
             "farming": {
                 "title": "Send to Farming",
                 "yellow": "up to {{eggProduction}} EGG/mo",
-                "text": "Buy or breed ducks, put them on perches and create a stable income flow for your farm"
+                "text": "Buy or breed Ducks, put them on perches and create a stable income flow for your farm"
             },
             "metaverse": {
                 "title": "Rent to Metaverse",
                 "yellow": "up to 10.8 CF/mo",
-                "text": "Let other players use your duck in one of the Metaverse games and get your share after they win"
+                "text": "Let other players use your Duck in one of the Metaverse games and get your share after they win"
             },
             "breed": {
                 "title": "Breed&Trade",
                 "yellow": "up to 140 EGG",
-                "text": "Master breeding, get strong ducks and sell them on the marketplace"
+                "text": "Master breeding, get strong Ducks and sell them on the marketplace"
             }
         },
         "button": "Try your economic genius"
     },
     "play_and_earn": {
         "title": "Play and Earn",
-        "text": "Start for free to receive rewards in multiple play-and-earn modes, where ducks are the main сharacters"
+        "text": "Start for free to receive rewards in multiple play-and-earn modes, where Ducks are the main сharacters"
     },
     "raise_duckling": {
-        "title": "Raise duckling",
-        "text": "Spend what you earn by playing wisely — feed the duckling and grow it into a full-fledged adult duck",
+        "title": "Raise Duckling",
+        "text": "Spend what you earn by playing wisely — feed the Duckling and grow it into a full-fledged adult Duck",
         "items": {
             "amount": {
-                "text": "Amount needed to grow duckling into duck"
+                "text": "Amount needed to grow Duckling into Duck"
             },
             "price": {
-                "text": "Average price for a genesis duck on the market"
+                "text": "Average price for a genesis Duck on the market"
             },
             "speed": {
                 "title": "6 weeks",
@@ -86,7 +86,7 @@
     },
     "in_game": {
         "title": "In-game numbers",
-        "c1": "The most<br/>expensive duck",
+        "c1": "The most<br/>expensive Duck",
         "c2": "Monthly sales<br/>volume",
         "c3": "EGG to<br/>USD rate",
         "c4": "Total collective<br/>farms investors",

@@ -6,7 +6,7 @@ import { generatePath, useNavigate } from 'react-router';
 import { ANIMAL_PROPERTIES } from '$shared/constants';
 import { ANIMAL_PREFIXES } from '$shared/enums';
 import { AnimalType } from '$shared/types/animals';
-import { split } from '$shared/utils';
+import { capitalize, singularize, split } from '$shared/utils';
 
 import Button from '$/components/common/Button';
 import Modal from '$/components/common/Modal';
@@ -149,6 +149,10 @@ const ApplyFixGeneModalContent = ({ activeBreedingTx, animalHatchedId, animalTyp
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [activeBreedingTx, shuffleResultGene]);
 
+    const capitalizedAnimalType = capitalize(
+        singularize(t(`animals.${animalTypeTranslation}`, { ns: 'translations' })),
+    );
+
     const applyFixGene = useEffectiveCallback(async () => {
         const parent = fromParent === 0 ? 1 : 2;
 
@@ -181,7 +185,7 @@ const ApplyFixGeneModalContent = ({ activeBreedingTx, animalHatchedId, animalTyp
                 setOpenFixGeneModal(false);
                 openSwalWrapper(SwalType.Simple, {
                     title: t('hatching_success_message', {
-                        animalType: t(`animals.${animalTypeTranslation}`).toLowerCase(),
+                        animalType: capitalizedAnimalType,
                     }),
                     html: (
                         <AnimalPreview
@@ -192,7 +196,7 @@ const ApplyFixGeneModalContent = ({ activeBreedingTx, animalHatchedId, animalTyp
                             description={animalData.description}
                         />
                     ),
-                    confirmButtonText: t('check_nft') + ' ' + `${t(`animals.${animalTypeTranslation}`).toLowerCase()}`,
+                    confirmButtonText: t('check_nft') + ' ' + capitalizedAnimalType,
                     showDenyButton: true,
                     denyButtonText: t('close'),
                     className: 'swal-modal-footer-blue-center',
@@ -212,7 +216,7 @@ const ApplyFixGeneModalContent = ({ activeBreedingTx, animalHatchedId, animalTyp
 
             setIsLoading(false);
             showSuccessMessage(t, 'hatching_success_message', {
-                animalType: t(`animals.${animalTypeTranslation.toLowerCase()}`, { ns: 'translations' }),
+                animalType: capitalizedAnimalType,
             });
         } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
@@ -283,7 +287,7 @@ const ApplyFixGeneModalContent = ({ activeBreedingTx, animalHatchedId, animalTyp
                         setIsShown(true);
                     }}
                 >
-                    {t('fix_gene_apply', { animalType: animalType.toLowerCase() })}
+                    {t('fix_gene_apply', { animalType: capitalizedAnimalType })}
                 </Button>
                 <div className="modal show" style={{ display: 'block', position: 'initial', zIndex: 9999 }}>
                     <Modal isShown={isShown} onClose={onClose} overlayClassName={classes.modal}>

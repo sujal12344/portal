@@ -14,6 +14,7 @@ import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
 import ducksService from '$/services/api/ducks';
 import { duckPageRefetchAtom } from '$/pages/DuckPage/config';
 import { useSetRecoilState } from 'recoil';
+import { capitalize } from '$shared/utils';
 
 const useInvokeUnstake = (duckId: duckId) => {
     const { authType } = useAuth();
@@ -53,12 +54,14 @@ const useOnFarmingHandlers = (): (() => Promise<void>) => {
     const invokeUnstake = useInvokeUnstake(nftId);
     const setTs = useSetRecoilState(duckPageRefetchAtom);
 
+    const capitalizedAnimalType = capitalize(t(`animals.ducks`, { ns: 'translations' }));
+
     return useEffectiveCallback(async () => {
         try {
             await invokeUnstake();
             setTs(Date.now());
             showSuccessMessage(t, `main_tab.on_farming.removed_from_farming`, {
-                animalType: t(`animals.duck`, { ns: 'translations' }).toLowerCase(),
+                animalType: capitalizedAnimalType,
             });
         } catch (err) {
             showError(err, t);
