@@ -48,7 +48,7 @@ const useMakeABidHandlers = ({
                 nftId,
                 Number(bid) * WAVES_DECIMALS,
                 data.currency !== 'WAVES',
-                AnimalType.DUCKS,
+                animalType,
             );
 
             await waitForTransaction();

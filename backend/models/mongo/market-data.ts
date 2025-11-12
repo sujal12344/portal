@@ -1,4 +1,5 @@
-import mongoose, { Schema, Document } from 'mongoose';
+import { Schema, Document } from 'mongoose';
+import { cacheMongoose } from './index';
 
 /**
  * Interface matching Python marketdata collection schema
@@ -55,7 +56,7 @@ MarketDataSchema.index({
     timestamp: -1,
 });
 
-export const MarketDataModel = mongoose.model<IMarketDataDocument>(
+export const MarketDataModel = cacheMongoose.model<IMarketDataDocument>(
     'MarketData',
     MarketDataSchema,
     'marketdata', // Explicit collection name

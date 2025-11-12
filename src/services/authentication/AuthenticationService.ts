@@ -851,13 +851,13 @@ class AuthenticationService {
             dappArgs = [
                 { type: 'string', value: functionToCall },
                 ...dappArgs,
-                { type: 'boolean', value: marketSignData.achievement },
-                { type: 'boolean', value: marketSignData.canbreed },
-                { type: 'string', value: marketSignData.genes },
-                { type: 'integer', value: marketSignData.price },
-                { type: 'integer', value: marketSignData.rarity },
-                { type: 'integer', value: marketSignData.timestamp },
-                { type: 'string', value: marketSignData.signature },
+                { type: 'boolean', value: Boolean(marketSignData.achievement) },
+                { type: 'boolean', value: Boolean(marketSignData.canbreed) },
+                { type: 'string', value: marketSignData.genes || '' },
+                { type: 'integer', value: marketSignData.price || 0 },
+                { type: 'integer', value: marketSignData.rarity || 0 },
+                { type: 'integer', value: marketSignData.timestamp || Date.now() },
+                { type: 'string', value: marketSignData.signature || '' },
             ];
             functionToCall = 'callMarketplaceProxy';
         }
@@ -902,13 +902,13 @@ class AuthenticationService {
                 { type: 'integer', value: 0 },
                 dappArgs[0],
                 { type: 'string', value: '' },
-                { type: 'boolean', value: marketSignData.achievement },
-                { type: 'boolean', value: marketSignData.canbreed },
-                { type: 'string', value: marketSignData.genes },
-                { type: 'integer', value: marketSignData.price },
-                { type: 'integer', value: marketSignData.rarity },
-                { type: 'integer', value: marketSignData.timestamp },
-                { type: 'string', value: marketSignData.signature },
+                { type: 'boolean', value: Boolean(marketSignData.achievement) },
+                { type: 'boolean', value: Boolean(marketSignData.canbreed) },
+                { type: 'string', value: marketSignData.genes || '' },
+                { type: 'integer', value: marketSignData.price || 0 },
+                { type: 'integer', value: marketSignData.rarity || 0 },
+                { type: 'integer', value: marketSignData.timestamp || Date.now() },
+                { type: 'string', value: marketSignData.signature || '' },
             ];
             functionToCall = 'callMarketplaceProxy';
         }
@@ -1005,13 +1005,13 @@ class AuthenticationService {
                     { type: 'integer', value: 0 },
                     { type: 'string', value: auctionId },
                     { type: 'string', value: '' },
-                    { type: 'boolean', value: marketSignData.achievement },
-                    { type: 'boolean', value: marketSignData.canbreed },
-                    { type: 'string', value: marketSignData.genes },
-                    { type: 'integer', value: marketSignData.price },
-                    { type: 'integer', value: marketSignData.rarity },
-                    { type: 'integer', value: marketSignData.timestamp },
-                    { type: 'string', value: marketSignData.signature },
+                    { type: 'boolean', value: Boolean(marketSignData.achievement) },
+                    { type: 'boolean', value: Boolean(marketSignData.canbreed) },
+                    { type: 'string', value: marketSignData.genes || '' },
+                    { type: 'integer', value: marketSignData.price || 0 },
+                    { type: 'integer', value: marketSignData.rarity || 0 },
+                    { type: 'integer', value: marketSignData.timestamp || Date.now() },
+                    { type: 'string', value: marketSignData.signature || '' },
                 ],
             },
             payment: payment([
@@ -4050,7 +4050,7 @@ class AuthenticationService {
             const genes = assetData.name.split('-')[1];
             const marketData = (
                 await axios.get(
-                    `${API_URL}/api/v2/market/signature?rarities=${assetData.rarity}&canbreed=${assetData.canBreed}&achievement=${achievements}&genes=${genes}`,
+                    `${API_URL}/v2/market/signature?rarities=${assetData.rarity}&canbreed=${assetData.canBreed}&achievement=${achievements}&genes=${genes}`,
                 )
             ).data;
             signData = marketData.signData;
@@ -4058,7 +4058,7 @@ class AuthenticationService {
         } else if (this.isTurtle(assetData.name)) {
             const marketData = (
                 await axios.get(
-                    `${API_URL}/api/v2/market/turtle/signature?rarities=${assetData.basePower}&canbreed=${assetData.canBreed}`,
+                    `${API_URL}/v2/market/turtle/signature?rarities=${assetData.basePower}&canbreed=${assetData.canBreed}`,
                 )
             ).data;
             signData = { ...marketData.signData, achievement: false, genes: '' };
@@ -4066,7 +4066,7 @@ class AuthenticationService {
         } else if (this.isMutant(assetData?.assetDetails?.description)) {
             const marketData = (
                 await axios.get(
-                    `${API_URL}/api/v2/market/mutant/signature?rarities=${mutantsFarmingService.addMutantsFarmPower(
+                    `${API_URL}/v2/market/mutant/signature?rarities=${mutantsFarmingService.addMutantsFarmPower(
                         assetData.assetDetails.description,
                     )}&canbreed=${assetData.canBreed}`,
                 )
@@ -4074,8 +4074,8 @@ class AuthenticationService {
             signData = { ...marketData.signData, achievement: false, genes: '' };
             signData.signature = marketData.signature;
         } else {
-            const marketData = (await axios.get(`${API_URL}/api/v2/market/items/signature?item=${assetData.name}`))
-                .data;
+            const marketData = (await axios.get(`${API_URL}/v2/market/items/signature?item=${assetData.name}`)).data;
+
             signData = {
                 achievement: false,
                 canbreed: false,
