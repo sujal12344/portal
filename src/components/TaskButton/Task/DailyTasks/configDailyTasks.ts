@@ -122,9 +122,16 @@ const configDailyTasks: ITaskConfig[] = [
         reward: 0,
     },
     {
-        name: 'WEARITEM_5',
+        name: 'WEARITEM_1',
         total: 1,
-        translationKey: 'tasks.daily_tasks.wearitem',
+        translationKey: 'tasks.daily_tasks.wearitem_1',
+        textSize: 'medium' as TextSize,
+        reward: 0,
+    },
+    {
+        name: 'WEARITEM_5',
+        total: 5,
+        translationKey: 'tasks.daily_tasks.wearitem_5',
         textSize: 'medium' as TextSize,
         reward: 0,
     },

@@ -126,6 +126,7 @@ export class ApiService {
             return result.data;
         } catch (error) {
             console.error('Error fetching data:', error);
+            return []; // Return empty array instead of undefined to prevent .map() crash
         }
     }
 

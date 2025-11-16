@@ -628,9 +628,12 @@ export class RewardsService {
 
         const goldenEggDetails = await goldenEggRepository.get(openEggRequest.eggId);
 
+        // Check if egg is roped
+        // The rope cache service automatically falls back to blockchain if cache doesn't have the data
+        // This handles both new rope transactions (cache lag) and historical ropes (before cache config)
         const ropeUsed = await ropeCacheService.isRoped(openEggRequest.eggId, openEggRequest.address);
 
-        // Validate egg location if it doesn't roped
+        // Validate egg location if it wasn't roped
         if (!ropeUsed) {
             await this.validateEggOpening(openEggRequest, goldenEggDetails);
         }

@@ -122,9 +122,16 @@ const configWeeklyTasks: ITaskConfig[] = [
         reward: 0,
     },
     {
+        name: 'WEARITEM_1',
+        total: 1,
+        translationKey: 'tasks.weekly_tasks.wearitem_1',
+        textSize: 'medium' as TextSize,
+        reward: 0,
+    },
+    {
         name: 'WEARITEM_5',
-        total: 7,
-        translationKey: 'tasks.weekly_tasks.wearitem',
+        total: 5,
+        translationKey: 'tasks.weekly_tasks.wearitem_5',
         textSize: 'medium' as TextSize,
         reward: 0,
     },

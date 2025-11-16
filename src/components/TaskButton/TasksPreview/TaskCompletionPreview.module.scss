@@ -1,17 +1,35 @@
 @import 'src/styles/mixins';
+@import 'src/styles/colors';
 
 .container {
     @include f-center();
     flex-direction: column;
-    padding: 24px;
-    min-width: 320px;
-    max-width: 480px;
-    background: var(--color-light-gray, #f2f5f7);
-    border-radius: 16px;
+    padding: 32px 40px;
+    min-width: 400px;
+    max-width: 500px;
+    background: linear-gradient(145deg, $gray-dark 0%, lighten($gray-dark, 3%) 100%);
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
     text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    position: relative;
+    overflow: hidden;
 
-    .night-theme & {
-        background: var(--color-light-gray, #353b47);
+    // Subtle glow effect
+    &::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(39, 194, 76, 0.1) 0%, transparent 70%);
+        animation: glow 3s ease-in-out infinite;
+    }
+
+    @media only screen and (max-width: 768px) {
+        min-width: 320px;
+        padding: 24px 28px;
     }
 }
 
@@ -20,38 +38,50 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 16px;
+    gap: 20px;
+    position: relative;
+    z-index: 1;
 }
 
 .iconContainer {
-    width: 80px;
-    height: 80px;
+    width: 96px;
+    height: 96px;
     border-radius: 50%;
-    background: var(--color-blue-400, #3377ff);
+    background: linear-gradient(135deg, $success 0%, $green 100%);
     @include f-center();
-    margin-bottom: 8px;
-    animation: bounce 2s ease-in-out infinite;
+    box-shadow:
+        0 8px 24px rgba(39, 194, 76, 0.4),
+        0 0 0 8px rgba(39, 194, 76, 0.1);
+    position: relative;
 
-    .night-theme & {
-        background: var(--color-blue-600, #0055ff);
+    @media only screen and (max-width: 768px) {
+        width: 80px;
+        height: 80px;
     }
 }
 
 .icon {
-    width: 48px;
-    height: 48px;
+    width: 56px;
+    height: 56px;
     object-fit: contain;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+
+    @media only screen and (max-width: 768px) {
+        width: 48px;
+        height: 48px;
+    }
 }
 
 .title {
-    font-size: 24px;
+    font-size: 28px;
     line-height: 1.2;
-    font-weight: bold;
-    color: var(--color-black, #19202e);
-    margin: 0;
+    font-weight: 700;
+    color: $color-white;
+    margin: 8px 0 0;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 
-    .night-theme & {
-        color: var(--color-black, #ffffff);
+    @media only screen and (max-width: 768px) {
+        font-size: 24px;
     }
 }
 
@@ -59,71 +89,113 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 8px;
-    padding: 16px;
-    background: rgba(51, 119, 255, 0.1);
-    border-radius: 12px;
+    gap: 12px;
+    padding: 20px 28px;
+    background: linear-gradient(135deg, rgba(250, 215, 50, 0.15) 0%, rgba(255, 144, 43, 0.12) 100%);
+    border-radius: 16px;
     width: 100%;
-    max-width: 280px;
+    max-width: 300px;
+    border: 1px solid rgba(250, 215, 50, 0.2);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
 
-    .night-theme & {
-        background: rgba(0, 85, 255, 0.15);
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+        animation: shimmer 3s infinite;
+    }
+
+    @media only screen and (max-width: 768px) {
+        padding: 16px 24px;
     }
 }
 
 .rewardLabel {
-    font-size: 14px;
+    font-size: 12px;
     line-height: 1.4;
-    color: var(--color-dark-gray, #626771);
+    color: rgba(255, 255, 255, 0.6);
     text-transform: uppercase;
-    letter-spacing: 0.5px;
-
-    .night-theme & {
-        color: var(--color-dark-gray, #aaaeb4);
-    }
+    letter-spacing: 1.5px;
+    font-weight: 600;
 }
 
 .rewardValue {
     display: flex;
-    align-items: start;
-    gap: 8px;
+    align-items: center;
+    gap: 12px;
 }
 
 .spiceIcon {
-    width: 28px;
-    height: 28px;
+    width: 36px;
+    height: 36px;
     object-fit: contain;
+    filter: drop-shadow(0 2px 6px rgba(250, 215, 50, 0.5));
+    animation: rotate 3s linear infinite;
+
+    @media only screen and (max-width: 768px) {
+        width: 32px;
+        height: 32px;
+    }
 }
 
 .amount {
-    font-size: 32px;
+    font-size: 42px;
     line-height: 1;
-    font-weight: bold;
-    color: var(--color-blue-600, #0055ff);
+    font-weight: 800;
+    background: linear-gradient(135deg, $yellow 0%, $warning 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 4px 12px rgba(250, 215, 50, 0.3);
 
-    .night-theme & {
-        color: var(--color-blue-400, #3377ff);
+    @media only screen and (max-width: 768px) {
+        font-size: 36px;
     }
 }
 
 .message {
-    font-size: 16px;
-    line-height: 1.5;
-    color: var(--color-dark-gray, #626771);
-    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.7);
+    margin: 4px 0 0;
+    font-weight: 400;
 
-    .night-theme & {
-        color: var(--color-dark-gray, #aaaeb4);
+    @media only screen and (max-width: 768px) {
+        font-size: 14px;
     }
 }
 
-// Animation for the icon
-@keyframes bounce {
+// Animations
+@keyframes glow {
     0%,
     100% {
-        transform: translateY(0);
+        opacity: 0.5;
     }
     50% {
-        transform: translateY(-8px);
+        opacity: 1;
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        left: -100%;
+    }
+    100% {
+        left: 200%;
+    }
+}
+
+@keyframes rotate {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
     }
 }
