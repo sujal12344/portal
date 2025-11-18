@@ -5,6 +5,7 @@ import {
     type LogLevel,
 } from 'waves-grpc-services-client';
 import { withDate } from '../services/logger/log-formatter';
+import { sendMessage } from '../services/telegram';
 
 export interface FailoverConfig {
     label: string;
@@ -15,6 +16,17 @@ export interface FailoverConfig {
     reconnectDelayMs?: number;
     maxReconnectAttempts?: number;
     heartbeatTimeoutMs?: number;
+    connectionStabilityWindowMs?: number;
+    endpointCooldownMs?: number;
+}
+
+interface EndpointHealth {
+    url: string;
+    consecutiveFailures: number;
+    lastFailureTime: number;
+    blacklistedUntil: number;
+    totalConnections: number;
+    successfulConnections: number;
 }
 
 export class GrpcFailoverManager {
@@ -28,22 +40,46 @@ export class GrpcFailoverManager {
     private readonly MAX_RECONNECT_ATTEMPTS: number;
     private readonly BASE_RECONNECT_DELAY_MS: number;
     private readonly HEARTBEAT_TIMEOUT_MS: number;
+    private readonly CONNECTION_STABILITY_WINDOW_MS: number;
+    private readonly ENDPOINT_COOLDOWN_MS: number;
     private lastHeight = 0;
     private lastDataReceived = Date.now();
     private heartbeatInterval: NodeJS.Timeout | null = null;
+
+    // Endpoint health tracking
+    private endpointHealth: Map<string, EndpointHealth> = new Map();
+    private connectionStartTime = 0;
+    private stabilityCheckTimeout: NodeJS.Timeout | null = null;
 
     constructor(config: FailoverConfig) {
         this.config = config;
         this.BASE_RECONNECT_DELAY_MS = config.reconnectDelayMs || 5000;
         this.MAX_RECONNECT_ATTEMPTS = config.maxReconnectAttempts || 30;
-        this.HEARTBEAT_TIMEOUT_MS = config.heartbeatTimeoutMs || 60000;
+        this.HEARTBEAT_TIMEOUT_MS = config.heartbeatTimeoutMs || 120000;
+        this.CONNECTION_STABILITY_WINDOW_MS = config.connectionStabilityWindowMs || 30000;
+        this.ENDPOINT_COOLDOWN_MS = config.endpointCooldownMs || 300000;
 
         if (!config.urls || config.urls.length === 0) {
             throw new Error('[GrpcFailover] No gRPC URLs provided');
         }
 
+        // Initialize health tracking for all endpoints
+        config.urls.forEach((url) => {
+            this.endpointHealth.set(url, {
+                url,
+                consecutiveFailures: 0,
+                lastFailureTime: 0,
+                blacklistedUntil: 0,
+                totalConnections: 0,
+                successfulConnections: 0,
+            });
+        });
+
         console.info(
             `[${this.config.label}] Initialized with ${config.urls.length} endpoint(s): ${config.urls.join(', ')}`,
+        );
+        console.info(
+            `[${this.config.label}] Stability window: ${this.CONNECTION_STABILITY_WINDOW_MS}ms, Cooldown: ${this.ENDPOINT_COOLDOWN_MS}ms`,
         );
 
         // Graceful shutdown handling
@@ -57,9 +93,38 @@ export class GrpcFailoverManager {
 
     private moveToNextUrl(): string {
         const oldUrl = this.getCurrentUrl();
-        this.currentUrlIndex = (this.currentUrlIndex + 1) % this.config.urls.length;
+        const now = Date.now();
+        const startIndex = this.currentUrlIndex;
+        let attempts = 0;
+
+        // Try to find a non-blacklisted endpoint
+        while (attempts < this.config.urls.length) {
+            this.currentUrlIndex = (this.currentUrlIndex + 1) % this.config.urls.length;
+            const newUrl = this.getCurrentUrl();
+            const health = this.endpointHealth.get(newUrl);
+
+            if (health && health.blacklistedUntil > now) {
+                const remainingCooldown = Math.ceil((health.blacklistedUntil - now) / 1000);
+                console.warn(
+                    `[${this.config.label}] Skipping blacklisted endpoint ${newUrl} (cooldown: ${remainingCooldown}s, failures: ${health.consecutiveFailures})`,
+                );
+                attempts++;
+                continue;
+            }
+
+            console.info(`[${this.config.label}] Switching endpoint: ${oldUrl} → ${newUrl}`);
+            this.logEndpointHealth(newUrl);
+            return newUrl;
+        }
+
+        // If all endpoints are blacklisted clear blacklists and use next one
+        console.warn(`[${this.config.label}] All endpoints are blacklisted, clearing all cooldowns`);
+        this.endpointHealth.forEach((health) => {
+            health.blacklistedUntil = 0;
+        });
+        this.currentUrlIndex = (startIndex + 1) % this.config.urls.length;
         const newUrl = this.getCurrentUrl();
-        console.info(`[${this.config.label}] Switching endpoint: ${oldUrl} → ${newUrl}`);
+        console.info(`[${this.config.label}] Force switching to: ${oldUrl} → ${newUrl}`);
         return newUrl;
     }
 
@@ -68,12 +133,62 @@ export class GrpcFailoverManager {
             clearInterval(this.heartbeatInterval);
             this.heartbeatInterval = null;
         }
+        if (this.stabilityCheckTimeout) {
+            clearTimeout(this.stabilityCheckTimeout);
+            this.stabilityCheckTimeout = null;
+        }
+    }
+
+    private logEndpointHealth(url: string): void {
+        const health = this.endpointHealth.get(url);
+        if (health) {
+            const successRate =
+                health.totalConnections > 0
+                    ? ((health.successfulConnections / health.totalConnections) * 100).toFixed(1)
+                    : 'N/A';
+            console.info(
+                `[${this.config.label}] Endpoint ${url} stats: ${health.successfulConnections}/${health.totalConnections} successful (${successRate}%), consecutive failures: ${health.consecutiveFailures}`,
+            );
+        }
+    }
+
+    private recordEndpointFailure(url: string): void {
+        const health = this.endpointHealth.get(url);
+        if (!health) return;
+
+        const now = Date.now();
+        health.consecutiveFailures++;
+        health.lastFailureTime = now;
+        health.totalConnections++;
+
+        // Blacklist after 3 consecutive failures
+        if (health.consecutiveFailures >= 3) {
+            health.blacklistedUntil = now + this.ENDPOINT_COOLDOWN_MS;
+            const message = `[${this.config.label}] BLACKLISTING endpoint ${url} for ${this.ENDPOINT_COOLDOWN_MS / 1000}s (${health.consecutiveFailures} consecutive failures)`;
+            console.error(message);
+        }
+
+        this.logEndpointHealth(url);
+    }
+
+    private recordEndpointSuccess(url: string): void {
+        const health = this.endpointHealth.get(url);
+        if (!health) return;
+
+        health.consecutiveFailures = 0;
+        health.successfulConnections++;
+        health.totalConnections++;
+        health.blacklistedUntil = 0;
+
+        console.info(`[${this.config.label}] ✅ Endpoint ${url} stable and streaming data`);
+        this.logEndpointHealth(url);
     }
 
     private startHeartbeat(): void {
         this.stopHeartbeat();
+        this.connectionStartTime = Date.now();
 
-        const checkInterval = 5000; // Check every 5 seconds
+        const checkInterval = 5000;
 
         this.heartbeatInterval = setInterval(() => {
             const elapsed = Date.now() - this.lastDataReceived;
@@ -81,10 +196,30 @@ export class GrpcFailoverManager {
             if (elapsed > this.HEARTBEAT_TIMEOUT_MS) {
                 console.error(`[${this.config.label}] No data received for ${elapsed}ms — triggering failover`);
                 this.stopHeartbeat();
+                const currentUrl = this.getCurrentUrl();
+                this.recordEndpointFailure(currentUrl);
                 const resumeFrom = Math.max(this.lastHeight - 3, 0);
                 void this.reconnect(resumeFrom);
             }
         }, checkInterval);
+
+        // Start connection stability check
+        this.startStabilityMonitoring();
+    }
+
+    private startStabilityMonitoring(): void {
+        const currentUrl = this.getCurrentUrl();
+
+        // Mark connection as stable after stability window
+        // Failover is triggered by:
+        // 1. Heartbeat timeout (120s no data received)
+        // 2. Connection errors during start/reconnect
+        // Status changes (STOPPED/CONNECTING/CONNECTED) are NORMAL gRPC behavior
+        this.stabilityCheckTimeout = setTimeout(() => {
+            const timeSinceStart = Date.now() - this.connectionStartTime;
+            console.info(`[${this.config.label}] Connection stable after ${timeSinceStart}ms`);
+            this.recordEndpointSuccess(currentUrl);
+        }, this.CONNECTION_STABILITY_WINDOW_MS);
     }
 
     private async reconnect(from: number): Promise<void> {
@@ -115,12 +250,15 @@ export class GrpcFailoverManager {
                 `[${this.config.label}] Attempting reconnect to ${url} (attempt ${this.reconnectAttempts}/${this.MAX_RECONNECT_ATTEMPTS})`,
             );
 
-            // Stop current listener if active
+            // Stop current listener if active (may already be stopped by failover trigger)
             if (this.listener) {
                 try {
                     await this.listener.stop();
-                } catch (err) {
-                    console.warn(`[${this.config.label}] Error stopping old listener:`, err);
+                } catch (err: any) {
+                    // Ignore "Channel has been shut down" - expected when connection is already dead
+                    if (!err?.message?.includes('Channel has been shut down')) {
+                        console.warn(`[${this.config.label}] Error stopping old listener:`, err);
+                    }
                 }
                 this.listener = null;
             }
@@ -131,7 +269,7 @@ export class GrpcFailoverManager {
             console.info(`[${this.config.label}] Reconnected successfully to ${url} from height ${from}`);
             this.startHeartbeat();
         } catch (error: any) {
-            // Check if height exceeds blockchain - stop retrying and provide diagnostics
+            // Check if height exceeds blockchain stop retrying and provide diagnostics
             const errorString = String(error.message || error.details || error || '');
             const isHeightMismatch =
                 errorString.includes('exceeds current blockchain height') ||
@@ -152,6 +290,10 @@ export class GrpcFailoverManager {
             }
 
             console.error(`[${this.config.label}] Reconnect failed:`, error);
+
+            // Record failure for current endpoint
+            const failedUrl = this.getCurrentUrl();
+            this.recordEndpointFailure(failedUrl);
 
             // Exponential backoff with cap
             const delay = Math.min(this.BASE_RECONNECT_DELAY_MS * Math.pow(2, this.reconnectAttempts), 60000);
@@ -199,11 +341,12 @@ export class GrpcFailoverManager {
         // Start connection asynchronously - don't wait for it
         const connectionPromise = this.startConnection(url, from);
 
-        // Start heartbeat immediately to detect if connection hangs
-        this.startHeartbeat();
-
         try {
             this.listener = await connectionPromise;
+
+            // Start heartbeat AFTER listener is set so stability monitoring can hook into status changes
+            this.startHeartbeat();
+
             return this.listener;
         } catch (error: any) {
             // Clean up failed listener
@@ -225,9 +368,9 @@ export class GrpcFailoverManager {
                 console.error(`[${this.config.label}] Requested height: ${from}`);
                 console.error(`[${this.config.label}] gRPC node: ${url}`);
                 console.error(`[${this.config.label}] Error: ${error.message}`);
-                console.error(`[${this.config.label}]   This means MongoDB has wrong height`);
+                console.error(`[${this.config.label}] This means MongoDB has wrong height`);
                 console.error(
-                    `[${this.config.label}]   ACTION REQUIRED: Manually verify and clear MongoDB cursor for ${this.config.label}`,
+                    `[${this.config.label}] ACTION REQUIRED: Manually verify and clear MongoDB cursor for ${this.config.label}`,
                 );
 
                 throw new Error(
@@ -236,6 +379,7 @@ export class GrpcFailoverManager {
             }
 
             console.error(`[${this.config.label}] Initial connection failed to ${url}:`, error);
+            this.recordEndpointFailure(url);
             console.info(`[${this.config.label}] Starting failover reconnection...`);
 
             // Start reconnect in background

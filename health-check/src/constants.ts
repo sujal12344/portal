@@ -11,6 +11,21 @@ export const DOMAIN = process.env.DOMAIN ?? 'wavesducks.com';
 
 export const BLOCK_SENSITIVITY = +process.env.BLOCK_SENSITIVITY || 2;
 
+export const NODE_LAG_SENSITIVITY = +process.env.NODE_LAG_SENSITIVITY || 10;
+
+export const NODES_TO_MONITOR = [
+    {
+        name: 'Mainnet Node',
+        ourNode: 'https://cluster.node.turtlenetwork.eu/blocks/height',
+        referenceNode: 'https://nodes.wavesnodes.com/blocks/height',
+    },
+    {
+        name: 'Testnet Node',
+        ourNode: 'https://testnet.node.blackturtle.eu/blocks/height',
+        referenceNode: 'https://nodes-testnet.wavesnodes.com/blocks/height',
+    },
+];
+
 export const SERVICES = [
     {
         name: EServices.Web,

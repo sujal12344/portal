@@ -1,5 +1,6 @@
 import axios from 'axios';
 import checkBlockchainHeight from './checkBlockchainHeight';
+import checkNodeHealth from './checkNodeHealth';
 import { INTERVAL_MS, SERVICES } from './constants';
 import logger from './logger';
 import { sendMessage } from './telegram';
@@ -24,8 +25,15 @@ async function checkServices() {
             sendMessage(`${name} - ${error.message}`);
         }
     }
+
+    // Check if our Waves nodes are lagging behind reference nodes
+    try {
+        await checkNodeHealth();
+    } catch (error: any) {
+        logger.error(`Node health check failed: ${error.message}`);
+    }
 }
 
 setInterval(checkServices, INTERVAL_MS);
 
-logger.info('Microservices health check script started.');
+logger.info('Microservices health check script started with node health monitoring.');
