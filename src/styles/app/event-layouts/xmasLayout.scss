@@ -371,6 +371,24 @@ body {
     color: #9b1414d1 !important;
 }
 
+.metaverse-button-event {
+    background: no-repeat
+        conic-gradient(
+            from 179.98deg at 50% 50%,
+            #174d80 -9.99deg,
+            #1e88e5 63.08deg,
+            #075061 136.5deg,
+            #284b7f 201.47deg,
+            #1f4867 282.67deg,
+            #084575 350.01deg,
+            #042b50 423.08deg
+        ) !important;
+
+    &:hover::after {
+        background-color: rgba(#0a4d8c, 0.25) !important;
+    }
+}
+
 @keyframes preloader-svg-duck-load-event {
     0% {
         fill: $lightBgColor;

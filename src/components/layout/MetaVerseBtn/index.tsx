@@ -16,7 +16,7 @@ const MetaVerseBtn: FC<IProps> = ({ className }) => {
     const { t } = useTranslation();
 
     return (
-        <Link className={cn(st.metaVerseBtn, className)} to={ROUTES.PLAY_AND_EARN_MODAL}>
+        <Link className={cn(st.metaVerseBtn, 'metaverse-button-event', className)} to={ROUTES.PLAY_AND_EARN_MODAL}>
             <Title as="span" size="h3" className={st.btnText}>
                 {t('sidebar.nav.play_and_earn')}
             </Title>
