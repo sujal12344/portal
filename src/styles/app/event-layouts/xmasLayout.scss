@@ -319,6 +319,58 @@ body {
     }
 }
 
+.bridge-page-container-event {
+    background-color: $darkBarBgColor !important;
+}
+
+.bridge-page-wallet-card-event {
+    background-color: $lightBgColor !important;
+}
+
+.card-container-event {
+    background-color: $darkBarBgColor !important;
+}
+
+.card-content-event {
+    background-color: $lightBgColor !important;
+}
+
+.input-field-event {
+    background-color: rgba($darkerBgColor, 0.5) !important;
+    border-color: rgba(255, 255, 255, 0.2) !important;
+    color: white !important;
+
+    &::placeholder {
+        color: rgba(255, 255, 255, 0.5) !important;
+    }
+}
+
+.input-section-event {
+    background-color: rgba($darkerBgColor, 0.3) !important;
+    border-radius: 8px;
+}
+
+.action-button-event {
+    background-color: $lightBgColor !important;
+
+    &:hover:not(:disabled) {
+        filter: brightness(1.2) !important;
+    }
+
+    &:disabled {
+        opacity: 0.5 !important;
+        cursor: not-allowed !important;
+    }
+}
+
+.dropdown-event {
+    scrollbar-color: $darkBarBgColor $lightBgColor !important;
+}
+
+.error-title-event {
+    color: #9b1414d1 !important;
+}
+
 @keyframes preloader-svg-duck-load-event {
     0% {
         fill: $lightBgColor;

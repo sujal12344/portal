@@ -314,9 +314,9 @@ const UnitTokenSwap: React.FC = () => {
 
     return (
         <div className={st.mainPage}>
-            <div className={st.container}>
+            <div className={`${st.container} bridge-page-container-event`}>
                 <h1>{t('title')}</h1>
-                <div className={st.walletCard}>
+                <div className={`${st.walletCard} bridge-page-wallet-card-event`}>
                     <WalletSection from={from} to={to} isLoading={isLoading} onSwitchWallets={switchWallets} />
                     <Button onClick={handleCleanConnectMetaMask} className={st.changeWalletButton}>
                         {t('change_wallet')}

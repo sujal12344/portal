@@ -175,7 +175,7 @@ const AmountInput: React.FC<AmountInputProps> = ({
                     <Select token={token} setToken={setToken} setAmountInput={setAmountInput} limit={limit} />
                     <div className={st.inputWrapper}>
                         <input
-                            className={cn({ [st.disabled]: isLoading })}
+                            className={cn(st.input, 'input-field-event', { [st.disabled]: isLoading })}
                             value={amountInput}
                             onChange={(e) =>
                                 inputMask(e, { wavesBalance, token, from, to, setAmountInput, unit0GasFee })
@@ -191,7 +191,7 @@ const AmountInput: React.FC<AmountInputProps> = ({
                             isHideTooltip={!(!limit || limit === 0)}
                             target={
                                 <Button
-                                    className={st.maxButton}
+                                    className={`${st.maxButton} action-button-event`}
                                     onClick={handleMaxClick}
                                     disabled={
                                         ethAddress === '' || isLoading || isBalanceLoading || !limit || limit === 0
@@ -224,7 +224,7 @@ const AmountInput: React.FC<AmountInputProps> = ({
                         disabled={isLoading || !Number(amountInput) || ethAddress === '' || !!insufficientFeeError}
                         onClick={handleSwapClick}
                         shape="rounded"
-                        className={st.swapButton}
+                        className={`${st.swapButton} action-button-event`}
                     >
                         {isLoading ? (
                             <div className={st.loader}>
