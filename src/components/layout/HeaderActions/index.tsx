@@ -1,5 +1,5 @@
 import cn from 'classnames';
-import { FC, useState } from 'react';
+import { FC, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
@@ -24,33 +24,55 @@ interface IProps {
 const icoStatistics = '/svg/ranking.svg';
 const icoSearch = '/svg/search.svg';
 const icoClose = '/svg/close.svg';
+
 const HeaderActions: FC<IProps> = ({ className, widgetClassName }) => {
     const { t } = useTranslation();
 
     const { address } = useSelector(authSelector);
+    const isAuthenticated = Boolean(address);
 
     const { isShowSearch, search, searchRef, handleToggleSearch, handleChangeSearch, handleSearchSubmit } = useSearch();
-
-    const isAuthenticated = Boolean(address);
 
     const eventIsEnabled = useEventBackgroundHasAnimations();
     const { setAnimation } = useHandleToggleFileAnimations();
 
-    const [animationIsDisabled, setAnimationIsDisabled] = useState(
-        Boolean(localStorage.getItem('animationIsDisabled')),
-    );
+    // SAFE localStorage loader
+    const getStoredAnimationDisabled = () => {
+        const raw = localStorage.getItem('animationIsDisabled');
+        return raw ? JSON.parse(raw) : false;
+    };
+
+    const [animationIsDisabled, setAnimationIsDisabled] = useState<boolean>(getStoredAnimationDisabled());
+
+    // Sync the animation hook AFTER the component renders (safe)
+    useEffect(() => {
+        setAnimation(!animationIsDisabled);
+    }, [animationIsDisabled, setAnimation]);
 
     const onHandleEventAnimation = () => {
-        const IsDisabled = Boolean(localStorage.getItem('animationIsDisabled'));
-        if (IsDisabled) {
-            localStorage.removeItem('animationIsDisabled');
-            setAnimationIsDisabled(true);
-            setAnimation(false);
-        } else {
-            localStorage.setItem('animationIsDisabled', 'true');
-            setAnimationIsDisabled(Boolean(false));
-            setAnimation(true);
-        }
+        // console.log('------ TOGGLE CLICKED ------');
+
+        const currentRaw = localStorage.getItem('animationIsDisabled');
+        // console.log('LocalStorage Raw:', currentRaw);
+
+        const current = currentRaw ? JSON.parse(currentRaw) : false;
+        // console.log('Current (parsed):', current);
+
+        const next = !current;
+        // console.log('Next:', next);
+
+        // Update state + LS
+        setAnimationIsDisabled(next);
+        localStorage.setItem('animationIsDisabled', JSON.stringify(next));
+
+        // IMPORTANT: our hook expects opposite boolean
+        // animationIsDisabled=true  → disable animation → setAnimation(false)
+        // animationIsDisabled=false → enable animation → setAnimation(true)
+        setAnimation(!next);
+
+        // console.log('setAnimation called with:', !next);
+        // console.log('Updated LS:', localStorage.getItem('animationIsDisabled'));
+        // console.log('------ END TOGGLE ------');
     };
 
     return (
@@ -88,9 +110,11 @@ const HeaderActions: FC<IProps> = ({ className, widgetClassName }) => {
                 <img src={icoSearch} alt="search" className={cn(st.ico, st.icoSearch)} />
                 <img src={icoClose} alt="close" className={cn(st.ico, st.icoClose)} />
             </button>
+
             <Link to="/statistics" className={cn(st.action, st.statisticsBtn, 'header-actions-item-event')}>
                 <img src={icoStatistics} alt="statistics" className={cn(st.ico, st.icoStatistics)} />
             </Link>
+
             {eventIsEnabled && (
                 <button
                     type="button"
