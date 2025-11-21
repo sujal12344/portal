@@ -24,7 +24,6 @@ import GUIDE_TEXT from './config';
 import useVeggFarmingHandlers from './hooks';
 import st from './TabVeggFarming.module.scss';
 import useDiscountedPrice from '$/hooks/balances/useDiscountedPrice';
-import useMistletoe from '$/pages/AnimalPage/hooks/useMistletoe';
 import { selectFarmingButtonText } from '$/pages/AnimalPage/config';
 
 const TabVeggFarming: FC<DuckTabsProps> = ({ data: duckDetails }: DuckTabsProps) => {
@@ -34,11 +33,9 @@ const TabVeggFarming: FC<DuckTabsProps> = ({ data: duckDetails }: DuckTabsProps)
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress(duckDetails.owner);
     const { data: vPerchPrice } = useOracleStaticValue('veggPerchFee');
     const { discountedPrice = 0, originalPrice = 0, spentCoupons = 0 } = useDiscountedPrice(vPerchPrice);
-    const { data: isMistleToeStaked } = useMistletoe(duckDetails.owner);
 
     const { handleSend, handleBuyAndSend } = useVeggFarmingHandlers();
 
-    const buyPrice = isMistleToeStaked ? discountedPrice - originalPrice * 0.1 : discountedPrice;
     const veggDiscountedPrice = originalPrice - discountedPrice;
 
     useEffect(() => {
@@ -86,8 +83,8 @@ const TabVeggFarming: FC<DuckTabsProps> = ({ data: duckDetails }: DuckTabsProps)
                         >
                             {userHasPerches
                                 ? t('farming_tab.button_free_text')
-                                : t(`farming_tab.${selectFarmingButtonText(buyPrice, spentCoupons)}`, {
-                                      eggValue: toEggs(buyPrice as integer).toFixed(2),
+                                : t(`farming_tab.${selectFarmingButtonText(discountedPrice, spentCoupons)}`, {
+                                      eggValue: toEggs(discountedPrice as integer).toFixed(2),
                                       vEggsValue: toEggs(veggDiscountedPrice as integer).toFixed(2),
                                   })}
                         </Button>
