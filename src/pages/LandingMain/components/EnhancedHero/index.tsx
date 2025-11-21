@@ -97,7 +97,7 @@ const EnhancedHero = (): JSX.Element => {
     }, []);
 
     return (
-        <section className={st.hero}>
+        <section className={`${st.hero} landing-page-event`}>
             <canvas ref={canvasRef} className={st.particleCanvas} />
 
             <div className={st.backgroundGradient} />
