@@ -126,6 +126,7 @@ const ListPerches: FC<ListPerchesProps> = ({ perchesList, perchContext, isVeggFa
                 <Title as="p" size="h2" className={cn(st.perchTitle, { [st.noPerchText]: !userHasPerches })}>
                     {userHasPerches ? userHasPerchTitle : userHasNotPerchTitle}
                 </Title>
+                {!userHasPerches && <p>{userHasNoPerchText}</p>}
             </ContentBlock>
         );
     }
