@@ -17,6 +17,8 @@ import { getVPerchUrl } from '$/utils/cards';
 import SelectedButton from '../SelectButton/SelectButton';
 import st from './listPerches.module.scss';
 import { toEggs } from '$shared/domain/amounts';
+import { IDuckDetailsLocked } from '$shared/types/ducks';
+import useMistletoe from '$/pages/AnimalPage/hooks/useMistletoe';
 
 interface ListPerchesProps {
     perchesList: () => UseQueryResult<Record<string, number>>;
@@ -34,6 +36,9 @@ const ListPerches: FC<ListPerchesProps> = ({ perchesList, perchContext, isVeggFa
     const { data: perchPrice } = usePerchPrice();
     const { data: vPerchPriceInfo } = useVPerchPrice();
     const vPerchBuyPrice = vPerchPriceInfo?.vPerchPriceForUser ?? vPerchPriceInfo?.price ?? 0;
+
+    const { owner } = duckDetails as IDuckDetailsLocked;
+    const { data: isMistleToeStaked } = useMistletoe(owner);
 
     const [availablePerch, setAvailablePerch] = useState<string[]>([]);
     const [selectedValue, setSelectedValue] = useState('');
@@ -63,7 +68,8 @@ const ListPerches: FC<ListPerchesProps> = ({ perchesList, perchContext, isVeggFa
         }
     })();
 
-    const perchSavedAmount = perchPrice?.saved ?? 0;
+    const perchSavedAmount =
+        isMistleToeStaked && perchPrice ? perchPrice?.saved - perchPrice?.price * 0.1 : (perchPrice?.saved ?? 0);
     const perchDiscountedPrice = perchPrice?.perchPriceForUser ?? 0;
     const perchTranslationKey = (() => {
         if (perchDiscountedPrice <= 0 && perchSavedAmount > 0) {
