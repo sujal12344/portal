@@ -132,14 +132,17 @@ const EnhancedHero = (): JSX.Element => {
                     </div>
 
                     <div className={st.actions}>
-                        <button className={st.primaryButton} onClick={() => (window.location.href = ROUTES.WELCOME)}>
+                        <button
+                            className={`${st.primaryButton} landing-hero-primary-btn-event`}
+                            onClick={() => (window.location.href = ROUTES.WELCOME)}
+                        >
                             {t('hero.cta.primary')}
                         </button>
-                        <button className={st.secondaryButton} onClick={() => window.open(ROUTES.GUIDE, '_blank')}>
+                        <button
+                            className={`${st.secondaryButton} landing-hero-secondary-btn-event`}
+                            onClick={() => window.open(ROUTES.GUIDE, '_blank')}
+                        >
                             <span>{t('hero.cta.secondary')}</span>
-                            {/* <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                <path d="M7.5 5L12.5 10L7.5 15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-              </svg> */}
                         </button>
                     </div>
                 </div>

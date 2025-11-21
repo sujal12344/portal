@@ -389,6 +389,23 @@ body {
     }
 }
 
+.landing-hero-primary-btn-event {
+    background: linear-gradient(135deg, $lightBgColor 0%, $darkBarBgColor 100%) !important;
+
+    &:hover {
+        filter: brightness(1.15) !important;
+    }
+}
+
+.landing-hero-secondary-btn-event {
+    border-color: $lightBgColor !important;
+    color: $lightBgColor !important;
+
+    &:hover {
+        background-color: rgba($lightBgColor, 0.1) !important;
+    }
+}
+
 @keyframes preloader-svg-duck-load-event {
     0% {
         fill: $lightBgColor;
