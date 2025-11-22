@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router';
 import { useRecoilValue, useSetRecoilState } from 'recoil';
+import { useQueryClient } from '@tanstack/react-query';
 
 import { IDuckDetailsLocked } from '$shared/types/ducks';
 import { AllAnimalProps, AnimalCalls, AnimalType } from '$shared/types/animals';
@@ -27,14 +28,16 @@ const ClaimRewardsButton = ({ className }: IButtonStats): JSX.Element | null => 
     const { t } = useTranslation('PortfolioPage');
     const { pathname } = useLocation();
     const [, , , animal, tab] = pathname.split('/');
-    const { data: availableToClaim = int(0) } = useTurtleFarmingStats();
+    const { data: availableToClaim = int(0), refetch: refetchTurtleStats } = useTurtleFarmingStats();
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const { authType } = useAuth();
     const isFetched = useRecoilValue(isPortfolioFetchedAtom);
     const [isClaiming, setIsClaiming] = useState(false);
     const nfts = useRecoilValue(nftsAtom) as AllAnimalProps[];
     const setClaimedNftsId = useSetRecoilState(claimedNftsIdAtom);
-    const { refetch } = useTurtleFarmingStats();
+    const setNfts = useSetRecoilState(nftsAtom);
+    const setIsPortfolioFetched = useSetRecoilState(isPortfolioFetchedAtom);
+    const queryClient = useQueryClient();
     const [nftsToClaim, setNftsToClaim] = useState<never[] | AllAnimalProps[]>([]);
     const MINIMUM_TO_CLAIM_ASSETS = 0.02;
     const isAnimalPage =
@@ -100,6 +103,18 @@ const ClaimRewardsButton = ({ className }: IButtonStats): JSX.Element | null => 
             await transactionService.waitForMultipleTxs(txs.map((tx) => tx.id));
             const assetsIds = nftsToClaim.map((nft) => nft.assetId).join();
             setClaimedNftsId(assetsIds);
+
+            // Invalidate all relevant queries
+            await queryClient.invalidateQueries();
+
+            // Reset portfolio state to trigger refetch
+            setIsPortfolioFetched(false);
+            setNfts([]);
+
+            // Force refetch of NFTs
+            setTimeout(() => {
+                setIsPortfolioFetched(true);
+            }, 100);
         } catch (err) {
             transactionService.handleException(err, ({ message }) => showErrorMessage(t, message, err));
         } finally {
@@ -108,18 +123,30 @@ const ClaimRewardsButton = ({ className }: IButtonStats): JSX.Element | null => 
     };
 
     const onClaimRewardsTurtle = async () => {
-        const { waitForTransaction } = await transactionService.invokeAuthService(
-            authService.turtleFarmingClaim,
-            authType,
-            extraFee,
-        );
-        await waitForTransaction();
-        await refetch();
+        try {
+            setIsClaiming(true);
+            const { waitForTransaction } = await transactionService.invokeAuthService(
+                authService.turtleFarmingClaim,
+                authType,
+                extraFee,
+            );
+            await waitForTransaction();
+
+            // Invalidate all queries
+            await queryClient.invalidateQueries();
+
+            // Refetch turtle stats
+            await refetchTurtleStats();
+        } catch (err) {
+            transactionService.handleException(err, ({ message }) => showErrorMessage(t, message, err));
+        } finally {
+            setIsClaiming(false);
+        }
     };
 
     if (!isAnimalPage) return null;
 
-    const ClaimButtom = (
+    const ClaimButton = (
         <Button
             disabled={
                 animal === 'turtles' ? availableToClaim === 0 : nftsToClaim.length === 0 || !isFetched || isClaiming
@@ -133,7 +160,7 @@ const ClaimRewardsButton = ({ className }: IButtonStats): JSX.Element | null => 
     );
 
     return (
-        <Tooltip position="top" isHideTooltip={animal === 'turtles'} target={ClaimButtom}>
+        <Tooltip position="top" isHideTooltip={animal === 'turtles'} target={ClaimButton}>
             {t('claim_btn_warning', { value: MINIMUM_TO_CLAIM_ASSETS })}
             {tab.includes('mutants') && t('claim_btn_warning_feed')}
         </Tooltip>
