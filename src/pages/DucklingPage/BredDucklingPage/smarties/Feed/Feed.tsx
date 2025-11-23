@@ -10,6 +10,8 @@ import { dappStaticQueryKey } from '$/hooks/dapp/useDappStatic';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import { useRouteParams } from '$/hooks/react-router';
 import useAuth from '$/hooks/useAuth';
+import useMaxToFeedWithSignature from '$/hooks/baby-ducks/useMaxToFeedWithSignature';
+
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
 import bredDucklingService from '$/services/api/bred-duckling';
@@ -23,12 +25,13 @@ import { isFeedingAtom } from '../../../state';
 
 const Feed = (): JSX.Element => {
     const { t } = useTranslation('DucklingPage');
-    const { authType } = useAuth();
+    const { authType, userAddress } = useAuth();
     const { nftId } = useRouteParams();
     const { data: duckling } = useBabyDuckDetails(nftId);
     const { data: balance } = useSpiceBalance();
     const setFeeding = useSetRecoilState(isFeedingAtom);
     const { data: extraFee } = useOracleStaticValue('extraFee');
+    const { data: serverSignature } = useMaxToFeedWithSignature(userAddress);
 
     const { assetId: ducklingId = '', growth = 0, feedNeeded = 0, blacklisted = false } = duckling ?? {};
 
@@ -38,7 +41,7 @@ const Feed = (): JSX.Element => {
     );
 
     const startFeedProcess = useEffectiveCallback(async (spiceValue: number) => {
-        if (blacklisted) {
+        if (!serverSignature || serverSignature.maxToFeed <= 0 || blacklisted) {
             return;
         }
         setFeeding(true);
@@ -61,11 +64,10 @@ const Feed = (): JSX.Element => {
 
     const calculateNewLevel = useEffectiveCallback((spiceValue: number) => omitZeros(growth + spiceValue, 2));
 
-    const feedLimit = limit(
-        0,
-        roundAmount(balance ?? 0, 'SPICE') / 1e8,
-        fixFloat(feedNeeded - growth, { maxDecimals: 8 }),
-    );
+    const feedLimit =
+        serverSignature && serverSignature.maxToFeed > 0
+            ? limit(0, roundAmount(balance ?? 0, 'SPICE') / 1e8, fixFloat(feedNeeded - growth, { maxDecimals: 8 }))
+            : 0;
 
     return (
         <Feeding
