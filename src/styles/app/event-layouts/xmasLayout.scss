@@ -158,8 +158,6 @@ body {
 }
 
 .preloader-event {
-    background-color: $darkerBgColor !important;
-
     .logo-svg-bg-event {
         fill: $lightBgColor;
         animation: preloader-svg-duck-load-event 1s cubic-bezier(0.4, 0, 0.2, 1) infinite !important;
@@ -319,20 +317,12 @@ body {
     }
 }
 
-.bridge-page-container-event {
-    background-color: $darkBarBgColor !important;
+.bg-dark {
+    background: $darkBarBgColor !important;
 }
 
-.bridge-page-wallet-card-event {
-    background-color: $lightBgColor !important;
-}
-
-.card-container-event {
-    background-color: $darkBarBgColor !important;
-}
-
-.card-content-event {
-    background-color: $lightBgColor !important;
+.bg-light {
+    background: $lightBgColor !important;
 }
 
 .input-field-event {
@@ -363,7 +353,7 @@ body {
     }
 }
 
-.dropdown-event {
+.scrollbar-event {
     scrollbar-color: $darkBarBgColor $lightBgColor !important;
 }
 
@@ -371,7 +361,7 @@ body {
     color: #9b1414d1 !important;
 }
 
-.metaverse-button-event {
+.conic-gradient-event {
     background: no-repeat
         conic-gradient(
             from 179.98deg at 50% 50%,
@@ -428,4 +418,19 @@ body {
     to {
         background-position: 100000px 200000px;
     }
+}
+
+.extreame-light-bg-for-xmas {
+    background: #066ab6 !important;
+}
+.swal-modal-bg-xmas {
+    background: #032e4e !important; //#03263f little darker looks good, can we try in the future
+}
+.task-completion-reward-container {
+    background: #0087ff !important;
+}
+
+.titleWelcome {
+    background: var(--color-yellow) !important;
+    background-clip: text !important;
 }

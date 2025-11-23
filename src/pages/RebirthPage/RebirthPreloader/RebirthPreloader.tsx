@@ -18,7 +18,7 @@ const RebirthPreloader = ({ rebirthType }: { rebirthType: string }): JSX.Element
                         key={url}
                         alt="preloader"
                         onDragStart={preventDragHandler}
-                        className={`rebirth-preloader__img ${rebirthType}`}
+                        className={`rebirth-preloader__img ${rebirthType} bg-light`}
                         src={url}
                     />
                 ))}

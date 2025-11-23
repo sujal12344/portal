@@ -3,7 +3,6 @@ import { Trans, useTranslation } from 'react-i18next';
 import { Navigate, useLocation, useParams } from 'react-router-dom';
 
 import Swal from 'sweetalert2';
-import withReactContent from 'sweetalert2-react-content';
 
 import { DUCK_COLORS } from '$shared/constants';
 import { ILastBlockHeader, RebirthProps } from '$shared/types';
@@ -127,7 +126,6 @@ const RebirthPage = (): JSX.Element => {
             }
 
             if (rebirthData?.win) {
-                const swal = withReactContent(Swal);
                 const animalName = singularize(t(`animals.${animalType?.toLocaleLowerCase()}s`));
                 openSwalWrapper(SwalType.Simple, {
                     title: `Congratulations! Your ${animalName} rebirth gave you:`,
@@ -151,7 +149,7 @@ const RebirthPage = (): JSX.Element => {
                         });
                         window.location.replace(pathToRedirect);
                     } else {
-                        swal.fire(t('rebirth.congratulations'));
+                        Swal.fire(t('rebirth.congratulations'));
                     }
                 });
             }
@@ -327,7 +325,7 @@ const RebirthPage = (): JSX.Element => {
                             />
                         )}
                     </div>
-                    <div className="rebirth-page-right-column">
+                    <div className="rebirth-page-right-column bg-dark">
                         <h1 className="main-info__title text-center mt-5 mb-5">
                             {!canBeClaimed && (
                                 <Trans

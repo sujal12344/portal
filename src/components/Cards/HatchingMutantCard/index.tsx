@@ -18,7 +18,7 @@ interface IProps {
 const HatchingMutantCard: FC<IProps> = ({ secondsRemaining, mutantClaimedSwalOptions, className, imgClassName }) => (
     <>
         <Card
-            className={cn(st.card, className)}
+            className={cn(st.card, className, 'conic-gradient-event')}
             coverClassName={cn(st.img, imgClassName)}
             cover={
                 <Title as="span">

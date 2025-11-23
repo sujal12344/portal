@@ -15,7 +15,7 @@ const TransactionHashInput: React.FC<TransactionHashInputProps> = ({ txHash, set
     const { t } = useTranslation('BridgePage');
 
     return (
-        <div className={`${mainClass.container} card-container-event`}>
+        <div className={`${mainClass.container} bg-dark`}>
             <h1 className={`${st.errorTitle} error-title-event`}>{t('tx_input.title')}</h1>
             <p className={st.errorDescription}>{t('tx_input.description')}</p>
             <div className={st.txInput}>

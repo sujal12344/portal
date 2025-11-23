@@ -110,7 +110,7 @@ const EnhancedHero = (): JSX.Element => {
                     </div>
 
                     <h1 className={st.title}>
-                        <span className={st.titleWelcome}>{t('hero.title.welcome')}</span>
+                        <span className={`${st.titleWelcome} titleWelcome`}>{t('hero.title.welcome')}</span>
                         <span className={st.titleSub}>{t('hero.title.sub')}</span>
                     </h1>
 
@@ -133,7 +133,7 @@ const EnhancedHero = (): JSX.Element => {
 
                     <div className={st.actions}>
                         <button
-                            className={`${st.primaryButton} landing-hero-primary-btn-event`}
+                            className={`${st.primaryButton}`}
                             onClick={() => (window.location.href = ROUTES.WELCOME)}
                         >
                             {t('hero.cta.primary')}

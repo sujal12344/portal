@@ -110,7 +110,7 @@ const RebirthGates: FC<IProps> = ({ assetId, animalType, onRebirthClaim }) => {
                             giftDouble={giftDouble}
                         />
                     ),
-                    customClass: { popup: st.rebirthPreviewSwal },
+                    customClass: { popup: 'rebirthPreviewSwal' },
                     confirmButtonText: t('common.close'),
                 });
                 onRebirthClaim();

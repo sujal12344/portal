@@ -191,9 +191,6 @@ const useTaskCompletionCheck = (): UseQueryResult<TaskState, Error> & {
                 openSwalWrapper(SwalType.Simple, {
                     title: t('common.congrats'),
                     html: <TaskCompletionPreview reward={taskReward} isDaily={isDaily} t={t} />,
-                    customClass: {
-                        popup: 'rebirthPreviewSwal',
-                    },
                     confirmButtonText: t('common.ok'),
                 }).then(() => {
                     queryClient.invalidateQueries({ queryKey: taskStateQueryKey(userAddress) });
