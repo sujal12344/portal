@@ -4,7 +4,6 @@ import withReactContent, { ReactSweetAlertOptions } from 'sweetalert2-react-cont
 
 import Preloader from '$/components/common/Preloader';
 
-// import useFeatureFlag from '$/hooks/features/useFeatureFlag';
 import { SwalType } from './interface';
 import './SwalWrapper.scss';
 
@@ -14,21 +13,8 @@ async function openSwalWrapper(
     type: SwalType = SwalType.Simple,
     data?: ReactSweetAlertOptions & { className?: string },
 ) {
-    console.log('Opening Swal modal', { type, data });
-    // Apply xmas theme to all swal modals if enabled
-    // const isXmasEnabled = useFeatureFlag('XMAS_ENABLED'); // through hook error: Invalid hook call. Hooks can only be called inside of the body of a function component.
-    // console.log({ isXmasEnabled });
-    if (
-        // isXmasEnabled &&
-        data
-    ) {
-        // Ensure customClass object exists
-        if (!data.customClass) {
-            data.customClass = {};
-        }
-        console.log('Applying xmas class to Swal modal', { data });
-
-        // Append xmas class to existing popup class or set it
+    if (data) {
+        if (!data.customClass) data.customClass = {};
         data.customClass.popup = `${data.customClass.popup || ''} swal-modal-bg-xmas`.trim();
     }
 
