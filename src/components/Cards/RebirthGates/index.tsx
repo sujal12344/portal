@@ -68,7 +68,7 @@ const RebirthGates: FC<IProps> = ({ assetId, animalType, onRebirthClaim }) => {
     const [claimInProgress, setClaimInProgress] = useState(false);
     const [openHweraseModal, setOpenHweraseModal] = useState(false);
     const [hwerase, setHwerase] = useState<IArtefactV2 | null>(null);
-    const { gateImage, gateStoppedImage, gateBgColor } = getGateData();
+    const { gateImage, gateBgColor } = getGateData();
 
     const claimRebirth = async (artefactId?: string, code?: string, giftDouble: boolean = false) => {
         if (!rebirth || !canBeClaimed || !userAddress) return;

@@ -7,6 +7,7 @@ import artefactService from '$/services/api/artefact';
 
 import { Card } from '../Card';
 import st from './ShakeItGates.module.scss';
+import useFeatureFlag from '$/hooks/features/useFeatureFlag';
 
 interface IProps {
     assetId: string;
@@ -16,11 +17,12 @@ interface IProps {
 const ShakeItGates: FC<IProps> = ({ assetId, type }) => {
     const { t } = useTranslation('ShakeItPage');
     const shakeableItemImg = artefactService.getItemImage(type);
+    const isXmasEnabled = useFeatureFlag('XMAS_ENABLED');
     let background = st.defaultBackground;
 
     switch (type) {
         case 'ART-SKELETON':
-            background = st.skeletonContainer;
+            background = isXmasEnabled ? st.snowGlbeContainer : st.skeletonContainer;
             break;
         case 'ART-SNW_GLBES':
             background = st.snowGlbeContainer;
