@@ -42,6 +42,7 @@ import eaglesService from '$/services/api/eagles';
 import { AllAnimalServices } from '$/types/animal';
 import mutantsService from '$/services/api/mutants';
 import rebirthEagleService from '$/services/api/rebirth-eagle';
+import getGateData from '$/components/Cards/RebirthGates/hooks';
 
 type RebirthPaths = 'rebirth-duck' | 'rebirth-turtle' | 'rebirth-canine' | 'rebirth-feline' | 'rebirth-eagle';
 
@@ -63,6 +64,7 @@ const RebirthPage = (): JSX.Element => {
     const { nftId } = useParams<{ nftId: string }>();
     const [openHweraseModal, setOpenHweraseModal] = useState(false);
     const { data: extraFee } = useOracleStaticValue('extraFee');
+    const { gateImage, gateStoppedImage, gateBgColor } = getGateData();
 
     const location = useLocation();
     const path = location.pathname;
@@ -308,8 +310,8 @@ const RebirthPage = (): JSX.Element => {
                         {!canBeClaimed && (
                             <img
                                 className="rebirth-rebirth-gate"
-                                style={{ backgroundColor: '#363B46', padding: '30px' }}
-                                src="/static/img/rebirth/gate.svg"
+                                style={{ backgroundColor: gateBgColor, padding: '30px' }}
+                                src={gateImage}
                                 alt={`${animal.name} duck`}
                                 width="460px"
                             />
@@ -318,8 +320,8 @@ const RebirthPage = (): JSX.Element => {
                         {canBeClaimed && (
                             <img
                                 className={'rebirth-rebirth-gate'}
-                                style={{ backgroundColor: '#363B46' }}
-                                src="/static/img/rebirth/gate_stoppped.svg"
+                                style={{ backgroundColor: gateBgColor }}
+                                src={gateStoppedImage}
                                 alt={`${animal.name}`}
                                 width="460px"
                             />

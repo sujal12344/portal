@@ -7,7 +7,6 @@ import { capitalize, singularize } from '$shared/utils';
 import ROUTES from '$/constants/routes';
 
 import { Card } from '../Card';
-import gates from './img/rebirth_gate.svg';
 import st from './RebirthGates.module.scss';
 import helperService from '$/services/api/helper';
 import rebirthService from '$/services/api/rebirth';
@@ -29,6 +28,7 @@ import artefactService from '$/services/api/artefact';
 import HweraseModal from '$/pages/RebirthPage/HweraseModal/HweraseModal';
 import withReactContent from 'sweetalert2-react-content';
 import Swal from 'sweetalert2';
+import getGateData from './hooks';
 
 interface IProps {
     assetId: string;
@@ -68,6 +68,7 @@ const RebirthGates: FC<IProps> = ({ assetId, animalType, onRebirthClaim }) => {
     const [claimInProgress, setClaimInProgress] = useState(false);
     const [openHweraseModal, setOpenHweraseModal] = useState(false);
     const [hwerase, setHwerase] = useState<IArtefactV2 | null>(null);
+    const { gateImage, gateStoppedImage, gateBgColor } = getGateData();
 
     const claimRebirth = async (artefactId?: string, code?: string, giftDouble: boolean = false) => {
         if (!rebirth || !canBeClaimed || !userAddress) return;
@@ -307,7 +308,7 @@ const RebirthGates: FC<IProps> = ({ assetId, animalType, onRebirthClaim }) => {
     return (
         <>
             <Card
-                cover={<img src={gates} alt={t('rebirth.gates')} />}
+                cover={<img src={gateImage} alt={t('rebirth.gates')} />}
                 coverClassName={st.imageContainer}
                 to={generatePath(path, { nftId: assetId })}
                 footer={{
@@ -316,7 +317,7 @@ const RebirthGates: FC<IProps> = ({ assetId, animalType, onRebirthClaim }) => {
                     onClick: openClaimOptions,
                     disabled: !canBeClaimed || footerLocked || claimInProgress,
                 }}
-                background="#363B46"
+                background={gateBgColor}
             />
             {openHweraseModal && (
                 <HweraseModal
