@@ -2,7 +2,7 @@ import { FC, useContext, useEffect, useState } from 'react';
 import { Trans } from 'react-i18next';
 import Button from '$/components/common/Button';
 import Icon from '$/components/common/Icon';
-// import useAuth from '$/hooks/useAuth';
+import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
 import { BuyWithCryptoContext } from '../../context';
@@ -15,7 +15,7 @@ import st from './Header.module.css';
 const pool = '/img/assets/sprite/pool.svg';
 
 const Header: FC = () => {
-    // const { isAuth } = useAuth();
+    const { isAuth } = useAuth();
     const { setSelectedPool, selectedPool, setDetailsAssets } = useContext(BuyWithCryptoContext);
 
     const AMMTokens = useAMMTokens();
@@ -58,7 +58,7 @@ const Header: FC = () => {
                     <Trans ns="PoolPage" i18nKey="header.select" />
                 </Button>
 
-                <Button className={st.button} color="yellow" onClick={handleTradeButtonClick}>
+                <Button className={st.button} color="yellow" onClick={handleTradeButtonClick} disabled={!isAuth}>
                     <Trans ns="PoolPage" i18nKey="header.trade" />
                 </Button>
             </div>
