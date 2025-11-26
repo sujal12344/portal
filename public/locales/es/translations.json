@@ -316,7 +316,7 @@
             "new_level": "Nuevo nivel:",
             "upgrade_mantle": "Mejorar manto",
             "selected_level_price": "Precio del nivel seleccionado:",
-            "upgrade_mantle_warning": "Cada nivel del manto aumenta la producción de vEGG de un pato en un 1% en el farming de vEGG. <br /> Puedes quitar el manto del pato, el nivel del manto no desaparecerá."
+            "upgrade_mantle_warning": "Cada nivel de manto aumenta la producción de vEGG del pato en un 1 % en la cría de vEGG. <br /> No se puede quitar el manto al pato. Todos los patos en la cría de vEGG están vinculados permanentemente."
         }
     },
     "sidebar": {

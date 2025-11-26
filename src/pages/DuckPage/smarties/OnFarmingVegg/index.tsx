@@ -42,6 +42,7 @@ const OnFarmingVegg: FC<{ owner: string }> = ({ owner }) => {
         mantleId?: string;
         level?: number;
         boost?: number;
+        eggInvested?: number;
     }>({ hasMantle: false });
     const [isCheckingMantle, setIsCheckingMantle] = useState(false);
 
@@ -62,6 +63,20 @@ const OnFarmingVegg: FC<{ owner: string }> = ({ owner }) => {
 
         fetchMantleDetails();
     }, [nftId, refetchTimestamp]);
+
+    const handleMantleUpgraded = () => {
+        // Refetch mantle details after upgrade
+        if (nftId) {
+            setIsCheckingMantle(true);
+            mantleService
+                .getDuckMantleDetails(nftId)
+                .then((result) => setMantleDetails(result))
+                .catch(() => setMantleDetails({ hasMantle: false }))
+                .finally(() => setIsCheckingMantle(false));
+        }
+        // Invalidate cache
+        invalidateQueryCache();
+    };
 
     const handleClaim = useClaimHandler();
     const { handleOpenMantleSelector } = useMantleHandlers();
@@ -87,8 +102,10 @@ const OnFarmingVegg: FC<{ owner: string }> = ({ owner }) => {
                 mantleBoost={mantleDetails.boost}
                 baseFarmingPower={data.veggFarmingPower}
                 onWearMantle={handleOpenMantleSelector}
+                onMantleUpgraded={handleMantleUpgraded}
                 isOwner={isOwnedByCurrentAddress}
                 isLoadingMantle={isCheckingMantle}
+                mantleEggInvested={mantleDetails.eggInvested}
             />
 
             {isOwnedByCurrentAddress && (

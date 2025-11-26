@@ -223,6 +223,8 @@
             "no_mantle_equipped": "Manto no equipado",
             "boost_info": "Aumento hasta {{maxBoost}}% para nivel máximo",
             "equip_mantle": "Equipar manto",
+            "upgrade_mantle": "Mejorar Manto",
+            "checking_mantle": "Verificando estado del manto...",
             "success": {
                 "title": "¡Manto equipado!",
                 "message": "¡El manto {{mantleId}} se ha equipado exitosamente en el pato!"

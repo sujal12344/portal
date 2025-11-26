@@ -223,6 +223,8 @@
             "no_mantle_equipped": "Мантия не надета",
             "boost_info": "Усиление до {{maxBoost}}% для максимального уровня",
             "equip_mantle": "Надеть мантию",
+            "upgrade_mantle": "Улучшить мантию",
+            "checking_mantle": "Проверка статуса мантии...",
             "success": {
                 "title": "Мантия надета!",
                 "message": "Мантия {{mantleId}} успешно надета на утку!"

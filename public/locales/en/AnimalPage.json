@@ -223,6 +223,8 @@
             "no_mantle_equipped": "No mantle equipped",
             "boost_info": "Boost up to {{maxBoost}}% for max level",
             "equip_mantle": "Equip mantle",
+            "upgrade_mantle": "Upgrade Mantle",
+            "checking_mantle": "Checking mantle status...",
             "success": {
                 "title": "Mantle equipped!",
                 "message": "Mantle {{mantleId}} has been successfully equipped on the Duck!"
