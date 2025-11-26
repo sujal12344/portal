@@ -327,7 +327,7 @@ const RebirthPage = (): JSX.Element => {
                             />
                         )}
                     </div>
-                    <div className="rebirth-page-right-column bg-dark">
+                    <div className="rebirth-page-right-column xmas-bg-dark">
                         <h1 className="main-info__title text-center mt-5 mb-5">
                             {!canBeClaimed && (
                                 <Trans

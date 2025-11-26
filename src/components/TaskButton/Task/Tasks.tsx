@@ -26,12 +26,12 @@ const Tasks = ({ userAddress, tasksRewards }: TasksProps): React.ReactElement =>
     return (
         <div className={`${st.tabContainer} scrollbar-event`}>
             <Nav tabs className={st.navContainer}>
-                <NavItem className={cn(st.navItem, activeTab === '1' ? 'bg-light' : 'bg-dark')}>
+                <NavItem className={cn(st.navItem, activeTab === '1' ? 'bg-light' : 'xmas-bg-dark')}>
                     <NavLink className={cn(st.navLink, { active: activeTab === '1' })} onClick={() => toggleTab('1')}>
                         {t('tasks.daily')}
                     </NavLink>
                 </NavItem>
-                <NavItem className={cn(st.navItem, activeTab === '2' ? 'bg-light' : 'bg-dark')}>
+                <NavItem className={cn(st.navItem, activeTab === '2' ? 'bg-light' : 'xmas-bg-dark')}>
                     <NavLink className={cn(st.navLink, { active: activeTab === '2' })} onClick={() => toggleTab('2')}>
                         {t('tasks.weekly')}
                     </NavLink>

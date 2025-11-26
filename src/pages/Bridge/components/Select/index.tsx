@@ -65,7 +65,7 @@ const Select = ({ setToken, token, setAmountInput, limit }: Props) => {
             </button>
 
             {isOpen && (
-                <div className={`${st.dropdown} bg-dark scrollbar-event`}>
+                <div className={`${st.dropdown} xmas-bg-dark scrollbar-event`}>
                     {assets
                         .sort((a, b) => a[0].localeCompare(b[0]))
                         .map(([token, address]) => {

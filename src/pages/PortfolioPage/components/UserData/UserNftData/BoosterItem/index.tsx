@@ -19,7 +19,7 @@ const BoosterItem = ({ className, tooltipText, tooltipValues, title, icon }: IBo
     const target = (
         <div className={st.content}>
             <img className={st.icon} src={icon} alt="Stats" />
-            <span className={`${st.text} color-white`}>{t(title)}</span>
+            <span className={`${st.text} xmas-color-white`}>{t(title)}</span>
         </div>
     );
 
