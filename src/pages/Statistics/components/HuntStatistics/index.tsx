@@ -39,12 +39,12 @@ const HuntStatistics: FC = () => {
     return (
         <div className={st.container}>
             <h2 className={st.label}>{t('total_item.hunt_opened_eggs')}</h2>
-            <div className={st.totals}>
+            <div className={`${st.totals} xmas-bg-dark`}>
                 <TotalItem title={t('all_time')} value={allTimeCount.toFixed(0)} />
                 <TotalItem title={t('last_month')} value={lastMonthCount.toFixed(0)} />
                 <TotalItem title={t('hunt.last_payment')} value={String(lastPayment)} />
             </div>
-            <div className={st.main}>
+            <div className={`${st.main} xmas-bg-dark`}>
                 <Chart huntOpenedEggs={dataForChart} />
             </div>
         </div>

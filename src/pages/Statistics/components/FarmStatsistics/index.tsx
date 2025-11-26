@@ -12,9 +12,9 @@ const FarmStatistics: FC = () => {
     return (
         <div className={st.container}>
             <h2 className={st.label}>{t('farm-stats.title')}</h2>
-            <div className={st.totals}>
+            <div className={`${st.totals} xmas-bg-dark`}>
                 {farmStatsList.map((farmStats, i) => (
-                    <div key={`${farmStats.getId()}_${i + 1}`}>
+                    <div key={`${farmStats.getId()}_${i + 1}`} className="xmas-bg-slight-lighter">
                         <TotalItem title={farmStats.getId()} value={`${farmStats.count || 0}`} />
                     </div>
                 ))}

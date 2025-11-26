@@ -317,15 +317,15 @@ body {
     }
 }
 
-.bg-dark {
+.xmas-bg-dark {
     background: $darkBarBgColor !important;
 }
 
-.bg-light {
+.xmas-bg-light {
     background: $lightBgColor !important;
 }
 
-.color-white {
+.xmas-color-white {
     color: white !important;
 }
 
@@ -424,14 +424,20 @@ body {
     }
 }
 
-.extreame-light-bg-for-xmas {
+.extreame-light-bg-xmas {
     background: #066ab6 !important;
 }
+
 .swal-modal-bg-xmas {
     background: #032e4e !important; //#03263f little darker looks good, can we try in the future
 }
+
 .task-completion-reward-container {
     background: #0087ff !important;
+}
+
+.xmas-bg-slight-lighter {
+    background: #2199cd87 !important;
 }
 
 .titleWelcome {
