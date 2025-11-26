@@ -6,17 +6,8 @@ import { DUCK_COLORS } from '$shared/constants';
 
 import { useDuckParams } from '$/hooks/duck';
 import veggFarmingService from '$/services/api/vegg-farming';
-import pricesAndBalanceService from '$/services/api/prices-and-balance';
 import { authAddressSelector } from '$/store/selectors';
-
-import useOracleStaticValue from '../oracle/useOracleStaticValue';
 import useDuckDetailsV2 from '../duck/useDuckDetailsV2';
-
-interface VPerchPriceData {
-    price: number;
-    vPerchPriceForUser: number;
-    saved: number;
-}
 
 export const useVPerches = () => {
     const address = useSelector(authAddressSelector);
@@ -25,32 +16,6 @@ export const useVPerches = () => {
         queryFn: async () => veggFarmingService.getEmptyPerches(address),
         staleTime: Infinity,
     });
-};
-
-export const useVPerchPrice = () => {
-    const address = useSelector(authAddressSelector);
-    const { data: price } = useOracleStaticValue('veggPerchFee');
-    const [vPerchPriceData, setVPerchPriceData] = useState<VPerchPriceData | null>(null);
-
-    useEffect(() => {
-        const fetchData = async () => {
-            if (typeof price !== 'undefined') {
-                const vPerchPriceForUser = await pricesAndBalanceService.getVPerchPriceForUser(address, price);
-                const saved = Math.abs(vPerchPriceForUser - price);
-                setVPerchPriceData({ price, vPerchPriceForUser, saved });
-            }
-        };
-
-        fetchData();
-    }, [address, price]);
-
-    const queryResult = useQuery({
-        queryKey: ['vperch-price', address],
-        queryFn: async () => vPerchPriceData,
-        enabled: vPerchPriceData !== null,
-    });
-
-    return queryResult;
 };
 
 export type TUserPerches = {

@@ -10,7 +10,6 @@ import { isJackpot } from '$shared/domain/ducks';
 import Title from '$/components/common/Title';
 import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
 import { TUserPerches, usePerchPrice } from '$/hooks/items/UsePerches';
-import { useVPerchPrice } from '$/hooks/items/useVPerches';
 import ContentBlock from '$/pages/DuckPage/components/ContentBlock';
 import { getVPerchUrl } from '$/utils/cards';
 
@@ -19,6 +18,7 @@ import st from './listPerches.module.scss';
 import { toEggs } from '$shared/domain/amounts';
 import { IDuckDetailsLocked } from '$shared/types/ducks';
 import useMistletoe from '$/pages/AnimalPage/hooks/useMistletoe';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 
 interface ListPerchesProps {
     perchesList: () => UseQueryResult<Record<string, number>>;
@@ -34,8 +34,7 @@ const ListPerches: FC<ListPerchesProps> = ({ perchesList, perchContext, isVeggFa
     const { userHasPerches, perchColor: backgroundColor, changePerchColorLetter } = useContext(perchContext);
     const { data: perches } = perchesList();
     const { data: perchPrice } = usePerchPrice();
-    const { data: vPerchPriceInfo } = useVPerchPrice();
-    const vPerchBuyPrice = vPerchPriceInfo?.vPerchPriceForUser ?? vPerchPriceInfo?.price ?? 0;
+    const { data: vPerchPrice } = useOracleStaticValue('veggPerchFee');
 
     const { owner } = duckDetails as IDuckDetailsLocked;
     const { data: isMistleToeStaked } = useMistletoe(owner);
@@ -56,17 +55,7 @@ const ListPerches: FC<ListPerchesProps> = ({ perchesList, perchContext, isVeggFa
         ? t('farming_tab.vperch.without_vperch_title')
         : t('farming_tab.perch.without_perch_title');
 
-    const vPerchSavedAmount = vPerchPriceInfo?.saved ?? 0;
-    const vPerchDiscountedPrice = vPerchBuyPrice;
-    const vPerchTranslationKey = (() => {
-        if (vPerchDiscountedPrice <= 0 && vPerchSavedAmount > 0) {
-            return 'farming_tab.vperch.without_vperch_text_full_discount';
-        } else if (vPerchSavedAmount <= 0 && vPerchDiscountedPrice > 0) {
-            return 'farming_tab.vperch.without_vperch_text_no_discount';
-        } else {
-            return 'farming_tab.vperch.without_vperch_text_with_discount';
-        }
-    })();
+    const vPerchTranslationKey = 'farming_tab.vperch.without_vperch_text_no_discount';
 
     const perchSavedAmount =
         isMistleToeStaked && perchPrice ? perchPrice?.saved - perchPrice?.price * 0.1 : (perchPrice?.saved ?? 0);
@@ -83,8 +72,7 @@ const ListPerches: FC<ListPerchesProps> = ({ perchesList, perchContext, isVeggFa
 
     const userHasNoPerchText = isVeggFarming
         ? t(vPerchTranslationKey, {
-              eggValue: toEggs(vPerchBuyPrice as integer).toFixed(2),
-              vEggsValue: toEggs(vPerchSavedAmount).toFixed(2),
+              eggValue: toEggs(vPerchPrice as integer).toFixed(2),
           })
         : t(perchTranslationKey, {
               eggValue: toEggs(perchPrice?.perchPriceForUser as integer).toFixed(2),
