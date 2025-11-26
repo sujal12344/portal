@@ -1,6 +1,7 @@
 import { capitalize } from '$shared/utils';
 import { TFunction } from 'react-i18next';
 import { Location } from 'react-router';
+import useFeatureFlag from '$/hooks/features/useFeatureFlag';
 
 export const filterByDatePeriod = (item: { allTime; lastMonth; last24h }) => {
     const query = new URLSearchParams(location.search);
@@ -108,4 +109,13 @@ export const timePeriodTitle = (t: TFunction<'translation', undefined>) => {
         case 'last24h':
             return t('last_24_hours');
     }
+};
+
+export const getChartData = () => {
+    const isXmasEnabled = useFeatureFlag('XMAS_ENABLED');
+    const chartBgColor = isXmasEnabled ? '#2199cd87' : '#1e2637';
+    const chartGridColor = isXmasEnabled ? '#004a80' : '#404654';
+    const chartPlotBgColor = isXmasEnabled ? 'rgba(33, 153, 205, 0.2)' : 'rgba(64, 70, 84, 0.1)';
+
+    return { chartBgColor, chartGridColor, chartPlotBgColor };
 };
