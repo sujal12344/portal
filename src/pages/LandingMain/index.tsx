@@ -7,7 +7,6 @@ import 'swiper/scss'; // core Swiper
 import './LandingMain.scss';
 import Economy from './components/Economy';
 import Footer from './components/Footer';
-import GradientSection from './components/GradientSection';
 import Header from './components/Header';
 import InGameNumbers from './components/InGameNumbers';
 // import Intro from './components/Intro';
@@ -36,8 +35,6 @@ const LandingMain = (): JSX.Element => {
 
             {/* <Intro /> */}
             <EnhancedHero />
-
-            <GradientSection />
 
             <Economy />
 
