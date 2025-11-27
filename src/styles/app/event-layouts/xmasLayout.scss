@@ -444,3 +444,44 @@ body {
     background: var(--color-yellow) !important;
     background-clip: text !important;
 }
+
+.ranking-table-event {
+    background-color: $darkBarBgColor !important;
+
+    table {
+        border: 2px solid $lightBgColor !important;
+        background: $darkerBgColor !important;
+        border-collapse: collapse !important;
+    }
+
+    thead {
+        background: $darkBarBgColor !important;
+        border-bottom: 2px solid $lightBgColor !important;
+
+        th {
+            border-right: 2px solid $lightBgColor !important;
+        }
+    }
+
+    tbody {
+        tr {
+            border-bottom: 2px solid $lightBgColor !important;
+
+            &:nth-child(odd) {
+                background: #1c8bbb !important;
+            }
+
+            &:nth-child(even) {
+                background: #187ca7 !important;
+            }
+
+            &:hover {
+                background: #00b2ff !important;
+            }
+        }
+
+        td {
+            border-right: 2px solid $lightBgColor !important;
+        }
+    }
+}

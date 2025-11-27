@@ -501,17 +501,17 @@
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
 
     table {
-        background: rgba(21, 25, 41, 0.95) !important;
+        background: rgba(21, 25, 41, 0.95);
         color: white !important;
         margin-bottom: 0;
         border-collapse: separate;
         border-spacing: 0;
         width: 100%;
-        border: 1px solid rgba(35, 39, 61, 0.95) !important;
+        border: 1px solid rgba(35, 39, 61, 0.95);
     }
 
     thead {
-        background: rgba(22, 26, 44, 0.98) !important;
+        background: rgba(22, 26, 44, 0.98);
 
         th {
             padding: 0.9rem 1.25rem !important;
@@ -519,10 +519,10 @@
             letter-spacing: 0.5px;
             text-transform: uppercase;
             font-size: 0.9rem;
-            border-bottom: 1px solid rgba(126, 87, 194, 0.3) !important;
-            border-top: none !important;
-            border-left: 1px solid rgba(35, 39, 61, 0.95) !important;
-            border-right: 1px solid rgba(35, 39, 61, 0.95) !important;
+            border-bottom: 1px solid rgba(126, 87, 194, 0.3);
+            border-top: none;
+            border-left: 1px solid rgba(35, 39, 61, 0.95);
+            border-right: 1px solid rgba(35, 39, 61, 0.95);
             background: linear-gradient(135deg, rgba(126, 87, 194, 0.2), rgba(82, 110, 211, 0.2)) !important;
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
             vertical-align: middle;
@@ -536,15 +536,15 @@
             border-bottom: 1px solid rgba(35, 39, 61, 0.95);
 
             &:nth-child(odd) {
-                background: rgba(23, 27, 45, 0.7) !important;
+                background: rgba(23, 27, 45, 0.7);
             }
 
             &:nth-child(even) {
-                background: rgba(21, 25, 41, 0.98) !important;
+                background: rgba(21, 25, 41, 0.98);
             }
 
             &:hover {
-                background: rgba(126, 87, 194, 0.1) !important;
+                background: rgba(126, 87, 194, 0.1);
             }
 
             &:last-child {
@@ -555,13 +555,13 @@
         td {
             padding: 0.9rem 1.25rem !important;
             vertical-align: middle;
-            border-color: rgba(35, 39, 61, 0.95) !important;
-            border-right: 1px solid rgba(35, 39, 61, 0.95) !important;
+            border-color: rgba(35, 39, 61, 0.95);
+            border-right: 1px solid rgba(35, 39, 61, 0.95);
             font-size: 0.95rem;
             color: rgba(255, 255, 255, 0.85);
 
             &:last-child {
-                border-right: none !important;
+                border-right: none;
             }
         }
     }

@@ -31,7 +31,7 @@ const Statistics: FC = () => {
                         `animals.${ANIMAL_TYPE_BY_PREFIX[totalItems.type as ANIMAL_PREFIXES].toLowerCase()}s`,
                     );
                     return (
-                        <div key={totalItems.type} className="bg-slight-lighter">
+                        <div key={totalItems.type} className="xmas-bg-slight-lighter">
                             <h6 className={st.h6}>{title}</h6>
                             <TotalItem title={t('total_item.rebirths')} value={String(totalItems.rebirthsCount)} />
                             <TotalItem title={t('total_item.hatches')} value={String(totalItems.hatchesCount)} />
@@ -48,7 +48,7 @@ const Statistics: FC = () => {
                         `animals.${ANIMAL_TYPE_BY_PREFIX[totalItems.type as ANIMAL_PREFIXES].toLowerCase()}s`,
                     );
                     return (
-                        <div key={totalItems.type} className="bg-slight-lighter">
+                        <div key={totalItems.type} className="xmas-bg-slight-lighter">
                             <h6 className={st.h6}>{title}</h6>
                             <TotalItem title={t('total_item.rebirths')} value={String(totalItems.rebirthsCount)} />
                             <TotalItem title={t('total_item.hatches')} value={String(totalItems.hatchesCount)} />
