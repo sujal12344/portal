@@ -1,4 +1,4 @@
-import { AccountsApi } from 'waves-grpc-services-client';
+import { AccountsApiFailover } from './sync/grpc-api-failover';
 
 import { configService } from '../../cache-common/ConfigService';
 import { FIRST_DUCKS_BLOCK, FIRST_EGG_BLOCK } from './constants';
@@ -29,12 +29,21 @@ const eaglesAchievementsProcessor = EaglesAchievementsProcessor.getInstance();
 const ducklingsProcessor = DucklingsProcessor.getInstance();
 const recoveryBlocksCount = 0;
 
-const startSync = async () => {
-    const accountsApi = new AccountsApi({
-        log: { level: 'error', format: withDate },
-        grpcUri: configService.getValue('API_GRPC_URL'),
+const startSync = async (): Promise<void> => {
+    const accountsApi = new AccountsApiFailover({
+        label: 'ACCOUNTS',
+        urls: configService.getGrpcUrls(),
+        logLevel: 'error',
+        logFormat: withDate,
+        requestTimeoutMs: process.env.GRPC_REQUEST_TIMEOUT_MS
+            ? parseInt(process.env.GRPC_REQUEST_TIMEOUT_MS, 10)
+            : 10000,
+        endpointCooldownMs: process.env.GRPC_ENDPOINT_COOLDOWN_MS
+            ? parseInt(process.env.GRPC_ENDPOINT_COOLDOWN_MS, 10)
+            : 300000,
+        maxAttempts: 6,
     });
-    console.log('accountsApi API_GRPC_URL', configService.getValue('API_GRPC_URL'));
+    log('AccountsApi URLs', configService.getGrpcUrls().join(', '));
 
     const [currentHeight, currentNftHeight, currentTxHeight] = await Promise.all([
         blockchainCursor.setup({ getDefaultHeight: async () => (await fetchBlockchainHeight()) - 3 }),

@@ -7,12 +7,11 @@ type InputMaskProps = {
     from: { name: string };
     to: { name: string };
     setAmountInput: (value: string) => void;
-    unit0GasFee: number;
 };
 
 export const inputMask = (
     e: React.ChangeEvent<HTMLInputElement>,
-    { wavesBalance, token, from, to, setAmountInput, unit0GasFee }: InputMaskProps,
+    { wavesBalance, token, from, to, setAmountInput }: InputMaskProps,
 ) => {
     if (!metamaskService.userBalance || !wavesBalance) return;
 
@@ -62,7 +61,7 @@ export const inputMask = (
 
         // Metamask to Keeper: Deduct UNIT0 gas fee (dynamic, ~1 UNIT0)
         if (from.name === 'Metamask' && to.name === 'Keeper' && token === 'UNIT0') {
-            maxAvailable = Math.max(0, limit - unit0GasFee);
+            maxAvailable = Math.max(0, limit - 0.1);
         }
 
         const limitedNumber = maxAvailable.toFixed(8).replace(/\.?0+$/, '');

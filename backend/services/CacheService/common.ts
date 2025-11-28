@@ -27,6 +27,10 @@ const isCacheServiceRunning = singleton(async (): Promise<boolean> => {
 export const getBaseUrl = (): Promise<string> =>
     isCacheServiceRunning().then((isRunning) => (isRunning ? MAIN_CACHE_READER_URL : STAGING_CACHE_READER_URL));
 
+export type CacheRequestOptions = {
+    requireFresh?: boolean;
+};
+
 /**
  * Validates cache response freshness to prevent using stale data.
  */
@@ -45,34 +49,52 @@ async function validateCacheResponse(headers: Record<string, any>, operationName
     }
 }
 
-export const getMany = async <E>(path: `/${string}`, params?: UrlParams): Promise<E[]> => {
+export const getMany = async <E>(
+    path: `/${string}`,
+    params?: UrlParams,
+    options?: CacheRequestOptions,
+): Promise<E[]> => {
     const baseUrl = await getBaseUrl();
 
     const response = await helperService.http.get<{ data: E[] }>(urlString(`${baseUrl}/api${path}`, params));
 
-    await validateCacheResponse(response.headers, `getMany(${path})`);
+    if (options?.requireFresh) {
+        await validateCacheResponse(response.headers, `getMany(${path})`);
+    }
 
     const { data: { data = [] } = {} } = response;
     return data;
 };
 
-export const getPaginated = async <E>(path: `/${string}`, params?: UrlParams): Promise<CacheApi.Paged<E>> => {
+export const getPaginated = async <E>(
+    path: `/${string}`,
+    params?: UrlParams,
+    options?: CacheRequestOptions,
+): Promise<CacheApi.Paged<E>> => {
     const baseUrl = await getBaseUrl();
 
     const response = await helperService.http.get<CacheApi.Paged<E>>(urlString(`${baseUrl}/api${path}`, params));
 
-    await validateCacheResponse(response.headers, `getPaginated(${path})`);
+    if (options?.requireFresh) {
+        await validateCacheResponse(response.headers, `getPaginated(${path})`);
+    }
 
     const { data: { data = [], pagination } = {} } = response;
     return { data, pagination };
 };
 
-export const get = async <T>(path: `/${string}`, params?: UrlParams): Promise<T | null> => {
+export const get = async <T>(
+    path: `/${string}`,
+    params?: UrlParams,
+    options?: CacheRequestOptions,
+): Promise<T | null> => {
     const baseUrl = await getBaseUrl();
 
     const response = await helperService.http.get<{ entity: T }>(urlString(`${baseUrl}/api${path}`, params));
 
-    await validateCacheResponse(response.headers, `get(${path})`);
+    if (options?.requireFresh) {
+        await validateCacheResponse(response.headers, `get(${path})`);
+    }
 
     const { data: { entity } = {} } = response;
     return entity;

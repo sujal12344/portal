@@ -161,21 +161,6 @@ const EnhancedHero = (): JSX.Element => {
                     </div>
                 </div>
             </div>
-
-            <div className={st.scrollIndicator}>
-                <div className={st.scrollText}>{t('hero.scroll')}</div>
-                <div className={st.scrollArrow}>
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                        <path
-                            d="M12 5V19M12 19L5 12M12 19L19 12"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                        />
-                    </svg>
-                </div>
-            </div>
         </section>
     );
 };

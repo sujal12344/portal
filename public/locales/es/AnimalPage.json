@@ -223,6 +223,8 @@
             "no_mantle_equipped": "Manto no equipado",
             "boost_info": "Aumento hasta {{maxBoost}}% para nivel máximo",
             "equip_mantle": "Equipar manto",
+            "upgrade_mantle": "Mejorar Manto",
+            "checking_mantle": "Verificando estado del manto...",
             "success": {
                 "title": "¡Manto equipado!",
                 "message": "¡El manto {{mantleId}} se ha equipado exitosamente en el pato!"
@@ -394,8 +396,10 @@
             "genesis_eagle": "Águila Genesis",
             "art_free_gene": "Artefacto de gen gratis",
             "art_fix_gene": "Artefacto de gen fijo",
+            "art_fixgene": "Artefacto de gen fijo",
             "art_potion": "Poción",
             "art_mirror": "Espejo",
+            "art_caninecpn": "Cupón de Canino",
             "battleground": "Campo de batalla",
             "battleground_a": "Campo de batalla A",
             "battleground_b": "Campo de batalla B",

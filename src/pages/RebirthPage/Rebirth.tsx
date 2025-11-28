@@ -287,7 +287,9 @@ const RebirthPage = (): JSX.Element => {
         return <Preloader isFullSize subText="common.loading_data" textClass="mt-4" svgClass="mt-5" />;
     }
 
-    const { duckDetails, color } = ducksService.getDuckParametersFromGenotype(animal.name);
+    const { duckDetails, color } = ducksService.getDuckParametersFromGenotype(animal.name, {
+        assetId: animal.assetId,
+    });
 
     const capitalizedAnimalType = capitalize(singularize(t(`animals.${animalType?.toLocaleLowerCase()}s`)));
 
