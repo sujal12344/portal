@@ -5,6 +5,7 @@
 $darkerBgColor: #1464a1;
 $darkBarBgColor: #2376b5;
 $lightBgColor: #23a5dd;
+$extreameLightBgColor: #50ffcde6;
 
 .snowflake {
     color: #fff;
@@ -329,6 +330,10 @@ body {
     color: white !important;
 }
 
+.xmas-color-light {
+    color: $extreameLightBgColor !important;
+}
+
 .input-field-event {
     background-color: rgba($darkerBgColor, 0.5) !important;
     border-color: rgba(255, 255, 255, 0.2) !important;
@@ -483,5 +488,53 @@ body {
         td {
             border-right: 2px solid $lightBgColor !important;
         }
+    }
+}
+
+.option-field-event {
+    background-color: $darkerBgColor !important;
+
+    &:hover {
+        background-color: $darkBarBgColor !important;
+    }
+}
+
+.checkbox-input-event {
+    &:checked + .checkbox-text-event::before {
+        background: $lightBgColor !important;
+        border-color: $lightBgColor !important;
+    }
+}
+
+.xmas-tabs {
+    background-color: $lightBgColor !important;
+    color: white !important;
+
+    &::before {
+        background-color: $extreameLightBgColor !important;
+    }
+}
+
+.xmas-marketplace-filter-button {
+    background-color: rgba($extreameLightBgColor, 0.7) !important;
+    color: white !important;
+}
+
+.xmas-rangeDouble {
+    background-color: $extreameLightBgColor !important;
+
+    span {
+        background-color: $lightBgColor !important;
+    }
+    &::-webkit-slider-thumb {
+        background-color: $extreameLightBgColor !important;
+    }
+
+    &::-moz-range-thumb {
+        background-color: $extreameLightBgColor !important;
+    }
+
+    &::-ms-thumb {
+        background-color: $extreameLightBgColor !important;
     }
 }

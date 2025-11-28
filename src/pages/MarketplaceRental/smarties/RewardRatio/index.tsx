@@ -58,7 +58,7 @@ const RewardRatio: FC<IProps> = ({ className }) => {
                 <Trans
                     ns="MarketplaceRentalPage"
                     i18nKey="reward_ratio"
-                    components={{ yellow: <Text color="yellow" /> }}
+                    components={{ yellow: <Text color="yellow" className="xmas-color-light" /> }}
                     values={{
                         from: separateThousands(rewardFrom),
                         to: `${separateThousands(rewardTo)}`,

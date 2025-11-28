@@ -50,7 +50,7 @@ const RangeDouble = ({
     });
 
     return (
-        <div className={cn(st.rangeDouble, className)}>
+        <div className={cn(st.rangeDouble, 'xmas-rangeDouble', className)}>
             <input {...inputProps} value={valueFrom} onChange={handleFromChange} onMouseUp={handleFromMouseUp} />
             <input {...inputProps} value={valueTo} onChange={handleToChange} onMouseUp={handleToMouseUp} />
             <span className={st.range} style={rangePosition} />

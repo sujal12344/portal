@@ -25,13 +25,17 @@ const Pagination = ({ totalPages, currentPage, setCurrentPage }: Props): JSX.Ele
     return (
         <ul className="pagination">
             {currentPage > 1 && (
-                <li onClick={() => setCurrentPage(0)} onKeyUp={() => setCurrentPage(0)}>
+                <li onClick={() => setCurrentPage(0)} onKeyUp={() => setCurrentPage(0)} className="action-button-event">
                     ‹‹
                 </li>
             )}
 
             {currentPage > 0 && (
-                <li onClick={() => setCurrentPage(currentPage - 1)} onKeyUp={() => setCurrentPage(currentPage - 1)}>
+                <li
+                    onClick={() => setCurrentPage(currentPage - 1)}
+                    onKeyUp={() => setCurrentPage(currentPage - 1)}
+                    className="action-button-event"
+                >
                     ‹
                 </li>
             )}
@@ -41,20 +45,28 @@ const Pagination = ({ totalPages, currentPage, setCurrentPage }: Props): JSX.Ele
                     key={num}
                     onClick={() => setCurrentPage(num - 1)}
                     onKeyUp={() => setCurrentPage(num - 1)}
-                    className={currentPage + 1 === num ? 'current' : ''}
+                    className={currentPage + 1 === num ? 'current' : 'action-button-event'}
                 >
                     {num}
                 </li>
             ))}
 
             {currentPage + 1 < totalPages && (
-                <li onClick={() => setCurrentPage(currentPage + 1)} onKeyUp={() => setCurrentPage(currentPage + 1)}>
+                <li
+                    onClick={() => setCurrentPage(currentPage + 1)}
+                    onKeyUp={() => setCurrentPage(currentPage + 1)}
+                    className="action-button-event"
+                >
                     ›
                 </li>
             )}
 
             {currentPage + 1 < totalPages && (
-                <li onClick={() => setCurrentPage(totalPages - 1)} onKeyUp={() => setCurrentPage(currentPage - 1)}>
+                <li
+                    onClick={() => setCurrentPage(totalPages - 1)}
+                    onKeyUp={() => setCurrentPage(totalPages - 1)}
+                    className="action-button-event"
+                >
                     ››
                 </li>
             )}

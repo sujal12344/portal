@@ -103,14 +103,14 @@ const Shelf = ({ shelf, setShelf }: { shelf: number; setShelf: Dispatch<SetState
     return (
         <div
             key={isRotated}
-            className={styles.shelfContainer}
+            className={`${styles.shelfContainer} ${inputGenesis.length === 11 ? '' : 'xmas-bg-dark'}`}
             style={animalDetails?.fullColor ? { backgroundColor: `#${animalDetails.fullColor}` } : {}}
         >
             {animal === AnimalType.MUTANTS && (
                 <select
                     value={mutantParentType}
                     onChange={(e) => changeMutantParentType(e.target.value)}
-                    className={styles.parentTypeSelect}
+                    className={`${styles.parentTypeSelect} action-button-event border-0`}
                     style={{ marginBottom: 8 }}
                 >
                     {Object.values(AnimalType)
@@ -127,14 +127,14 @@ const Shelf = ({ shelf, setShelf }: { shelf: number; setShelf: Dispatch<SetState
                 <input
                     type="text"
                     placeholder="XXXXXXXX-XX"
-                    className={styles.inputGenesis}
+                    className={`${styles.inputGenesis} input-field-event`}
                     maxLength={11}
                     value={inputGenesis}
                     onChange={({ target }) => formatterGenesis(target.value.toUpperCase())}
                     disabled
                 />
                 <button
-                    className={styles.clearButton}
+                    className={`${styles.clearButton} action-button-event`}
                     style={{ marginLeft: 8 }}
                     onClick={() => {
                         setInputGenesis('');
@@ -154,7 +154,7 @@ const Shelf = ({ shelf, setShelf }: { shelf: number; setShelf: Dispatch<SetState
                         {availableGeneCharacters.map((character) => (
                             <button
                                 key={character}
-                                className={styles.geneButton}
+                                className={`${styles.geneButton} action-button-event`}
                                 onClick={() => handleGeneButtonClick(character)}
                                 disabled={inputGenesis.replace(/-/g, '').length >= 8}
                             >
@@ -173,7 +173,7 @@ const Shelf = ({ shelf, setShelf }: { shelf: number; setShelf: Dispatch<SetState
                             {generationOptions.map((character) => (
                                 <button
                                     key={character}
-                                    className={styles.geneButton}
+                                    className={`${styles.geneButton} action-button-event`}
                                     onClick={() => handleGenColorButtonClick(character, 0)}
                                     disabled={inputGenesis.split('-')[1]?.[0] === character}
                                 >
@@ -188,7 +188,7 @@ const Shelf = ({ shelf, setShelf }: { shelf: number; setShelf: Dispatch<SetState
                             {colorOptions.map((character) => (
                                 <button
                                     key={character}
-                                    className={styles.geneButton}
+                                    className={`${styles.geneButton} action-button-event`}
                                     onClick={() => handleGenColorButtonClick(character, 1)}
                                     disabled={inputGenesis.split('-')[1]?.[1] === character}
                                 >
