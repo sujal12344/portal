@@ -538,3 +538,17 @@ body {
         background-color: $extreameLightBgColor !important;
     }
 }
+
+.xmas-cryptocurrency-container-button {
+    background-color: $lightBgColor !important;
+    color: white !important;
+}
+.xmas-pool-btn {
+    filter: brightness(1.15) !important;
+    transition: filter 0.25s ease;
+    color: white !important;
+
+    &:hover {
+        filter: brightness(1.37) !important;
+    }
+}

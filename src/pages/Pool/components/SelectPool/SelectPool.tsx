@@ -48,7 +48,12 @@ const SelectPool: FC<Props> = ({ isOpen, setIsOpen, pools }) => {
     }, [selectedPool]);
 
     return (
-        <Modal isShown={isOpen} onClose={closeModal} className={classes.content} overlayClassName={classes.overlay}>
+        <Modal
+            isShown={isOpen}
+            onClose={closeModal}
+            className={`${classes.content} swal-modal-bg-xmas`}
+            overlayClassName={classes.overlay}
+        >
             <Title className={classes.title}>{t('header.select')}</Title>
 
             <div className={classes.select}>
