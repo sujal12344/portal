@@ -12,10 +12,10 @@ const AnimalStakedFooter: FC<{
     const { t } = useTranslation();
     return (
         <div className={st.buttonHolder}>
-            <Button fluid={true} shape="square" className={st.btn} onClick={onClick}>
+            <Button fluid shape="square" className={st.btn} onClick={onClick}>
                 <p className={st[buttonColor]}>{buttonText}</p>
             </Button>
-            <Button fluid={true} shape="square" className={st.unstakeBtn} onClick={onUnstake}>
+            <Button fluid shape="square" className={st.unstakeBtn} onClick={onUnstake}>
                 <p className={st[buttonColor]}>{t('common.unstake')}</p>
             </Button>
         </div>

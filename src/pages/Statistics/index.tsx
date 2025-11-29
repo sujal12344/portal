@@ -82,8 +82,6 @@ const Pool: FC = () => {
                     <NavItem
                         key={key}
                         className={activeTab === key ? st.customNavItemSelected : st.customNavItem}
-                        fluid
-                        color="default"
                         onClick={() => handleTabChange(key)}
                         disabled={false}
                     >

@@ -9,6 +9,7 @@ import { ADDRESS } from '$shared/constants';
 import { getEnv } from '$shared/utils';
 import StatisticsFilters from '../StatisticsFilters';
 import { DuckInteractions } from '$shared/types/statistics';
+import Spinner from '$/components/common/Spinner';
 
 type InteractionsStatisticsProps = {
     dApp: string;
@@ -23,7 +24,7 @@ const InteractionsStatistics: FC = () => {
     const env = String(NODE_ENV).toUpperCase();
     const title = timePeriodTitle(t);
 
-    if (!interactionsData) return null;
+    if (!interactionsData) return <Spinner>{t('common.loading')}</Spinner>;
     const itemListByTime: DuckInteractions = filterByDatePeriod(interactionsData);
     const itemListGrouped = Object.values(
         [...itemListByTime.simpleInteractions, ...itemListByTime.methodCounts].reduce(

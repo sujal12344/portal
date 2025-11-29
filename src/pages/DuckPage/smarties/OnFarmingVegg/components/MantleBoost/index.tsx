@@ -127,7 +127,7 @@ const MantleBoost: React.FC<MantleBoostProps> = ({
             {isOwner && !mantleId && !isLoadingMantle && (
                 <Button
                     color="default"
-                    fluid={true}
+                    fluid
                     size="big"
                     className={st.wearMantleBtn}
                     onClick={handleOpenMantleSelector}
@@ -137,13 +137,7 @@ const MantleBoost: React.FC<MantleBoostProps> = ({
             )}
 
             {isOwner && mantleId && !isLoadingMantle && mantleLevel && mantleLevel < 339 && (
-                <Button
-                    color="yellow"
-                    fluid={true}
-                    size="big"
-                    className={st.upgradeMantleBtn}
-                    onClick={handleUpgradeMantle}
-                >
+                <Button color="yellow" fluid size="big" className={st.upgradeMantleBtn} onClick={handleUpgradeMantle}>
                     {t('vegg_farming_tab.mantle_boost.upgrade_mantle', { defaultValue: 'Upgrade Mantle' })}
                 </Button>
             )}
