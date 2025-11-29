@@ -1,11 +1,12 @@
 import { FC, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Spinner, Table } from 'reactstrap';
+import { Table } from 'reactstrap';
 import { getAddress } from '../../../../../shared/domain/constants';
 import { NODE_URL } from '../../../../../src/constants/urls';
 
 import st from '../../Statistics.module.scss';
 import Pagination from '../Pagination';
+import Spinner from '$/components/common/Spinner';
 
 const ITEMS_PER_PAGE = 10;
 
@@ -21,7 +22,7 @@ interface ApiResponse {
 }
 
 const Ranking: FC = () => {
-    const { t } = useTranslation('StatisticsPage');
+    const { t } = useTranslation(['StatisticsPage', 'translations'], { nsMode: 'fallback' });
     const [rankingData, setRankingData] = useState<RankingItem[]>([]);
     const [currentPage, setCurrentPage] = useState(1);
     const [loading, setLoading] = useState(true);
@@ -92,7 +93,7 @@ const Ranking: FC = () => {
             <h2 className={st.label}>{t('experience_ranking.title')}</h2>
 
             <div className={st.table}>
-                {loading && <Spinner color="dark">{t('common.loading')}...</Spinner>}
+                {loading && <Spinner>{t('common.loading')}</Spinner>}
                 {error && <div className={st.noData}>{t('experience_ranking.error')}</div>}
                 {!loading && !error && rankingData.length > 0 && (
                     <Table bordered responsive hover variant="dark">

@@ -12,6 +12,7 @@ import useWindowSize from '$/hooks/useWindowSize';
 import { useLocation } from 'react-router';
 import { filterByDatePeriod, filteredAndSortedDapps, formatDappTitle, timePeriodTitle } from '../../utils';
 import Pagination from '../Pagination';
+import Spinner from '$/components/common/Spinner';
 
 const NftsCreationsStatistics: FC = () => {
     const { t } = useTranslation(['StatisticsPage', 'translations'], { nsMode: 'fallback' });
@@ -25,7 +26,7 @@ const NftsCreationsStatistics: FC = () => {
     const { isMobile } = useWindowSize();
     const ITEMS_PER_PAGE = isMobile ? 2 : 6;
 
-    if (!nftsCreationData) return null;
+    if (!nftsCreationData) return <Spinner>{t('common.loading')}</Spinner>;
 
     const itemListByTime = filterByDatePeriod(nftsCreationData);
     const groupedByDApp = itemListByTime.reduce(
