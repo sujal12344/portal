@@ -36,7 +36,6 @@ const HeaderActions: FC<IProps> = ({ className, widgetClassName }) => {
     const eventIsEnabled = useEventBackgroundHasAnimations();
     const { setAnimation } = useHandleToggleFileAnimations();
 
-    // SAFE localStorage loader
     const getStoredAnimationDisabled = () => {
         const raw = localStorage.getItem('animationIsDisabled');
         return raw ? JSON.parse(raw) : false;
@@ -44,35 +43,18 @@ const HeaderActions: FC<IProps> = ({ className, widgetClassName }) => {
 
     const [animationIsDisabled, setAnimationIsDisabled] = useState<boolean>(getStoredAnimationDisabled());
 
-    // Sync the animation hook AFTER the component renders (safe)
     useEffect(() => {
         setAnimation(!animationIsDisabled);
     }, [animationIsDisabled, setAnimation]);
 
     const onHandleEventAnimation = () => {
-        // console.log('------ TOGGLE CLICKED ------');
-
         const currentRaw = localStorage.getItem('animationIsDisabled');
-        // console.log('LocalStorage Raw:', currentRaw);
-
         const current = currentRaw ? JSON.parse(currentRaw) : false;
-        // console.log('Current (parsed):', current);
-
         const next = !current;
-        // console.log('Next:', next);
 
-        // Update state + LS
         setAnimationIsDisabled(next);
         localStorage.setItem('animationIsDisabled', JSON.stringify(next));
-
-        // IMPORTANT: our hook expects opposite boolean
-        // animationIsDisabled=true  → disable animation → setAnimation(false)
-        // animationIsDisabled=false → enable animation → setAnimation(true)
         setAnimation(!next);
-
-        // console.log('setAnimation called with:', !next);
-        // console.log('Updated LS:', localStorage.getItem('animationIsDisabled'));
-        // console.log('------ END TOGGLE ------');
     };
 
     return (
