@@ -20,6 +20,8 @@ export const PetsName = [
     'ART-BUNNY',
     'ART-LAMB',
     'ART-GHOSTY',
+    'ART-YETI',
+    'ART-GNOME',
 ];
 
 export enum Season {
@@ -102,6 +104,8 @@ export const PET_BONUS_MAP = {
     'ART-CUPID': createPetBonusPattern({}),
     'ART-LAMB': createPetBonusPattern({}),
     'ART-GHOSTY': createPetBonusPattern({}),
+    'ART-YETI': createPetBonusPattern({}),
+    'ART-GNOME': createPetBonusPattern({}),
 };
 
 export const filterPets = (bonussesPets: IPetBonus[]): IPetBonus[] => {
