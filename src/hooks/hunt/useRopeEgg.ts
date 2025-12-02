@@ -2,6 +2,8 @@ import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSetRecoilState } from 'recoil';
 
+import useTaskCompletionCheck from '$/hooks/tasks/useTaskCompletionCheck';
+
 import { toEggsInt } from '$shared/domain/amounts';
 import { RopeStatusEnum } from '$shared/types/hunt';
 
@@ -40,6 +42,7 @@ const useRopeEgg = (): {
     const ropeMaxDistance = useAppConfig('DUCK_HUNT', 'ROPE_MAX_DISTANCE');
     const ropeMaxPrice = useAppConfig('DUCK_HUNT', 'ROPE_MAX_PRICE');
     const { discountedPrice } = useDiscountedPrice(toEggsInt(ropePrice / 2));
+    const { checkTaskCompletion } = useTaskCompletionCheck();
 
     const price = useMemo(
         () =>
@@ -81,6 +84,13 @@ const useRopeEgg = (): {
                     discountedPrice,
                 );
                 await waitForTransaction();
+
+                // Check for task completion and show popup if ROPE task completed
+                try {
+                    await checkTaskCompletion();
+                } catch (error) {
+                    console.error('[useRopeEgg] Failed to check task completion:', error);
+                }
             }
 
             setRopedEgg(selectedEgg);

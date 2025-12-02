@@ -96,7 +96,7 @@ const FeedLimitBlock = ({ maxToFeed, growth, feedNeeded, onFeedUsed }: Props): J
 
     const useFeed = useEffectiveCallback(async () => {
         try {
-            if (!serverSignature || serverSignature.maxToFeed <= 0) return;
+            if (!serverSignature) return;
             const amount = parseInt(inputValue, 10);
 
             if (isNaN(amount) || amount < 1 || amount > 7) {
@@ -209,11 +209,7 @@ const FeedLimitBlock = ({ maxToFeed, growth, feedNeeded, onFeedUsed }: Props): J
                             </select>
                         )}
 
-                        <Button
-                            size="small"
-                            onClick={useFeed}
-                            disabled={!serverSignature || serverSignature.maxToFeed <= 0}
-                        >
+                        <Button size="small" onClick={useFeed} disabled={!serverSignature}>
                             {t('blocks.feed_limit.use_feed')}
                         </Button>
                     </>

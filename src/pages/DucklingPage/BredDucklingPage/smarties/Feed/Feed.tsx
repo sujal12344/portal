@@ -11,6 +11,7 @@ import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import { useRouteParams } from '$/hooks/react-router';
 import useAuth from '$/hooks/useAuth';
 import useMaxToFeedWithSignature from '$/hooks/baby-ducks/useMaxToFeedWithSignature';
+import useTaskCompletionCheck from '$/hooks/tasks/useTaskCompletionCheck';
 
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
@@ -32,6 +33,7 @@ const Feed = (): JSX.Element => {
     const setFeeding = useSetRecoilState(isFeedingAtom);
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const { data: serverSignature } = useMaxToFeedWithSignature(userAddress);
+    const { checkTaskCompletion } = useTaskCompletionCheck();
 
     const { assetId: ducklingId = '', growth = 0, feedNeeded = 0, blacklisted = false } = duckling ?? {};
 
@@ -56,6 +58,13 @@ const Feed = (): JSX.Element => {
             await waitForTransaction();
             await invalidateQueryCache();
             showSuccessMessage(t, 'ducklings.feed_success');
+
+            // Check for task completion and show popup if FEEDDUCKLING task completed
+            try {
+                await checkTaskCompletion();
+            } catch (error) {
+                console.error('[Feed] Failed to check task completion:', error);
+            }
         } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
         }
