@@ -34,6 +34,8 @@ const spiceIntegrationTime = new Date('2022-10-12T10:08:19.000Z');
  * millesimal: Every 1000th duck (1000th, 2000th, ...)
  * hween23: Duck born on hween 2023
  * xmas23: Duck born on xmas 2023
+ * xmas24: Duck born on xmas 2024
+ * xmas25: Duck born on xmas 2025
  */
 
 abstract class AnimalsAchievementsProcessor {
