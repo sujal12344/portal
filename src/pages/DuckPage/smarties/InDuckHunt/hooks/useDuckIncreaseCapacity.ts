@@ -9,6 +9,7 @@ import { DUCK_INCREASE_CAPACITY_LIMIT } from '$shared/constants';
 import useDiscountedPrice from '$/hooks/balances/useDiscountedPrice';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import useTaskCompletionCheck from '$/hooks/tasks/useTaskCompletionCheck';
 import useRangeWithInput, { UseRangeWithInputReturnType } from '$/hooks/useRangeWithInput';
 import duckHuntService from '$/services/api/duck-hunt';
 import transactionService from '$/services/api/transaction';
@@ -44,6 +45,7 @@ const useDuckIncreaseCapacity = ({
     const [loading, setLoading] = useState(false);
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const location = useLocation();
+    const { checkTaskCompletion } = useTaskCompletionCheck();
     const [currentPath, setCurrentPath] = useState('');
     const closeModal = useEffectiveCallback(() => setIsOpen(false));
     useEffect(() => {
@@ -117,6 +119,14 @@ const useDuckIncreaseCapacity = ({
             );
             await waitForTransaction();
             showSuccessMessage(t, 'main_tab.in_duck_hunt.modal.capacity_increased');
+
+            // Check for task completion (RECHARGE task)
+            try {
+                await checkTaskCompletion();
+            } catch (error) {
+                console.error('[useDuckIncreaseCapacity] Failed to check task completion:', error);
+            }
+
             closeModal();
         } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));

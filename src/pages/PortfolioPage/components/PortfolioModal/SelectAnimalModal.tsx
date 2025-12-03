@@ -27,10 +27,12 @@ import { IDuckDetailsLocked } from '$shared/types/ducks';
 import useCalculateFPAfterPotion from '../../hooks/useCalculateFPAfterPotion';
 import mantleService from '$/services/api/mantle';
 import { getAddress } from '$shared/domain/constants';
+import useTaskCompletionCheck from '$/hooks/tasks/useTaskCompletionCheck';
 
 const SelectAnimalModal = (): JSX.Element => {
     const { userAddress, authType } = useAuth();
     const { t } = useTranslation(['ArtefactsTypes', 'PortfolioPage', 'translations'], { nsMode: 'fallback' });
+    const { checkTaskCompletion } = useTaskCompletionCheck();
 
     const [open, setOpen] = useRecoilState(portfolioModalAtom);
     const setMoreModalOpen = useSetRecoilState(portfolioMoreModalAtom);
@@ -259,6 +261,16 @@ const SelectAnimalModal = (): JSX.Element => {
                                             setOpen(false);
                                             setClaimedNftsId(`${animal.assetId}${itemId}${itemProperties}`);
                                             refetch();
+
+                                            // Check for task completion (WEARITEM, VEGG, etc.)
+                                            try {
+                                                await checkTaskCompletion();
+                                            } catch (error) {
+                                                console.error(
+                                                    '[SelectAnimalModal] Failed to check task completion:',
+                                                    error,
+                                                );
+                                            }
                                         }}
                                     >
                                         <div style={{ color: '#000000' }}>{t('common.select')}</div>
@@ -300,6 +312,16 @@ const SelectAnimalModal = (): JSX.Element => {
                                         setOpen(false);
                                         setClaimedNftsId(`${animal.assetId}${itemId}${itemProperties}`);
                                         refetch();
+
+                                        // Check for task completion (WEARITEM, VEGG, etc.)
+                                        try {
+                                            await checkTaskCompletion();
+                                        } catch (error) {
+                                            console.error(
+                                                '[SelectAnimalModal] Failed to check task completion:',
+                                                error,
+                                            );
+                                        }
                                     }}
                                 >
                                     {animal.farmingParams &&

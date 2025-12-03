@@ -1,5 +1,6 @@
 import express from 'express';
 import * as cacheService from '../../services/CacheService/instance';
+import ducksService from '../../services/DucksService';
 
 const CacheRoutes = express.Router();
 
@@ -24,7 +25,7 @@ CacheRoutes.get('/marketplace', async (req, res) => {
 
         // Fetch fresh data from cache service in parallel
         const [ducks, turtles, mutants, canines, felines, eagles, items] = await Promise.all([
-            cacheService.fetchDucksOnSale({ size: 200_000 }),
+            ducksService.fetchDucksOnSale({ size: 200_000 }),
             cacheService.fetchTurtlesOnSale({ size: 200_000 }),
             cacheService.fetchMutantsOnSale({ size: 200_000 }),
             cacheService.fetchCaninesOnSale({ size: 200_000 }),
@@ -34,7 +35,7 @@ CacheRoutes.get('/marketplace', async (req, res) => {
         ]);
 
         const result = {
-            ducks: ducks.data,
+            ducks,
             turtles: turtles.data,
             mutants: mutants.data,
             canines: canines.data,

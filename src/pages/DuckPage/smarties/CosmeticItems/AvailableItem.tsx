@@ -4,6 +4,7 @@ import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import { useRouteParams } from '$/hooks/react-router';
 import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import useTaskCompletionCheck from '$/hooks/tasks/useTaskCompletionCheck';
 import artefactService from '$/services/api/artefact';
 import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
@@ -30,6 +31,7 @@ const AvailableItem = ({ name, assetId }: Props): JSX.Element => {
     const { t } = useTranslation(['ArtefactsTypes', 'AnimalPage', 'translations'], { nsMode: 'fallback' });
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const setTs = useSetRecoilState(duckPageRefetchAtom);
+    const { checkTaskCompletion } = useTaskCompletionCheck();
     const addArtefacts = ['ART-POMP'];
 
     const selectItem = useEffectiveCallback(async () => {
@@ -59,6 +61,13 @@ const AvailableItem = ({ name, assetId }: Props): JSX.Element => {
             }
             setTs(Date.now());
             showSuccessMessage(t, 'Worn successfully!');
+
+            // Check for task completion (WEARITEM task)
+            try {
+                await checkTaskCompletion();
+            } catch (error) {
+                console.error('[DuckPage AvailableItem] Failed to check task completion:', error);
+            }
         } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
         }

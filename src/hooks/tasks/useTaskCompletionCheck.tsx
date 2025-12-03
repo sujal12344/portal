@@ -74,7 +74,6 @@ const useTaskCompletionCheck = (): UseQueryResult<TaskState, Error> & {
                     if (milestoneConfigs.length > 0) {
                         milestoneConfigs.forEach((config) => {
                             const milestone = config.total;
-                            // console.log({ config, milestone, task });
                             expandedTasks.push({
                                 name: config.name,
                                 value: task.value >= milestone ? milestone : task.value,
@@ -115,11 +114,24 @@ const useTaskCompletionCheck = (): UseQueryResult<TaskState, Error> & {
         refetchOnMount: false,
     });
 
+    // Cache reward tasks to avoid fetching them on every completion check
+    const rewardTasksQuery = useQuery({
+        queryKey: ['task-rewards'],
+        queryFn: async () => couponsService.getRewardTasks(),
+        enabled: !!userAddress,
+        staleTime: 60 * 60 * 1000,
+        refetchOnWindowFocus: false,
+        refetchOnReconnect: false,
+        refetchOnMount: false,
+    });
+
+    const { data: cachedRewardTasks, refetch: refetchRewardTasks } = rewardTasksQuery;
+
     const isTaskNewlyCompleted = useCallback(
         (oldTask: TaskItem | undefined, newTask: TaskItem, configMap: Map<string, ITaskConfig>): boolean => {
             const taskConfig = configMap.get(newTask.name);
             if (!taskConfig) {
-                console.log('No task config found for', newTask.name);
+                console.warn('No task config found for', newTask.name);
                 return false;
             }
 
@@ -165,12 +177,17 @@ const useTaskCompletionCheck = (): UseQueryResult<TaskState, Error> & {
 
         if (!hasNewCompletions) return;
 
+        const isDaily = newlyCompletedDaily.length > 0 && newlyCompletedWeekly.length === 0;
+        const completedTask = isDaily ? newlyCompletedDaily[0] : newlyCompletedWeekly[0];
+        const completedTaskName = completedTask.name;
+        const isRebirthTask = completedTaskName.startsWith('REBIRTH');
+
         return new Promise<void>(async (resolve) => {
-            await waitForNoModal();
+            // For most flows, avoid stacking modals; but allow rebirth task popups to appear immediately.
+            if (!isRebirthTask) {
+                await waitForNoModal();
+            }
 
-            const isDaily = newlyCompletedDaily.length > 0 && newlyCompletedWeekly.length === 0;
-
-            const completedTask = isDaily ? newlyCompletedDaily[0] : newlyCompletedWeekly[0];
             const taskName = completedTask.name.split('_')[0];
             const taskValue = completedTask.value;
 
@@ -179,29 +196,44 @@ const useTaskCompletionCheck = (): UseQueryResult<TaskState, Error> & {
                 : `TASK_${taskName}_${taskValue}_REWARD_WEEKLY`;
 
             const getRewardValue = async () => {
-                const rewardTasks = await couponsService.getRewardTasks();
+                let rewardTasks = cachedRewardTasks;
+
+                if (!rewardTasks) {
+                    const result = await refetchRewardTasks();
+                    rewardTasks = result.data;
+                }
+
+                if (!rewardTasks) return 0;
+
                 const matchedTask = rewardTasks.find((task) => task.key === rewardKey);
                 return matchedTask ? matchedTask.value : 0;
             };
 
-            setTimeout(async () => {
-                const taskReward = await getRewardValue();
-                showSuccessMessage(t, isDaily ? 'tasks.daily_tasks_completed' : 'tasks.weekly_tasks_completed');
+            const taskReward = await getRewardValue();
+            showSuccessMessage(t, isDaily ? 'tasks.daily_tasks_completed' : 'tasks.weekly_tasks_completed');
 
-                openSwalWrapper(SwalType.Simple, {
-                    title: t('common.congrats'),
-                    html: <TaskCompletionPreview reward={taskReward} isDaily={isDaily} t={t} />,
-                    customClass: {
-                        popup: 'rebirthPreviewSwal',
-                    },
-                    confirmButtonText: t('common.ok'),
-                }).then(() => {
-                    queryClient.invalidateQueries({ queryKey: taskStateQueryKey(userAddress) });
-                    resolve();
-                });
-            }, 500);
+            openSwalWrapper(SwalType.Simple, {
+                title: t('common.congrats'),
+                html: <TaskCompletionPreview reward={taskReward} isDaily={isDaily} t={t} />,
+                customClass: {
+                    popup: 'rebirthPreviewSwal',
+                },
+                confirmButtonText: t('common.ok'),
+            }).then(() => {
+                queryClient.invalidateQueries({ queryKey: taskStateQueryKey(userAddress) });
+                resolve();
+            });
         });
-    }, [userAddress, queryClient, queryState, t, taskConfigMaps, isTaskNewlyCompleted]);
+    }, [
+        userAddress,
+        queryClient,
+        queryState,
+        t,
+        taskConfigMaps,
+        isTaskNewlyCompleted,
+        cachedRewardTasks,
+        refetchRewardTasks,
+    ]);
 
     return {
         ...queryState,
