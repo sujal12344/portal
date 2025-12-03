@@ -41,13 +41,34 @@ class FrontendMantleService extends CommonMantleService {
     };
 
     /**
+     * Fetch the amount of EGG invested in a mantle
+     * @param mantleId - The asset ID of the mantle
+     * @returns Promise with the invested amount or 0 if not found
+     */
+    fetchMantleInvestedEgg = async (mantleId: string): Promise<number> => {
+        try {
+            const investedKey = `artefact_mantle_artefactId_${mantleId}_invested`;
+            const response = await this.helperService.fetchContractDataByKeys<ContractStringData<string, string>>(
+                this.DAPP_ADDRESS,
+                [investedKey],
+                { useCache: true },
+            );
+            const valueStr = response?.[0]?.value;
+            return valueStr ? parseInt(valueStr, 10) : 0;
+        } catch (error) {
+            console.warn('[MantleService.fetchMantleInvestedEgg] Failed to fetch invested amount', error);
+            return 0;
+        }
+    };
+
+    /**
      * Get complete mantle details including level and boost for an equipped mantle
      * @param duckId - The asset ID of the duck
-     * @returns Promise<{ hasMantle: boolean; mantleId?: string; level?: number; boost?: number }>
+     * @returns Promise<{ hasMantle: boolean; mantleId?: string; level?: number; boost?: number; eggInvested?: number }>
      */
     getDuckMantleDetails = async (
         duckId: string,
-    ): Promise<{ hasMantle: boolean; mantleId?: string; level?: number; boost?: number }> => {
+    ): Promise<{ hasMantle: boolean; mantleId?: string; level?: number; boost?: number; eggInvested?: number }> => {
         if (!duckId) {
             return { hasMantle: false };
         }
@@ -90,8 +111,11 @@ class FrontendMantleService extends CommonMantleService {
 
             const mantleId = entry.value;
 
-            // Get mantle level from MANTLE_DAPP
-            const levelResponse = await this.fetchItemLevel(mantleId);
+            // Get mantle level and invested amount from MANTLE_DAPP
+            const [levelResponse, eggInvested] = await Promise.all([
+                this.fetchItemLevel(mantleId),
+                this.fetchMantleInvestedEgg(mantleId),
+            ]);
             const level = levelResponse?.value ?? 0;
 
             // Calculate boost based on level (same formula as in MantleBoost component)
@@ -102,6 +126,7 @@ class FrontendMantleService extends CommonMantleService {
                 mantleId,
                 level,
                 boost,
+                eggInvested,
             };
         } catch (error) {
             console.error('Error fetching mantle details:', error);

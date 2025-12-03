@@ -25,6 +25,8 @@ $breakpoints: (
 .landing-page {
     position: relative;
     background: var(--main-bg);
+    overflow: hidden;
+    height: 100vh;
     /*-- global, utils, ui --*/
     color: #fff;
     --main-bg: #181d28;

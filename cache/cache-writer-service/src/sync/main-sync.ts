@@ -39,7 +39,13 @@ const failoverManager = new GrpcFailoverManager({
     logLevel: 'error',
     logFormat: withDate,
     onData: processUpdate,
-    heartbeatTimeoutMs: process.env.GRPC_HEARTBEAT_TIMEOUT_MS ? parseInt(process.env.GRPC_HEARTBEAT_TIMEOUT_MS) : 15000,
+    // Safer defaults: 120s heartbeat, 60s first data timeout
+    heartbeatTimeoutMs: process.env.GRPC_HEARTBEAT_TIMEOUT_MS
+        ? parseInt(process.env.GRPC_HEARTBEAT_TIMEOUT_MS)
+        : 120000,
+    firstDataTimeoutMs: process.env.GRPC_FIRST_DATA_TIMEOUT_MS
+        ? parseInt(process.env.GRPC_FIRST_DATA_TIMEOUT_MS)
+        : 60000,
 });
 
 const startMainCacheSync = async ({ from }: { from: number }): Promise<IUpdatesListener> => {

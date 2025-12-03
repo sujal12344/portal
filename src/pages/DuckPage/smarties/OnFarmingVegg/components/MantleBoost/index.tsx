@@ -7,6 +7,8 @@ import Title from '$/components/common/Title';
 import useMantleHandlers from '../../hooks/useMantleHandlers';
 import MantleSelector from '../MantleSelector';
 import ContentBlock from '$/pages/DuckPage/components/ContentBlock';
+import { fireUpgradeMantleModal } from '$/components/Cards/FreeMantle/components/UpdateLevelModal';
+import useAuth from '$/hooks/useAuth';
 
 import st from './MantleBoost.module.scss';
 
@@ -16,8 +18,10 @@ interface MantleBoostProps {
     mantleBoost?: number;
     baseFarmingPower?: number;
     onWearMantle?: () => void;
+    onMantleUpgraded?: () => void;
     isOwner: boolean;
     isLoadingMantle?: boolean;
+    mantleEggInvested?: number;
 }
 
 const MantleBoost: React.FC<MantleBoostProps> = ({
@@ -27,10 +31,32 @@ const MantleBoost: React.FC<MantleBoostProps> = ({
     baseFarmingPower,
     isOwner,
     isLoadingMantle,
+    onMantleUpgraded,
+    mantleEggInvested = 0,
 }) => {
     const { t } = useTranslation('AnimalPage');
+    const { t: tTranslations } = useTranslation('translations');
+    const { authType, userAddress } = useAuth();
     const { handleOpenMantleSelector, handleCloseMantleSelector, handleSelectMantle, isMantleSelectorOpen } =
         useMantleHandlers();
+
+    const handleUpgradeMantle = async () => {
+        if (!mantleId || !mantleLevel) return;
+
+        await fireUpgradeMantleModal({
+            t: tTranslations,
+            authType,
+            currentLevel: mantleLevel,
+            artefactId: mantleId,
+            userAddress,
+            alreadyInvested: mantleEggInvested,
+        });
+
+        // Trigger refresh
+        if (onMantleUpgraded) {
+            onMantleUpgraded();
+        }
+    };
 
     const boostPercentage = mantleBoost ? ((mantleBoost - 1) * 100).toFixed(1) : '0.0';
     const maxBoostPercentage = '339.0'; // Max level gives +339% boost
@@ -107,6 +133,18 @@ const MantleBoost: React.FC<MantleBoostProps> = ({
                     onClick={handleOpenMantleSelector}
                 >
                     {t('vegg_farming_tab.mantle_boost.equip_mantle')}
+                </Button>
+            )}
+
+            {isOwner && mantleId && !isLoadingMantle && mantleLevel && mantleLevel < 339 && (
+                <Button
+                    color="yellow"
+                    fluid={true}
+                    size="big"
+                    className={st.upgradeMantleBtn}
+                    onClick={handleUpgradeMantle}
+                >
+                    {t('vegg_farming_tab.mantle_boost.upgrade_mantle', { defaultValue: 'Upgrade Mantle' })}
                 </Button>
             )}
 

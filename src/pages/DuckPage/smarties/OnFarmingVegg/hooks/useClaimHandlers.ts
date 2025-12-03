@@ -8,6 +8,7 @@ import withReactContent from 'sweetalert2-react-content';
 import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import useTaskCompletionCheck from '$/hooks/tasks/useTaskCompletionCheck';
 import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
 import { authTypeSelector } from '$/store/selectors';
@@ -25,6 +26,7 @@ const useOnFarmingVeggHandlers = (): (() => void) => {
 
     const authType = useSelector(authTypeSelector);
     const { data: extraFee } = useOracleStaticValue('extraFee');
+    const { checkTaskCompletion } = useTaskCompletionCheck();
 
     return useEffectiveCallback(async () => {
         try {
@@ -38,6 +40,13 @@ const useOnFarmingVeggHandlers = (): (() => void) => {
             await waitForTransaction();
             const swal = withReactContent(Swal);
             await swal.fire(getSuccessClaimMessage({ transaction, t }));
+
+            // Check for task completion (VEGG500000 and VEGG10000000 tasks)
+            try {
+                await checkTaskCompletion();
+            } catch (error) {
+                console.error('[useClaimHandlers] Failed to check task completion:', error);
+            }
         } catch (err) {
             showError(err, t);
         }
