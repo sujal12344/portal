@@ -23,6 +23,7 @@ import TabEmptyData from '../TabEmptyData';
 import { itemsTabIsEmpty } from '../../utils/functions';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import { onClaimAnimal } from '../../utils/transactions';
+import useTaskCompletionCheck from '$/hooks/tasks/useTaskCompletionCheck';
 
 type Props = {
     address: string;
@@ -33,6 +34,7 @@ type Props = {
 const TabTemplate = ({ address, nftType, authType }: Props): JSX.Element => {
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const [claimedNftsId, setClaimedNftsId] = useRecoilState(claimedNftsIdAtom);
+    const { checkTaskCompletion } = useTaskCompletionCheck();
     const previousNftType = useRecoilValue(previousNftTypeAtom);
     const setPortfolioIsFetched = useSetRecoilState(isPortfolioFetchedAtom);
     const { data, isLoading, isFetched, isError, refetch, isPlaceholderData } = useUserPageNfts(nftType, address, {
@@ -120,11 +122,17 @@ const TabTemplate = ({ address, nftType, authType }: Props): JSX.Element => {
                                     key={item.assetId}
                                     params={item}
                                     nftType={nftTypeToRender}
-                                    onClick={async () =>
-                                        onClaimAnimal(item, nftType, authType, t, extraFee, tab).then(() =>
-                                            setClaimedNftsId(item.assetId),
-                                        )
-                                    }
+                                    onClick={async () => {
+                                        await onClaimAnimal(item, nftType, authType, t, extraFee, tab);
+                                        setClaimedNftsId(item.assetId);
+
+                                        // Check for task completion (VEGG tasks)
+                                        try {
+                                            await checkTaskCompletion();
+                                        } catch (error) {
+                                            console.error('[TabTemplate] Failed to check task completion:', error);
+                                        }
+                                    }}
                                     refetchData={refetchData}
                                 />
                             ));
