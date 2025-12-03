@@ -31,7 +31,7 @@ export type TUseUpgradeMantle = {
 };
 
 const useUpgradeMantle = (): TUseUpgradeMantle => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('translations');
 
     const [{ selectedMantleId, currentLevel, selectedLevel, upgradePrice }, setUpgradeData] = useState<TUpgradeMantle>({
         selectedMantleId: '',

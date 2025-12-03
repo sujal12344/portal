@@ -318,7 +318,7 @@
             "new_level": "New level:",
             "upgrade_mantle": "Upgrade mantle",
             "selected_level_price": "Selected level price:",
-            "upgrade_mantle_warning": "Each mantle level increases the Duck vEGG production by 1% in vEGG farming. <br /> You can remove the mantle from the Duck, the mantle level will not disappear."
+            "upgrade_mantle_warning": "Each mantle level increases the duck vEGG production by 1% in vEGG farming. <br /> You can’t remove the mantle from the duck. All ducks in vEGG farming are staked forever."
         }
     },
     "sidebar": {
@@ -530,6 +530,7 @@
         "felines": "Felines",
         "ducklings": "Ducklings",
         "eagles": "Eagles",
+        "items": "items",
         "duck": "Duck",
         "turtle": "Turtle",
         "mutant": "Mutant",

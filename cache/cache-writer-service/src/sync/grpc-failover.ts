@@ -6,6 +6,8 @@ import {
 } from 'waves-grpc-services-client';
 import { withDate } from '../services/logger/log-formatter';
 import { sendMessage } from '../services/telegram';
+import { fetchBlockchainHeight } from '../services/node-services';
+import { grpcEndpointRegistry } from './grpc-endpoint-registry';
 
 export interface FailoverConfig {
     label: string;
@@ -18,6 +20,8 @@ export interface FailoverConfig {
     heartbeatTimeoutMs?: number;
     connectionStabilityWindowMs?: number;
     endpointCooldownMs?: number;
+    firstDataTimeoutMs?: number;
+    chainGatedFailover?: boolean;
 }
 
 interface EndpointHealth {
@@ -42,6 +46,11 @@ export class GrpcFailoverManager {
     private readonly HEARTBEAT_TIMEOUT_MS: number;
     private readonly CONNECTION_STABILITY_WINDOW_MS: number;
     private readonly ENDPOINT_COOLDOWN_MS: number;
+    private readonly FIRST_DATA_TIMEOUT_MS: number;
+    private readonly THRASH_WINDOW_MS: number = 30000;
+    private readonly MAX_STATUS_CHANGES: number = 8;
+    private readonly CHAIN_GATED_FAILOVER: boolean;
+    private readonly THRASH_MAX_DURATION_MS: number = 120000; // 2 minutes
     private lastHeight = 0;
     private lastDataReceived = Date.now();
     private heartbeatInterval: NodeJS.Timeout | null = null;
@@ -50,6 +59,12 @@ export class GrpcFailoverManager {
     private endpointHealth: Map<string, EndpointHealth> = new Map();
     private connectionStartTime = 0;
     private stabilityCheckTimeout: NodeJS.Timeout | null = null;
+    private firstDataReceived = false;
+    private statusChanges: number[] = [];
+    private statusUnsubscribe: (() => void) | null = null;
+    private thrashStartAt: number | null = null;
+    private spamSwitchTimer: NodeJS.Timeout | null = null;
+    private lastPolledStatus: string | undefined;
 
     constructor(config: FailoverConfig) {
         this.config = config;
@@ -58,6 +73,11 @@ export class GrpcFailoverManager {
         this.HEARTBEAT_TIMEOUT_MS = config.heartbeatTimeoutMs || 120000;
         this.CONNECTION_STABILITY_WINDOW_MS = config.connectionStabilityWindowMs || 30000;
         this.ENDPOINT_COOLDOWN_MS = config.endpointCooldownMs || 300000;
+        this.FIRST_DATA_TIMEOUT_MS = config.firstDataTimeoutMs || 30000;
+        this.CHAIN_GATED_FAILOVER =
+            typeof config.chainGatedFailover === 'boolean'
+                ? config.chainGatedFailover
+                : ['1', 'true', 'yes'].includes(String(process.env.GRPC_CHAIN_GATED_FAILOVER || '').toLowerCase());
 
         if (!config.urls || config.urls.length === 0) {
             throw new Error('[GrpcFailover] No gRPC URLs provided');
@@ -97,16 +117,18 @@ export class GrpcFailoverManager {
         const startIndex = this.currentUrlIndex;
         let attempts = 0;
 
-        // Try to find a non-blacklisted endpoint
+        // Try to find a non-blacklisted endpoint (local + global registry)
         while (attempts < this.config.urls.length) {
             this.currentUrlIndex = (this.currentUrlIndex + 1) % this.config.urls.length;
             const newUrl = this.getCurrentUrl();
             const health = this.endpointHealth.get(newUrl);
 
-            if (health && health.blacklistedUntil > now) {
+            const locallyBlacklisted = health && health.blacklistedUntil > now;
+            const globallyBlacklisted = grpcEndpointRegistry.isBlacklisted(newUrl);
+            if (locallyBlacklisted || globallyBlacklisted) {
                 const remainingCooldown = Math.ceil((health.blacklistedUntil - now) / 1000);
                 console.warn(
-                    `[${this.config.label}] Skipping blacklisted endpoint ${newUrl} (cooldown: ${remainingCooldown}s, failures: ${health.consecutiveFailures})`,
+                    `[${this.config.label}] Skipping blacklisted endpoint ${newUrl} (local: ${locallyBlacklisted}, global: ${globallyBlacklisted}, cooldown: ${remainingCooldown}s, failures: ${health?.consecutiveFailures || 0})`,
                 );
                 attempts++;
                 continue;
@@ -122,6 +144,7 @@ export class GrpcFailoverManager {
         this.endpointHealth.forEach((health) => {
             health.blacklistedUntil = 0;
         });
+        grpcEndpointRegistry.clearAll();
         this.currentUrlIndex = (startIndex + 1) % this.config.urls.length;
         const newUrl = this.getCurrentUrl();
         console.info(`[${this.config.label}] Force switching to: ${oldUrl} → ${newUrl}`);
@@ -137,6 +160,21 @@ export class GrpcFailoverManager {
             clearTimeout(this.stabilityCheckTimeout);
             this.stabilityCheckTimeout = null;
         }
+        if (this.statusUnsubscribe) {
+            try {
+                this.statusUnsubscribe();
+            } catch (_) {
+                // ignore
+            }
+            this.statusUnsubscribe = null;
+        }
+        this.statusChanges = [];
+        this.thrashStartAt = null;
+        if (this.spamSwitchTimer) {
+            clearTimeout(this.spamSwitchTimer);
+            this.spamSwitchTimer = null;
+        }
+        this.lastPolledStatus = undefined;
     }
 
     private logEndpointHealth(url: string): void {
@@ -152,6 +190,28 @@ export class GrpcFailoverManager {
         }
     }
 
+    private async shouldFailoverOnNoData(): Promise<boolean> {
+        try {
+            const chainHeight = await fetchBlockchainHeight();
+            if (chainHeight > this.lastHeight) {
+                console.warn(
+                    `[${this.config.label}] Chain progressed without stream data: chain=${chainHeight}, stream=${this.lastHeight}`,
+                );
+                return true;
+            }
+            console.info(
+                `[${this.config.label}] No data but chain hasn't moved (chain=${chainHeight}, stream=${this.lastHeight}) — holding`,
+            );
+            return false;
+        } catch (e) {
+            console.warn(
+                `[${this.config.label}] Failed to verify chain height during no-data check — not failing over:`,
+                e,
+            );
+            return false;
+        }
+    }
+
     private recordEndpointFailure(url: string): void {
         const health = this.endpointHealth.get(url);
         if (!health) return;
@@ -161,11 +221,22 @@ export class GrpcFailoverManager {
         health.lastFailureTime = now;
         health.totalConnections++;
 
-        // Blacklist after 3 consecutive failures
-        if (health.consecutiveFailures >= 3) {
+        // Blacklist after 2 consecutive failures (faster response to dead endpoints)
+        if (health.consecutiveFailures >= 2) {
             health.blacklistedUntil = now + this.ENDPOINT_COOLDOWN_MS;
             const message = `[${this.config.label}] BLACKLISTING endpoint ${url} for ${this.ENDPOINT_COOLDOWN_MS / 1000}s (${health.consecutiveFailures} consecutive failures)`;
             console.error(message);
+            grpcEndpointRegistry.recordFailure(url, this.ENDPOINT_COOLDOWN_MS, 2);
+
+            // Send Telegram alert for blacklisting
+            void sendMessage({
+                text:
+                    `gRPC ENDPOINT BLACKLISTED\n` +
+                    `Service: ${this.config.label}\n` +
+                    `Endpoint: ${url}\n` +
+                    `Failures: ${health.consecutiveFailures}\n` +
+                    `Cooldown: ${this.ENDPOINT_COOLDOWN_MS / 1000}s`,
+            }).catch((err) => console.error(`[${this.config.label}] Failed to send blacklist notification:`, err));
         }
 
         this.logEndpointHealth(url);
@@ -175,13 +246,26 @@ export class GrpcFailoverManager {
         const health = this.endpointHealth.get(url);
         if (!health) return;
 
+        const hadFailures = health.consecutiveFailures > 0;
+
         health.consecutiveFailures = 0;
         health.successfulConnections++;
         health.totalConnections++;
         health.blacklistedUntil = 0;
 
-        console.info(`[${this.config.label}] ✅ Endpoint ${url} stable and streaming data`);
+        console.info(`[${this.config.label}] Endpoint ${url} stable and streaming data`);
         this.logEndpointHealth(url);
+
+        // Send recovery notification if endpoint had previous failures
+        if (hadFailures) {
+            void sendMessage({
+                text:
+                    `gRPC ENDPOINT RECOVERED\n` +
+                    `Service: ${this.config.label}\n` +
+                    `Endpoint: ${url}\n` +
+                    `Now streaming data successfully`,
+            }).catch((err) => console.error(`[${this.config.label}] Failed to send recovery notification:`, err));
+        }
     }
 
     private startHeartbeat(): void {
@@ -192,34 +276,159 @@ export class GrpcFailoverManager {
 
         this.heartbeatInterval = setInterval(() => {
             const elapsed = Date.now() - this.lastDataReceived;
+            const timeSinceConnection = Date.now() - this.connectionStartTime;
+            const now = Date.now();
 
-            if (elapsed > this.HEARTBEAT_TIMEOUT_MS) {
-                console.error(`[${this.config.label}] No data received for ${elapsed}ms — triggering failover`);
+            // Poll status if available to track spam even without onStatusChange subscription
+            const status = this.listener?.getStatus ? this.listener.getStatus() : undefined;
+            if (status && status !== this.lastPolledStatus) {
+                this.lastPolledStatus = status as string;
+                this.statusChanges.push(now);
+                // Start thrash window on first change
+                if (this.thrashStartAt == null) this.thrashStartAt = now;
+            }
+            if (this.thrashStartAt != null && now - this.thrashStartAt >= this.THRASH_MAX_DURATION_MS) {
+                console.error(
+                    `[${this.config.label}] Status spam persisted > ${this.THRASH_MAX_DURATION_MS / 1000}s (heartbeat poll) — forcing endpoint switch`,
+                );
+                this.stopHeartbeat();
+                const currentUrl = this.getCurrentUrl();
+                this.recordEndpointFailure(currentUrl);
+                const resumeFrom = Math.max(this.lastHeight - 3, 0);
+                void this.reconnect(resumeFrom);
+                return;
+            }
+
+            void (async () => {
+                // Aggressive first-data timeout
+                if (!this.firstDataReceived && timeSinceConnection > this.FIRST_DATA_TIMEOUT_MS) {
+                    let shouldFail = true;
+                    if (this.CHAIN_GATED_FAILOVER) {
+                        shouldFail = await this.shouldFailoverOnNoData();
+                    }
+                    if (shouldFail) {
+                        console.error(
+                            `[${this.config.label}] FIRST DATA TIMEOUT — failing over after ${this.FIRST_DATA_TIMEOUT_MS / 1000}s`,
+                        );
+                        this.stopHeartbeat();
+                        const currentUrl = this.getCurrentUrl();
+                        this.recordEndpointFailure(currentUrl);
+                        const resumeFrom = Math.max(this.lastHeight - 3, 0);
+                        void this.reconnect(resumeFrom);
+                        return;
+                    }
+                }
+
+                // Normal heartbeat timeout: no data for extended period
+                if (elapsed > this.HEARTBEAT_TIMEOUT_MS) {
+                    let shouldFail = true;
+                    if (this.CHAIN_GATED_FAILOVER) {
+                        shouldFail = await this.shouldFailoverOnNoData();
+                    }
+                    if (shouldFail) {
+                        console.error(`[${this.config.label}] No data received for ${elapsed}ms — triggering failover`);
+                        this.stopHeartbeat();
+                        const currentUrl = this.getCurrentUrl();
+                        this.recordEndpointFailure(currentUrl);
+                        const resumeFrom = Math.max(this.lastHeight - 3, 0);
+                        void this.reconnect(resumeFrom);
+                    }
+                }
+            })();
+        }, checkInterval);
+
+        // Start connection stability check
+        this.startStabilityMonitoring();
+        // Start hard watchdog for status spam (forces switch if no append within 2 minutes)
+        this.startSpamWatchdog();
+    }
+
+    private startSpamWatchdog(): void {
+        if (this.spamSwitchTimer) {
+            clearTimeout(this.spamSwitchTimer);
+        }
+        this.spamSwitchTimer = setTimeout(() => {
+            if (!this.firstDataReceived) {
+                console.error(
+                    `[${this.config.label}] No block APPEND received for ${this.THRASH_MAX_DURATION_MS / 1000}s — forcing endpoint switch`,
+                );
                 this.stopHeartbeat();
                 const currentUrl = this.getCurrentUrl();
                 this.recordEndpointFailure(currentUrl);
                 const resumeFrom = Math.max(this.lastHeight - 3, 0);
                 void this.reconnect(resumeFrom);
             }
-        }, checkInterval);
-
-        // Start connection stability check
-        this.startStabilityMonitoring();
+        }, this.THRASH_MAX_DURATION_MS);
     }
 
     private startStabilityMonitoring(): void {
         const currentUrl = this.getCurrentUrl();
 
-        // Mark connection as stable after stability window
         // Failover is triggered by:
         // 1. Heartbeat timeout (120s no data received)
         // 2. Connection errors during start/reconnect
         // Status changes (STOPPED/CONNECTING/CONNECTED) are NORMAL gRPC behavior
         this.stabilityCheckTimeout = setTimeout(() => {
             const timeSinceStart = Date.now() - this.connectionStartTime;
-            console.info(`[${this.config.label}] Connection stable after ${timeSinceStart}ms`);
-            this.recordEndpointSuccess(currentUrl);
+            console.info(`[${this.config.label}] Connection stable after ${timeSinceStart}ms (waiting for data)`);
         }, this.CONNECTION_STABILITY_WINDOW_MS);
+
+        // Subscribe to status changes to detect rapid thrashing
+        if (this.listener && typeof this.listener.onStatusChange === 'function') {
+            this.statusUnsubscribe = this.listener.onStatusChange((status: string) => {
+                const now = Date.now();
+                this.statusChanges.push(now);
+                // Keep only events within the window
+                const cutoff = now - this.THRASH_WINDOW_MS;
+                this.statusChanges = this.statusChanges.filter((t) => t >= cutoff);
+
+                // If the channel stops and we haven't received an APPEND yet (or for a long time), fail over immediately
+                if (status === 'STOPPED') {
+                    const elapsedSinceData = Date.now() - this.lastDataReceived;
+                    if (!this.firstDataReceived || elapsedSinceData > this.FIRST_DATA_TIMEOUT_MS) {
+                        console.error(
+                            `[${this.config.label}] Status STOPPED with ${
+                                !this.firstDataReceived
+                                    ? 'no block APPEND received'
+                                    : `no data for ${elapsedSinceData}ms`
+                            } — failing over`,
+                        );
+                        this.stopHeartbeat();
+                        const resumeFrom = Math.max(this.lastHeight - 3, 0);
+                        this.recordEndpointFailure(this.getCurrentUrl());
+                        void this.reconnect(resumeFrom);
+                        return;
+                    }
+                }
+
+                // Track long-running status spam and trigger failover after 2 minutes
+                if (status === 'STOPPED') {
+                    if (this.thrashStartAt == null) this.thrashStartAt = now;
+                } else if ((status === 'CONNECTING' || status === 'CONNECTED') && this.thrashStartAt != null) {
+                    // keep thrash running
+                }
+                if (this.thrashStartAt != null && now - this.thrashStartAt >= this.THRASH_MAX_DURATION_MS) {
+                    console.error(
+                        `[${this.config.label}] Status spam persisted > ${this.THRASH_MAX_DURATION_MS / 1000}s — forcing endpoint switch`,
+                    );
+                    this.stopHeartbeat();
+                    const resumeFrom = Math.max(this.lastHeight - 3, 0);
+                    this.recordEndpointFailure(this.getCurrentUrl());
+                    void this.reconnect(resumeFrom);
+                    return;
+                }
+
+                if (this.statusChanges.length >= this.MAX_STATUS_CHANGES && !this.isReconnecting) {
+                    console.error(
+                        `[${this.config.label}] Rapid status changes detected (${this.statusChanges.length} in ${this.THRASH_WINDOW_MS}ms) — failing over`,
+                    );
+                    this.stopHeartbeat();
+                    const resumeFrom = Math.max(this.lastHeight - 3, 0);
+                    this.recordEndpointFailure(this.getCurrentUrl());
+                    void this.reconnect(resumeFrom);
+                }
+            });
+        }
     }
 
     private async reconnect(from: number): Promise<void> {
@@ -264,6 +473,7 @@ export class GrpcFailoverManager {
             }
 
             // Attempt new connection
+            this.firstDataReceived = false;
             this.listener = await this.startConnection(url, from);
             this.reconnectAttempts = 0;
             console.info(`[${this.config.label}] Reconnected successfully to ${url} from height ${from}`);
@@ -307,10 +517,22 @@ export class GrpcFailoverManager {
 
     private startConnection(url: string, from: number): Promise<IUpdatesListener> {
         const wrappedOnData = async (value: BlockchainUpdated) => {
-            this.lastDataReceived = Date.now();
-
+            // Consider endpoint "healthy" only after receiving a real block append
             if (value.update === 'append') {
+                this.lastDataReceived = Date.now();
+                if (!this.firstDataReceived) {
+                    this.firstDataReceived = true;
+                    this.recordEndpointSuccess(url);
+                }
                 this.lastHeight = value.height;
+                // Reset thrash tracking on real data
+                this.thrashStartAt = null;
+                if (this.spamSwitchTimer) {
+                    clearTimeout(this.spamSwitchTimer);
+                    this.spamSwitchTimer = null;
+                }
+                // Reschedule watchdog so future stalls also force a switch
+                this.startSpamWatchdog();
             }
 
             try {
@@ -337,16 +559,18 @@ export class GrpcFailoverManager {
 
         this.lastHeight = from;
         this.lastDataReceived = Date.now();
+        this.firstDataReceived = false;
 
-        // Start connection asynchronously - don't wait for it
+        // Kick off connection and start heartbeat immediately (do not wait for listener)
         const connectionPromise = this.startConnection(url, from);
+        this.startHeartbeat();
 
         try {
             this.listener = await connectionPromise;
-
-            // Start heartbeat AFTER listener is set so stability monitoring can hook into status changes
-            this.startHeartbeat();
-
+            // Ensure status monitoring is attached now that listener is ready
+            if (!this.statusUnsubscribe) {
+                this.startStabilityMonitoring();
+            }
             return this.listener;
         } catch (error: any) {
             // Clean up failed listener

@@ -3,6 +3,8 @@ import { Trans, useTranslation } from 'react-i18next';
 import { Navigate, useLocation, useParams } from 'react-router-dom';
 
 import Swal from 'sweetalert2';
+import withReactContent from 'sweetalert2-react-content';
+import useTaskCompletionCheck from '$/hooks/tasks/useTaskCompletionCheck';
 
 import { DUCK_COLORS } from '$shared/constants';
 import { ILastBlockHeader, RebirthProps } from '$shared/types';
@@ -73,6 +75,7 @@ const RebirthPage = (): JSX.Element => {
 
     const { t } = useTranslation(['ArtefactsTypes', 'CommonPage'], { nsMode: 'fallback' });
     const { userAddress, authType } = useAuth();
+    const { checkTaskCompletion } = useTaskCompletionCheck();
 
     const animalRebirthService = {
         [AnimalType.DUCKS]: rebirthService,
@@ -112,6 +115,15 @@ const RebirthPage = (): JSX.Element => {
             setClaimedResult(true);
             showSuccessMessage(t, 'common.loading');
             await waitForTransaction();
+
+            console.log(`[RebirthPage] ${animalType} rebirth transaction completed`);
+
+            // Check for task completion and show popup if REBIRTH task completed
+            try {
+                await checkTaskCompletion();
+            } catch (error) {
+                console.error('[RebirthPage] Failed to check task completion:', error);
+            }
 
             const rebirthData = await animalRebirthService[animalType].getRebirthByAssetOnAddress(userAddress, nftId);
 
@@ -287,7 +299,9 @@ const RebirthPage = (): JSX.Element => {
         return <Preloader isFullSize subText="common.loading_data" textClass="mt-4" svgClass="mt-5" />;
     }
 
-    const { duckDetails, color } = ducksService.getDuckParametersFromGenotype(animal.name);
+    const { duckDetails, color } = ducksService.getDuckParametersFromGenotype(animal.name, {
+        assetId: animal.assetId,
+    });
 
     const capitalizedAnimalType = capitalize(singularize(t(`animals.${animalType?.toLocaleLowerCase()}s`)));
 

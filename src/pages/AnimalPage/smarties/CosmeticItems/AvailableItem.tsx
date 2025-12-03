@@ -9,6 +9,7 @@ import { useRouteParams } from '$/hooks/react-router';
 import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
+import useTaskCompletionCheck from '$/hooks/tasks/useTaskCompletionCheck';
 
 import st from './CosmeticItems.module.scss';
 import { useSetRecoilState } from 'recoil';
@@ -28,6 +29,7 @@ const AvailableItem = ({ name, assetId }: Props): JSX.Element => {
     const { t } = useTranslation(['AnimalPage', 'ArtefactsTypes'], { nsMode: 'fallback' });
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const setTs = useSetRecoilState(animalPageRefetchAtom);
+    const { checkTaskCompletion } = useTaskCompletionCheck();
 
     const selectItem = useEffectiveCallback(async () => {
         try {
@@ -42,6 +44,13 @@ const AvailableItem = ({ name, assetId }: Props): JSX.Element => {
             await invalidateQueryCache();
             showSuccessMessage(t, 'Worn successfully!');
             setTs(new Date().getTime());
+
+            // Check for task completion (WEARITEM task)
+            try {
+                await checkTaskCompletion();
+            } catch (error) {
+                console.error('[AnimalPage AvailableItem] Failed to check task completion:', error);
+            }
         } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
         }

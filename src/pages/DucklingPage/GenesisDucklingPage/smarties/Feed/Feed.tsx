@@ -16,6 +16,7 @@ import { useRouteParams } from '$/hooks/react-router';
 import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
+import useTaskCompletionCheck from '$/hooks/tasks/useTaskCompletionCheck';
 import genesisDucklingService from '$/services/api/genesis-duckling';
 import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
@@ -37,6 +38,7 @@ const Feed = ({ maxToFeedState, onFeedUsed }: Props): JSX.Element => {
     const { data: balance } = useSpiceBalance();
     const { data: serverSignature } = useMaxToFeedWithSignature(userAddress);
     const setFeeding = useSetRecoilState(isFeedingAtom);
+    const { checkTaskCompletion } = useTaskCompletionCheck();
 
     const { assetId: ducklingId = '', growth = 0, feedNeeded = 0, blacklisted = false } = duckling ?? {};
     const { data: extraFee } = useOracleStaticValue('extraFee');
@@ -69,6 +71,13 @@ const Feed = ({ maxToFeedState, onFeedUsed }: Props): JSX.Element => {
             await waitForTransaction();
             await invalidateQueryCache();
             showSuccessMessage(t, 'ducklings.feed_success');
+
+            // Check for task completion and show popup if FEEDDUCKLING task completed
+            try {
+                await checkTaskCompletion();
+            } catch (error) {
+                console.error('[GenesisFeed] Failed to check task completion:', error);
+            }
         } catch (e) {
             console.error('Error during feeding process:', e);
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));

@@ -6,7 +6,7 @@ import sentryLoggerService, { log, rollbarLoggerService, SentryLoggingTags } fro
 
 const syncStateFromScratch = async (
     address: string,
-    dataEntriesApi: IDataStateApi,
+    dataEntriesApi: Pick<IDataStateApi, 'fetchState'>,
     retryCount = 0,
     maxRetries = 10,
 ): Promise<void> => {
@@ -62,7 +62,7 @@ const syncStateFromScratch = async (
     }
 };
 
-const startDataStateSync = async (accountsApi: IDataStateApi, addressesToCache: string[]) => {
+const startDataStateSync = async (accountsApi: Pick<IDataStateApi, 'fetchState'>, addressesToCache: string[]) => {
     const syncStartTime = Date.now();
     log('contracts states sync...');
     for (const address of addressesToCache) {

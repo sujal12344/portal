@@ -574,30 +574,6 @@ class MetaMaskService extends EventEmitter {
         return { currentBlock: currFinalizedBlock.chainHeight, withdrawBlock: withdrawBlockMeta.chainHeight };
     }
 
-    public async estimateGasPrice(minBlocks = 5): Promise<bigint> {
-        if (!this.web3) {
-            throw new Error('Metamask is not installed');
-        }
-
-        const height = Number(await this.web3.getBlockNumber());
-        const blockCount = Math.max(minBlocks, Math.min(20, height));
-
-        const gasPriceByPpi = BigInt(await this.web3.getGasPrice());
-
-        const feeHistory = await this.web3.getFeeHistory(blockCount, 'latest', []);
-        const gasPricesHistory: bigint[] = feeHistory.baseFeePerGas.map((fee) => fee);
-
-        let gasPrice: bigint;
-        if (gasPricesHistory.length > 0) {
-            const averagePrice = gasPricesHistory.reduce((acc, fee) => acc + fee, 0n) / BigInt(gasPricesHistory.length);
-            gasPrice = averagePrice > gasPriceByPpi ? averagePrice : gasPriceByPpi;
-        } else {
-            gasPrice = gasPriceByPpi;
-        }
-
-        return (gasPrice * 110n) / 100n;
-    }
-
     public async repeat<T>(f: () => Promise<T | undefined>, interval: number): Promise<T> {
         let result: T | undefined;
 

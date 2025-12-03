@@ -32,7 +32,7 @@ interface IBodyProps extends IProps {
 const UpgradeMantleBody: FC<IBodyProps> = (props) => {
     const [selectedLevel, setSelectedLevel] = useState(0);
     const [selectedLevelPrice, setSelectedLevelPrice] = useState(0);
-    const { t } = useTranslation();
+    const { t } = useTranslation('translations');
 
     const setLevel = (val: number) => {
         if (val === selectedLevel) return;
@@ -110,7 +110,7 @@ export const fireUpgradeMantleModal = async ({
             />
         ),
         showCloseButton: true,
-        confirmButtonText: t(`mantle.update_level_modal.upgrade_mantle`),
+        confirmButtonText: t('mantle.update_level_modal.upgrade_mantle'),
         showLoaderOnConfirm: true,
         customClass: {
             container: 'swal-modal-footer-blue-center',
