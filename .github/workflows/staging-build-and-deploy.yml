@@ -168,7 +168,6 @@ jobs:
             --context="${{ github.repositoryUrl }}#${{ github.ref }}#${{ github.sha }}"  \
             --destination="$IMAGE_NAME" \
             --push-retry=5 \
-            --push-retry-delay=10s \
             ${{ env.KANIKO_CACHE_ARGS }} \
         env: # needed to authenticate to github and download the repo
           GIT_USERNAME: ${{ github.repository_owner }}
@@ -200,8 +199,7 @@ jobs:
             --context="${{ github.repositoryUrl }}#${{ github.ref }}#${{ github.sha }}"  \
             --context-sub-path="./scan" \
             --destination="$IMAGE_NAME" \
-            --push-retry=5 \
-            --push-retry-delay=10s \            
+            --push-retry=5 \           
             ${{ env.KANIKO_CACHE_ARGS }} \
         env: # needed to authenticate to github and download the repo
           GIT_USERNAME: ${{ github.repository_owner }}
@@ -267,7 +265,6 @@ jobs:
             --context-sub-path="./cache" \
             --destination="$IMAGE_NAME" \
             --push-retry=5 \
-            --push-retry-delay=10s \
             ${{ env.KANIKO_CACHE_ARGS }} \
         env: # needed to authenticate to github and download the repo
           GIT_USERNAME: ${{ github.repository_owner }}
@@ -300,7 +297,6 @@ jobs:
             --context-sub-path="./hunt" \
             --destination="$IMAGE_NAME" \
             --push-retry=5 \
-            --push-retry-delay=10s \
             ${{ env.KANIKO_CACHE_ARGS }} \
         env: # needed to authenticate to github and download the repo
           GIT_USERNAME: ${{ github.repository_owner }}
@@ -332,7 +328,6 @@ jobs:
             --context="${{ github.repositoryUrl }}#${{ github.ref }}#${{ github.sha }}"  \
             --destination="$IMAGE_NAME" \
             --push-retry=5 \
-            --push-retry-delay=10s \
             ${{ env.KANIKO_CACHE_ARGS }} \
         env: # needed to authenticate to github and download the repo
           GIT_USERNAME: ${{ github.repository_owner }}
