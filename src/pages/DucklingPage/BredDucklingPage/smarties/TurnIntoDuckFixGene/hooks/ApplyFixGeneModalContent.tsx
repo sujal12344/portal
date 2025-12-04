@@ -37,6 +37,8 @@ import classes from './Modal.module.css';
 import { IArtefactV2 } from '$shared/types/items';
 import eaglesService from '$/services/api/eagles';
 import eaglesBreedingService from '$/services/api/eagles-breeding';
+import bullsService from '$/services/api/bulls';
+import bullsBreedingService from '$/services/api/bulls-breeding';
 import { breedingContext, claimContext } from '$/pages/AnimalBreedingPage/context';
 import useArtefactUserV2 from '$/hooks/items/useArtefactUserV2';
 import { SwalType } from '$/components/common/SwalWrapper/interface';
@@ -106,6 +108,11 @@ const ApplyFixGeneModalContent = ({ activeBreedingTx, animalHatchedId, animalTyp
             animalPrefix = ANIMAL_PREFIXES.EAGL;
             animalBreedingService = eaglesBreedingService;
             animalService = eaglesService;
+            break;
+        case animalType === AnimalType.BULLS:
+            animalPrefix = ANIMAL_PREFIXES.BULL;
+            animalBreedingService = bullsBreedingService;
+            animalService = bullsService;
             break;
     }
 

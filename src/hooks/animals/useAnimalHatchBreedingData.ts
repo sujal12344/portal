@@ -3,6 +3,7 @@ import { BreedingMutantParams } from '$shared/types';
 import useAuth from '$/hooks/useAuth';
 import caninesBreedingService from '$/services/api/canines-breeding/instance';
 import eaglesBreedingService from '$/services/api/eagles-breeding';
+import bullsBreedingService from '$/services/api/bulls-breeding';
 import felineBreedingService from '$/services/api/feline-breeding';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import turtlesBreedingService from '$/services/api/turtles-breeding';
@@ -10,6 +11,7 @@ import breedingService from '$/services/api/breeding';
 import mutantsBreedingService from '$/services/api/mutants-breeding';
 import caninesIncubatorService from '$/services/api/canines-incubator';
 import eaglesIncubatorService from '$/services/api/eagles-incubator';
+import bullsIncubatorService from '$/services/api/bulls-incubator';
 import incubatorService from '$/services/api/incubator';
 import turtlesIncubatorService from '$/services/api/turtles-incubator';
 import felinesIncubatorService from '$/services/api/felines-incubator';
@@ -38,6 +40,7 @@ const useAnimalHatchBreedingData = (
         [AnimalType.CANINES]: caninesBreedingService,
         [AnimalType.FELINES]: felineBreedingService,
         [AnimalType.EAGLES]: eaglesBreedingService,
+        [AnimalType.BULLS]: bullsBreedingService,
         [AnimalType.MUTANTS]: mutantsBreedingService,
     };
 
@@ -47,6 +50,7 @@ const useAnimalHatchBreedingData = (
         [AnimalType.CANINES]: caninesIncubatorService,
         [AnimalType.FELINES]: felinesIncubatorService,
         [AnimalType.EAGLES]: eaglesIncubatorService,
+        [AnimalType.BULLS]: bullsIncubatorService,
     };
 
     return useQuery({

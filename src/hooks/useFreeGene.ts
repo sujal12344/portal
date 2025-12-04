@@ -31,6 +31,7 @@ import useInvalidateQueryCache from './useInvalidateQueryCache';
 import { IArtefactV2 } from '$shared/types/items';
 import eaglesBreedingService from '$/services/api/eagles-breeding/instance';
 import eaglesService from '$/services/api/eagles';
+import bullsBreedingService from '$/services/api/bulls-breeding/instance';
 
 type Props = {
     turnAnimalIntoAnimalFreeGene: () => Promise<
@@ -98,6 +99,10 @@ const useFreeGene = (
                 animalPrefix = ANIMAL_PREFIXES.EAGL;
                 animalBreedingService = eaglesBreedingService;
                 animalService = eaglesService;
+                break;
+            case animalType === AnimalType.BULLS:
+                animalPrefix = ANIMAL_PREFIXES.BULL;
+                animalBreedingService = bullsBreedingService;
                 break;
         }
         try {

@@ -4,6 +4,7 @@ import caninesIncubatorService from '$/services/api/canines-incubator';
 import felinesIncubatorService from '$/services/api/felines-incubator';
 import turtlesIncubatorService from '$/services/api/turtles-incubator';
 import eaglesIncubatorService from '$/services/api/eagles-incubator';
+import bullsIncubatorService from '$/services/api/bulls-incubator';
 
 const hatchingTurtlesQueryKey = (address: addressId): string[] => ['hatching-turtles', address];
 
@@ -38,5 +39,14 @@ export const useHatchingEagles = (address: addressId) =>
     useQuery({
         queryKey: hatchingEaglesQueryKey(address),
         queryFn: async () => eaglesIncubatorService.fetchHatchingAnimalParams(address),
+        gcTime: 0,
+    });
+
+export const hatchingBullsQueryKey = (address: addressId): string[] => ['hatching-bulls', address];
+
+export const useHatchingBulls = (address: addressId) =>
+    useQuery({
+        queryKey: hatchingBullsQueryKey(address),
+        queryFn: async () => bullsIncubatorService.fetchHatchingAnimalParams(address),
         gcTime: 0,
     });
