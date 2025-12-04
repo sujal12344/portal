@@ -56,6 +56,11 @@ const EAGLES_BREEDER_DAPP_ADDRESS = getAddress('EAGLES_BREEDER_DAPP');
 const EAGLES_FARMING_DAPP_ADDRESS = getAddress('EAGLES_FARMING_DAPP');
 const EAGLE_REBIRTH_DAPP_ADDRESS = getAddress('EAGLE_REBIRTH_DAPP');
 
+// Bull-related addresses
+const BULLS_INCUBATOR_DAPP_ADDRESS = getAddress('BULLS_INCUBATOR_DAPP');
+const BULLS_BREEDER_DAPP_ADDRESS = getAddress('BULLS_BREEDER_DAPP');
+const BULLS_FARMING_DAPP_ADDRESS = getAddress('BULLS_FARMING_DAPP');
+
 // Other addresses
 const HUNT_DAPP_ADDRESS = getAddress('HUNT_DAPP');
 const LOOT_BOXES_DAPP_ADDRESS = getAddress('LOOT_BOXES_DAPP');
@@ -78,6 +83,9 @@ class UserPageService {
         [EAGLES_INCUBATOR_DAPP_ADDRESS]: {
             startHatching: 'methods.eagle_hatching_started',
         },
+        [BULLS_INCUBATOR_DAPP_ADDRESS]: {
+            startHatching: 'methods.bull_hatching_started',
+        },
         [DUCK_BREEDER_DAPP_ADDRESS]: {
             startBreeding: 'methods.duck_breeding_started',
         },
@@ -92,6 +100,9 @@ class UserPageService {
         },
         [EAGLES_BREEDER_DAPP_ADDRESS]: {
             startBreeding: 'methods.eagle_breeding_started',
+        },
+        [BULLS_BREEDER_DAPP_ADDRESS]: {
+            startBreeding: 'methods.bull_breeding_started',
         },
         [MUTANTS_BREEDER_DAPP_ADDRESS]: {
             startBreeding: 'methods.mutant_breeding_started',
@@ -145,6 +156,11 @@ class UserPageService {
             claimReward: 'methods.eagle_farming_reward_claimed',
             unstakeNFT: 'methods.eagle_farming_reward_claimed',
             buyPerch: 'methods.garage_bought',
+        },
+        [BULLS_FARMING_DAPP_ADDRESS]: {
+            claimReward: 'methods.bull_farming_reward_claimed',
+            unstakeNFT: 'methods.bull_farming_reward_claimed',
+            buyPerch: 'methods.stables_bought',
         },
         [DUCK_REBIRTH_DAPP_ADDRESS]: {
             initRebirth: 'methods.duck_rebirth_started',

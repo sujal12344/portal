@@ -12,11 +12,13 @@ import turtlesBreedingService from '$/services/api/turtles-breeding';
 import canineBreedingService from '$/services/api/canines-breeding';
 import felineBreedingService from '$/services/api/feline-breeding';
 import eagleBreedingService from '$/services/api/eagles-breeding';
+import bullsBreedingService from '$/services/api/bulls-breeding';
 import mutantsBreedingService from '$/services/api/mutants-breeding';
 import turtlesIncubatorService from '$/services/api/turtles-incubator';
 import caninesIncubatorService from '$/services/api/canines-incubator';
 import felinesIncubatorService from '$/services/api/felines-incubator';
 import eaglesIncubatorService from '$/services/api/eagles-incubator';
+import bullsIncubatorService from '$/services/api/bulls-incubator';
 
 export enum EAnimalTabs {
     MAIN = 'main',
@@ -70,7 +72,8 @@ export type AllAnimalIncubatorServices =
     | typeof turtlesIncubatorService
     | typeof caninesIncubatorService
     | typeof felinesIncubatorService
-    | typeof eaglesIncubatorService;
+    | typeof eaglesIncubatorService
+    | typeof bullsIncubatorService;
 
 export type AllAnimalBreedingServices =
     | typeof ducksService
@@ -78,4 +81,5 @@ export type AllAnimalBreedingServices =
     | typeof canineBreedingService
     | typeof felineBreedingService
     | typeof eagleBreedingService
+    | typeof bullsBreedingService
     | typeof mutantsBreedingService;

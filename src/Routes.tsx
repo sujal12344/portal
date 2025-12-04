@@ -220,6 +220,14 @@ const BrowserRoutes = () => {
                     }
                 />
                 <Route
+                    path={ROUTES.BULLS_BREEDING}
+                    element={
+                        <Base>
+                            <BreedingPage />
+                        </Base>
+                    }
+                />
+                <Route
                     path={ROUTES.MUTANTS_BREEDING}
                     element={
                         <Base>
