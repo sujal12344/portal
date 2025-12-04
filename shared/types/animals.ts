@@ -5,7 +5,7 @@ import { IDuckDetailsLocked } from './ducks';
 import { IMutantDetailsLocked } from './mutants';
 import { ITurtleDetailsLocked } from './turtles';
 
-export type ContractAnimalType = 'duck' | 'turtle' | 'mutant' | 'cani' | 'felines' | 'eagles';
+export type ContractAnimalType = 'duck' | 'turtle' | 'mutant' | 'cani' | 'felines' | 'eagles' | 'bulls';
 
 export enum AnimalBreedingDataMatch {
     DUCK = 'duckling',
@@ -13,6 +13,7 @@ export enum AnimalBreedingDataMatch {
     CANINE = 'canine',
     FELINE = 'feline',
     EAGLE = 'eagle',
+    BULL = 'bull',
 }
 
 export enum StakingItemName {
@@ -22,9 +23,10 @@ export enum StakingItemName {
     FELINE = 'battlegrounds',
     MUTANTS = 'mutariums',
     EAGLE = 'garages',
+    BULL = 'stables',
 }
 
-export type AnimalTypeAcronyms = 'DUCK' | 'TRTL' | 'CANI' | 'FELI' | 'MTNT' | 'EAGL';
+export type AnimalTypeAcronyms = 'DUCK' | 'TRTL' | 'CANI' | 'FELI' | 'MTNT' | 'EAGL' | 'BULL';
 
 /**
  * @deprecated Use `HatchingParams<animalId>` instead.
@@ -54,6 +56,7 @@ export enum AnimalType {
     CANINES = 'CANINE',
     FELINES = 'FELINE',
     EAGLES = 'EAGLE',
+    BULLS = 'BULL',
 }
 
 type AnimalTypeProps = {
@@ -117,6 +120,13 @@ export const AnimalCalls: Record<AnimalType, AnimalTypeProps> = {
         sc_call: 'eagles',
         farmingAsset: 'PUZZLE',
         stakeItem: 'garages',
+    },
+    [AnimalType.BULLS]: {
+        acronym: 'BULL',
+        dapp: getAddress('BULLS_INCUBATOR_DAPP'),
+        sc_call: 'bulls',
+        farmingAsset: 'WAVES',
+        stakeItem: 'stables',
     },
 };
 
