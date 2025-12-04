@@ -105,11 +105,6 @@ export const AVAILABLE_LANGUAGES: Record<string, { name: string; flag: ReactNode
         flag: <FlagIcon icon="ru" />,
         tag: 'ru',
     },
-    // cn: {
-    //     name: '中国人',
-    //     flag: <FlagIcon icon="cn" />,
-    //     tag: 'cn',
-    // },
     es: {
         name: 'Español',
         flag: <FlagIcon icon="es" />,

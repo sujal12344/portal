@@ -16,12 +16,12 @@ const CraftStatistics: FC = () => {
         <div className={st.container}>
             <h2 className={st.label}>{t('all_time')}</h2>
             <div>
-                <div className={st.totals}>
+                <div className={`${st.totals} xmas-bg-dark`}>
                     <TotalItem title={t('craft.total_crafted')} value={String(craftData.allTime.totalCrafted)} />
                     <TotalItem title={t('craft.total_burned')} value={String(craftData.allTime.totalBurned)} />
                 </div>
                 <h6 className={st.h6}>{t('craft.items_crafted')}</h6>
-                <div className={st.totals}>
+                <div className={`${st.totals} xmas-bg-dark`}>
                     {Object.entries(craftData.allTime.createdItems).map(([key, value]) => (
                         <TotalItem
                             key={key}
@@ -33,7 +33,7 @@ const CraftStatistics: FC = () => {
                     ))}
                 </div>
                 <h6 className={st.h6}>{t('craft.items_burned')}</h6>
-                <div className={st.totals}>
+                <div className={`${st.totals} xmas-bg-dark`}>
                     {Object.entries(craftData.allTime.burnedItems).map(([key, value]) => (
                         <TotalItem
                             key={key}
@@ -54,14 +54,14 @@ const CraftStatistics: FC = () => {
             </div>
             <h2 className={st.label}>{t('last_month')}</h2>
             <div>
-                <div className={st.totals}>
+                <div className={`${st.totals} xmas-bg-dark`}>
                     <TotalItem title={t('craft.last_month_crafted')} value={String(craftData.lastMonth.totalCrafted)} />
                     <TotalItem title={t('craft.last_month_burned')} value={String(craftData.lastMonth.totalBurned)} />
                 </div>
                 {Object.entries(craftData.lastMonth.createdItems).length > 0 && (
                     <>
                         <h6 className={st.h6}>{t('craft.items_crafted')}</h6>
-                        <div className={st.totals}>
+                        <div className={`${st.totals} xmas-bg-dark`}>
                             {Object.entries(craftData.lastMonth.createdItems).map(([key, value]) => (
                                 <TotalItem
                                     key={key}
@@ -80,7 +80,7 @@ const CraftStatistics: FC = () => {
                 {Object.entries(craftData.lastMonth.burnedItems).length > 0 && (
                     <>
                         <h6 className={st.h6}>{t('craft.items_burned')}</h6>
-                        <div className={st.totals}>
+                        <div className={`${st.totals} xmas-bg-dark`}>
                             {Object.entries(craftData.lastMonth.burnedItems).map(([key, value]) => (
                                 <TotalItem
                                     key={key}
@@ -103,14 +103,14 @@ const CraftStatistics: FC = () => {
             </div>
             <h2 className={st.label}>{t('last_24_hours')}</h2>
             <div>
-                <div className={st.totals}>
+                <div className={`${st.totals} xmas-bg-dark`}>
                     <TotalItem title={t('craft.last_24_crafted')} value={String(craftData.today.totalCrafted)} />
                     <TotalItem title={t('craft.last_24_burned')} value={String(craftData.today.totalBurned)} />
                 </div>
                 {Object.values(craftData.today.createdItems).length > 0 && (
                     <>
                         <h6 className={st.h6}>{t('craft.items_crafted')}</h6>
-                        <div className={st.totals}>
+                        <div className={`${st.totals} xmas-bg-dark`}>
                             {Object.entries(craftData.today.createdItems).map(([key, value]) => (
                                 <TotalItem
                                     key={key}
@@ -129,7 +129,7 @@ const CraftStatistics: FC = () => {
                 {Object.values(craftData.today.burnedItems).length > 0 && (
                     <>
                         <h6 className={st.h6}>{t('craft.items_burned')}</h6>
-                        <div className={st.totals}>
+                        <div className={`${st.totals} xmas-bg-dark`}>
                             {Object.entries(craftData.today.burnedItems).map(([key, value]) => (
                                 <TotalItem
                                     key={key}

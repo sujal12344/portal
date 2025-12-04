@@ -8,6 +8,7 @@ import { useDailyTopUp } from '$/hooks/duck/useDailyTopUp';
 
 import { useDailyBurnedEggs } from '$/hooks/burned-eggs/useBurnedEggs';
 import st from './Chart.module.scss';
+import { getChartData } from '$/pages/Statistics/utils';
 
 gray(Highcharts);
 
@@ -33,11 +34,13 @@ const BurnedNFTChart: React.FC = () => {
     const burnedData = formatData(dailyBurned || [], true);
     const topUpData = formatData(dailyTopUp || [], false);
     const { t } = useTranslation('StatisticsPage');
+    const { chartBgColor, chartPlotBgColor } = getChartData();
 
     const options: Highcharts.Options = {
         chart: {
             type: 'line',
-            backgroundColor: '#242c3d',
+            backgroundColor: chartBgColor,
+            plotBackgroundColor: chartPlotBgColor,
             borderRadius: 12,
             reflow: true,
         },

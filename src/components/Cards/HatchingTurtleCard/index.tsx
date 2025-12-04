@@ -23,7 +23,7 @@ const HatchingTurtleCard: FC<IProps> = ({ secondsRemaining, turtleClaimedSwalOpt
     return (
         <>
             <Card
-                className={cn(st.card, className)}
+                className={cn(st.card, className, 'conic-gradient-event')}
                 coverClassName={cn(st.img, imgClassName)}
                 cover={
                     <Title as="span">
