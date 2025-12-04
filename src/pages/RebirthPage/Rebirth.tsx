@@ -3,7 +3,6 @@ import { Trans, useTranslation } from 'react-i18next';
 import { Navigate, useLocation, useParams } from 'react-router-dom';
 
 import Swal from 'sweetalert2';
-import withReactContent from 'sweetalert2-react-content';
 import useTaskCompletionCheck from '$/hooks/tasks/useTaskCompletionCheck';
 
 import { DUCK_COLORS } from '$shared/constants';
