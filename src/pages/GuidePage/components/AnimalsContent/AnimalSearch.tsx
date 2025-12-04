@@ -12,6 +12,7 @@ import eaglesService from '$/services/api/eagles';
 import felinesService from '$/services/api/felines';
 import mutantsService from '$/services/api/mutants';
 import turtlesService from '$/services/api/turtles';
+import bullsService from '$/services/api/bulls/instance';
 
 const ANIMAL_PARTS = ['hair', 'eyes', 'eyebrows', 'face', 'body', 'right_wing', 'left_wing', 'tail'];
 
@@ -57,6 +58,8 @@ const AnimalSearch: FC<{ selectedAnimal: AnimalType }> = ({ selectedAnimal }) =>
                 return felinesService;
             case AnimalType.EAGLES:
                 return eaglesService;
+            case AnimalType.BULLS:
+                return bullsService;
         }
     };
 
