@@ -1,11 +1,11 @@
 import { useTranslation } from 'react-i18next';
-import Swal from 'sweetalert2';
-import withReactContent from 'sweetalert2-react-content';
 
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import couponsService from '$/services/api/coupons';
 import showError from '$/utils/showError';
 
+import openSwalWrapper from '$/components/common/SwalWrapper/SwalWrapper';
+import { SwalType } from '$/components/common/SwalWrapper/interface';
 import Tasks from '../Tasks';
 
 type useTaskHandlerType = {
@@ -17,8 +17,8 @@ const useTasksHandler = (): useTaskHandlerType => {
     const infoTasks = useEffectiveCallback(async (userAddress: string) => {
         try {
             const rewardsTasks = await couponsService.getRewardTasks();
-            const TasksSwal = withReactContent(Swal);
-            TasksSwal.fire({
+
+            openSwalWrapper(SwalType.Simple, {
                 title: 'Tasks',
                 html: <Tasks userAddress={userAddress} tasksRewards={rewardsTasks} />,
                 showCloseButton: true,

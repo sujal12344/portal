@@ -15,17 +15,22 @@ const TransactionHashInput: React.FC<TransactionHashInputProps> = ({ txHash, set
     const { t } = useTranslation('BridgePage');
 
     return (
-        <div className={mainClass.container}>
-            <h1 className={st.errorTitle}>{t('tx_input.title')}</h1>
+        <div className={`${mainClass.container} xmas-bg-dark`}>
+            <h1 className={`${st.errorTitle} error-title-event`}>{t('tx_input.title')}</h1>
             <p className={st.errorDescription}>{t('tx_input.description')}</p>
             <div className={st.txInput}>
                 <input
-                    className={st.txHashInput}
+                    className={`${st.txHashInput} input-field-event`}
                     value={txHash}
                     onChange={(e) => setTxHash(e.target.value)}
                     placeholder={t('tx_input.placeholder')}
                 />
-                <Button shape="rounded" disabled={isLoading} onClick={onSubmit} className={st.submitButton}>
+                <Button
+                    shape="rounded"
+                    disabled={isLoading}
+                    onClick={onSubmit}
+                    className={`${st.submitButton} action-button-event`}
+                >
                     {isLoading ? t('tx_input.button.processing') : t('tx_input.button.text')}
                 </Button>
             </div>

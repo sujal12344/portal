@@ -56,7 +56,7 @@ const Capacity: FC<IProps> = ({ className }) => {
                 <Trans
                     ns="MarketplaceRentalPage"
                     i18nKey="capacity"
-                    components={{ yellow: <Text color="yellow" /> }}
+                    components={{ yellow: <Text color="yellow" className="xmas-color-light" /> }}
                     values={{
                         from: capacityFrom,
                         to: `${separateThousands(capacityTo)}${Number(capacityTo) === MAX_CAPACITY ? '+' : ''}`,

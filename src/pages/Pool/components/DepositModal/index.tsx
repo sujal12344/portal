@@ -128,7 +128,12 @@ const DepositModal: FC<Props> = ({ isOpen, setIsOpen, balances, onDeposit }) => 
         .join(', ');
 
     return (
-        <Modal isShown={isOpen} onClose={closeModal} className={classes.content} overlayClassName={classes.overlay}>
+        <Modal
+            isShown={isOpen}
+            onClose={closeModal}
+            className={`${classes.content} swal-modal-bg-xmas`}
+            overlayClassName={classes.overlay}
+        >
             <Title className={classes.title}>{t('deposit_modal.title')}</Title>
 
             <div className={classes.label}>

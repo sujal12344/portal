@@ -32,7 +32,7 @@ const Rarity: FC<IProps> = ({ className }) => {
                 <Trans
                     i18nKey="rarity"
                     ns="MarketplacePage"
-                    components={{ yellow: <Text color="yellow" /> }}
+                    components={{ yellow: <Text color="yellow" className="xmas-color-light" /> }}
                     values={{ from: rarityFrom, to: rarityTo }}
                 />
             </Title>

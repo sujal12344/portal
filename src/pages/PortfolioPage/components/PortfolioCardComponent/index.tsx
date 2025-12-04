@@ -72,7 +72,7 @@ const PortfolioCardComponent = ({
                 );
 
             case PortfolioTabs.SHAKEIT:
-                return <ShakeItGates assetId={params.assetId} type={params.type} />;
+                return <ShakeItGates assetId={params.assetId} type={params.type} onShakeItClaim={refetchData} />;
             case PortfolioTabs.ITEM:
                 return <PortfolioItemCard itemType={itemType} params={params} onClick={onClick} />;
             case 'ALL-CLASSES':

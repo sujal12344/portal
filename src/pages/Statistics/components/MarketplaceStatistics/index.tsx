@@ -39,8 +39,8 @@ const Statistics: FC = () => {
         <div className={st.container}>
             <StatisticsFilters filterByTimePeriod />
             <h2 className={st.label}>{title}</h2>
-            <div className={st.totals}>
-                <div>
+            <div className={`${st.totals} xmas-bg-dark`}>
+                <div className="xmas-bg-slight-lighter">
                     <h6 className={st.h6}>{t('marketplace.total')}</h6>
                     {Object.entries(totalItemByTime).map(([key, value]) => (
                         <TotalItem key={key} title={t(`marketplace.${key}`)} value={String(value)} />
@@ -57,7 +57,7 @@ const Statistics: FC = () => {
                     }
 
                     return (
-                        <div key={item.type}>
+                        <div key={item.type} className="xmas-bg-slight-lighter">
                             <h6 className={st.h6}>{itemName}</h6>
                             {Object.entries(item.stats).map(([key, value]) => (
                                 <TotalItem

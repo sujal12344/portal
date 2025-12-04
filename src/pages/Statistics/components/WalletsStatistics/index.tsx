@@ -12,7 +12,7 @@ const WalletsStatistics = (): JSX.Element => {
     return (
         <div className={st.container}>
             <h2 className={st.label}>{t('all_time')}</h2>
-            <div className={st.totals}>
+            <div className={`${st.totals} xmas-bg-dark`}>
                 <TotalItem
                     title={t('wallets.users_with_nft')}
                     value={String(owners?.ownersAmount ? owners.ownersAmount : 0)}

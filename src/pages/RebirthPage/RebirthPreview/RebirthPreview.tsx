@@ -57,6 +57,7 @@ const itemNames = {
     'ART-POTION': 'Potion',
     'ART-HWERASE': 'Witchcraft Rebirth',
     'ART-HWRESCUE': 'Witchcraft Protection',
+    'ART-CNDY': 'Candy',
 };
 
 const RebirthPreview: React.FC<IRebirthPreview> = ({ rebirthType, prize, rebirthDetails, giftDouble }) => {

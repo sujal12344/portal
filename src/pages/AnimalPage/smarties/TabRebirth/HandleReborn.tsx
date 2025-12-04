@@ -4,8 +4,9 @@ import { authService } from '$/services/authentication';
 import { showErrorMessage } from '$/services/utils';
 import { toEggs } from '$shared/domain/amounts';
 import { AnimalType } from '$shared/types/animals';
-import Swal from 'sweetalert2';
 import { selectRebirthButtonText } from '../../config';
+import { SwalType } from '$/components/common/SwalWrapper/interface';
+import openSwalWrapper from '$/components/common/SwalWrapper/SwalWrapper';
 
 const handleReborn = async ({
     navigate,
@@ -40,7 +41,7 @@ const handleReborn = async ({
         rebirthButtonParams['rebirthSpentCoupons'] = toEggs(spentCoupons);
     }
 
-    const confirmed = await Swal.fire({
+    const confirmed = await openSwalWrapper(SwalType.Simple, {
         title: t('main_tab.actions.are_you_sure'),
         icon: 'warning',
         confirmButtonText: t(rebirthButtonText, rebirthButtonParams),
@@ -51,10 +52,7 @@ const handleReborn = async ({
         },
     });
 
-    if (!confirmed.isConfirmed) {
-        Swal.close();
-        return;
-    }
+    if (!confirmed?.isConfirmed) return;
 
     try {
         const { waitForTransaction } = await transactionService.invokeAuthService(
@@ -69,10 +67,8 @@ const handleReborn = async ({
         );
 
         await waitForTransaction();
-        Swal.close();
         navigate(generatePath(ROUTES[`REBIRTH_${animal}`], { nftId: assetId }));
     } catch (e) {
-        Swal.close();
         transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
     }
 };

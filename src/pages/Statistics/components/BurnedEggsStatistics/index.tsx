@@ -18,15 +18,15 @@ const BurnedEggsStatistics: FC = () => {
         <div className={st.container}>
             <BurnedNFTChart />
             <h2 className={st.label}>{t('burned.total_burned_egg')}</h2>
-            <div className={st.totals}>
+            <div className={`${st.totals} xmas-bg-dark`}>
                 <TotalItem title={t('burned.total_burned_eggs')} value={String(total)} />
             </div>
             {burnedEggs && burnedEggs.length > 0 && (
                 <>
                     <h2 className={st.label}>{t('burned.eggs_label')}</h2>
-                    <div className={st.totals}>
+                    <div className={`${st.totals} xmas-bg-dark`}>
                         {burnedEggs.map((burnedEgg) => (
-                            <div key={`${burnedEgg.key}_${burnedEgg.value}`}>
+                            <div key={`${burnedEgg.key}_${burnedEgg.value}`} className="xmas-bg-slight-lighter">
                                 <TotalItem title={t(burnedEgg.key) || burnedEgg.key} value={String(burnedEgg.value)} />
                             </div>
                         ))}
@@ -36,9 +36,9 @@ const BurnedEggsStatistics: FC = () => {
             {burnedsAmmPool && burnedsAmmPool.length > 0 && (
                 <>
                     <h2 className={st.label}>{t('burned.cf_amm_token_burn')}</h2>
-                    <div className={st.totals}>
+                    <div className={`${st.totals} xmas-bg-dark`}>
                         {burnedsAmmPool.map((burnedAmmPool) => (
-                            <div key={`${burnedAmmPool.key}_${burnedAmmPool.value}`}>
+                            <div key={`${burnedAmmPool.key}_${burnedAmmPool.value}`} className="xmas-bg-slight-lighter">
                                 <TotalItem
                                     title={t(burnedAmmPool.key) || burnedAmmPool.key}
                                     value={String(burnedAmmPool.value)}

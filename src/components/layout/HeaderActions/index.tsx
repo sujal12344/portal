@@ -1,5 +1,5 @@
 import cn from 'classnames';
-import { FC, useState } from 'react';
+import { FC, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
@@ -24,33 +24,37 @@ interface IProps {
 const icoStatistics = '/svg/ranking.svg';
 const icoSearch = '/svg/search.svg';
 const icoClose = '/svg/close.svg';
+
 const HeaderActions: FC<IProps> = ({ className, widgetClassName }) => {
     const { t } = useTranslation();
 
     const { address } = useSelector(authSelector);
+    const isAuthenticated = Boolean(address);
 
     const { isShowSearch, search, searchRef, handleToggleSearch, handleChangeSearch, handleSearchSubmit } = useSearch();
-
-    const isAuthenticated = Boolean(address);
 
     const eventIsEnabled = useEventBackgroundHasAnimations();
     const { setAnimation } = useHandleToggleFileAnimations();
 
-    const [animationIsDisabled, setAnimationIsDisabled] = useState(
-        Boolean(localStorage.getItem('animationIsDisabled')),
-    );
+    const getStoredAnimationDisabled = () => {
+        const raw = localStorage.getItem('animationIsDisabled');
+        return raw ? JSON.parse(raw) : false;
+    };
+
+    const [animationIsDisabled, setAnimationIsDisabled] = useState<boolean>(getStoredAnimationDisabled());
+
+    useEffect(() => {
+        setAnimation(!animationIsDisabled);
+    }, [animationIsDisabled, setAnimation]);
 
     const onHandleEventAnimation = () => {
-        const IsDisabled = Boolean(localStorage.getItem('animationIsDisabled'));
-        if (IsDisabled) {
-            localStorage.removeItem('animationIsDisabled');
-            setAnimationIsDisabled(true);
-            setAnimation(false);
-        } else {
-            localStorage.setItem('animationIsDisabled', 'true');
-            setAnimationIsDisabled(Boolean(false));
-            setAnimation(true);
-        }
+        const currentRaw = localStorage.getItem('animationIsDisabled');
+        const current = currentRaw ? JSON.parse(currentRaw) : false;
+        const next = !current;
+
+        setAnimationIsDisabled(next);
+        localStorage.setItem('animationIsDisabled', JSON.stringify(next));
+        setAnimation(!next);
     };
 
     return (
@@ -88,9 +92,11 @@ const HeaderActions: FC<IProps> = ({ className, widgetClassName }) => {
                 <img src={icoSearch} alt="search" className={cn(st.ico, st.icoSearch)} />
                 <img src={icoClose} alt="close" className={cn(st.ico, st.icoClose)} />
             </button>
+
             <Link to="/statistics" className={cn(st.action, st.statisticsBtn, 'header-actions-item-event')}>
                 <img src={icoStatistics} alt="statistics" className={cn(st.ico, st.icoStatistics)} />
             </Link>
+
             {eventIsEnabled && (
                 <button
                     type="button"

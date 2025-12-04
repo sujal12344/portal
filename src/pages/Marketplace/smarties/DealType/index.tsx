@@ -28,7 +28,7 @@ const DealType: FC<IProps> = ({ className }) => {
             </Title>
 
             <div
-                className={cn(st.tabs, { [st.auction]: isAuction }, 'marketplace-filter-tabs-event', {
+                className={cn(st.tabs, { [st.auction]: isAuction }, 'marketplace-filter-tabs-event', 'xmas-tabs', {
                     'marketplace-filter-tabs-auction-event': isAuction,
                 })}
             >

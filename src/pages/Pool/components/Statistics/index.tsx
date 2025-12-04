@@ -95,7 +95,7 @@ const Statistics: FC = () => {
                 <TotalItem title={t('total_item.fees')} value={safeDisplay(dailyRevenue)} />
                 <TotalItem title={t('total_item.APY')} value={safeAPY(dailyRevenue, liquidity)} />
             </div>
-            <div className={st.main}>
+            <div className={`${st.main} xmas-color-white`}>
                 <Chart volumeData={chartType === 'annual' ? annualVolume : monthlyVolume}>
                     <button
                         className={st.toggleButton}
@@ -114,7 +114,7 @@ const Statistics: FC = () => {
                     userIndexStacked={userIndexStacked}
                 />
             </div>
-            <div className={st.main}>
+            <div className={`${st.main} xmas-color-white`}>
                 <PoolComposition balances={balances} />
                 <LPReward
                     availableToClaim={availableToClaim}

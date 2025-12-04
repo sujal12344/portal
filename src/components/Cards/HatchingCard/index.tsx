@@ -22,7 +22,7 @@ const HatchingCard: FC<IProps> = ({ secondsRemaining, duckClaimedSwalOptions, cl
     return (
         <>
             <Card
-                className={cn(st.card, className)}
+                className={cn(st.card, className, 'conic-gradient-event')}
                 coverClassName={cn(st.img, imgClassName)}
                 cover={
                     <Title as="span">
