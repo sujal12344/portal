@@ -210,7 +210,7 @@
     },
     "stables": {
         "name": "Stables",
-        "put_bull": "Put a Bull in it to farm BULLT",
+        "put_bull": "Put a Bull in it to farm BULL",
         "select_bull": "Select a Bull",
         "select_bull_alt": "Empty stables with a color"
     },

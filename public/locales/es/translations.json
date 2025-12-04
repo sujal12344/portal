@@ -210,7 +210,7 @@
     },
     "stables": {
         "name": "Establos",
-        "put_bull": "Pon un toro para cultivar BULLT",
+        "put_bull": "Pon un toro para cultivar BULL",
         "select_bull": "Selecciona un Toro",
         "select_bull_alt": "Establos vacíos con un color"
     },

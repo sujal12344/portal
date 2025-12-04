@@ -67,7 +67,7 @@ export const fetchLockedOnAddressesDucks = async (
     sorts: Sort = 'createdAt:DESC',
 ): Promise<Paged<CacheApi.Duck>> => {
     if (!addresses.every(isAddress)) {
-        throw new BadRequestException(`One of the requested addresses is no a valid mainnet address`, {
+        throw new BadRequestException(`One of the requested addresses is not a valid mainnet address`, {
             meta: { addresses },
         });
     }
