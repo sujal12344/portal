@@ -149,7 +149,12 @@ const TradeModal: FC<Props> = ({ isOpen, setIsOpen }) => {
     const priceImpact = (baseRate / (minimumToReceive / tradeData.fromCount)) * 100 - 100;
 
     return (
-        <Modal isShown={isOpen} onClose={closeModal} className={classes.content} overlayClassName={classes.overlay}>
+        <Modal
+            isShown={isOpen}
+            onClose={closeModal}
+            className={`${classes.content} swal-modal-bg-xmas`}
+            overlayClassName={classes.overlay}
+        >
             <Title className={classes.title}>
                 <Trans ns="PoolPage" i18nKey="trade_modal.title" />
             </Title>

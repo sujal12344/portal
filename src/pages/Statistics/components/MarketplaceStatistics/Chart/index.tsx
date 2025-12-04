@@ -8,6 +8,7 @@ import gray from 'highcharts/themes/gray';
 import st from './Chart.module.scss';
 import { MarketplaceDailyStatistics } from '$shared/types/cache-api';
 import { TFunction } from 'react-i18next';
+import { getChartData } from '$/pages/Statistics/utils';
 
 interface ChartProps {
     data: MarketplaceDailyStatistics[];
@@ -43,6 +44,7 @@ const Chart: React.FC<ChartProps> = ({ data, t, conversor }) => {
     const allDatesSorted = Array.from(allDatesSet).sort((a, b) => new Date(a).getTime() - new Date(b).getTime());
 
     const categories = allDatesSorted.map((d) => dayjs(d).format('DD/MM/YYYY'));
+    const { chartBgColor, chartGridColor, chartPlotBgColor } = getChartData();
 
     const highchartsSeries = Object.entries(seriesData).map(([type, dateMap]) => {
         const seriesPoints = allDatesSorted.map((date) => dateMap[date] ?? 0);
@@ -69,7 +71,7 @@ const Chart: React.FC<ChartProps> = ({ data, t, conversor }) => {
             type: 'datetime',
             categories,
             gridLineWidth: 1,
-            gridLineColor: '#404654',
+            gridLineColor: chartGridColor,
         },
         yAxis: {
             gridLineWidth: 0,
@@ -79,7 +81,8 @@ const Chart: React.FC<ChartProps> = ({ data, t, conversor }) => {
         },
         chart: {
             type: 'spline',
-            backgroundColor: '#1e2637',
+            backgroundColor: chartBgColor,
+            plotBackgroundColor: chartPlotBgColor,
             borderRadius: 12,
             reflow: true,
             zoomType: 'x',

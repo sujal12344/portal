@@ -4,7 +4,7 @@ on: [workflow_dispatch]
 
 env:
   GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
-  KANIKO_CACHE_ARGS: "--cache=false --cache-copy-layers=false"
+  KANIKO_CACHE_ARGS: "--cache=false --cache-copy-layers=false --image-download-retry=5 --image-fs-extract-retry=50 --push-retry=5"
 
 jobs:
   prepare:

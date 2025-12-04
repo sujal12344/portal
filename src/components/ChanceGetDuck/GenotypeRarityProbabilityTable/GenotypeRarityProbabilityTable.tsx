@@ -30,7 +30,10 @@ const GenotypeRarityProbabilityTable = ({ data }: Props): JSX.Element => {
                 const endDiapazon = currentPage * trOnPage + trOnPage;
                 if (startDiapazon <= index && index < endDiapazon) {
                     return (
-                        <tr key={tr.genotype}>
+                        <tr
+                            key={tr.genotype}
+                            className={`${index % 2 === 0 ? 'xmas-bg-light' : 'extreame-light-bg-xmas'}`}
+                        >
                             {/* <th scope="row"><img src={getImageByGenotype(data[index].genotype)}/></th> */}
                             <td>{tr.genotype}</td>
                             <td>{Math.round(tr.rarity)}%</td>

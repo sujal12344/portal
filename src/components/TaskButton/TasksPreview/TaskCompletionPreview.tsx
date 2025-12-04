@@ -17,7 +17,7 @@ const TaskCompletionPreview: FC<Props> = ({ reward, isDaily, t, className }) => 
     const formattedReward = toFixed2(reward / SPICE_DECIMALS);
 
     return (
-        <div className={cn(st.container, className)}>
+        <div className={cn(st.container, className, 'extreame-light-bg-xmas')}>
             <div className={st.content}>
                 <div className={st.iconContainer}>
                     <img src="/static/img/icons/task-complete.svg" alt="Task Complete" className={st.icon} />
@@ -27,7 +27,7 @@ const TaskCompletionPreview: FC<Props> = ({ reward, isDaily, t, className }) => 
                     {isDaily ? t('tasks.daily_tasks_completed') : t('tasks.weekly_tasks_completed')}
                 </h3>
 
-                <div className={st.rewardContainer}>
+                <div className={`${st.rewardContainer} task-completion-reward-container`}>
                     <span className={st.rewardLabel}>{t('tasks.reward')}</span>
                     <div className={st.rewardValue}>
                         <span className={st.amount}>{formattedReward}</span>

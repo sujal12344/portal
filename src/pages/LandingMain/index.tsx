@@ -43,7 +43,7 @@ const LandingMain = (): JSX.Element => {
             <Footer />
 
             <div className={`landing-page__preloader ${animationIsInit ? 'landing-page__preloader--loaded' : ''}`}>
-                <Preloader isFullSize className="landing-page__preloader-element" />
+                <Preloader isFullSize className="landing-page__preloader-element landing-page-event" />
             </div>
         </div>
     );

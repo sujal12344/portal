@@ -127,7 +127,7 @@ const ShakeItPage: FC = () => {
                 claimedResult: true,
             }));
 
-            showSuccessMessage(t, 'common.loading');
+            showSuccessMessage(t, 'finished');
             await waitForTransaction();
 
             const shakeIt = await shakeItService.getShakeItByAssetOnAddress(userAddress, nftId);

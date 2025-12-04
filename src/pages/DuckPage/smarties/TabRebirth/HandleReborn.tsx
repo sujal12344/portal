@@ -1,10 +1,11 @@
+import { SwalType } from '$/components/common/SwalWrapper/interface';
+import openSwalWrapper from '$/components/common/SwalWrapper/SwalWrapper';
 import { ROUTES } from '$/constants';
 import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
 import { showErrorMessage } from '$/services/utils';
 import { toEggs } from '$shared/domain/amounts';
 import { AnimalType } from '$shared/types/animals';
-import Swal from 'sweetalert2';
 
 const handleReborn = async ({
     navigate,
@@ -23,7 +24,7 @@ const handleReborn = async ({
     if (!assetId) {
         return;
     }
-    const rebirthSpentCoupons = toEggs(duckRebirthPrice - discountedPrice); // vEGG(discounted price) = total(DuckRebirthPrice) - payablePrice //for eg. if user have 0.01 vEGG and total rebirthPrice is 0.5 EGG then user need to pay 0.49 EGG
+    const rebirthSpentCoupons = toEggs(duckRebirthPrice - discountedPrice);
     const rebirthButtonTextParams = {
         rebirthPrice,
         rebirthSpentCoupons,
@@ -34,7 +35,7 @@ const handleReborn = async ({
             ? t('rebirth_tab.buttons.duck.btn_text_full_price', rebirthButtonTextParams)
             : t('rebirth_tab.buttons.duck.btn_text', rebirthButtonTextParams);
 
-    const confirmed = await Swal.fire({
+    const confirmed = await openSwalWrapper(SwalType.Simple, {
         title: t('main_tab.actions.are_you_sure'),
         icon: 'warning',
         confirmButtonText: rebirthButtonText,
@@ -45,10 +46,8 @@ const handleReborn = async ({
         },
     });
 
-    if (!confirmed.isConfirmed) {
-        Swal.close();
-        return;
-    }
+    if (!confirmed?.isConfirmed) return;
+
     try {
         const { waitForTransaction } = await transactionService.invokeAuthService(
             authService.initRebirth,
@@ -62,10 +61,8 @@ const handleReborn = async ({
         );
 
         await waitForTransaction();
-        Swal.close();
         navigate(generatePath(ROUTES.REBIRTH_DUCK, { nftId: assetId }));
     } catch (e) {
-        Swal.close();
         transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
     }
 };
