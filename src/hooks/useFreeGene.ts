@@ -32,6 +32,7 @@ import { IArtefactV2 } from '$shared/types/items';
 import eaglesBreedingService from '$/services/api/eagles-breeding/instance';
 import eaglesService from '$/services/api/eagles';
 import bullsBreedingService from '$/services/api/bulls-breeding/instance';
+import bullsService from '$/services/api/bulls';
 
 type Props = {
     turnAnimalIntoAnimalFreeGene: () => Promise<
@@ -103,6 +104,7 @@ const useFreeGene = (
             case animalType === AnimalType.BULLS:
                 animalPrefix = ANIMAL_PREFIXES.BULL;
                 animalBreedingService = bullsBreedingService;
+                animalService = bullsService;
                 break;
         }
         try {

@@ -466,6 +466,57 @@ const rebirthOutcomesEagles: OutcomesProps[] = [
     },
 ];
 
+const rebirthOutcomesBulls: OutcomesProps[] = [
+    {
+        title: 'genesis_eagle',
+        img: genesisEagles,
+        chance: '30%',
+        size: 'big',
+    },
+    {
+        title: 'genesis_feline',
+        img: genesisFelines,
+        chance: '10%',
+        size: 'big',
+    },
+    {
+        title: 'garage',
+        img: compoundedGarages,
+        chance: '40%',
+    },
+    {
+        title: 'art_mutarium_d',
+        img: mutariumDImg,
+        chance: '5%',
+    },
+    {
+        title: 'art_mutarium_g',
+        img: mutariumGImg,
+        chance: '5%',
+    },
+    {
+        title: 'art_fix_gene',
+        img: fixGene,
+        chance: '4%',
+    },
+    {
+        title: 'art_free_gene',
+        img: freeGene,
+        chance: '4%',
+    },
+    {
+        title: 'vperch',
+        img: compoundedPerches,
+        chance: '1%',
+        size: 'big',
+    },
+    {
+        title: 'art_mirror',
+        img: mirror,
+        chance: '1%',
+    },
+];
+
 export const rebirthVPerches: OutcomesProps[] = [
     {
         title: 'vperch',
@@ -628,12 +679,40 @@ const rebirthOutcomeGarages: OutcomesProps[] = [
     },
 ];
 
+const rebirthOutcomeStables: OutcomesProps[] = [
+    {
+        title: 'garage',
+        img: garageA,
+        code: 'garage_A',
+        chance: '25%',
+    },
+    {
+        title: 'garage',
+        img: garageB,
+        code: 'garage_B',
+        chance: '25%',
+    },
+    {
+        title: 'garage',
+        img: garageC,
+        code: 'garage_C',
+        chance: '25%',
+    },
+    {
+        title: 'garage',
+        img: garageD,
+        code: 'garage_D',
+        chance: '25%',
+    },
+];
+
 const rebirthOutcomes: Record<AnimalType, OutcomesProps[]> = {
     [AnimalType.DUCKS]: rebirthOutcomesDucks,
     [AnimalType.TURTLES]: rebirthOutcomesTurtles,
     [AnimalType.CANINES]: rebirthOutcomesCanines,
     [AnimalType.FELINES]: rebirthOutcomesFelines,
     [AnimalType.EAGLES]: rebirthOutcomesEagles,
+    [AnimalType.BULLS]: rebirthOutcomesBulls,
     [AnimalType.MUTANTS]: [],
 };
 
@@ -643,6 +722,7 @@ export const rebirthStakingOutcomes: Record<AnimalType, OutcomesProps[]> = {
     [AnimalType.CANINES]: rebirthOutcomeDockings,
     [AnimalType.FELINES]: rebirthOutcomeBattlegrounds,
     [AnimalType.EAGLES]: rebirthOutcomeGarages,
+    [AnimalType.BULLS]: rebirthOutcomeStables,
     [AnimalType.MUTANTS]: [],
 };
 
