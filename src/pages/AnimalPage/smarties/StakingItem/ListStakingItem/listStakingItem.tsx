@@ -46,11 +46,17 @@ const ListStakingItems: FC<ListStakingItemsProps> = ({ animalType, price, coupon
         if (stakingitem) {
             const listStakingItem = Object.keys(stakingitem).filter((key) => stakingitem[key] > 0);
             setAvailableStakingItem(listStakingItem);
+            const defaultStakingItems = Object.keys(animalProps!.colors);
             if (listStakingItem.length === 0 && isJackpot(animalDetails)) {
-                setAvailableStakingItem(Object.keys(animalProps!.colors));
+                setAvailableStakingItem(defaultStakingItems);
+                setSelectedValue(defaultStakingItems[0]);
+                changeStakingItemColorLetter(defaultStakingItems[0]);
+            } else if (listStakingItem.length >= 1) {
+                setSelectedValue(listStakingItem[0]);
+                changeStakingItemColorLetter(listStakingItem[0]);
             }
         }
-    }, [animalDetails, stakingitem, animalProps]);
+    }, [animalDetails, stakingitem, animalProps, changeStakingItemColorLetter]);
 
     const handleButtonClick = (value: string) => {
         setSelectedValue(value);

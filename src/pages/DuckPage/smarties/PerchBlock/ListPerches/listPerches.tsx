@@ -1,7 +1,7 @@
+import { UseQueryResult } from '@tanstack/react-query';
 import cn from 'classnames';
 import { FC, useContext, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { UseQueryResult } from '@tanstack/react-query';
 import { useParams } from 'react-router-dom';
 
 import { DUCK_COLORS } from '$shared/constants';
@@ -13,13 +13,13 @@ import { TUserPerches } from '$/hooks/items/UsePerches';
 import ContentBlock from '$/pages/DuckPage/components/ContentBlock';
 import { getVPerchUrl } from '$/utils/cards';
 
-import SelectedButton from '../SelectButton/SelectButton';
-import st from './listPerches.module.scss';
+import useDiscountedPrice from '$/hooks/balances/useDiscountedPrice';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
+import useMistletoe from '$/pages/AnimalPage/hooks/useMistletoe';
 import { toEggs } from '$shared/domain/amounts';
 import { IDuckDetailsLocked } from '$shared/types/ducks';
-import useMistletoe from '$/pages/AnimalPage/hooks/useMistletoe';
-import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
-import useDiscountedPrice from '$/hooks/balances/useDiscountedPrice';
+import SelectedButton from '../SelectButton/SelectButton';
+import st from './listPerches.module.scss';
 
 interface ListPerchesProps {
     perchesList: () => UseQueryResult<Record<string, number>>;
@@ -86,11 +86,17 @@ const ListPerches: FC<ListPerchesProps> = ({ perchesList, perchContext, isVeggFa
         if (perches) {
             const listP = Object.keys(perches).filter((key) => perches[key] > 0);
             setAvailablePerch(listP);
+            const defaultPerches = ['B', 'R', 'Y', 'G'];
             if (listP.length === 0 && duckDetails && isJackpot(duckDetails)) {
-                setAvailablePerch(['B', 'R', 'Y', 'G']);
+                setAvailablePerch(defaultPerches);
+                setSelectedValue(defaultPerches[0]);
+                changePerchColorLetter(defaultPerches[0]);
+            } else if (listP.length >= 1) {
+                setSelectedValue(listP[0]);
+                changePerchColorLetter(listP[0]);
             }
         }
-    }, [duckDetails, perches]);
+    }, [duckDetails, perches, changePerchColorLetter]);
 
     if (isLoading || !duckDetails?.name) {
         return null;

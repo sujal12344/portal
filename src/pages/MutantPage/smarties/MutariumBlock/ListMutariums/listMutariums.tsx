@@ -60,11 +60,17 @@ const ListMutariums: FC = () => {
         if (mutarium) {
             const listMutarium = Object.keys(mutarium).filter((key) => mutarium[key] > 0);
             setAvailableMutarium(listMutarium);
+            const defaultMutariums = ['A', 'B', 'C', 'D', 'G'];
             if (listMutarium.length === 0 && isJackpot({ name: data.name || '' })) {
-                setAvailableMutarium(['A', 'B', 'C', 'D', 'G']);
+                setAvailableMutarium(defaultMutariums);
+                setSelectedValue(defaultMutariums[0]);
+                changeMutariumColorLetter(defaultMutariums[0]);
+            } else if (listMutarium.length >= 1) {
+                setSelectedValue(listMutarium[0]);
+                changeMutariumColorLetter(listMutarium[0]);
             }
         }
-    }, [mutarium, data.name]);
+    }, [mutarium, data.name, changeMutariumColorLetter]);
 
     const handleButtonClick = (value: string) => {
         setSelectedValue(value);
