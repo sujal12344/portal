@@ -6,6 +6,7 @@ import { singularize } from '$shared/utils';
 
 import { breedingContext } from '../../context';
 import styles from './styles.module.scss';
+import cn from 'classnames';
 
 const Header = (): JSX.Element => {
     const { animal, setAnimal, setIsRotated, isRotated } = useContext(breedingContext);
@@ -25,7 +26,9 @@ const Header = (): JSX.Element => {
                     <button
                         key={AnimalType}
                         type="button"
-                        className={`${isRotated === AnimalType ? styles.activeButton : ''}`}
+                        className={cn(
+                            isRotated === AnimalType ? `${styles.activeButton} xmas-bg-light` : 'xmas-bg-dark',
+                        )}
                         onClick={() => handleChangeCalculator(AnimalType as AnimalType)}
                     >
                         {buttonsTitle[ind]}

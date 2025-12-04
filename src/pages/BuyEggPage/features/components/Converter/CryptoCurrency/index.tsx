@@ -14,7 +14,13 @@ interface Props {
 }
 
 const CryptoCurrency = ({ className, cryptoTypeClassName, cover, crypto, balance, isActive }: Props): JSX.Element => (
-    <div className={cn(st.container, { [st.active]: isActive }, className)}>
+    <div
+        className={cn(
+            st.container,
+            { [st.active]: isActive, 'xmas-cryptocurrency-container-button': isActive },
+            className,
+        )}
+    >
         <div className={cn(st.imgWrapper, { [st.visible]: Boolean(cover) })}>
             <img className={st.img} src={cover} alt="" />
         </div>

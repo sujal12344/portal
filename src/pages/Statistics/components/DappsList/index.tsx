@@ -50,7 +50,7 @@ const DappsList: FC = () => {
             />
 
             {paginatedDapps.length > 0 ? (
-                <div className={st.totals}>
+                <div className={`${st.totals} xmas-bg-dark`}>
                     {paginatedDapps.map(([key, value]) => {
                         const safeId = `address-item-${String(value).replace(/[^a-zA-Z0-9_-]/g, '')}`;
 

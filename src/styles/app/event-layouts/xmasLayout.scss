@@ -5,6 +5,7 @@
 $darkerBgColor: #1464a1;
 $darkBarBgColor: #2376b5;
 $lightBgColor: #23a5dd;
+$extreameLightBgColor: #50ffcde6;
 
 .snowflake {
     color: #fff;
@@ -158,8 +159,6 @@ body {
 }
 
 .preloader-event {
-    background-color: $darkerBgColor !important;
-
     .logo-svg-bg-event {
         fill: $lightBgColor;
         animation: preloader-svg-duck-load-event 1s cubic-bezier(0.4, 0, 0.2, 1) infinite !important;
@@ -319,6 +318,93 @@ body {
     }
 }
 
+.xmas-bg-dark {
+    background: $darkBarBgColor !important;
+}
+
+.xmas-bg-light {
+    background: $lightBgColor !important;
+}
+
+.xmas-color-white {
+    color: white !important;
+}
+
+.xmas-color-light {
+    color: $extreameLightBgColor !important;
+}
+
+.input-field-event {
+    background-color: rgba($darkerBgColor, 0.5) !important;
+    border-color: rgba(255, 255, 255, 0.2) !important;
+    color: white !important;
+
+    &::placeholder {
+        color: rgba(255, 255, 255, 0.5) !important;
+    }
+}
+
+.input-section-event {
+    background-color: rgba($darkerBgColor, 0.3) !important;
+    border-radius: 8px;
+}
+
+.action-button-event {
+    background-color: $lightBgColor !important;
+
+    &:hover:not(:disabled) {
+        filter: brightness(1.2) !important;
+    }
+
+    &:disabled {
+        opacity: 0.5 !important;
+        cursor: not-allowed !important;
+    }
+}
+
+.scrollbar-event {
+    scrollbar-color: $darkBarBgColor $lightBgColor !important;
+}
+
+.error-title-event {
+    color: #9b1414d1 !important;
+}
+
+.conic-gradient-event {
+    background: no-repeat
+        conic-gradient(
+            from 179.98deg at 50% 50%,
+            #174d80 -9.99deg,
+            #1e88e5 63.08deg,
+            #075061 136.5deg,
+            #284b7f 201.47deg,
+            #1f4867 282.67deg,
+            #084575 350.01deg,
+            #042b50 423.08deg
+        ) !important;
+
+    &:hover::after {
+        background-color: rgba(#0a4d8c, 0.25) !important;
+    }
+}
+
+.landing-hero-primary-btn-event {
+    background: linear-gradient(135deg, $lightBgColor 0%, $darkBarBgColor 100%) !important;
+
+    &:hover {
+        filter: brightness(1.15) !important;
+    }
+}
+
+.landing-hero-secondary-btn-event {
+    border-color: $lightBgColor !important;
+    color: $lightBgColor !important;
+
+    &:hover {
+        background-color: rgba($lightBgColor, 0.1) !important;
+    }
+}
+
 @keyframes preloader-svg-duck-load-event {
     0% {
         fill: $lightBgColor;
@@ -340,5 +426,129 @@ body {
 
     to {
         background-position: 100000px 200000px;
+    }
+}
+
+.extreame-light-bg-xmas {
+    background: #066ab6 !important;
+}
+
+.swal-modal-bg-xmas {
+    background: #032e4e !important; //#03263f little darker looks good, can we try in the future
+}
+
+.task-completion-reward-container {
+    background: #0087ff !important;
+}
+
+.xmas-bg-slight-lighter {
+    background: #2199cd87 !important;
+}
+
+.titleWelcome {
+    background: var(--color-yellow) !important;
+    background-clip: text !important;
+}
+
+.ranking-table-event {
+    background-color: $darkBarBgColor !important;
+
+    table {
+        border: 2px solid $lightBgColor !important;
+        background: $darkerBgColor !important;
+        border-collapse: collapse !important;
+    }
+
+    thead {
+        background: $darkBarBgColor !important;
+        border-bottom: 2px solid $lightBgColor !important;
+
+        th {
+            border-right: 2px solid $lightBgColor !important;
+        }
+    }
+
+    tbody {
+        tr {
+            border-bottom: 2px solid $lightBgColor !important;
+
+            &:nth-child(odd) {
+                background: #1c8bbb !important;
+            }
+
+            &:nth-child(even) {
+                background: #187ca7 !important;
+            }
+
+            &:hover {
+                background: #00b2ff !important;
+            }
+        }
+
+        td {
+            border-right: 2px solid $lightBgColor !important;
+        }
+    }
+}
+
+.option-field-event {
+    background-color: $darkerBgColor !important;
+
+    &:hover {
+        background-color: $darkBarBgColor !important;
+    }
+}
+
+.checkbox-input-event {
+    &:checked + .checkbox-text-event::before {
+        background: $lightBgColor !important;
+        border-color: $lightBgColor !important;
+    }
+}
+
+.xmas-tabs {
+    background-color: $lightBgColor !important;
+    color: white !important;
+
+    &::before {
+        background-color: $extreameLightBgColor !important;
+    }
+}
+
+.xmas-marketplace-filter-button {
+    background-color: rgba($extreameLightBgColor, 0.7) !important;
+    color: white !important;
+}
+
+.xmas-rangeDouble {
+    background-color: $extreameLightBgColor !important;
+
+    span {
+        background-color: $lightBgColor !important;
+    }
+    &::-webkit-slider-thumb {
+        background-color: $extreameLightBgColor !important;
+    }
+
+    &::-moz-range-thumb {
+        background-color: $extreameLightBgColor !important;
+    }
+
+    &::-ms-thumb {
+        background-color: $extreameLightBgColor !important;
+    }
+}
+
+.xmas-cryptocurrency-container-button {
+    background-color: $lightBgColor !important;
+    color: white !important;
+}
+.xmas-pool-btn {
+    filter: brightness(1.15) !important;
+    transition: filter 0.25s ease;
+    color: white !important;
+
+    &:hover {
+        filter: brightness(1.37) !important;
     }
 }

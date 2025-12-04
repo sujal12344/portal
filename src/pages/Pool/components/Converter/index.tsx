@@ -103,7 +103,7 @@ const Converter = ({
 
     return (
         <div className={className}>
-            <div className={st.lineWrapper}>
+            <div className={`${st.lineWrapper} xmas-bg-dark`}>
                 <CryptoInput
                     isEditable
                     isSelectOnClick
@@ -112,7 +112,7 @@ const Converter = ({
                     onChange={handleChange}
                     className={st.input}
                     suffix={
-                        <button type="button" onClick={handleSetMax} className={st.max}>
+                        <button type="button" onClick={handleSetMax} className={`${st.max} xmas-bg-light`}>
                             MAX
                         </button>
                     }
@@ -129,11 +129,11 @@ const Converter = ({
                 />
             </div>
 
-            <p className={cn(st.exchangeRate, { [st.visible]: Boolean(currentValue.fromCount) })}>
+            <p className={cn(st.exchangeRate, 'xmas-color-white', { [st.visible]: Boolean(currentValue.fromCount) })}>
                 1 {currentValue.cryptoFrom} = {getExchangeRate(currentValue)} {currentValue.cryptoTo}
             </p>
 
-            <div className={st.lineWrapper}>
+            <div className={`${st.lineWrapper} xmas-bg-dark`}>
                 <CryptoInput
                     className={st.input}
                     label={t('trade_modal.toLabel')}

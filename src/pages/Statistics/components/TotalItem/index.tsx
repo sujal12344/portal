@@ -12,7 +12,7 @@ type Props = {
 };
 
 const Total: FC<Props> = ({ title, value, className, onClick, id }) => (
-    <div className={cn(st.container, 'statistics-item-event', className)} onClick={onClick} id={id}>
+    <div className={cn(st.container, 'statistics-item-event', className, 'xmas-bg-light')} onClick={onClick} id={id}>
         <h5 className={st.title}>{title}</h5>
         <span className={st.value}>{value}</span>
     </div>

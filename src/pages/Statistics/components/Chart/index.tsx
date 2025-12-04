@@ -8,6 +8,7 @@ import gray from 'highcharts/themes/gray';
 import { TimeSeriesResultItem } from '$shared/types/cache-api';
 
 import st from './Chart.module.scss';
+import { getChartData } from '../../utils';
 
 interface ITimeSeriesStatistic {
     hatches: TimeSeriesResultItem[];
@@ -27,6 +28,8 @@ interface AnimalSerie {
 }
 
 const Chart: React.FC<IVolumeChart> = ({ timeSeries }) => {
+    const { chartBgColor, chartGridColor, chartPlotBgColor } = getChartData();
+
     function getYearlyDates() {
         const dates: string[] = [];
         for (let i = 0; i <= 366; i++) {
@@ -90,18 +93,18 @@ const Chart: React.FC<IVolumeChart> = ({ timeSeries }) => {
         xAxis: {
             categories: sorted,
             gridLineWidth: 1,
-            gridLineColor: '#404654',
+            gridLineColor: chartGridColor,
         },
         yAxis: {
             gridLineWidth: 0,
-
             title: {
                 text: 'Count',
             },
         },
         chart: {
             type: 'spline',
-            backgroundColor: '#1e2637',
+            backgroundColor: chartBgColor,
+            plotBackgroundColor: chartPlotBgColor,
             borderRadius: 12,
             reflow: true,
             zoomType: 'x',
@@ -123,7 +126,14 @@ const Chart: React.FC<IVolumeChart> = ({ timeSeries }) => {
             <HighchartsReact
                 highcharts={Highcharts}
                 options={options}
-                containerProps={{ style: { height: '100%', width: '100%', display: 'block', overflow: 'hidden' } }}
+                containerProps={{
+                    style: {
+                        height: '100%',
+                        width: '100%',
+                        display: 'block',
+                        overflow: 'hidden',
+                    },
+                }}
             />
         </div>
     );

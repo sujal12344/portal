@@ -56,7 +56,7 @@ const DirectMarketOffer = ({ itemType }: Props): JSX.Element => {
         const dropdownOptions: JSX.Element[] = [];
         for (let i = 1; i <= 30; i++) {
             dropdownOptions.push(
-                <option className={st.selectItem} key={i} value={i}>
+                <option className={`${st.selectItem} option-field-event`} key={i} value={i}>
                     {i}
                 </option>,
             );
@@ -72,9 +72,10 @@ const DirectMarketOffer = ({ itemType }: Props): JSX.Element => {
             dropdown:
                 growPercentage > 0 ? null : (
                     <select
-                        className={st.selectBtn}
+                        className={`${st.selectBtn} input-field-event scrollbar-event`}
                         value={selectedValue}
                         onChange={(e) => setSelectedValue(parseInt(e.target.value, 10))}
+                        name="select-quantity"
                     >
                         {dropdownOptions}
                     </select>

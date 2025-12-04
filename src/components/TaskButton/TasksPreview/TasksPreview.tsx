@@ -24,7 +24,7 @@ const TasksPreview: React.FC<ITaskPreview> = ({ actions, taskConfig, isDaily }):
         };
 
         return (
-            <div className={st.task_container} key={config.name}>
+            <div className={`${st.task_container} xmas-bg-dark`} key={config.name}>
                 <CircularProgressBar
                     strokeWidth={8}
                     sqSize={75}

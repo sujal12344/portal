@@ -18,9 +18,15 @@ const StrategyItem: FC<IProps> = ({ children, type }) => {
 
     return (
         <div
-            className={cn(st.item, { [st.active]: currentParam === type }, 'marketplace-filter-button-event', {
-                'marketplace-filter-button-event-active': currentParam === type,
-            })}
+            className={cn(
+                st.item,
+                { [st.active]: currentParam === type },
+                'marketplace-filter-button-event',
+                'xmas-marketplace-filter-button',
+                {
+                    'marketplace-filter-button-event-active': currentParam === type,
+                },
+            )}
         >
             <button type="button" className={st.btn} onClick={handleClick(type)}>
                 {t(`strategies.${type}.title`)}

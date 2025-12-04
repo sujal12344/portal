@@ -46,7 +46,7 @@ const LPReward: FC<Props> = ({
                     position="top"
                     target={
                         <div className={st.infoItem}>
-                            <div className={st.infoLabel}>
+                            <div className={`${st.infoLabel} xmas-color-white`}>
                                 <Icon className={st.icon} item={arrow} />
                                 {t('main.lp_reward.claimed')}
                             </div>
@@ -67,7 +67,7 @@ const LPReward: FC<Props> = ({
                     position="top"
                     target={
                         <div className={st.infoItem}>
-                            <div className={st.infoLabel}>
+                            <div className={`${st.infoLabel} xmas-color-white`}>
                                 <Icon className={st.icon} item={check} />
                                 {t('main.lp_reward.available')}
                             </div>
@@ -86,7 +86,13 @@ const LPReward: FC<Props> = ({
             </div>
 
             <div className={st.actionButton}>
-                <Button className={st.button} fluid color="white" onClick={handleClaimButtonClick} disabled={!isAuth}>
+                <Button
+                    className={`${st.button} xmas-pool-btn`}
+                    fluid
+                    color="white"
+                    onClick={handleClaimButtonClick}
+                    disabled={!isAuth}
+                >
                     <Trans ns="PoolPage" i18nKey="main.lp_reward.claim" />
                 </Button>
             </div>

@@ -2,6 +2,7 @@ import { FC, useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { capitalize, singularize } from '$shared/utils';
+import cn from 'classnames';
 
 import Checkbox from '$/components/common/Checkbox';
 import Title from '$/components/common/Title';
@@ -87,7 +88,7 @@ const CheckboxesSection: FC<IProps> = ({ className, items = [], paramName, title
                 </Title>
                 <button
                     type="button"
-                    className={isCheckboxVisible ? st.toggleBtn : st.diplayNone}
+                    className={cn('xmas-color-white', isCheckboxVisible ? st.toggleBtn : st.diplayNone)}
                     onClick={handleToggleAll}
                 >
                     {t(isAllSelected ? 'unselect_all' : 'select_all')}
