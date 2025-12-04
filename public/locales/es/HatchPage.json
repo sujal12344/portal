@@ -108,5 +108,23 @@
             "buy": "Comprar un Águila por {{puzzleValue}} PUZZLE",
             "buy_with_cpn": "Comprar un Águila usando un cupón por {{puzzleValue}} PUZZLE"
         }
+    },
+    "hatch_bull": {
+        "hatch_success": "¡Acabas de incubar con éxito un toro!",
+        "p1": "Los toros son NFTs únicos, objetos coleccionables que sirven como fuente de ingresos pasivos o activos. Cada toro tiene un conjunto de genes que determinan su poder de cultivo.",
+        "p2_pink": "https://waves-ducks-1.gitbook.io/guides/everything-about-bulls#breeding-how-to-get-a-unique-bull",
+        "p2_white": "Hay 4 toros de primera generación disponibles en la incubadora, todos con 8 genes de un solo tipo. La probabilidad de que cada toro nazca es del 25%. El color de fondo también influye y se selecciona aleatoriamente.",
+        "p3": "Hay 4 toros de primera generación disponibles en la incubadora:",
+        "links": {
+            "about_bulls": {
+                "title": "Sobre los toros",
+                "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-bulls"
+            }
+        },
+        "buttons": {
+            "hatch": "Incubar un toro por ",
+            "buy": "Comprar un Toro por {{bullValue}} BULL",
+            "buy_with_cpn": "Comprar un Toro usando un cupón por {{bullValue}} BULL"
+        }
     }
 }

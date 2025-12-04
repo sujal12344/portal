@@ -109,5 +109,23 @@
             "buy_with_cpn": "Buy an Eagle using a coupon for {{puzzleValue}} PUZZLE"
         }
     },
+    "hatch_bull": {
+        "hatch_success": "You just successfully hatched a Bull!",
+        "p1": "Bulls are unique NFTs, collectible items serving as a source of passive or active income. Each Bull has a set of genes determining their farming power.",
+        "p2_pink": "https://waves-ducks-1.gitbook.io/guides/everything-about-bulls#breeding-how-to-get-a-unique-bull",
+        "p2_white": "There are 4 first-generation Bulls available in the incubator, all of which have 8 genes of one kind. The probability of each Bull hatching is 25%. The background color also plays a role and is selected randomly.",
+        "p3": "There are 4 first-generation Bulls available in the incubator:",
+        "links": {
+            "about_bulls": {
+                "title": "About Bulls",
+                "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-bulls"
+            }
+        },
+        "buttons": {
+            "hatch": "Hatch a Bull for ",
+            "buy": "Buy a Bull for {{bullValue}} BULL",
+            "buy_with_cpn": "Buy a Bull using a coupon for {{bullValue}} BULL"
+        }
+    },
     "close": "Close"
 }

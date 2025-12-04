@@ -108,5 +108,23 @@
             "buy": "Купить орла за {{puzzleValue}} PUZZLE",
             "buy_with_cpn": "Купить орла с купоном за {{puzzleValue}} PUZZLE"
         }
+    },
+    "hatch_bull": {
+        "hatch_success": "Вы успешно вывели быка!",
+        "p1": "Быки — это уникальные NFT, коллекционные предметы, которые могут приносить пассивный или активный доход. У каждого быка есть набор генов, определяющих его фермерскую силу.",
+        "p2_pink": "https://waves-ducks-1.gitbook.io/guides/everything-about-bulls#breeding-how-to-get-a-unique-bull",
+        "p2_white": "В инкубаторе доступны 4 быка первого поколения, каждый из которых имеет 8 одинаковых генов. Вероятность выведения каждого быка — 25%. Цвет фона также играет роль и выбирается случайным образом.",
+        "p3": "В инкубаторе доступны 4 быка первого поколения:",
+        "links": {
+            "about_bulls": {
+                "title": "О быках",
+                "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-bulls"
+            }
+        },
+        "buttons": {
+            "hatch": "Вывести быка за ",
+            "buy": "Купить быка за {{bullValue}} BULL",
+            "buy_with_cpn": "Купить быка с купоном за {{bullValue}} BULL"
+        }
     }
 }

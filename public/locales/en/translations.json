@@ -8,6 +8,7 @@
         "hatch_canine": "Hatch a Canine",
         "hatch_feline": "Hatch a Feline",
         "hatch_eagle": "Hatch an Eagle",
+        "hatch_bull": "Hatch a Bull",
         "hatch_duckling": "Hatch a Duckling",
         "breeding": "Ducks Breeding",
         "turtles_breeding": "Turtles Breeding",
@@ -15,6 +16,7 @@
         "felines_breeding": "Felines Breeding",
         "mutants_breeding": "Mutants Breeding",
         "eagles_breeding": "Eagles Breeding",
+        "bulls_breeding": "Bulls Breeding",
         "collective_farms": "Collective Farms",
         "guide": "Guide",
         "balance": "Balance",
@@ -206,6 +208,12 @@
         "select_eagle": "Select an Eagle",
         "select_eagle_alt": "Empty garage with a color"
     },
+    "stables": {
+        "name": "Stables",
+        "put_bull": "Put a Bull in it to farm BULLT",
+        "select_bull": "Select a Bull",
+        "select_bull_alt": "Empty stables with a color"
+    },
     "ar_glasses": {
         "ar_glasses": "Ar Glasses",
         "put_duck": "Put it on a Duck to play Duck Hunt",
@@ -333,6 +341,7 @@
             "canines_breeding": "Canine Breeding",
             "felines_breeding": "Feline Breeding",
             "eagles_breeding": "Eagle Breeding",
+            "bulls_breeding": "Bulls Breeding",
             "hatch_duckling": "Hatch a Duckling",
             "breeding": "Breeding",
             "marketplace": "Marketplace",
@@ -530,6 +539,7 @@
         "felines": "Felines",
         "ducklings": "Ducklings",
         "eagles": "Eagles",
+        "bulls": "Bulls",
         "items": "items",
         "duck": "Duck",
         "turtle": "Turtle",
@@ -537,7 +547,8 @@
         "canine": "Canine",
         "feline": "Feline",
         "duckling": "Duckling",
-        "eagle": "Eagle"
+        "eagle": "Eagle",
+        "bull": "Bull"
     },
     "animals_parts": {
         "hair": "Hair",

@@ -8,6 +8,7 @@
         "hatch_canine": "Вывести Cобаку",
         "hatch_feline": "Вывести Кошку",
         "hatch_eagle": "Вылупи Oрла",
+        "hatch_bull": "Вылупи Быка",
         "hatch_duckling": "Вывести утёнка",
         "breeding": "Разведение уток",
         "turtles_breeding": "Разведение черепах",
@@ -15,6 +16,7 @@
         "felines_breeding": "Разведение кошек",
         "mutants_breeding": "Разведение мутантов",
         "eagles_breeding": "Разведение орлов",
+        "bulls_breeding": "Разведение быков",
         "collective_farms": "Коллективные фермы",
         "guide": "Гид",
         "balance": "Баланс",
@@ -206,6 +208,12 @@
         "select_eagle": "Выберите орла",
         "select_eagle_alt": "Пустой гараж с цветом"
     },
+    "stables": {
+        "name": "Конюшня",
+        "put_bull": "Посадите быка, чтобы фармить BULLT",
+        "select_bull": "Выберите быка",
+        "select_bull_alt": "Пустая конюшня с цветом"
+    },
     "ar_glasses": {
         "ar_glasses": "AR-очки",
         "put_duck": "Наденьте на утку, чтобы играть в Duck Hunt",
@@ -392,6 +400,7 @@
             "canines_breeding": "Разведение собак",
             "felines_breeding": "Разведение кошек",
             "eagles_breeding": "Разведение орлов",
+            "bulls_breeding": "Разведение быков",
             "hatch_duckling": "Вылупи утенка",
             "breeding": "Разведение",
             "marketplace": "Рынок",
@@ -588,6 +597,7 @@
         "felines": "Кошачьи",
         "ducklings": "Утята",
         "eagles": "Орлы",
+        "bulls": "Быки",
         "items": "предметы",
         "duck": "Утка",
         "turtle": "Черепаха",
@@ -595,7 +605,8 @@
         "canine": "Псовый",
         "feline": "Кошачий",
         "duckling": "Утёнок",
-        "eagle": "Орёл"
+        "eagle": "Орёл",
+        "bull": "Бык"
     },
     "animals_parts": {
         "hair": "Волосы",

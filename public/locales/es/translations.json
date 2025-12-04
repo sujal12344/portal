@@ -8,6 +8,7 @@
         "hatch_canine": "Incubar un Canino",
         "hatch_feline": "Incubar un Felino",
         "hatch_eagle": "Incubar un Águila",
+        "hatch_bull": "Incubar un Toro",
         "hatch_duckling": "Incubar un Patito",
         "breeding": "Cria de Patos",
         "turtles_breeding": "Cría de Tortugas",
@@ -15,6 +16,7 @@
         "felines_breeding": "Cría Felinos",
         "mutants_breeding": "Cria Mutantes",
         "eagles_breeding": "Cria Águilas",
+        "bulls_breeding": "Cría Toros",
         "collective_farms": "Granjas Colectivas",
         "guide": "Guía",
         "balance": "Balance",
@@ -206,6 +208,12 @@
         "select_eagle": "Selecciona una Águila",
         "select_eagle_alt": "Cochera vacía con un color"
     },
+    "stables": {
+        "name": "Establos",
+        "put_bull": "Pon un toro para cultivar BULLT",
+        "select_bull": "Selecciona un Toro",
+        "select_bull_alt": "Establos vacíos con un color"
+    },
     "ar_glasses": {
         "ar_glasses": "Gafas Ar",
         "put_duck": "Ponlo en un pato para jugar Duck Hunt",
@@ -331,6 +339,7 @@
             "canines_breeding": "Cría de caninos",
             "felines_breeding": "Cría de felinos",
             "eagles_breeding": "Cría de águilas",
+            "bulls_breeding": "Cría de toros",
             "hatch_duckling": "Incubar un patito",
             "breeding": "Cría",
             "marketplace": "Mercado",
@@ -527,6 +536,7 @@
         "felines": "Felinos",
         "ducklings": "Patitos",
         "eagles": "Águilas",
+        "bulls": "Toros",
         "items": "artículos",
         "duck": "Pato",
         "turtle": "Tortuga",
@@ -534,7 +544,8 @@
         "canine": "Canino",
         "feline": "Felino",
         "duckling": "Patito",
-        "eagle": "Águila"
+        "eagle": "Águila",
+        "bull": "Toro"
     },
     "animals_parts": {
         "hair": "Pelo",
