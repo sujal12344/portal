@@ -160,7 +160,7 @@ const HatchedAnimalCard: FC<IProps> = ({
         <>
             <Card
                 isAuth
-                className={cn(st.card, className)}
+                className={cn(st.card, className, 'conic-gradient-event')}
                 cover={ImageCover[animalTypeUpper] || ImageCover.default}
                 footer={{
                     text: t('claim.claim_btn_ready', {

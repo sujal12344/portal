@@ -9,11 +9,14 @@ const UniqueGenesTable = ({ genotypes: [firstGenotype, secondGenotype] }: { geno
     const { t } = useTranslation();
 
     return (
-        <div className={styles.table}>
+        <div className={`${styles.table} xmas-bg-dark`}>
             <h5>{t('unique_genes_table.title')}</h5>
             <div>
-                {Object.entries(uniqueGenes).map((item) => (
-                    <div className={styles.tableRow} key={item[0]}>
+                {Object.entries(uniqueGenes).map((item, index) => (
+                    <div
+                        className={`${styles.tableRow} ${index % 2 === 0 ? 'xmas-bg-light' : 'extreame-light-bg-xmas'}`}
+                        key={item[0]}
+                    >
                         <span>{item[0]}</span>
                         <span>{t('unique_genes_table.unique_genes')}:</span>
                         <span>{item[1]}%</span>

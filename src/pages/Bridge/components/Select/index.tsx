@@ -53,7 +53,7 @@ const Select = ({ setToken, token, setAmountInput, limit }: Props) => {
 
     return (
         <div className={st.selectContainer} ref={containerRef}>
-            <button className={st.selectButton} onClick={() => setIsOpen(!isOpen)}>
+            <button className={`${st.selectButton} action-button-event`} onClick={() => setIsOpen(!isOpen)}>
                 <div className={st.selectedContent}>
                     <img src={TOKEN_INFO[selected].cover} alt={selected} className={st.logo} />
                     <span>{selected}</span>
@@ -65,14 +65,18 @@ const Select = ({ setToken, token, setAmountInput, limit }: Props) => {
             </button>
 
             {isOpen && (
-                <div className={st.dropdown}>
+                <div className={`${st.dropdown} xmas-bg-dark scrollbar-event`}>
                     {assets
                         .sort((a, b) => a[0].localeCompare(b[0]))
                         .map(([token, address]) => {
                             if (!address && token !== 'UNIT0') return null;
                             if (env === 'PRODUCTION' && !PRD_ONLY_ETH_ASSETS.includes(token)) return null;
                             return (
-                                <div key={token} className={st.dropdownItem} onClick={() => handleSelect(token)}>
+                                <div
+                                    key={token}
+                                    className={`${st.dropdownItem} input-field-event`}
+                                    onClick={() => handleSelect(token)}
+                                >
                                     <img src={TOKEN_INFO[token].cover} alt={token} className={st.logo} />
                                     <span>{token}</span>
                                 </div>

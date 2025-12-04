@@ -28,19 +28,19 @@ const StatisticsFilters = ({
     };
 
     return (
-        <div className={st.controlsContainer}>
+        <div className={`${st.controlsContainer} xmas-bg-dark`}>
             <input
                 type="text"
                 placeholder={placeholder || 'Search...'}
                 value={searchParams.get('search') || ''}
                 onChange={(e) => handleChange(e, 'search')}
-                className={st.searchInput}
+                className={`${st.searchInput} input-field-event`}
             />
             <div className={st.selectControls}>
                 {filterByTimePeriod && (
                     <select
                         accessKey="time"
-                        className={st.select}
+                        className={`${st.select} input-field-event`}
                         value={searchParams.get('time') || ''}
                         onChange={(e) => handleChange(e, 'time')}
                     >
@@ -58,7 +58,7 @@ const StatisticsFilters = ({
                 {sortOptArr && (
                     <select
                         accessKey="sort"
-                        className={st.select}
+                        className={`${st.select} input-field-event`}
                         value={searchParams.get('sort') || ''}
                         onChange={(e) => handleChange(e, 'sort')}
                     >
@@ -72,7 +72,7 @@ const StatisticsFilters = ({
                 {filterOptArr && (
                     <select
                         accessKey="filter"
-                        className={st.select}
+                        className={`${st.select} input-field-event`}
                         value={searchParams.get('filter') || 'all'}
                         onChange={(e) => handleChange(e, 'filter')}
                     >

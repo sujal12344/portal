@@ -41,7 +41,7 @@ const getSettingsItems = (data: IGetSettingsItems): TGetSettingsItems[] => {
                     className={st.langControl}
                     current={selectedLanguage}
                     items={getLanguagesItems as { name: string; title: string | { flag: JSX.Element; name: string } }[]}
-                    optionsClassName={st.langOptions}
+                    optionsClassName={`${st.langOptions} swal-modal-bg-xmas`}
                     onClick={handleChangeLanguage}
                 />
             ),

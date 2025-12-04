@@ -9,7 +9,7 @@
 .selectButton {
     width: 100%;
     padding: 20px 12px;
-    border: 1px solid #ccc;
+    border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 6px;
     display: flex;
     justify-content: space-between;
@@ -87,16 +87,14 @@
     cursor: pointer;
     transition: background 0.2s;
     width: 100%;
-}
 
-.dropdownItem:hover {
-    background-color: #19202e;
+    &:hover {
+        filter: brightness(1.2);
+    }
 }
 
 .selectButton {
     position: relative;
-    // display: flex;
-    // flex-direction: column;
 
     .selectedContent {
         margin-left: 20px;
@@ -107,7 +105,7 @@
         position: absolute;
         bottom: 0;
         left: 35px;
-        color: #f2f2f292;
+        color: rgba(255, 255, 255, 0.6);
         max-width: 160px;
         overflow: hidden;
         text-overflow: ellipsis;

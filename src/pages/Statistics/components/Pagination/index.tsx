@@ -27,12 +27,17 @@ const Pagination = ({
 
     return (
         <div className={st.pagination}>
-            <button className={st.pageButton} onClick={handlePrevPage} disabled={currentPage === 1} type="button">
+            <button
+                className={`${st.pageButton} landing-hero-primary-btn-event`}
+                onClick={handlePrevPage}
+                disabled={currentPage === 1}
+                type="button"
+            >
                 {t('common.previous')}
             </button>
             <span>{`Page ${' '}  ${currentPage}  of  ${totalPages}`}</span>
             <button
-                className={st.pageButton}
+                className={`${st.pageButton} landing-hero-primary-btn-event`}
                 onClick={handleNextPage}
                 disabled={currentPage === totalPages || totalPages === 0}
                 type="button"

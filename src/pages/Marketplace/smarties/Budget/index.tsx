@@ -34,7 +34,7 @@ const Budget: FC<IProps> = ({ className }) => {
                 <Trans
                     i18nKey="budget"
                     ns="MarketplacePage"
-                    components={{ yellow: <Text color="yellow" /> }}
+                    components={{ yellow: <Text color="yellow" className="xmas-color-light" /> }}
                     values={{
                         from: separateThousands(budgetFrom),
                         to: `${separateThousands(budgetTo)}${Number(budgetTo) === MAX_BUDGET_TO ? '+' : ''}`,
