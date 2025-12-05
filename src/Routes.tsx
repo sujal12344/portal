@@ -1,34 +1,34 @@
 import { lazy, Suspense } from 'react';
-import { Routes, Route, useLocation, Navigate } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 
 import PageLoader from '$/components/common/PageLoader';
 import ROUTES from '$/constants/routes';
 
-import { AnimalType } from '$shared/types/animals';
 import { ONBOARDING } from '$/browser/localStorage';
+import { AnimalType } from '$shared/types/animals';
 
 import Base from '$/components/layout/Base';
 import useLocalStorage from '$/hooks/local-storage';
-import MarketDucksPage from './pages/DuckHuntNeedADuck/MarketDucksPage';
-import DuckHuntLaunchLanding from './pages/DuckHuntLaunchLanding';
-import DuckHuntLanding from './pages/DuckHuntLanding/index';
-import DuckHuntMarketplace from '$/pages/DuckHuntMarketplace';
-import DuckHuntLandingRedirect from './pages/DuckHuntLanding/DuckHuntLandingRedirect';
-import UnderConstructionPage from './pages/UnderConstructionPage';
 import DuckHuntGetEgg from '$/pages/DuckHuntGetEgg';
-import DuckHuntRewards from '$/pages/DuckHuntRewards';
-import DuckHuntProfilePets from '$/pages/DuckHuntProfilePets';
-import DuckHuntProfile from '$/pages/DuckHuntProfile';
-import MyDucksPage from '$/pages/DuckHuntNeedADuck/MyDucksPage';
 import DuckHuntMapPage from '$/pages/DuckHuntMapPage';
+import DuckHuntMarketplace from '$/pages/DuckHuntMarketplace';
+import MyDucksPage from '$/pages/DuckHuntNeedADuck/MyDucksPage';
+import DuckHuntProfile from '$/pages/DuckHuntProfile';
+import DuckHuntProfilePets from '$/pages/DuckHuntProfilePets';
+import DuckHuntRewards from '$/pages/DuckHuntRewards';
+import CONFIG from '$/pages/QRHuntingLanding/configs';
 import { QrHuntContextProvider } from '$/pages/QRHuntingLanding/QrHuntContext';
 import { QR_HUNT_EVENT } from '$shared/enums';
-import CONFIG from '$/pages/QRHuntingLanding/configs';
-import { PortfolioTabs } from './pages/PortfolioPage/utils/types';
-import MutantPlayground from './pages/MutantsPlayground';
 import useFeatureFlag from './hooks/features/useFeatureFlag';
-import DuckHuntProfileSkills from './pages/DuckHuntProfileSkills';
+import DuckHuntLandingRedirect from './pages/DuckHuntLanding/DuckHuntLandingRedirect';
+import DuckHuntLanding from './pages/DuckHuntLanding/index';
+import DuckHuntLaunchLanding from './pages/DuckHuntLaunchLanding';
 import DuckHuntLeaderboardPage from './pages/DuckHuntLeaderboardPage';
+import MarketDucksPage from './pages/DuckHuntNeedADuck/MarketDucksPage';
+import DuckHuntProfileSkills from './pages/DuckHuntProfileSkills';
+import MutantPlayground from './pages/MutantsPlayground';
+import { PortfolioTabs } from './pages/PortfolioPage/utils/types';
+import UnderConstructionPage from './pages/UnderConstructionPage';
 
 const Guide = lazy(async () => import('./pages/GuidePage'));
 const Onboarding = lazy(async () => import('./pages/OnboardingPage'));
@@ -48,6 +48,7 @@ const HatchTurtle = lazy(async () => import('./pages/HatchTurtlePage'));
 const HatchCanine = lazy(async () => import('./pages/HatchCaninePage'));
 const HatchFeline = lazy(async () => import('./pages/HatchFelinePage'));
 const HatchEagle = lazy(async () => import('./pages/HatchEaglePage'));
+const HatchBull = lazy(async () => import('./pages/HatchBullPage'));
 const Settings = lazy(async () => import('./pages/SettingsPage'));
 const Referrals = lazy(async () => import('./pages/ReferralsPage'));
 const Rebirth = lazy(async () => import('./pages/RebirthPage/Rebirth'));
@@ -402,6 +403,14 @@ const BrowserRoutes = () => {
                     element={
                         <Base>
                             <HatchEagle />
+                        </Base>
+                    }
+                />
+                <Route
+                    path={ROUTES.HATCH_BULL}
+                    element={
+                        <Base>
+                            <HatchBull />
                         </Base>
                     }
                 />

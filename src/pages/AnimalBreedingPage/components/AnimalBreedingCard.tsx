@@ -60,6 +60,7 @@ const AnimalBreedingCard = ({
                         [st.canineCard]: path === 'canines',
                         [st.felineCard]: path === 'felines',
                         [st.eagleCard]: path === 'eagles',
+                        [st.bullCard]: path === 'bulls',
                     })}
                 />
             )}

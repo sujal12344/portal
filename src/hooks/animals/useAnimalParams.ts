@@ -1,14 +1,15 @@
 import { useQuery } from '@tanstack/react-query';
 
-import { AnimalType, IAnimalsParamsFromGenotype } from '$shared/types/animals';
 import { ONE_HOUR } from '$shared/constants';
+import { AnimalType, IAnimalsParamsFromGenotype } from '$shared/types/animals';
 
-import caninesService from '$/services/api/canines/instance';
+import bullsService from '$/services/api/bulls';
+import caninesService from '$/services/api/canines';
 import ducksService from '$/services/api/ducks';
-import felinesService from '$/services/api/felines/instance';
+import eaglesService from '$/services/api/eagles';
+import felinesService from '$/services/api/felines';
 import mutantsService from '$/services/api/mutants';
 import turtlesService from '$/services/api/turtles';
-import eaglesService from '$/services/api/canines/instance';
 
 interface IUseAnimalParams {
     assetId: string;
@@ -21,6 +22,7 @@ export enum animalsEnum {
     CANINE = 'canines',
     FELINE = 'felines',
     EAGLE = 'eagles',
+    BULL = 'bulls',
 }
 
 const fetchAnimalParams = async (
@@ -41,6 +43,8 @@ const fetchAnimalParams = async (
                 return felinesService.getAnimalParametersFromGenotype(name, { assetId, cacheTs }, animalsEnum.FELINE);
             case AnimalType.EAGLES:
                 return eaglesService.getAnimalParametersFromGenotype(name, { assetId, cacheTs }, animalsEnum.EAGLE);
+            case AnimalType.BULLS:
+                return bullsService.getAnimalParametersFromGenotype(name, { assetId, cacheTs }, animalsEnum.BULL);
             case AnimalType.MUTANTS: {
                 return mutantsService.getAnimalParametersFromGenotype(name, { assetId, cacheTs });
             }

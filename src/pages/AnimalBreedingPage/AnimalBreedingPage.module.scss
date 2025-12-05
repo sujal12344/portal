@@ -70,7 +70,8 @@
                     var(--dark-green),
                     var(--color-orange),
                     var(--color-gray),
-                    #eae3b4
+                    var(--gray-light),
+                    var(--color-pink)
                 );
                 background-size: 400% 400%;
                 animation: rotateColors 6s linear infinite alternate-reverse;
@@ -85,7 +86,11 @@
             }
 
             &:nth-child(6) {
-                background: #eae3b4;
+                background: var(--gray-light);
+            }
+
+            &:nth-child(7) {
+                background: var(--color-pink);
             }
         }
     }

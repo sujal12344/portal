@@ -23,6 +23,7 @@ const canineShadow = '/img/assets/svg/canine-shadow.svg';
 const felineShadow = '/img/assets/svg/feline-shadow.svg';
 const mutantShadow = '/img/assets/svg/mutant-shadow.svg';
 const eagleShadow = '/img/assets/svg/eagle-shadow.svg';
+const bullShadow = '/img/assets/svg/eagle-shadow.svg';
 import { Card } from '../Card';
 import st from './HatchedAnimalCard.module.scss';
 import useArtefactUserV2 from '$/hooks/items/useArtefactUserV2';
@@ -152,6 +153,9 @@ const HatchedAnimalCard: FC<IProps> = ({
         ),
         [AnimalType.EAGLES]: (
             <img src={eagleShadow} alt="Eagle Cover" className={cn(st.img, st.imgBigger, st.imgEagl, imgClassName)} />
+        ),
+        [AnimalType.BULLS]: (
+            <img src={bullShadow} alt="Bull Cover" className={cn(st.img, st.imgBigger, st.imgBull, imgClassName)} />
         ),
         default: <img src={questionMark} alt="Question Mark" className={cn(st.img, st.tooltipImg, imgClassName)} />,
     };

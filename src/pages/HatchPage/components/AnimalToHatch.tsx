@@ -37,6 +37,11 @@ const AnimalToHatch = ({ pathname }: { pathname: string }): JSX.Element => {
             url: ROUTES.HATCH_EAGLE,
             title: t('header.hatch_eagle'),
         },
+        {
+            type: animalsEnum.BULL,
+            url: ROUTES.HATCH_BULL,
+            title: t('header.hatch_bull'),
+        },
     ];
 
     return (

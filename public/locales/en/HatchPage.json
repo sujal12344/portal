@@ -123,8 +123,8 @@
         },
         "buttons": {
             "hatch": "Hatch a Bull for ",
-            "buy": "Buy a Bull for {{bullValue}} BULL",
-            "buy_with_cpn": "Buy a Bull using a coupon for {{bullValue}} BULL"
+            "buy": "Buy a Bull for {{TNValue}} TurtleN",
+            "buy_with_cpn": "Buy a Bull using a coupon for {{TNValue}} TurtleN"
         }
     },
     "close": "Close"

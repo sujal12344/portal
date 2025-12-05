@@ -125,7 +125,7 @@ export const AnimalCalls: Record<AnimalType, AnimalTypeProps> = {
         acronym: 'BULL',
         dapp: getAddress('BULLS_INCUBATOR_DAPP'),
         sc_call: 'bulls',
-        farmingAsset: 'WAVES',
+        farmingAsset: 'TN',
         stakeItem: 'stables',
     },
 };

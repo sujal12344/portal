@@ -41,6 +41,7 @@ const EGG_ASSET_ID = getAssetID('EGG');
 const SPICE_ASSET_ID = getAssetID('SPICE');
 const PUZZLE_ASSET_ID = getAssetID('PUZZLE');
 const OLD_EGG_ASSET_ID = getAssetID('OLD_EGG');
+const TN_ASSET_ID = getAssetID('TN');
 
 const AUCTION_DAPP_ADDRESS = getAddress('AUCTION_DAPP');
 const BABY_DUCKS_DAPP_ADDRESS = getAddress('BABY_DUCKS_DAPP');
@@ -50,12 +51,14 @@ const TURTLES_BREEDER_DAPP_ADDRESS = getAddress('TURTLES_BREEDER_DAPP');
 const CANINES_BREEDER_DAPP_ADDRESS = getAddress('CANINES_BREEDER_DAPP');
 const FELINES_BREEDER_DAPP_ADDRESS = getAddress('FELINES_BREEDER_DAPP');
 const EAGLES_BREEDER_DAPP_ADDRESS = getAddress('EAGLES_BREEDER_DAPP');
+const BULLS_BREEDER_DAPP_ADDRESS = getAddress('BULLS_BREEDER_DAPP');
 const DUCK_FARMING_DAPP_ADDRESS = getAddress('DUCK_FARMING_DAPP');
 const VEGG_FARMING_DAPP_ADDRESS = getAddress('VEGG_FARMING_DAPP');
 const TURTLES_FARMING_DAPP_ADDRESS = getAddress('TURTLES_FARMING_DAPP');
 const CANINES_FARMING_DAPP_ADDRESS = getAddress('CANINES_FARMING_DAPP');
 const FELINES_FARMING_DAPP_ADDRESS = getAddress('FELINES_FARMING_DAPP');
 const EAGLES_FARMING_DAPP_ADDRESS = getAddress('EAGLES_FARMING_DAPP');
+const BULLS_FARMING_DAPP_ADDRESS = getAddress('BULLS_FARMING_DAPP');
 const MANTLE_DAPP_ADDRESS = getAddress('MANTLE_DAPP');
 const HUNT_ADDRESS = getAddress('HUNT_DAPP');
 const DUCK_INCUBATOR_DAPP_ADDRESS = getAddress('DUCK_INCUBATOR_DAPP');
@@ -69,6 +72,7 @@ const TURTLE_REBIRTH_DAPP_ADDRESS = getAddress('TURTLE_REBIRTH_DAPP');
 const CANINE_REBIRTH_DAPP_ADDRESS = getAddress('CANINE_REBIRTH_DAPP');
 const FELINE_REBIRTH_DAPP_ADDRESS = getAddress('FELINE_REBIRTH_DAPP');
 const EAGLE_REBIRTH_DAPP_ADDRESS = getAddress('EAGLE_REBIRTH_DAPP');
+const BULL_REBIRTH_DAPP_ADDRESS = getAddress('BULL_REBIRTH_DAPP');
 const SWAP_DAPP_ADDRESS = getAddress('SWAP_DAPP');
 const ROPE_EGG_ADDRESS = getAddress('ROPE_EGG_DAPP');
 const RECHARGE_TOTAL_CAPACITY_ADDRESS = getAddress('DUCK_CAPACITY_DAPP');
@@ -79,6 +83,7 @@ const TURTLES_INCUBATOR_DAPP_ADDRESS = getAddress('TURTLES_INCUBATOR_DAPP');
 const CANINES_INCUBATOR_DAPP_ADDRESS = getAddress('CANINES_INCUBATOR_DAPP');
 const FELINES_INCUBATOR_DAPP_ADDRESS = getAddress('FELINES_INCUBATOR_DAPP');
 const EAGLES_INCUBATOR_DAPP_ADDRESS = getAddress('EAGLES_INCUBATOR_DAPP');
+const BULLS_INCUBATOR_DAPP_ADDRESS = getAddress('BULLS_INCUBATOR_DAPP');
 const PETE_DAPP_ADDRESS = getAddress('PETE_DAPP_ADDRESS');
 const MUTANT_BREEDER_DAPP_ADDRESS = getAddress('MUTANTS_BREEDER_DAPP');
 const LEASE_DAPP_ADDRESS = getAddress('LEASING_ADDRESS');
@@ -127,6 +132,10 @@ class AuthenticationService {
             dapp: EAGLES_INCUBATOR_DAPP_ADDRESS,
             asset: PUZZLE_ASSET_ID,
         },
+        [ANIMAL_PREFIXES.BULL]: {
+            dapp: BULLS_INCUBATOR_DAPP_ADDRESS,
+            asset: TN_ASSET_ID,
+        },
     };
     dappAnimalBreeder: DappAnimalMap = {
         [ANIMAL_PREFIXES.DUCK]: {
@@ -148,6 +157,10 @@ class AuthenticationService {
         [ANIMAL_PREFIXES.EAGL]: {
             dapp: EAGLES_BREEDER_DAPP_ADDRESS,
             asset: PUZZLE_ASSET_ID,
+        },
+        [ANIMAL_PREFIXES.BULL]: {
+            dapp: BULLS_BREEDER_DAPP_ADDRESS,
+            asset: TN_ASSET_ID,
         },
     };
     dappAnimalFarming: DappAnimalMap = {
@@ -175,6 +188,10 @@ class AuthenticationService {
             dapp: EAGLES_FARMING_DAPP_ADDRESS,
             asset: PUZZLE_ASSET_ID,
         },
+        [AnimalType.BULLS]: {
+            dapp: BULLS_FARMING_DAPP_ADDRESS,
+            asset: TN_ASSET_ID,
+        },
     };
     dappAnimalRebirth: DappAnimalMap = {
         [AnimalType.DUCKS]: {
@@ -198,6 +215,10 @@ class AuthenticationService {
         [AnimalType.EAGLES]: {
             dapp: EAGLE_REBIRTH_DAPP_ADDRESS,
             asset: PUZZLE_ASSET_ID,
+        },
+        [AnimalType.BULLS]: {
+            dapp: BULL_REBIRTH_DAPP_ADDRESS,
+            asset: TN_ASSET_ID,
         },
     };
     collectiveFarms = {};
@@ -2244,6 +2265,13 @@ class AuthenticationService {
         }
 
         if ((extraFee && animalType === AnimalType.FELINES) || animalType === AnimalType.EAGLES) {
+            payments.push({
+                assetId: WAVES_ASSET_ID,
+                amount: extraFee,
+            });
+        }
+
+        if (extraFee && animalType === AnimalType.BULLS) {
             payments.push({
                 assetId: WAVES_ASSET_ID,
                 amount: extraFee,

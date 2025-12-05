@@ -1,7 +1,8 @@
 @import '/src/styles/mixins';
 
 .card {
-    background: conic-gradient(
+    background:
+        conic-gradient(
             from 212.73deg at 50% 47.92%,
             #21275f -77.33deg,
             #8e918f 6.19deg,
@@ -64,4 +65,10 @@
     top: 20px;
     scale: 1.05;
     filter: contrast(0.7);
+}
+
+.imgBull {
+    top: 20px;
+    scale: 1.08;
+    filter: contrast(0.6);
 }

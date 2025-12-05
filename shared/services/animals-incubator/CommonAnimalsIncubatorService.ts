@@ -58,6 +58,7 @@ abstract class CommonAnimalsIncubatorService extends AbstractDataFetcher {
 
     fetchLastAnimalHatchPrice = async (): Promise<eggint> => {
         const lastPrice = await this.fetchDataByKey<LastAnimalPrice>(`${this.ANIMAL_KEY}_last_price`);
+        console.log('Last animal hatch price:', { lastPrice });
         return int(lastPrice?.value ?? 0);
     };
 

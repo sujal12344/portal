@@ -18,6 +18,10 @@ export enum HatchFelineLinks {
     AboutFelines = 'https://arkimals.gitbook.io/guides/felines#hatching',
 }
 
+export enum HatchBullLinks {
+    AboutBulls = 'https://arkimals.gitbook.io/guides/bulls#hatching',
+}
+
 export enum BreedingLinks {
     HowToBreed = 'https://waves-ducks-1.gitbook.io/guides/everything-about-ducks/breeding-how-to-create-a-unique-duck',
 }

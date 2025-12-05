@@ -10,6 +10,7 @@ const canineShadow = '/svg/canine-shadow.svg';
 const felineShadow = '/svg/feline-shadow.svg';
 const mutantShadow = '/svg/mutant-shadow.svg';
 const eagleShadow = '/svg/eagle-shadow.svg';
+const bullShadow = '/svg/eagle-shadow.svg';
 
 interface IProps {
     className?: string;
@@ -28,6 +29,7 @@ const HatchedCardPlaceholder: FC<IProps> = ({ className, animalType }) => {
             canines: canineShadow,
             mutants: mutantShadow,
             eagles: eagleShadow,
+            bulls: bullShadow,
         };
         return imagePathByType[animalType] || questionMark;
     };
@@ -40,6 +42,7 @@ const HatchedCardPlaceholder: FC<IProps> = ({ className, animalType }) => {
             canines: st.imgCani,
             mutants: st.imgMtnt,
             eagles: st.imgEagl,
+            bulls: st.imgBull,
         };
         return imagePathByType[animalType] || st.question_mark;
     };
