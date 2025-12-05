@@ -576,6 +576,14 @@
         "title": "призрачный",
         "description": ""
     },
+    "art_yeti":{
+        "title": "Ледяной йети",
+        "description": ""
+    },
+    "art_gnome":{
+        "title": "Рождественский гном",
+        "description": ""
+    },
     "pete": {
         "title": "Пит NFT",
         "description": "Сторонний NFT."

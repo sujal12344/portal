@@ -110,6 +110,8 @@ export const CONNECTION_BY_TYPE = {
     'ART-XMASFOX': 'PET',
     'ART-XMASKRMPS': 'PET',
     'ART-GHOSTY': 'PET',
+    'ART-YETI': 'PET',
+    'ART-GNOME': 'PET',
 
     'ART-PEACOCKTAIL': 'TAIL',
     'ART-FIRE_TAIL': 'TAIL',
