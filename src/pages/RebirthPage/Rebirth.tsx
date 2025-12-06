@@ -3,7 +3,7 @@ import { Trans, useTranslation } from 'react-i18next';
 import { Navigate, useLocation, useParams } from 'react-router-dom';
 
 import Swal from 'sweetalert2';
-import withReactContent from 'sweetalert2-react-content';
+import useTaskCompletionCheck from '$/hooks/tasks/useTaskCompletionCheck';
 
 import { DUCK_COLORS } from '$shared/constants';
 import { ILastBlockHeader, RebirthProps } from '$shared/types';
@@ -43,6 +43,7 @@ import eaglesService from '$/services/api/eagles';
 import { AllAnimalServices } from '$/types/animal';
 import mutantsService from '$/services/api/mutants';
 import rebirthEagleService from '$/services/api/rebirth-eagle';
+import getGateData from '$/components/Cards/RebirthGates/hooks';
 
 type RebirthPaths = 'rebirth-duck' | 'rebirth-turtle' | 'rebirth-canine' | 'rebirth-feline' | 'rebirth-eagle';
 
@@ -64,6 +65,7 @@ const RebirthPage = (): JSX.Element => {
     const { nftId } = useParams<{ nftId: string }>();
     const [openHweraseModal, setOpenHweraseModal] = useState(false);
     const { data: extraFee } = useOracleStaticValue('extraFee');
+    const { gateImage, gateStoppedImage, gateBgColor } = getGateData();
 
     const location = useLocation();
     const path = location.pathname;
@@ -72,6 +74,7 @@ const RebirthPage = (): JSX.Element => {
 
     const { t } = useTranslation(['ArtefactsTypes', 'CommonPage'], { nsMode: 'fallback' });
     const { userAddress, authType } = useAuth();
+    const { checkTaskCompletion } = useTaskCompletionCheck();
 
     const animalRebirthService = {
         [AnimalType.DUCKS]: rebirthService,
@@ -112,6 +115,15 @@ const RebirthPage = (): JSX.Element => {
             showSuccessMessage(t, 'common.loading');
             await waitForTransaction();
 
+            console.log(`[RebirthPage] ${animalType} rebirth transaction completed`);
+
+            // Check for task completion and show popup if REBIRTH task completed
+            try {
+                await checkTaskCompletion();
+            } catch (error) {
+                console.error('[RebirthPage] Failed to check task completion:', error);
+            }
+
             const rebirthData = await animalRebirthService[animalType].getRebirthByAssetOnAddress(userAddress, nftId);
 
             if (rebirthData && rebirthData.bonusItem && !rebirthData.win1) {
@@ -127,7 +139,6 @@ const RebirthPage = (): JSX.Element => {
             }
 
             if (rebirthData?.win) {
-                const swal = withReactContent(Swal);
                 const animalName = singularize(t(`animals.${animalType?.toLocaleLowerCase()}s`));
                 openSwalWrapper(SwalType.Simple, {
                     title: `Congratulations! Your ${animalName} rebirth gave you:`,
@@ -151,7 +162,7 @@ const RebirthPage = (): JSX.Element => {
                         });
                         window.location.replace(pathToRedirect);
                     } else {
-                        swal.fire(t('rebirth.congratulations'));
+                        Swal.fire(t('rebirth.congratulations'));
                     }
                 });
             }
@@ -287,7 +298,9 @@ const RebirthPage = (): JSX.Element => {
         return <Preloader isFullSize subText="common.loading_data" textClass="mt-4" svgClass="mt-5" />;
     }
 
-    const { duckDetails, color } = ducksService.getDuckParametersFromGenotype(animal.name);
+    const { duckDetails, color } = ducksService.getDuckParametersFromGenotype(animal.name, {
+        assetId: animal.assetId,
+    });
 
     const capitalizedAnimalType = capitalize(singularize(t(`animals.${animalType?.toLocaleLowerCase()}s`)));
 
@@ -310,8 +323,8 @@ const RebirthPage = (): JSX.Element => {
                         {!canBeClaimed && (
                             <img
                                 className="rebirth-rebirth-gate"
-                                style={{ backgroundColor: '#363B46', padding: '30px' }}
-                                src="/static/img/rebirth/gate.svg"
+                                style={{ backgroundColor: gateBgColor, padding: '30px' }}
+                                src={gateImage}
                                 alt={`${animal.name} duck`}
                                 width="460px"
                             />
@@ -320,14 +333,14 @@ const RebirthPage = (): JSX.Element => {
                         {canBeClaimed && (
                             <img
                                 className={'rebirth-rebirth-gate'}
-                                style={{ backgroundColor: '#363B46' }}
-                                src="/static/img/rebirth/gate_stoppped.svg"
+                                style={{ backgroundColor: gateBgColor }}
+                                src={gateStoppedImage}
                                 alt={`${animal.name}`}
                                 width="460px"
                             />
                         )}
                     </div>
-                    <div className="rebirth-page-right-column">
+                    <div className="rebirth-page-right-column xmas-bg-dark">
                         <h1 className="main-info__title text-center mt-5 mb-5">
                             {!canBeClaimed && (
                                 <Trans

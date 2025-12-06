@@ -7,7 +7,6 @@ import 'swiper/scss'; // core Swiper
 import './LandingMain.scss';
 import Economy from './components/Economy';
 import Footer from './components/Footer';
-import GradientSection from './components/GradientSection';
 import Header from './components/Header';
 import InGameNumbers from './components/InGameNumbers';
 // import Intro from './components/Intro';
@@ -37,8 +36,6 @@ const LandingMain = (): JSX.Element => {
             {/* <Intro /> */}
             <EnhancedHero />
 
-            <GradientSection />
-
             <Economy />
 
             <InGameNumbers />
@@ -46,7 +43,7 @@ const LandingMain = (): JSX.Element => {
             <Footer />
 
             <div className={`landing-page__preloader ${animationIsInit ? 'landing-page__preloader--loaded' : ''}`}>
-                <Preloader isFullSize className="landing-page__preloader-element" />
+                <Preloader isFullSize className="landing-page__preloader-element landing-page-event" />
             </div>
         </div>
     );

@@ -20,6 +20,7 @@ import useAuth from '$/hooks/useAuth';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import { CONTAINABLE_ITEMS, MATERIAL_ITEMS, REBIRTH_USE_ITEMS, STAKEABLE_ITEMS } from '$shared/services/artefact';
 import { ArtefactType } from '$shared/types';
+import useTaskCompletionCheck from '$/hooks/tasks/useTaskCompletionCheck';
 
 const PortfolioItemCard = ({
     itemType,
@@ -35,6 +36,7 @@ const PortfolioItemCard = ({
     const { t } = useTranslation(['ArtefactsTypes', 'PortfolioPage', 'translations'], { nsMode: 'fallback' });
     const { authType } = useAuth();
     const { data: extraFee } = useOracleStaticValue('extraFee');
+    const { checkTaskCompletion } = useTaskCompletionCheck();
     const setOpenModal = useSetRecoilState(portfolioModalAtom);
     const setMoreModalOpen = useSetRecoilState(portfolioMoreModalAtom);
     const setModalConfigs = useSetRecoilState(portfolioAnimalModalConfigsAtom);
@@ -158,6 +160,13 @@ const PortfolioItemCard = ({
                 if (closeModal) setOpenModal(false);
                 if (closeMoreModal) setMoreModalOpen(false);
                 setClaimedNftsId(`${assetId}${name}`);
+
+                // Check for task completion after transaction
+                try {
+                    await checkTaskCompletion();
+                } catch (error) {
+                    console.error('[PortfolioItemCard] Failed to check task completion:', error);
+                }
                 return;
             }
         }

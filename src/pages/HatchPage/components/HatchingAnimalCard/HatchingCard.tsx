@@ -69,7 +69,17 @@ const HatchingCard: FC<Props> = ({ animal, setClaimedNftsId }) => {
     const animalService = animalServiceMap[animalType];
     const animalProps = ANIMAL_PROPERTIES[animalType];
 
-    const capitalizedAnimalType = capitalize(t(`animals.${animalType}`, { ns: 'translations' }));
+    const animalTranslationKeyMap: Record<string, string> = {
+        [AnimalType.DUCKS]: 'duck',
+        [AnimalType.TURTLES]: 'turtle',
+        [AnimalType.CANINES]: 'canine',
+        [AnimalType.FELINES]: 'feline',
+        [AnimalType.EAGLES]: 'eagle',
+    };
+
+    const animalTranslationKey = animalTranslationKeyMap[animalType] || animalType.toLowerCase();
+
+    const capitalizedAnimalType = capitalize(t(`animals.${animalTranslationKey}`, { ns: 'translations' }));
 
     const claimTheAnimal = useEffectiveCallback(async () => {
         const { address, txId } = animal;

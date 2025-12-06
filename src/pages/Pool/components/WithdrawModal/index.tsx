@@ -64,7 +64,12 @@ const WithdrawModal: FC<Props> = ({ isOpen, setIsOpen, balances, onWithdraw, sha
         .join(', ');
 
     return (
-        <Modal isShown={isOpen} onClose={closeModal} className={classes.content} overlayClassName={classes.overlay}>
+        <Modal
+            isShown={isOpen}
+            onClose={closeModal}
+            className={`${classes.content} swal-modal-bg-xmas`}
+            overlayClassName={classes.overlay}
+        >
             <Title className={classes.title}>
                 <Trans ns="PoolPage" i18nKey="withdraw_modal.title" />
             </Title>

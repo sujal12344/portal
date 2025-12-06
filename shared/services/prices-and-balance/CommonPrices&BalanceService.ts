@@ -11,7 +11,6 @@ import type CommonCollectiveFarmService from '../collective-farm';
 import type CommonCouponsService from '../coupons';
 import type CommonHelperService from '../helper';
 import type CommonIncubatorService from '../incubator';
-import { log } from '../log';
 import type { CollectiveFarmBalance, CommonCollectiveFarms, Estimated, TokenBalance, TokenInfo } from './types';
 import {
     collectiveFarmMapper,
@@ -755,17 +754,6 @@ abstract class CommonPricesBalanceService {
         ]);
 
         const discountedPrice = roundUp(subtractPercent(pricePerch, discount));
-        const result = this.couponsService.calculateDiscountedPrice(discountedPrice, coupons);
-        return result;
-    };
-
-    getVPerchPriceForUser = async (userAddress: addressId, priceVPerch, isAvailable?: boolean): Promise<eggint> => {
-        const [discount, coupons] = await Promise.all([
-            this.getPerchDiscount(userAddress, isAvailable),
-            this.couponsService.fetchAvailableCoupons(userAddress),
-        ]);
-
-        const discountedPrice = roundUp(subtractPercent(priceVPerch, discount));
         const result = this.couponsService.calculateDiscountedPrice(discountedPrice, coupons);
         return result;
     };

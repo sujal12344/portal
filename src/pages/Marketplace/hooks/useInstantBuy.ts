@@ -1,6 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import { toast } from 'react-toastify';
 
+import useTaskCompletionCheck from '$/hooks/tasks/useTaskCompletionCheck';
+
 import { AnimalType } from '$shared/types/animals';
 
 import { marketplaceOffersQueryKey } from '$/hooks/marketplace';
@@ -22,7 +24,8 @@ type InstantBuyParams = {
 const useInstantBuy = (): { instantBuy: (params: InstantBuyParams) => void } => {
     const { t } = useTranslation('MarketplacePage');
 
-    const { authType, needAuth } = useAuth();
+    const { authType, needAuth, userAddress } = useAuth();
+    const { checkTaskCompletion } = useTaskCompletionCheck();
 
     const invalidateQueryCache = useInvalidateQueryCache(marketplaceOffersQueryKey);
 
@@ -45,6 +48,13 @@ const useInstantBuy = (): { instantBuy: (params: InstantBuyParams) => void } => 
 
                 await waitForTransaction();
                 await invalidateQueryCache();
+
+                // Check for task completion and show popup if BUY task completed
+                try {
+                    await checkTaskCompletion();
+                } catch (error) {
+                    console.error('[useInstantBuy] Failed to check task completion:', error);
+                }
 
                 toast(t('auction.bought_instantly'), {
                     type: 'success',

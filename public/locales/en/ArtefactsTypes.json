@@ -576,6 +576,14 @@
         "title": "Ghosty",
         "description": ""
     },
+    "art_yeti":{
+        "title": "Frost Yeti",
+        "description": ""
+    },
+    "art_gnome":{
+        "title": "Christmas Gnome",
+        "description": ""
+    },
     "pete": {
         "title": "Pete nft",
         "description": "Third party NFT"

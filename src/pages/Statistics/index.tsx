@@ -77,12 +77,15 @@ const Pool: FC = () => {
                 </div>
             </div>
 
-            <Nav tabs className={st.customNav}>
+            <Nav tabs className={`${st.customNav} extreame-light-bg-xmas`}>
                 {statisticsTabs.map(({ key }) => (
                     <NavItem
                         key={key}
-                        className={activeTab === key ? st.customNavItemSelected : st.customNavItem}
-                        fluid
+                        className={
+                            activeTab === key
+                                ? `${st.customNavItemSelected} xmas-bg-light`
+                                : `${st.customNavItem} xmas-bg-dark`
+                        }
                         color="default"
                         onClick={() => handleTabChange(key)}
                         disabled={false}

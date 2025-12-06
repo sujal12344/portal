@@ -117,7 +117,9 @@ const Sidebar: FC<IProps> = ({ className }) => {
 
                 <ExternalLink href={t('trading_chat_link')}>{t('trading_chat')}</ExternalLink>
                 <br />
-                <Link to={ROUTES.MARKETPLACE_STATISTICS}>{t('statistics')}</Link>
+                <Link to={ROUTES.MARKETPLACE_STATISTICS} className="xmas-color-white">
+                    {t('statistics')}
+                </Link>
             </div>
             {currentParam !== EItemTypes.STORE && (
                 <div className={st.sortingContainer}>

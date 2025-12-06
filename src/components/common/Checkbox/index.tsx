@@ -18,13 +18,13 @@ const Checkbox: FC<Props> = ({ id, name, checked, disabled, onChange, className,
             checked={checked}
             disabled={disabled}
             type="checkbox"
-            className={st.input}
+            className={`${st.input} checkbox-input-event`}
             name={name}
             id={id}
             onChange={onChange}
         />
 
-        <span className={st.text}>{children}</span>
+        <span className={`${st.text} checkbox-text-event`}>{children}</span>
     </label>
 );
 

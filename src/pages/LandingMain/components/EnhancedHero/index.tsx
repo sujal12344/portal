@@ -97,7 +97,7 @@ const EnhancedHero = (): JSX.Element => {
     }, []);
 
     return (
-        <section className={st.hero}>
+        <section className={`${st.hero} landing-page-event`}>
             <canvas ref={canvasRef} className={st.particleCanvas} />
 
             <div className={st.backgroundGradient} />
@@ -110,7 +110,7 @@ const EnhancedHero = (): JSX.Element => {
                     </div>
 
                     <h1 className={st.title}>
-                        <span className={st.titleWelcome}>{t('hero.title.welcome')}</span>
+                        <span className={`${st.titleWelcome} titleWelcome`}>{t('hero.title.welcome')}</span>
                         <span className={st.titleSub}>{t('hero.title.sub')}</span>
                     </h1>
 
@@ -132,14 +132,17 @@ const EnhancedHero = (): JSX.Element => {
                     </div>
 
                     <div className={st.actions}>
-                        <button className={st.primaryButton} onClick={() => (window.location.href = ROUTES.WELCOME)}>
+                        <button
+                            className={`${st.primaryButton}`}
+                            onClick={() => (window.location.href = ROUTES.WELCOME)}
+                        >
                             {t('hero.cta.primary')}
                         </button>
-                        <button className={st.secondaryButton} onClick={() => window.open(ROUTES.GUIDE, '_blank')}>
+                        <button
+                            className={`${st.secondaryButton} landing-hero-secondary-btn-event`}
+                            onClick={() => window.open(ROUTES.GUIDE, '_blank')}
+                        >
                             <span>{t('hero.cta.secondary')}</span>
-                            {/* <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                <path d="M7.5 5L12.5 10L7.5 15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-              </svg> */}
                         </button>
                     </div>
                 </div>
@@ -159,21 +162,6 @@ const EnhancedHero = (): JSX.Element => {
                             Your browser does not support the video tag.
                         </video>
                     </div>
-                </div>
-            </div>
-
-            <div className={st.scrollIndicator}>
-                <div className={st.scrollText}>{t('hero.scroll')}</div>
-                <div className={st.scrollArrow}>
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                        <path
-                            d="M12 5V19M12 19L5 12M12 19L19 12"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                        />
-                    </svg>
                 </div>
             </div>
         </section>

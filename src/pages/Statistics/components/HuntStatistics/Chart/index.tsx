@@ -6,6 +6,7 @@ import React from 'react';
 import gray from 'highcharts/themes/gray';
 
 import st from './Chart.module.scss';
+import { getChartData } from '$/pages/Statistics/utils';
 
 export interface IVolumeHunt {
     huntOpenedEggs: Array<[number, number]>;
@@ -14,6 +15,8 @@ export interface IVolumeHunt {
 const Chart: React.FC<IVolumeHunt> = ({ huntOpenedEggs }) => {
     const huntInv = huntOpenedEggs.map((hunt) => hunt[1]);
     const dates = huntOpenedEggs.map((hunt) => dayjs(hunt[0]).format('DD/MM/YYYY'));
+    const { chartBgColor, chartGridColor, chartPlotBgColor } = getChartData();
+
     const options = {
         title: {
             text: 'Opened Eggs',
@@ -33,7 +36,7 @@ const Chart: React.FC<IVolumeHunt> = ({ huntOpenedEggs }) => {
         },
         chart: {
             type: 'spline',
-            backgroundColor: '#1e2637',
+            backgroundColor: chartBgColor,
             borderRadius: 12,
             reflow: true,
             zoomType: 'x',
@@ -61,7 +64,14 @@ const Chart: React.FC<IVolumeHunt> = ({ huntOpenedEggs }) => {
             <HighchartsReact
                 highcharts={Highcharts}
                 options={options}
-                containerProps={{ style: { height: '100%', width: '100%', display: 'block', overflow: 'hidden' } }}
+                containerProps={{
+                    style: {
+                        height: '100%',
+                        width: '100%',
+                        display: 'block',
+                        overflow: 'hidden',
+                    },
+                }}
             />
         </div>
     );

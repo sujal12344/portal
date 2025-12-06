@@ -223,6 +223,8 @@
             "no_mantle_equipped": "Мантия не надета",
             "boost_info": "Усиление до {{maxBoost}}% для максимального уровня",
             "equip_mantle": "Надеть мантию",
+            "upgrade_mantle": "Улучшить мантию",
+            "checking_mantle": "Проверка статуса мантии...",
             "success": {
                 "title": "Мантия надета!",
                 "message": "Мантия {{mantleId}} успешно надета на утку!"
@@ -394,8 +396,10 @@
             "genesis_eagle": "Генезис-Орёл",
             "art_free_gene": "Артефакт свободного гена",
             "art_fix_gene": "Артефакт фиксации гена",
+            "art_fixgene": "Артефакт фиксации гена",
             "art_potion": "Зелье",
             "art_mirror": "Зеркало",
+            "art_caninecpn": "Купон Канина",
             "battleground": "Поле битвы",
             "battleground_a": "Поле битвы A",
             "battleground_b": "Поле битвы B",

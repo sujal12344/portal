@@ -41,9 +41,8 @@ const TabFarming: FC<{ data: IDuckDetailsLocked }> = ({ data }) => {
     const [diffrence, setDiffrence] = useState<undefined | string>();
 
     const totalPrice = isMistleToeStaked ? originalPrice * 0.9 : originalPrice;
-
-    const veggDiscountedPrice = Math.min(spentCoupons, totalPrice);
-    const buyPrice = totalPrice - veggDiscountedPrice;
+    const discount = Math.min(spentCoupons, totalPrice);
+    const perchPriceForUser = totalPrice - discount;
 
     useEffect(() => {
         const calculateDiffrence = async (_perchPrice: number) => {
@@ -52,10 +51,10 @@ const TabFarming: FC<{ data: IDuckDetailsLocked }> = ({ data }) => {
             if (diff < 0) setDiffrence(toEggs(diff as integer).toFixed(2));
         };
 
-        if (!userHasPerches && buyPrice) {
-            calculateDiffrence(buyPrice as integer);
+        if (!userHasPerches && perchPriceForUser) {
+            calculateDiffrence(perchPriceForUser as integer);
         }
-    }, [buyPrice, owner, userHasPerches]);
+    }, [perchPriceForUser, owner, userHasPerches]);
 
     useEffect(() => {
         if (nftId) {
@@ -96,9 +95,9 @@ const TabFarming: FC<{ data: IDuckDetailsLocked }> = ({ data }) => {
                         >
                             {userHasPerches
                                 ? t('farming_tab.button_free_text')
-                                : t(`farming_tab.${selectFarmingButtonText(buyPrice, spentCoupons)}`, {
-                                      eggValue: toEggs(buyPrice as integer).toFixed(2),
-                                      vEggsValue: toEggs(veggDiscountedPrice as integer).toFixed(2),
+                                : t(`farming_tab.${selectFarmingButtonText(perchPriceForUser, spentCoupons)}`, {
+                                      eggValue: toEggs(perchPriceForUser as integer).toFixed(2),
+                                      vEggsValue: toEggs(discount as integer).toFixed(2),
                                   })}
                             {diffrence !== undefined && (
                                 <span className={st.tooltip}>

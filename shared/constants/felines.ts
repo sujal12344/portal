@@ -1,10 +1,11 @@
 export const Felines = {
-    WWFSANTA: { name: 'Simba Claus', unique: true },
     AAAAAAAA: { name: 'Caracol Knight' },
     BBBBBBBB: { name: 'Lynx Squire' },
     CCCCCCCC: { name: 'Cat Peasant' },
     DDDDDDDD: { name: 'Tiger Baron' },
     EEEEEEEE: { name: 'Lion Lord' },
+    WWFSANTA: { name: 'Simba Claus', unique: true },
+    WWXMSELF: { name: 'Purrfect Elf', unique: true },
     A: ['Ca', 'ra', 'c', 'ol', ' ', 'Kn', 'ig', 'ht'],
     B: ['L', 'y', 'nx', '', 'Sq', 'ui', 'r', 'e'],
     C: ['C', 'a', 't', ' ', 'Pe', 'a', 'sa', 'nt'],

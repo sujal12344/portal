@@ -1,10 +1,11 @@
 export const Eagles = {
-    WWCAESAR: { name: 'Eaglius Caesar', unique: true },
     AAAAAAAA: { name: 'Ratty Rocky' },
     BBBBBBBB: { name: 'Blackie Beaks' },
     CCCCCCCC: { name: 'Wild Birdie' },
     DDDDDDDD: { name: 'Chip Feathers' },
+    WWCAESAR: { name: 'Eaglius Caesar', unique: true },
     WWWMUMMY: { name: 'Crest Mummy', unique: true },
+    WWESANTA: { name: 'Santa Claws', unique: true },
     A: ['Ra', 't', 'ty', ' ', 'Ro', 'c', 'k', 'y'],
     B: ['Bl', 'a', 'ck', 'e', ' ', 'Be', 'a', 'ks'],
     C: ['W', 'i', 'ld', ' ', 'Bi', 'r', 'di', 'e'],

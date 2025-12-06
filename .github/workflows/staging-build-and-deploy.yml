@@ -3,7 +3,7 @@ name: Build and deploy staging
 on: [workflow_dispatch]
 env:
   GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
-  KANIKO_CACHE_ARGS: "--cache=true --cache-copy-layers=true"
+  KANIKO_CACHE_ARGS: "--cache=true --cache-copy-layers=true --image-download-retry=5 --image-fs-extract-retry=50"
 
 jobs:
   check-changes:
@@ -167,6 +167,7 @@ jobs:
           /kaniko/executor --dockerfile="staging.Dockerfile" \
             --context="${{ github.repositoryUrl }}#${{ github.ref }}#${{ github.sha }}"  \
             --destination="$IMAGE_NAME" \
+            --push-retry=5 \
             ${{ env.KANIKO_CACHE_ARGS }} \
         env: # needed to authenticate to github and download the repo
           GIT_USERNAME: ${{ github.repository_owner }}
@@ -198,6 +199,7 @@ jobs:
             --context="${{ github.repositoryUrl }}#${{ github.ref }}#${{ github.sha }}"  \
             --context-sub-path="./scan" \
             --destination="$IMAGE_NAME" \
+            --push-retry=5 \
             ${{ env.KANIKO_CACHE_ARGS }} \
         env: # needed to authenticate to github and download the repo
           GIT_USERNAME: ${{ github.repository_owner }}
@@ -229,6 +231,7 @@ jobs:
             --context="${{ github.repositoryUrl }}#${{ github.ref }}#${{ github.sha }}"  \
             --context-sub-path="./cache" \
             --destination="$IMAGE_NAME" \
+            --push-retry=5 \
             ${{ env.KANIKO_CACHE_ARGS }} \
         env: # needed to authenticate to github and download the repo
           GIT_USERNAME: ${{ github.repository_owner }}
@@ -260,6 +263,7 @@ jobs:
             --context="${{ github.repositoryUrl }}#${{ github.ref }}#${{ github.sha }}"  \
             --context-sub-path="./cache" \
             --destination="$IMAGE_NAME" \
+            --push-retry=5 \
             ${{ env.KANIKO_CACHE_ARGS }} \
         env: # needed to authenticate to github and download the repo
           GIT_USERNAME: ${{ github.repository_owner }}
@@ -291,6 +295,7 @@ jobs:
             --context="${{ github.repositoryUrl }}#${{ github.ref }}#${{ github.sha }}"  \
             --context-sub-path="./hunt" \
             --destination="$IMAGE_NAME" \
+            --push-retry=5 \
             ${{ env.KANIKO_CACHE_ARGS }} \
         env: # needed to authenticate to github and download the repo
           GIT_USERNAME: ${{ github.repository_owner }}
@@ -321,6 +326,7 @@ jobs:
           /kaniko/executor --dockerfile="images.Dockerfile" \
             --context="${{ github.repositoryUrl }}#${{ github.ref }}#${{ github.sha }}"  \
             --destination="$IMAGE_NAME" \
+            --push-retry=5 \
             ${{ env.KANIKO_CACHE_ARGS }} \
         env: # needed to authenticate to github and download the repo
           GIT_USERNAME: ${{ github.repository_owner }}

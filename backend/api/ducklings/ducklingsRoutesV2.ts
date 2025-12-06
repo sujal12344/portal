@@ -8,6 +8,8 @@ import { logError } from '$shared/services/log';
 import babyDuckService from '../../services/BabyDuckService';
 import duckHuntService from '../../services/DuckHuntService';
 import ducklingsService from '../../services/DucklingsService';
+import { getBaseUrl } from '../../services/CacheService/common';
+import { extractCacheHeight, validateCacheFreshness } from '../../utils/validateCacheFreshness';
 
 const ducklingsRoutes = express.Router();
 
@@ -16,6 +18,18 @@ ducklingsRoutes.get('/feed/:address', async (req, res) => {
     const baseUrl = await duckHuntService.getBaseUrl();
 
     try {
+        try {
+            const cacheBaseUrl = await getBaseUrl();
+            const healthResp = await axios.get(`${cacheBaseUrl}/health`);
+            const cacheHeight = extractCacheHeight(healthResp.headers);
+            if (cacheHeight !== null) {
+                const isFresh = await validateCacheFreshness(cacheHeight);
+                if (!isFresh) {
+                    return res.json({ userNonce: 0, signature: '', maxToFeed: 0 });
+                }
+            }
+        } catch (_) {}
+
         const { data } = await axios.get(`${baseUrl}/api/v1/feed/limit/${address}`, {
             params: req.params,
         });
