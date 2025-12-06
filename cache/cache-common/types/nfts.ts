@@ -1,12 +1,14 @@
 export type ItemType = 'MANTLE' | 'ARTEFACT' | 'ACCESS' | 'PETE' | 'MUTARIUM';
 
-export type NftType = ItemType | 'DUCK' | 'DUCKLING' | 'TRTL' | 'CANI' | 'FELI' | 'MTNT' | 'EAGL';
+export type NftType = ItemType | 'DUCK' | 'DUCKLING' | 'TRTL' | 'CANI' | 'FELI' | 'MTNT' | 'EAGL' | 'BULL';
 
 type DuckName = `DUCK-${string}-${string}`;
 type TurtleName = `TRTL-${string}-${string}`;
 type CanineName = `CANI-${string}-${string}`;
 type FelineName = `FELI-${string}-${string}`;
 type MutantName = `MTNT-${string}-${string}`;
+type EagleName = `EAGL-${string}-${string}`;
+type BullName = `BULL-${string}-${string}`;
 
 export type NftName =
     | MutantName
@@ -14,6 +16,8 @@ export type NftName =
     | TurtleName
     | CanineName
     | FelineName
+    | EagleName
+    | BullName
     | `BABY-${string}-${string}`
     | `ART-${string}`
     | 'DUCK-MANTLE-0'
@@ -36,6 +40,7 @@ export enum AnimalPrefixes {
     FELI = 'FELI',
     MTNT = 'MTNT',
     EAGL = 'EAGL',
+    BULL = 'BULL',
 }
 
 export enum AnimalTypeByPrefix {
@@ -45,6 +50,7 @@ export enum AnimalTypeByPrefix {
     FELI = 'FELINE',
     EAGL = 'EAGLE',
     MTNT = 'MUTANT',
+    BULL = 'BULL',
 }
 
 export enum AllNftType {
@@ -57,6 +63,7 @@ export enum AllNftType {
     FELI = 'FELI',
     MTNT = 'MTNT',
     EAGL = 'EAGL',
+    BULL = 'BULL',
 }
 
 export enum PortfolioClassRoutesNames {
@@ -67,4 +74,5 @@ export enum PortfolioClassRoutesNames {
     FELINES = 'felines',
     MUTANTS = 'mutants',
     EAGLES = 'eagles',
+    BULLS = 'bulls',
 }

@@ -65,9 +65,10 @@ export const isCanine = ({ name }: { name: string }) => name.startsWith('CANI-')
 
 export const isFeline = ({ name }: { name: string }) => name.startsWith('FELI-');
 export const isEagle = ({ name }: { name: string }) => name.startsWith('EAGL-');
+export const isBull = ({ name }: { name: string }) => name.startsWith('BULL-');
 
 export const isAnimal = ({ name }: { name: string }) =>
-    ['FELI', 'CANI', 'EAGL'].some((type) => name.startsWith(`${type}-`));
+    ['FELI', 'CANI', 'EAGL', 'BULL'].some((type) => name.startsWith(`${type}-`));
 
 export const isDuckling = ({ name }: { name: string }) => name.startsWith('BABY-');
 

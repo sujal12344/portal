@@ -5,6 +5,7 @@ import {
     getDuckColor,
     getDuckGeneration,
     getGenesTemplate,
+    isBull,
     isCanine,
     isDuck,
     isEagle,
@@ -13,6 +14,7 @@ import {
     isTurtle,
 } from '../../../domain/ducks';
 import { getNftType } from '../../../domain/nfts';
+import bullsRepository from '../../../repositories/bulls';
 import caninesRepository from '../../../repositories/canine';
 import ducksRepository from '../../../repositories/ducks';
 import felinesRepository from '../../../repositories/feline';
@@ -38,6 +40,7 @@ const MUTANT_BREEDING_DAPP_ADDRESS = configService.getValue('MUTANT_BREEDING_DAP
 const CANINES_BREEDER_DAPP_ADDRESS = configService.getValue('CANINES_BREEDER_DAPP_ADDRESS');
 const FELINES_BREEDER_DAPP_ADDRESS = configService.getValue('FELINES_BREEDER_DAPP_ADDRESS');
 const EAGLES_BREEDER_DAPP_ADDRESS = configService.getValue('EAGLES_BREEDER_DAPP_ADDRESS');
+const BULLS_BREEDER_DAPP_ADDRESS = configService.getValue('BULLS_BREEDER_DAPP_ADDRESS');
 
 function getAssetId(str) {
     const regex = /^asset_(.*?)_children$/;
@@ -200,6 +203,13 @@ const processBatch = async (batch) => {
                         lastIssuedNumber: await eaglesRepository.getLastIssuedNumber(),
                     });
                 }
+                if (isBull({ name })) {
+                    await processAnimal({
+                        animal: process,
+                        repository: bullsRepository.processAnimalProps,
+                        lastIssuedNumber: await bullsRepository.getLastIssuedNumber(),
+                    });
+                }
             }
         }
 
@@ -229,9 +239,10 @@ const processUpdateNft = async () => {
         canine: `${NODE_URL}/addresses/data/${CANINES_BREEDER_DAPP_ADDRESS}?matches=.%2A(_children).%2A`,
         feline: `${NODE_URL}/addresses/data/${FELINES_BREEDER_DAPP_ADDRESS}?matches=.%2A(_children).%2A`,
         eagle: `${NODE_URL}/addresses/data/${EAGLES_BREEDER_DAPP_ADDRESS}?matches=.%2A(_children).%2A`,
+        bull: `${NODE_URL}/addresses/data/${BULLS_BREEDER_DAPP_ADDRESS}?matches=.%2A(_children).%2A`,
     };
 
-    const [responseDuck, responseTurtle, responseMutant, responseCanine, responseFeline, responseEagle] =
+    const [responseDuck, responseTurtle, responseMutant, responseCanine, responseFeline, responseEagle, responseBull] =
         await Promise.all([
             axios.get<Array<AssetResponse>>(urls.duck),
             axios.get<Array<AssetResponse>>(urls.turtle),
@@ -239,6 +250,7 @@ const processUpdateNft = async () => {
             axios.get<Array<AssetResponse>>(urls.canine),
             axios.get<Array<AssetResponse>>(urls.feline),
             axios.get<Array<AssetResponse>>(urls.eagle),
+            axios.get<Array<AssetResponse>>(urls.bull),
         ]);
     const nftsAssetIds = nfts.map((value) => value.assetId);
 
@@ -248,7 +260,8 @@ const processUpdateNft = async () => {
         responseMutant?.data ||
         responseCanine?.data ||
         responseFeline?.data ||
-        responseEagle?.data
+        responseEagle?.data ||
+        responseBull?.data
     ) {
         console.log('==== Starting update nft ====');
 
@@ -258,6 +271,7 @@ const processUpdateNft = async () => {
         const arrayCanine = responseCanine.data?.filter((value) => !nftsAssetIds.includes(getAssetId(value.key))) || [];
         const arrayFeline = responseFeline.data?.filter((value) => !nftsAssetIds.includes(getAssetId(value.key))) || [];
         const arrayEagle = responseEagle.data?.filter((value) => !nftsAssetIds.includes(getAssetId(value.key))) || [];
+        const arrayBull = responseBull.data?.filter((value) => !nftsAssetIds.includes(getAssetId(value.key))) || [];
 
         console.log(
             `Duck: ${arrayDuck.length} \n
@@ -265,10 +279,18 @@ const processUpdateNft = async () => {
             Mutant: ${arrayMutant.length} \n
             Canine: ${arrayCanine.length} \n
             Feline: ${arrayFeline.length} \n
-            Eagle: ${arrayEagle.length}`,
+            Eagle: ${arrayEagle.length} \n
+            Bull: ${arrayBull.length}`,
         );
 
-        const arrayAssetIds = [...arrayDuck, ...arrayTurtle, ...arrayMutant, ...arrayCanine, ...arrayFeline];
+        const arrayAssetIds = [
+            ...arrayDuck,
+            ...arrayTurtle,
+            ...arrayMutant,
+            ...arrayCanine,
+            ...arrayFeline,
+            ...arrayBull,
+        ];
         const uniqueAssetIds = Array.from(
             new Set(arrayAssetIds.map((value) => getAssetId(value.key)).filter((id) => id !== null)),
         );

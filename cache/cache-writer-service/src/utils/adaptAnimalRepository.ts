@@ -2,6 +2,7 @@ import { configService } from '../../../cache-common/ConfigService';
 import caninesRepository from '../repositories/canine';
 import ducksRepository from '../repositories/ducks';
 import eaglesRepository from '../repositories/eagles';
+import bullsRepository from '../repositories/bulls';
 import felinesRepository from '../repositories/feline';
 import mutantsRepository from '../repositories/mutants';
 import turtlesRepository from '../repositories/turtles';
@@ -11,6 +12,7 @@ import FelinesAchievementsProcessor from '../services/achievements/FelinesAchiev
 import MutantsAchievementsProcessor from '../services/achievements/MutantsAchievementsProcessor';
 import TurtlesAchievementsProcessor from '../services/achievements/TurtleAchievementsProcessor';
 import EaglesAchievementsProcessor from '../services/achievements/EaglesAchievementsProcessor';
+import BullsAchievementsProcessor from '../services/achievements/BullsAchievementsProcessor';
 import { AnimalsRepository } from '../types';
 import { AnimalPrefixes } from '../../../cache-common/types';
 
@@ -26,6 +28,8 @@ const MUTANT_BREEDER_DAPP_ADDRESS = configService.getValue('MUTANT_BREEDER_DAPP_
 const MUTANT_INCUBATOR_DAPP_ADDRESS = configService.getValue('MUTANT_INCUBATOR_DAPP_ADDRESS');
 const EAGLES_INCUBATOR_DAPP_ADDRESS = configService.getValue('EAGLES_INCUBATOR_DAPP_ADDRESS');
 const EAGLES_BREEDER_DAPP_ADDRESS = configService.getValue('EAGLES_BREEDER_DAPP_ADDRESS');
+const BULLS_INCUBATOR_DAPP_ADDRESS = configService.getValue('BULLS_INCUBATOR_DAPP_ADDRESS');
+const BULLS_BREEDER_DAPP_ADDRESS = configService.getValue('BULLS_BREEDER_DAPP_ADDRESS');
 
 const responseAnimalRepository = (
     incubator: string,
@@ -38,7 +42,8 @@ const responseAnimalRepository = (
         | MutantsAchievementsProcessor
         | CaninesAchievementsProcessor
         | FelinesAchievementsProcessor
-        | EaglesAchievementsProcessor,
+        | EaglesAchievementsProcessor
+        | BullsAchievementsProcessor,
 ) => {
     return {
         incubatorDappAddress: incubator,
@@ -90,6 +95,13 @@ const animalConfig = [
         breederDappAddress: EAGLES_BREEDER_DAPP_ADDRESS,
         repository: eaglesRepository,
         achievementsProcessor: EaglesAchievementsProcessor.getInstance(),
+    },
+    {
+        type: AnimalPrefixes.BULL,
+        incubatorDappAddress: BULLS_INCUBATOR_DAPP_ADDRESS,
+        breederDappAddress: BULLS_BREEDER_DAPP_ADDRESS,
+        repository: bullsRepository,
+        achievementsProcessor: BullsAchievementsProcessor.getInstance(),
     },
 ];
 

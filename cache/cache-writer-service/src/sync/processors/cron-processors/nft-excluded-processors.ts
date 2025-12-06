@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { configService } from '../../../../../cache-common/ConfigService';
+import bullsRepository from '../../../repositories/bulls';
 import caninesRepository from '../../../repositories/canine';
 import ducksRepository from '../../../repositories/ducks';
 import felinesRepository from '../../../repositories/feline';
@@ -16,6 +17,7 @@ const TURTLE_REBIRTH_DAPP_ADDRESS = configService.getValue('TURTLE_REBIRTH_DAPP_
 const CANINE_REBIRTH_DAPP_ADDRESS = configService.getValue('CANINE_REBIRTH_DAPP_ADDRESS');
 const FELINE_REBIRTH_DAPP_ADDRESS = configService.getValue('FELINE_REBIRTH_DAPP_ADDRESS');
 const EAGLE_REBIRTH_DAPP_ADDRESS = configService.getValue('EAGLE_REBIRTH_DAPP_ADDRESS');
+const BULL_REBIRTH_DAPP_ADDRESS = configService.getValue('BULL_REBIRTH_DAPP_ADDRESS');
 
 const CONCURRENCY_LIMIT = 5;
 
@@ -58,12 +60,13 @@ const validateRebirth = async (
 const excludedProcessor = async () => {
     console.info('=== Starting Animals excluded prop processor ===');
     try {
-        const [ducks, turtles, canines, felines, eagles] = await Promise.all([
+        const [ducks, turtles, canines, felines, eagles, bulls] = await Promise.all([
             ducksRepository.getAllDuckProps({ excluded: false }),
             turtlesRepository.getAllTurtlesProps({ excluded: false }),
             caninesRepository.getAllCaninesProps({ excluded: false }),
             felinesRepository.getAllFelinesProps({ excluded: false }),
             eaglesRepository.getAllEaglesProps({ excluded: false }),
+            bullsRepository.getAllBullsProps({ excluded: false }),
         ]);
 
         await Promise.all([
@@ -72,6 +75,7 @@ const excludedProcessor = async () => {
             validateRebirth(canines, CANINE_REBIRTH_DAPP_ADDRESS, caninesRepository),
             validateRebirth(felines, FELINE_REBIRTH_DAPP_ADDRESS, felinesRepository),
             validateRebirth(eagles, EAGLE_REBIRTH_DAPP_ADDRESS, eaglesRepository),
+            validateRebirth(bulls, BULL_REBIRTH_DAPP_ADDRESS, bullsRepository),
         ]);
 
         console.info("=== All animals' excluded props have been successfully updated ===");

@@ -47,3 +47,5 @@ export const CaninePropsModel = model<AnimalProps>('CanineProps', animalPropSche
 export const FelinePropsModel = model<AnimalProps>('FelineProps', animalPropSchema, 'feline-props');
 
 export const EaglePropsModel = model<AnimalProps>('EagleProps', animalPropSchema, 'eagle-props');
+
+export const BullPropsModel = model<AnimalProps>('BullProps', animalPropSchema, 'bull-props');

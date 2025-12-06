@@ -12,6 +12,7 @@ const START_MTNT_HATCHING_METHOD_NAME = 'startMutantHatching';
 const CANINES_BREEDER_DAPP_ADDRESS = configService.getValue('CANINES_BREEDER_DAPP_ADDRESS');
 const FELINES_BREEDER_DAPP_ADDRESS = configService.getValue('FELINES_BREEDER_DAPP_ADDRESS');
 const EAGLES_BREEDER_DAPP_ADDRESS = configService.getValue('EAGLES_BREEDER_DAPP_ADDRESS');
+const BULLS_BREEDER_DAPP_ADDRESS = configService.getValue('BULLS_BREEDER_DAPP_ADDRESS');
 
 const START_DUCK_BREEDING_METHOD_NAME = 'startDuckBreeding';
 const START_TRTL_BREEDING_METHOD_NAME = 'startTRTLBreeding';
@@ -122,6 +123,24 @@ const processBreeding = async (transactions: ParsedTransaction[]) => {
                 asset1Id: payments[1].assetId,
                 asset2Id: payments[2].assetId,
                 assetType: AnimalPrefixes.EAGL,
+                issueHeight,
+                timestamp,
+                transactionId,
+            });
+        }
+
+        const startBullBreedTransaction = ifInvokedBy(BULLS_BREEDER_DAPP_ADDRESS)
+            .methods(START_ANIMAL_BREEDING_METHOD_NAME)
+            .get();
+
+        if (startBullBreedTransaction) {
+            const { payments } = startBullBreedTransaction;
+            const { id: transactionId, height: issueHeight, timestamp } = transaction;
+
+            await saveBreeding({
+                asset1Id: payments[1].assetId,
+                asset2Id: payments[2].assetId,
+                assetType: AnimalPrefixes.BULL,
                 issueHeight,
                 timestamp,
                 transactionId,

@@ -25,11 +25,12 @@ export { default as RebirthsModel } from './rebirths';
 export { default as shakeItModel } from './shakeIt';
 export { default as BoostersModel, type Booster } from './boosters';
 export { default as RichlistModel } from './richlist';
-export { MutantPropsModel, CaninePropsModel, EaglePropsModel, FelinePropsModel } from './animal-props';
+export { MutantPropsModel, CaninePropsModel, EaglePropsModel, FelinePropsModel, BullPropsModel } from './animal-props';
 export {
     CanineConnectionModel,
     FelineConnectionModel,
     MutantConnectionModel,
     TurtleConnectionModel,
     EagleConnectionModel,
+    BullConnectionModel,
 } from './animal-connections';

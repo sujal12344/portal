@@ -56,6 +56,7 @@ export const getUsersHasAnimalType = async (userAddress: string): Promise<Extern
             FELI: 'felines',
             MTNT: 'mutants',
             EAGL: 'eagles',
+            BULL: 'bulls',
             DUCKLING: 'ducklings',
         };
 

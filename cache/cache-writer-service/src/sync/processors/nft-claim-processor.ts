@@ -1,6 +1,7 @@
 import { configService } from '../../../../cache-common/ConfigService';
 import { getNumberValue } from '../../domain/converters';
 import { checkScriptInvocation } from '../../domain/updates';
+import bullsRepository from '../../repositories/bulls';
 import caninesRepository from '../../repositories/canine';
 import ducksRepository from '../../repositories/ducks';
 import eaglesRepository from '../../repositories/eagles';
@@ -13,6 +14,7 @@ const VEGG_FARMING_DAPP_ADDRESS = configService.getValue('VEGG_FARMING_DAPP_ADDR
 const CANINES_FARMING_DAPP_ADDRESS = configService.getValue('CANINES_FARMING_DAPP_ADDRESS');
 const FELINES_FARMING_DAPP_ADDRESS = configService.getValue('FELINES_FARMING_DAPP_ADDRESS');
 const EAGLES_FARMING_DAPP_ADDRESS = configService.getValue('EAGLES_FARMING_DAPP_ADDRESS');
+const BULLS_FARMING_DAPP_ADDRESS = configService.getValue('BULLS_FARMING_DAPP_ADDRESS');
 const MUTANT_FARMING_DAPP_ADDRESS = configService.getValue('MUTANT_FARMING_DAPP_ADDRESS');
 
 const animalFarmingDappMap = {
@@ -21,6 +23,7 @@ const animalFarmingDappMap = {
     [CANINES_FARMING_DAPP_ADDRESS]: caninesRepository,
     [FELINES_FARMING_DAPP_ADDRESS]: felinesRepository,
     [EAGLES_FARMING_DAPP_ADDRESS]: eaglesRepository,
+    [BULLS_FARMING_DAPP_ADDRESS]: bullsRepository,
 };
 
 const processNftsClaim = async (transactions: ParsedTransaction[]) => {

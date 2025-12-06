@@ -4,6 +4,7 @@ import eaglesRepository from '../repositories/eagles';
 import felinesRepository from '../repositories/feline';
 import mutantsRepository from '../repositories/mutants';
 import turtlesRepository from '../repositories/turtles';
+import bullsRepository from '../repositories/bulls';
 
 export type LocalCacheAnimal = {
     assetId: string;
@@ -56,4 +57,5 @@ export type AnimalsRepository =
     | typeof caninesRepository
     | typeof felinesRepository
     | typeof mutantsRepository
-    | typeof eaglesRepository;
+    | typeof eaglesRepository
+    | typeof bullsRepository;

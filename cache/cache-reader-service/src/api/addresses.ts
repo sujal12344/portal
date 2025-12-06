@@ -1,6 +1,7 @@
 import express from 'express';
 
 import { apiEntityResolver, apiListResolver, isSort } from '../domain/api';
+import { getUsersBulls } from '../services/bulls-services';
 import { getUsersCanines } from '../services/canines-services';
 import { getUsersDucklings } from '../services/ducklings-services';
 import { getUsersDucks } from '../services/ducks-services';
@@ -244,6 +245,25 @@ addressesRouter.get('/addresses/:address/eagles', (req, res) => {
         });
 
         return getUsersEagles(address, { on, unlocked, canBreed, generation }, sort, { page, size });
+    }, res);
+});
+
+addressesRouter.get('/addresses/:address/bulls', (req, res) => {
+    const { address } = req.params;
+    return apiListResolver(() => {
+        const { on, unlocked, sort, size, page, canBreed, generation } = getQueryParams(req.query, {
+            on: { type: 'string[]' },
+            unlocked: { type: 'boolean' },
+            rentedByMe: { type: 'boolean' },
+            includeExtinct: { type: 'boolean' },
+            canBreed: { type: 'boolean' },
+            generation: { type: 'string' },
+            sort: { type: isSort },
+            size: { type: 'number' },
+            page: { type: 'number' },
+        });
+
+        return getUsersBulls(address, { on, unlocked, canBreed, generation }, sort, { page, size });
     }, res);
 });
 

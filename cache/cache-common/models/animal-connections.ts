@@ -58,3 +58,9 @@ export const EagleConnectionModel = model<AnimalConnection>(
     animalConnectionSchema,
     'eagle-connections',
 );
+
+export const BullConnectionModel = model<AnimalConnection>(
+    'BullConnection',
+    animalConnectionSchema,
+    'bull-connections',
+);

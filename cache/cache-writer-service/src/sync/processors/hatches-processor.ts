@@ -11,6 +11,7 @@ const MUTANT_BREEDING_DAPP_ADDRESS = configService.getValue('MUTANT_BREEDING_DAP
 const FELINES_INCUBATOR_DAPP_ADDRESS = configService.getValue('FELINES_INCUBATOR_DAPP_ADDRESS');
 const CANINES_INCUBATOR_DAPP_ADDRESS = configService.getValue('CANINES_INCUBATOR_DAPP_ADDRESS');
 const EAGLES_INCUBATOR_DAPP_ADDRESS = configService.getValue('EAGLES_INCUBATOR_DAPP_ADDRESS');
+const BULLS_INCUBATOR_DAPP_ADDRESS = configService.getValue('BULLS_INCUBATOR_DAPP_ADDRESS');
 
 const FINISH_MTNT_HATCHING_METHOD_NAME = 'finishMutantHatching';
 const FINISH_DUCK_HATCHING_METHOD_NAME = 'finishDuckHatching';
@@ -106,6 +107,22 @@ const processHatches = async (transactions: ParsedTransaction[]) => {
             await saveHatches({
                 assetId: nftsTransfers.all()[0]?.asset ?? stateUpdates.assets[0]?.after.assetId,
                 assetType: AnimalPrefixes.EAGL,
+                issueHeight,
+                timestamp,
+                transactionId,
+            });
+        }
+
+        const finishBullHatchingTransaction = hasInvocationOf(BULLS_INCUBATOR_DAPP_ADDRESS).methods(
+            FINISH_ANIMAL_HATCHING_METHOD_NAME,
+        );
+
+        if (finishBullHatchingTransaction) {
+            const { id: transactionId, height: issueHeight, timestamp, nftsTransfers, stateUpdates } = transaction;
+
+            await saveHatches({
+                assetId: nftsTransfers.all()[0]?.asset ?? stateUpdates.assets[0]?.after.assetId,
+                assetType: AnimalPrefixes.BULL,
                 issueHeight,
                 timestamp,
                 transactionId,

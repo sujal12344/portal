@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { configService } from '../../../../../cache-common/ConfigService';
+import bullsRepository from '../../../repositories/bulls';
 import caninesRepository from '../../../repositories/canine';
 import ducksRepository from '../../../repositories/ducks';
 import felinesRepository from '../../../repositories/feline';
@@ -15,6 +16,7 @@ const TURTLES_BREEDER_DAPP_ADDRESS = configService.getValue('TURTLES_BREEDER_DAP
 const CANINES_BREEDER_DAPP_ADDRESS = configService.getValue('CANINES_BREEDER_DAPP_ADDRESS');
 const FELINES_BREEDER_DAPP_ADDRESS = configService.getValue('FELINES_BREEDER_DAPP_ADDRESS');
 const EAGLES_BREEDER_DAPP_ADDRESS = configService.getValue('EAGLES_BREEDER_DAPP_ADDRESS');
+const BULLS_BREEDER_DAPP_ADDRESS = configService.getValue('BULLS_BREEDER_DAPP_ADDRESS');
 const MUTANTS_BREEDER_DAPP_ADDRESS = configService.getValue('MUTANT_BREEDING_DAPP_ADDRESS');
 
 const NODE_URL = configService.getValue('NODE_URL');
@@ -226,6 +228,28 @@ export async function parentsToEagleProcessor() {
     }
 }
 
+export async function parentsToBullProcessor() {
+    console.info('=== Parents To Bulls Processor ===');
+    try {
+        const [bulls, parentData, childrenData, mutantChildrenData] = await Promise.all([
+            bullsRepository.getAllBullsProps(),
+            fetchParentData(BULLS_BREEDER_DAPP_ADDRESS),
+            fetchChildrenData(BULLS_BREEDER_DAPP_ADDRESS),
+            fetchMutantChildrenData(),
+        ]);
+
+        await Promise.all(
+            bulls.map((bull) => {
+                return proccessAnimal(bull, parentData, childrenData, bullsRepository, mutantChildrenData);
+            }),
+        ).then(() => {
+            console.info('=== All Bulls data updated ===');
+        });
+    } catch (error) {
+        console.error('ERROR Bulls data updated', error);
+    }
+}
+
 export async function parentsToMutantsProcessor() {
     console.info('=== Parents To Mutants Processor ===');
     try {
@@ -276,6 +300,7 @@ async function parentsProcessor() {
         await parentsToCanineProcessor();
         await parentsToFelineProcessor();
         await parentsToEagleProcessor();
+        await parentsToBullProcessor();
         await parentsToMutantsProcessor();
         console.info('=== All species data updated ===');
     } catch (error) {

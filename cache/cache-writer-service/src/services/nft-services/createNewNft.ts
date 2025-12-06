@@ -289,6 +289,10 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
                 localCache.lastIssuedEagleNumber += 1;
                 issueNumber = localCache.lastIssuedEagleNumber;
             }
+            if (animal === 'BULL') {
+                localCache.lastIssuedBullNumber += 1;
+                issueNumber = localCache.lastIssuedBullNumber;
+            }
         } else {
             issueNumber = animalResponse.issueNumber;
         }

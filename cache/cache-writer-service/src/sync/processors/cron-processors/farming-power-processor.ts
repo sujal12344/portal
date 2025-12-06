@@ -1,6 +1,7 @@
 import axios from 'axios';
 import { StateData } from 'waves-grpc-services-client';
 import { configService } from '../../../../../cache-common/ConfigService';
+import bullsRepository from '../../../repositories/bulls';
 import caninesRepository from '../../../repositories/canine';
 import ducksRepository from '../../../repositories/ducks';
 import felinesRepository from '../../../repositories/feline';
@@ -15,6 +16,7 @@ const CANINES_FARMING_DAPP_ADDRESS = configService.getValue('CANINES_FARMING_DAP
 const FELINES_FARMING_DAPP_ADDRESS = configService.getValue('FELINES_FARMING_DAPP_ADDRESS');
 const MUTANTS_FARMING_DAPP_ADDRESS = configService.getValue('MUTANT_FARMING_DAPP_ADDRESS');
 const EAGLES_FARMING_DAPP_ADDRESS = configService.getValue('EAGLES_FARMING_DAPP_ADDRESS');
+const BULLS_FARMING_DAPP_ADDRESS = configService.getValue('BULLS_FARMING_DAPP_ADDRESS');
 const NODE_URL = configService.getValue('NODE_URL');
 
 async function fetchFarmingPowerData(farmingDapp: string) {
@@ -81,6 +83,7 @@ const farmingPowerProcessors = async () => {
             farmingPowerProcessor(caninesRepository, CANINES_FARMING_DAPP_ADDRESS),
             farmingPowerProcessor(felinesRepository, FELINES_FARMING_DAPP_ADDRESS),
             farmingPowerProcessor(eaglesRepository, EAGLES_FARMING_DAPP_ADDRESS),
+            farmingPowerProcessor(bullsRepository, BULLS_FARMING_DAPP_ADDRESS),
         ]);
         console.log('=== All species Farming Power ===');
     } catch (error) {
