@@ -576,6 +576,14 @@
         "title": "Fantasmal",
         "description": ""
     },
+    "art_yeti":{
+        "title": "Yeti de Hielo",
+        "description": ""
+    },
+    "art_gnome":{
+        "title": "Gnomo Navideño",
+        "description": ""
+    },
     "pete": {
         "title": "Pete NFT",
         "description": "NFT de terceros."

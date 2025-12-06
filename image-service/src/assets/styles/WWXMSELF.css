@@ -1,0 +1,720 @@
+.xmas-elf-0 {
+    fill: #6d7789;
+    stroke: #000000;
+    stroke-width: 3;
+    stroke-miterlimit: 10;
+}
+.xmas-elf-1 {
+    fill: #cb1b49;
+}
+.xmas-elf-2 {
+    fill: #8d1431;
+}
+.xmas-elf-3 {
+    fill: #c4c4c4;
+}
+.xmas-elf-4 {
+    fill: #6d7172;
+}
+.xmas-elf-5 {
+    fill: #ffffff;
+}
+.xmas-elf-6 {
+    fill: #828282;
+}
+.xmas-elf-7 {
+    fill: none;
+    stroke: #000000;
+    stroke-width: 3;
+    stroke-miterlimit: 10;
+}
+.xmas-elf-8 {
+    fill: #f42900;
+    stroke: #000000;
+    stroke-width: 3;
+    stroke-miterlimit: 10;
+}
+.xmas-elf-9 {
+    opacity: 0.7;
+    fill: #ffffff;
+}
+.xmas-elf-10 {
+    fill: none;
+    stroke: #000000;
+    stroke-width: 2;
+    stroke-miterlimit: 10;
+}
+.xmas-elf-11 {
+    opacity: 0.6;
+    fill: #ffffff;
+}
+.xmas-elf-12 {
+    opacity: 0.3;
+    fill: #ffffff;
+}
+.xmas-elf-13 {
+    opacity: 0.4;
+    fill: #701607;
+}
+.xmas-elf-14 {
+    fill: #6d7789;
+}
+.xmas-elf-15 {
+    fill: #97aac4;
+}
+.xmas-elf-16 {
+    fill: none;
+    stroke: #000000;
+    stroke-miterlimit: 10;
+}
+.xmas-elf-17 {
+    fill: none;
+    stroke: #000000;
+    stroke-linecap: round;
+    stroke-miterlimit: 10;
+}
+.xmas-elf-18 {
+    fill: #ad8d76;
+}
+.xmas-elf-19 {
+    fill: #5e3926;
+}
+.xmas-elf-20 {
+    fill: #29160f;
+}
+.xmas-elf-21 {
+    fill: #ad8d76;
+    stroke: #000000;
+    stroke-width: 3;
+    stroke-miterlimit: 10;
+}
+.xmas-elf-22 {
+    fill: #1d1d1b;
+}
+.xmas-elf-23 {
+    fill: #2d2926;
+}
+.xmas-elf-24 {
+    fill: #4f4a46;
+}
+.xmas-elf-25 {
+    fill: #284c19;
+}
+.xmas-elf-26 {
+    fill: #16260e;
+}
+.xmas-elf-27 {
+    fill: #728033;
+    stroke: #000000;
+    stroke-width: 3;
+    stroke-miterlimit: 10;
+}
+.xmas-elf-28 {
+    fill: #4b632c;
+}
+.xmas-elf-29 {
+    fill: #99b541;
+}
+.xmas-elf-30 {
+    fill: #728033;
+}
+.xmas-elf-31 {
+    fill: #a2796b;
+}
+.xmas-elf-32 {
+    fill: #1d1d1d;
+}
+.xmas-elf-33 {
+    fill: #75564e;
+}
+.xmas-elf-34 {
+    fill: #c9af96;
+}
+.xmas-elf-35 {
+    fill: #968372;
+}
+.xmas-elf-36 {
+    fill: #ffecd5;
+}
+.xmas-elf-37 {
+    fill: #bcd362;
+}
+.xmas-elf-38 {
+    fill: #ffd346;
+}
+.xmas-elf-39 {
+    fill: #f7a800;
+}
+.xmas-elf-40 {
+    fill: #dce3e4;
+    stroke: #000000;
+    stroke-width: 3;
+    stroke-miterlimit: 10;
+}
+.xmas-elf-41 {
+    fill: #839395;
+}
+.xmas-elf-42 {
+    fill: #90abb2;
+    stroke: #5c6c70;
+    stroke-width: 3;
+    stroke-miterlimit: 10;
+}
+.xmas-elf-43 {
+    opacity: 0.5;
+    fill: #ffffff;
+}
+.xmas-elf-44 {
+    fill: #646464;
+    stroke: #000000;
+    stroke-width: 3;
+    stroke-miterlimit: 10;
+}
+.xmas-elf-45 {
+    fill: #5ea544;
+}
+.xmas-elf-46 {
+    opacity: 0.7;
+    fill: #b9ff99;
+}
+.xmas-elf-47 {
+    fill: #2d6814;
+}
+.xmas-elf-48 {
+    fill: #58efe5;
+    stroke: #00a4d6;
+    stroke-width: 2;
+    stroke-miterlimit: 10;
+}
+.xmas-elf-49 {
+    fill: #555555;
+}
+.xmas-elf-50 {
+    fill: #ff9523;
+}
+.xmas-elf-51 {
+    fill: #933f11;
+}
+.xmas-elf-52 {
+    fill: #252628;
+}
+.xmas-elf-53 {
+    fill: #797b7f;
+}
+.xmas-elf-54 {
+    fill: #fed061;
+}
+.xmas-elf-55 {
+    opacity: 0.4;
+    fill: #ffffff;
+}
+.xmas-elf-56 {
+    fill: #701607;
+}
+.xmas-elf-57 {
+    opacity: 0.9;
+    fill: #ffffff;
+}
+.xmas-elf-58 {
+    opacity: 0.5;
+    fill: #701607;
+}
+.xmas-elf-59 {
+    fill: #3f434b;
+    stroke: #000000;
+    stroke-width: 3;
+    stroke-miterlimit: 10;
+}
+.xmas-elf-60 {
+    fill: #ff8400;
+}
+.xmas-elf-61 {
+    fill: #b24d08;
+}
+.xmas-elf-62 {
+    fill: #ffdc78;
+}
+.xmas-elf-63 {
+    fill: #5d6168;
+}
+.xmas-elf-64 {
+    fill: #ff92ff;
+    stroke: #d647ea;
+    stroke-width: 2;
+    stroke-miterlimit: 10;
+}
+.xmas-elf-65 {
+    fill: #48ffa3;
+    stroke: #07e5ab;
+    stroke-width: 2;
+    stroke-miterlimit: 10;
+}
+.xmas-elf-66 {
+    opacity: 0.4;
+    fill: #ffdc78;
+}
+.xmas-elf-67 {
+    fill: #2d2d32;
+}
+.xmas-elf-68 {
+    fill: #5a5a5a;
+}
+.xmas-elf-69 {
+    opacity: 0.4;
+    fill: #5a5a5a;
+}
+.xmas-elf-70 {
+    fill: #cea95f;
+}
+.xmas-elf-71 {
+    fill: #a56f0f;
+}
+.xmas-elf-72 {
+    fill: #ffb53e;
+}
+.xmas-elf-73 {
+    fill: #e7342e;
+    stroke: #4c0000;
+    stroke-width: 2;
+    stroke-miterlimit: 10;
+}
+.xmas-elf-74 {
+    fill: #820202;
+}
+.xmas-elf-75 {
+    opacity: 0.5;
+    fill: #820202;
+}
+.xmas-elf-76 {
+    fill: #ff6464;
+}
+.xmas-elf-77 {
+    fill: #6f9a45;
+}
+.xmas-elf-78 {
+    fill: #2a6607;
+}
+.xmas-elf-79 {
+    fill: #dce3e4;
+}
+.xmas-elf-80 {
+    fill: #646464;
+}
+.xmas-elf-81 {
+    fill: #a09587;
+}
+.xmas-elf-82 {
+    fill: #f42900;
+}
+.xmas-elf-83 {
+    fill: #75949b;
+    stroke: #1f5159;
+    stroke-width: 2;
+    stroke-miterlimit: 10;
+}
+.xmas-elf-84 {
+    fill: #ffabef;
+    stroke: #962c8c;
+    stroke-width: 4;
+    stroke-miterlimit: 10;
+}
+.xmas-elf-85 {
+    fill: #80d9e8;
+}
+.xmas-elf-86 {
+    fill: #cafaff;
+}
+.xmas-elf-87 {
+    fill: #e46ae2;
+}
+.xmas-elf-88 {
+    fill: #f9d2f3;
+}
+.xmas-elf-89 {
+    fill: #ffabef;
+}
+.xmas-elf-90 {
+    fill: #685f3c;
+}
+.xmas-elf-91 {
+    fill: #af8f51;
+}
+.xmas-elf-92 {
+    fill: #efbd65;
+}
+.xmas-elf-93 {
+    fill: #83d0f5;
+    stroke: #006cc4;
+    stroke-width: 4;
+    stroke-miterlimit: 10;
+}
+.xmas-elf-94 {
+    fill: #0028ff;
+}
+.xmas-elf-95 {
+    fill: #007ac3;
+}
+.xmas-elf-96 {
+    fill: #83d0f5;
+}
+.xmas-elf-97 {
+    fill: #c4c4c4;
+    stroke: #000000;
+    stroke-width: 3;
+    stroke-miterlimit: 10;
+}
+.xmas-elf-98 {
+    fill: #c07e42;
+}
+.xmas-elf-99 {
+    fill: #658b8e;
+    stroke: #000000;
+    stroke-width: 3;
+    stroke-miterlimit: 10;
+}
+.xmas-elf-100 {
+    fill: #3c5a5b;
+}
+.xmas-elf-101 {
+    fill: #8b8e8e;
+}
+.xmas-elf-102 {
+    opacity: 0.3;
+    fill: #66d5d8;
+}
+.xmas-elf-103 {
+    opacity: 0.5;
+    fill: #66d5d8;
+}
+.xmas-elf-104 {
+    fill: #b7c9d9;
+}
+.xmas-elf-105 {
+    fill: #7f5f45;
+}
+.xmas-elf-106 {
+    fill: #dadee5;
+}
+.xmas-elf-107 {
+    fill: #a4dbf8;
+}
+.xmas-elf-108 {
+    opacity: 0.6;
+}
+.xmas-elf-109 {
+    fill: #ffffff;
+    stroke: #000000;
+    stroke-width: 3;
+    stroke-miterlimit: 10;
+}
+.xmas-elf-110 {
+    fill: #606d72;
+}
+.xmas-elf-111 {
+    fill: #5f682a;
+}
+.xmas-elf-112 {
+    fill: #45491d;
+}
+.xmas-elf-113 {
+    opacity: 0.6;
+    fill: #232b1f;
+}
+.xmas-elf-114 {
+    fill: #ffffff;
+    stroke: #1d1d1b;
+    stroke-width: 4;
+    stroke-miterlimit: 10;
+}
+.xmas-elf-115 {
+    fill: #3f4147;
+}
+.xmas-elf-116 {
+    opacity: 0.3;
+    fill: #ad8d76;
+}
+.xmas-elf-117 {
+    opacity: 0.3;
+}
+.xmas-elf-118 {
+    fill: #b7c9d9;
+    stroke: #000000;
+    stroke-width: 3;
+    stroke-miterlimit: 10;
+}
+.xmas-elf-119 {
+    fill: #897c72;
+}
+.xmas-elf-120 {
+    fill: #b27f48;
+}
+.xmas-elf-121 {
+    fill: #ffb565;
+}
+.xmas-elf-122 {
+    fill: #cc935a;
+}
+.xmas-elf-123 {
+    fill: #ce6f11;
+}
+.xmas-elf-124 {
+    opacity: 0.48;
+    fill: #57637c;
+}
+.xmas-elf-125 {
+    fill: #889299;
+}
+.xmas-elf-126 {
+    opacity: 0.4;
+    fill: #4190af;
+}
+.xmas-elf-127 {
+    fill: #232323;
+}
+.xmas-elf-128 {
+    fill: #3e3f42;
+}
+.xmas-elf-129 {
+    fill: #989a9e;
+}
+.xmas-elf-130 {
+    fill: #757575;
+}
+.xmas-elf-131 {
+    opacity: 0.3;
+    fill: #5e3926;
+}
+.xmas-elf-132 {
+    opacity: 0.5;
+    fill: #5e3926;
+}
+.xmas-elf-133 {
+    fill: #527f9e;
+}
+.xmas-elf-134 {
+    opacity: 0.3;
+    fill: #29160f;
+}
+.xmas-elf-135 {
+    fill: #34acff;
+}
+.xmas-elf-136 {
+    opacity: 0.7;
+    fill: #75d6ff;
+}
+.xmas-elf-137 {
+    fill: #75d6ff;
+}
+.xmas-elf-138 {
+    opacity: 0.6;
+    fill: #2d571d;
+}
+.xmas-elf-139 {
+    opacity: 0.5;
+    fill: #ad8d76;
+}
+.xmas-elf-140 {
+    opacity: 0.5;
+    fill: #8fe06e;
+}
+.xmas-elf-141 {
+    fill: #2d571d;
+}
+.xmas-elf-142 {
+    fill: #e7342e;
+    stroke: #770000;
+    stroke-width: 2;
+    stroke-miterlimit: 10;
+}
+.xmas-elf-143 {
+    fill: #ff8585;
+}
+.xmas-elf-144 {
+    opacity: 0.3;
+    fill: #8fe06e;
+}
+.xmas-elf-145 {
+    opacity: 0.6;
+    fill: #b9ff99;
+}
+.xmas-elf-146 {
+    opacity: 0.6;
+    fill: #29160f;
+}
+.xmas-elf-147 {
+    opacity: 0.7;
+    fill: #594843;
+}
+.xmas-elf-148 {
+    fill: #9b9b9b;
+}
+.xmas-elf-149 {
+    fill: #ff871a;
+}
+.xmas-elf-150 {
+    fill: #ffa255;
+}
+.xmas-elf-151 {
+    fill: #ffdb8a;
+}
+.xmas-elf-152 {
+    fill: #00ffd4;
+    stroke: #0d8470;
+    stroke-width: 4;
+    stroke-miterlimit: 10;
+}
+.xmas-elf-153 {
+    fill: #23bba6;
+}
+.xmas-elf-154 {
+    fill: #00ffd4;
+}
+.xmas-elf-155 {
+    fill: #cb1b49;
+    stroke: #000000;
+    stroke-width: 3;
+    stroke-miterlimit: 10;
+}
+.xmas-elf-156 {
+    fill: #6d0022;
+}
+.xmas-elf-157 {
+    fill: #79c659;
+}
+.xmas-elf-158 {
+    fill: #b8ff97;
+}
+.xmas-elf-159 {
+    opacity: 0.6;
+    fill: #2a6607;
+}
+.xmas-elf-160 {
+    fill: #dce3e4;
+    stroke: #1d1d1b;
+    stroke-width: 3;
+    stroke-miterlimit: 10;
+}
+.xmas-elf-161 {
+    fill: #ed7601;
+}
+.xmas-elf-162 {
+    fill: #d64422;
+}
+.xmas-elf-163 {
+    opacity: 0.45;
+}
+.xmas-elf-164 {
+    fill: #b2b2b2;
+}
+.xmas-elf-165 {
+    opacity: 0.5;
+    fill: #b2b2b2;
+}
+.xmas-elf-166 {
+    opacity: 0.2;
+    fill: #ffffff;
+}
+.xmas-elf-167 {
+    opacity: 0.54;
+    fill: #1f3312;
+}
+.xmas-elf-168 {
+    fill: #1f3312;
+}
+.xmas-elf-169 {
+    fill: #b7c9d9;
+    stroke: #231f20;
+    stroke-width: 4;
+    stroke-miterlimit: 10;
+}
+.xmas-elf-170 {
+    fill: #231f20;
+}
+.xmas-elf-171 {
+    opacity: 0.5;
+    fill: #29160f;
+}
+.xmas-elf-172 {
+    fill: #a38d7e;
+    stroke: #000000;
+    stroke-width: 3;
+    stroke-miterlimit: 10;
+}
+.xmas-elf-173 {
+    fill: #fd54a9;
+    stroke: #9e0d5c;
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-miterlimit: 10;
+}
+.xmas-elf-174 {
+    fill: #ffb300;
+    stroke: #9b6402;
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-miterlimit: 10;
+}
+.xmas-elf-175 {
+    fill: #fd54a9;
+    stroke: #9e0d5c;
+    stroke-linejoin: round;
+    stroke-miterlimit: 10;
+}
+.xmas-elf-176 {
+    fill: #ffe379;
+}
+.xmas-elf-177 {
+    opacity: 0.7;
+    fill: #9e0d5c;
+}
+.xmas-elf-178 {
+    fill: #9e0d5c;
+}
+.xmas-elf-179 {
+    opacity: 0.4;
+    fill: #ffabd9;
+}
+.xmas-elf-180 {
+    fill: #ffabd9;
+}
+.xmas-elf-181 {
+    fill: #a38d7e;
+}
+.xmas-elf-182 {
+    fill: #877846;
+}
+.xmas-elf-183 {
+    fill: #4c4530;
+}
+.xmas-elf-184 {
+    opacity: 0.7;
+    fill: #1f3312;
+}
+.xmas-elf-185 {
+    fill: #fee391;
+    stroke: #ff9d00;
+    stroke-width: 4;
+    stroke-miterlimit: 10;
+}
+.xmas-elf-186 {
+    fill: #ffbf3b;
+}
+.xmas-elf-187 {
+    fill: #fee391;
+}
+.xmas-elf-188 {
+    fill: #359d37;
+}
+.xmas-elf-189 {
+    fill: #2c642d;
+}
+.xmas-elf-190 {
+    opacity: 0.5;
+    fill: #2c642d;
+}
+.xmas-elf-191 {
+    fill: #5fe05f;
+}
+.xmas-elf-192 {
+    fill: #ffe9ab;
+}
