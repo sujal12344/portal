@@ -209,6 +209,8 @@ const useTaskCompletionCheck = (): UseQueryResult<TaskState, Error> & {
                 //   { name: 'WEARITEM_1', value: 1 },
                 //   { name: 'LEVELUP', value: 1 } // here it don't follow the pattern and from SC keys it want TASK_LEVELUP_30_REWARD_WEEKLY
                 // ]
+                // below is SC keys
+                // https://staging.wavesducks.com/api/blockchain/addresses/data/3MwFCBSWkWf9JMqmRyN5WEdoF2MCEPUB1Jx?matches=TASK_.*_.*
                 console.log('ROPE task completed:', completedTask);
                 taskName = 'ROPE';
                 taskValue = parseInt(completedTask.name.split('_')[1], 10);
