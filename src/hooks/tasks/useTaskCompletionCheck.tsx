@@ -188,8 +188,31 @@ const useTaskCompletionCheck = (): UseQueryResult<TaskState, Error> & {
                 await waitForNoModal();
             }
 
-            const taskName = completedTask.name.split('_')[0];
-            const taskValue = completedTask.value;
+            let taskName = completedTask.name.split('_')[0];
+            let taskValue = completedTask.value;
+
+            if (taskName.startsWith('ROPE')) {
+                //  since "ROPE" don't follow the pattern, there fore task name is 'ROPE' for ROPE_5, ROPE_10 etc and task value is 5, 10 etc
+                //  newlyCompletedWeekly: Array(14) [
+                //   { name: 'BUY5_1', value: 1 },
+                //   { name: 'BUY20_1', value: 1 },
+                //   { name: 'BUY50_1', value: 1 },
+                //   { name: 'FEEDDUCKLING10_1', value: 1 },
+                //   { name: 'ROPE_5', value: 1 }, // here it don't follow the pattern and from SC keys it want TASK_ROPE_5_REWARD_WEEKLY
+                //   { name: 'ROPE_10', value: 1 }, //here it don't follow the pattern and from SC keys it want TASK_ROPE_10_REWARD_WEEKLY
+                //   { name: 'RECHARGE_1', value: 1 },
+                //   { name: 'REBIRTH_1', value: 1 },
+                //   { name: 'VEGG10000000_1', value: 1 },
+                //   { name: 'REBIRTHTURTLE_1', value: 1 },
+                //   { name: 'REBIRTHCANINE_1', value: 2 },
+                //   { name: 'VEGG500000_1', value: 1 },
+                //   { name: 'WEARITEM_1', value: 1 },
+                //   { name: 'LEVELUP', value: 1 } // here it don't follow the pattern and from SC keys it want TASK_LEVELUP_30_REWARD_WEEKLY
+                // ]
+                console.log('ROPE task completed:', completedTask);
+                taskName = 'ROPE';
+                taskValue = parseInt(completedTask.name.split('_')[1], 10);
+            }
 
             const rewardKey = isDaily
                 ? `TASK_${taskName}_${taskValue}_REWARD_DAILY`
@@ -206,7 +229,7 @@ const useTaskCompletionCheck = (): UseQueryResult<TaskState, Error> & {
                 if (!rewardTasks) return 0;
 
                 const matchedTask = rewardTasks.find((task) => task.key === rewardKey);
-                return matchedTask ? matchedTask.value : 0;
+                return matchedTask ? matchedTask.value : -0; //-0 indicates no reward and helps to debug missing reward cases
             };
 
             const taskReward = await getRewardValue();
