@@ -28,6 +28,8 @@
             "title": "Выберите {{animalType}} для разведения",
             "title_2": "Выберите {{animalType}} для разведения",
             "mutant_title": "Выберите Упрямого Аркимала для разведения",
+            "filter_by_generation": "Фильтр по поколению",
+            "all_generations": "Все поколения",
             "card_button": {
                 "title": "Выберите {{animalType}}",
                 "title_2": "Выберите {{animalType}}",

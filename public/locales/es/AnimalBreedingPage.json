@@ -28,6 +28,8 @@
             "title": "Selecciona un {{animalType}} para la cría",
             "title_2": "Selecciona una {{animalType}} para criar",
             "mutant_title": "Selecciona un Arkimal Obstinado para la cría",
+            "filter_by_generation": "Filtrar por generación",
+            "all_generations": "Todas las generaciones",
             "card_button": {
                 "title": "Selecciona un {{animalType}}",
                 "title_2": "Selecciona una {{animalType}}",
