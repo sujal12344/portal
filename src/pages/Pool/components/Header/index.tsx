@@ -54,12 +54,7 @@ const Header: FC = () => {
                     <h3 className={st.text}>{selectedPool?.name}</h3>
                 </div>
 
-                <Button
-                    className={`${st.button} xmas-color-white`}
-                    color="yellow"
-                    onClick={handleSelectButtonClick}
-                    disabled={!isAuth}
-                >
+                <Button className={st.button} color="yellow" onClick={handleSelectButtonClick}>
                     <Trans ns="PoolPage" i18nKey="header.select" />
                 </Button>
 
