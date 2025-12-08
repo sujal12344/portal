@@ -25,6 +25,7 @@ class ItemImageGenerator {
         'ART-XMISTL',
         'ART-XSOCK',
         'ART-XTREE',
+        'ART-FRZLAKE',
         'ART-CUST-COSM',
         'ART-BONE',
         'ART-BONE1',
