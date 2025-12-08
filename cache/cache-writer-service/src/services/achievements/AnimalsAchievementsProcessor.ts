@@ -199,7 +199,12 @@ abstract class AnimalsAchievementsProcessor {
     };
 
     protected grownFromDuckling = (animal: LocalCacheAnimal): string | undefined => {
-        if ((isGenesis(animal), animal.createdAt < spiceIntegrationTime && this.achievementsPermissison.grownup)) {
+        if (
+            this.achievementsPermissison.grownup &&
+            animal.createdAt < spiceIntegrationTime &&
+            isGenesis(animal) &&
+            animal.grownFrom
+        ) {
             return 'grownup';
         }
     };
