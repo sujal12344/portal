@@ -54,11 +54,10 @@ const TabFarming: FC = () => {
     }
 
     const totalPrice = isMistleToeStaked ? originalPrice * 0.9 : originalPrice;
+    const discount = Math.min(spentCoupons, totalPrice);
+    const mutariumPriceForUser = totalPrice - discount;
 
-    const veggDiscountedPrice = Math.min(spentCoupons, totalPrice);
-    const buyPrice = totalPrice - veggDiscountedPrice;
-
-    const { handleSend, handleBuyAndSend } = useFarmingHandlers(buyPrice);
+    const { handleSend, handleBuyAndSend } = useFarmingHandlers(mutariumPriceForUser);
 
     useEffect(() => {
         const calculateDiffrence = async (_perchPrice: number) => {
@@ -130,9 +129,9 @@ const TabFarming: FC = () => {
                                 >
                                     {userHasMutariums
                                         ? t('farming_tab.button_free_text')
-                                        : t(`farming_tab.${selectFarmingButtonText(buyPrice, veggDiscountedPrice)}`, {
-                                              eggValue: toEggs(buyPrice as integer).toFixed(2),
-                                              vEggsValue: toEggs(veggDiscountedPrice as integer).toFixed(2),
+                                        : t(`farming_tab.${selectFarmingButtonText(mutariumPriceForUser, discount)}`, {
+                                              eggValue: toEggs(mutariumPriceForUser as integer).toFixed(2),
+                                              vEggsValue: toEggs(discount as integer).toFixed(2),
                                           })}
                                     {diffrence !== undefined && (
                                         <span className={st.tooltip}>

@@ -17,6 +17,8 @@ import useDiscountedPrice from '$/hooks/balances/useDiscountedPrice';
 import SelectedButton from '../SelectButton/SelectButton';
 import ShowMutarium from '../ShowMutarium';
 import st from './listMutariums.module.scss';
+import useMistletoe from '$/pages/AnimalPage/hooks/useMistletoe';
+import useAuth from '$/hooks/useAuth';
 
 const ListMutariums: FC = () => {
     const { nftId } = useParams<{ nftId: string }>();
@@ -32,17 +34,22 @@ const ListMutariums: FC = () => {
     const { data: mutariumPrice } = useOracleStaticValue('mutariumFee');
     const { spentCoupons = 0, originalPrice = 0 } = useDiscountedPrice(mutariumPrice as integer | undefined);
 
-    const mutariumSavedAmount = spentCoupons;
-    const mutariumDiscountedPrice = originalPrice - spentCoupons;
-    const mutariumTranslationKey = (() => {
-        if (mutariumDiscountedPrice <= 0 && mutariumSavedAmount > 0) {
+    const { userAddress } = useAuth();
+    const { data: isMistleToeStaked } = useMistletoe(userAddress);
+
+    const totalPrice = isMistleToeStaked ? originalPrice * 0.9 : originalPrice;
+    const discount = Math.min(spentCoupons, totalPrice);
+    const mutariumPriceForUser = totalPrice - discount;
+
+    const getMutariumTranslationKey = () => {
+        if (mutariumPriceForUser === 0 && discount > 0) {
             return 'farming_tab.mutarium.without_mutarium_text_full_discount';
-        } else if (mutariumSavedAmount <= 0 && mutariumDiscountedPrice > 0) {
-            return 'farming_tab.mutarium.without_mutarium_text_no_discount';
-        } else {
+        }
+        if (mutariumPriceForUser > 0 && discount > 0) {
             return 'farming_tab.mutarium.without_mutarium_text_with_discount';
         }
-    })();
+        return 'farming_tab.mutarium.without_mutarium_text_no_discount';
+    };
 
     const [availableMutarium, setAvailableMutarium] = useState<string[]>([]);
     const [selectedValue, setSelectedValue] = useState('');
@@ -90,9 +97,9 @@ const ListMutariums: FC = () => {
                 </Title>
                 {!userHasMutariums && (
                     <p>
-                        {t(mutariumTranslationKey, {
-                            eggValue: toEggs(mutariumDiscountedPrice as integer).toFixed(2),
-                            vEggsValue: toEggs(mutariumSavedAmount as integer).toFixed(2),
+                        {t(getMutariumTranslationKey(), {
+                            eggValue: toEggs(mutariumPriceForUser as integer).toFixed(2),
+                            vEggsValue: toEggs(discount as integer).toFixed(2),
                         })}
                     </p>
                 )}
@@ -114,9 +121,9 @@ const ListMutariums: FC = () => {
 
             {!userHasMutariums && !rebirthMutariums.includes(mutariumColorLetter) && (
                 <p>
-                    {t(mutariumTranslationKey, {
-                        eggValue: toEggs(mutariumDiscountedPrice as integer).toFixed(2),
-                        vEggsValue: toEggs(mutariumSavedAmount as integer).toFixed(2),
+                    {t(getMutariumTranslationKey(), {
+                        eggValue: toEggs(mutariumPriceForUser as integer).toFixed(2),
+                        vEggsValue: toEggs(discount as integer).toFixed(2),
                     })}
                 </p>
             )}

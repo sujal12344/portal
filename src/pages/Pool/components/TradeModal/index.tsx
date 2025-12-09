@@ -8,6 +8,7 @@ import { noop } from '$shared/utils';
 import Button from '$/components/common/Button';
 import Modal from '$/components/common/Modal';
 import Title from '$/components/common/Title';
+import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import { useOnEscapePress } from '$/hooks/useToggleOpen';
 import useTrade from '$/pages/Pool/hooks/useTrade';
@@ -24,6 +25,7 @@ import classes from './TradeModal.module.css';
 type Props = { isOpen: boolean; setIsOpen: (boolean) => void };
 
 const TradeModal: FC<Props> = ({ isOpen, setIsOpen }) => {
+    const { isAuth } = useAuth();
     const { selectedPool } = useContext(BuyWithCryptoContext);
     const closeModal = useEffectiveCallback(() => setIsOpen(false));
     const [baseRate, setBaseRate] = useState(0);
@@ -149,7 +151,12 @@ const TradeModal: FC<Props> = ({ isOpen, setIsOpen }) => {
     const priceImpact = (baseRate / (minimumToReceive / tradeData.fromCount)) * 100 - 100;
 
     return (
-        <Modal isShown={isOpen} onClose={closeModal} className={classes.content} overlayClassName={classes.overlay}>
+        <Modal
+            isShown={isOpen}
+            onClose={closeModal}
+            className={`${classes.content} swal-modal-bg-xmas`}
+            overlayClassName={classes.overlay}
+        >
             <Title className={classes.title}>
                 <Trans ns="PoolPage" i18nKey="trade_modal.title" />
             </Title>
@@ -162,7 +169,7 @@ const TradeModal: FC<Props> = ({ isOpen, setIsOpen }) => {
                 onExchangeFromSelected={handleExchangeFromSelected}
                 onExchangeToSelected={handleExchangeToSelected}
             />
-            <Button className={classes.button} fluid color="default" onClick={onTrade} disabled={disabled}>
+            <Button className={classes.button} fluid color="default" onClick={onTrade} disabled={disabled || !isAuth}>
                 <Trans ns="PoolPage" i18nKey="trade_modal.submit" />
             </Button>
             <Footer

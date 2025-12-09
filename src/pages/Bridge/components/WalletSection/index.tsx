@@ -29,7 +29,12 @@ const WalletSection: React.FC<WalletSectionProps> = ({ from, to, isLoading, onSw
                 <WalletInput logo={from.logo} value={from.address} />
             </div>
             <div className={st.switchButtonContainer}>
-                <Button onClick={onSwitchWallets} shape="rounded" disabled={isLoading} className={st.switchButton}>
+                <Button
+                    onClick={onSwitchWallets}
+                    shape="rounded"
+                    disabled={isLoading}
+                    className={`${st.switchButton} action-button-event`}
+                >
                     ↕
                 </Button>
             </div>

@@ -34,6 +34,8 @@ const spiceIntegrationTime = new Date('2022-10-12T10:08:19.000Z');
  * millesimal: Every 1000th duck (1000th, 2000th, ...)
  * hween23: Duck born on hween 2023
  * xmas23: Duck born on xmas 2023
+ * xmas24: Duck born on xmas 2024
+ * xmas25: Duck born on xmas 2025
  */
 
 abstract class AnimalsAchievementsProcessor {
@@ -197,7 +199,12 @@ abstract class AnimalsAchievementsProcessor {
     };
 
     protected grownFromDuckling = (animal: LocalCacheAnimal): string | undefined => {
-        if ((isGenesis(animal), animal.createdAt < spiceIntegrationTime && this.achievementsPermissison.grownup)) {
+        if (
+            this.achievementsPermissison.grownup &&
+            animal.createdAt < spiceIntegrationTime &&
+            isGenesis(animal) &&
+            animal.grownFrom
+        ) {
             return 'grownup';
         }
     };

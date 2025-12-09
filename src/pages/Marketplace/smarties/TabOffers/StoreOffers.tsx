@@ -67,7 +67,7 @@ const StoreOffers: React.FC = () => {
                     className={cn(st.cosmeticCardsContainer, { [st.fetching]: isUpdating || isFetching })}
                 >
                     {group.map(({ itemType }) => (
-                        <DirectMarketOffer key={itemType} itemType={itemType} />
+                        <DirectMarketOffer key={`${itemType}-${groupName}`} itemType={itemType} />
                     ))}
                 </CardsContainer>
             ))}

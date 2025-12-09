@@ -109,6 +109,8 @@ export const WEARABLE_ITEM_GROUP: Record<`ART-${string}`, DuckConnectionType> = 
     'ART-XMASFOX': 'PET',
     'ART-XMASKRMPS': 'PET',
     'ART-GHOSTY': 'PET',
+    'ART-YETI': 'PET',
+    'ART-GNOME': 'PET',
     'ART-PEACOCKTAIL': 'TAIL',
     'ART-FIRE_TAIL': 'TAIL',
     'ART-EAST_TAIL': 'TAIL',

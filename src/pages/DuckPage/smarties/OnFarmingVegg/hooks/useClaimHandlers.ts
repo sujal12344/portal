@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { useParams } from 'react-router-dom';
+import { useSetRecoilState } from 'recoil';
 
 import Swal from 'sweetalert2';
 import withReactContent from 'sweetalert2-react-content';
@@ -15,6 +16,7 @@ import { authTypeSelector } from '$/store/selectors';
 import showError from '$/utils/showError';
 
 import { getSuccessClaimMessage } from '../config';
+import { duckPageRefetchAtom } from '$/pages/DuckPage/config';
 
 const useOnFarmingVeggHandlers = (): (() => void) => {
     const { nftId } = useParams<{ nftId: string }>();
@@ -26,6 +28,7 @@ const useOnFarmingVeggHandlers = (): (() => void) => {
 
     const authType = useSelector(authTypeSelector);
     const { data: extraFee } = useOracleStaticValue('extraFee');
+    const setTs = useSetRecoilState(duckPageRefetchAtom);
     const { checkTaskCompletion } = useTaskCompletionCheck();
 
     return useEffectiveCallback(async () => {
@@ -38,6 +41,7 @@ const useOnFarmingVeggHandlers = (): (() => void) => {
             );
 
             await waitForTransaction();
+            setTs(Date.now());
             const swal = withReactContent(Swal);
             await swal.fire(getSuccessClaimMessage({ transaction, t }));
 

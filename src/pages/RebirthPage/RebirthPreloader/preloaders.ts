@@ -27,16 +27,13 @@ const mutariumG = artefactService.getStakingItemImage('mutariums', 'G');
 const imgGenesisFeliA = artefactService.getItemImage('FELI-AAAAAAAA-GG');
 const imgGenesisEagleA = artefactService.getItemImage('EAGL-AAAAAAAA-GG');
 
-const ducksPreloaders = [
-    perchG,
-    'https://images.wavesducks.com/api/images/ducks/WWWWWWWP.svg',
-    perchY,
-    'https://wavesducks.com/ducks/duckling.svg',
-    'https://images.wavesducks.com/api/images/ducks/FFFFFFFF.svg',
-    'https://images.wavesducks.com/api/images/ducks/DDDDDDDD.svg',
-    'https://images.wavesducks.com/api/images/ducks/EEEEEEEE.svg',
-    perchB,
-];
+const duckWWWWWWWP = artefactService.getItemImage('DUCK-WWWWWWWP');
+const ducklingImg = artefactService.getItemImage('BABY-DUCKLING');
+const duckFFFFFFFF = artefactService.getItemImage('DUCK-FFFFFFFF');
+const duckDDDDDDDD = artefactService.getItemImage('DUCK-DDDDDDDD');
+const duckEEEEEEEE = artefactService.getItemImage('DUCK-EEEEEEEE');
+
+const ducksPreloaders = [perchG, duckWWWWWWWP, perchY, ducklingImg, duckFFFFFFFF, duckDDDDDDDD, duckEEEEEEEE, perchB];
 
 const turtlesPreloaders = [beachD, beachG, beachR, fireTail, fireSword, feedLimit15Img, candy, feedLimit25Img];
 

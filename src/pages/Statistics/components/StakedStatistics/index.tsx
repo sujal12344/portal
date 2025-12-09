@@ -38,8 +38,8 @@ const StakedStatistics: FC = () => {
 
     return (
         <div className={st.container}>
-            <div className={st.totals}>
-                <div>
+            <div className={`${st.totals} xmas-bg-dark`}>
+                <div className={`xmas-bg-slight-lighter`}>
                     <h6 className={st.h6}>{t('animals.felines')}</h6>
                     <TotalItem title={t('staked.feline.locked')} value={String(stats.feline.global)} />
                     <TotalItem title={t('staked.feline.locked_fp')} value={String(stats.feline.globalFp)} />
@@ -47,7 +47,7 @@ const StakedStatistics: FC = () => {
                         {t('staked.buttons.claim_pete')}
                     </button>
                 </div>
-                <div>
+                <div className={`xmas-bg-slight-lighter`}>
                     <h6 className={st.h6}>{t('animals.eagles')}</h6>
                     <TotalItem title={t('staked.eagle.locked')} value={String(stats.eagle.global)} />
                     <TotalItem title={t('staked.eagle.locked_fp')} value={String(stats.eagle.globalFp)} />
@@ -55,7 +55,7 @@ const StakedStatistics: FC = () => {
                         {t('staked.buttons.claim_puzzle')}
                     </button>
                 </div>
-                <div>
+                <div className={`xmas-bg-slight-lighter`}>
                     <h6 className={st.h6}>{t('animals.canines')}</h6>
                     <TotalItem title={t('staked.canine.locked')} value={String(stats.canine.global)} />
                     <TotalItem title={t('staked.canine.locked_fp')} value={String(stats.canine.globalFp)} />

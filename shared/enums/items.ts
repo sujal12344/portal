@@ -45,6 +45,8 @@ export enum ARTEFACT_TYPE {
     'GFTW' = 'ART-GFTW',
     'GFTR' = 'ART-GFTR',
     'EXPORTED-MANTLE' = 'DUCK-MANTLE-0',
+    'GNOME' = 'ART-GNOME',
+    'FROZENLAKE' = 'ART-FRZLAKE',
 }
 
 export enum ITEM_GROUP_TYPE {

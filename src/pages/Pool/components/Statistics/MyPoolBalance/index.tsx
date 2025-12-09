@@ -71,21 +71,25 @@ const MyPoolBalance: FC<Props> = ({
 
             <div className={st.info}>
                 <div className={st.infoItem}>
-                    <div className={st.infoLabel}>{t('main.my_pool_balance.total_value')}</div>
+                    <div className={`${st.infoLabel} xmas-color-light`}>{t('main.my_pool_balance.total_value')}</div>
                     <div className={st.infoValue}>${shareValue.toFixed(2)}</div>
                 </div>
 
                 <div className={st.infoItem}>
-                    <div className={st.infoLabel}>{t('main.my_pool_balance.share_of_pool')}</div>
+                    <div className={`${st.infoLabel} xmas-color-light`}>{t('main.my_pool_balance.share_of_pool')}</div>
                     <div className={st.infoValue}>{`${(share * 100).toFixed(2)}%` || '-'}</div>
                 </div>
             </div>
 
             <div className={st.actionButton}>
-                <Button className={st.button} color="white" onClick={handleWithdrawButtonClick} disabled={disabled}>
+                <Button
+                    className={`${st.button} xmas-pool-btn`}
+                    onClick={handleWithdrawButtonClick}
+                    disabled={disabled}
+                >
                     <Trans ns="PoolPage" i18nKey="main.my_pool_balance.withdraw" />
                 </Button>
-                <Button className={st.button} color="yellow" onClick={handleDepositButtonClick} disabled={disabled}>
+                <Button className={`${st.button} xmas-pool-btn`} onClick={handleDepositButtonClick} disabled={disabled}>
                     <Trans ns="PoolPage" i18nKey="main.my_pool_balance.deposit" />
                 </Button>
             </div>

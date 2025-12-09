@@ -7,7 +7,6 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { ROUTES } from '$/constants';
 import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
 import { VPerchContext } from '$/hooks/items/useVPerches';
-import { useVPerchPrice } from '$/hooks/items/useVPerches';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import transactionService from '$/services/api/transaction';
@@ -29,7 +28,7 @@ const useVeggFarmingHandlers = (): { handleSend: () => void; handleBuyAndSend: (
     const { t } = useTranslation(['AnimalPage', 'PortfolioPage'], { nsMode: 'fallback' });
     const setTs = useSetRecoilState(duckPageRefetchAtom);
     const { data, data: { assetId, name } = {} } = useDuckDetailsV2(nftId || '');
-    const { data: vPerchPriceInfo } = useVPerchPrice();
+    const { data: vPerchPrice } = useOracleStaticValue('veggPerchFee');
     const { pathname } = useLocation();
     const isDuck = pathname.includes('duck');
 
@@ -68,16 +67,14 @@ const useVeggFarmingHandlers = (): { handleSend: () => void; handleBuyAndSend: (
     });
 
     const handleBuyAndSend = useEffectiveCallback(async () => {
-        if (!vPerchPriceInfo?.price) {
-            return;
-        }
+        if (!vPerchPrice) return;
 
         try {
             const { waitForTransaction } = await transactionService.invokeAuthService(
                 authService.buyVPerch,
                 authType,
                 perchColorLetter,
-                vPerchPriceInfo.price as integer,
+                vPerchPrice,
                 extraFee,
             );
 

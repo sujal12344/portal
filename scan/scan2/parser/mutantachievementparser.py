@@ -9,6 +9,9 @@ class MutantAchievementParser(AchievementParser):
 
 	def parse(self):
 		specialDaysList = [
+			{'name': 'XMAS' , 'start': 1734991200000, 'end': 1735163999000, 'code': "xmas24"}, #DEC 24
+			{'name': 'XMAS' , 'start': 1736114400000, 'end': 1736287199000, 'code': "xmas24"}, #JAN 25 (Orthodox)
+			{'name': 'XMAS' , 'start': 1735599660000, 'end': 1735685940000, 'code': "xmas25"}, #DEC 31 2025 (New Year's Eve)
 		]
 
 		super().parse()

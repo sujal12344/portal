@@ -28,13 +28,12 @@
     font-size: 1.5rem !important;
     line-height: 1 !important;
     background-color: #1e2433 !important;
-    border: 2px solid #3d4a6b !important;
+    border: 2px solid rgba(255, 255, 255, 0.2) !important;
     transition: all 0.2s ease;
     margin-top: 1.5rem;
 
     &:hover:not(:disabled) {
         transform: rotate(180deg);
-        background-color: #2a3447 !important;
     }
 
     &:disabled {

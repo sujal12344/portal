@@ -85,8 +85,10 @@ abstract class CommonAMMPoolService {
         detailsAssets: AssetDetails[],
     ): Promise<Balance[]> => {
         const EGG_ASSET_ID = getAssetID('EGG');
-        const eggBalance = globalBalances.find(({ key }) => key === 'global_' + EGG_ASSET_ID + '_balance').value;
-        const eggWeight = tokenWeights.find(({ key }) => key === 'static_' + EGG_ASSET_ID + '_weight')?.value;
+        const eggBalanceEntry = globalBalances.find(({ key }) => key === 'global_' + EGG_ASSET_ID + '_balance');
+        const eggBalance = eggBalanceEntry?.value ?? 0;
+        const eggWeight = tokenWeights.find(({ key }) => key === 'static_' + EGG_ASSET_ID + '_weight')?.value ?? 0;
+        const eggDecimals = detailsAssets.find((asset) => asset.assetId === EGG_ASSET_ID)?.decimals ?? 8;
         return await Promise.all(
             globalBalances.map(async ({ key, value, address }, index) => {
                 const assetId = key.split('_')[1];
@@ -101,6 +103,26 @@ abstract class CommonAMMPoolService {
                 } catch (e) {
                     const errorMessage = e instanceof Error ? e.message : String(e);
                     console.error(`[AMM] Failed to fetch price for ${assetKey} (${assetId}):`, errorMessage);
+                }
+
+                if ((!usdPrice || usdPrice <= 0) && eggBalance > 0 && eggWeight > 0 && weight && value) {
+                    try {
+                        const derivedPrice = await this.getCalculatePrice(
+                            assetId,
+                            eggWeight,
+                            eggBalance,
+                            weight,
+                            value,
+                            eggDecimals,
+                            decimal,
+                        );
+                        if (!Number.isNaN(derivedPrice) && derivedPrice > 0) {
+                            usdPrice = derivedPrice;
+                        }
+                    } catch (e) {
+                        const errorMessage = e instanceof Error ? e.message : String(e);
+                        console.error(`[AMM] Failed to derive pool price for ${assetKey} (${assetId}):`, errorMessage);
+                    }
                 }
 
                 return {

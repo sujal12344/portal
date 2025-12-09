@@ -572,8 +572,20 @@
         "title": "Easter Tail",
         "description": "Combine this with 4 other parts to give your arkimal a unique farm power bonus"
     },
-    "art_ghosty":{
+    "art_ghosty": {
         "title": "Ghosty",
+        "description": ""
+    },
+    "art_gnome": {
+        "title": "Christmas Gnome",
+        "description": "Christmas Event 2025"
+    },
+    "art_frzlake": {
+        "title": "Frozen Lake",
+        "description": "All ducks in farming gain +1% productivity"
+    },
+    "art_yeti":{
+        "title": "Frost Yeti",
         "description": ""
     },
     "pete": {

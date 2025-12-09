@@ -115,6 +115,7 @@ export const Ducks = {
     WWWWHWTF: { name: 'HWEEN Duck 2024', unique: true },
     WDARKELF: { name: 'Dark Elf', unique: true },
     WWWWZEUS: { name: 'Zeus Duck', unique: true },
+    WPBRDUCK: { name: 'Bearly a Duck', unique: true },
     //do not delete this pleaseeee
     MANTLE: { name: 'Mantle Duck', unique: true },
     A: ['e', 'l', 'o', 'n', 'n', 'o', 'l', 'e'],

@@ -25,13 +25,13 @@ const Statistics: FC = () => {
     return (
         <div className={st.container}>
             <h2 className={st.label}>{t('all_time')}</h2>
-            <div className={st.totals}>
+            <div className={`${st.totals} xmas-bg-dark`}>
                 {totalItemsAllTime.map((totalItems) => {
                     const title = t(
                         `animals.${ANIMAL_TYPE_BY_PREFIX[totalItems.type as ANIMAL_PREFIXES].toLowerCase()}s`,
                     );
                     return (
-                        <div key={totalItems.type}>
+                        <div key={totalItems.type} className="xmas-bg-slight-lighter">
                             <h6 className={st.h6}>{title}</h6>
                             <TotalItem title={t('total_item.rebirths')} value={String(totalItems.rebirthsCount)} />
                             <TotalItem title={t('total_item.hatches')} value={String(totalItems.hatchesCount)} />
@@ -42,13 +42,13 @@ const Statistics: FC = () => {
             </div>
 
             <h2 className={st.label}>{t('last_month')}</h2>
-            <div className={st.totals}>
+            <div className={`${st.totals} xmas-bg-dark`}>
                 {totalItemsLastMonth.map((totalItems) => {
                     const title = t(
                         `animals.${ANIMAL_TYPE_BY_PREFIX[totalItems.type as ANIMAL_PREFIXES].toLowerCase()}s`,
                     );
                     return (
-                        <div key={totalItems.type}>
+                        <div key={totalItems.type} className="xmas-bg-slight-lighter">
                             <h6 className={st.h6}>{title}</h6>
                             <TotalItem title={t('total_item.rebirths')} value={String(totalItems.rebirthsCount)} />
                             <TotalItem title={t('total_item.hatches')} value={String(totalItems.hatchesCount)} />
@@ -57,7 +57,7 @@ const Statistics: FC = () => {
                     );
                 })}
             </div>
-            <div className={st.main}>
+            <div className={`${st.main} xmas-bg-dark`}>
                 <Chart timeSeries={timeSeries} />
             </div>
         </div>
