@@ -32,12 +32,15 @@ import caninesService from '$/services/api/canines';
 import ducksService from '$/services/api/ducks';
 import felinesService from '$/services/api/felines';
 import mutantsService from '$/services/api/mutants';
+import artefactService from '$/services/api/artefact';
+import helperService from '$/services/api/helper';
 
 import st from '../AnimalBreedingPage.module.scss';
 import eaglesService from '$/services/api/eagles';
 import useLastBlock from '$/hooks/blockchain/useLastBlock';
 import { ROUTES } from '$/constants';
 import { generatePath } from 'react-router';
+import { getAddress } from '$shared/domain/constants';
 
 interface State {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -53,7 +56,7 @@ interface Props {
 }
 
 const HatchingBreedingAnimal: FC<Props> = ({ animal, animalType, setClaimedNftsId }) => {
-    const { t } = useTranslation(['AnimalBreedingPage', 'translations'], { nsMode: 'fallback' });
+    const { t } = useTranslation(['AnimalBreedingPage', 'translations', 'ArtefactsTypes'], { nsMode: 'fallback' });
     const animalName = singularize(animalType).toUpperCase();
     const authType = useSelector(authTypeSelector);
     const { data: extraFee } = useOracleStaticValue('extraFee');
@@ -78,39 +81,46 @@ const HatchingBreedingAnimal: FC<Props> = ({ animal, animalType, setClaimedNftsI
         let animalData: AssetDetails & WithRarityParams;
         let animalImage = '';
         let color;
+        let breederDappAddress = '';
         switch (animalName) {
             case AnimalType.DUCKS:
                 authentication = authService.finishDuckBreeding;
                 animalService = ducksService;
                 handleAnimalType = ANIMAL_PREFIXES.DUCK;
                 color = DUCK_COLORS;
+                breederDappAddress = getAddress('DUCK_BREEDER_DAPP');
                 break;
             case AnimalType.TURTLES:
                 authentication = authService.finishBreedTurtleHatching;
                 animalService = turtlesService;
                 handleAnimalType = ANIMAL_PREFIXES.TURTLE;
                 color = TURTLE_COLORS;
+                breederDappAddress = getAddress('TURTLES_BREEDER_DAPP');
                 break;
             case AnimalType.CANINES:
                 animalService = caninesService;
                 handleAnimalType = ANIMAL_PREFIXES.CANI;
                 color = CANINE_COLORS;
+                breederDappAddress = getAddress('CANINES_BREEDER_DAPP');
                 break;
             case AnimalType.FELINES:
                 animalService = felinesService;
                 handleAnimalType = ANIMAL_PREFIXES.FELI;
                 color = FELINE_COLORS;
+                breederDappAddress = getAddress('FELINES_BREEDER_DAPP');
                 break;
             case AnimalType.EAGLES:
                 animalService = eaglesService;
                 handleAnimalType = ANIMAL_PREFIXES.EAGL;
                 color = EAGLE_COLORS;
+                breederDappAddress = getAddress('EAGLES_BREEDER_DAPP');
                 break;
             case AnimalType.MUTANTS:
                 authentication = authService.finishMutantHatching;
                 animalService = mutantsService;
                 handleAnimalType = ANIMAL_PREFIXES.MTNT;
                 color = MUTANT_COLORS;
+                breederDappAddress = getAddress('MUTANTS_BREEDER_DAPP');
                 break;
             default:
                 animalService = null;
@@ -131,6 +141,50 @@ const HatchingBreedingAnimal: FC<Props> = ({ animal, animalType, setClaimedNftsI
             animalImage = animalService.getAnimalImageByAssetId(animalData.assetId);
             showSuccessMessage(t, 'breeding_success_message');
             let diedParents: (NftName | null)[] = [];
+            let bonusItemName: string | undefined = undefined;
+            let bonusItemImg: string | undefined = undefined;
+
+            if (breederDappAddress) {
+                try {
+                    const bonusItemKey = `address_${address}_initTx_${txId}_bonusItem`;
+                    const [bonusItemData] = await helperService.fetchContractDataByKeys(
+                        breederDappAddress,
+                        [bonusItemKey],
+                        { avoidCache: true },
+                    );
+
+                    if (bonusItemData?.value) {
+                        const rawBonusValue = String(bonusItemData.value);
+                        let artefactCode = rawBonusValue;
+
+                        if (!artefactCode.startsWith('ART-')) {
+                            try {
+                                const bonusDetails = await artefactService.fetchOneArtefactDetails(rawBonusValue);
+                                if (bonusDetails?.name) {
+                                    artefactCode = bonusDetails.name;
+                                }
+                            } catch (fetchErr) {
+                                console.error(
+                                    '[Breeding] Error resolving bonus item asset to artefact code:',
+                                    fetchErr,
+                                );
+                            }
+                        }
+
+                        const artefactKey = `${artefactCode.replace(/-/g, '_').toLowerCase()}.title`;
+                        const translatedName = t(artefactKey, {
+                            ns: 'ArtefactsTypes',
+                            defaultValue: artefactCode,
+                        });
+
+                        bonusItemName = translatedName || artefactCode;
+                        bonusItemImg = artefactService.getItemImage(artefactCode);
+                    }
+                } catch (err) {
+                    console.error('[Breeding] Error fetching bonus item:', err);
+                }
+            }
+
             if (animalName === AnimalType.MUTANTS) {
                 const tr = await fetchDetails();
                 diedParents =
@@ -157,6 +211,8 @@ const HatchingBreedingAnimal: FC<Props> = ({ animal, animalType, setClaimedNftsI
                             color={color}
                             description={animalData.description}
                             diedParents={diedParents}
+                            bonusItemName={bonusItemName}
+                            bonusItemImg={bonusItemImg}
                         />
                     ),
                     confirmButtonText: t('check_nft') + ' ' + capitalizedAnimalType,
