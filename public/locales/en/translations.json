@@ -525,6 +525,7 @@
         }
     },
     "animals": {
+        "all": "Animals",
         "ducks": "Ducks",
         "turtles": "Turtles",
         "mutants": "Mutants",

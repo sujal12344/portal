@@ -522,6 +522,7 @@
         }
     },
     "animals": {
+        "all": "Animales",
         "ducks": "Patos",
         "turtles": "Tortugas",
         "mutants": "Mutantes",

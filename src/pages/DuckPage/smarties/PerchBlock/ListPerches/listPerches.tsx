@@ -63,21 +63,21 @@ const ListPerches: FC<ListPerchesProps> = ({ perchesList, perchContext, isVeggFa
     const discount = Math.min(spentCoupons, totalPrice);
     const perchPriceForUser = totalPrice - discount;
 
-    const perchTranslationKey = (() => {
-        if (perchPriceForUser <= 0 && discount > 0) {
+    const getPerchTranslationKey = () => {
+        if (perchPriceForUser === 0 && discount > 0) {
             return 'farming_tab.perch.without_perch_text_full_discount';
-        } else if (perchPriceForUser <= 0 && discount === 0) {
-            return 'farming_tab.perch.without_perch_text_no_discount';
-        } else {
+        }
+        if (perchPriceForUser > 0 && discount > 0) {
             return 'farming_tab.perch.without_perch_text_with_discount';
         }
-    })();
+        return 'farming_tab.perch.without_perch_text_no_discount';
+    };
 
     const userHasNoPerchText = isVeggFarming
         ? t(vPerchTranslationKey, {
               eggValue: toEggs(vPerchPrice as integer).toFixed(2),
           })
-        : t(perchTranslationKey, {
+        : t(getPerchTranslationKey(), {
               eggValue: toEggs(perchPriceForUser as integer).toFixed(2),
               vEggsValue: toEggs(discount as integer).toFixed(2),
           });

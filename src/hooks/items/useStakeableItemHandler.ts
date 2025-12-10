@@ -22,6 +22,7 @@ const useStakeableItemHandler = (artefact: IArtefactV2): (() => Promise<void>) =
     const invalidateQueryCache = useInvalidateQueryCache(
         artefactQueryKey(assetId),
         userWavesBalanceQueryKey(userAddress),
+        ['booster-stats', userAddress],
     );
     const { data: extraFee } = useOracleStaticValue('extraFee');
 
