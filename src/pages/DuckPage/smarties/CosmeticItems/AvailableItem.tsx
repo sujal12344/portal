@@ -32,14 +32,15 @@ const AvailableItem = ({ name, assetId }: Props): JSX.Element => {
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const setTs = useSetRecoilState(duckPageRefetchAtom);
     const { checkTaskCompletion } = useTaskCompletionCheck();
-    const addArtefacts = ['ART-POMP'];
+    const addArtefacts = ['ART-POMP', 'ART-XHAT'];
 
     const selectItem = useEffectiveCallback(async () => {
         try {
             if (addArtefacts.includes(name)) {
+                const itemKey = name.toLowerCase().replace(/-/g, '_');
                 const result = await swal.fire({
-                    title: t('art_pomp.title'),
-                    text: t('art_pomp.warning'),
+                    title: t(`${itemKey}.title`),
+                    text: t(`${itemKey}.warning`),
                     showCancelButton: true,
                     confirmButtonText: t('common.confirm'),
                 });

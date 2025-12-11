@@ -66,7 +66,8 @@
     },
     "art_xhat": {
         "title": "Gorro Navideño",
-        "description": "De un solo uso<br/><br/>Añade un nuevo gen único a tu pato y puede darle una rareza de hasta el 100%. El pato también obtiene un nuevo número y logros renovados. Solo se puede usar en patos estériles. No se puede usar en patos Génesis ni Jackpots."
+        "description": "De un solo uso<br/><br/>Añade un nuevo gen único a tu pato y puede darle una rareza de hasta el 100%. El pato también obtiene un nuevo número y logros renovados. Solo se puede usar en patos estériles. No se puede usar en patos Génesis ni Jackpots.",
+        "warning": "Aplicar este objeto eliminará este pato junto con todos sus objetos y creará uno nuevo. ¿Continuar?"
     },
     "art_cape": {
         "title": "Capa Mágica",

@@ -36,7 +36,7 @@ export const selectTransactionByCode = async ({
     artefact,
 }: TransactionProps) => {
     try {
-        const addArtefacts = ['ART-POMP'];
+        const addArtefacts = ['ART-POMP', 'ART-XHAT'];
         if (!transactionCode) throw new Error('No code was sent');
         const artefactName =
             itemName?.toLowerCase().replaceAll('-', '_') ?? artefact?.name.toLowerCase().replaceAll('-', '_');

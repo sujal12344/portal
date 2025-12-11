@@ -66,7 +66,8 @@
     },
     "art_xhat": {
         "title": "X-mas Hat",
-        "description": "Single-use<br/><br/>Adds a new unique gene to your Duck and can give it a rarity up to 100%. The Duck also gets a new number and refreshed achievements. Can be used only on sterile Ducks. Cannot be used on Genesis Ducks or Jackpots."
+        "description": "Single-use<br/><br/>Adds a new unique gene to your Duck and can give it a rarity up to 100%. The Duck also gets a new number and refreshed achievements. Can be used only on sterile Ducks. Cannot be used on Genesis Ducks or Jackpots.",
+        "warning": "Applying this item will delete this Duck alongside all its items and make a new one. Continue?"
     },
     "art_cape": {
         "title": "Magic Cape",
