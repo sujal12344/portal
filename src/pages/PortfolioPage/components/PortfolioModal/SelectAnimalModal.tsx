@@ -143,7 +143,7 @@ const SelectAnimalModal = (): JSX.Element => {
             );
 
             if (isDuckOnly) {
-                if (itemProperties.name === 'ART-POMP') {
+                if (itemProperties.name === 'ART-POMP' || itemProperties.name === 'ART-XHAT') {
                     return filteredNfts?.filter(
                         (nft) =>
                             ANIMAL_TYPE_BY_PREFIX[nft.type] === AnimalType.DUCKS &&
