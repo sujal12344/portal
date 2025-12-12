@@ -162,8 +162,6 @@ const transactionsRepository = {
             ];
         };
 
-        console.log('Starting NFT creation stats aggregation... and current time is ', new Date().toISOString());
-
         // Run queries separately to ensure index usage (facet doesn't support hints)
         const [allTimeStats, lastMonthStats, last24hStats] = await Promise.all([
             TransactionDetailsModel.aggregate(buildPipeline()).allowDiskUse(true).exec(),
@@ -176,8 +174,6 @@ const transactionsRepository = {
             lastMonth: lastMonthStats,
             last24h: last24hStats,
         };
-
-        console.log('Completed NFT creation stats aggregation. and current time is ', new Date().toISOString());
 
         return stats;
     },
@@ -201,7 +197,6 @@ const transactionsRepository = {
         const lastMonth = new Date(now);
         lastMonth.setMonth(lastMonth.getMonth() - 1);
 
-        console.log('Starting duck interaction stats aggregation... and current time is ', new Date().toISOString());
         // Run separate queries for better index usage (instead of $facet)
         const [
             simpleInteractionsAllTime,
@@ -432,35 +427,6 @@ const transactionsRepository = {
                 .exec(),
         ]);
 
-        console.log(
-            'Completed duck interaction stats aggregation. and current time is ',
-            new Date().toISOString(),
-            'and results:',
-        );
-
-        console.log({
-            allTime: {
-                simpleInteractions: simpleInteractionsAllTime,
-                methodCounts: methodCountsAllTime,
-            },
-            lastMonth: {
-                simpleInteractions: simpleInteractionsLastMonth,
-                methodCounts: methodCountsLastMonth,
-            },
-            last24h: {
-                simpleInteractions: simpleInteractionsLast24h,
-                methodCounts: methodCountsLast24h,
-            },
-        });
-
-        console.log({
-            simpleInteractionsAllTime,
-            methodCountsAllTime,
-            simpleInteractionsLastMonth,
-            methodCountsLastMonth,
-            simpleInteractionsLast24h,
-            methodCountsLast24h,
-        });
         // Return in the same format as before
         return {
             allTime: {
@@ -475,7 +441,7 @@ const transactionsRepository = {
                 simpleInteractions: simpleInteractionsLast24h,
                 methodCounts: methodCountsLast24h,
             },
-        } as any;
+        };
     },
 };
 
