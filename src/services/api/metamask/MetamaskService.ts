@@ -281,6 +281,13 @@ class MetaMaskService extends EventEmitter {
     }
 
     public async addToken(token: string | null, address: string, decimals: number) {
+        if (!address) {
+            console.warn(
+                '[MetaMaskService] addToken called without token contract address, skipping wallet_watchAsset',
+            );
+            return;
+        }
+
         await this.ethereum.request({
             method: 'wallet_watchAsset',
             params: {
@@ -300,11 +307,19 @@ class MetaMaskService extends EventEmitter {
         if (!this.web3) {
             throw new Error('Metamask is not installed');
         }
+
+        if (!this.user?.address) {
+            console.warn('[MetaMaskService] getUserBalance called without user address, skipping');
+            return;
+        }
+
+        const userAddress = this.user.address;
+
         const balances = Object.keys(assets).map(async (token) => {
             const balance =
                 token === 'UNIT0'
-                    ? fromWei(await this.web3!.getBalance(this.user.address), 'ether')
-                    : await this.getBalance(assets[token]);
+                    ? fromWei(await this.web3!.getBalance(userAddress), 'ether')
+                    : await this.getBalance(assets[token], userAddress);
 
             const decimals = token === 'UNIT0' ? 0 : ETH_DECIMALS[token];
             return { token, amount: Number(balance) / Math.pow(10, decimals) };
@@ -313,7 +328,7 @@ class MetaMaskService extends EventEmitter {
         this.emit('balanceUpdated', this.userBalance);
     }
 
-    private async getBalance(tokenAddress: string) {
+    private async getBalance(tokenAddress: string, userAddress: string) {
         try {
             let tokenContract = this.contractCache.get(tokenAddress);
             if (!tokenContract) {
@@ -321,7 +336,7 @@ class MetaMaskService extends EventEmitter {
                 tokenContract = new Contract(ERC_20 as AbiItem[], tokenAddress, { provider: window.ethereum });
                 this.contractCache.set(tokenAddress, tokenContract);
             }
-            const balance = await tokenContract.methods.balanceOf(this.user.address).call();
+            const balance = await tokenContract.methods.balanceOf(userAddress).call();
             return balance;
         } catch (error) {
             console.error('Error fetching token balance:', error);

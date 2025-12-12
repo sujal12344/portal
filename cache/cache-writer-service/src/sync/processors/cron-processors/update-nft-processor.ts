@@ -38,6 +38,7 @@ const MUTANT_BREEDING_DAPP_ADDRESS = configService.getValue('MUTANT_BREEDING_DAP
 const CANINES_BREEDER_DAPP_ADDRESS = configService.getValue('CANINES_BREEDER_DAPP_ADDRESS');
 const FELINES_BREEDER_DAPP_ADDRESS = configService.getValue('FELINES_BREEDER_DAPP_ADDRESS');
 const EAGLES_BREEDER_DAPP_ADDRESS = configService.getValue('EAGLES_BREEDER_DAPP_ADDRESS');
+const LOOT_BOXES_DAPP_ADDRESS = configService.getValue('LOOT_BOXES_DAPP_ADDRESS');
 
 function getAssetId(str) {
     const regex = /^asset_(.*?)_children$/;
@@ -68,6 +69,17 @@ async function processNftsWithNoProps() {
 }
 
 async function processAnimal({ animal, repository, lastIssuedNumber }) {
+    // Blacklist malformed non-ART NFTs issued by Loot boxes / artifacts dApp from animal props processing
+    if (animal.issuer === LOOT_BOXES_DAPP_ADDRESS && !animal.name.startsWith('ART-')) {
+        console.error(
+            `[NFT][update-nft-processor] Skipping non-ART NFT from Loot boxes dApp: ${animal.assetId} (${animal.name})`,
+        );
+        return {
+            name: animal.name,
+            assetId: animal.assetId,
+        };
+    }
+
     if (isMutant({ name: animal.name })) {
         const genesTemplate = normalizeFunc(animal.description);
         const color = getDuckColor(animal.description);

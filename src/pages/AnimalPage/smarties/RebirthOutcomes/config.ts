@@ -39,6 +39,16 @@ const fireTail = artefactService.getItemImage('ART-FIRE_TAIL');
 const mirror = artefactService.getItemImage('ART-MIRROR');
 const imgGenesis = staticsService.get('REBIRTH_OUTCOMES', 'GENESIS'); // genesis Ducks
 const imgGenesisTurtle = staticsService.get('REBIRTH_OUTCOMES', 'GENESIS_TURTLE');
+const imgPhoenix = staticsService.get('REBIRTH_OUTCOMES', 'PHOENIX');
+const imgGeneArtefact = staticsService.get('REBIRTH_OUTCOMES', 'GENE_ARTEFACT');
+const fireArmour = staticsService.get('REBIRTH_OUTCOMES', 'ART_FIRE_ARMOUR');
+const roboduckArtefactImg = staticsService.get('REBIRTH_OUTCOMES', 'ROBODUCK');
+const snakeArtefactImg = staticsService.get('REBIRTH_OUTCOMES', 'SNAKE');
+const katanaArtefactImg = staticsService.get('REBIRTH_OUTCOMES', 'KATANA');
+const crownArtefactImg = staticsService.get('REBIRTH_OUTCOMES', 'CROWN');
+const scepterArtefactImg = staticsService.get('REBIRTH_OUTCOMES', 'SCEPTER');
+const builtbodyArtefactImg = staticsService.get('REBIRTH_OUTCOMES', 'BUILT_BODY');
+const canineCpnImg = artefactService.getItemImage('ART-CANCPN');
 const vPerchR = artefactService.getStakingItemImage('vperches', 'R');
 const vPerchG = artefactService.getStakingItemImage('vperches', 'G');
 const vPerchB = artefactService.getStakingItemImage('vperches', 'B');
@@ -66,113 +76,182 @@ const garageD = artefactService.getStakingItemImage('garages', 'D');
 
 const rebirthOutcomesDucks: OutcomesProps[] = [
     {
-        title: 'perch',
-        img: compoundedPerches,
-        chance: '40%',
+        title: 'phoenix',
+        img: imgPhoenix,
+        chance: '0.3%',
     },
     {
-        title: 'genesis_duck',
-        img: imgGenesis,
-        chance: '5%',
+        title: 'gene_artefact',
+        img: imgGeneArtefact,
+        chance: '3%',
+        code: 'ART-GENE',
     },
     {
-        title: 'genesis_turtle',
-        img: imgGenesisTurtle,
-        chance: '5%',
-    },
-    {
-        title: 'art_free_gene',
-        img: freeGene,
-        chance: '2%',
-    },
-    {
-        title: 'art_fix_gene',
-        img: fixGene,
-        chance: '2%',
+        title: 'art_fire_armour',
+        img: fireArmour,
+        chance: '4%',
+        code: 'ART-FIRE_ARMOUR',
     },
     {
         title: 'feed_5',
         img: feedLimit5Img,
-        chance: '10%',
+        chance: '2.5%',
+        code: 'ART-FEED5',
     },
     {
         title: 'feed_10',
         img: feedLimit10Img,
-        chance: '7%',
+        chance: '3.5%',
+        code: 'ART-FEED10',
     },
     {
         title: 'feed_15',
         img: feedLimit15Img,
-        chance: '3%',
+        chance: '4%',
+        code: 'ART-FEED15',
     },
     {
         title: 'feed_20',
         img: feedLimit20Img,
-        chance: '3%',
+        chance: '3.5%',
+        code: 'ART-FEED20',
     },
     {
         title: 'feed_25',
         img: feedLimit25Img,
-        chance: '2%',
+        chance: '2.5%',
+        code: 'ART-FEED25',
     },
     {
         title: 'feed_50',
         img: feedLimit50Img,
-        chance: '2%',
+        chance: '2.5%',
+        code: 'ART-FEED50',
     },
     {
         title: 'feed_100',
         img: feedLimit100Img,
+        chance: '1.5%',
+        code: 'ART-FEED100',
+    },
+    {
+        title: 'genesis',
+        img: imgGenesis,
+        chance: '4%',
+    },
+    {
+        title: 'art_crown',
+        img: crownArtefactImg,
+        chance: '1%',
+        code: 'ART-CROWN',
+    },
+    {
+        title: 'art_builtbody',
+        img: builtbodyArtefactImg,
+        chance: '6%',
+        code: 'ART-BUILTBODY',
+    },
+    {
+        title: 'art_snake',
+        img: snakeArtefactImg,
+        chance: '2%',
+        code: 'ART-SNAKE',
+    },
+    {
+        title: 'art_roboduck',
+        img: roboduckArtefactImg,
+        chance: '2.5%',
+        code: 'ART-ROBODUCK',
+    },
+    {
+        title: 'art_katana',
+        img: katanaArtefactImg,
+        chance: '8%',
+        code: 'ART-KATANA',
+    },
+    {
+        title: 'art_scepter',
+        img: scepterArtefactImg,
+        chance: '3%',
+        code: 'ART-SCEPTER',
+    },
+    {
+        title: 'art_mutarium_d',
+        img: mutariumDImg,
+        chance: '9%',
+        code: 'ART-MUTARIUM-D',
+    },
+    {
+        title: 'art_mutarium_g',
+        img: mutariumGImg,
+        chance: '1.5%',
+        code: 'ART-MUTARIUM-G',
+    },
+    {
+        title: 'art_fixgene',
+        img: fixGene,
+        chance: '3%',
+        code: 'ART-FIXGENE',
+    },
+    {
+        title: 'art_mirror',
+        img: mirror,
+        chance: '1.5%',
+        code: 'ART-MIRROR',
+    },
+    {
+        title: 'genesis_eagle',
+        img: genesisEagles,
+        chance: '1.5%',
+    },
+    {
+        title: 'art_caninecpn',
+        img: canineCpnImg,
+        chance: '3.5%',
+        code: 'ART-CANCPN',
+    },
+    {
+        title: 'genesis_turtle',
+        img: imgGenesisTurtle,
         chance: '2%',
     },
     {
         title: 'duckling',
+        img: 'ducks/ducklings/duckling-1.svg',
+        chance: '14.5%',
+        level: 10,
+    },
+    {
+        title: 'duckling',
         img: 'ducks/ducklings/duckling-2.svg',
-        chance: '4%',
+        chance: '9%',
         level: 20,
     },
     {
         title: 'duckling',
         img: 'ducks/ducklings/duckling-3.svg',
-        chance: '5%',
+        chance: '6%',
         level: 40,
     },
     {
-        title: 'art_potion',
-        img: potion,
-        chance: '2%',
-    },
-    {
-        title: 'art_mutarium_d',
-        img: mutariumDImg,
-        chance: '3%',
-    },
-    {
-        title: 'art_mutarium_g',
-        img: mutariumGImg,
-        chance: '3%',
+        title: 'duckling',
+        img: 'ducks/ducklings/duckling-3.svg',
+        chance: '5%',
+        level: 60,
     },
 ];
 const rebirthOutcomesTurtles: OutcomesProps[] = [
     {
-        title: 'beach',
-        img: compoundedBeaches,
-        chance: '20%',
-    },
-    {
-        title: 'perch',
-        img: compoundedPerches,
-        chance: '8%',
-    },
-    {
         title: 'art_mutarium_d',
         img: mutariumDImg,
         chance: '4%',
+        code: 'ART-MUTARIUM-D',
     },
     {
         title: 'art_mutarium_g',
         img: mutariumGImg,
         chance: '8%',
+        code: 'ART-MUTARIUM-G',
     },
     {
         title: 'genesis_duck',
@@ -188,59 +267,64 @@ const rebirthOutcomesTurtles: OutcomesProps[] = [
         title: 'art_free_gene',
         img: freeGene,
         chance: '2%',
+        code: 'ART-FREEGENE',
     },
     {
         title: 'feed_5',
         img: feedLimit5Img,
         chance: '2%',
+        code: 'ART-FEED5',
     },
     {
         title: 'feed_10',
         img: feedLimit10Img,
         chance: '20%',
+        code: 'ART-FEED10',
     },
     {
         title: 'feed_15',
         img: feedLimit15Img,
         chance: '2%',
+        code: 'ART-FEED15',
     },
     {
         title: 'feed_20',
         img: feedLimit20Img,
         chance: '2%',
+        code: 'ART-FEED20',
     },
     {
         title: 'feed_25',
         img: feedLimit25Img,
         chance: '2%',
+        code: 'ART-FEED25',
     },
     {
         title: 'feed_50',
         img: feedLimit50Img,
         chance: '2%',
+        code: 'ART-FEED50',
     },
     {
         title: 'feed_100',
         img: feedLimit100Img,
         chance: '8%',
+        code: 'ART-FEED100',
     },
     {
         title: 'art_fire_shield',
         img: fireShield,
         chance: '4%',
+        code: 'ART-FIRE_SHIELD',
     },
     {
         title: 'art_fire_tail',
         img: fireTail,
         chance: '4%',
+        code: 'ART-FIRE_TAIL',
     },
 ];
 const rebirthOutcomesCanines: OutcomesProps[] = [
-    {
-        title: 'docking',
-        img: compoundedDockings,
-        chance: '40%',
-    },
     {
         title: 'genesis_canine',
         img: genesisCanines,
@@ -255,46 +339,55 @@ const rebirthOutcomesCanines: OutcomesProps[] = [
         title: 'art_free_gene',
         img: freeGene,
         chance: '2%',
+        code: 'ART-FREEGENE',
     },
     {
         title: 'art_fix_gene',
         img: fixGene,
         chance: '2%',
+        code: 'ART-FIXGENE',
     },
     {
         title: 'feed_5',
         img: feedLimit5Img,
         chance: '10%',
+        code: 'ART-FEED5',
     },
     {
         title: 'feed_10',
         img: feedLimit10Img,
         chance: '7%',
+        code: 'ART-FEED10',
     },
     {
         title: 'feed_15',
         img: feedLimit15Img,
         chance: '3%',
+        code: 'ART-FEED15',
     },
     {
         title: 'feed_20',
         img: feedLimit20Img,
         chance: '3%',
+        code: 'ART-FEED20',
     },
     {
         title: 'feed_25',
         img: feedLimit25Img,
         chance: '2%',
+        code: 'ART-FEED25',
     },
     {
         title: 'feed_50',
         img: feedLimit50Img,
         chance: '2%',
+        code: 'ART-FEED50',
     },
     {
         title: 'feed_100',
         img: feedLimit100Img,
         chance: '2%',
+        code: 'ART-FEED100',
     },
     {
         title: 'duckling',
@@ -312,24 +405,22 @@ const rebirthOutcomesCanines: OutcomesProps[] = [
         title: 'art_potion',
         img: potion,
         chance: '2%',
+        code: 'ART-POTION',
     },
     {
         title: 'art_mutarium_d',
         img: mutariumDImg,
         chance: '3%',
+        code: 'ART-MUTARIUM-D',
     },
     {
         title: 'art_mutarium_g',
         img: mutariumGImg,
         chance: '3%',
+        code: 'ART-MUTARIUM-G',
     },
 ];
 const rebirthOutcomesFelines: OutcomesProps[] = [
-    {
-        title: 'battleground',
-        img: compoundedBattlegrounds,
-        chance: '40%',
-    },
     {
         title: 'genesis_feline',
         img: genesisFelines,
@@ -345,51 +436,61 @@ const rebirthOutcomesFelines: OutcomesProps[] = [
         title: 'art_free_gene',
         img: freeGene,
         chance: '2%',
+        code: 'ART-FREEGENE',
     },
     {
         title: 'art_fix_gene',
         img: fixGene,
         chance: '2%',
+        code: 'ART-FIXGENE',
     },
     {
         title: 'feed_5',
         img: feedLimit5Img,
         chance: '10%',
+        code: 'ART-FEED5',
     },
     {
         title: 'feed_10',
         img: feedLimit10Img,
         chance: '7%',
+        code: 'ART-FEED10',
     },
     {
         title: 'feed_15',
         img: feedLimit15Img,
         chance: '3%',
+        code: 'ART-FEED15',
     },
     {
         title: 'feed_20',
         img: feedLimit20Img,
         chance: '3%',
+        code: 'ART-FEED20',
     },
     {
         title: 'feed_25',
         img: feedLimit25Img,
         chance: '2%',
+        code: 'ART-FEED25',
     },
     {
         title: 'feed_50',
         img: feedLimit50Img,
         chance: '2%',
+        code: 'ART-FEED50',
     },
     {
         title: 'feed_100',
         img: feedLimit100Img,
         chance: '2%',
+        code: 'ART-FEED100',
     },
     {
         title: 'feed_500',
         img: feedLimit500Img,
         chance: '2%',
+        code: 'ART-FEED500',
     },
     {
         title: 'duckling',
@@ -407,11 +508,13 @@ const rebirthOutcomesFelines: OutcomesProps[] = [
         title: 'art_mutarium_d',
         img: mutariumDImg,
         chance: '3%',
+        code: 'ART-MUTARIUM-D',
     },
     {
         title: 'art_mutarium_g',
         img: mutariumGImg,
         chance: '3%',
+        code: 'ART-MUTARIUM-G',
     },
 ];
 
@@ -429,40 +532,34 @@ const rebirthOutcomesEagles: OutcomesProps[] = [
         size: 'big',
     },
     {
-        title: 'garage',
-        img: compoundedGarages,
-        chance: '40%',
-    },
-    {
         title: 'art_mutarium_d',
         img: mutariumDImg,
         chance: '5%',
+        code: 'ART-MUTARIUM-D',
     },
     {
         title: 'art_mutarium_g',
         img: mutariumGImg,
         chance: '5%',
+        code: 'ART-MUTARIUM-G',
     },
     {
         title: 'art_fix_gene',
         img: fixGene,
         chance: '4%',
+        code: 'ART-FIXGENE',
     },
     {
         title: 'art_free_gene',
         img: freeGene,
         chance: '4%',
-    },
-    {
-        title: 'vperch',
-        img: compoundedPerches,
-        chance: '1%',
-        size: 'big',
+        code: 'ART-FREEGENE',
     },
     {
         title: 'art_mirror',
         img: mirror,
         chance: '1%',
+        code: 'ART-MIRROR',
     },
 ];
 

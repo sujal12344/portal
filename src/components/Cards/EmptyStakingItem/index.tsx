@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 
 import { ANIMAL_PROPERTIES } from '$shared/constants';
 import { AnimalType } from '$shared/types/animals';
-import { singularize } from '$shared/utils';
 
 import Title from '$/components/common/Title';
 import { getStakingItemUrl } from '$/utils/cards';
@@ -19,7 +18,6 @@ interface IProps {
     num?: number;
     animalType: AnimalType;
     isSingular?: boolean;
-    singularizeOpt?: boolean;
     footerText?: string;
     cardClassName?: string;
     isAuth?: boolean;
@@ -33,7 +31,6 @@ const EmptyStakingItem: FC<IProps> = ({
     num,
     animalType,
     isSingular = true,
-    singularizeOpt = true,
     footerText,
     cardClassName,
     isAuth,
@@ -43,12 +40,10 @@ const EmptyStakingItem: FC<IProps> = ({
     const animalName = animalType.toLowerCase();
     const animalProperties = ANIMAL_PROPERTIES[animalType];
 
-    const stakingItem = isSingular
-        ? singularize(animalProperties?.stakingItem as string, singularizeOpt)
-        : animalProperties?.stakingItem;
+    const stakingItemKey = animalProperties?.stakingItem;
 
-    const itemName = t(`${stakingItem}.name`);
-    const itemDescription = t(`${stakingItem}.put_${animalName}`);
+    const itemName = t(`${stakingItemKey}.name`);
+    const itemDescription = t(`${stakingItemKey}.put_${animalName}`);
 
     const bgColor = animalProperties?.colors[color];
 
@@ -56,11 +51,11 @@ const EmptyStakingItem: FC<IProps> = ({
         <Card
             background={`#${bgColor}`}
             cover={
-                <img src={getStakingItemUrl(color, animalType)} alt={t(`${stakingItem}.select_${animalName}_alt`)} />
+                <img src={getStakingItemUrl(color, animalType)} alt={t(`${stakingItemKey}.select_${animalName}_alt`)} />
             }
             footer={{
                 hidden: hideFooter,
-                text: footerText ?? t(`${stakingItem}.select_${animalName}`),
+                text: footerText ?? t(`${stakingItemKey}.select_${animalName}`),
                 buttonClassName: st[getTextColorForBackground(animalType)],
                 disabled,
             }}

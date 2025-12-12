@@ -45,6 +45,7 @@ const DUCK_BREEDER_DAPP_ADDRESS = configService.getValue('DUCK_BREEDER_DAPP_ADDR
 const TURTLES_BREEDER_DAPP_ADDRESS = configService.getValue('TURTLES_BREEDER_DAPP_ADDRESS');
 const BREEDING_BABY_DUCKS_DAPP_ADDRESS = configService.getValue('BREEDING_BABY_DUCKS_DAPP_ADDRESS');
 const MUTANT_BREEDING_DAPP_ADDRESS = configService.getValue('MUTANT_BREEDING_DAPP_ADDRESS');
+const LOOT_BOXES_DAPP_ADDRESS = configService.getValue('LOOT_BOXES_DAPP_ADDRESS');
 
 const ducksAchievementsProcessor = DucksAchievementsProcessor.getInstance();
 const turtlesAchievementsProcessor = TurtlesAchievementsProcessor.getInstance();
@@ -73,6 +74,12 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
         originTransactionId,
     });
     await nftsRepository.setOwner(assetId, owner);
+
+    // Blacklist malformed non-ART NFTs issued by Loot boxes / artefacts dApp from animal processing
+    if (issuer === LOOT_BOXES_DAPP_ADDRESS && !name.startsWith('ART-')) {
+        console.error(`[NFT][createNewNft] Skipping non-ART NFT from Loot boxes dApp: ${assetId} (${name})`);
+        return;
+    }
 
     if (isDuck({ name })) {
         const { breederDappAddress, animal } = adaptAnimalRepository(type as AnimalPrefixes);
