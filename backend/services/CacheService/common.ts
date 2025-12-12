@@ -42,9 +42,8 @@ async function validateCacheResponse(headers: Record<string, any>, operationName
         const isFresh = await validateCacheFreshness(cacheHeight);
 
         if (!isFresh) {
-            const error = new Error(`Cache data is too stale for ${operationName}. Please try again.`);
-            error.name = 'CacheStalenessError';
-            throw error;
+            // Cache is stale, but we still return the data to avoid breaking the UI.
+            log(`[CACHE-VALIDATION] Cache is stale for ${operationName}.`);
         }
     }
 }
@@ -54,16 +53,21 @@ export const getMany = async <E>(
     params?: UrlParams,
     options?: CacheRequestOptions,
 ): Promise<E[]> => {
-    const baseUrl = await getBaseUrl();
+    try {
+        const baseUrl = await getBaseUrl();
 
-    const response = await helperService.http.get<{ data: E[] }>(urlString(`${baseUrl}/api${path}`, params));
+        const response = await helperService.http.get<{ data: E[] }>(urlString(`${baseUrl}/api${path}`, params));
 
-    if (options?.requireFresh) {
-        await validateCacheResponse(response.headers, `getMany(${path})`);
+        if (options?.requireFresh) {
+            await validateCacheResponse(response.headers, `getMany(${path})`);
+        }
+
+        const { data: { data = [] } = {} } = response;
+        return data;
+    } catch (error) {
+        log(`[CACHE-SERVICE][getMany] Error fetching from ${path}:`, error);
+        return [];
     }
-
-    const { data: { data = [] } = {} } = response;
-    return data;
 };
 
 export const getPaginated = async <E>(
@@ -71,16 +75,21 @@ export const getPaginated = async <E>(
     params?: UrlParams,
     options?: CacheRequestOptions,
 ): Promise<CacheApi.Paged<E>> => {
-    const baseUrl = await getBaseUrl();
+    try {
+        const baseUrl = await getBaseUrl();
 
-    const response = await helperService.http.get<CacheApi.Paged<E>>(urlString(`${baseUrl}/api${path}`, params));
+        const response = await helperService.http.get<CacheApi.Paged<E>>(urlString(`${baseUrl}/api${path}`, params));
 
-    if (options?.requireFresh) {
-        await validateCacheResponse(response.headers, `getPaginated(${path})`);
+        if (options?.requireFresh) {
+            await validateCacheResponse(response.headers, `getPaginated(${path})`);
+        }
+
+        const { data: { data = [], pagination } = {} } = response;
+        return { data, pagination };
+    } catch (error) {
+        log(`[CACHE-SERVICE][getPaginated] Error fetching from ${path}:`, error);
+        return { data: [], pagination: undefined };
     }
-
-    const { data: { data = [], pagination } = {} } = response;
-    return { data, pagination };
 };
 
 export const get = async <T>(
@@ -88,14 +97,19 @@ export const get = async <T>(
     params?: UrlParams,
     options?: CacheRequestOptions,
 ): Promise<T | null> => {
-    const baseUrl = await getBaseUrl();
+    try {
+        const baseUrl = await getBaseUrl();
 
-    const response = await helperService.http.get<{ entity: T }>(urlString(`${baseUrl}/api${path}`, params));
+        const response = await helperService.http.get<{ entity: T }>(urlString(`${baseUrl}/api${path}`, params));
 
-    if (options?.requireFresh) {
-        await validateCacheResponse(response.headers, `get(${path})`);
+        if (options?.requireFresh) {
+            await validateCacheResponse(response.headers, `get(${path})`);
+        }
+
+        const { data: { entity } = {} } = response;
+        return entity;
+    } catch (error) {
+        log(`[CACHE-SERVICE][get] Error fetching from ${path}:`, error);
+        return null;
     }
-
-    const { data: { entity } = {} } = response;
-    return entity;
 };

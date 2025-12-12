@@ -170,6 +170,12 @@
         "select_duck": "Select a Duck",
         "select_duck_alt": "Empty perch with a color"
     },
+    "perches": {
+        "name": "Perch",
+        "put_duck": "Put a Duck in it to farm EGG",
+        "select_duck": "Select a Duck",
+        "select_duck_alt": "Empty perch with a color"
+    },
     "vperch": {
         "name": "VPerch",
         "put_duck": "Put a Duck in it to farm vEGG",
@@ -182,11 +188,29 @@
         "select_turtle": "Select a Turtle",
         "select_turtle_alt": "Empty beach with a color"
     },
+    "beaches": {
+        "name": "Beach",
+        "put_turtle": "Put a Turtle in it to farm SPICE",
+        "select_turtle": "Select a Turtle",
+        "select_turtle_alt": "Empty beach with a color"
+    },
     "mutarium": {
         "name": "Mutarium",
         "put_mutant": "Put a Mutant in it to farm tokens",
         "select_mutant": "Select a Mutant",
         "select_mutant_alt": "Empty mutarium with a color"
+    },
+    "mutariums": {
+        "name": "Mutarium",
+        "put_mutant": "Put a Mutant in it to farm tokens",
+        "select_mutant": "Select a Mutant",
+        "select_mutant_alt": "Empty mutarium with a color"
+    },
+    "dockings": {
+        "name": "Docking",
+        "put_canine": "Put a Canine in it to farm WAVES",
+        "select_canine": "Select a Canine",
+        "select_canine_alt": "Empty docking with a color"
     },
     "docking": {
         "name": "Docking",
@@ -199,6 +223,18 @@
         "put_feline": "Put a Feline in it to farm PETE",
         "select_feline": "Select a Feline",
         "select_feline_alt": "Empty battleground with a color"
+    },
+    "battlegrounds": {
+        "name": "Battleground",
+        "put_feline": "Put a Feline in it to farm PETE",
+        "select_feline": "Select a Feline",
+        "select_feline_alt": "Empty battleground with a color"
+    },
+    "garage": {
+        "name": "Garage",
+        "put_eagle": "Put an Eagle in it to farm PUZZLE",
+        "select_eagle": "Select an Eagle",
+        "select_eagle_alt": "Empty garage with a color"
     },
     "garages": {
         "name": "Garage",

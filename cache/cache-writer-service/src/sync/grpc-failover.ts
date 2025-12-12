@@ -33,6 +33,28 @@ interface EndpointHealth {
     successfulConnections: number;
 }
 
+// Global handler for gRPC-related unhandled rejections.
+// Some internal promises in @grpc/grpc-js / waves-grpc-services-client can reject with
+// "Channel has been shut down" during normal failover; we don't want these to crash the process or spam logs as unhandled rejections.
+let grpcFailoverUnhandledHookInstalled = false;
+
+if (!grpcFailoverUnhandledHookInstalled) {
+    grpcFailoverUnhandledHookInstalled = true;
+    process.on('unhandledRejection', (reason: any) => {
+        const message =
+            typeof reason === 'string'
+                ? reason
+                : reason?.message || (typeof reason?.toString === 'function' ? reason.toString() : '');
+
+        if (message && message.includes('Channel has been shut down')) {
+            // Expected during endpoint switches
+            return;
+        }
+
+        console.error('[GrpcFailover] Unhandled rejection:', reason);
+    });
+}
+
 export class GrpcFailoverManager {
     private config: FailoverConfig;
     private currentUrlIndex = 0;
@@ -464,19 +486,40 @@ export class GrpcFailoverManager {
                 try {
                     await this.listener.stop();
                 } catch (err: any) {
-                    // Ignore "Channel has been shut down" - expected when connection is already dead
                     if (!err?.message?.includes('Channel has been shut down')) {
                         console.warn(`[${this.config.label}] Error stopping old listener:`, err);
                     }
                 }
                 this.listener = null;
+
+                // Wait for gRPC channel to fully shut down before creating new connection
+                await new Promise((r) => setTimeout(r, 500));
             }
 
             // Attempt new connection
             this.firstDataReceived = false;
-            this.listener = await this.startConnection(url, from);
+            console.info(`[${this.config.label}] Starting new connection to ${url} from height ${from}...`);
+
+            try {
+                this.listener = await this.startConnection(url, from);
+            } catch (connErr: any) {
+                if (connErr?.message?.includes('Channel has been shut down')) {
+                    console.warn(
+                        `[${this.config.label}] Channel shutdown error during connection, retrying after delay...`,
+                    );
+                    await new Promise((r) => setTimeout(r, 1000));
+                    this.listener = await this.startConnection(url, from);
+                } else {
+                    throw connErr;
+                }
+            }
             this.reconnectAttempts = 0;
-            console.info(`[${this.config.label}] Reconnected successfully to ${url} from height ${from}`);
+            console.info(
+                `[${this.config.label}] Reconnected successfully to ${url} from height ${from}, listener created and started`,
+            );
+            console.info(
+                `[${this.config.label}] Listener status: ${this.listener?.getStatus ? this.listener.getStatus() : 'N/A'}`,
+            );
             this.startHeartbeat();
         } catch (error: any) {
             // Check if height exceeds blockchain stop retrying and provide diagnostics
@@ -516,11 +559,42 @@ export class GrpcFailoverManager {
     }
 
     private startConnection(url: string, from: number): Promise<IUpdatesListener> {
+        console.info(`[${this.config.label}] Creating new stream connection from height ${from}`);
+        let callbackInvocationCount = 0;
+        const connectionStartTime = Date.now();
+        let silentStreamTimer: NodeJS.Timeout | null = null;
+
         const wrappedOnData = async (value: BlockchainUpdated) => {
+            callbackInvocationCount++;
+
+            // Clear silent stream timer on first callback
+            if (silentStreamTimer && callbackInvocationCount === 1) {
+                clearTimeout(silentStreamTimer);
+                silentStreamTimer = null;
+                console.info(`[${this.config.label}] Stream is delivering data - silent failure timer cancelled`);
+            }
+
+            if (value.update !== 'append') {
+                console.log(
+                    `[${this.config.label}] Received non-append update: ${value.update} @${value.height} (callback #${callbackInvocationCount})`,
+                );
+            } else {
+                // Log first few appends after connection to confirm stream is working
+                if (callbackInvocationCount <= 5 || callbackInvocationCount % 100 === 0) {
+                    const elapsedSinceConnection = Date.now() - connectionStartTime;
+                    console.info(
+                        `[${this.config.label}] onData callback #${callbackInvocationCount}: APPEND @${value.height} (${elapsedSinceConnection}ms since connection)`,
+                    );
+                }
+            }
+
             // Consider endpoint "healthy" only after receiving a real block append
             if (value.update === 'append') {
                 this.lastDataReceived = Date.now();
                 if (!this.firstDataReceived) {
+                    console.info(
+                        `[${this.config.label}] First APPEND received @${value.height} after connection (${Date.now() - connectionStartTime}ms)`,
+                    );
                     this.firstDataReceived = true;
                     this.recordEndpointSuccess(url);
                 }
@@ -542,7 +616,7 @@ export class GrpcFailoverManager {
             }
         };
 
-        return BlockchainUpdates.builder()
+        const streamPromise = BlockchainUpdates.builder()
             .label(this.config.label)
             .buAddress(url)
             .logLevel(this.config.logLevel)
@@ -551,6 +625,24 @@ export class GrpcFailoverManager {
             .from(from)
             .build()
             .start();
+
+        // Monitor if the stream actually starts calling onData within reasonable time if not, force a reconnection to different endpoint
+        silentStreamTimer = setTimeout(() => {
+            if (callbackInvocationCount === 0 && !this.isReconnecting) {
+                console.error(
+                    `[${this.config.label}] SILENT STREAM FAILURE DETECTED: Stream connected but onData never called after 30s`,
+                );
+
+                this.stopHeartbeat();
+
+                // Record endpoint failure and trigger reconnect
+                this.recordEndpointFailure(url);
+                const resumeFrom = Math.max(this.lastHeight - 3, 0);
+                void this.reconnect(resumeFrom);
+            }
+        }, 30000);
+
+        return streamPromise;
     }
 
     async start(from: number): Promise<IUpdatesListener> {

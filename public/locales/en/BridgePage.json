@@ -32,7 +32,8 @@
         "insufficient_funds": "Insufficient funds for this transaction",
         "validation_error": "Transaction validation failed: {{error}}",
         "network_error": "Network error occurred, please try again",
-        "unknown_error": "An error occurred: {{error}}"
+        "unknown_error": "An error occurred: {{error}}",
+        "address_required": "Address must be specified. Please connect your wallet"
     },
     "tx_input": {
         "title": "Something went wrong?",

@@ -192,11 +192,15 @@ const UnitTokenSwap: React.FC = () => {
             showSuccessMessage(t, 'messages.network_switched');
         }
 
-        if (ethAddress !== metamaskAddress) {
-            setEthAddress(metamaskAddress);
+        const effectiveEthAddress = metamaskAddress || ethAddress;
+        if (!effectiveEthAddress || !wavesAddress) {
+            showErrorMessage(t, 'messages.address_required');
+            return;
         }
 
-        const effectiveEthAddress = metamaskAddress || ethAddress;
+        if (ethAddress !== metamaskAddress && metamaskAddress) {
+            setEthAddress(metamaskAddress);
+        }
 
         setTxHash('');
         if (to.name === 'Metamask') {

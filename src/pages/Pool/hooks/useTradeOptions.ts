@@ -58,7 +58,7 @@ export const useTradeOptions = ({ amm }: TradeOptions): { pending: boolean; opti
 
     useEffect(() => {
         fetch();
-    }, [fetch, authAddress, turnPendingOff, turnPendingOn, amm]);
+    }, [fetch, authAddress, turnPendingOff, turnPendingOn, amm, balances]);
 
     return { pending, options, refetch: fetch };
 };

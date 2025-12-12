@@ -32,7 +32,8 @@
         "insufficient_funds": "Fondos insuficientes para esta transacción",
         "validation_error": "Error de validación de transacción: {{error}}",
         "network_error": "Error de red, intenta de nuevo",
-        "unknown_error": "Ocurrió un error: {{error}}"
+        "unknown_error": "Ocurrió un error: {{error}}",
+        "address_required": "La dirección debe ser especificada. Por favor conecte su cartera"
     },
     "tx_input": {
         "title": "¿Algo ha ido mal?",
