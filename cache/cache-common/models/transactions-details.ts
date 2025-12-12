@@ -94,6 +94,10 @@ const transactionDetailsSchema = new Schema<TransactionDetails>({
     height: { type: Types.Number, index: true },
 });
 
+// Compound index for NFT creation query performance
+transactionDetailsSchema.index({ 'invoke.functionName': 1, 'sender': 1, 'invoke.dApp': 1 });
+transactionDetailsSchema.index({ 'timestamp': -1, 'invoke.functionName': 1 });
+
 const TransactionDetailsModel = model<TransactionDetails>(
     'TransactionDetails',
     transactionDetailsSchema,

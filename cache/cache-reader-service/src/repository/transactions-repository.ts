@@ -112,22 +112,26 @@ const transactionsRepository = {
         };
 
         const buildPipeline = (timestampFilter?: Date) => {
-            const matchStage: any = { ...baseMatch };
+            // Match with actual field paths for index usage
+            const matchStage: any = {
+                'invoke.functionName': baseMatch.functionName,
+            };
             if (timestampFilter) {
                 matchStage.timestamp = { $gte: timestampFilter };
             }
 
             return [
+                // Match FIRST - uses indexes, filters 3.9M down to ~50-100K
+                {
+                    $match: matchStage,
+                },
+                // Project AFTER filtering
                 {
                     $project: {
                         functionName: '$invoke.functionName',
                         dApp: '$invoke.dApp',
                         sender: '$sender',
-                        timestamp: 1,
                     },
-                },
-                {
-                    $match: matchStage,
                 },
                 {
                     $group: {
@@ -158,33 +162,32 @@ const transactionsRepository = {
             ];
         };
 
-        const [stats] = await TransactionDetailsModel.aggregate([
-            {
-                $facet: {
-                    allTime: buildPipeline(),
-                    lastMonth: buildPipeline(lastMonth),
-                    last24h: buildPipeline(last24h),
-                },
-            },
-            {
-                $project: {
-                    _id: 0,
-                    allTime: 1,
-                    lastMonth: 1,
-                    last24h: 1,
-                },
-            },
-        ]).exec();
+        console.log('Starting NFT creation stats aggregation... and current time is ', new Date().toISOString());
+
+        // Run queries separately to ensure index usage (facet doesn't support hints)
+        const [allTimeStats, lastMonthStats, last24hStats] = await Promise.all([
+            TransactionDetailsModel.aggregate(buildPipeline()).allowDiskUse(true).exec(),
+            TransactionDetailsModel.aggregate(buildPipeline(lastMonth)).allowDiskUse(true).exec(),
+            TransactionDetailsModel.aggregate(buildPipeline(last24h)).allowDiskUse(true).exec(),
+        ]);
+
+        const stats = {
+            allTime: allTimeStats,
+            lastMonth: lastMonthStats,
+            last24h: last24hStats,
+        };
+
+        console.log('Completed NFT creation stats aggregation. and current time is ', new Date().toISOString());
 
         return stats;
     },
 
     async getInteractionStats(): Promise<{
-        alltime: {
+        allTime: {
             simpleInteractions: { dApp: string; count: number }[];
             methodCounts: { dApp: string; functionName: string; count: number }[];
         };
-        lastmonth: {
+        lastMonth: {
             simpleInteractions: { dApp: string; count: number }[];
             methodCounts: { dApp: string; functionName: string; count: number }[];
         };
@@ -198,227 +201,281 @@ const transactionsRepository = {
         const lastMonth = new Date(now);
         lastMonth.setMonth(lastMonth.getMonth() - 1);
 
-        return TransactionDetailsModel.aggregate([
-            {
-                $facet: {
-                    simpleInteractionsAllTime: [
-                        {
-                            $match: {
-                                'invoke.dApp': {
-                                    $in: [
-                                        DUCK_INCUBATOR_DAPP_ADDRESS,
-                                        DUCK_BREEDER_DAPP_ADDRESS,
-                                        DUCK_FARMING_DAPP_ADDRESS,
-                                        DUCK_REBIRTH_DAPP_ADDRESS,
-                                        MEGA_DUCK_HOUSE_DAPP_ADDRESS,
-                                        DUCK_HOUSE_DAPP_ADDRESS,
-                                        RENT_DAPP_ADDRESS,
-                                    ],
-                                },
-                            },
+        console.log('Starting duck interaction stats aggregation... and current time is ', new Date().toISOString());
+        // Run separate queries for better index usage (instead of $facet)
+        const [
+            simpleInteractionsAllTime,
+            methodCountsAllTime,
+            simpleInteractionsLastMonth,
+            methodCountsLastMonth,
+            simpleInteractionsLast24h,
+            methodCountsLast24h,
+        ] = await Promise.all([
+            // Simple interactions - all time
+            TransactionDetailsModel.aggregate([
+                {
+                    $match: {
+                        'invoke.dApp': {
+                            $in: [
+                                DUCK_INCUBATOR_DAPP_ADDRESS,
+                                DUCK_BREEDER_DAPP_ADDRESS,
+                                DUCK_FARMING_DAPP_ADDRESS,
+                                DUCK_REBIRTH_DAPP_ADDRESS,
+                                MEGA_DUCK_HOUSE_DAPP_ADDRESS,
+                                DUCK_HOUSE_DAPP_ADDRESS,
+                                RENT_DAPP_ADDRESS,
+                            ],
                         },
-                        { $group: { _id: '$invoke.dApp', count: { $sum: 1 } } },
-                        { $project: { _id: 0, dApp: '$_id', count: 1 } },
-                    ],
-                    methodCountsAllTime: [
-                        {
-                            $match: {
-                                $or: [
-                                    {
-                                        'invoke.dApp': NEW_HUNT_DAPP_ADDRESS,
-                                        'invoke.functionName': { $in: ['lockDuck', 'buyAccessItemAndLockDuck'] },
-                                    },
-                                    {
-                                        'invoke.dApp': MANTLE_DAPP_ADDRESS,
-                                        'invoke.functionName': 'putOnArtefact',
-                                    },
-                                    {
-                                        'invoke.dApp': WEARABLES_DAPP_ADDRESS,
-                                        'invoke.functionName': 'wearItemToDuck',
-                                    },
-                                ],
-                            },
-                        },
-                        {
-                            $lookup: {
-                                from: 'duck-props',
-                                localField: 'invoke.payments.0.assetId',
-                                foreignField: 'assetId',
-                                as: 'matchingProps',
-                            },
-                        },
-                        {
-                            $match: {
-                                $or: [
-                                    { 'invoke.dApp': WEARABLES_DAPP_ADDRESS, 'matchingProps.0': { $exists: true } },
-                                    { 'invoke.dApp': { $ne: WEARABLES_DAPP_ADDRESS } },
-                                ],
-                            },
-                        },
-                        {
-                            $group: {
-                                _id: { dApp: '$invoke.dApp', functionName: '$invoke.functionName' },
-                                count: { $sum: 1 },
-                            },
-                        },
-                        {
-                            $project: { _id: 0, dApp: '$_id.dApp', functionName: '$_id.functionName', count: 1 },
-                        },
-                    ],
-
-                    simpleInteractionsLastMonth: [
-                        {
-                            $match: {
-                                'timestamp': { $gte: lastMonth },
-                                'invoke.dApp': {
-                                    $in: [
-                                        DUCK_INCUBATOR_DAPP_ADDRESS,
-                                        DUCK_BREEDER_DAPP_ADDRESS,
-                                        DUCK_FARMING_DAPP_ADDRESS,
-                                        DUCK_REBIRTH_DAPP_ADDRESS,
-                                        MEGA_DUCK_HOUSE_DAPP_ADDRESS,
-                                        DUCK_HOUSE_DAPP_ADDRESS,
-                                        RENT_DAPP_ADDRESS,
-                                    ],
-                                },
-                            },
-                        },
-                        { $group: { _id: '$invoke.dApp', count: { $sum: 1 } } },
-                        { $project: { _id: 0, dApp: '$_id', count: 1 } },
-                    ],
-                    methodCountsLastMonth: [
-                        {
-                            $match: {
-                                timestamp: { $gte: lastMonth },
-                                $or: [
-                                    {
-                                        'invoke.dApp': NEW_HUNT_DAPP_ADDRESS,
-                                        'invoke.functionName': { $in: ['lockDuck', 'buyAccessItemAndLockDuck'] },
-                                    },
-                                    {
-                                        'invoke.dApp': MANTLE_DAPP_ADDRESS,
-                                        'invoke.functionName': 'putOnArtefact',
-                                    },
-                                    {
-                                        'invoke.dApp': WEARABLES_DAPP_ADDRESS,
-                                        'invoke.functionName': 'wearItemToDuck',
-                                    },
-                                ],
-                            },
-                        },
-                        {
-                            $lookup: {
-                                from: 'duck-props',
-                                localField: 'invoke.payments.0.assetId',
-                                foreignField: 'assetId',
-                                as: 'matchingProps',
-                            },
-                        },
-                        {
-                            $match: {
-                                $or: [
-                                    { 'invoke.dApp': WEARABLES_DAPP_ADDRESS, 'matchingProps.0': { $exists: true } },
-                                    { 'invoke.dApp': { $ne: WEARABLES_DAPP_ADDRESS } },
-                                ],
-                            },
-                        },
-                        {
-                            $group: {
-                                _id: { dApp: '$invoke.dApp', functionName: '$invoke.functionName' },
-                                count: { $sum: 1 },
-                            },
-                        },
-                        {
-                            $project: { _id: 0, dApp: '$_id.dApp', functionName: '$_id.functionName', count: 1 },
-                        },
-                    ],
-
-                    simpleInteractionsLast24h: [
-                        {
-                            $match: {
-                                'timestamp': { $gte: last24h },
-                                'invoke.dApp': {
-                                    $in: [
-                                        DUCK_INCUBATOR_DAPP_ADDRESS,
-                                        DUCK_BREEDER_DAPP_ADDRESS,
-                                        DUCK_FARMING_DAPP_ADDRESS,
-                                        DUCK_REBIRTH_DAPP_ADDRESS,
-                                        MEGA_DUCK_HOUSE_DAPP_ADDRESS,
-                                        DUCK_HOUSE_DAPP_ADDRESS,
-                                        RENT_DAPP_ADDRESS,
-                                    ],
-                                },
-                            },
-                        },
-                        { $group: { _id: '$invoke.dApp', count: { $sum: 1 } } },
-                        { $project: { _id: 0, dApp: '$_id', count: 1 } },
-                    ],
-                    methodCountsLast24h: [
-                        {
-                            $match: {
-                                timestamp: { $gte: last24h },
-                                $or: [
-                                    {
-                                        'invoke.dApp': NEW_HUNT_DAPP_ADDRESS,
-                                        'invoke.functionName': { $in: ['lockDuck', 'buyAccessItemAndLockDuck'] },
-                                    },
-                                    {
-                                        'invoke.dApp': MANTLE_DAPP_ADDRESS,
-                                        'invoke.functionName': 'putOnArtefact',
-                                    },
-                                    {
-                                        'invoke.dApp': WEARABLES_DAPP_ADDRESS,
-                                        'invoke.functionName': 'wearItemToDuck',
-                                    },
-                                ],
-                            },
-                        },
-                        {
-                            $lookup: {
-                                from: 'duck-props',
-                                localField: 'invoke.payments.0.assetId',
-                                foreignField: 'assetId',
-                                as: 'matchingProps',
-                            },
-                        },
-                        {
-                            $match: {
-                                $or: [
-                                    { 'invoke.dApp': WEARABLES_DAPP_ADDRESS, 'matchingProps.0': { $exists: true } },
-                                    { 'invoke.dApp': { $ne: WEARABLES_DAPP_ADDRESS } },
-                                ],
-                            },
-                        },
-                        {
-                            $group: {
-                                _id: { dApp: '$invoke.dApp', functionName: '$invoke.functionName' },
-                                count: { $sum: 1 },
-                            },
-                        },
-                        {
-                            $project: { _id: 0, dApp: '$_id.dApp', functionName: '$_id.functionName', count: 1 },
-                        },
-                    ],
-                },
-            },
-            {
-                $project: {
-                    _id: 0,
-                    allTime: {
-                        simpleInteractions: '$simpleInteractionsAllTime',
-                        methodCounts: '$methodCountsAllTime',
-                    },
-                    lastMonth: {
-                        simpleInteractions: '$simpleInteractionsLastMonth',
-                        methodCounts: '$methodCountsLastMonth',
-                    },
-                    last24h: {
-                        simpleInteractions: '$simpleInteractionsLast24h',
-                        methodCounts: '$methodCountsLast24h',
                     },
                 },
+                { $group: { _id: '$invoke.dApp', count: { $sum: 1 } } },
+                { $project: { _id: 0, dApp: '$_id', count: 1 } },
+            ])
+                .allowDiskUse(true)
+                .exec(),
+
+            // Method counts - all time
+            TransactionDetailsModel.aggregate([
+                {
+                    $match: {
+                        $or: [
+                            {
+                                'invoke.dApp': NEW_HUNT_DAPP_ADDRESS,
+                                'invoke.functionName': { $in: ['lockDuck', 'buyAccessItemAndLockDuck'] },
+                            },
+                            {
+                                'invoke.dApp': MANTLE_DAPP_ADDRESS,
+                                'invoke.functionName': 'putOnArtefact',
+                            },
+                            {
+                                'invoke.dApp': WEARABLES_DAPP_ADDRESS,
+                                'invoke.functionName': 'wearItemToDuck',
+                            },
+                        ],
+                    },
+                },
+                {
+                    $lookup: {
+                        from: 'duck-props',
+                        localField: 'invoke.payments.0.assetId',
+                        foreignField: 'assetId',
+                        as: 'matchingProps',
+                    },
+                },
+                {
+                    $match: {
+                        $or: [
+                            { 'invoke.dApp': WEARABLES_DAPP_ADDRESS, 'matchingProps.0': { $exists: true } },
+                            { 'invoke.dApp': { $ne: WEARABLES_DAPP_ADDRESS } },
+                        ],
+                    },
+                },
+                {
+                    $group: {
+                        _id: { dApp: '$invoke.dApp', functionName: '$invoke.functionName' },
+                        count: { $sum: 1 },
+                    },
+                },
+                {
+                    $project: { _id: 0, dApp: '$_id.dApp', functionName: '$_id.functionName', count: 1 },
+                },
+            ])
+                .allowDiskUse(true)
+                .exec(),
+
+            // Simple interactions - last month
+            TransactionDetailsModel.aggregate([
+                {
+                    $match: {
+                        'timestamp': { $gte: lastMonth },
+                        'invoke.dApp': {
+                            $in: [
+                                DUCK_INCUBATOR_DAPP_ADDRESS,
+                                DUCK_BREEDER_DAPP_ADDRESS,
+                                DUCK_FARMING_DAPP_ADDRESS,
+                                DUCK_REBIRTH_DAPP_ADDRESS,
+                                MEGA_DUCK_HOUSE_DAPP_ADDRESS,
+                                DUCK_HOUSE_DAPP_ADDRESS,
+                                RENT_DAPP_ADDRESS,
+                            ],
+                        },
+                    },
+                },
+                { $group: { _id: '$invoke.dApp', count: { $sum: 1 } } },
+                { $project: { _id: 0, dApp: '$_id', count: 1 } },
+            ])
+                .allowDiskUse(true)
+                .exec(),
+
+            // Method counts - last month
+            TransactionDetailsModel.aggregate([
+                {
+                    $match: {
+                        timestamp: { $gte: lastMonth },
+                        $or: [
+                            {
+                                'invoke.dApp': NEW_HUNT_DAPP_ADDRESS,
+                                'invoke.functionName': { $in: ['lockDuck', 'buyAccessItemAndLockDuck'] },
+                            },
+                            {
+                                'invoke.dApp': MANTLE_DAPP_ADDRESS,
+                                'invoke.functionName': 'putOnArtefact',
+                            },
+                            {
+                                'invoke.dApp': WEARABLES_DAPP_ADDRESS,
+                                'invoke.functionName': 'wearItemToDuck',
+                            },
+                        ],
+                    },
+                },
+                {
+                    $lookup: {
+                        from: 'duck-props',
+                        localField: 'invoke.payments.0.assetId',
+                        foreignField: 'assetId',
+                        as: 'matchingProps',
+                    },
+                },
+                {
+                    $match: {
+                        $or: [
+                            { 'invoke.dApp': WEARABLES_DAPP_ADDRESS, 'matchingProps.0': { $exists: true } },
+                            { 'invoke.dApp': { $ne: WEARABLES_DAPP_ADDRESS } },
+                        ],
+                    },
+                },
+                {
+                    $group: {
+                        _id: { dApp: '$invoke.dApp', functionName: '$invoke.functionName' },
+                        count: { $sum: 1 },
+                    },
+                },
+                {
+                    $project: { _id: 0, dApp: '$_id.dApp', functionName: '$_id.functionName', count: 1 },
+                },
+            ])
+                .allowDiskUse(true)
+                .exec(),
+
+            // Simple interactions - last 24h
+            TransactionDetailsModel.aggregate([
+                {
+                    $match: {
+                        'timestamp': { $gte: last24h },
+                        'invoke.dApp': {
+                            $in: [
+                                DUCK_INCUBATOR_DAPP_ADDRESS,
+                                DUCK_BREEDER_DAPP_ADDRESS,
+                                DUCK_FARMING_DAPP_ADDRESS,
+                                DUCK_REBIRTH_DAPP_ADDRESS,
+                                MEGA_DUCK_HOUSE_DAPP_ADDRESS,
+                                DUCK_HOUSE_DAPP_ADDRESS,
+                                RENT_DAPP_ADDRESS,
+                            ],
+                        },
+                    },
+                },
+                { $group: { _id: '$invoke.dApp', count: { $sum: 1 } } },
+                { $project: { _id: 0, dApp: '$_id', count: 1 } },
+            ])
+                .allowDiskUse(true)
+                .exec(),
+
+            // Method counts - last 24h
+            TransactionDetailsModel.aggregate([
+                {
+                    $match: {
+                        timestamp: { $gte: last24h },
+                        $or: [
+                            {
+                                'invoke.dApp': NEW_HUNT_DAPP_ADDRESS,
+                                'invoke.functionName': { $in: ['lockDuck', 'buyAccessItemAndLockDuck'] },
+                            },
+                            {
+                                'invoke.dApp': MANTLE_DAPP_ADDRESS,
+                                'invoke.functionName': 'putOnArtefact',
+                            },
+                            {
+                                'invoke.dApp': WEARABLES_DAPP_ADDRESS,
+                                'invoke.functionName': 'wearItemToDuck',
+                            },
+                        ],
+                    },
+                },
+                {
+                    $lookup: {
+                        from: 'duck-props',
+                        localField: 'invoke.payments.0.assetId',
+                        foreignField: 'assetId',
+                        as: 'matchingProps',
+                    },
+                },
+                {
+                    $match: {
+                        $or: [
+                            { 'invoke.dApp': WEARABLES_DAPP_ADDRESS, 'matchingProps.0': { $exists: true } },
+                            { 'invoke.dApp': { $ne: WEARABLES_DAPP_ADDRESS } },
+                        ],
+                    },
+                },
+                {
+                    $group: {
+                        _id: { dApp: '$invoke.dApp', functionName: '$invoke.functionName' },
+                        count: { $sum: 1 },
+                    },
+                },
+                {
+                    $project: { _id: 0, dApp: '$_id.dApp', functionName: '$_id.functionName', count: 1 },
+                },
+            ])
+                .allowDiskUse(true)
+                .exec(),
+        ]);
+
+        console.log(
+            'Completed duck interaction stats aggregation. and current time is ',
+            new Date().toISOString(),
+            'and results:',
+        );
+
+        console.log({
+            allTime: {
+                simpleInteractions: simpleInteractionsAllTime,
+                methodCounts: methodCountsAllTime,
             },
-        ]).exec() as any;
+            lastMonth: {
+                simpleInteractions: simpleInteractionsLastMonth,
+                methodCounts: methodCountsLastMonth,
+            },
+            last24h: {
+                simpleInteractions: simpleInteractionsLast24h,
+                methodCounts: methodCountsLast24h,
+            },
+        });
+
+        console.log({
+            simpleInteractionsAllTime,
+            methodCountsAllTime,
+            simpleInteractionsLastMonth,
+            methodCountsLastMonth,
+            simpleInteractionsLast24h,
+            methodCountsLast24h,
+        });
+        // Return in the same format as before
+        return {
+            allTime: {
+                simpleInteractions: simpleInteractionsAllTime,
+                methodCounts: methodCountsAllTime,
+            },
+            lastMonth: {
+                simpleInteractions: simpleInteractionsLastMonth,
+                methodCounts: methodCountsLastMonth,
+            },
+            last24h: {
+                simpleInteractions: simpleInteractionsLast24h,
+                methodCounts: methodCountsLast24h,
+            },
+        } as any;
     },
 };
 

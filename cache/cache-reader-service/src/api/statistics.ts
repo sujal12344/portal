@@ -96,8 +96,8 @@ statisticsRouter.get('/statistics/wallets/nfts-creation', async (req, res) => {
 statisticsRouter.get('/statistics/ducks/interactions', async (req, res) => {
     return apiEntityResolver(async () => {
         const data = await transactionsRepository.getInteractionStats();
-
-        return { entity: data[0] };
+        console.log('Duck interaction stats fetched at ', new Date().toISOString(), 'data:', data);
+        return { entity: data };
     }, res);
 });
 
