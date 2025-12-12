@@ -92,7 +92,7 @@ const Ranking: FC = () => {
         <div className={st.container}>
             <h2 className={st.label}>{t('experience_ranking.title')}</h2>
 
-            <div className={st.table}>
+            <div className={`${st.table} ranking-table-event`}>
                 {loading && <Spinner>{t('common.loading')}</Spinner>}
                 {error && <div className={st.noData}>{t('experience_ranking.error')}</div>}
                 {!loading && !error && rankingData.length > 0 && (

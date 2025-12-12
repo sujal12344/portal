@@ -62,9 +62,9 @@ const NftsCreationsStatistics: FC = () => {
             />
             <p className={st.infoText}>{t('hint.nfts_creations')}</p>
             <h2 className={st.label}>{title}</h2>
-            <div className={st.totals}>
+            <div className={`${st.totals} xmas-bg-dark`}>
                 {paginatedDapps.map(([dAppKey, items]) => (
-                    <div key={dAppKey}>
+                    <div key={dAppKey} className="xmas-bg-slight-lighter">
                         <h6 className={st.h6}>{formatDappTitle(dAppKey)}</h6>
                         {items.map((item) => (
                             <TotalItem key={item.functionName} title={item.functionName} value={String(item.count)} />

@@ -47,9 +47,9 @@ const InteractionsStatistics: FC = () => {
         <div className={st.container}>
             <StatisticsFilters placeholder="Search dApps" filterByTimePeriod />
             <h2 className={st.label}>{title}</h2>
-            <div className={st.totals}>
+            <div className={`${st.totals} xmas-bg-dark`}>
                 {itemList.map((item) => (
-                    <div key={item.dApp}>
+                    <div key={item.dApp} className="xmas-bg-slight-lighter">
                         <TotalItem key={item.dApp} title={formatDappTitle(item.dAppName)} value={String(item.count)} />
                     </div>
                 ))}
