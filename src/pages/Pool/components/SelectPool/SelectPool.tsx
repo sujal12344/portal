@@ -41,11 +41,11 @@ const SelectPool: FC<Props> = ({ isOpen, setIsOpen, pools }) => {
     };
 
     useEffect(() => {
-        if (defaultAddress) {
+        if (defaultAddress && !selectedPool) {
             selectToken(defaultAddress);
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [selectedPool]);
+    }, [defaultAddress, pools]);
 
     return (
         <Modal

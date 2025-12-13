@@ -213,6 +213,10 @@
             "art_xtree": {
                 "title": "X-mas Tree",
                 "description": "All Ducks in farm have +3% of productivity"
+            },
+            "art_frzlake": {
+                "title": "Frozen Lake",
+                "description": "All ducks in farming gain +1% productivity"
             }
         },
         "duck": {

@@ -139,7 +139,11 @@ export const swap = async (
             console.warn('Balance update detection failed, proceeding:', balanceError);
         }
 
-        await metamaskService.getUserBalance();
+        try {
+            await metamaskService.getUserBalance();
+        } catch (balanceError) {
+            console.warn('Failed to refresh MetaMask balance after native swap, proceeding:', balanceError);
+        }
         setTimeout(() => {
             metamaskService.getUserBalance().catch(() => {});
         }, 4000);
@@ -203,7 +207,11 @@ export const tokenSwap = async (
             console.warn('Balance update detection failed, proceeding:', balanceError);
         }
 
-        await metamaskService.getUserBalance();
+        try {
+            await metamaskService.getUserBalance();
+        } catch (balanceError) {
+            console.warn('Failed to refresh MetaMask balance after token swap, proceeding:', balanceError);
+        }
         setTimeout(() => {
             metamaskService.getUserBalance().catch(() => {});
         }, 4000);
@@ -258,7 +266,11 @@ export const sendToM = async (
                 console.warn('Balance update detection failed, but transaction succeeded:', balanceError);
             }
 
-            await metamaskService.getUserBalance();
+            try {
+                await metamaskService.getUserBalance();
+            } catch (balanceError) {
+                console.warn('Failed to refresh MetaMask balance after sendToM, proceeding:', balanceError);
+            }
             setTimeout(() => {
                 metamaskService.getUserBalance().catch(() => {});
             }, 4000);
@@ -273,9 +285,13 @@ export const sendToM = async (
         if (!importedTokens.includes(token)) {
             const tokens = ETHEREUM_ASSETS[getEnv().toUpperCase()];
 
-            await metamaskService.addToken(symbol, tokens[token], ETH_DECIMALS[token]);
-            importedTokens.push(token);
-            localStorage.setItem(storageKey, JSON.stringify(importedTokens));
+            try {
+                await metamaskService.addToken(symbol, tokens[token], ETH_DECIMALS[token]);
+                importedTokens.push(token);
+                localStorage.setItem(storageKey, JSON.stringify(importedTokens));
+            } catch (addTokenError) {
+                console.warn('Failed to add token to MetaMask proceeding:', addTokenError);
+            }
         }
 
         setIsLoading(false);

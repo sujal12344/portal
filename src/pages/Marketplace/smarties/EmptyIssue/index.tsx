@@ -22,7 +22,9 @@ const EmptyIssue = ({ animalType }: { animalType: string }): JSX.Element => {
         setFilters(DEFAULT_FILTERS);
     });
 
-    const capitalizedAnimalType = capitalize(t(`animals.${animalType}`, { ns: 'translations' }));
+    const capitalizedAnimalType = animalType
+        ? capitalize(t(`animals.${animalType}`, { ns: 'translations' }))
+        : capitalize(t('animals.all', { ns: 'translations' }));
 
     return (
         <div className={st.emptyIssue}>

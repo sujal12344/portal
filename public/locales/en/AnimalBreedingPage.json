@@ -29,6 +29,8 @@
             "title": "Select a {{animalType}} for breeding",
             "title_2": "Select an {{animalType}} for breeding",
             "mutant_title": "Select a Obstinate Arkimal for breeding",
+            "filter_by_generation": "Filter by Generation",
+            "all_generations": "All Generations",
             "card_button": {
                 "title": "Select a {{animalType}}",
                 "title_2": "Select an {{animalType}}",

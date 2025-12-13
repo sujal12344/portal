@@ -199,7 +199,12 @@ abstract class AnimalsAchievementsProcessor {
     };
 
     protected grownFromDuckling = (animal: LocalCacheAnimal): string | undefined => {
-        if ((isGenesis(animal), animal.createdAt < spiceIntegrationTime && this.achievementsPermissison.grownup)) {
+        if (
+            this.achievementsPermissison.grownup &&
+            animal.createdAt < spiceIntegrationTime &&
+            isGenesis(animal) &&
+            animal.grownFrom
+        ) {
             return 'grownup';
         }
     };
@@ -293,17 +298,27 @@ abstract class AnimalsAchievementsProcessor {
         );
         if (this.achievementsPermissison.lasttrain) {
             for (const animal of filteredAnimals) {
-                this.previousWasJackpot = isJackpot(animal);
-                if (isGenesis(animal)) {
-                    const gene = getGenesisGene(animal);
-                    if (finishedGenesisMap.has(gene)) {
-                        finishedGenesisMap.get(gene).push({
-                            assetId: animal.assetId,
-                            issueNumber: animal.issueNumber,
-                        });
+                try {
+                    this.previousWasJackpot = isJackpot(animal);
+                    if (isGenesis(animal)) {
+                        const gene = getGenesisGene(animal);
+                        if (finishedGenesisMap.has(gene)) {
+                            finishedGenesisMap.get(gene).push({
+                                assetId: animal.assetId,
+                                issueNumber: animal.issueNumber,
+                            });
+                        }
                     }
+                    this.updateProps(animal);
+                } catch (error) {
+                    console.error(`[ERROR][AnimalsAchievementsProcessor.setup] Error processing animal:`, {
+                        assetId: animal.assetId,
+                        name: animal.name,
+                        issueNumber: animal.issueNumber,
+                        error: error.message,
+                    });
+                    throw error;
                 }
-                this.updateProps(animal);
             }
         }
     };

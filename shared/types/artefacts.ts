@@ -16,4 +16,4 @@ export interface ArtefactCooldown {
     estimatedCooldownTime: minute;
 }
 
-export type AccountBoosterType = 'ART-LAKE' | 'ART-XSCARF' | 'ART-XMISTL' | 'ART-XTREE' | 'ART-XSOCK';
+export type AccountBoosterType = 'ART-LAKE' | 'ART-XSCARF' | 'ART-XMISTL' | 'ART-XTREE' | 'ART-XSOCK' | 'ART-FRZLAKE';

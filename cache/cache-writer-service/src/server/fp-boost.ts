@@ -20,7 +20,6 @@ fpBoostersRouter.patch('/', async (req: Request, res: Response) => {
                     value: 690, // doing it because on data-keys it is currently 0. But this doens't matter for this.
                 });
             }
-
             await itemsRepository.upsertItemsBooster({
                 name: booster.key.replace('boost_', ''),
                 value: Number(booster.value),
