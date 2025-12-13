@@ -28,7 +28,7 @@ const ItemIsDucklingModal = ({
     summedSelectedBabyDucksValue,
     selectedRecipe,
 }: ItemIsDucklingModalProps): JSX.Element => {
-    const { t } = useTranslation();
+    const { t } = useTranslation(['ItemCraftingPage', 'translations'], { nsMode: 'fallback' });
     const handleDucks = (item: Duckling) => {
         const findDuckling = selectedDucklings.find((duck) => item.assetId === duck.assetId);
         if (findDuckling) {
@@ -44,7 +44,7 @@ const ItemIsDucklingModal = ({
     return (
         <Modal isOpen={isOpen} toggle={closeModal} className={st.selectDuckModal}>
             <ModalHeader>
-                <h3>{t('item_crafting.select_ducklings')}</h3>
+                <h3>{t('select_ducklings')}</h3>
                 <p className={st.smallText}>{t('baby_duck.start_percentage_description')}</p>
             </ModalHeader>
             <ModalBody className={st.modalBody}>
