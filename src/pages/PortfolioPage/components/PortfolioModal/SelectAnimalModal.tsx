@@ -148,6 +148,7 @@ const SelectAnimalModal = (): JSX.Element => {
                         (nft) =>
                             ANIMAL_TYPE_BY_PREFIX[nft.type] === AnimalType.DUCKS &&
                             !nft.name.split('-')[1].startsWith('S') &&
+                            !nft.name.split('-')[1].startsWith('T') &&
                             !nft.name.split('-')[2].startsWith('G') &&
                             !nft.canBreed,
                     );
