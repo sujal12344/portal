@@ -38,6 +38,8 @@ import { toEggs } from '$shared/domain/amounts';
 import useDuckCardFarmingHandlers from './hooks';
 import { findRebirthFeeKey } from '$/pages/AnimalPage/config';
 import handleReborn from '$/pages/DuckPage/smarties/TabRebirth/HandleReborn';
+import { usePerches } from '$/hooks/items/UsePerches';
+import { useJackpotColorSelection } from '$/hooks/animals/useJackpotColorSelection';
 
 export interface IProps {
     isAuth?: boolean;
@@ -121,13 +123,51 @@ const DuckV2: FC<IProps> = (props) => {
 
     const { data } = useAnimalParamsV2(params, AnimalType.DUCKS, { cacheTs }) || {};
 
+    const duckColor = data?.color || '';
+    const duckName = data?.animalDetails?.name || name || '';
+    const isJackpot = duckColor === 'U';
+
+    // Get perches with refetch capability
+    const { data: perches, refetch: refetchPerches } = usePerches();
+
+    // Jackpot color selection hook - pass perches explicitly for ducks
+    const { showColorSelection } = useJackpotColorSelection(AnimalType.DUCKS, duckName, perches);
+
+    // Create a combined refetch that updates both duck and perches
+    const combinedRefetch = useEffectiveCallback(() => {
+        if (refetch) refetch();
+        if (refetchPerches) refetchPerches();
+    });
+
     // Use duck card farming handlers for instant updates
     const { handleSend, handleBuyAndSend, userHasPerches } = useDuckCardFarmingHandlers(
         assetId,
-        data?.color || '',
-        name || '',
-        refetch,
+        duckColor,
+        duckName,
+        combinedRefetch,
     );
+
+    // Wrap handlers for jackpot color selection
+    const wrappedHandleSend = useEffectiveCallback(async () => {
+        if (isJackpot) {
+            showColorSelection(async (selectedColor) => selectedColor && (await handleSend(selectedColor)));
+        } else {
+            await handleSend();
+        }
+    });
+
+    const wrappedHandleBuyAndSend = useEffectiveCallback(async () => {
+        if (isJackpot) {
+            showColorSelection(async (selectedColor) => {
+                // console.log({selectedColor});
+                if (!selectedColor) return;
+                const hasSelectedPerch = perches && perches[selectedColor] > 0;
+                await (hasSelectedPerch ? handleSend(selectedColor) : handleBuyAndSend(selectedColor));
+            });
+        } else {
+            await handleBuyAndSend();
+        }
+    });
 
     const href = to || getUrl(ROUTES.DUCK, { nftId: assetId, tab: EDuckTabs.MAIN });
     const { name: title, image } = data?.animalDetails || {};
@@ -264,8 +304,9 @@ const DuckV2: FC<IProps> = (props) => {
                 });
             },
         };
+        // console.log('🚀 DuckV2 rebirthButton added:', defaultFooter.rebirthButton, userHasPerches);
         defaultFooter.text = t('farming_tab.button_free_text');
-        defaultFooter.onClick = userHasPerches ? handleSend : handleBuyAndSend;
+        defaultFooter.onClick = userHasPerches ? wrappedHandleSend : wrappedHandleBuyAndSend;
     }
 
     return (

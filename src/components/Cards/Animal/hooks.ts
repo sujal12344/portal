@@ -21,7 +21,11 @@ const useAnimalCardFarmingHandlers = (
     animalColor: string,
     animalName: string,
     refetch?: () => void,
-): { handleSend: () => void; handleBuyAndSend: () => void; userHasStakingItems: boolean } => {
+): {
+    handleSend: (selectedColor?: string) => Promise<void>;
+    handleBuyAndSend: (selectedColor?: string) => Promise<void>;
+    userHasStakingItems: boolean;
+} => {
     const { t } = useTranslation(['AnimalPage', 'translations'], { nsMode: 'fallback' });
     const { data: price } = useOracleStaticValue(findFarmingFeeKey(animalType));
     const { discountedPrice = 0, originalPrice = 0 } = useDiscountedPrice(
@@ -33,12 +37,19 @@ const useAnimalCardFarmingHandlers = (
     const { data: extraFee } = useOracleStaticValue('extraFee');
 
     const { data: perches, isLoading: perchesLoading } = useStakingItem(animalType);
-    const userHasStakingItems = perches && animalColor ? (perches[animalColor] || 0) > 0 : false;
 
-    const handleSend = useEffectiveCallback(async () => {
+    // Check if it's a jackpot (color 'U' or generation 'J')
+    const isJackpot = animalColor === 'U';
+
+    const userHasStakingItems = perches && animalColor && !isJackpot ? (perches[animalColor] || 0) > 0 : false;
+
+    const handleSend = useEffectiveCallback(async (selectedColor?: string) => {
         if (!assetId) {
             return;
         }
+
+        // Normal flow - use selected color or animal color
+        const colorToUse = selectedColor || animalColor;
         try {
             const { waitForTransaction } = await transactionService.invokeAuthService(
                 authService.stakeAnimalNFT,
@@ -46,7 +57,7 @@ const useAnimalCardFarmingHandlers = (
                 assetId,
                 extraFee,
                 animalType,
-                animalColor,
+                colorToUse,
             );
 
             await waitForTransaction();
@@ -61,9 +72,10 @@ const useAnimalCardFarmingHandlers = (
         }
     });
 
-    const handleBuyAndSend = useEffectiveCallback(async () => {
+    const handleBuyAndSend = useEffectiveCallback(async (selectedColor?: string) => {
         if (!assetId || stakingItemPrice == null) return;
 
+        const colorToUse = selectedColor || animalColor;
         const isMistleToeStaked = await accountBoosterService.isUserStakedItem(userAddress, 'ART-XMISTL');
 
         const buyPrice =
@@ -74,7 +86,7 @@ const useAnimalCardFarmingHandlers = (
             const { waitForTransaction } = await transactionService.invokeAuthService(
                 authService.buyAnimalPerch,
                 authType,
-                animalColor,
+                colorToUse,
                 buyPrice,
                 extraFee,
                 animalType,

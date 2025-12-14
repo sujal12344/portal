@@ -17,25 +17,42 @@ const useDuckCardFarmingHandlers = (
     duckColor: string,
     duckName: string,
     refetch?: () => void,
-): { handleSend: () => void; handleBuyAndSend: () => void; userHasPerches: boolean } => {
+): {
+    handleSend: (selectedColor?: string) => Promise<void>;
+    handleBuyAndSend: (selectedColor?: string) => Promise<void>;
+    userHasPerches: boolean;
+} => {
     const { t } = useTranslation(['AnimalPage', 'PortfolioPage', 'translations'], { nsMode: 'fallback' });
     const { data: perchPriceInfo } = usePerchPrice();
     const { authType } = useAuth();
     const { data: extraFee } = useOracleStaticValue('extraFee');
 
     const { data: perches } = usePerches();
-    const userHasPerches = perches && duckColor ? (perches[duckColor] || 0) > 0 : false;
+    const isJackpot = duckColor === 'U';
+    const userHasPerches = perches && duckColor && !isJackpot ? (perches[duckColor] || 0) > 0 : false;
 
-    const handleSend = useEffectiveCallback(async () => {
+    const handleSend = useEffectiveCallback(async (selectedColor?: string) => {
         if (!assetId) {
             return;
         }
+
+        const colorToUse = selectedColor || duckColor;
+
+        // console.log(
+        //     '🚀 handleSend (Duck) called with selectedColor:',
+        //     selectedColor,
+        //     'duckColor:',
+        //     duckColor,
+        //     'using:',
+        //     colorToUse,
+        // );
+
         try {
             const { waitForTransaction } = await transactionService.invokeAuthService(
                 authService.stakeNftFarming,
                 authType,
                 assetId,
-                duckColor,
+                colorToUse,
                 false,
                 false,
                 extraFee,
@@ -53,24 +70,38 @@ const useDuckCardFarmingHandlers = (
         }
     });
 
-    const handleBuyAndSend = useEffectiveCallback(async () => {
+    const handleBuyAndSend = useEffectiveCallback(async (selectedColor?: string) => {
         if (perchPriceInfo?.perchPriceForUser == null) {
             return;
         }
+
+        const colorToUse = selectedColor || duckColor;
+
+        // console.log(
+        //     '💳 handleBuyAndSend (Duck) called with selectedColor:',
+        //     selectedColor,
+        //     'duckColor:',
+        //     duckColor,
+        //     'using:',
+        //     colorToUse,
+        // );
+
         try {
             if (!assetId) {
                 return;
             }
+            // console.log(`🛒 Buying perch with color: ${colorToUse}`);
             const { waitForTransaction } = await transactionService.invokeAuthService(
                 authService.buyPerch,
                 authType,
-                duckColor,
+                colorToUse,
                 perchPriceInfo.perchPriceForUser as integer,
                 extraFee,
             );
             await waitForTransaction();
+            // console.log(`✅ Perch bought, now sending with color: ${colorToUse}`);
 
-            await handleSend();
+            await handleSend(colorToUse);
 
             const stakeItem = AnimalCalls[AnimalType.DUCKS].stakeItem;
             showSuccessMessage(t, 'farming_tab.stakeItem_bought', {

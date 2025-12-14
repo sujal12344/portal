@@ -37,6 +37,7 @@ import useDiscountedPrice from '$/hooks/balances/useDiscountedPrice';
 import { findRebirthFeeKey } from '$/pages/AnimalPage/config';
 import { TDuckCardFooter } from '$/types/duck';
 import handleReborn from '$/pages/AnimalPage/smarties/TabRebirth/HandleReborn';
+import { useJackpotColorSelection } from '$/hooks/animals/useJackpotColorSelection';
 
 export interface IProps {
     isAuth?: boolean;
@@ -200,9 +201,18 @@ const Animal: FC<IProps> = (props) => {
 
     const stableData = getStableData();
 
-    // Use stable fallback values to prevent flickering
-    const animalColor = stableData?.color || '';
+    const animalColor = stableData?.color;
     const animalName = stableData?.animalDetails?.name || name || '';
+    const isJackpot = animalColor === 'U';
+
+    // Jackpot color selection hook
+    const { showColorSelection, stakingItems, refetchStakingItems } = useJackpotColorSelection(animalType, animalName);
+
+    // Create a combined refetch that updates both animal and staking items
+    const combinedRefetch = useEffectiveCallback(() => {
+        if (refetch) refetch();
+        if (refetchStakingItems) refetchStakingItems();
+    });
 
     // Centralized button click handler
     const handleButtonClick = useEffectiveCallback(() => {
@@ -220,25 +230,32 @@ const Animal: FC<IProps> = (props) => {
         assetId,
         animalColor,
         animalName,
-        refetch,
+        combinedRefetch,
     );
 
     // Wrap handlers to set button clicked state
-    const wrappedHandleSend = useEffectiveCallback(() => {
+    const wrappedHandleSend = useEffectiveCallback(async () => {
         handleButtonClick();
-        try {
-            handleSend();
-        } catch (error) {
-            console.error('Send failed:', error);
+
+        if (isJackpot) {
+            showColorSelection(async (selectedColor) => selectedColor && (await handleSend(selectedColor)));
+        } else {
+            await handleSend();
         }
     });
 
-    const wrappedHandleBuyAndSend = useEffectiveCallback(() => {
+    const wrappedHandleBuyAndSend = useEffectiveCallback(async () => {
         handleButtonClick();
-        try {
-            handleBuyAndSend();
-        } catch (error) {
-            console.error('Buy and send failed:', error);
+
+        if (isJackpot) {
+            showColorSelection(async (selectedColor) => {
+                // console.log({ selectedColor });
+                if (!selectedColor) return;
+                const hasSelectedPerch = stakingItems && stakingItems[selectedColor] > 0;
+                await (hasSelectedPerch ? handleSend(selectedColor) : handleBuyAndSend(selectedColor));
+            });
+        } else {
+            await handleBuyAndSend();
         }
     });
 
