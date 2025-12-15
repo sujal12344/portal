@@ -422,6 +422,7 @@
         "insufficient_funds_text": "Вам нужно {{value}} EGG.",
         "sent_to_farming": "Вы успешно отправили {{animalName}} на фарминг!",
         "stakeItem_bought": "Поздравляем! Вы купили новый {{stakeItem}}!",
+        "select_staking_item_title": "Выберите цвет {{stakingItem}} для {{animalName}}",
         "perch": {
             "with_perch_select": "Выберите цвет насеста:",
             "with_perch_title": "У вас есть доступный насест.",

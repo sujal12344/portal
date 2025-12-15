@@ -422,6 +422,7 @@
         "insufficient_funds_text": "Necesitas {{value}} EGG.",
         "sent_to_farming": "Has enviado correctamente {{animalName}} al farming!",
         "stakeItem_bought": "¡Felicidades! ¡Has comprado una nueva {{stakeItem}}!",
+        "select_staking_item_title": "Selecciona el color de {{stakingItem}} para {{animalName}}",
         "perch": {
             "with_perch_select": "Selecciona el color del perch:",
             "with_perch_title": "Tienes un perch disponible.",
