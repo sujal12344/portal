@@ -38,15 +38,6 @@ const useDuckCardFarmingHandlers = (
 
         const colorToUse = selectedColor || duckColor;
 
-        // console.log(
-        //     '🚀 handleSend (Duck) called with selectedColor:',
-        //     selectedColor,
-        //     'duckColor:',
-        //     duckColor,
-        //     'using:',
-        //     colorToUse,
-        // );
-
         try {
             const { waitForTransaction } = await transactionService.invokeAuthService(
                 authService.stakeNftFarming,
@@ -77,20 +68,11 @@ const useDuckCardFarmingHandlers = (
 
         const colorToUse = selectedColor || duckColor;
 
-        // console.log(
-        //     '💳 handleBuyAndSend (Duck) called with selectedColor:',
-        //     selectedColor,
-        //     'duckColor:',
-        //     duckColor,
-        //     'using:',
-        //     colorToUse,
-        // );
-
         try {
             if (!assetId) {
                 return;
             }
-            // console.log(`🛒 Buying perch with color: ${colorToUse}`);
+
             const { waitForTransaction } = await transactionService.invokeAuthService(
                 authService.buyPerch,
                 authType,
@@ -98,9 +80,8 @@ const useDuckCardFarmingHandlers = (
                 perchPriceInfo.perchPriceForUser as integer,
                 extraFee,
             );
-            await waitForTransaction();
-            // console.log(`✅ Perch bought, now sending with color: ${colorToUse}`);
 
+            await waitForTransaction();
             await handleSend(colorToUse);
 
             const stakeItem = AnimalCalls[AnimalType.DUCKS].stakeItem;

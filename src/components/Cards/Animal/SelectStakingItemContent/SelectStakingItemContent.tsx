@@ -15,9 +15,7 @@ interface IProps {
 const SelectStakingItemContent: FC<IProps> = ({ animalType, stakingItems, onSelectColor }) => {
     const animalProps = ANIMAL_PROPERTIES[animalType];
     const allColors = Object.keys(animalProps!.colors).filter((color) => color !== 'U');
-    // now sort by values, for example, stakingItems: { D: 0, G: 0, R: 4, S: 1 } then sorted to [R, S, D, G]
     // .sort((a, b) => stakingItems[b] - stakingItems[a]);
-    // console.log({ stakingItems, allColors });
 
     return (
         <div className={st.container}>

@@ -11,15 +11,6 @@ import { SwalType } from '$/components/common/SwalWrapper/interface';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import { useStakingItem } from '$/hooks/items';
 
-/**
- * Custom hook for jackpot animal color selection
- * Opens a modal to let user select which perch/beach/docking color to use for farming
- *
- * @param animalType - Type of animal (DUCKS, TURTLES, etc.)
- * @param animalName - Name of the animal for display
- * @param externalStakingItems - Optional: Pass staking items from parent (for ducks, use usePerches)
- * @returns Function that shows color selection modal and executes callback with selected color
- */
 export const useJackpotColorSelection = (
     animalType: AnimalType,
     animalName: string,
@@ -28,38 +19,22 @@ export const useJackpotColorSelection = (
     const { t } = useTranslation(['AnimalPage', 'translations'], { nsMode: 'fallback' });
     const { data: fetchedStakingItems, refetch: refetchStakingItems } = useStakingItem(animalType);
 
-    // Use external staking items if provided (for ducks), otherwise use fetched items
     const stakingItems = externalStakingItems || fetchedStakingItems;
 
-    // console.log('🎯 useJackpotColorSelection:', { animalType, stakingItems, externalStakingItems });
-    /**
-     * Shows color selection modal for jackpot animals
-     *
-     * Flow:
-     * 1. Check if stakingItems available
-     * 2. Show modal with available colors
-     * 3. User selects color
-     * 4. Close modal and execute callback with selected color
-     *
-     * @param callback - Function to execute after color selection. Receives selected color or undefined if cancelled.
-     */
     const showColorSelection = useEffectiveCallback(async (callback: (color?: string) => void) => {
-        // No staking items data - proceed without selection
         if (!stakingItems) {
             callback();
             return;
         }
 
-        // console.log('🚀 Showing jackpot color selection modal for', animalType, animalName);
-
         const animalProps = ANIMAL_PROPERTIES[animalType];
         const stakingItemName = singularize(
             animalProps.stakingItem,
-            animalType === AnimalType.TURTLES || animalType === AnimalType.DUCKS,
+            animalType === (AnimalType.TURTLES || AnimalType.DUCKS),
         );
 
         const handleColorSelect = (color: string) => {
-            Swal.close(); // Close modal before starting transaction
+            Swal.close();
             callback(color);
         };
 
@@ -72,8 +47,8 @@ export const useJackpotColorSelection = (
                     onSelectColor={handleColorSelect}
                 />
             ),
-            showConfirmButton: false, // No confirm button - direct selection
-            showCancelButton: true, // Cancel button for clarity
+            showConfirmButton: false,
+            showCancelButton: true,
             cancelButtonText: t('cancel', { ns: 'translations' }),
             customClass: { closeButton: 'btn-close-modal' },
         });

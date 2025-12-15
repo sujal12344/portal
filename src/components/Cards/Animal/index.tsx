@@ -205,10 +205,8 @@ const Animal: FC<IProps> = (props) => {
     const animalName = stableData?.animalDetails?.name || name || '';
     const isJackpot = animalColor === 'U';
 
-    // Jackpot color selection hook
     const { showColorSelection, stakingItems, refetchStakingItems } = useJackpotColorSelection(animalType, animalName);
 
-    // Create a combined refetch that updates both animal and staking items
     const combinedRefetch = useEffectiveCallback(() => {
         if (refetch) refetch();
         if (refetchStakingItems) refetchStakingItems();
@@ -249,7 +247,6 @@ const Animal: FC<IProps> = (props) => {
 
         if (isJackpot) {
             showColorSelection(async (selectedColor) => {
-                // console.log({ selectedColor });
                 if (!selectedColor) return;
                 const hasSelectedPerch = stakingItems && stakingItems[selectedColor] > 0;
                 await (hasSelectedPerch ? handleSend(selectedColor) : handleBuyAndSend(selectedColor));

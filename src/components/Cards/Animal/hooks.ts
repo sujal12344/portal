@@ -38,7 +38,6 @@ const useAnimalCardFarmingHandlers = (
 
     const { data: perches, isLoading: perchesLoading } = useStakingItem(animalType);
 
-    // Check if it's a jackpot (color 'U' or generation 'J')
     const isJackpot = animalColor === 'U';
 
     const userHasStakingItems = perches && animalColor && !isJackpot ? (perches[animalColor] || 0) > 0 : false;
@@ -48,8 +47,8 @@ const useAnimalCardFarmingHandlers = (
             return;
         }
 
-        // Normal flow - use selected color or animal color
         const colorToUse = selectedColor || animalColor;
+
         try {
             const { waitForTransaction } = await transactionService.invokeAuthService(
                 authService.stakeAnimalNFT,
@@ -92,7 +91,7 @@ const useAnimalCardFarmingHandlers = (
                 animalType,
             );
             await waitForTransaction();
-            await handleSend();
+            await handleSend(colorToUse);
 
             const stakeItem = AnimalCalls[animalType].stakeItem;
             showSuccessMessage(t, 'farming_tab.stakeItem_bought', {

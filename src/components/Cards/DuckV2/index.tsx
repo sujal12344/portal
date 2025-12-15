@@ -126,20 +126,15 @@ const DuckV2: FC<IProps> = (props) => {
     const duckColor = data?.color || '';
     const duckName = data?.animalDetails?.name || name || '';
     const isJackpot = duckColor === 'U';
-
-    // Get perches with refetch capability
     const { data: perches, refetch: refetchPerches } = usePerches();
 
-    // Jackpot color selection hook - pass perches explicitly for ducks
     const { showColorSelection } = useJackpotColorSelection(AnimalType.DUCKS, duckName, perches);
 
-    // Create a combined refetch that updates both duck and perches
     const combinedRefetch = useEffectiveCallback(() => {
         if (refetch) refetch();
         if (refetchPerches) refetchPerches();
     });
 
-    // Use duck card farming handlers for instant updates
     const { handleSend, handleBuyAndSend, userHasPerches } = useDuckCardFarmingHandlers(
         assetId,
         duckColor,
@@ -147,7 +142,6 @@ const DuckV2: FC<IProps> = (props) => {
         combinedRefetch,
     );
 
-    // Wrap handlers for jackpot color selection
     const wrappedHandleSend = useEffectiveCallback(async () => {
         if (isJackpot) {
             showColorSelection(async (selectedColor) => selectedColor && (await handleSend(selectedColor)));
@@ -159,7 +153,6 @@ const DuckV2: FC<IProps> = (props) => {
     const wrappedHandleBuyAndSend = useEffectiveCallback(async () => {
         if (isJackpot) {
             showColorSelection(async (selectedColor) => {
-                // console.log({selectedColor});
                 if (!selectedColor) return;
                 const hasSelectedPerch = perches && perches[selectedColor] > 0;
                 await (hasSelectedPerch ? handleSend(selectedColor) : handleBuyAndSend(selectedColor));
@@ -304,7 +297,6 @@ const DuckV2: FC<IProps> = (props) => {
                 });
             },
         };
-        // console.log('🚀 DuckV2 rebirthButton added:', defaultFooter.rebirthButton, userHasPerches);
         defaultFooter.text = t('farming_tab.button_free_text');
         defaultFooter.onClick = userHasPerches ? wrappedHandleSend : wrappedHandleBuyAndSend;
     }
