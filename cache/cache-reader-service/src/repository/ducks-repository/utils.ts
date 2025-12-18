@@ -25,7 +25,7 @@ export const countDucksWithSameProp = ({
             {
                 $match: {
                     $expr: {
-                        $and: [{ $eq: [`$${propField}`, '$$prop'] }, { $ne: ['$excluded', true as any] }],
+                        $and: [{ $eq: [`$${propField}`, '$$prop'] }],
                     },
                 },
             },
