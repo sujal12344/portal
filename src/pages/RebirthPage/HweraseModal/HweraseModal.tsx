@@ -57,54 +57,51 @@ const HweraseModal = ({ isOpen, onClose, animalType, hweraseId, finishRebirth, n
         animalType === AnimalType.DUCKS && rarity < 50
             ? stakingPrize.filter((item) => item.title !== 'perch')
             : stakingPrize;
-    const combinedPrizes = [
-        ...availablePrizesNames,
-        ...filteredStakingPrize,
-        ...(hasVPerch ? rebirthVPerches : []),
-    ].map((item, index) => {
-        let itemTitle = '';
-        let stakingKey: string | undefined = undefined;
-        let itemAnimalType = animalType;
-        if (stakingItems.includes(item.title)) {
-            let key = '';
-            switch (item.title) {
-                case 'beach':
-                    key = 'sand';
-                    itemAnimalType = AnimalType.TURTLES;
-                    break;
-                case 'vperch':
-                    key = 'vPerch';
-                    break;
-                case 'garage':
-                    key = 'garages';
-                    itemAnimalType = AnimalType.EAGLES;
-                    break;
-                case 'perch':
-                    key = 'perches';
-                    itemAnimalType = AnimalType.DUCKS;
-                    break;
-                default:
-                    key = item.title;
-                    break;
-            }
+    const combinedPrizes = [...availablePrizesNames, ...filteredStakingPrize, ...(hasVPerch ? rebirthVPerches : [])].map(
+        (item, index) => {
+            let itemTitle = '';
+            let stakingKey: string | undefined = undefined;
+            let itemAnimalType = animalType;
+            if (stakingItems.includes(item.title)) {
+                let key = '';
+                switch (item.title) {
+                    case 'beach':
+                        key = 'sand';
+                        itemAnimalType = AnimalType.TURTLES;
+                        break;
+                    case 'vperch':
+                        key = 'vPerch';
+                        break;
+                    case 'garage':
+                        key = 'garages';
+                        itemAnimalType = AnimalType.EAGLES;
+                        break;
+                    case 'perch':
+                        key = 'perches';
+                        itemAnimalType = AnimalType.DUCKS;
+                        break;
+                    default:
+                        key = item.title;
+                        break;
+                }
 
-            stakingKey = `${key}-${item.code?.split('_')[1]}`;
-            const stakingTranslation = t(`rebirth_tab.chances.${item.title}`, {
-                type: stakingKey.split('-')[0],
-            });
-            itemTitle = stakingTranslation;
-        } else {
-            itemTitle = t(`rebirth_tab.chances.${item.title}`);
-        }
-        return {
-            ...item,
-            key: `${index}-${item.title}`,
-            code: item.code ?? generateHweraseCodeByPrizeUrl(item.img, item.level),
-            title: itemTitle,
-            stakingKey,
-            itemAnimalType,
-            isVPerch: item.title === 'vperch',
-        };
+                stakingKey = `${key}-${item.code?.split('_')[1]}`;
+                const stakingTranslation = t(`rebirth_tab.chances.${item.title}`, {
+                    type: stakingKey.split('-')[0],
+                });
+                itemTitle = stakingTranslation;
+            } else {
+                itemTitle = t(`rebirth_tab.chances.${item.title}`);
+            }
+            return {
+                ...item,
+                key: `${index}-${item.title}`,
+                code: item.code ?? generateHweraseCodeByPrizeUrl(item.img, item.level),
+                title: itemTitle,
+                stakingKey,
+                itemAnimalType,
+                isVPerch: item.title === 'vperch',
+            };
     });
 
     const selectCodeText = (itemName: string) => {
