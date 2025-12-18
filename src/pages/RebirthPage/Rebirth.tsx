@@ -422,6 +422,7 @@ const RebirthPage = (): JSX.Element => {
                         hweraseId={artHwerase.assetId}
                         animalType={animalType}
                         finishRebirth={finishRebirth}
+                        nftId={nftId as string}
                     />
                 )}
             </ContentWrapper>

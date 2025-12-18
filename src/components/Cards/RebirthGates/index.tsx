@@ -326,6 +326,7 @@ const RebirthGates: FC<IProps> = ({ assetId, animalType, onRebirthClaim }) => {
                     hweraseId={hwerase?.assetId ?? ''}
                     animalType={animalType}
                     finishRebirth={claimRebirth}
+                    nftId={assetId}
                 />
             )}
         </>

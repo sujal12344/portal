@@ -216,6 +216,11 @@ const rebirthOutcomesDucks: OutcomesProps[] = [
         chance: '2%',
     },
     {
+        title: 'genesis_canine',
+        img: genesisCanines,
+        chance: '2%',
+    },
+    {
         title: 'duckling',
         img: 'ducks/ducklings/duckling-1.svg',
         chance: '14.5%',
