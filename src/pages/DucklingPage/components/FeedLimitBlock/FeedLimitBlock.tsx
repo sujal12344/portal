@@ -28,7 +28,7 @@ interface Props {
 }
 
 const FeedLimitBlock = ({ maxToFeed, growth, feedNeeded, onFeedUsed }: Props): JSX.Element => {
-    const { t } = useTranslation('DucklingPage');
+    const { t } = useTranslation(['DucklingPage', 'ArtefactsTypes'], { nsMode: 'fallback' });
     const { authType, userAddress } = useAuth();
     const { data: serverSignature } = useMaxToFeedWithSignature(userAddress);
     const { data } = useArtefactUserV2(userAddress);

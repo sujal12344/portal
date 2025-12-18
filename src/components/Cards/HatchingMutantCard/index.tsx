@@ -27,7 +27,7 @@ const HatchingMutantCard: FC<IProps> = ({ secondsRemaining, mutantClaimedSwalOpt
             }
             footer={{
                 disabled: true,
-                text: <Trans i18nKey="mutant_incubator.claim.claim_btn_in_progress" />,
+                text: <Trans i18nKey="claim.claim_btn_in_progress" />,
                 className: st.footer,
                 buttonClassName: st.btn,
             }}
