@@ -27,7 +27,7 @@ const ItemIsDuckModal = ({
     genValue,
     sumDucksGeneration,
 }: ItemIsDuckModalProps): JSX.Element => {
-    const { t } = useTranslation();
+    const { t } = useTranslation(['ItemCraftingPage', 'translations'], { nsMode: 'fallback' });
     const handleDucks = (item: IDuckDetailsV2) => {
         const findDuck = selectedDucks.find((duck) => item.assetId === duck.assetId);
         if (findDuck) {

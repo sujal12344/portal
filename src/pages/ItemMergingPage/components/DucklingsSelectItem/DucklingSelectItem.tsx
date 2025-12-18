@@ -44,7 +44,7 @@ const DucklingCard: FC<IProps> = (props) => {
         ducklingsPercent,
     } = props;
 
-    const { t } = useTranslation();
+    const { t } = useTranslation(['ItemCraftingPage', 'translations'], { nsMode: 'fallback' }); 
 
     const tags = useMemo(() => {
         const res: Array<{ color: TagTheme; title: string }> = [];
