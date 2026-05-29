@@ -1,0 +1,20 @@
+{
+    "type": 16,
+    "fee": 900000,
+    "feeAssetId": null,
+    "version": 2,
+    "chainId": 87,
+    "proofs": [
+    ],
+    "dApp": "3PC4hrhw9jRtjacgfWrB5GsBxhtbkhQq89g",
+    "payment": [],
+    "call": {
+      "function": "configureOracle",
+      "args": [
+        {
+          "type": "string",
+          "value": "3PJgZ6AK1WVCpdCmEZpesHmaKvrQDdXG5og"
+        }
+      ]
+    }
+  }

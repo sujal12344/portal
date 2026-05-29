@@ -1,0 +1,373 @@
+{-# STDLIB_VERSION 7 #-}
+{-# SCRIPT_TYPE ACCOUNT #-}
+{-# CONTENT_TYPE DAPP #-}
+func tryGetStringExternal(address: Address, key: String) = {
+  address.getString(key).valueOrErrorMessage(key+" undefined")
+}
+
+func tryGetIntegerExternal(address: Address, key: String) = {
+  address.getInteger(key).valueOrElse(0)
+}
+
+func tryGetAddressExternal(address: Address, key: String) = {
+  Address(address.getString(key).valueOrErrorMessage(key+" undefined").fromBase58String())
+}
+
+func tryGetString(key: String) = {
+    tryGetStringExternal(this,key)
+}
+func staticKey_couponsAddress() = "static_couponsAddress"
+func staticKey_peteAddress() = "static_peteAddress"
+
+func getOracle() = Address(tryGetString("static_oracleAddress").fromBase58String())
+
+func getEggAssetId() = tryGetStringExternal(getOracle(),"static_eggAssetId").fromBase58String()  
+
+func getTurtleIncubatorAddress() =  tryGetAddressExternal(getOracle(),"static_turtleIncubatorAddress")
+func getTurtleBreederAddress() =  tryGetAddressExternal(getOracle(),"static_turtleBreederAddress")
+func getIncubatorAddress()=  tryGetAddressExternal(getOracle(),"static_incubatorAddress")
+func getBreederAddress()=  tryGetAddressExternal(getOracle(),"static_breederAddress")
+func getCanineIncubatorAddress()=  tryGetAddressExternal(getOracle(),"static_canineIncubatorAddress")
+func getCanineBreederAddress()=  tryGetAddressExternal(getOracle(),"static_canineBreederAddress")
+func getFelineIncubatorAddress()=  tryGetAddressExternal(getOracle(),"static_felineIncubatorAddress")
+func getFelineBreederAddress()=  tryGetAddressExternal(getOracle(),"static_felineBreederAddress")
+func getMutantBreederAddress()=  tryGetAddressExternal(getOracle(),"static_mutantIncubatorAddress")
+func getEagleIncubatorAddress()=  tryGetAddressExternal(getOracle(),"static_eagleIncubatorAddress")
+func getEagleBreederAddress()=  tryGetAddressExternal(getOracle(),"static_eagleBreederAddress")
+
+func getItemsAddress() =  tryGetAddressExternal(getOracle(),"static_itemsAddress")
+func getFeeAggregatorAddress() =  tryGetAddressExternal(getOracle(),"static_feeAggregator")
+func getEggPoolAddress() =  tryGetAddressExternal(getOracle(),"static_eggPool")
+func getBurnAddress() = tryGetAddressExternal(getOracle(),"static_burnAddress")
+func getMarketPlaceProxy() = tryGetAddressExternal(getOracle(),"static_marketPlaceProxyAddress")
+func getBuybackAddress() = tryGetAddressExternal(getOracle(),"static_buybackAddress")
+func getCouponsAddress() = tryGetAddressExternal(getOracle(),staticKey_couponsAddress())
+func getPeteAddress() = tryGetAddressExternal(getOracle(),staticKey_peteAddress())
+func getGameAddress() = tryGetAddressExternal(getOracle(),"static_gameDappAddress")
+let kGlobalCounter = "GLOBAL_COUNTER"
+
+func getFeePercent() = tryGetIntegerExternal(getOracle(),"static_marketPlaceFee")
+func getArtefactsFeePercent() = tryGetIntegerExternal(getOracle(),"static_marketPlaceFeeArtefacts")
+
+func tryGetInteger(key: String) = {
+  tryGetIntegerExternal(this,key)
+}
+
+func tryGetBooleanExternal(address: Address, key: String) = {
+    match getBoolean(address, key) {
+        case b:Boolean => b
+        case _ => false
+    }
+}
+
+func tryGetBoolean(key: String) = {
+    tryGetBooleanExternal(this,key)
+}
+
+func getGlobalCounter() = {
+  tryGetInteger(kGlobalCounter)
+}
+
+func getAssetGenotype(assetId: ByteVector) = {
+  let issuer = assetInfo(assetId).value().issuer
+  let blacklisted = tryGetBooleanExternal(issuer,assetId.toBase58String() + "_blacklisted")
+  if (blacklisted) then throw("GO FUCK YOURSELF") else
+  let name = assetInfo(assetId).value().name
+  let description = assetInfo(assetId).value().description
+  if (issuer == getPeteAddress()) then "PETE" else 
+  if (issuer == getItemsAddress()) then "ART" else
+  #Ducks
+  if (issuer == getIncubatorAddress() || issuer == getBreederAddress()) then name else
+  #Turtles
+  if (issuer == getTurtleIncubatorAddress() || issuer == getTurtleBreederAddress()) then name else
+  #Canines
+  if (issuer == getCanineIncubatorAddress() || issuer == getCanineBreederAddress()) then name else
+  #Felines
+  if (issuer == getFelineIncubatorAddress() || issuer == getFelineBreederAddress()) then name else
+    #Eagles
+  if (issuer == getEagleIncubatorAddress() || issuer == getEagleBreederAddress()) then name else
+  #Mutants
+  if (issuer == getMutantBreederAddress()) then description else
+  #Mantles
+  if (issuer == getGameAddress()) then 
+      strict check = invoke(getGameAddress(),"checkBlocked",[assetId.toBase58String()],[])
+      name else
+  throw("MAG: Asset is not supported")
+    
+}
+
+func getBidCancelResults(auctionId: String, bidId: String) = {
+  let isEggSell = tryGetBoolean("auction_" + auctionId + "_eggSell")
+  let paymentAssetId = if isEggSell == true then getEggAssetId() else unit
+
+  let assetId = this.getStringValue("auction_" + auctionId + "_assetId")
+
+  let bidAuthor = tryGetString("auction_" + auctionId + "_bid_" + bidId + "_author")
+  let bidAmount = tryGetInteger("auction_" + auctionId + "_bid_" + bidId + "_amount")
+  [
+    StringEntry("assetId_" + assetId + "_bid_" + bidId + "_data", "{\"auctionId\": \"" + auctionId + "\", \"author\": \"" + bidAuthor + "\", \"amount\": \"" + bidAmount.toString() + "\", \"status\": \"cancelled\"}"),
+    StringEntry("auction_" + auctionId + "_bid_" + bidId + "_status", "cancelled"),
+    DeleteEntry("address_" + bidAuthor + "_auction_" + auctionId + "_bid_" + bidId),
+    ScriptTransfer(Address(bidAuthor.fromBase58String()), bidAmount, paymentAssetId)
+  ]
+}
+
+func getBool(key: String) = {
+  match getBoolean(this, key) {
+      case b:Boolean => b
+      case _ => false
+  }
+}
+
+func isTestEnv()={
+  getBool("TESTENV")
+}
+
+func processFees(isEggSell: Boolean, amount: Int, finalFee: Int) = {
+  if isEggSell then {
+          strict invokeResult = invoke(getBurnAddress(), "burnAttachedPayments", [],[AttachedPayment(getEggAssetId(),fraction(amount, finalFee, 1000))])
+          []
+      }else   {
+          let eggAssetId = getEggAssetId()
+          strict eggBalance = assetBalance(this, eggAssetId)
+          strict liquidateUsdt = invoke(getEggPoolAddress(), "swap", [eggAssetId.toBase58String(),0],[AttachedPayment(unit,fraction(amount, fraction(finalFee,4,10), 1000))])
+          strict eggBalanceAfter = assetBalance(this, eggAssetId)
+          strict burnCall = invoke(getBurnAddress(), "burnAttachedPayments", [],[AttachedPayment(eggAssetId,eggBalanceAfter-eggBalance)])
+          [
+            ScriptTransfer(getFeeAggregatorAddress(),fraction(amount, fraction(finalFee,6,10), 1000),unit)
+          ]
+      }
+}
+
+@Callable(i)
+func configureOracle(oracle: String) = {
+  if i.caller != this then throw("MCO: admin only") else 
+  [
+    StringEntry("static_oracleAddress",oracle)
+  ]
+
+}
+
+@Callable(i)
+func initAuction(startPrice: Int, instantPrice: Int, description: String, eggSell: String) = {
+  let globalCounter = getGlobalCounter()
+  let auctionId = i.transactionId.toBase58String() + globalCounter.toString()
+  let pmt = i.payments[0].value()
+  let assetId = pmt.assetId.value()
+
+  let asset = getAssetGenotype(assetId)
+
+  if (pmt.amount != 1) then throw("MIA: NFT is not attached") else
+  if (eggSell == "true") then throw("MIA: Same rules for everyone!") else
+  if (asset == "") then throw("MIA: You can only sell an NFT-duck created in incubator or breeder") else
+    let issuer = assetInfo(assetId).value().issuer
+    [
+      StringEntry("auction_" + auctionId + "_status", "open"),
+      BooleanEntry("auction_" + auctionId + "_eggSell", eggSell == "true"),
+      IntegerEntry(kGlobalCounter, globalCounter + 1),
+      StringEntry("auction_" + assetId.toBase58String() + "_last", auctionId),
+      StringEntry("auction_" + auctionId + "_assetGen", asset),
+      StringEntry("auction_" + auctionId + "_assetId", assetId.toBase58String()),
+      IntegerEntry("auction_" + auctionId + "_startedAt", lastBlock.timestamp),
+      StringEntry("auction_" + auctionId + "_owner", i.originCaller.toString()),
+      StringEntry("auction_" + auctionId + "_description", description),
+      IntegerEntry("auction_" + auctionId + "_startPrice", startPrice),
+      BooleanEntry("auction_" + auctionId + "_isArtefact", issuer == getItemsAddress()),
+      BooleanEntry("auction_" + auctionId + "_isTurtle", issuer == getTurtleBreederAddress() || issuer == getTurtleIncubatorAddress()),
+      BooleanEntry("auction_" + auctionId + "_isMutant", issuer == getMutantBreederAddress()),
+      BooleanEntry("auction_" + auctionId + "_isCanine", issuer == getCanineBreederAddress() || issuer == getCanineIncubatorAddress()),
+      BooleanEntry("auction_" + auctionId + "_isFeline", issuer == getFelineBreederAddress() || issuer == getFelineIncubatorAddress()),
+      BooleanEntry("auction_" + auctionId + "_isEagle", issuer == getEagleBreederAddress() || issuer == getEagleIncubatorAddress()),
+      BooleanEntry("auction_" + auctionId + "_isMantle", issuer == getGameAddress()),
+      BooleanEntry("auction_" + auctionId + "_isThird", issuer == getPeteAddress()),
+      IntegerEntry("auction_" + auctionId + "_instantPrice", instantPrice),
+      StringEntry("address_" + i.originCaller.toString() + "_auction_" + auctionId + "_lockedNFT", assetId.toBase58String())
+    ]
+  
+}
+
+@Callable(i)
+func cancelAuction(auctionId: String) = {
+  let auctionOwner = tryGetString("auction_" + auctionId + "_owner")
+  if (i.originCaller.toString() != auctionOwner) then {
+    throw("MCA: Only allowed to auction owner")
+  } else {
+    if (tryGetString("auction_" + auctionId + "_status") != "open") then {
+      throw("MCA: auction is close")
+    } else {
+      [
+        StringEntry("auction_" + auctionId + "_status", "cancelled"),
+        DeleteEntry("address_" + auctionOwner + "_auction_" + auctionId + "_lockedNFT"),
+        ScriptTransfer(i.originCaller, 1, this.getStringValue("auction_" + auctionId + "_assetId").fromBase58String())
+      ]
+    }
+  }
+}
+
+@Callable(i)
+func instantBuy(auctionId: String) = {
+  let isEggSell = tryGetBoolean("auction_" + auctionId + "_eggSell")
+  let paymentAssetId = if isEggSell == true then getEggAssetId() else unit
+  let paymentAssetName = if isEggSell == true then "EGG" else "WAVES"
+
+  let pmt = i.payments[0].value()
+  let amount = pmt.amount
+  let assetId = tryGetString("auction_" + auctionId + "_assetId")
+  let bidId = i.transactionId.toBase58String()
+
+  let auctionStatus = tryGetString("auction_" + auctionId + "_status")
+
+  let finalFee = if tryGetBoolean("auction_" + auctionId + "_isArtefact") == true then getArtefactsFeePercent() else getFeePercent()
+
+
+  if (pmt.assetId != paymentAssetId) then {
+    throw("MIB: Auction does only support " + paymentAssetName + " payments.")
+  } else {
+    if (auctionStatus != "open") then {
+      throw("MIB: Auction is closed. You cannot place a bid.")
+    } else {
+      let instantPrice = tryGetInteger("auction_" + auctionId + "_instantPrice")
+      if (instantPrice > amount) then {
+        throw("MIB: For instant purchase you need to pay at least " + instantPrice.toString())
+      } else {
+        let auctionOwner = tryGetString("auction_" + auctionId + "_owner")
+        let recordPrice = tryGetInteger(assetId+"_recordPrice")
+        let newRecordPrice = max([recordPrice, amount])
+        strict burnCall = processFees(isEggSell,amount, finalFee)
+        let caller = if getMarketPlaceProxy() == i.caller then i.originCaller else i.caller
+        strict recordAction = if amount >= 50_0000_0000 then invoke(getCouponsAddress(),"recordAction",["BUY50"],[]) else
+                              if amount >= 20_0000_0000 then invoke(getCouponsAddress(),"recordAction",["BUY20"],[]) else
+                              if amount >= 5_0000_0000 then invoke(getCouponsAddress(),"recordAction",["BUY5"],[]) else nil
+        let isMantle = tryGetBoolean("auction_" + auctionId + "_isMantle")
+        strict mantleUpdate = if isMantle then invoke(getGameAddress(),"changeOwner",[assetId,caller.toString()],[]) else nil
+        ([
+          StringEntry("auction_" + auctionId + "_status", "finished"),
+          IntegerEntry("auction_" + auctionId + "_finalPrice", amount),
+          IntegerEntry(assetId + "_recordPrice", newRecordPrice),
+          StringEntry("assetId_" + assetId + "_bid_" + bidId + "_data", "{\"auctionId\": \"" + auctionId + "\", \"author\": \"" + caller.toString() + "\", \"amount\": \"" + amount.toString() + "\", \"status\": \"finished\"}"),
+          DeleteEntry("address_" + auctionOwner + "_auction_" + auctionId + "_lockedNFT"),
+          ScriptTransfer(caller, 1, this.getStringValue("auction_" + auctionId + "_assetId").fromBase58String()),
+          ScriptTransfer(addressFromStringValue(auctionOwner), fraction(amount, 1000 - finalFee, 1000), paymentAssetId)
+        ]++burnCall,this.getStringValue("auction_" + auctionId + "_assetId").fromBase58String())
+      }
+    }
+  }
+}
+
+@Callable(i)
+func placeBid(auctionId: String) = {
+  let isEggSell = tryGetBoolean("auction_" + auctionId + "_eggSell")
+  let paymentAssetId = if isEggSell == true then getEggAssetId() else unit
+  let paymentAssetName = if isEggSell == true then "EGG" else "WAVES"
+
+  let pmt = i.payments[0].value()
+  let amount = pmt.amount
+  let bidId = i.transactionId.toBase58String()
+  let assetId = this.getStringValue("auction_" + auctionId + "_assetId")
+
+  if (pmt.assetId != paymentAssetId) then {
+    throw("MPB: Auction does only support " + paymentAssetName + " payments.")
+  } else {
+    let minPrice = tryGetInteger("auction_" + auctionId + "_startPrice")
+    if (minPrice > amount) then {
+      throw("MPB: The minimal initial price is set as " + minPrice.toString())
+    } else {
+      [
+        StringEntry("auction_" + auctionId + "_bid_" + bidId + "_author", i.originCaller.toString()),
+        StringEntry("assetId_" + assetId + "_bid_" + bidId + "_data", "{\"auctionId\": \"" + auctionId + "\", \"author\": \"" + i.originCaller.toString() + "\", \"amount\": \"" + amount.toString() + "\", \"status\": \"open\"}"),
+        IntegerEntry("auction_" + auctionId + "_bid_" + bidId + "_amount", amount),
+        StringEntry("address_" + i.originCaller.toString() + "_auction_" + auctionId + "_bid_" + bidId, assetId),
+        StringEntry("auction_" + auctionId + "_bid_" + bidId + "_status", "open")
+      ]    
+    }
+  }
+}
+
+@Callable(i)
+func cancelBid(auctionId: String, bidId: String) = {
+  let assetId = this.getStringValue("auction_" + auctionId + "_assetId")
+
+  let bidAuthor = tryGetString("auction_" + auctionId + "_bid_" + bidId + "_author")
+  let bidAmount = tryGetInteger("auction_" + auctionId + "_bid_" + bidId + "_amount")
+
+  if (i.originCaller.toString() != bidAuthor) then {
+    throw("MCB: Only allowed to the bid author")
+  } else {
+    if (tryGetString("auction_" + auctionId + "_bid_" + bidId + "_status") != "open") then {
+      throw("MCB: bid is not open")
+    } else {
+      getBidCancelResults(auctionId, bidId)
+    }
+  }
+}
+
+@Callable(i)
+func acceptBid(auctionId: String, bidId: String) = {
+  let isEggSell = tryGetBoolean("auction_" + auctionId + "_eggSell")
+  let paymentAssetId = if isEggSell == true then getEggAssetId() else unit
+
+  let auctionOwner = tryGetString("auction_" + auctionId + "_owner")
+  let bidAuthor = tryGetString("auction_" + auctionId + "_bid_" + bidId + "_author")
+  let bidAmount = tryGetInteger("auction_" + auctionId + "_bid_" + bidId + "_amount")
+  let bidStatus = tryGetString("auction_" + auctionId + "_bid_" + bidId + "_status")
+  let assetId = tryGetString("auction_" + auctionId + "_assetId")
+
+
+  let finalFee = if tryGetBoolean("auction_" + auctionId + "_isArtefact") == true then getArtefactsFeePercent() else getFeePercent()
+
+  if (i.originCaller.toString() != auctionOwner) then {
+    throw("MAB: Only allowed to auction owner")
+  } else {
+    if (bidStatus != "open") then {
+      throw("MAB: Bid was cancelled and cannot be accepted")
+    } else if (tryGetString("auction_" + auctionId + "_status") != "open") then {
+      throw("MAB: Auction was closed")
+    } else {
+      let recordPrice = tryGetInteger(assetId+"_recordPrice")
+      let newRecordPrice = max([recordPrice, bidAmount])
+      strict burnCall = processFees(isEggSell,bidAmount, finalFee)
+      let isMantle = tryGetBoolean("auction_" + auctionId + "_isMantle")
+      strict mantleUpdate = if isMantle then invoke(getGameAddress(),"changeOwner",[assetId,bidAuthor],[]) else nil
+      [
+        StringEntry("auction_" + auctionId + "_bid_" + bidId + "_status", "finished"),
+        StringEntry("auction_" + auctionId + "_status", "finished"),
+        StringEntry("assetId_" + assetId + "_bid_" + bidId + "_data", "{\"auctionId\": \"" + auctionId + "\", \"author\": \"" + i.originCaller.toString() + "\", \"amount\": \"" + bidAmount.toString() + "\", \"status\": \"finished\"}"),
+        IntegerEntry("auction_" + auctionId + "_finalPrice", bidAmount),
+        IntegerEntry(assetId + "_recordPrice", newRecordPrice),
+        DeleteEntry("address_" + bidAuthor + "_auction_" + auctionId + "_bid_" + bidId),
+        DeleteEntry("address_" + auctionOwner + "_auction_" + auctionId + "_lockedNFT"),
+        ScriptTransfer(i.originCaller, fraction(bidAmount, 1000 - finalFee, 1000), paymentAssetId),
+        ScriptTransfer(addressFromStringValue(bidAuthor), 1, assetId.fromBase58String())
+      ]++burnCall
+    }
+  }
+}
+
+
+@Verifier(tx)
+func verify() = {
+  if isTestEnv() then 
+      sigVerify(tx.bodyBytes, tx.proofs[0], tx.senderPublicKey)
+  else
+    let firstUser = base58'6TdaXEfhnjYquvPf3yV7MFxt2CbgFmaqsvGwkKfXtKi4'
+    let secondUser = base58'7DsP2WaMLocbHuUxux7pbXRjTrrZ1TFQPsi5QumS3gr8'
+    let thirdUser = base58'BpFWP3p3JgYrrP45xfrKzeMcWMEXoinj4FVPPkUiA8D3'
+
+    let firstUserSigned = if (sigVerify(tx.bodyBytes, tx.proofs[0], firstUser)) then 1
+        else if (sigVerify(tx.bodyBytes, tx.proofs[1], firstUser)) then 1
+        else if (sigVerify(tx.bodyBytes, tx.proofs[2], firstUser)) then 1
+        else 0
+    let secondUserSigned = if (sigVerify(tx.bodyBytes, tx.proofs[0], secondUser)) then 1
+        else if (sigVerify(tx.bodyBytes, tx.proofs[1], secondUser)) then 1
+        else if (sigVerify(tx.bodyBytes, tx.proofs[2], secondUser)) then 1
+        else 0
+    let thirdUserSigned = if (sigVerify(tx.bodyBytes, tx.proofs[0], thirdUser)) then 1
+        else if (sigVerify(tx.bodyBytes, tx.proofs[1], thirdUser)) then 1
+        else if (sigVerify(tx.bodyBytes, tx.proofs[2], thirdUser)) then 1
+        else 0
+    let signaturesCount = firstUserSigned + secondUserSigned + thirdUserSigned
+
+    match (tx) {
+        case _ => signaturesCount >= 1
+    }
+}   

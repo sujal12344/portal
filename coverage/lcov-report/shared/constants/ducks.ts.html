@@ -1,0 +1,2554 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Code coverage report for shared/constants/ducks.ts</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../prettify.css" />
+    <link rel="stylesheet" href="../../base.css" />
+    <link rel="shortcut icon" type="image/x-icon" href="../../favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style type='text/css'>
+        .coverage-summary .sorter {
+            background-image: url(../../sort-arrow-sprite.png);
+        }
+    </style>
+</head>
+    
+<body>
+<div class='wrapper'>
+    <div class='pad1'>
+        <h1><a href="../../index.html">All files</a> / <a href="index.html">shared/constants</a> ducks.ts</h1>
+        <div class='clearfix'>
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Statements</span>
+                <span class='fraction'>823/823</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Branches</span>
+                <span class='fraction'>0/0</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Functions</span>
+                <span class='fraction'>0/0</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Lines</span>
+                <span class='fraction'>823/823</span>
+            </div>
+        
+            
+        </div>
+        <p class="quiet">
+            Press <em>n</em> or <em>j</em> to go to the next uncovered block, <em>b</em>, <em>p</em> or <em>k</em> for the previous block.
+        </p>
+        <template id="filterTemplate">
+            <div class="quiet">
+                Filter:
+                <input type="search" id="fileSearch">
+            </div>
+        </template>
+    </div>
+    <div class='status-line high'></div>
+    <pre><table class="coverage">
+<tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
+<a name='L2'></a><a href='#L2'>2</a>
+<a name='L3'></a><a href='#L3'>3</a>
+<a name='L4'></a><a href='#L4'>4</a>
+<a name='L5'></a><a href='#L5'>5</a>
+<a name='L6'></a><a href='#L6'>6</a>
+<a name='L7'></a><a href='#L7'>7</a>
+<a name='L8'></a><a href='#L8'>8</a>
+<a name='L9'></a><a href='#L9'>9</a>
+<a name='L10'></a><a href='#L10'>10</a>
+<a name='L11'></a><a href='#L11'>11</a>
+<a name='L12'></a><a href='#L12'>12</a>
+<a name='L13'></a><a href='#L13'>13</a>
+<a name='L14'></a><a href='#L14'>14</a>
+<a name='L15'></a><a href='#L15'>15</a>
+<a name='L16'></a><a href='#L16'>16</a>
+<a name='L17'></a><a href='#L17'>17</a>
+<a name='L18'></a><a href='#L18'>18</a>
+<a name='L19'></a><a href='#L19'>19</a>
+<a name='L20'></a><a href='#L20'>20</a>
+<a name='L21'></a><a href='#L21'>21</a>
+<a name='L22'></a><a href='#L22'>22</a>
+<a name='L23'></a><a href='#L23'>23</a>
+<a name='L24'></a><a href='#L24'>24</a>
+<a name='L25'></a><a href='#L25'>25</a>
+<a name='L26'></a><a href='#L26'>26</a>
+<a name='L27'></a><a href='#L27'>27</a>
+<a name='L28'></a><a href='#L28'>28</a>
+<a name='L29'></a><a href='#L29'>29</a>
+<a name='L30'></a><a href='#L30'>30</a>
+<a name='L31'></a><a href='#L31'>31</a>
+<a name='L32'></a><a href='#L32'>32</a>
+<a name='L33'></a><a href='#L33'>33</a>
+<a name='L34'></a><a href='#L34'>34</a>
+<a name='L35'></a><a href='#L35'>35</a>
+<a name='L36'></a><a href='#L36'>36</a>
+<a name='L37'></a><a href='#L37'>37</a>
+<a name='L38'></a><a href='#L38'>38</a>
+<a name='L39'></a><a href='#L39'>39</a>
+<a name='L40'></a><a href='#L40'>40</a>
+<a name='L41'></a><a href='#L41'>41</a>
+<a name='L42'></a><a href='#L42'>42</a>
+<a name='L43'></a><a href='#L43'>43</a>
+<a name='L44'></a><a href='#L44'>44</a>
+<a name='L45'></a><a href='#L45'>45</a>
+<a name='L46'></a><a href='#L46'>46</a>
+<a name='L47'></a><a href='#L47'>47</a>
+<a name='L48'></a><a href='#L48'>48</a>
+<a name='L49'></a><a href='#L49'>49</a>
+<a name='L50'></a><a href='#L50'>50</a>
+<a name='L51'></a><a href='#L51'>51</a>
+<a name='L52'></a><a href='#L52'>52</a>
+<a name='L53'></a><a href='#L53'>53</a>
+<a name='L54'></a><a href='#L54'>54</a>
+<a name='L55'></a><a href='#L55'>55</a>
+<a name='L56'></a><a href='#L56'>56</a>
+<a name='L57'></a><a href='#L57'>57</a>
+<a name='L58'></a><a href='#L58'>58</a>
+<a name='L59'></a><a href='#L59'>59</a>
+<a name='L60'></a><a href='#L60'>60</a>
+<a name='L61'></a><a href='#L61'>61</a>
+<a name='L62'></a><a href='#L62'>62</a>
+<a name='L63'></a><a href='#L63'>63</a>
+<a name='L64'></a><a href='#L64'>64</a>
+<a name='L65'></a><a href='#L65'>65</a>
+<a name='L66'></a><a href='#L66'>66</a>
+<a name='L67'></a><a href='#L67'>67</a>
+<a name='L68'></a><a href='#L68'>68</a>
+<a name='L69'></a><a href='#L69'>69</a>
+<a name='L70'></a><a href='#L70'>70</a>
+<a name='L71'></a><a href='#L71'>71</a>
+<a name='L72'></a><a href='#L72'>72</a>
+<a name='L73'></a><a href='#L73'>73</a>
+<a name='L74'></a><a href='#L74'>74</a>
+<a name='L75'></a><a href='#L75'>75</a>
+<a name='L76'></a><a href='#L76'>76</a>
+<a name='L77'></a><a href='#L77'>77</a>
+<a name='L78'></a><a href='#L78'>78</a>
+<a name='L79'></a><a href='#L79'>79</a>
+<a name='L80'></a><a href='#L80'>80</a>
+<a name='L81'></a><a href='#L81'>81</a>
+<a name='L82'></a><a href='#L82'>82</a>
+<a name='L83'></a><a href='#L83'>83</a>
+<a name='L84'></a><a href='#L84'>84</a>
+<a name='L85'></a><a href='#L85'>85</a>
+<a name='L86'></a><a href='#L86'>86</a>
+<a name='L87'></a><a href='#L87'>87</a>
+<a name='L88'></a><a href='#L88'>88</a>
+<a name='L89'></a><a href='#L89'>89</a>
+<a name='L90'></a><a href='#L90'>90</a>
+<a name='L91'></a><a href='#L91'>91</a>
+<a name='L92'></a><a href='#L92'>92</a>
+<a name='L93'></a><a href='#L93'>93</a>
+<a name='L94'></a><a href='#L94'>94</a>
+<a name='L95'></a><a href='#L95'>95</a>
+<a name='L96'></a><a href='#L96'>96</a>
+<a name='L97'></a><a href='#L97'>97</a>
+<a name='L98'></a><a href='#L98'>98</a>
+<a name='L99'></a><a href='#L99'>99</a>
+<a name='L100'></a><a href='#L100'>100</a>
+<a name='L101'></a><a href='#L101'>101</a>
+<a name='L102'></a><a href='#L102'>102</a>
+<a name='L103'></a><a href='#L103'>103</a>
+<a name='L104'></a><a href='#L104'>104</a>
+<a name='L105'></a><a href='#L105'>105</a>
+<a name='L106'></a><a href='#L106'>106</a>
+<a name='L107'></a><a href='#L107'>107</a>
+<a name='L108'></a><a href='#L108'>108</a>
+<a name='L109'></a><a href='#L109'>109</a>
+<a name='L110'></a><a href='#L110'>110</a>
+<a name='L111'></a><a href='#L111'>111</a>
+<a name='L112'></a><a href='#L112'>112</a>
+<a name='L113'></a><a href='#L113'>113</a>
+<a name='L114'></a><a href='#L114'>114</a>
+<a name='L115'></a><a href='#L115'>115</a>
+<a name='L116'></a><a href='#L116'>116</a>
+<a name='L117'></a><a href='#L117'>117</a>
+<a name='L118'></a><a href='#L118'>118</a>
+<a name='L119'></a><a href='#L119'>119</a>
+<a name='L120'></a><a href='#L120'>120</a>
+<a name='L121'></a><a href='#L121'>121</a>
+<a name='L122'></a><a href='#L122'>122</a>
+<a name='L123'></a><a href='#L123'>123</a>
+<a name='L124'></a><a href='#L124'>124</a>
+<a name='L125'></a><a href='#L125'>125</a>
+<a name='L126'></a><a href='#L126'>126</a>
+<a name='L127'></a><a href='#L127'>127</a>
+<a name='L128'></a><a href='#L128'>128</a>
+<a name='L129'></a><a href='#L129'>129</a>
+<a name='L130'></a><a href='#L130'>130</a>
+<a name='L131'></a><a href='#L131'>131</a>
+<a name='L132'></a><a href='#L132'>132</a>
+<a name='L133'></a><a href='#L133'>133</a>
+<a name='L134'></a><a href='#L134'>134</a>
+<a name='L135'></a><a href='#L135'>135</a>
+<a name='L136'></a><a href='#L136'>136</a>
+<a name='L137'></a><a href='#L137'>137</a>
+<a name='L138'></a><a href='#L138'>138</a>
+<a name='L139'></a><a href='#L139'>139</a>
+<a name='L140'></a><a href='#L140'>140</a>
+<a name='L141'></a><a href='#L141'>141</a>
+<a name='L142'></a><a href='#L142'>142</a>
+<a name='L143'></a><a href='#L143'>143</a>
+<a name='L144'></a><a href='#L144'>144</a>
+<a name='L145'></a><a href='#L145'>145</a>
+<a name='L146'></a><a href='#L146'>146</a>
+<a name='L147'></a><a href='#L147'>147</a>
+<a name='L148'></a><a href='#L148'>148</a>
+<a name='L149'></a><a href='#L149'>149</a>
+<a name='L150'></a><a href='#L150'>150</a>
+<a name='L151'></a><a href='#L151'>151</a>
+<a name='L152'></a><a href='#L152'>152</a>
+<a name='L153'></a><a href='#L153'>153</a>
+<a name='L154'></a><a href='#L154'>154</a>
+<a name='L155'></a><a href='#L155'>155</a>
+<a name='L156'></a><a href='#L156'>156</a>
+<a name='L157'></a><a href='#L157'>157</a>
+<a name='L158'></a><a href='#L158'>158</a>
+<a name='L159'></a><a href='#L159'>159</a>
+<a name='L160'></a><a href='#L160'>160</a>
+<a name='L161'></a><a href='#L161'>161</a>
+<a name='L162'></a><a href='#L162'>162</a>
+<a name='L163'></a><a href='#L163'>163</a>
+<a name='L164'></a><a href='#L164'>164</a>
+<a name='L165'></a><a href='#L165'>165</a>
+<a name='L166'></a><a href='#L166'>166</a>
+<a name='L167'></a><a href='#L167'>167</a>
+<a name='L168'></a><a href='#L168'>168</a>
+<a name='L169'></a><a href='#L169'>169</a>
+<a name='L170'></a><a href='#L170'>170</a>
+<a name='L171'></a><a href='#L171'>171</a>
+<a name='L172'></a><a href='#L172'>172</a>
+<a name='L173'></a><a href='#L173'>173</a>
+<a name='L174'></a><a href='#L174'>174</a>
+<a name='L175'></a><a href='#L175'>175</a>
+<a name='L176'></a><a href='#L176'>176</a>
+<a name='L177'></a><a href='#L177'>177</a>
+<a name='L178'></a><a href='#L178'>178</a>
+<a name='L179'></a><a href='#L179'>179</a>
+<a name='L180'></a><a href='#L180'>180</a>
+<a name='L181'></a><a href='#L181'>181</a>
+<a name='L182'></a><a href='#L182'>182</a>
+<a name='L183'></a><a href='#L183'>183</a>
+<a name='L184'></a><a href='#L184'>184</a>
+<a name='L185'></a><a href='#L185'>185</a>
+<a name='L186'></a><a href='#L186'>186</a>
+<a name='L187'></a><a href='#L187'>187</a>
+<a name='L188'></a><a href='#L188'>188</a>
+<a name='L189'></a><a href='#L189'>189</a>
+<a name='L190'></a><a href='#L190'>190</a>
+<a name='L191'></a><a href='#L191'>191</a>
+<a name='L192'></a><a href='#L192'>192</a>
+<a name='L193'></a><a href='#L193'>193</a>
+<a name='L194'></a><a href='#L194'>194</a>
+<a name='L195'></a><a href='#L195'>195</a>
+<a name='L196'></a><a href='#L196'>196</a>
+<a name='L197'></a><a href='#L197'>197</a>
+<a name='L198'></a><a href='#L198'>198</a>
+<a name='L199'></a><a href='#L199'>199</a>
+<a name='L200'></a><a href='#L200'>200</a>
+<a name='L201'></a><a href='#L201'>201</a>
+<a name='L202'></a><a href='#L202'>202</a>
+<a name='L203'></a><a href='#L203'>203</a>
+<a name='L204'></a><a href='#L204'>204</a>
+<a name='L205'></a><a href='#L205'>205</a>
+<a name='L206'></a><a href='#L206'>206</a>
+<a name='L207'></a><a href='#L207'>207</a>
+<a name='L208'></a><a href='#L208'>208</a>
+<a name='L209'></a><a href='#L209'>209</a>
+<a name='L210'></a><a href='#L210'>210</a>
+<a name='L211'></a><a href='#L211'>211</a>
+<a name='L212'></a><a href='#L212'>212</a>
+<a name='L213'></a><a href='#L213'>213</a>
+<a name='L214'></a><a href='#L214'>214</a>
+<a name='L215'></a><a href='#L215'>215</a>
+<a name='L216'></a><a href='#L216'>216</a>
+<a name='L217'></a><a href='#L217'>217</a>
+<a name='L218'></a><a href='#L218'>218</a>
+<a name='L219'></a><a href='#L219'>219</a>
+<a name='L220'></a><a href='#L220'>220</a>
+<a name='L221'></a><a href='#L221'>221</a>
+<a name='L222'></a><a href='#L222'>222</a>
+<a name='L223'></a><a href='#L223'>223</a>
+<a name='L224'></a><a href='#L224'>224</a>
+<a name='L225'></a><a href='#L225'>225</a>
+<a name='L226'></a><a href='#L226'>226</a>
+<a name='L227'></a><a href='#L227'>227</a>
+<a name='L228'></a><a href='#L228'>228</a>
+<a name='L229'></a><a href='#L229'>229</a>
+<a name='L230'></a><a href='#L230'>230</a>
+<a name='L231'></a><a href='#L231'>231</a>
+<a name='L232'></a><a href='#L232'>232</a>
+<a name='L233'></a><a href='#L233'>233</a>
+<a name='L234'></a><a href='#L234'>234</a>
+<a name='L235'></a><a href='#L235'>235</a>
+<a name='L236'></a><a href='#L236'>236</a>
+<a name='L237'></a><a href='#L237'>237</a>
+<a name='L238'></a><a href='#L238'>238</a>
+<a name='L239'></a><a href='#L239'>239</a>
+<a name='L240'></a><a href='#L240'>240</a>
+<a name='L241'></a><a href='#L241'>241</a>
+<a name='L242'></a><a href='#L242'>242</a>
+<a name='L243'></a><a href='#L243'>243</a>
+<a name='L244'></a><a href='#L244'>244</a>
+<a name='L245'></a><a href='#L245'>245</a>
+<a name='L246'></a><a href='#L246'>246</a>
+<a name='L247'></a><a href='#L247'>247</a>
+<a name='L248'></a><a href='#L248'>248</a>
+<a name='L249'></a><a href='#L249'>249</a>
+<a name='L250'></a><a href='#L250'>250</a>
+<a name='L251'></a><a href='#L251'>251</a>
+<a name='L252'></a><a href='#L252'>252</a>
+<a name='L253'></a><a href='#L253'>253</a>
+<a name='L254'></a><a href='#L254'>254</a>
+<a name='L255'></a><a href='#L255'>255</a>
+<a name='L256'></a><a href='#L256'>256</a>
+<a name='L257'></a><a href='#L257'>257</a>
+<a name='L258'></a><a href='#L258'>258</a>
+<a name='L259'></a><a href='#L259'>259</a>
+<a name='L260'></a><a href='#L260'>260</a>
+<a name='L261'></a><a href='#L261'>261</a>
+<a name='L262'></a><a href='#L262'>262</a>
+<a name='L263'></a><a href='#L263'>263</a>
+<a name='L264'></a><a href='#L264'>264</a>
+<a name='L265'></a><a href='#L265'>265</a>
+<a name='L266'></a><a href='#L266'>266</a>
+<a name='L267'></a><a href='#L267'>267</a>
+<a name='L268'></a><a href='#L268'>268</a>
+<a name='L269'></a><a href='#L269'>269</a>
+<a name='L270'></a><a href='#L270'>270</a>
+<a name='L271'></a><a href='#L271'>271</a>
+<a name='L272'></a><a href='#L272'>272</a>
+<a name='L273'></a><a href='#L273'>273</a>
+<a name='L274'></a><a href='#L274'>274</a>
+<a name='L275'></a><a href='#L275'>275</a>
+<a name='L276'></a><a href='#L276'>276</a>
+<a name='L277'></a><a href='#L277'>277</a>
+<a name='L278'></a><a href='#L278'>278</a>
+<a name='L279'></a><a href='#L279'>279</a>
+<a name='L280'></a><a href='#L280'>280</a>
+<a name='L281'></a><a href='#L281'>281</a>
+<a name='L282'></a><a href='#L282'>282</a>
+<a name='L283'></a><a href='#L283'>283</a>
+<a name='L284'></a><a href='#L284'>284</a>
+<a name='L285'></a><a href='#L285'>285</a>
+<a name='L286'></a><a href='#L286'>286</a>
+<a name='L287'></a><a href='#L287'>287</a>
+<a name='L288'></a><a href='#L288'>288</a>
+<a name='L289'></a><a href='#L289'>289</a>
+<a name='L290'></a><a href='#L290'>290</a>
+<a name='L291'></a><a href='#L291'>291</a>
+<a name='L292'></a><a href='#L292'>292</a>
+<a name='L293'></a><a href='#L293'>293</a>
+<a name='L294'></a><a href='#L294'>294</a>
+<a name='L295'></a><a href='#L295'>295</a>
+<a name='L296'></a><a href='#L296'>296</a>
+<a name='L297'></a><a href='#L297'>297</a>
+<a name='L298'></a><a href='#L298'>298</a>
+<a name='L299'></a><a href='#L299'>299</a>
+<a name='L300'></a><a href='#L300'>300</a>
+<a name='L301'></a><a href='#L301'>301</a>
+<a name='L302'></a><a href='#L302'>302</a>
+<a name='L303'></a><a href='#L303'>303</a>
+<a name='L304'></a><a href='#L304'>304</a>
+<a name='L305'></a><a href='#L305'>305</a>
+<a name='L306'></a><a href='#L306'>306</a>
+<a name='L307'></a><a href='#L307'>307</a>
+<a name='L308'></a><a href='#L308'>308</a>
+<a name='L309'></a><a href='#L309'>309</a>
+<a name='L310'></a><a href='#L310'>310</a>
+<a name='L311'></a><a href='#L311'>311</a>
+<a name='L312'></a><a href='#L312'>312</a>
+<a name='L313'></a><a href='#L313'>313</a>
+<a name='L314'></a><a href='#L314'>314</a>
+<a name='L315'></a><a href='#L315'>315</a>
+<a name='L316'></a><a href='#L316'>316</a>
+<a name='L317'></a><a href='#L317'>317</a>
+<a name='L318'></a><a href='#L318'>318</a>
+<a name='L319'></a><a href='#L319'>319</a>
+<a name='L320'></a><a href='#L320'>320</a>
+<a name='L321'></a><a href='#L321'>321</a>
+<a name='L322'></a><a href='#L322'>322</a>
+<a name='L323'></a><a href='#L323'>323</a>
+<a name='L324'></a><a href='#L324'>324</a>
+<a name='L325'></a><a href='#L325'>325</a>
+<a name='L326'></a><a href='#L326'>326</a>
+<a name='L327'></a><a href='#L327'>327</a>
+<a name='L328'></a><a href='#L328'>328</a>
+<a name='L329'></a><a href='#L329'>329</a>
+<a name='L330'></a><a href='#L330'>330</a>
+<a name='L331'></a><a href='#L331'>331</a>
+<a name='L332'></a><a href='#L332'>332</a>
+<a name='L333'></a><a href='#L333'>333</a>
+<a name='L334'></a><a href='#L334'>334</a>
+<a name='L335'></a><a href='#L335'>335</a>
+<a name='L336'></a><a href='#L336'>336</a>
+<a name='L337'></a><a href='#L337'>337</a>
+<a name='L338'></a><a href='#L338'>338</a>
+<a name='L339'></a><a href='#L339'>339</a>
+<a name='L340'></a><a href='#L340'>340</a>
+<a name='L341'></a><a href='#L341'>341</a>
+<a name='L342'></a><a href='#L342'>342</a>
+<a name='L343'></a><a href='#L343'>343</a>
+<a name='L344'></a><a href='#L344'>344</a>
+<a name='L345'></a><a href='#L345'>345</a>
+<a name='L346'></a><a href='#L346'>346</a>
+<a name='L347'></a><a href='#L347'>347</a>
+<a name='L348'></a><a href='#L348'>348</a>
+<a name='L349'></a><a href='#L349'>349</a>
+<a name='L350'></a><a href='#L350'>350</a>
+<a name='L351'></a><a href='#L351'>351</a>
+<a name='L352'></a><a href='#L352'>352</a>
+<a name='L353'></a><a href='#L353'>353</a>
+<a name='L354'></a><a href='#L354'>354</a>
+<a name='L355'></a><a href='#L355'>355</a>
+<a name='L356'></a><a href='#L356'>356</a>
+<a name='L357'></a><a href='#L357'>357</a>
+<a name='L358'></a><a href='#L358'>358</a>
+<a name='L359'></a><a href='#L359'>359</a>
+<a name='L360'></a><a href='#L360'>360</a>
+<a name='L361'></a><a href='#L361'>361</a>
+<a name='L362'></a><a href='#L362'>362</a>
+<a name='L363'></a><a href='#L363'>363</a>
+<a name='L364'></a><a href='#L364'>364</a>
+<a name='L365'></a><a href='#L365'>365</a>
+<a name='L366'></a><a href='#L366'>366</a>
+<a name='L367'></a><a href='#L367'>367</a>
+<a name='L368'></a><a href='#L368'>368</a>
+<a name='L369'></a><a href='#L369'>369</a>
+<a name='L370'></a><a href='#L370'>370</a>
+<a name='L371'></a><a href='#L371'>371</a>
+<a name='L372'></a><a href='#L372'>372</a>
+<a name='L373'></a><a href='#L373'>373</a>
+<a name='L374'></a><a href='#L374'>374</a>
+<a name='L375'></a><a href='#L375'>375</a>
+<a name='L376'></a><a href='#L376'>376</a>
+<a name='L377'></a><a href='#L377'>377</a>
+<a name='L378'></a><a href='#L378'>378</a>
+<a name='L379'></a><a href='#L379'>379</a>
+<a name='L380'></a><a href='#L380'>380</a>
+<a name='L381'></a><a href='#L381'>381</a>
+<a name='L382'></a><a href='#L382'>382</a>
+<a name='L383'></a><a href='#L383'>383</a>
+<a name='L384'></a><a href='#L384'>384</a>
+<a name='L385'></a><a href='#L385'>385</a>
+<a name='L386'></a><a href='#L386'>386</a>
+<a name='L387'></a><a href='#L387'>387</a>
+<a name='L388'></a><a href='#L388'>388</a>
+<a name='L389'></a><a href='#L389'>389</a>
+<a name='L390'></a><a href='#L390'>390</a>
+<a name='L391'></a><a href='#L391'>391</a>
+<a name='L392'></a><a href='#L392'>392</a>
+<a name='L393'></a><a href='#L393'>393</a>
+<a name='L394'></a><a href='#L394'>394</a>
+<a name='L395'></a><a href='#L395'>395</a>
+<a name='L396'></a><a href='#L396'>396</a>
+<a name='L397'></a><a href='#L397'>397</a>
+<a name='L398'></a><a href='#L398'>398</a>
+<a name='L399'></a><a href='#L399'>399</a>
+<a name='L400'></a><a href='#L400'>400</a>
+<a name='L401'></a><a href='#L401'>401</a>
+<a name='L402'></a><a href='#L402'>402</a>
+<a name='L403'></a><a href='#L403'>403</a>
+<a name='L404'></a><a href='#L404'>404</a>
+<a name='L405'></a><a href='#L405'>405</a>
+<a name='L406'></a><a href='#L406'>406</a>
+<a name='L407'></a><a href='#L407'>407</a>
+<a name='L408'></a><a href='#L408'>408</a>
+<a name='L409'></a><a href='#L409'>409</a>
+<a name='L410'></a><a href='#L410'>410</a>
+<a name='L411'></a><a href='#L411'>411</a>
+<a name='L412'></a><a href='#L412'>412</a>
+<a name='L413'></a><a href='#L413'>413</a>
+<a name='L414'></a><a href='#L414'>414</a>
+<a name='L415'></a><a href='#L415'>415</a>
+<a name='L416'></a><a href='#L416'>416</a>
+<a name='L417'></a><a href='#L417'>417</a>
+<a name='L418'></a><a href='#L418'>418</a>
+<a name='L419'></a><a href='#L419'>419</a>
+<a name='L420'></a><a href='#L420'>420</a>
+<a name='L421'></a><a href='#L421'>421</a>
+<a name='L422'></a><a href='#L422'>422</a>
+<a name='L423'></a><a href='#L423'>423</a>
+<a name='L424'></a><a href='#L424'>424</a>
+<a name='L425'></a><a href='#L425'>425</a>
+<a name='L426'></a><a href='#L426'>426</a>
+<a name='L427'></a><a href='#L427'>427</a>
+<a name='L428'></a><a href='#L428'>428</a>
+<a name='L429'></a><a href='#L429'>429</a>
+<a name='L430'></a><a href='#L430'>430</a>
+<a name='L431'></a><a href='#L431'>431</a>
+<a name='L432'></a><a href='#L432'>432</a>
+<a name='L433'></a><a href='#L433'>433</a>
+<a name='L434'></a><a href='#L434'>434</a>
+<a name='L435'></a><a href='#L435'>435</a>
+<a name='L436'></a><a href='#L436'>436</a>
+<a name='L437'></a><a href='#L437'>437</a>
+<a name='L438'></a><a href='#L438'>438</a>
+<a name='L439'></a><a href='#L439'>439</a>
+<a name='L440'></a><a href='#L440'>440</a>
+<a name='L441'></a><a href='#L441'>441</a>
+<a name='L442'></a><a href='#L442'>442</a>
+<a name='L443'></a><a href='#L443'>443</a>
+<a name='L444'></a><a href='#L444'>444</a>
+<a name='L445'></a><a href='#L445'>445</a>
+<a name='L446'></a><a href='#L446'>446</a>
+<a name='L447'></a><a href='#L447'>447</a>
+<a name='L448'></a><a href='#L448'>448</a>
+<a name='L449'></a><a href='#L449'>449</a>
+<a name='L450'></a><a href='#L450'>450</a>
+<a name='L451'></a><a href='#L451'>451</a>
+<a name='L452'></a><a href='#L452'>452</a>
+<a name='L453'></a><a href='#L453'>453</a>
+<a name='L454'></a><a href='#L454'>454</a>
+<a name='L455'></a><a href='#L455'>455</a>
+<a name='L456'></a><a href='#L456'>456</a>
+<a name='L457'></a><a href='#L457'>457</a>
+<a name='L458'></a><a href='#L458'>458</a>
+<a name='L459'></a><a href='#L459'>459</a>
+<a name='L460'></a><a href='#L460'>460</a>
+<a name='L461'></a><a href='#L461'>461</a>
+<a name='L462'></a><a href='#L462'>462</a>
+<a name='L463'></a><a href='#L463'>463</a>
+<a name='L464'></a><a href='#L464'>464</a>
+<a name='L465'></a><a href='#L465'>465</a>
+<a name='L466'></a><a href='#L466'>466</a>
+<a name='L467'></a><a href='#L467'>467</a>
+<a name='L468'></a><a href='#L468'>468</a>
+<a name='L469'></a><a href='#L469'>469</a>
+<a name='L470'></a><a href='#L470'>470</a>
+<a name='L471'></a><a href='#L471'>471</a>
+<a name='L472'></a><a href='#L472'>472</a>
+<a name='L473'></a><a href='#L473'>473</a>
+<a name='L474'></a><a href='#L474'>474</a>
+<a name='L475'></a><a href='#L475'>475</a>
+<a name='L476'></a><a href='#L476'>476</a>
+<a name='L477'></a><a href='#L477'>477</a>
+<a name='L478'></a><a href='#L478'>478</a>
+<a name='L479'></a><a href='#L479'>479</a>
+<a name='L480'></a><a href='#L480'>480</a>
+<a name='L481'></a><a href='#L481'>481</a>
+<a name='L482'></a><a href='#L482'>482</a>
+<a name='L483'></a><a href='#L483'>483</a>
+<a name='L484'></a><a href='#L484'>484</a>
+<a name='L485'></a><a href='#L485'>485</a>
+<a name='L486'></a><a href='#L486'>486</a>
+<a name='L487'></a><a href='#L487'>487</a>
+<a name='L488'></a><a href='#L488'>488</a>
+<a name='L489'></a><a href='#L489'>489</a>
+<a name='L490'></a><a href='#L490'>490</a>
+<a name='L491'></a><a href='#L491'>491</a>
+<a name='L492'></a><a href='#L492'>492</a>
+<a name='L493'></a><a href='#L493'>493</a>
+<a name='L494'></a><a href='#L494'>494</a>
+<a name='L495'></a><a href='#L495'>495</a>
+<a name='L496'></a><a href='#L496'>496</a>
+<a name='L497'></a><a href='#L497'>497</a>
+<a name='L498'></a><a href='#L498'>498</a>
+<a name='L499'></a><a href='#L499'>499</a>
+<a name='L500'></a><a href='#L500'>500</a>
+<a name='L501'></a><a href='#L501'>501</a>
+<a name='L502'></a><a href='#L502'>502</a>
+<a name='L503'></a><a href='#L503'>503</a>
+<a name='L504'></a><a href='#L504'>504</a>
+<a name='L505'></a><a href='#L505'>505</a>
+<a name='L506'></a><a href='#L506'>506</a>
+<a name='L507'></a><a href='#L507'>507</a>
+<a name='L508'></a><a href='#L508'>508</a>
+<a name='L509'></a><a href='#L509'>509</a>
+<a name='L510'></a><a href='#L510'>510</a>
+<a name='L511'></a><a href='#L511'>511</a>
+<a name='L512'></a><a href='#L512'>512</a>
+<a name='L513'></a><a href='#L513'>513</a>
+<a name='L514'></a><a href='#L514'>514</a>
+<a name='L515'></a><a href='#L515'>515</a>
+<a name='L516'></a><a href='#L516'>516</a>
+<a name='L517'></a><a href='#L517'>517</a>
+<a name='L518'></a><a href='#L518'>518</a>
+<a name='L519'></a><a href='#L519'>519</a>
+<a name='L520'></a><a href='#L520'>520</a>
+<a name='L521'></a><a href='#L521'>521</a>
+<a name='L522'></a><a href='#L522'>522</a>
+<a name='L523'></a><a href='#L523'>523</a>
+<a name='L524'></a><a href='#L524'>524</a>
+<a name='L525'></a><a href='#L525'>525</a>
+<a name='L526'></a><a href='#L526'>526</a>
+<a name='L527'></a><a href='#L527'>527</a>
+<a name='L528'></a><a href='#L528'>528</a>
+<a name='L529'></a><a href='#L529'>529</a>
+<a name='L530'></a><a href='#L530'>530</a>
+<a name='L531'></a><a href='#L531'>531</a>
+<a name='L532'></a><a href='#L532'>532</a>
+<a name='L533'></a><a href='#L533'>533</a>
+<a name='L534'></a><a href='#L534'>534</a>
+<a name='L535'></a><a href='#L535'>535</a>
+<a name='L536'></a><a href='#L536'>536</a>
+<a name='L537'></a><a href='#L537'>537</a>
+<a name='L538'></a><a href='#L538'>538</a>
+<a name='L539'></a><a href='#L539'>539</a>
+<a name='L540'></a><a href='#L540'>540</a>
+<a name='L541'></a><a href='#L541'>541</a>
+<a name='L542'></a><a href='#L542'>542</a>
+<a name='L543'></a><a href='#L543'>543</a>
+<a name='L544'></a><a href='#L544'>544</a>
+<a name='L545'></a><a href='#L545'>545</a>
+<a name='L546'></a><a href='#L546'>546</a>
+<a name='L547'></a><a href='#L547'>547</a>
+<a name='L548'></a><a href='#L548'>548</a>
+<a name='L549'></a><a href='#L549'>549</a>
+<a name='L550'></a><a href='#L550'>550</a>
+<a name='L551'></a><a href='#L551'>551</a>
+<a name='L552'></a><a href='#L552'>552</a>
+<a name='L553'></a><a href='#L553'>553</a>
+<a name='L554'></a><a href='#L554'>554</a>
+<a name='L555'></a><a href='#L555'>555</a>
+<a name='L556'></a><a href='#L556'>556</a>
+<a name='L557'></a><a href='#L557'>557</a>
+<a name='L558'></a><a href='#L558'>558</a>
+<a name='L559'></a><a href='#L559'>559</a>
+<a name='L560'></a><a href='#L560'>560</a>
+<a name='L561'></a><a href='#L561'>561</a>
+<a name='L562'></a><a href='#L562'>562</a>
+<a name='L563'></a><a href='#L563'>563</a>
+<a name='L564'></a><a href='#L564'>564</a>
+<a name='L565'></a><a href='#L565'>565</a>
+<a name='L566'></a><a href='#L566'>566</a>
+<a name='L567'></a><a href='#L567'>567</a>
+<a name='L568'></a><a href='#L568'>568</a>
+<a name='L569'></a><a href='#L569'>569</a>
+<a name='L570'></a><a href='#L570'>570</a>
+<a name='L571'></a><a href='#L571'>571</a>
+<a name='L572'></a><a href='#L572'>572</a>
+<a name='L573'></a><a href='#L573'>573</a>
+<a name='L574'></a><a href='#L574'>574</a>
+<a name='L575'></a><a href='#L575'>575</a>
+<a name='L576'></a><a href='#L576'>576</a>
+<a name='L577'></a><a href='#L577'>577</a>
+<a name='L578'></a><a href='#L578'>578</a>
+<a name='L579'></a><a href='#L579'>579</a>
+<a name='L580'></a><a href='#L580'>580</a>
+<a name='L581'></a><a href='#L581'>581</a>
+<a name='L582'></a><a href='#L582'>582</a>
+<a name='L583'></a><a href='#L583'>583</a>
+<a name='L584'></a><a href='#L584'>584</a>
+<a name='L585'></a><a href='#L585'>585</a>
+<a name='L586'></a><a href='#L586'>586</a>
+<a name='L587'></a><a href='#L587'>587</a>
+<a name='L588'></a><a href='#L588'>588</a>
+<a name='L589'></a><a href='#L589'>589</a>
+<a name='L590'></a><a href='#L590'>590</a>
+<a name='L591'></a><a href='#L591'>591</a>
+<a name='L592'></a><a href='#L592'>592</a>
+<a name='L593'></a><a href='#L593'>593</a>
+<a name='L594'></a><a href='#L594'>594</a>
+<a name='L595'></a><a href='#L595'>595</a>
+<a name='L596'></a><a href='#L596'>596</a>
+<a name='L597'></a><a href='#L597'>597</a>
+<a name='L598'></a><a href='#L598'>598</a>
+<a name='L599'></a><a href='#L599'>599</a>
+<a name='L600'></a><a href='#L600'>600</a>
+<a name='L601'></a><a href='#L601'>601</a>
+<a name='L602'></a><a href='#L602'>602</a>
+<a name='L603'></a><a href='#L603'>603</a>
+<a name='L604'></a><a href='#L604'>604</a>
+<a name='L605'></a><a href='#L605'>605</a>
+<a name='L606'></a><a href='#L606'>606</a>
+<a name='L607'></a><a href='#L607'>607</a>
+<a name='L608'></a><a href='#L608'>608</a>
+<a name='L609'></a><a href='#L609'>609</a>
+<a name='L610'></a><a href='#L610'>610</a>
+<a name='L611'></a><a href='#L611'>611</a>
+<a name='L612'></a><a href='#L612'>612</a>
+<a name='L613'></a><a href='#L613'>613</a>
+<a name='L614'></a><a href='#L614'>614</a>
+<a name='L615'></a><a href='#L615'>615</a>
+<a name='L616'></a><a href='#L616'>616</a>
+<a name='L617'></a><a href='#L617'>617</a>
+<a name='L618'></a><a href='#L618'>618</a>
+<a name='L619'></a><a href='#L619'>619</a>
+<a name='L620'></a><a href='#L620'>620</a>
+<a name='L621'></a><a href='#L621'>621</a>
+<a name='L622'></a><a href='#L622'>622</a>
+<a name='L623'></a><a href='#L623'>623</a>
+<a name='L624'></a><a href='#L624'>624</a>
+<a name='L625'></a><a href='#L625'>625</a>
+<a name='L626'></a><a href='#L626'>626</a>
+<a name='L627'></a><a href='#L627'>627</a>
+<a name='L628'></a><a href='#L628'>628</a>
+<a name='L629'></a><a href='#L629'>629</a>
+<a name='L630'></a><a href='#L630'>630</a>
+<a name='L631'></a><a href='#L631'>631</a>
+<a name='L632'></a><a href='#L632'>632</a>
+<a name='L633'></a><a href='#L633'>633</a>
+<a name='L634'></a><a href='#L634'>634</a>
+<a name='L635'></a><a href='#L635'>635</a>
+<a name='L636'></a><a href='#L636'>636</a>
+<a name='L637'></a><a href='#L637'>637</a>
+<a name='L638'></a><a href='#L638'>638</a>
+<a name='L639'></a><a href='#L639'>639</a>
+<a name='L640'></a><a href='#L640'>640</a>
+<a name='L641'></a><a href='#L641'>641</a>
+<a name='L642'></a><a href='#L642'>642</a>
+<a name='L643'></a><a href='#L643'>643</a>
+<a name='L644'></a><a href='#L644'>644</a>
+<a name='L645'></a><a href='#L645'>645</a>
+<a name='L646'></a><a href='#L646'>646</a>
+<a name='L647'></a><a href='#L647'>647</a>
+<a name='L648'></a><a href='#L648'>648</a>
+<a name='L649'></a><a href='#L649'>649</a>
+<a name='L650'></a><a href='#L650'>650</a>
+<a name='L651'></a><a href='#L651'>651</a>
+<a name='L652'></a><a href='#L652'>652</a>
+<a name='L653'></a><a href='#L653'>653</a>
+<a name='L654'></a><a href='#L654'>654</a>
+<a name='L655'></a><a href='#L655'>655</a>
+<a name='L656'></a><a href='#L656'>656</a>
+<a name='L657'></a><a href='#L657'>657</a>
+<a name='L658'></a><a href='#L658'>658</a>
+<a name='L659'></a><a href='#L659'>659</a>
+<a name='L660'></a><a href='#L660'>660</a>
+<a name='L661'></a><a href='#L661'>661</a>
+<a name='L662'></a><a href='#L662'>662</a>
+<a name='L663'></a><a href='#L663'>663</a>
+<a name='L664'></a><a href='#L664'>664</a>
+<a name='L665'></a><a href='#L665'>665</a>
+<a name='L666'></a><a href='#L666'>666</a>
+<a name='L667'></a><a href='#L667'>667</a>
+<a name='L668'></a><a href='#L668'>668</a>
+<a name='L669'></a><a href='#L669'>669</a>
+<a name='L670'></a><a href='#L670'>670</a>
+<a name='L671'></a><a href='#L671'>671</a>
+<a name='L672'></a><a href='#L672'>672</a>
+<a name='L673'></a><a href='#L673'>673</a>
+<a name='L674'></a><a href='#L674'>674</a>
+<a name='L675'></a><a href='#L675'>675</a>
+<a name='L676'></a><a href='#L676'>676</a>
+<a name='L677'></a><a href='#L677'>677</a>
+<a name='L678'></a><a href='#L678'>678</a>
+<a name='L679'></a><a href='#L679'>679</a>
+<a name='L680'></a><a href='#L680'>680</a>
+<a name='L681'></a><a href='#L681'>681</a>
+<a name='L682'></a><a href='#L682'>682</a>
+<a name='L683'></a><a href='#L683'>683</a>
+<a name='L684'></a><a href='#L684'>684</a>
+<a name='L685'></a><a href='#L685'>685</a>
+<a name='L686'></a><a href='#L686'>686</a>
+<a name='L687'></a><a href='#L687'>687</a>
+<a name='L688'></a><a href='#L688'>688</a>
+<a name='L689'></a><a href='#L689'>689</a>
+<a name='L690'></a><a href='#L690'>690</a>
+<a name='L691'></a><a href='#L691'>691</a>
+<a name='L692'></a><a href='#L692'>692</a>
+<a name='L693'></a><a href='#L693'>693</a>
+<a name='L694'></a><a href='#L694'>694</a>
+<a name='L695'></a><a href='#L695'>695</a>
+<a name='L696'></a><a href='#L696'>696</a>
+<a name='L697'></a><a href='#L697'>697</a>
+<a name='L698'></a><a href='#L698'>698</a>
+<a name='L699'></a><a href='#L699'>699</a>
+<a name='L700'></a><a href='#L700'>700</a>
+<a name='L701'></a><a href='#L701'>701</a>
+<a name='L702'></a><a href='#L702'>702</a>
+<a name='L703'></a><a href='#L703'>703</a>
+<a name='L704'></a><a href='#L704'>704</a>
+<a name='L705'></a><a href='#L705'>705</a>
+<a name='L706'></a><a href='#L706'>706</a>
+<a name='L707'></a><a href='#L707'>707</a>
+<a name='L708'></a><a href='#L708'>708</a>
+<a name='L709'></a><a href='#L709'>709</a>
+<a name='L710'></a><a href='#L710'>710</a>
+<a name='L711'></a><a href='#L711'>711</a>
+<a name='L712'></a><a href='#L712'>712</a>
+<a name='L713'></a><a href='#L713'>713</a>
+<a name='L714'></a><a href='#L714'>714</a>
+<a name='L715'></a><a href='#L715'>715</a>
+<a name='L716'></a><a href='#L716'>716</a>
+<a name='L717'></a><a href='#L717'>717</a>
+<a name='L718'></a><a href='#L718'>718</a>
+<a name='L719'></a><a href='#L719'>719</a>
+<a name='L720'></a><a href='#L720'>720</a>
+<a name='L721'></a><a href='#L721'>721</a>
+<a name='L722'></a><a href='#L722'>722</a>
+<a name='L723'></a><a href='#L723'>723</a>
+<a name='L724'></a><a href='#L724'>724</a>
+<a name='L725'></a><a href='#L725'>725</a>
+<a name='L726'></a><a href='#L726'>726</a>
+<a name='L727'></a><a href='#L727'>727</a>
+<a name='L728'></a><a href='#L728'>728</a>
+<a name='L729'></a><a href='#L729'>729</a>
+<a name='L730'></a><a href='#L730'>730</a>
+<a name='L731'></a><a href='#L731'>731</a>
+<a name='L732'></a><a href='#L732'>732</a>
+<a name='L733'></a><a href='#L733'>733</a>
+<a name='L734'></a><a href='#L734'>734</a>
+<a name='L735'></a><a href='#L735'>735</a>
+<a name='L736'></a><a href='#L736'>736</a>
+<a name='L737'></a><a href='#L737'>737</a>
+<a name='L738'></a><a href='#L738'>738</a>
+<a name='L739'></a><a href='#L739'>739</a>
+<a name='L740'></a><a href='#L740'>740</a>
+<a name='L741'></a><a href='#L741'>741</a>
+<a name='L742'></a><a href='#L742'>742</a>
+<a name='L743'></a><a href='#L743'>743</a>
+<a name='L744'></a><a href='#L744'>744</a>
+<a name='L745'></a><a href='#L745'>745</a>
+<a name='L746'></a><a href='#L746'>746</a>
+<a name='L747'></a><a href='#L747'>747</a>
+<a name='L748'></a><a href='#L748'>748</a>
+<a name='L749'></a><a href='#L749'>749</a>
+<a name='L750'></a><a href='#L750'>750</a>
+<a name='L751'></a><a href='#L751'>751</a>
+<a name='L752'></a><a href='#L752'>752</a>
+<a name='L753'></a><a href='#L753'>753</a>
+<a name='L754'></a><a href='#L754'>754</a>
+<a name='L755'></a><a href='#L755'>755</a>
+<a name='L756'></a><a href='#L756'>756</a>
+<a name='L757'></a><a href='#L757'>757</a>
+<a name='L758'></a><a href='#L758'>758</a>
+<a name='L759'></a><a href='#L759'>759</a>
+<a name='L760'></a><a href='#L760'>760</a>
+<a name='L761'></a><a href='#L761'>761</a>
+<a name='L762'></a><a href='#L762'>762</a>
+<a name='L763'></a><a href='#L763'>763</a>
+<a name='L764'></a><a href='#L764'>764</a>
+<a name='L765'></a><a href='#L765'>765</a>
+<a name='L766'></a><a href='#L766'>766</a>
+<a name='L767'></a><a href='#L767'>767</a>
+<a name='L768'></a><a href='#L768'>768</a>
+<a name='L769'></a><a href='#L769'>769</a>
+<a name='L770'></a><a href='#L770'>770</a>
+<a name='L771'></a><a href='#L771'>771</a>
+<a name='L772'></a><a href='#L772'>772</a>
+<a name='L773'></a><a href='#L773'>773</a>
+<a name='L774'></a><a href='#L774'>774</a>
+<a name='L775'></a><a href='#L775'>775</a>
+<a name='L776'></a><a href='#L776'>776</a>
+<a name='L777'></a><a href='#L777'>777</a>
+<a name='L778'></a><a href='#L778'>778</a>
+<a name='L779'></a><a href='#L779'>779</a>
+<a name='L780'></a><a href='#L780'>780</a>
+<a name='L781'></a><a href='#L781'>781</a>
+<a name='L782'></a><a href='#L782'>782</a>
+<a name='L783'></a><a href='#L783'>783</a>
+<a name='L784'></a><a href='#L784'>784</a>
+<a name='L785'></a><a href='#L785'>785</a>
+<a name='L786'></a><a href='#L786'>786</a>
+<a name='L787'></a><a href='#L787'>787</a>
+<a name='L788'></a><a href='#L788'>788</a>
+<a name='L789'></a><a href='#L789'>789</a>
+<a name='L790'></a><a href='#L790'>790</a>
+<a name='L791'></a><a href='#L791'>791</a>
+<a name='L792'></a><a href='#L792'>792</a>
+<a name='L793'></a><a href='#L793'>793</a>
+<a name='L794'></a><a href='#L794'>794</a>
+<a name='L795'></a><a href='#L795'>795</a>
+<a name='L796'></a><a href='#L796'>796</a>
+<a name='L797'></a><a href='#L797'>797</a>
+<a name='L798'></a><a href='#L798'>798</a>
+<a name='L799'></a><a href='#L799'>799</a>
+<a name='L800'></a><a href='#L800'>800</a>
+<a name='L801'></a><a href='#L801'>801</a>
+<a name='L802'></a><a href='#L802'>802</a>
+<a name='L803'></a><a href='#L803'>803</a>
+<a name='L804'></a><a href='#L804'>804</a>
+<a name='L805'></a><a href='#L805'>805</a>
+<a name='L806'></a><a href='#L806'>806</a>
+<a name='L807'></a><a href='#L807'>807</a>
+<a name='L808'></a><a href='#L808'>808</a>
+<a name='L809'></a><a href='#L809'>809</a>
+<a name='L810'></a><a href='#L810'>810</a>
+<a name='L811'></a><a href='#L811'>811</a>
+<a name='L812'></a><a href='#L812'>812</a>
+<a name='L813'></a><a href='#L813'>813</a>
+<a name='L814'></a><a href='#L814'>814</a>
+<a name='L815'></a><a href='#L815'>815</a>
+<a name='L816'></a><a href='#L816'>816</a>
+<a name='L817'></a><a href='#L817'>817</a>
+<a name='L818'></a><a href='#L818'>818</a>
+<a name='L819'></a><a href='#L819'>819</a>
+<a name='L820'></a><a href='#L820'>820</a>
+<a name='L821'></a><a href='#L821'>821</a>
+<a name='L822'></a><a href='#L822'>822</a>
+<a name='L823'></a><a href='#L823'>823</a>
+<a name='L824'></a><a href='#L824'>824</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">export const Ducks = {
+    AAAAAAAA: { name: 'Elon' },
+    BBBBBBBB: { name: 'Satoshi' },
+    CCCCCCCC: { name: 'Doge' },
+    DDDDDDDD: { name: 'Bogdanoff' },
+    EEEEEEEE: { name: 'Chad' },
+    FFFFFFFF: { name: 'Harold' },
+    GGGGGGGG: { name: 'Pepe' },
+    HHHHHHHH: { name: 'El Risitas' },
+    IIIIIIII: { name: 'Druck' },
+    KKKKKKKK: { name: 'Drama Queen' },
+    LLLLLLLL: { name: 'Ō Sensei' },
+    MMMMMMMM: { name: 'Cough Duck' },
+    NNNNNNNN: { name: 'Vibing Duck' },
+    OOOOOOOO: { name: 'Brokie Duck' },
+    PPPPPPPP: { name: 'Gym Duck' },
+    ZZZZZZZZ: { name: 'Duxplorer Geek' },
+    WWWWWWWW: { name: 'Sasha', unique: true },
+    WWWWWWWP: { name: 'Phoenix', unique: true },
+    WWWWWWW1: { name: 'Joel Bad Crypto', unique: true },
+    WWWWWWW2: { name: 'Travis Bad Crypto', unique: true },
+    WWWWWWWM: { name: 'Mani', unique: true },
+    WWWWWWWS: { name: 'Swop Punk', unique: true },
+    WWWWWWWF: { name: 'Forklog', unique: true },
+    WWWWSXSR: { name: 'Spencer X', unique: true },
+    WWWWWSX2: { name: 'BABY BOOMER', unique: true },
+    WWWWWSX3: { name: 'Spencer Z', unique: true },
+    WWWWWSX4: { name: 'Spencer Y', unique: true },
+    WWWWLUCK: { name: 'LUCK &amp; WISDOM', unique: true },
+    WWWWWYAN: { name: 'Petr Yan', unique: true },
+    WWWWHELL: { name: 'Deaduck', unique: true },
+    WWWSQUID: { name: 'DuckSquid', unique: true },
+    WWWNACHO: { name: 'Nacho', unique: true },
+    WWWWWASH: { name: 'Punk Ash', unique: true },
+    WWWWVOVA: { name: 'Vladimir Zhuravlev', unique: true },
+    WWWWRIKY: { name: 'Riky', unique: true },
+    WWTURTLE: { name: 'Black Turtle', unique: true },
+    WWSPORTY: { name: 'Sporty Duck', unique: true },
+    WWWWANNA: { name: 'Anna Nifontova ', unique: true },
+    WWWIGNAT: { name: 'Ignat Golovatyuk', unique: true },
+    WWWWBALL: { name: 'Quarterduck', unique: true },
+    WWWCUPID: { name: 'Cupiduck', unique: true },
+    WWWDAISY: { name: 'Daisy', unique: true },
+    WWWWMARG: { name: 'Margaret Hamilton', unique: true },
+    WWZETKIN: { name: 'Clara Zetkin', unique: true },
+    WWJOSEPH: { name: 'Joseph Madara', unique: true },
+    WWWDASHA: { name: 'Dasha The Queen ❤️', unique: true },
+    WAWWDIMA: { name: 'Dima Ivanov', unique: true },
+    WWWAVTWO: { name: 'Muscle Doge', unique: true },
+    WWWBVTWO: { name: 'Muscle Doge', unique: true },
+    WWWCVTWO: { name: 'Muscle Doge', unique: true },
+    WWWDVTWO: { name: 'Muscle Doge', unique: true },
+    WWWEVTWO: { name: 'Muscle Doge', unique: true },
+    WWWFVTWO: { name: 'Muscle Doge', unique: true },
+    WWWGVTWO: { name: 'Muscle Doge', unique: true },
+    WWWHVTWO: { name: 'Muscle Doge', unique: true },
+    WWWIVTWO: { name: 'Muscle Doge', unique: true },
+    WWWJVTWO: { name: 'Muscle Doge', unique: true },
+    WWAMAHER: { name: 'Maher Coleman', unique: true },
+    WWBMAHER: { name: 'Maher Coleman', unique: true },
+    WWCMAHER: { name: 'Maher Coleman', unique: true },
+    WWDMAHER: { name: 'Maher Coleman', unique: true },
+    WWEMAHER: { name: 'Maher Coleman', unique: true },
+    WWFMAHER: { name: 'Maher Coleman', unique: true },
+    WWGMAHER: { name: 'Maher Coleman', unique: true },
+    WWHMAHER: { name: 'Maher Coleman', unique: true },
+    WWIMAHER: { name: 'Maher Coleman', unique: true },
+    WWPUZZLE: { name: 'Puzzle Duck', unique: true },
+    WWWWTECH: { name: 'Tech Guy', unique: true },
+    WWDUKSBY: { name: 'Ducksby', unique: true },
+    WWFIRGRL: { name: 'Fire Girl', unique: true },
+    WWWDHEAT: { name: 'Duck Heat', unique: true },
+    WWWWVIBE: { name: 'Miami Vibe', unique: true },
+    WWGRANJA: { name: 'Mistepks Duck', unique: true },
+    WWWCHILD: { name: "Children's Duck", unique: true },
+    WWWWGOLD: { name: 'Golden EGG Duck', unique: true },
+    WWJOHNNY: { name: 'Johnny The Justice', unique: true },
+    WWGSIRER: { name: 'Emin Gün Sirer', unique: true },
+    WWYAKVNK: { name: 'Anatoly Yakovenko', unique: true },
+    WWWWZHAO: { name: 'Changpeng Zhao', unique: true },
+    WWNAILWA: { name: 'Sandeep Nailwal', unique: true },
+    WWBUTERN: { name: 'Vitalik Buterin', unique: true },
+    WWWWALEX: { name: 'Alexandra Duck', unique: true },
+    WWWWWZOE: { name: 'Zoe Duck', unique: true },
+    WWWBENJA: { name: 'Benjamin Franklin', unique: true },
+    WWWWDALI: { name: 'Salvador Dalí', unique: true },
+    WWWWALBE: { name: 'Albert Einstein', unique: true },
+    WWWHAYAO: { name: 'Hayao Miyazaki', unique: true },
+    WWWWPUSH: { name: 'Alexander Pushkin', unique: true },
+    WWWWPACM: { name: 'Manny "PacMan" Pacquiao', unique: true },
+    WWWQUEEN: { name: 'Queen Elizabeth II', unique: true },
+    WWWWLEEJ: { name: '№ 456', unique: true },
+    WWWWMANI: { name: 'Metaverse Mani', unique: true },
+    WWMAIKEL: { name: 'Maikel Delacalle', unique: true },
+    WWTIFINE: { name: 'This is fine duck', unique: true },
+    WWWPLUTO: { name: 'Pluto', unique: true },
+    WWWWECEL: { name: 'Ecel', unique: true },
+    WWSPOOKY: { name: 'Headless duck', unique: true },
+    WWFAWKES: { name: 'Duck Fawkes', unique: true },
+    WWTURKEY: { name: 'Thankful durkey', unique: true },
+    WWWWINAL: { name: 'Emperor Inal', unique: true },
+    WW2022WC: { name: 'La’eeb duck', unique: true },
+    WWWWBEIJ: { name: 'Beijing duck', unique: true },
+    WWWWJAZZ: { name: 'Jazz', unique: true },
+    WWCLWNES: { name: 'Clowness', unique: true },
+    WWWWATOM: { name: 'Atomduck', unique: true },
+    WWWCLOWN: { name: 'Entertainer duck', unique: true },
+    WWDETECT: { name: 'Seeker duck', unique: true },
+    WWWWAVES: { name: 'Poseidon', unique: true },
+    WWWADMIN: { name: 'Admin', unique: true },
+    WWWWFARM: { name: 'Farm', unique: true },
+    WWWWXMAS: { name: 'XMAS DUCK 2023', unique: true },
+    WWEASTER: { name: 'EASTER DUCK 2024', unique: true },
+    WWWWPAIN: { name: 'Pain Duck', unique: true },
+    WWWWHWTF: { name: 'HWEEN Duck 2024', unique: true },
+    WDARKELF: { name: 'Dark Elf', unique: true },
+    WWWWZEUS: { name: 'Zeus Duck', unique: true },
+    //do not delete this pleaseeee
+    MANTLE: { name: 'Mantle Duck', unique: true },
+    A: ['e', 'l', 'o', 'n', 'n', 'o', 'l', 'e'],
+    B: ['s', 'a', 't', 'o', 's', 'h', 'i', 't'],
+    C: ['d', 'o', 'g', 'e', 'e', 'g', 'o', 'd'],
+    D: ['b', 'o', 'g', 'd', 'a', 'n', 'o', 'f'],
+    E: ['c', 'h', 'a', 'd', 'a', 'd', 'c', 'h'],
+    F: ['h', 'a', 'r', 'o', 'l', 'd', '', ''],
+    G: ['p', 'e', 'p', 'e', 'p', 'e', 'p', 'e'],
+    H: ['e', 'l', ' ', 'r', 'i', 's', 'i', 'tas'],
+    I: ['d', 'r', 'u', 'c', 'k', 'j', 'e', 'nya'],
+    K: ['dr', 'a', 'm', 'a', ' ', 'q', 'ue', 'en'],
+    L: ['o', '', 's', 'e', 'n', 's', 'a', 'i'],
+    M: ['c', 'o', 'u', 'gh', ' ', 'd', 'u', 'ck'],
+    N: ['v', 'i', 'b', 'ing', ' ', 'd', 'u', 'ck'],
+    O: ['br', 'o', 'k', 'ie', ' ', 'd', 'u', 'ck'],
+    P: ['g', 'y', 'm', ' ', 'd', 'u', 'ck', ''],
+    S: ['Cool '],
+    T: ['Xmax '],
+    W: ['S', 'a', 's', 'h', 'a', 'g', 'o', 'd'],
+    Z: ['Du', 'xp', 'lo', 'rer', ' ', 'g', 'e', 'ek'],
+};
+&nbsp;
+export const DUCK_COLORS = {
+    B: 'BFD8E2',
+    R: 'ECBCA7',
+    Y: 'EBE3BA',
+    G: 'D6E9C6',
+    U: 'E6D4EF',
+};
+&nbsp;
+export const CURRENT_GENESIS = ['MMMMMMMM', 'NNNNNNNN', 'OOOOOOOO', 'PPPPPPPP'];
+&nbsp;
+export const genesisDucks = {
+    A: {
+        languageTag: 'has_genes.elon',
+    },
+    B: {
+        languageTag: 'has_genes.satoshi',
+    },
+    C: {
+        languageTag: 'has_genes.doge',
+    },
+    D: {
+        languageTag: 'has_genes.bogdanoff',
+    },
+    E: {
+        languageTag: 'has_genes.chad',
+    },
+    F: {
+        languageTag: 'has_genes.harold',
+    },
+    G: {
+        languageTag: 'has_genes.pepe',
+    },
+    H: {
+        languageTag: 'has_genes.el_risitas',
+    },
+    I: {
+        languageTag: 'has_genes.druck',
+    },
+    K: {
+        languageTag: 'has_genes.drama_queen',
+    },
+    L: {
+        languageTag: 'has_genes.o_sensei',
+    },
+    M: {
+        languageTag: 'has_genes.puking_cat',
+    },
+    N: {
+        languageTag: 'has_genes.vibing',
+    },
+    O: {
+        languageTag: 'has_genes.brokie',
+    },
+    P: {
+        languageTag: 'has_genes.gym',
+    },
+    Z: {
+        languageTag: 'has_genes.duxplorer',
+    },
+};
+&nbsp;
+export const genesisGenesDucks = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'K', 'L', 'M', 'N', 'O', 'P', 'Z'];
+&nbsp;
+export const possibleGenes = [
+    ...genesisGenesDucks,
+    'I',
+    'P',
+    'W',
+    '0',
+    '1',
+    '2',
+    'M',
+    'S',
+    'F',
+    'R',
+    '3',
+    '4',
+    'X',
+    'J',
+    'L',
+    'U',
+    'Y',
+    'N',
+    'Q',
+    'O',
+    'V',
+    'T',
+    'Z',
+];
+&nbsp;
+export const GENERATIONS_FOR_RENT_FEE = ['G', 'H', 'I', 'K', 'L', 'M', 'N', 'O'];
+&nbsp;
+export const DuckColorNames = {
+    B: 'Blue',
+    R: 'Red',
+    Y: 'Yellow',
+    G: 'Green',
+    J: 'Jackpot',
+    U: 'Purple',
+};
+&nbsp;
+export const DucklingAdjectives = [
+    'admiring',
+    'adoring',
+    'affectionate',
+    'agitated',
+    'amazing',
+    'angry',
+    'awesome',
+    'beautiful',
+    'blissful',
+    'bold',
+    'boring',
+    'brave',
+    'busy',
+    'charming',
+    'clever',
+    'cool',
+    'compassionate',
+    'competent',
+    'condescending',
+    'confident',
+    'cranky',
+    'crazy',
+    'dazzling',
+    'determined',
+    'distracted',
+    'dreamy',
+    'eager',
+    'ecstatic',
+    'elastic',
+    'elated',
+    'elegant',
+    'eloquent',
+    'epic',
+    'exciting',
+    'fervent',
+    'festive',
+    'flamboyant',
+    'focused',
+    'friendly',
+    'frosty',
+    'funny',
+    'gallant',
+    'gifted',
+    'goofy',
+    'gracious',
+    'great',
+    'happy',
+    'hardcore',
+    'heuristic',
+    'hopeful',
+    'hungry',
+    'infallible',
+    'inspiring',
+    'interesting',
+    'intelligent',
+    'jolly',
+    'jovial',
+    'keen',
+    'kind',
+    'laughing',
+    'loving',
+    'lucid',
+    'magical',
+    'mystifying',
+    'modest',
+    'musing',
+    'naughty',
+    'nervous',
+    'nice',
+    'nifty',
+    'nostalgic',
+    'objective',
+    'optimistic',
+    'peaceful',
+    'pedantic',
+    'pensive',
+    'practical',
+    'priceless',
+    'quirky',
+    'quizzical',
+    'recursing',
+    'relaxed',
+    'reverent',
+    'romantic',
+    'sad',
+    'serene',
+    'sharp',
+    'silly',
+    'sleepy',
+    'stoic',
+    'strange',
+    'stupefied',
+    'suspicious',
+    'sweet',
+    'tender',
+    'thirsty',
+    'trusting',
+    'unruffled',
+    'upbeat',
+    'vibrant',
+    'vigilant',
+    'vigorous',
+    'wizardly',
+    'wonderful',
+    'xenodochial',
+    'youthful',
+    'zealous',
+    'zen',
+];
+&nbsp;
+export const DucklingsDescription = {
+    'agnesi':
+        "Maria Gaetana Agnesi - Italian mathematician, philosopher, theologian and humanitarian. She was the first woman to write a mathematics handbook and the first woman appointed as a Mathematics Professor at a University. &lt;a href='https://en.wikipedia.org/wiki/Maria_Gaetana_Agnesi' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'albattani':
+        "Muhammad ibn Jābir al-Ḥarrānī al-Battānī was a founding father of astronomy. &lt;a href='https://en.wikipedia.org/wiki/Mu%E1%B8%A5ammad_ibn_J%C4%81bir_al-%E1%B8%A4arr%C4%81n%C4%AB_al-Batt%C4%81n%C4%AB' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'allen':
+        "Frances E. Allen, became the first female IBM Fellow in 1989. In 2006, she became the first female recipient of the ACM's Turing Award. &lt;a href='https://en.wikipedia.org/wiki/Frances_E._Allen' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'almeida':
+        "June Almeida - Scottish virologist who took the first pictures of the rubella virus - &lt;a href='https://en.wikipedia.org/wiki/June_Almeida' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'antonelli':
+        "Kathleen Antonelli, American computer programmer and one of the six original programmers of the ENIAC - &lt;a href='https://en.wikipedia.org/wiki/Kathleen_Antonelli' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'archimedes':
+        "Archimedes was a physicist, engineer and mathematician who invented too many things to list them here. &lt;a href='https://en.wikipedia.org/wiki/Archimedes' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'ardinghelli':
+        "Maria Ardinghelli - Italian translator, mathematician and physicist - &lt;a href='https://en.wikipedia.org/wiki/Maria_Ardinghelli' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'aryabhata':
+        "Aryabhata - Ancient Indian mathematician-astronomer during 476-550 CE &lt;a href='https://en.wikipedia.org/wiki/Aryabhata' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'austin':
+        "Wanda Austin - Wanda Austin is the President and CEO of The Aerospace Corporation, a leading architect for the US security space programs. &lt;a href='https://en.wikipedia.org/wiki/Wanda_Austin' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'babbage':
+        "Charles Babbage invented the concept of a programmable computer. &lt;a href='https://en.wikipedia.org/wiki/Charles_Babbage.' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'banach':
+        "Stefan Banach - Polish mathematician, was one of the founders of modern functional analysis. &lt;a href='https://en.wikipedia.org/wiki/Stefan_Banach' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'banzai':
+        "Buckaroo Banzai and his mentor Dr. Hikita perfected the \"oscillation overthruster\", a device that allows one to pass through solid matter. - &lt;a href='https://en.wikipedia.org/wiki/The_Adventures_of_Buckaroo_Banzai_Across_the_8th_Dimension' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'bardeen':
+        "John Bardeen co-invented the transistor - &lt;a href='https://en.wikipedia.org/wiki/John_Bardeen' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'bartik':
+        "Jean Bartik, born Betty Jean Jennings, was one of the original programmers for the ENIAC computer. &lt;a href='https://en.wikipedia.org/wiki/Jean_Bartik' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'bassi':
+        "Laura Bassi, the world's first female professor &lt;a href='https://en.wikipedia.org/wiki/Laura_Bassi' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'beaver':
+        "Hugh Beaver, British engineer, founder of the Guinness Book of World Records &lt;a href='https://en.wikipedia.org/wiki/Hugh_Beaver' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'bell': "Alexander Graham Bell - an eminent Scottish-born scientist, inventor, engineer and innovator who is credited with inventing the first practical telephone - &lt;a href='https://en.wikipedia.org/wiki/Alexander_Graham_Bell' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'benz': "Karl Friedrich Benz - a German automobile engineer. Inventor of the first practical motorcar. &lt;a href='https://en.wikipedia.org/wiki/Karl_Benz' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'bhabha':
+        "Homi J Bhabha - was an Indian nuclear physicist, founding director, and professor of physics at the Tata Institute of Fundamental Research. Colloquially known as \"father of Indian nuclear programme\"- &lt;a href='https://en.wikipedia.org/wiki/Homi_J._Bhabha' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'bhaskara':
+        "Bhaskara II - Ancient Indian mathematician-astronomer whose work on calculus predates Newton and Leibniz by over half a millennium - &lt;a href='https://en.wikipedia.org/wiki/Bh%C4%81skara_II#Calculus' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'black':
+        "Sue Black - British computer scientist and campaigner. She has been instrumental in saving Bletchley Park, the site of World War II codebreaking - &lt;a href='https://en.wikipedia.org/wiki/Sue_Black_(computer_scientist)' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'blackburn':
+        "Elizabeth Helen Blackburn - Australian-American Nobel laureate; best known for co-discovering telomerase. &lt;a href='https://en.wikipedia.org/wiki/Elizabeth_Blackburn' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'blackwell':
+        "Elizabeth Blackwell - American doctor and first American woman to receive a medical degree - &lt;a href='https://en.wikipedia.org/wiki/Elizabeth_Blackwell' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'bohr': "Niels Bohr is the father of quantum theory. &lt;a href='https://en.wikipedia.org/wiki/Niels_Bohr.' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'booth':
+        "Kathleen Booth, she's credited with writing the first assembly language. &lt;a href='https://en.wikipedia.org/wiki/Kathleen_Booth' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'borg': "Anita Borg - Anita Borg was the founding director of the Institute for Women and Technology (IWT). &lt;a href='https://en.wikipedia.org/wiki/Anita_Borg' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'bose': "Satyendra Nath Bose - He provided the foundation for Bose–Einstein statistics and the theory of the Bose–Einstein condensate. - &lt;a href='https://en.wikipedia.org/wiki/Satyendra_Nath_Bose' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'bouman':
+        "Katherine Louise Bouman is an imaging scientist and Assistant Professor of Computer Science at the California Institute of Technology. She researches computational methods for imaging, and developed an algorithm that made possible the picture first visualization of a black hole using the Event Horizon Telescope. - &lt;a href='https://en.wikipedia.org/wiki/Katie_Bouman' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'boyd': "Evelyn Boyd Granville - She was one of the first African-American woman to receive a Ph.D. in mathematics; she earned it in 1949 from Yale University. &lt;a href='https://en.wikipedia.org/wiki/Evelyn_Boyd_Granville' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'brahmagupta':
+        "Brahmagupta - Ancient Indian mathematician during 598-670 CE who gave rules to compute with zero - &lt;a href='https://en.wikipedia.org/wiki/Brahmagupta#Zero' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'brattain':
+        "Walter Houser Brattain co-invented the transistor - &lt;a href='https://en.wikipedia.org/wiki/Walter_Houser_Brattain' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'brown':
+        "Emmett Brown invented time travel. &lt;a href='https://en.wikipedia.org/wiki/Emmett_Brown (thanks Brian Goff)' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'buck': "Linda Brown Buck - American biologist and Nobel laureate best known for her genetic and molecular analyses of the mechanisms of smell. &lt;a href='https://en.wikipedia.org/wiki/Linda_B._Buck' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'burnell':
+        "Dame Susan Jocelyn Bell Burnell - Northern Irish astrophysicist who discovered radio pulsars and was the first to analyse them. &lt;a href='https://en.wikipedia.org/wiki/Jocelyn_Bell_Burnell' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'cannon':
+        "Annie Jump Cannon - pioneering female astronomer who classified hundreds of thousands of stars and created the system we use to understand stars today. &lt;a href='https://en.wikipedia.org/wiki/Annie_Jump_Cannon' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'carson':
+        "Rachel Carson - American marine biologist and conservationist, her book Silent Spring and other writings are credited with advancing the global environmental movement. &lt;a href='https://en.wikipedia.org/wiki/Rachel_Carson' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'cartwright':
+        "Dame Mary Lucy Cartwright - British mathematician who was one of the first to study what is now known as chaos theory. Also known for Cartwright's theorem which finds applications in signal processing. &lt;a href='https://en.wikipedia.org/wiki/Mary_Cartwright' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'carver':
+        "George Washington Carver - American agricultural scientist and inventor. He was the most prominent black scientist of the early 20th century. &lt;a href='https://en.wikipedia.org/wiki/George_Washington_Carver' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'cerf': "Vinton Gray Cerf - American Internet pioneer, recognised as one of \"the fathers of the Internet\". With Robert Elliot Kahn, he designed TCP and IP, the primary data communication protocols of the Internet and other computer networks. &lt;a href='https://en.wikipedia.org/wiki/Vint_Cerf' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'chandrasekhar':
+        "Subrahmanyan Chandrasekhar - Astrophysicist known for his mathematical theory on different stages and evolution in structures of the stars. He has won nobel prize for physics - &lt;a href='https://en.wikipedia.org/wiki/Subrahmanyan_Chandrasekhar' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'chaplygin':
+        "Sergey Alexeyevich Chaplygin (Russian: Серге́й Алексе́евич Чаплы́гин; April 5, 1869 – October 8, 1942) was a Russian and Soviet physicist, mathematician, and mechanical engineer. He is known for mathematical formulas such as Chaplygin's equation and for a hypothetical substance in cosmology called Chaplygin gas, named after him. &lt;a href='https://en.wikipedia.org/wiki/Sergey_Chaplygin' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'chatelet':
+        "Émilie du Châtelet - French natural philosopher, mathematician, physicist, and author during the early 1730s, known for her translation of and commentary on Isaac Newton's book Principia containing basic laws of physics. &lt;a href='https://en.wikipedia.org/wiki/%C3%89milie_du_Ch%C3%A2telet' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'chatterjee':
+        "Asima Chatterjee was an Indian organic chemist noted for her research on vinca alkaloids, development of drugs for treatment of epilepsy and malaria - &lt;a href='https://en.wikipedia.org/wiki/Asima_Chatterjee' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'chaum':
+        "David Lee Chaum - American computer scientist and cryptographer. Known for his seminal contributions in the field of anonymous communication. &lt;a href='https://en.wikipedia.org/wiki/David_Chaum' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'chebyshev':
+        "Pafnuty Chebyshev - Russian mathematician. He is known fo his works on probability, statistics, mechanics, analytical geometry and number theory &lt;a href='https://en.wikipedia.org/wiki/Pafnuty_Chebyshev' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'clarke':
+        "Joan Clarke - Bletchley Park code breaker during the Second World War who pioneered techniques that remained top secret for decades. Also an accomplished numismatist &lt;a href='https://en.wikipedia.org/wiki/Joan_Clarke' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'cohen':
+        "Bram Cohen - American computer programmer and author of the BitTorrent peer-to-peer protocol. &lt;a href='https://en.wikipedia.org/wiki/Bram_Cohen' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'colden':
+        "Jane Colden - American botanist widely considered the first female American botanist - &lt;a href='https://en.wikipedia.org/wiki/Jane_Colden' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'cori': "Gerty Theresa Cori - American biochemist who became the third woman—and first American woman—to win a Nobel Prize in science, and the first woman to be awarded the Nobel Prize in Physiology or Medicine. Cori was born in Prague. &lt;a href='https://en.wikipedia.org/wiki/Gerty_Cori' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'cray': "Seymour Roger Cray was an American electrical engineer and supercomputer architect who designed a series of computers that were the fastest in the world for decades. &lt;a href='https://en.wikipedia.org/wiki/Seymour_Cray' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'curran':
+        "Samuel Curran was an Irish physicist who worked alongside his wife during WWII and invented the proximity fuse. &lt;a href='https://en.wikipedia.org/wiki/Samuel_Curran" +
+        '    This entry reflects a husband and wife team who worked together:\n' +
+        "    Joan Curran was a Welsh scientist who developed radar and invented chaff, a radar countermeasure. &lt;a href='https://en.wikipedia.org/wiki/Joan_Curra\n' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'curie':
+        "Marie Curie discovered radioactivity. &lt;a href='https://en.wikipedia.org/wiki/Marie_Curie.' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'darwin':
+        "Charles Darwin established the principles of natural evolution. &lt;a href='https://en.wikipedia.org/wiki/Charles_Darwin.' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'davinci':
+        "Leonardo Da Vinci invented too many things to list here. &lt;a href='https://en.wikipedia.org/wiki/Leonardo_da_Vinci.' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'dewdney':
+        "A. K. (Alexander Keewatin) Dewdney, Canadian mathematician, computer scientist, author and filmmaker. Contributor to Scientific American's \"Computer Recreations\" from 1984 to 1991. Author of Core War (program), The Planiverse, The Armchair Universe, The Magic Machine, The New Turing Omnibus, and more. &lt;a href='https://en.wikipedia.org/wiki/Alexander_Dewdney' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'dhawan':
+        "Satish Dhawan - Indian mathematician and aerospace engineer, known for leading the successful and indigenous development of the Indian space programme. &lt;a href='https://en.wikipedia.org/wiki/Satish_Dhawan' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'diffie':
+        "Bailey Whitfield Diffie - American cryptographer and one of the pioneers of public-key cryptography. &lt;a href='https://en.wikipedia.org/wiki/Whitfield_Diffie' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'dijkstra':
+        "Edsger Wybe Dijkstra was a Dutch computer scientist and mathematical scientist. &lt;a href='https://en.wikipedia.org/wiki/Edsger_W._Dijkstra.' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'dirac':
+        "Paul Adrien Maurice Dirac - English theoretical physicist who made fundamental contributions to the early development of both quantum mechanics and quantum electrodynamics. &lt;a href='https://en.wikipedia.org/wiki/Paul_Dirac' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'driscoll':
+        "Agnes Meyer Driscoll - American cryptanalyst during World Wars I and II who successfully cryptanalysed a number of Japanese ciphers. She was also the co-developer of one of the cipher machines of the US Navy, the CM. &lt;a href='https://en.wikipedia.org/wiki/Agnes_Meyer_Driscoll' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'dubinsky':
+        "Donna Dubinsky - played an integral role in the development of personal digital assistants (PDAs) serving as CEO of Palm, Inc. and co-founding Handspring. &lt;a href='https://en.wikipedia.org/wiki/Donna_Dubinsky' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'easley':
+        "Annie Easley - She was a leading member of the team which developed software for the Centaur rocket stage and one of the first African-Americans in her field. &lt;a href='https://en.wikipedia.org/wiki/Annie_Easley' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'edison':
+        "Thomas Alva Edison, prolific inventor &lt;a href='https://en.wikipedia.org/wiki/Thomas_Edison' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'einstein':
+        "Albert Einstein invented the general theory of relativity. &lt;a href='https://en.wikipedia.org/wiki/Albert_Einstein' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'elbakyan':
+        "Alexandra Asanovna Elbakyan (Russian: Алекса́ндра Аса́новна Элбакя́н) is a Kazakhstani graduate student, computer programmer, internet pirate in hiding, and the creator of the site Sci-Hub. Nature has listed her in 2016 in the top ten people that mattered in science, and Ars Technica has compared her to Aaron Swartz. - &lt;a href='https://en.wikipedia.org/wiki/Alexandra_Elbakyan' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'elgamal':
+        "Taher A. ElGamal - Egyptian cryptographer best known for the ElGamal discrete log cryptosystem and the ElGamal digital signature scheme. &lt;a href='https://en.wikipedia.org/wiki/Taher_Elgamal' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'elion':
+        "Gertrude Elion - American biochemist, pharmacologist and the 1988 recipient of the Nobel Prize in Medicine - &lt;a href='https://en.wikipedia.org/wiki/Gertrude_Elion' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'ellis':
+        "James Henry Ellis - British engineer and cryptographer employed by the GCHQ. Best known for conceiving for the first time, the idea of public-key cryptography. &lt;a href='https://en.wikipedia.org/wiki/James_H._Ellis' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'engelbart':
+        "Douglas Engelbart gave the mother of all demos: &lt;a href='https://en.wikipedia.org/wiki/Douglas_Engelbart' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'euclid': "Euclid invented geometry. &lt;a href='https://en.wikipedia.org/wiki/Euclid' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'euler':
+        "Leonhard Euler invented large parts of modern mathematics. &lt;a href='https://de.wikipedia.org/wiki/Leonhard_Euler' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'faraday':
+        "Michael Faraday - British scientist who contributed to the study of electromagnetism and electrochemistry. &lt;a href='https://en.wikipedia.org/wiki/Michael_Faraday' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'feistel':
+        "Horst Feistel - German-born American cryptographer who was one of the earliest non-government researchers to study the design and theory of block ciphers. Co-developer of DES and Lucifer. Feistel networks, a symmetric structure used in the construction of block ciphers are named after him. &lt;a href='https://en.wikipedia.org/wiki/Horst_Feistel' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'fermat':
+        "Pierre de Fermat pioneered several aspects of modern mathematics. &lt;a href='https://en.wikipedia.org/wiki/Pierre_de_Fermat' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'fermi':
+        "Enrico Fermi invented the first nuclear reactor. &lt;a href='https://en.wikipedia.org/wiki/Enrico_Fermi.' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'feynman':
+        "Richard Feynman was a key contributor to quantum mechanics and particle physics. &lt;a href='https://en.wikipedia.org/wiki/Richard_Feynman' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'franklin':
+        "Benjamin Franklin is famous for his experiments in electricity and the invention of the lightning rod.' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'gagarin':
+        "Yuri Alekseyevich Gagarin - Soviet pilot and cosmonaut, best known as the first human to journey into outer space. &lt;a href='https://en.wikipedia.org/wiki/Yuri_Gagarin' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'galileo':
+        "Galileo was a founding father of modern astronomy, and faced politics and obscurantism to establish scientific truth.  &lt;a href='https://en.wikipedia.org/wiki/Galileo_Galilei' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'galois':
+        "Évariste Galois - French mathematician whose work laid the foundations of Galois theory and group theory, two major branches of abstract algebra, and the subfield of Galois connections, all while still in his late teens. &lt;a href='https://en.wikipedia.org/wiki/%C3%89variste_Galois' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'ganguly':
+        "Kadambini Ganguly - Indian physician, known for being the first South Asian female physician, trained in western medicine, to graduate in South Asia. &lt;a href='https://en.wikipedia.org/wiki/Kadambini_Ganguly' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'gates':
+        "William Henry \"Bill\" Gates III is an American business magnate, philanthropist, investor, computer programmer, and inventor. &lt;a href='https://en.wikipedia.org/wiki/Bill_Gates' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'gauss':
+        "Johann Carl Friedrich Gauss - German mathematician who made significant contributions to many fields, including number theory, algebra, statistics, analysis, differential geometry, geodesy, geophysics, mechanics, electrostatics, magnetic fields, astronomy, matrix theory, and optics. &lt;a href='https://en.wikipedia.org/wiki/Carl_Friedrich_Gauss' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'germain':
+        "Marie-Sophie Germain - French mathematician, physicist and philosopher. Known for her work on elasticity theory, number theory and philosophy. &lt;a href='https://en.wikipedia.org/wiki/Sophie_Germain' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'goldberg':
+        "Adele Goldberg, was one of the designers and developers of the Smalltalk language. &lt;a href='https://en.wikipedia.org/wiki/Adele_Goldberg_(computer_scientist)' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'goldstine':
+        "Adele Goldstine, born Adele Katz, wrote the complete technical description for the first electronic digital computer, ENIAC. &lt;a href='https://en.wikipedia.org/wiki/Adele_Goldstine' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'goldwasser':
+        "Shafi Goldwasser is a computer scientist known for creating theoretical foundations of modern cryptography. Winner of 2012 ACM Turing Award. &lt;a href='https://en.wikipedia.org/wiki/Shafi_Goldwasser' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'golick': "James Golick, all around gangster.' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'goodall':
+        "Jane Goodall - British primatologist, ethologist, and anthropologist who is considered to be the world's foremost expert on chimpanzees - &lt;a href='https://en.wikipedia.org/wiki/Jane_Goodall' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'gould':
+        "Stephen Jay Gould was was an American paleontologist, evolutionary biologist, and historian of science. He is most famous for the theory of punctuated equilibrium - &lt;a href='https://en.wikipedia.org/wiki/Stephen_Jay_Gould' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'greider':
+        "Carolyn Widney Greider - American molecular biologist and joint winner of the 2009 Nobel Prize for Physiology or Medicine for the discovery of telomerase. &lt;a href='https://en.wikipedia.org/wiki/Carol_W._Greider' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'grothendieck':
+        "Alexander Grothendieck - German-born French mathematician who became a leading figure in the creation of modern algebraic geometry. &lt;a href='https://en.wikipedia.org/wiki/Alexander_Grothendieck' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'haibt':
+        "Lois Haibt - American computer scientist, part of the team at IBM that developed FORTRAN - &lt;a href='https://en.wikipedia.org/wiki/Lois_Haibt' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'hamilton':
+        "Margaret Hamilton - Director of the Software Engineering Division of the MIT Instrumentation Laboratory, which developed on-board flight software for the Apollo space program. &lt;a href='https://en.wikipedia.org/wiki/Margaret_Hamilton_(scientist)' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'haslett':
+        "Caroline Harriet Haslett - English electrical engineer, electricity industry administrator and champion of women's rights. Co-author of British Standard 1363 that specifies AC power plugs and sockets used across the United Kingdom (which is widely considered as one of the safest designs). &lt;a href='https://en.wikipedia.org/wiki/Caroline_Haslett' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'hawking':
+        "Stephen Hawking pioneered the field of cosmology by combining general relativity and quantum mechanics. &lt;a href='https://en.wikipedia.org/wiki/Stephen_Hawking' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'hellman':
+        "Martin Edward Hellman - American cryptologist, best known for his invention of public-key cryptography in co-operation with Whitfield Diffie and Ralph Merkle. &lt;a href='https://en.wikipedia.org/wiki/Martin_Hellman' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'heisenberg':
+        "Werner Heisenberg was a founding father of quantum mechanics. &lt;a href='https://en.wikipedia.org/wiki/Werner_Heisenberg' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'hermann':
+        "Grete Hermann was a German philosopher noted for her philosophical work on the foundations of quantum mechanics. &lt;a href='https://en.wikipedia.org/wiki/Grete_Hermann' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'herschel':
+        "Caroline Lucretia Herschel - German astronomer and discoverer of several comets. &lt;a href='https://en.wikipedia.org/wiki/Caroline_Herschel' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'hertz':
+        "Heinrich Rudolf Hertz - German physicist who first conclusively proved the existence of the electromagnetic waves. &lt;a href='https://en.wikipedia.org/wiki/Heinrich_Hertz' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'heyrovsky':
+        "Jaroslav Heyrovský was the inventor of the polarographic method, father of the electroanalytical method, and recipient of the Nobel Prize in 1959. His main field of work was polarography. &lt;a href='https://en.wikipedia.org/wiki/Jaroslav_Heyrovsk%C3%BD' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'hodgkin':
+        "Dorothy Hodgkin was a British biochemist, credited with the development of protein crystallography. She was awarded the Nobel Prize in Chemistry in 1964. &lt;a href='https://en.wikipedia.org/wiki/Dorothy_Hodgkin' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'hofstadter':
+        "Douglas R. Hofstadter is an American professor of cognitive science and author of the Pulitzer Prize and American Book Award-winning work Goedel, Escher, Bach: An Eternal Golden Braid in 1979. A mind-bending work which coined Hofstadter's Law: \"It always takes longer than you expect, even when you take into account Hofstadter's Law.\" &lt;a href='https://en.wikipedia.org/wiki/Douglas_Hofstadter' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'hoover':
+        "Erna Schneider Hoover revolutionized modern communication by inventing a computerized telephone switching method. &lt;a href='https://en.wikipedia.org/wiki/Erna_Schneider_Hoover' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'hopper':
+        "Grace Hopper developed the first compiler for a computer programming language and  is credited with popularizing the term \"debugging\" for fixing computer glitches. &lt;a href='https://en.wikipedia.org/wiki/Grace_Hopper' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'hugle':
+        "Frances Hugle, she was an American scientist, engineer, and inventor who contributed to the understanding of semiconductors, integrated circuitry, and the unique electrical principles of microscopic materials. &lt;a href='https://en.wikipedia.org/wiki/Frances_Hugle' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'hypatia':
+        "Hypatia - Greek Alexandrine Neoplatonist philosopher in Egypt who was one of the earliest mothers of mathematics - &lt;a href='https://en.wikipedia.org/wiki/Hypatia' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'ishizaka':
+        "Teruko Ishizaka - Japanese scientist and immunologist who co-discovered the antibody class Immunoglobulin E. &lt;a href='https://en.wikipedia.org/wiki/Teruko_Ishizaka' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'jackson':
+        "Mary Jackson, American mathematician and aerospace engineer who earned the highest title within NASA's engineering department - &lt;a href='https://en.wikipedia.org/wiki/Mary_Jackson_(engineer)' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'jang': "Yeong-Sil Jang was a Korean scientist and astronomer during the Joseon Dynasty; he invented the first metal printing press and water gauge. &lt;a href='https://en.wikipedia.org/wiki/Jang_Yeong-sil' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'jemison':
+        "Mae Carol Jemison -  is an American engineer, physician, and former NASA astronaut. She became the first black woman to travel in space when she served as a mission specialist aboard the Space Shuttle Endeavour - &lt;a href='https://en.wikipedia.org/wiki/Mae_Jemison' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'jennings':
+        "Betty Jennings - one of the original programmers of the ENIAC. &lt;a href='https://en.wikipedia.org/wiki/ENIAC - &lt;a href='https://en.wikipedia.org/wiki/Jean_Bartik' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'jepsen':
+        "Mary Lou Jepsen, was the founder and chief technology officer of One Laptop Per Child (OLPC), and the founder of Pixel Qi. &lt;a href='https://en.wikipedia.org/wiki/Mary_Lou_Jepsen' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'johnson':
+        "Katherine Coleman Goble Johnson - American physicist and mathematician contributed to the NASA. &lt;a href='https://en.wikipedia.org/wiki/Katherine_Johnson' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'joliot':
+        "Irène Joliot-Curie - French scientist who was awarded the Nobel Prize for Chemistry in 1935. Daughter of Marie and Pierre Curie. &lt;a href='https://en.wikipedia.org/wiki/Ir%C3%A8ne_Joliot-Curie' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'jones':
+        "Karen Spärck Jones came up with the concept of inverse document frequency, which is used in most search engines today. &lt;a href='https://en.wikipedia.org/wiki/Karen_Sp%C3%A4rck_Jones' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'kalam':
+        "A. P. J. Abdul Kalam - is an Indian scientist aka Missile Man of India for his work on the development of ballistic missile and launch vehicle technology - &lt;a href='https://en.wikipedia.org/wiki/A._P._J._Abdul_Kalam' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'kapitsa':
+        "Sergey Petrovich Kapitsa (Russian: Серге́й Петро́вич Капи́ца; 14 February 1928 – 14 August 2012) was a Russian physicist and demographer. He was best known as host of the popular and long-running Russian scientific TV show, Evident, but Incredible. His father was the Nobel laureate Soviet-era physicist Pyotr Kapitsa, and his brother was the geographer and Antarctic explorer Andrey Kapitsa. - &lt;a href='https://en.wikipedia.org/wiki/Sergey_Kapitsa' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'kare': "Susan Kare, created the icons and many of the interface elements for the original Apple Macintosh in the 1980s, and was an original employee of NeXT, working as the Creative Director. &lt;a href='https://en.wikipedia.org/wiki/Susan_Kare' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'keldysh':
+        "Mstislav Keldysh - a Soviet scientist in the field of mathematics and mechanics, academician of the USSR Academy of Sciences (1946), President of the USSR Academy of Sciences (1961–1975), three times Hero of Socialist Labor (1956, 1961, 1971), fellow of the Royal Society of Edinburgh (1968). &lt;a href='https://en.wikipedia.org/wiki/Mstislav_Keldysh' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'keller':
+        "Mary Kenneth Keller, Sister Mary Kenneth Keller became the first American woman to earn a PhD in Computer Science in 1965. &lt;a href='https://en.wikipedia.org/wiki/Mary_Kenneth_Keller' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'kepler':
+        "Johannes Kepler, German astronomer known for his three laws of planetary motion - &lt;a href='https://en.wikipedia.org/wiki/Johannes_Kepler' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'khayyam':
+        "Omar Khayyam - Persian mathematician, astronomer and poet. Known for his work on the classification and solution of cubic equations, for his contribution to the understanding of Euclid's fifth postulate and for computing the length of a year very accurately. &lt;a href='https://en.wikipedia.org/wiki/Omar_Khayyam' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'khorana':
+        "Har Gobind Khorana - Indian-American biochemist who shared the 1968 Nobel Prize for Physiology - &lt;a href='https://en.wikipedia.org/wiki/Har_Gobind_Khorana' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'kilby':
+        "Jack Kilby invented silicon integrated circuits and gave Silicon Valley its name. - &lt;a href='https://en.wikipedia.org/wiki/Jack_Kilby' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'kirch':
+        "Maria Kirch - German astronomer and first woman to discover a comet - &lt;a href='https://en.wikipedia.org/wiki/Maria_Margarethe_Kirch' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'knuth':
+        "Donald Knuth - American computer scientist, author of \"The Art of Computer Programming\" and creator of the TeX typesetting system. &lt;a href='https://en.wikipedia.org/wiki/Donald_Knuth' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'kowalevski':
+        "Sophie Kowalevski - Russian mathematician responsible for important original contributions to analysis, differential equations and mechanics - &lt;a href='https://en.wikipedia.org/wiki/Sofia_Kovalevskaya' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'lalande':
+        "Marie-Jeanne de Lalande - French astronomer, mathematician and cataloguer of stars - &lt;a href='https://en.wikipedia.org/wiki/Marie-Jeanne_de_Lalande' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'lamarr':
+        "Hedy Lamarr - Actress and inventor. The principles of her work are now incorporated into modern Wi-Fi, CDMA and Bluetooth technology. &lt;a href='https://en.wikipedia.org/wiki/Hedy_Lamarr' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'lamport':
+        "Leslie B. Lamport - American computer scientist. Lamport is best known for his seminal work in distributed systems and was the winner of the 2013 Turing Award. &lt;a href='https://en.wikipedia.org/wiki/Leslie_Lamport' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'leakey':
+        "Mary Leakey - British paleoanthropologist who discovered the first fossilized Proconsul skull - &lt;a href='https://en.wikipedia.org/wiki/Mary_Leakey' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'leavitt':
+        "Henrietta Swan Leavitt - she was an American astronomer who discovered the relation between the luminosity and the period of Cepheid variable stars. &lt;a href='https://en.wikipedia.org/wiki/Henrietta_Swan_Leavitt' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'lederberg':
+        "Esther Miriam Zimmer Lederberg - American microbiologist and a pioneer of bacterial genetics. &lt;a href='https://en.wikipedia.org/wiki/Esther_Lederberg' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'kaminskaia':
+        "Elena Kaminskaia – the best girlfriend who inspires creativity – &lt;a href='https://instagram.com/kaminskaya_lena' target='_blank'&gt;Instagram&lt;/a&gt;",
+    'lehmann':
+        "Inge Lehmann - Danish seismologist and geophysicist. Known for discovering in 1936 that the Earth has a solid inner core inside a molten outer core. &lt;a href='https://en.wikipedia.org/wiki/Inge_Lehmann' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'lewin':
+        "Daniel Lewin - Mathematician, Akamai co-founder, soldier, 9/11 victim-- Developed optimization techniques for routing traffic on the internet. Died attempting to stop the 9-11 hijackers. &lt;a href='https://en.wikipedia.org/wiki/Daniel_Lewin' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'lichterman':
+        "Ruth Lichterman - one of the original programmers of the ENIAC. &lt;a href='https://en.wikipedia.org/wiki/ENIAC - &lt;a href='https://en.wikipedia.org/wiki/Ruth_Teitelbaum' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'liskov':
+        "Barbara Liskov - co-developed the Liskov substitution principle. Liskov was also the winner of the Turing Prize in 2008. - &lt;a href='https://en.wikipedia.org/wiki/Barbara_Liskov' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'lovelace':
+        "Ada Lovelace invented the first algorithm. &lt;a href='https://en.wikipedia.org/wiki/Ada_Lovelace (thanks James Turnbull)' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'lumiere':
+        "Auguste and Louis Lumière - the first filmmakers in history - &lt;a href='https://en.wikipedia.org/wiki/Auguste_and_Louis_Lumi%C3%A8re' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'mahavira':
+        "Mahavira - Ancient Indian mathematician during 9th century AD who discovered basic algebraic identities - &lt;a href='https://en.wikipedia.org/wiki/Mah%C4%81v%C4%ABra_(mathematician)' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'margulis':
+        "Lynn Margulis (b. Lynn Petra Alexander) - an American evolutionary theorist and biologist, science author, educator, and popularizer, and was the primary modern proponent for the significance of symbiosis in evolution. - &lt;a href='https://en.wikipedia.org/wiki/Lynn_Margulis' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'matsumoto':
+        "Yukihiro Matsumoto - Japanese computer scientist and software programmer best known as the chief designer of the Ruby programming language. &lt;a href='https://en.wikipedia.org/wiki/Yukihiro_Matsumoto' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'maxwell':
+        "James Clerk Maxwell - Scottish physicist, best known for his formulation of electromagnetic theory. &lt;a href='https://en.wikipedia.org/wiki/James_Clerk_Maxwell' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'mayer':
+        "Maria Mayer - American theoretical physicist and Nobel laureate in Physics for proposing the nuclear shell model of the atomic nucleus - &lt;a href='https://en.wikipedia.org/wiki/Maria_Mayer' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'mccarthy':
+        "John McCarthy invented LISP: &lt;a href='https://en.wikipedia.org/wiki/John_McCarthy_(computer_scientist)' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'mcclintock':
+        "Barbara McClintock - a distinguished American cytogeneticist, 1983 Nobel Laureate in Physiology or Medicine for discovering transposons. &lt;a href='https://en.wikipedia.org/wiki/Barbara_McClintock' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'mclaren':
+        "Anne Laura Dorinthea McLaren - British developmental biologist whose work helped lead to human in-vitro fertilisation. &lt;a href='https://en.wikipedia.org/wiki/Anne_McLaren' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'mclean':
+        "Malcolm McLean invented the modern shipping container: &lt;a href='https://en.wikipedia.org/wiki/Malcom_McLean' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'mcnulty':
+        "Kay McNulty - one of the original programmers of the ENIAC. &lt;a href='https://en.wikipedia.org/wiki/ENIAC - &lt;a href='https://en.wikipedia.org/wiki/Kathleen_Antonelli' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'mendel':
+        "Gregor Johann Mendel - Czech scientist and founder of genetics. &lt;a href='https://en.wikipedia.org/wiki/Gregor_Mendel' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'mendeleev':
+        "Dmitri Mendeleev - a chemist and inventor. He formulated the Periodic Law, created a farsighted version of the periodic table of elements, and used it to correct the properties of some already discovered elements and also to predict the properties of eight elements yet to be discovered. &lt;a href='https://en.wikipedia.org/wiki/Dmitri_Mendeleev' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'meitner':
+        "Lise Meitner - Austrian/Swedish physicist who was involved in the discovery of nuclear fission. The element meitnerium is named after her - &lt;a href='https://en.wikipedia.org/wiki/Lise_Meitner' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'meninsky':
+        "Carla Meninsky, was the game designer and programmer for Atari 2600 games Dodge 'Em and Warlords. &lt;a href='https://en.wikipedia.org/wiki/Carla_Meninsky' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'merkle':
+        "Ralph C. Merkle - American computer scientist, known for devising Merkle's puzzles - one of the very first schemes for public-key cryptography. Also, inventor of Merkle trees and co-inventor of the Merkle-Damgård construction for building collision-resistant cryptographic hash functions and the Merkle-Hellman knapsack cryptosystem. &lt;a href='https://en.wikipedia.org/wiki/Ralph_Merkle' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'mestorf':
+        "Johanna Mestorf - German prehistoric archaeologist and first female museum director in Germany - &lt;a href='https://en.wikipedia.org/wiki/Johanna_Mestorf' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'mirzakhani':
+        "Maryam Mirzakhani - an Iranian mathematician and the first woman to win the Fields Medal. &lt;a href='https://en.wikipedia.org/wiki/Maryam_Mirzakhani' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'montalcini':
+        "Rita Levi-Montalcini - Won Nobel Prize in Physiology or Medicine jointly with colleague Stanley Cohen for the discovery of nerve growth factor (&lt;a href='https://en.wikipedia.org/wiki/Rita_Levi-Montalcini)' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'moore':
+        "Gordon Earle Moore - American engineer, Silicon Valley founding father, author of Moore's law. &lt;a href='https://en.wikipedia.org/wiki/Gordon_Moore' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'morse':
+        "Samuel Morse - contributed to the invention of a single-wire telegraph system based on European telegraphs and was a co-developer of the Morse code - &lt;a href='https://en.wikipedia.org/wiki/Samuel_Morse' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'murdock':
+        "Ian Murdock - founder of the Debian project - &lt;a href='https://en.wikipedia.org/wiki/Ian_Murdock' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'moser':
+        "May-Britt Moser - Nobel prize winner neuroscientist who contributed to the discovery of grid cells in the brain. &lt;a href='https://en.wikipedia.org/wiki/May-Britt_Moser' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'napier':
+        "John Napier of Merchiston - Scottish landowner known as an astronomer, mathematician and physicist. Best known for his discovery of logarithms. &lt;a href='https://en.wikipedia.org/wiki/John_Napier' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'nash': "John Forbes Nash, Jr. - American mathematician who made fundamental contributions to game theory, differential geometry, and the study of partial differential equations. &lt;a href='https://en.wikipedia.org/wiki/John_Forbes_Nash_Jr.' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'neumann':
+        "John von Neumann - todays computer architectures are based on the von Neumann architecture. &lt;a href='https://en.wikipedia.org/wiki/Von_Neumann_architecture' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'newton':
+        "Isaac Newton invented classic mechanics and modern optics. &lt;a href='https://en.wikipedia.org/wiki/Isaac_Newton' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'nightingale':
+        "Florence Nightingale, more prominently known as a nurse, was also the first female member of the Royal Statistical Society and a pioneer in statistical graphics &lt;a href='https://en.wikipedia.org/wiki/Florence_Nightingale#Statistics_and_sanitary_reform' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'nobel':
+        "Alfred Nobel - a Swedish chemist, engineer, innovator, and armaments manufacturer (inventor of dynamite) - &lt;a href='https://en.wikipedia.org/wiki/Alfred_Nobel' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'noether':
+        "Emmy Noether, German mathematician. Noether's Theorem is named after her. &lt;a href='https://en.wikipedia.org/wiki/Emmy_Noether' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'northcutt':
+        "Poppy Northcutt. Poppy Northcutt was the first woman to work as part of NASA’s Mission Control. &lt;a href='http://www.businessinsider.com/poppy-northcutt-helped-apollo-astronauts-2014-12?op=1' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'noyce':
+        "Robert Noyce invented silicon integrated circuits and gave Silicon Valley its name. - &lt;a href='https://en.wikipedia.org/wiki/Robert_Noyce' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'panini':
+        "Panini - Ancient Indian linguist and grammarian from 4th century CE who worked on the world's first formal system - &lt;a href='https://en.wikipedia.org/wiki/P%C4%81%E1%B9%87ini#Comparison_with_modern_formal_systems' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'pare': "Ambroise Pare invented modern surgery. &lt;a href='https://en.wikipedia.org/wiki/Ambroise_Par%C3%A9' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'pascal':
+        "Blaise Pascal, French mathematician, physicist, and inventor - &lt;a href='https://en.wikipedia.org/wiki/Blaise_Pascal' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'pasteur':
+        "Louis Pasteur discovered vaccination, fermentation and pasteurization. &lt;a href='https://en.wikipedia.org/wiki/Louis_Pasteur.' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'payne':
+        "Cecilia Payne-Gaposchkin was an astronomer and astrophysicist who, in 1925, proposed in her Ph.D. thesis an explanation for the composition of stars in terms of the relative abundances of hydrogen and helium. &lt;a href='https://en.wikipedia.org/wiki/Cecilia_Payne-Gaposchkin' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'perlman':
+        "Radia Perlman is a software designer and network engineer and most famous for her invention of the spanning-tree protocol (STP). &lt;a href='https://en.wikipedia.org/wiki/Radia_Perlman' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'pike': "Rob Pike was a key contributor to Unix, Plan 9, the X graphic system, utf-8, and the Go programming language. &lt;a href='https://en.wikipedia.org/wiki/Rob_Pike' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'poincare':
+        "Henri Poincaré made fundamental contributions in several fields of mathematics. &lt;a href='https://en.wikipedia.org/wiki/Henri_Poincar%C3%A9' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'poitras':
+        "Laura Poitras is a director and producer whose work, made possible by open source crypto tools, advances the causes of truth and freedom of information by reporting disclosures by whistleblowers such as Edward Snowden. &lt;a href='https://en.wikipedia.org/wiki/Laura_Poitras' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'proskuriakova':
+        "Tat’yana Avenirovna Proskuriakova (Russian: Татья́на Авени́ровна Проскуряко́ва) (January 23 [O.S. January 10] 1909 – August 30, 1985) was a Russian-American Mayanist scholar and archaeologist who contributed significantly to the deciphering of Maya hieroglyphs, the writing system of the pre-Columbian Maya civilization of Mesoamerica. &lt;a href='https://en.wikipedia.org/wiki/Tatiana_Proskouriakoff' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'ptolemy':
+        "Claudius Ptolemy - a Greco-Egyptian writer of Alexandria, known as a mathematician, astronomer, geographer, astrologer, and poet of a single epigram in the Greek Anthology - &lt;a href='https://en.wikipedia.org/wiki/Ptolemy' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'raman':
+        "C. V. Raman - Indian physicist who won the Nobel Prize in 1930 for proposing the Raman effect. - &lt;a href='https://en.wikipedia.org/wiki/C._V._Raman' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'ramanujan':
+        "Srinivasa Ramanujan - Indian mathematician and autodidact who made extraordinary contributions to mathematical analysis, number theory, infinite series, and continued fractions. - &lt;a href='https://en.wikipedia.org/wiki/Srinivasa_Ramanujan' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'ride': "Sally Kristen Ride was an American physicist and astronaut. She was the first American woman in space, and the youngest American astronaut. &lt;a href='https://en.wikipedia.org/wiki/Sally_Ride' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'ritchie':
+        "Dennis Ritchie - co-creator of UNIX and the C programming language. - &lt;a href='https://en.wikipedia.org/wiki/Dennis_Ritchie' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'rhodes':
+        "Ida Rhodes - American pioneer in computer programming, designed the first computer used for Social Security. &lt;a href='https://en.wikipedia.org/wiki/Ida_Rhodes' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'robinson':
+        "Julia Hall Bowman Robinson - American mathematician renowned for her contributions to the fields of computability theory and computational complexity theory. &lt;a href='https://en.wikipedia.org/wiki/Julia_Robinson' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'roentgen':
+        "Wilhelm Conrad Röntgen - German physicist who was awarded the first Nobel Prize in Physics in 1901 for the discovery of X-rays (Röntgen rays). &lt;a href='https://en.wikipedia.org/wiki/Wilhelm_R%C3%B6ntgen' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'rosalind':
+        "Rosalind Franklin - British biophysicist and X-ray crystallographer whose research was critical to the understanding of DNA - &lt;a href='https://en.wikipedia.org/wiki/Rosalind_Franklin' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'rubin':
+        "Vera Rubin - American astronomer who pioneered work on galaxy rotation rates. &lt;a href='https://en.wikipedia.org/wiki/Vera_Rubin' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'saha': "Meghnad Saha - Indian astrophysicist best known for his development of the Saha equation, used to describe chemical and physical conditions in stars - &lt;a href='https://en.wikipedia.org/wiki/Meghnad_Saha' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'sammet':
+        "Jean E. Sammet developed FORMAC, the first widely used computer language for symbolic manipulation of mathematical formulas. &lt;a href='https://en.wikipedia.org/wiki/Jean_E._Sammet' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'sanderson':
+        "Mildred Sanderson - American mathematician best known for Sanderson's theorem concerning modular invariants. &lt;a href='https://en.wikipedia.org/wiki/Mildred_Sanderson' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'satoshi':
+        "Satoshi Nakamoto is the name used by the unknown person or group of people who developed bitcoin, authored the bitcoin white paper, and created and deployed bitcoin's original reference implementation. &lt;a href='https://en.wikipedia.org/wiki/Satoshi_Nakamoto' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'shamir':
+        "Adi Shamir - Israeli cryptographer whose numerous inventions and contributions to cryptography include the Ferge Fiat Shamir identification scheme, the Rivest Shamir Adleman (RSA) public-key cryptosystem, the Shamir's secret sharing scheme, the breaking of the Merkle-Hellman cryptosystem, the TWINKLE and TWIRL factoring devices and the discovery of differential cryptanalysis (with Eli Biham). &lt;a href='https://en.wikipedia.org/wiki/Adi_Shamir' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'shannon':
+        "Claude Shannon - The father of information theory and founder of digital circuit design theory. (&lt;a href='https://en.wikipedia.org/wiki/Claude_Shannon)' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'shaw': "Carol Shaw - Originally an Atari employee, Carol Shaw is said to be the first female video game designer. &lt;a href='https://en.wikipedia.org/wiki/Carol_Shaw_(video_game_designer)' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'shirley':
+        "Dame Stephanie \"Steve\" Shirley - Founded a software company in 1962 employing women working from home. &lt;a href='https://en.wikipedia.org/wiki/Steve_Shirley' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'shockley':
+        "William Shockley co-invented the transistor - &lt;a href='https://en.wikipedia.org/wiki/William_Shockley' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'shtern':
+        "Lina Solomonovna Stern (or Shtern; Russian: Лина Соломоновна Штерн; 26 August 1878 – 7 March 1968) was a Soviet biochemist, physiologist and humanist whose medical discoveries saved thousands of lives at the fronts of World War II. She is best known for her pioneering work on blood–brain barrier, which she described as hemato-encephalic barrier in 1921. &lt;a href='https://en.wikipedia.org/wiki/Lina_Stern' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'sinoussi':
+        "Françoise Barré-Sinoussi - French virologist and Nobel Prize Laureate in Physiology or Medicine; her work was fundamental in identifying HIV as the cause of AIDS. &lt;a href='https://en.wikipedia.org/wiki/Fran%C3%A7oise_Barr%C3%A9-Sinoussi' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'snyder':
+        "Betty Snyder - one of the original programmers of the ENIAC. &lt;a href='https://en.wikipedia.org/wiki/ENIAC - &lt;a href='https://en.wikipedia.org/wiki/Betty_Holberton' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'solomon':
+        "Cynthia Solomon - Pioneer in the fields of artificial intelligence, computer science and educational computing. Known for creation of Logo, an educational programming language.  &lt;a href='https://en.wikipedia.org/wiki/Cynthia_Solomon' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'spence':
+        "Frances Spence - one of the original programmers of the ENIAC. &lt;a href='https://en.wikipedia.org/wiki/ENIAC - &lt;a href='https://en.wikipedia.org/wiki/Frances_Spence' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'stonebraker':
+        "Michael Stonebraker is a database research pioneer and architect of Ingres, Postgres, VoltDB and SciDB. Winner of 2014 ACM Turing Award. &lt;a href='https://en.wikipedia.org/wiki/Michael_Stonebraker' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'sutherland':
+        "Ivan Edward Sutherland - American computer scientist and Internet pioneer, widely regarded as the father of computer graphics. &lt;a href='https://en.wikipedia.org/wiki/Ivan_Sutherland' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'swanson':
+        "Janese Swanson (with others) developed the first of the Carmen Sandiego games. She went on to found Girl Tech. &lt;a href='https://en.wikipedia.org/wiki/Janese_Swanson' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'swartz':
+        "Aaron Swartz was influential in creating RSS, Markdown, Creative Commons, Reddit, and much of the internet as we know it today. He was devoted to freedom of information on the web. &lt;a href='https://en.wikiquote.org/wiki/Aaron_Swartz' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'swirles':
+        "Bertha Swirles was a theoretical physicist who made a number of contributions to early quantum theory. &lt;a href='https://en.wikipedia.org/wiki/Bertha_Swirles' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'taussig':
+        "Helen Brooke Taussig - American cardiologist and founder of the field of paediatric cardiology. &lt;a href='https://en.wikipedia.org/wiki/Helen_B._Taussig' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'tesla':
+        "Nikola Tesla invented the AC electric system and every gadget ever used by a James Bond villain. &lt;a href='https://en.wikipedia.org/wiki/Nikola_Tesla' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'tharp':
+        "Marie Tharp - American geologist and oceanic cartographer who co-created the first scientific map of the Atlantic Ocean floor. Her work led to the acceptance of the theories of plate tectonics and continental drift. &lt;a href='https://en.wikipedia.org/wiki/Marie_Tharp' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'thompson':
+        "Ken Thompson - co-creator of UNIX and the C programming language - &lt;a href='https://en.wikipedia.org/wiki/Ken_Thompson' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'torvalds':
+        "Linus Torvalds invented Linux and Git. &lt;a href='https://en.wikipedia.org/wiki/Linus_Torvalds' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'tu': "Youyou Tu - Chinese pharmaceutical chemist and educator known for discovering artemisinin and dihydroartemisinin, used to treat malaria, which has saved millions of lives. Joint winner of the 2015 Nobel Prize in Physiology or Medicine. &lt;a href='https://en.wikipedia.org/wiki/Tu_Youyou' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'turing':
+        "Alan Turing was a founding father of computer science. &lt;a href='https://en.wikipedia.org/wiki/Alan_Turing.' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'varahamihira':
+        "Varahamihira - Ancient Indian mathematician who discovered trigonometric formulae during 505-587 CE - &lt;a href='https://en.wikipedia.org/wiki/Var%C4%81hamihira#Contributions' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'vaughan':
+        "Dorothy Vaughan was a NASA mathematician and computer programmer on the SCOUT launch vehicle program that put America's first satellites into space - &lt;a href='https://en.wikipedia.org/wiki/Dorothy_Vaughan' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'villani':
+        "Cédric Villani - French mathematician, won Fields Medal, Fermat Prize and Poincaré Price for his work in differential geometry and statistical mechanics. &lt;a href='https://en.wikipedia.org/wiki/C%C3%A9dric_Villani' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'visvesvaraya':
+        "Sir Mokshagundam Visvesvaraya - is a notable Indian engineer.  He is a recipient of the Indian Republic's highest honour, the Bharat Ratna, in 1955. On his birthday, 15 September is celebrated as Engineer's Day in India in his memory - &lt;a href='https://en.wikipedia.org/wiki/Visvesvaraya' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'volhard':
+        "Christiane Nüsslein-Volhard - German biologist, won Nobel Prize in Physiology or Medicine in 1995 for research on the genetic control of embryonic development. &lt;a href='https://en.wikipedia.org/wiki/Christiane_N%C3%BCsslein-Volhard' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'wescoff':
+        "Marlyn Wescoff - one of the original programmers of the ENIAC. &lt;a href='https://en.wikipedia.org/wiki/ENIAC - &lt;a href='https://en.wikipedia.org/wiki/Marlyn_Meltzer' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'wilbur':
+        "Sylvia B. Wilbur - British computer scientist who helped develop the ARPANET, was one of the first to exchange email in the UK and a leading researcher in computer-supported collaborative work. &lt;a href='https://en.wikipedia.org/wiki/Sylvia_Wilbur' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'wiles':
+        "Andrew Wiles - Notable British mathematician who proved the enigmatic Fermat's Last Theorem - &lt;a href='https://en.wikipedia.org/wiki/Andrew_Wiles' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'williams':
+        "Roberta Williams, did pioneering work in graphical adventure games for personal computers, particularly the King's Quest series. &lt;a href='https://en.wikipedia.org/wiki/Roberta_Williams' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'williamson':
+        "Malcolm John Williamson - British mathematician and cryptographer employed by the GCHQ. Developed in 1974 what is now known as Diffie-Hellman key exchange (Diffie and Hellman first published the scheme in 1976). &lt;a href='https://en.wikipedia.org/wiki/Malcolm_J._Williamson' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'wilson':
+        "Sophie Wilson designed the first Acorn Micro-Computer and the instruction set for ARM processors. &lt;a href='https://en.wikipedia.org/wiki/Sophie_Wilson' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'wing': "Jeannette Wing - co-developed the Liskov substitution principle. - &lt;a href='https://en.wikipedia.org/wiki/Jeannette_Wing' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'wozniak':
+        "Steve Wozniak invented the Apple I and Apple II. &lt;a href='https://en.wikipedia.org/wiki/Steve_Wozniak' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'wright':
+        "The Wright brothers, Orville and Wilbur - credited with inventing and building the world's first successful airplane and making the first controlled, powered and sustained heavier-than-air human flight - &lt;a href='https://en.wikipedia.org/wiki/Wright_brothers' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'wu': "Chien-Shiung Wu - Chinese-American experimental physicist who made significant contributions to nuclear physics. &lt;a href='https://en.wikipedia.org/wiki/Chien-Shiung_Wu' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'yalow':
+        "Rosalyn Sussman Yalow - Rosalyn Sussman Yalow was an American medical physicist, and a co-winner of the 1977 Nobel Prize in Physiology or Medicine for development of the radioimmunoassay technique. &lt;a href='https://en.wikipedia.org/wiki/Rosalyn_Sussman_Yalow' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'yonath':
+        "Ada Yonath - an Israeli crystallographer, the first woman from the Middle East to win a Nobel prize in the sciences. &lt;a href='https://en.wikipedia.org/wiki/Ada_Yonath' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'zhukovsky':
+        "Nikolay Yegorovich Zhukovsky (Russian: Никола́й Его́рович Жуко́вский, January 17 1847 – March 17, 1921) was a Russian scientist, mathematician and engineer, and a founding father of modern aero- and hydrodynamics. Whereas contemporary scientists scoffed at the idea of human flight, Zhukovsky was the first to undertake the study of airflow. He is often called the Father of Russian Aviation. &lt;a href='https://en.wikipedia.org/wiki/Nikolay_Yegorovich_Zhukovsky' target='_blank'&gt;Wikipedia&lt;/a&gt;",
+    'zhuravlev': 'Vladimir Zhuravlev – WavesDucks Founder and Awesome Guy',
+    'ivanov': 'Sasha Ivanov – Waves Protocol Founder',
+    'leonov': 'Arkimals Wars Developer',
+    'nakamoto': 'Satoshi Nakamoto – Bitcoin Founder',
+    'buterin': 'Vitalik Buterin – Ethereum Co-founder',
+    'nazarov': 'Sergey Nazarov – ChainLink Founder',
+    'zhao': 'CZ – Binance Founder',
+    'yakovenko': 'Anatoly Yakovenko – Solana Founder',
+    'gun': 'Emin Gun Sirer – Avalanche Funder',
+    'khomenko': 'Oleg Khomenko – Arkimals Community Member who helped with maths',
+    'pichulin':
+        'Dmitry Pichulin – Arkimals Community Member and Security Researcher who reviewed WavesDucks smart contracts',
+    'van de Camp': 'Rob van de Camp – Duxplorer.com Creator and WavesDucks Early Adopter',
+    'badrtdinov':
+        'Artem Badrtdinov – Arkimals Community Member and Security Researcher who reviewed WavesDucks smart contracts',
+    'kardan': 'Inal Kardan – Arkimals CTO',
+};
+&nbsp;</pre></td></tr></table></pre>
+
+                <div class='push'></div><!-- for sticky footer -->
+            </div><!-- /wrapper -->
+            <div class='footer quiet pad2 space-top1 center small'>
+                Code coverage generated by
+                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
+                at 2025-11-05T15:38:49.597Z
+            </div>
+        <script src="../../prettify.js"></script>
+        <script>
+            window.onload = function () {
+                prettyPrint();
+            };
+        </script>
+        <script src="../../sorter.js"></script>
+        <script src="../../block-navigation.js"></script>
+    </body>
+</html>
+    

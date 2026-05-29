@@ -1,0 +1,201 @@
+{-# STDLIB_VERSION 7 #-}
+{-# CONTENT_TYPE DAPP #-}
+{-# SCRIPT_TYPE ACCOUNT #-}
+
+let basePrice = 2_000_000
+let increase = 1
+let increaseDecimals = 3
+
+func isTestEnv()={
+    let testenv =  match getBoolean(this, "TESTENV") {
+      case x: Boolean => x
+      case _ => false
+    }
+    testenv
+}
+
+func duckCapacityKey(duckId: String)= "added_capacity_"+duckId
+
+
+func tryGetStringExternal(address: Address, key: String) = {
+    match getString(address, key) {
+        case a:String => a
+        case _ => ""
+    }
+}
+
+func tryGetString(key: String) = {
+    tryGetStringExternal(this,key)
+}
+
+func tryGetInteger(key: String) = {
+  match getInteger(this, key) {
+      case b:Int => b
+      case _ => 0
+  }
+}
+
+func asBoolean(value: Any) = match value {
+  case boolean: Boolean => boolean
+  case _ => throw("CAB: wrong type, expected: Boolean")
+}
+
+func staticKey_oracleAddress() = "static_oracleAddress"
+func staticKey_extraFee() = "static_extraFee"
+func staticKey_breederAddress()= "static_breederAddress"
+func staticKey_huntAddress()= "static_huntAddress"
+func staticKey_eggAssetId()= "static_eggAssetId"
+func staticKey_feeAggregator() = "static_feeAggregator"
+func staticKey_couponsAddress() = "static_couponsAddress"
+func staticKey_refContractAddress() = "static_refContractAddress"
+func staticKey_burnAddress() = "static_burnAddress"
+
+func getOracle() = Address(tryGetString(staticKey_oracleAddress()).fromBase58String())
+
+func getCouponsAddress() = Address(tryGetStringExternal(getOracle(),staticKey_couponsAddress()).fromBase58String()) 
+func getEggAssetId() = tryGetStringExternal(getOracle(),staticKey_eggAssetId()).fromBase58String()
+func getDuckCapacity(duckId: String) = tryGetInteger(duckCapacityKey(duckId))
+func getBreederAddress() =  Address(tryGetStringExternal(getOracle(),staticKey_breederAddress()).fromBase58String()) #base58'3PDVuU45H7Eh5dmtNbnRNRStGwULA7NY6Hb'
+func getHuntAddress()= Address(tryGetStringExternal(getOracle(),staticKey_huntAddress()).fromBase58String())
+func getFeeAggregator() = Address(tryGetStringExternal(getOracle(),staticKey_feeAggregator()).fromBase58String())
+func getRefContractAddress() =  Address(tryGetStringExternal(getOracle(),staticKey_refContractAddress()).fromBase58String()) #base58'3P8ejTkfRpz9WqCwCuihesNXU5k3zmFFfVe'
+func getBurnAddress() = Address(tryGetStringExternal(getOracle(),staticKey_burnAddress()).fromBase58String())
+
+func keyDuckOwner(assetId: String) = "duck_" + assetId + "_owner"
+
+func common(nftId: String, payments: List[AttachedPayment], addedCapacity: Int,refererAddress: String)={
+    strict children = invoke(getBreederAddress(),"validateAndGetChildren",[nftId],[]).exactAs[Int]
+    let capacity = getDuckCapacity(nftId)
+    let totalCapacity = capacity+addedCapacity
+    strict diff = invoke(this,"calculateDiffEggs",[capacity,totalCapacity],[]).exactAs[Int]
+
+    strict amountPaidByCoupons = invoke(getCouponsAddress(),"useCoupons",[diff],[]).exactAs[Int]
+
+    let leftToPay = diff-amountPaidByCoupons
+
+    strict paymentLeft = if leftToPay!=0 then {
+    let eggPayment = payments[size(payments)-1].value()
+    if (eggPayment.assetId != getEggAssetId()) then throw("CBR: You can attach only EGG tokens with the following asset id: " + getEggAssetId().toBase58String()) else 
+    if (eggPayment.amount != leftToPay) then throw("CBR: To breed you currently need the following amount of EGGlets: " + leftToPay.toString()) else
+    let refererRewardForPerch = fraction(leftToPay, 5, 100)
+        strict refCall = invoke(getRefContractAddress(), "refPayment",
+        [refererAddress], [AttachedPayment(getEggAssetId(), refererRewardForPerch)]).asBoolean()
+
+        let toBurn = if refCall then leftToPay-refererRewardForPerch else leftToPay
+
+        strict burnCall = invoke(getBurnAddress(), "burnAttachedPayments", [],[AttachedPayment(getEggAssetId(),toBurn)])
+        
+        leftToPay
+    }else 0
+
+    let debug = makeString(
+        [
+        "oldCapacity=" + capacity.toString(), "newCapacity=" + totalCapacity.toString(), "diffCapacity=" + addedCapacity.toString(),"diffPaid=" + diff.toString()
+        ]
+        ,";")
+
+
+    [
+        IntegerEntry(duckCapacityKey(nftId),totalCapacity),
+        StringEntry(duckCapacityKey(nftId)+"_debug_"+height.toString(), debug)
+    ]
+
+}
+
+func checkAdditionalPayment(payment: AttachedPayment)= {
+  if isDefined(payment.assetId) then throw("CCAP: Please attach waves") else
+  let feeAmount = getIntegerValue(getOracle(),staticKey_extraFee())
+  if payment.amount != feeAmount then throw("CCAP: Please attach exactly "+feeAmount.toString()+" amount of wavelets") else
+  [ScriptTransfer(getFeeAggregator(), feeAmount, unit)]
+
+}
+
+@Callable(i)
+func configureOracle(oracle: String) = {
+  if i.caller != this then throw("CCO: admin only") else 
+  [
+    StringEntry(staticKey_oracleAddress(),oracle)
+  ]
+
+}
+
+#Formula: basePrice*((pow(r,eggs+1)-1)/(r-1))
+
+@Callable(i)
+func calculateTotalPriceEggs(eggs: Int)={
+    let powPart = pow(1000+increase,increaseDecimals,eggs+1,0,8, HALFUP)-1_0000_0000
+    let price = basePrice * powPart/(increase)/100000
+
+    (
+        [IntegerEntry("PRICE_CALCULATION_POW_"+eggs.toString(),powPart),
+        IntegerEntry("PRICE_CALCULATION_"+eggs.toString(),price)]
+    ,price
+    )
+
+}
+
+@Callable(i)
+func calculateDiffEggs(oldEggs: Int, newEggs: Int)={
+    strict alreadyPaid = invoke(this,"calculateTotalPriceEggs",[oldEggs],[]).exactAs[Int]
+    strict totalToPay = invoke(this,"calculateTotalPriceEggs",[newEggs],[]).exactAs[Int]
+    let diff = totalToPay - alreadyPaid  
+    let debug = makeString(["oldPaid=" + alreadyPaid.toString(), "newPaid=" + totalToPay.toString()],";")
+    ([
+        StringEntry("DEBUG_CALCULATIONS",debug)
+    ],diff)
+}
+
+
+@Callable(i)
+func addCapacityToDuck(addedCapacity: Int,refererAddress: String)={
+    let nftPayment = i.payments[0].value()
+    let validPayment = checkAdditionalPayment(i.payments[1])
+    let duckAssetId = nftPayment.assetId.value().toBase58String()
+    strict recordAction = invoke(getCouponsAddress(),"recordAction",["RECHARGE"],[])
+
+    if (nftPayment.amount != 1 ) then throw("NFT is not attached") else
+    common(duckAssetId, i.payments,addedCapacity,refererAddress)++[
+        ScriptTransfer(i.caller,1,nftPayment.assetId.value())
+    ]++validPayment
+}
+
+
+@Callable(i)
+func addCapacityToDuckInHunt(nftId: String, addedCapacity: Int,refererAddress: String)={
+    let ownerInHunt =tryGetStringExternal(getHuntAddress(),keyDuckOwner(nftId))
+    let validPayment = checkAdditionalPayment(i.payments[0])
+    strict recordAction = invoke(getCouponsAddress(),"recordAction",["RECHARGE"],[])
+
+    if ownerInHunt != i.caller.toString() then throw("CBR: You can only add capacity to own ducks!") else
+    common(nftId, i.payments,addedCapacity,refererAddress)++validPayment
+    
+
+}
+
+@Verifier(tx)
+func verify() = {
+  if isTestEnv() then 
+      sigVerify(tx.bodyBytes, tx.proofs[0], tx.senderPublicKey)
+  else
+    let firstUser = base58'6TdaXEfhnjYquvPf3yV7MFxt2CbgFmaqsvGwkKfXtKi4'
+    let secondUser = base58'7DsP2WaMLocbHuUxux7pbXRjTrrZ1TFQPsi5QumS3gr8'
+    let thirdUser = base58'BpFWP3p3JgYrrP45xfrKzeMcWMEXoinj4FVPPkUiA8D3'
+
+    let firstUserSigned = if (sigVerify(tx.bodyBytes, tx.proofs[0], firstUser)) then 1
+        else if (sigVerify(tx.bodyBytes, tx.proofs[1], firstUser)) then 1
+        else if (sigVerify(tx.bodyBytes, tx.proofs[2], firstUser)) then 1
+        else 0
+    let secondUserSigned = if (sigVerify(tx.bodyBytes, tx.proofs[0], secondUser)) then 1
+        else if (sigVerify(tx.bodyBytes, tx.proofs[1], secondUser)) then 1
+        else if (sigVerify(tx.bodyBytes, tx.proofs[2], secondUser)) then 1
+        else 0
+    let thirdUserSigned = if (sigVerify(tx.bodyBytes, tx.proofs[0], thirdUser)) then 1
+        else if (sigVerify(tx.bodyBytes, tx.proofs[1], thirdUser)) then 1
+        else if (sigVerify(tx.bodyBytes, tx.proofs[2], thirdUser)) then 1
+        else 0
+    let signaturesCount = firstUserSigned + secondUserSigned + thirdUserSigned
+
+    match (tx) {
+        case _ => signaturesCount >= 2
+    }
+} 

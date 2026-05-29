@@ -1,0 +1,290 @@
+{
+    "type": 12,
+    "version": 1,
+    "data": [
+        {
+            "key": "static_breederAddress",
+            "type": "string",
+            "value": "3NCe8d95V7tfMPXn21c9r368XtTUYU3M2q2"
+        },
+        {
+            "key": "static_eggAssetId",
+            "type": "string",
+            "value": "Ag7HEcF5ewbQ84uczdJ2DBG2LA2riks2DtchM2A222vM"
+        },
+        {
+            "key": "static_incubatorAddress",
+            "type": "string",
+            "value": "3N6oB7VbceD3NoguGkfGnBMF4hcHZVbK8io"
+        },
+        {
+            "key": "static_rebirthAddress",
+            "type": "string",
+            "value": "3N6PvAL6whpaLE48xjeZbmU7vRWQmuz8AA5"
+        },
+        {
+            "key": "static_refContractAddress",
+            "type": "string",
+            "value": "3MtCto83UgaYLqkeqUVj3apiBt6YzTHgTsf"
+        },
+        {
+            "key": "static_itemsAddress",
+            "type": "string",
+            "value": "3N1ZfechNGoBTZyzvCAxGXPKchL4C6438dr"
+        },
+        {
+            "key": "static_marketplaceAddress",
+            "type": "string",
+            "value": "3N3Ctnjg7Fd3TXkwJFNg8eCbWZn9E1avQwS"
+        },
+        {
+            "key": "static_farmingAddress",
+            "type": "string",
+            "value": "3N33m3JMhEN5QxhDKujcsbpFHo3UcHE4Jwt"
+        },
+        {
+            "key": "static_farmingAddressNew",
+            "type": "string",
+            "value": "3N33m3JMhEN5QxhDKujcsbpFHo3UcHE4Jwt"
+        },
+        {
+            "key": "static_babyDuckAddress",
+            "type": "string",
+            "value": "3MpLKSQezEyHJk8jn9ikzAaaGuRzy5STBLZ"
+        },
+        {
+            "key": "static_cfMasterAddress",
+            "type": "string",
+            "value": "3N6hCjxTRqj7PpGbaiUn8XjUoUMFVX8Coaz"
+        },
+        {
+            "key": "static_marketPlaceProxyAddress",
+            "type": "string",
+            "value": "3N1MBCmgtCtNvJotZJ66hukSqdMtFpomvXr"
+        },
+        {
+            "key": "static_gameDappAddress",
+            "type": "string",
+            "value": "3N3ow28aEESPBAtyxhjWAyRhpMaXSTLcy33"
+        },
+        {
+            "key": "static_huntAddress",
+            "type": "string",
+            "value": "3MzYJ5tJs1rdz6Pzr7zvyfezTLPuVxFSRvT"
+        },
+        {
+            "key": "static_accBoosterAddress",
+            "type": "string",
+            "value": "3NA6gug1TT67nGzrAGa36rG5nzTzUGtFQG9"
+        },
+        {
+            "key": "static_wearablesAddress",
+            "type": "string",
+            "value": "3N1oZwpYE3p4x63jWiKpszmfLU3Lk3KtSWe"
+        },
+        {
+            "key": "static_duckWrapper",
+            "type": "string",
+            "value": ""
+        },
+        {
+            "key": "static_couponsAddress",
+            "type": "string",
+            "value": "3MwFCBSWkWf9JMqmRyN5WEdoF2MCEPUB1Jx"
+        },
+        {
+            "key": "static_trustedContracts",
+            "type": "string",
+            "value": "3N1oZwpYE3p4x63jWiKpszmfLU3Lk3KtSWe;3NA6gug1TT67nGzrAGa36rG5nzTzUGtFQG9;3MunHm9yAJrfSpj9C4NAdWUXFm4kY5r9HgK;3MpLnByEzrxP1Qkvy9BM1wrc9vmnmYbhdDY;3NCyT9Mj2u1Xmwb2PHUJDm9sTFA7U1t4R9J"
+        },
+        {
+            "key": "static_proxyStakingContracts",
+            "type": "string",
+            "value": "3N3ow28aEESPBAtyxhjWAyRhpMaXSTLcy33;3MpLnByEzrxP1Qkvy9BM1wrc9vmnmYbhdDY;3MunHm9yAJrfSpj9C4NAdWUXFm4kY5r9HgK;3NCyT9Mj2u1Xmwb2PHUJDm9sTFA7U1t4R9J"
+        },
+        {
+            "key": "static_maintenance",
+            "type": "string",
+            "value": ""
+        },
+        {
+            "key": "static_marketPlaceFee",
+            "type": "integer",
+            "value": 30
+        },
+        {
+            "key": "static_marketPlaceFeeArtefacts",
+            "type": "integer",
+            "value": 30
+        },
+        {
+            "key": "static_feeAggregator",
+            "type": "string",
+            "value": "3Mx9X6Dpj3thXL2So77C4DG9AmBM4WX8Mvw"
+        },
+        {
+            "key": "static_warsPKey",
+            "type": "string",
+            "value": "BmKAXRQy7jZm44fa1YxNQDTcAwNSb74EpQwP5CT7UHdV"
+        },
+        {
+            "key": "static_burnAddress",
+            "type": "string",
+            "value": "3Mp8MKhxBFzzBhS6txZgmaD7xvsbZgLuhjB"
+        },
+        {
+            "key": "static_capacityAddress",
+            "type": "string",
+            "value": "3MxVJox4gUBhTYKrzK458PLEwbnhsijAihN"
+        },
+        {
+            "key": "static_sicknessAddress",
+            "type": "string",
+            "value": ""
+        },
+        {
+            "key": "static_spiceAssetId",
+            "type": "string",
+            "value": "HU8e8oyixyYTD93kjmBfBejhNbRE2qacTzgEyjjTogk7"
+        },
+        {
+            "key": "static_ropeAddress",
+            "type": "string",
+            "value": "3MsPYUm9723jTqtBwkhTaPZam3cmZKipw1k"
+        },
+        {
+            "key": "static_ducklingPrice",
+            "type": "integer",
+            "value": 100000000
+        },
+        {
+            "key": "static_babyDuckBreedingAddress",
+            "type": "string",
+            "value": "3N5UweaCwk6K5PZ2g8nfVuK4zDnpayfoHLD"
+        },
+        {
+            "key": "static_backendPubKey",
+            "type": "string",
+            "value": "BnKJTqkWD69SotKhJXdKu76NRtkdQJEpThqGGeFwF9EL"
+        },
+        {
+            "key": "static_maxProxyDiff",
+            "type": "integer",
+            "value": 45
+        },
+        {
+            "key": "VOTE_DURATION",
+            "type": "integer",
+            "value": 500
+        },
+        {
+            "key": "static_pipelineUser",
+            "type": "string",
+            "value": "3P5NZnLvHbtcVe4oFjNbTGQUkRpGCaZkd4e"
+        },
+        {
+            "key": "static_nodeAddress",
+            "type": "string",
+            "value": "3Mx9X6Dpj3thXL2So77C4DG9AmBM4WX8Mvw"
+        },
+        {
+            "key": "static_buybackAddress",
+            "type": "string",
+            "value": "3Mx9X6Dpj3thXL2So77C4DG9AmBM4WX8Mvw"
+        },
+        {
+            "key": "static_extraFee",
+            "type": "integer",
+            "value": 1
+        },
+        {
+            "key": "static_extraFeeRemove",
+            "type": "integer",
+            "value": 10
+        },
+        {
+            "key": "static_ammAddress",
+            "type": "string",
+            "value": "3N28mjf56ZDzhGpFQVgFTuA6U6snixN1F4F,3NAxFRdHPdjEy2RNC7Y6EmjuUXRhD2KXC9N"
+        },
+        {
+            "key": "amm_burn_3Mp8MKhxBFzzBhS6txZgmaD7xvsbZgLuhjB",
+            "type": "boolean",
+            "value": true
+        },
+        {
+            "key": "static_huntMultiplierPrice",
+            "type": "integer",
+            "value": 1
+        },
+        {
+            "key": "static_huntDistroAddress",
+            "type": "string",
+            "value": ""
+        },
+        {
+            "key": "static_peteAddress",
+            "type": "string",
+            "value": ""
+        },
+        {
+            "key": "static_rentingAddress",
+            "type": "string",
+            "value": "3NB8oyxYk1GBf2iaUwSmjbmbAYp5Fdypj6B"
+        },
+        {
+            "key": "static_levelSystemAddress",
+            "type": "string",
+            "value": "3N2iKmAK2hjZiqPD459iBpCfpoLLAiTu2Jz"
+        },
+        {
+            "key": "static_veggPerchFee",
+            "type": "integer",
+            "value": 200000000
+        },
+        {
+            "key": "static_veggFarmingAddress",
+            "type": "string",
+            "value": "3N8uhPJynHpAKrQUsZCQHN3oLTgxPr3kao2"
+        },
+        {
+            "key": "static_duplicatorFee",
+            "type": "integer",
+            "value": 1000000000
+        },
+        {
+            "key": "static_perchFee",
+            "type": "integer",
+            "value": 100000000
+        },
+        {
+            "key": "static_mutariumFee",
+            "type": "integer",
+            "value": 400000000
+        },
+        {
+            "key": "static_mutantIncubatorAddress",
+            "type": "string",
+            "value": "3N1mAvAyeEwnFekyjaY4BXBKUcHqAUxwQxX"
+        },
+        {
+            "key": "static_mutantFarmingAddress",
+            "type": "string",
+            "value": "3N1y6kVT6VXz9mGb7seF2wAQ2dMKG1ojx2H"
+        },
+        {
+            "key": "static_eggPool",
+            "type": "string",
+            "value": "3N28mjf56ZDzhGpFQVgFTuA6U6snixN1F4F"
+        },
+        {
+            "key": "static_nativeBridgeAddress",
+            "type": "string",
+            "value": "3Msx4Aq69zWUKy4d1wyKnQ4ofzEDAfv5Ngf"
+        }
+    ],
+    "fee": 700000,
+    "feeAssetId": "WAVES",
+    "sender": "3MxZNnLG9EBcb4yExxNwcFq9vcyMb7DcGT9",
+    "senderPublicKey": "H3uYiohWLstHgnUqG1XQaByKhHeNewGoeH16WNFFGFR4"
+}

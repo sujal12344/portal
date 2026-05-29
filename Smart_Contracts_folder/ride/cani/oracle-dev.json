@@ -1,0 +1,54 @@
+{
+    "type": 12,
+    "version": 1,
+    "data": [
+        
+        {
+            "key": "static_canineIncubationFee",
+            "type": "integer",
+            "value": 100000000
+        },
+        {
+            "key": "static_caninePerchFee",
+            "type": "integer",
+            "value": 300000000
+        },
+        {
+            "key": "static_canineWavesRebirthPrice",
+            "type": "integer",
+            "value": 8
+        },
+        {
+            "key": "static_canineIncubatorAddress",
+            "type": "string",
+            "value": "3MtrXLq2YFHNLqTBXr488vaQVQpsHdmbg7C"
+        },
+        {
+            "key": "static_canineRebirthAddress",
+            "type": "string",
+            "value": "3Mw8EHDvHCbzm6VE777G6EJNQBEe6CeS335"
+        },
+        {
+            "key": "static_canineStakingAddress",
+            "type": "string",
+            "value": "3NAN9Bp8r6PqgX6VJhNFyoKjHEH8N7bGvBQ"
+        },
+        {
+            "key": "static_nodeAddress",
+            "type": "string",
+            "value": "3Mx9X6Dpj3thXL2So77C4DG9AmBM4WX8Mvw"
+            
+        },
+        {
+            "key": "static_canineBreederAddress",
+            "type": "string",
+            "value": "3MzBKfvEdHEdy5GmoTxAfLfM1mTafCbaNWv"
+        }
+        
+    ],
+    "fee": 700000,
+    "feeAssetId": "WAVES",
+    "sender":"3MxZNnLG9EBcb4yExxNwcFq9vcyMb7DcGT9",
+    "senderPublicKey":"H3uYiohWLstHgnUqG1XQaByKhHeNewGoeH16WNFFGFR4"
+}
+

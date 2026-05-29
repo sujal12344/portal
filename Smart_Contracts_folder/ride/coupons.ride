@@ -1,0 +1,419 @@
+{-# STDLIB_VERSION 7 #-}
+{-# CONTENT_TYPE DAPP #-}
+{-# SCRIPT_TYPE ACCOUNT #-}
+func isTestEnv()={
+    let testenv =  match getBoolean(this, "TESTENV") {
+      case x: Boolean => x
+      case _ => false
+    }
+    testenv
+} 
+func tryGetStringExternal(address: Address, key: String) = {
+    match getString(address, key) {
+        case a:String => a
+        case _ => ""
+    }
+}
+
+func tryGetBoolean(key: String) = {
+    match getBoolean(key) {
+        case b:Boolean => b
+        case _ => false
+    }
+
+}
+
+func tryGetString(key: String) = {
+    tryGetStringExternal(this,key)
+}
+
+func tryGetInteger(key: String) = {
+    match getInteger(this, key) {
+        case b:Int => b
+        case _ => 0
+    }
+}
+
+func getOracle() = Address(tryGetString("static_oracleAddress").fromBase58String())
+#SC THAT CAN USE COUPONS
+func staticKey_turtleStakingAddress() = "static_turtleStakingAddress"
+func staticKey_turtleRebirthAddress() = "static_turtleRebirthAddress"
+func staticKey_ropeAddress() = "static_ropeAddress"
+func staticKey_levelSystemAddress() = "static_levelSystemAddress"
+func staticKey_spiceAssetId() = "static_spiceAssetId"
+func staticKey_marketplace() = "static_marketplaceAddress"
+func staticKey_capacityAddress() = "static_capacityAddress"
+func staticKey_veggFarmingAddress() = "static_veggFarmingAddress"
+func staticKey_itemsAddress() = "static_itemsAddress"
+func staticKey_mutantFarmingAddress() = "static_mutantFarmingAddress"
+func staticKey_canineBreederAddress() = "static_canineBreederAddress"
+func staticKey_felineBreederAddress() = "static_felineBreederAddress"
+func staticKey_turtleBreederAddress() = "static_turtleBreederAddress"
+func staticKey_eagleBreederAddress() = "static_eagleBreederAddress"
+func staticKey_eagleRebirthAddress() = "static_eagleRebirthAddress"
+func staticKey_wearablesAddress() = "static_wearablesAddress"
+func staticKey_felineRebirthAddress() = "static_felineRebirthAddress"
+func staticKey_canineRebirthAddress() = "static_canineRebirthAddress"
+
+
+func getRebirthAddress() =  Address(tryGetStringExternal(getOracle(),"static_rebirthAddress").fromBase58String()) #base58'3PCC6fVHNa6289DTDmcUo3RuLaFmteZZsmQ'
+func getIncubatorAddress() =  Address(tryGetStringExternal(getOracle(),"static_incubatorAddress").fromBase58String()) #base58'3PEktVux2RhchSN63DsDo4b4mz4QqzKSeDv'
+func getFarmingAddress() =  Address(tryGetStringExternal(getOracle(),"static_farmingAddressNew").fromBase58String())
+func getGameDappAddress() = Address(tryGetStringExternal(getOracle(),"static_gameDappAddress").fromBase58String())
+func getCapacityAddress() = Address(tryGetStringExternal(getOracle(),staticKey_capacityAddress()).fromBase58String()) 
+func getBurnAddress() = Address(tryGetStringExternal(getOracle(),"static_burnAddress").fromBase58String())
+func getBabyduckAddress() = Address(tryGetStringExternal(getOracle(),"static_babyDuckAddress").fromBase58String())
+func getBreedingAddress() = Address(tryGetStringExternal(getOracle(),"static_breederAddress").fromBase58String())
+func getMasterAddress() = Address(tryGetStringExternal(getOracle(),"static_cfMasterAddress").fromBase58String())
+func getTurtleStakingAddress() =  Address(tryGetStringExternal(getOracle(),staticKey_turtleStakingAddress()).fromBase58String()) #base58'3PEktVux2RhchSN63DsDo4b4mz4QqzKSeDv'
+func getTurtleRebirthAddress() =  Address(tryGetStringExternal(getOracle(),staticKey_turtleRebirthAddress()).fromBase58String()) #base58'3PEktVux2RhchSN63DsDo4b4mz4QqzKSeDv'
+func getRopeAddress() =  Address(tryGetStringExternal(getOracle(),staticKey_ropeAddress()).fromBase58String()) #base58'3PEktVux2RhchSN63DsDo4b4mz4QqzKSeDv'
+func getSpiceAssetId() = tryGetStringExternal(getOracle(),staticKey_spiceAssetId()).fromBase58String()  
+func getLevelSystemAddress() = Address(tryGetStringExternal(getOracle(),staticKey_levelSystemAddress()).fromBase58String())
+func getMarketPlaceAddress() = Address(tryGetStringExternal(getOracle(),staticKey_marketplace()).fromBase58String())
+func getVeggFarmingAddress() = Address(tryGetStringExternal(getOracle(),staticKey_veggFarmingAddress()).fromBase58String())
+func getItemsAddress() = Address(tryGetStringExternal(getOracle(),staticKey_itemsAddress()).fromBase58String())
+func getMutantFarmingAddress() =  Address(tryGetStringExternal(getOracle(),staticKey_mutantFarmingAddress()).fromBase58String()) #base58'3PEktVux2RhchSN63DsDo4b4mz4QqzKSeDv'
+func getCanineFarmingAddress() = Address(tryGetStringExternal(getOracle(),"static_canineStakingAddress").fromBase58String())
+func getFelineFarmingAddress() = Address(tryGetStringExternal(getOracle(),"static_felineStakingAddress").fromBase58String())
+func getEagleFarmingAddress() = Address(tryGetStringExternal(getOracle(),"static_eagleStakingAddress").fromBase58String())
+func getCanineBreederAddress() = Address(tryGetStringExternal(getOracle(),staticKey_canineBreederAddress()).fromBase58String())
+func getFelineBreederAddress() = Address(tryGetStringExternal(getOracle(),staticKey_felineBreederAddress()).fromBase58String())
+func getTurtleBreederAddress() = Address(tryGetStringExternal(getOracle(),staticKey_turtleBreederAddress()).fromBase58String())
+func getEagleBreederAddress() = Address(tryGetStringExternal(getOracle(),staticKey_eagleBreederAddress()).fromBase58String())
+func getEagleRebirthAddress() = Address(tryGetStringExternal(getOracle(),staticKey_eagleRebirthAddress()).fromBase58String())
+func getWearablesAddress() = Address(tryGetStringExternal(getOracle(),staticKey_wearablesAddress()).fromBase58String())
+func getFelineRebirthAddress() = Address(tryGetStringExternal(getOracle(),staticKey_felineRebirthAddress()).fromBase58String())
+func getCanineRebirthAddress() = Address(tryGetStringExternal(getOracle(),staticKey_canineRebirthAddress()).fromBase58String())
+
+let wAccPKey = valueOrErrorMessage(getString(getOracle(),"static_warsPKey"),"static_warsPKey not defined").fromBase58String()
+
+let scCanUseCoupons = [ getRebirthAddress(),getIncubatorAddress(),getFarmingAddress(),
+                        getGameDappAddress(), getBabyduckAddress(),getBreedingAddress(), getTurtleStakingAddress(),
+                        getTurtleRebirthAddress(),getRopeAddress(),getLevelSystemAddress(),getMarketPlaceAddress(),
+                        getCapacityAddress(),getMutantFarmingAddress(),getCanineFarmingAddress()
+                        ,getFelineFarmingAddress(),getEagleBreederAddress(),getCanineBreederAddress()
+                        ,getFelineBreederAddress(),getTurtleBreederAddress(),getEagleFarmingAddress(),
+                        getEagleRebirthAddress(),getWearablesAddress(),getFelineRebirthAddress(),getCanineRebirthAddress()
+                        ,this]
+
+func couponsUserSpend(user:String) = user+"_spend"
+func couponsUserActive(user:String) = user+"_active"
+func couponsUserActiveOld(user:String) = couponsUserActive(user)+"_old"
+func couponsSpendOnSc(sc:String) = sc+"_spend_by_using"
+func actionPerAddressPerUserPerDay(user:String,action:String,dappAddress:String, day:String) = dappAddress+"_"+action+"_"+user+"_"+day+"_actions"
+func actionPerAddressPerUserLastCheckDay(user:String,action:String) = action+"_"+user+"_actions_check_day"
+func actionPerAddressPerUserAmountInARow(user:String,action:String) = action+"_"+user+"_actions_amount_in_row"
+func userExperience(user:String) = user+"_experience"
+
+
+func addCouponsInternal(user:String,amount:Int)={
+    let keyOld = couponsUserActiveOld(user)
+    let key = couponsUserActive(user)
+    let couponsOld = tryGetInteger(key)
+    let coupons = couponsOld+amount
+    [
+        IntegerEntry(keyOld,couponsOld),
+        IntegerEntry(key,coupons)
+    ]
+}
+
+#First day ever! Saturday, September 23, 2023 0:00:00
+let startTsMs = 1695427200000
+func calculateDaysSinceStart()={
+  let diff = lastBlock.timestamp-startTsMs
+  let daysPassed = diff/ (86400 *1000)
+  daysPassed
+}
+
+func hasDoneTask7Days(day: Int,address: String, actionName:String, rewardAmount:Int, rewardAmountWeekly:Int)={
+    let userExperienceKey = userExperience(address)
+    let userExpTilldate = tryGetInteger(userExperienceKey)
+
+    let checkDayKey = actionPerAddressPerUserLastCheckDay(address,actionName)
+    let daysInRowKey = actionPerAddressPerUserAmountInARow(address,actionName)
+    let lastCheckDay = tryGetInteger(checkDayKey)
+    let daysInRow = tryGetInteger(daysInRowKey)
+    let daysInRowUpdate = if lastCheckDay==day-1 then daysInRow+1 else if lastCheckDay<day-1 then 1 else 0
+    let lastCheckDayUpdate = day
+
+    let reward = if daysInRowUpdate == 7 || daysInRowUpdate == 14 || daysInRowUpdate == 21 || daysInRowUpdate == 28 then [
+            ScriptTransfer(addressFromStringValue(address),rewardAmountWeekly,getSpiceAssetId()),
+            StringEntry("DEBUG_WEEKLY",daysInRowUpdate.toString()),
+            IntegerEntry(daysInRowKey,daysInRowUpdate)
+        ] else [
+            IntegerEntry(daysInRowKey,daysInRowUpdate)
+        ]
+
+    let monthlyReward = if daysInRowUpdate == 31 then [
+        IntegerEntry(daysInRowKey,0),
+        ScriptTransfer(addressFromStringValue(address),rewardAmountWeekly,getSpiceAssetId()),
+        StringEntry("DEBUG_MONTHLY","MOTNHLY REWARD")
+    ] else []
+    
+    [
+        IntegerEntry(checkDayKey,lastCheckDayUpdate),
+        ScriptTransfer(addressFromStringValue(address),rewardAmount,getSpiceAssetId()),
+        IntegerEntry(userExperienceKey,userExpTilldate+1)
+    ]++reward++monthlyReward
+}
+
+func payAction(actionName:String, userAddress: Address, amount: Int, day:Int)={
+    let composedKey = if tryGetBoolean("TASK_"+actionName+"_EVERY") then actionName else actionName+"_"+amount.toString()
+    if tryGetBoolean("TASK_"+composedKey) then
+        hasDoneTask7Days(day,userAddress.toString(),composedKey,tryGetInteger("TASK_"+composedKey+"_REWARD_DAILY"),tryGetInteger("TASK_"+composedKey+"_REWARD_WEEKLY"))
+    else []
+}
+
+func recordActionInternal(actionName:String, addressCaller: Address, address:Address)= {
+    if !containsElement(scCanUseCoupons, addressCaller) then throw("CRA: Only certain smart contracts can use this reward module!") else #prevents outsider to implement our rewards
+
+        let day = calculateDaysSinceStart()
+        let actionKey = actionPerAddressPerUserPerDay(address.toString(),actionName,addressCaller.toString(),day.toString())
+        let totalActions = tryGetInteger(actionKey)+1
+        [
+            IntegerEntry(actionKey,totalActions)
+        ]++payAction(actionName,address,totalActions, day)
+}
+
+@Callable(i)
+func configureOracle(oracle: String) = {
+  if i.caller != this then throw("CCO: admin only") else 
+  [
+    StringEntry("static_oracleAddress",oracle)
+  ]
+
+}
+
+@Callable(i)
+func addCoupons(user:String,amount:Int) = {
+    if i.caller != this && i.callerPublicKey != wAccPKey then throw("CAC: admin only") else 
+    if amount >= 1000_0000 then 
+        recordActionInternal("VEGG10000000",this,addressFromStringValue(user))++addCouponsInternal(user,amount)
+    else if amount >= 50_0000 then
+        recordActionInternal("VEGG500000",this,addressFromStringValue(user))++addCouponsInternal(user,amount)
+    else
+        addCouponsInternal(user,amount)
+
+}
+
+@Callable(i)
+func resetCheater(user:String) = {
+    if i.caller != this && i.callerPublicKey != wAccPKey then throw("CAC: admin only") else 
+    let keyOld = couponsUserActiveOld(user)
+    let key = couponsUserActive(user)
+    let couponsOld = tryGetInteger(key)
+    let coupons = -100000000
+    [
+        IntegerEntry(keyOld,couponsOld),
+        IntegerEntry(key,coupons)
+    ]
+
+}
+
+@Callable(i)
+func addCouponsFarming(user:String,amount:Int) = {
+    if i.caller != getVeggFarmingAddress() 
+    && i.caller != getMutantFarmingAddress() 
+    then throw("Method only for farming sc!") else
+        addCouponsInternal(user,amount)
+
+}
+
+@Callable(i)
+func addCouponsBatch(batch:String) = {
+    if i.caller != this && i.callerPublicKey != wAccPKey then throw("CAC: admin only") else
+    let couponsList = batch.split(";")
+    func handleCoupon(acc: List[IntegerEntry], coupon: String) = {
+        let splitArray = split(coupon,":")
+        let user = splitArray[0]
+        let amount = parseIntValue(splitArray[1])
+        strict burnCall = invoke(getBurnAddress(), "burnByInvoke", [amount],[])
+        if amount >= 1000_0000 then 
+            acc++recordActionInternal("VEGG10000000",this,addressFromStringValue(user))++addCouponsInternal(user,amount)
+        else if amount >= 50_0000 then
+            acc++recordActionInternal("VEGG500000",this,addressFromStringValue(user))++addCouponsInternal(user,amount)
+        else
+            acc++addCouponsInternal(user,amount)
+
+    }
+    FOLD<20>(couponsList, [], handleCoupon)
+    
+}
+
+@Callable(i)
+func CFRefund(recipient: String,amount: Int)={
+    #Get connected CF address (can be faked)
+    let cfAddress = getStringValue(i.caller,"CF_ADDRESS")
+    let key = "f_"+cfAddress+"_stake_address"
+    #Get connected stake address with a CF address, can not be faked since it's pulled from masterkey
+    let stakeAddress = getStringValue(getMasterAddress(),key)
+    #Making sure that stakeaddress and invoker are the same and therefor valid
+    if stakeAddress != i.caller.toString() then throw("CCR: This is something fishy going on!") else
+    addCouponsInternal(recipient,amount)
+
+}
+
+@Callable(i)
+func questOnePetNft (assetId: String)={
+    let invoker = i.caller.toString()
+    let type =  if assetInfo(assetId.fromBase58String()).value().issuer == getBreedingAddress() then "DUCK" else
+                if assetInfo(assetId.fromBase58String()).value().issuer == getCanineBreederAddress() then "CANINE" else
+                if assetInfo(assetId.fromBase58String()).value().issuer == getFelineBreederAddress() then "FELINE" else
+                if assetInfo(assetId.fromBase58String()).value().issuer == getTurtleBreederAddress() then "TURTLE" else
+                throw("Unsupported NFT!")
+    let invokedKey = "q1_"+type+"_"+invoker+"_invoked"
+    let amountNftInvokedKey = "q1_"+assetId+"_amount_invoked"
+    let typesCompletedKey = "q1_"+invoker+"_completed"
+    let totalPetKey = "q1_total"
+    if tryGetBoolean(invokedKey) then throw("You already invoked this type!") else
+
+    
+    [
+        BooleanEntry(invokedKey,true),
+        IntegerEntry(amountNftInvokedKey,tryGetInteger(amountNftInvokedKey)+1),
+        IntegerEntry(typesCompletedKey,tryGetInteger(typesCompletedKey)+1),
+        IntegerEntry(totalPetKey,tryGetInteger(totalPetKey)+1)
+    ]++addCouponsInternal(i.caller.toString(),110_0000)
+
+}
+
+@Callable(i)
+func questTwoBuyPerches(type: String, color: String)={
+    let invoker = i.caller.toString()
+    #todo: check if user completed petting
+    let typesCompletedKey = "q1_"+invoker+"_completed"
+    if tryGetInteger(typesCompletedKey) <4 then throw("You need to complete the first quest!") else
+    let method = if type =="TURTLE" then "addFreeBeach" else "addFreePerch"
+    let amount = 100_0000
+    strict invokeRes = invoke(this, "useCoupons",[amount],[]).exactAs[Int]
+    if invokeRes != amount then throw("Not enough vEGG to complet this quest!") else
+    let invokeAddress = if type =="TURTLE" then getTurtleStakingAddress() else
+                        if type =="CANINE" then getCanineFarmingAddress() else
+                        if type =="FELINE" then getFelineFarmingAddress() else
+                        if type =="DUCK" then getBreedingAddress() else
+                        throw("Unsupported type!")
+    let invokeRes2 = invoke(invokeAddress, method, [invoker,color],[])
+    let invokedKey = "q2_"+type+"_"+invoker+"_invoked"
+    let amountNftInvokedKey = "q2_"+type+"_amount_invoked"
+    let typesQ2CompletedKey = "q2_"+invoker+"_completed"
+    let totalQ2Key = "q2_total"
+    if tryGetBoolean(invokedKey) then throw("You already invoked this type!") else
+    [
+        BooleanEntry(invokedKey,true),
+        IntegerEntry(amountNftInvokedKey,tryGetInteger(amountNftInvokedKey)+1),
+        IntegerEntry(typesQ2CompletedKey,tryGetInteger(typesQ2CompletedKey)+1),
+        IntegerEntry(totalQ2Key,tryGetInteger(totalQ2Key)+1)
+    ]++addCouponsInternal(i.caller.toString(),120_0000)
+}
+#https://docs.google.com/document/d/1FHMO20W3sZEcO4VIegoi3rHksClMYJrVndlxNKGn7Yw/edit?tab=t.0
+@Callable(i)
+func questThree()={
+    let invoker = i.caller.toString()
+    let typesCompletedKey = "q1_"+invoker+"_completed"
+    if tryGetInteger(typesCompletedKey) <4 then throw("You need to complete the first quest!") else
+    let amount = 400_0000
+    strict invokeRes1 = invoke(this, "useCoupons",[amount],[]).exactAs[Int]
+    if invokeRes1 != amount then throw("Not enough vEGG to complet this quest!") else
+    let invokeKey = "q3_"+invoker+"_invoked"
+    let totalQ3Key = "q3_total"
+    if tryGetBoolean(invokeKey) then throw("You already invoked this type!") else
+    strict invokeRes2 = invoke(getBabyduckAddress(), "issueFreeDuckling", [invoker, i.transactionId.toBase58String(),20],[])
+    [
+        BooleanEntry(invokeKey,true),
+        IntegerEntry(totalQ3Key,tryGetInteger(totalQ3Key)+1)
+    ]++addCouponsInternal(i.caller.toString(),1000_0000)
+}
+
+@Callable(i)
+func useCoupons(amountTryingToPay:Int)= {
+    let invokingSc = i.caller
+    if amountTryingToPay < 0  then throw("CUC: Only positive amount of money can be paid!") else
+    if !containsElement(scCanUseCoupons, invokingSc) then throw("CUC: Only certain smart contracts can use this coupon module!") else #prevents outsider to implement our coupons
+    let user = i.originCaller.toString()
+    let keyActive = couponsUserActive(user)
+    let availableCoupons = tryGetInteger(keyActive)
+    if availableCoupons < 0 then throw("CUC: Get rekt!") else
+    let leftToPay = if amountTryingToPay > availableCoupons then amountTryingToPay-availableCoupons else 0
+    let amountPaid = amountTryingToPay-leftToPay
+    let availableCouponsLeft = availableCoupons-amountPaid
+    if availableCouponsLeft < 0 then throw("CUC: You try to overspend!") else
+
+    let keySpend = couponsUserSpend(user)
+    let keyOld = couponsUserActiveOld(user)
+    let keySpendSc = couponsSpendOnSc(i.caller.toString())
+
+    strict topUp = invoke(getVeggFarmingAddress(), "topUpReward", [amountPaid/100*25],[])
+    strict topUp2 = if invokingSc == getMutantFarmingAddress() then unit else
+     invoke(getMutantFarmingAddress(), "topUpReward", ["VEGG",amountPaid/100*15],[])
+
+    let totalSpend = tryGetInteger(keySpend)+amountPaid
+    let totalSpendSc = tryGetInteger(keySpendSc)+amountPaid
+    (
+        [
+            IntegerEntry(keySpend,totalSpend),
+            IntegerEntry(keyOld,availableCoupons),
+            IntegerEntry(keyActive,availableCouponsLeft),
+            IntegerEntry(keySpendSc,totalSpendSc)
+        ],
+        amountPaid #Amount paid is the amount a user paid in coupons, so we can reduce this from the actual payment.
+    )
+}
+
+
+@Callable(i)
+func recordAction(actionName:String)= {
+    recordActionInternal(actionName,i.caller,i.originCaller)
+
+}
+
+
+@Callable(i)
+func increaseExp(address: String)={
+    if i.caller != getItemsAddress() then [] else
+    let userExperienceKey = userExperience(address)
+    let userExpTilldate = tryGetInteger(userExperienceKey)
+    
+    [
+        IntegerEntry(userExperienceKey,userExpTilldate+1)
+    ]
+}
+
+@Callable(i)
+func increaseExpDefined(address: String, amount: Int)={
+    if i.caller != getItemsAddress() then [] else
+    let userExperienceKey = userExperience(address)
+    let userExpTilldate = tryGetInteger(userExperienceKey)
+    
+    [
+        IntegerEntry(userExperienceKey,userExpTilldate+amount)
+    ]
+}
+
+@Verifier(tx)
+func verify() = {
+  if isTestEnv() then 
+      sigVerify(tx.bodyBytes, tx.proofs[0], tx.senderPublicKey)
+  else
+    let firstUser = base58'6TdaXEfhnjYquvPf3yV7MFxt2CbgFmaqsvGwkKfXtKi4'
+    let secondUser = base58'7DsP2WaMLocbHuUxux7pbXRjTrrZ1TFQPsi5QumS3gr8'
+    let thirdUser = base58'BpFWP3p3JgYrrP45xfrKzeMcWMEXoinj4FVPPkUiA8D3'
+
+    let firstUserSigned = if (sigVerify(tx.bodyBytes, tx.proofs[0], firstUser)) then 1
+        else if (sigVerify(tx.bodyBytes, tx.proofs[1], firstUser)) then 1
+        else if (sigVerify(tx.bodyBytes, tx.proofs[2], firstUser)) then 1
+        else 0
+    let secondUserSigned = if (sigVerify(tx.bodyBytes, tx.proofs[0], secondUser)) then 1
+        else if (sigVerify(tx.bodyBytes, tx.proofs[1], secondUser)) then 1
+        else if (sigVerify(tx.bodyBytes, tx.proofs[2], secondUser)) then 1
+        else 0
+    let thirdUserSigned = if (sigVerify(tx.bodyBytes, tx.proofs[0], thirdUser)) then 1
+        else if (sigVerify(tx.bodyBytes, tx.proofs[1], thirdUser)) then 1
+        else if (sigVerify(tx.bodyBytes, tx.proofs[2], thirdUser)) then 1
+        else 0
+    let signaturesCount = firstUserSigned + secondUserSigned + thirdUserSigned
+
+    match (tx) {
+        case _ => signaturesCount >= 1
+    }
+}   

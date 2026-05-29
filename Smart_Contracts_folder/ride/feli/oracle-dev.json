@@ -1,0 +1,66 @@
+{
+    "type": 12,
+    "version": 1,
+    "data": [
+
+        
+        {
+            "key": "static_felineIncubationFee",
+            "type": "integer",
+            "value": 1
+        },
+        {
+            "key": "static_felineIncubatorAddress",
+            "type": "string",
+            "value": "3MwaAkx6seuusecHhgs3DU2tz7GUqPPA8dL"
+        },
+        {
+            "key": "static_felineRebirthAddress",
+            "type": "string",
+            "value": "3N26gCrijWPWiTMtJnMTr6w7aYjTHvFrb9W"
+        },
+        {
+            "key": "static_peteAssetId",
+            "type": "string",
+            "value": "CS4Md7Bub7fsVZft2cDbTmKeSi6UnYKQQLYnAukKzgST"
+        },
+        {
+            "key": "static_peteDappAddress",
+            "type": "string",
+            "value": "3N2PjXqef29HexCE7PeGZa9eRjS2jVeaFe4"
+        },
+        {
+            "key": "static_felineStakingAddress",
+            "type": "string",
+            "value": "3N5ZQQQtXgjvyN5iYK8kxZsS8eUYrnhcb3T"
+        },
+        {
+            "key": "static_felineBreederAddress",
+            "type": "string",
+            "value": "3N3E5DdENzNsTDLRTChV21RMKbtVJmoyJwe"
+        },
+        {
+            "key": "static_felinePerchFee",
+            "type": "integer",
+            "value": 300000000
+        },
+        {
+            "key": "static_nodeAddress",
+            "type": "string",
+            "value": "3Mx9X6Dpj3thXL2So77C4DG9AmBM4WX8Mvw"
+            
+        },
+        {
+            "key": "static_felinePeteRebirthPrice",
+            "type": "integer",
+            "value": 25
+        }
+        
+
+    ],
+    "fee": 700000,
+    "feeAssetId": "WAVES",
+    "sender":"3MxZNnLG9EBcb4yExxNwcFq9vcyMb7DcGT9",
+    "senderPublicKey":"H3uYiohWLstHgnUqG1XQaByKhHeNewGoeH16WNFFGFR4"
+}
+

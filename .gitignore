@@ -5,21 +5,21 @@ node_modules
 /.pnp
 .pnp.js
 
-# testing
-/coverage
-stats.html
+# # testing
+# /coverage
+# stats.html
 
 # production
 build
 bundle.js
 
 # misc
-.idea
-.DS_Store
+# .idea
+# .DS_Store
 
-# environment variables
-.env
-.env.*
+# # environment variables
+# .env
+# .env.*
 
 npm-debug.log*
 yarn-debug.log*
@@ -74,9 +74,9 @@ scanOld/app/__pycache__/prices_handler.cpython-39.pyc
 Assets Id error
 errorIds.json
 
-.history/
-.idea/
+# .history/
+# .idea/
 
 /dist
 
-/Smart_Contracts_folder
+# /Smart_Contracts_folder

@@ -1,0 +1,33 @@
+{
+    "type": 12,
+    "version": 1,
+    "data": [
+        {
+            "key": "static_accessItemAssetId",
+            "type": "string",
+            "value": "Ag7HEcF5ewbQ84uczdJ2DBG2LA2riks2DtchM2A222vM"
+            
+        },
+        {
+            "key": "static_accessItemPrice",
+            "type": "integer",
+            "value": 100000000
+            
+        },
+        {
+            "key": "static_minLockDuration",
+            "type": "integer",
+            "value": 1
+            
+        },
+        {
+            "key": "static_UnlockDuration",
+            "type": "integer",
+            "value": 1
+            
+        }
+    ],
+    "fee": 600000,
+    "feeAssetId": "WAVES"
+}
+
